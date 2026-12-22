@@ -9,7 +9,7 @@ test('ids are unique, and every requirement and unlock exists', () => {
   R.MEMORY.forEach(x => x.req && assert.ok(m.has(x.req[0]), x.id)); R.GROWTHS.forEach(x => x.mem && assert.ok(m.has(x.mem), x.id));
 });
 test('a new game can always start: the first Rootlet is affordable, a second soon', () => {
-  const S = G(); assert.ok(R.grow(S, 0)); assert.equal(S.life.sap, 0); R.advance(S, 30000); assert.ok(R.grow(S, 0));
+  const S = G(); assert.ok(R.grow(S, 0)); assert.equal(S.life.sap, 0); R.advance(S, 40000); assert.ok(R.grow(S, 0));
 });
 test('nothing is made without a growth, and locked growths cannot be bought', () => {
   const S = G(); R.advance(S, 60000); assert.equal(S.life.made, 0); S.life.sap = 1e200; assert.ok(!R.grow(S, 3)); assert.ok(R.grow(S, 2));
@@ -20,7 +20,7 @@ test('buying many costs the same as buying one at a time and never overspends', 
   assert.equal(a.life.b[0], k); assert.ok(Math.abs(a.life.sap - b.life.sap) < 1e-6); assert.ok(a.life.sap >= 0);
 });
 test('each growth makes the one before it', () => {
-  const S = G(S => { S.life.n[2] = 10; S.life.b[2] = 1; }); R.advance(S, 2000); assert.ok(S.life.n[1] > 0); assert.equal(S.life.n[0] > 0, true);
+  const S = G(S => { S.life.n[2] = 10; S.life.b[2] = 1; }); R.advance(S, 5000); assert.ok(S.life.n[1] > 0); assert.equal(S.life.n[0] > 0, true);
 });
 test('rings: each needs more than the last, whatever the memory level', () => {
   for (const lv of [0, 6, 12]) { const S = G(S => S.mem.ring = lv); for (let k = 0; k < 80; k++) assert.ok(R.sapReq(S, k + 1) > R.sapReq(S, k), `level ${lv}, ring ${k}`); }
@@ -127,10 +127,10 @@ test('each pulse ring fills from 0 and needs its whole amount: 10, 13, 16, 20', 
   assert.equal(S.life.pulses - R.PULSE_SUM[S.life.pr], 1);
 });
 test('the slow-ring hint comes with the first pulse ring over 10 minutes, and only when a return is open', () => {
-  const S = G(S => S.life.pr = 15); assert.equal(R.pulseRingMs(S), 285 * 2000); assert.ok(!R.slowRings(S));
-  S.life.pr = 16; assert.equal(R.pulseRingMs(S), 356 * 2000); assert.ok(R.slowRings(S));
-  S.mem.pulse = 2; assert.equal(R.pulseRingMs(S), 356 * R.pulseMs(S)); assert.ok(!R.slowRings(S));   // a faster beat puts it off
-  S.mem.pulse = 0; S.returns = 20; assert.ok(!R.canReturn(S) && !R.slowRings(S)); S.life.sr = 6; assert.ok(R.canReturn(S) && R.slowRings(S));
+  const S = G(S => S.life.pr = 11); assert.equal(R.pulseRingMs(S), 117 * 5000); assert.ok(!R.slowRings(S));
+  S.life.pr = 12; assert.equal(R.pulseRingMs(S), 146 * 5000); assert.ok(R.slowRings(S));
+  S.mem.pulse = 2; assert.equal(R.pulseRingMs(S), 146 * R.pulseMs(S)); assert.ok(!R.slowRings(S));   // a faster beat puts it off
+  S.mem.pulse = 0; S.returns = 20; S.life.pr = 15; assert.ok(!R.canReturn(S) && !R.slowRings(S)); S.life.sr = 7; assert.ok(R.canReturn(S) && R.slowRings(S));
 });
 test('growths that grow by themselves: the dearest affordable first, looked at again after each', () => {
   const S = G(S => { S.life.b = [10, 1, 0, 0, 0, 0]; S.life.sap = 1700; R.GROWTHS.forEach(g => S.auto[g.id] = true); });   // a Rootlet costs 1,100, a Runner 600
@@ -178,3 +178,9 @@ test('studies: time away gives exactly what time played gives', () => {
   const mk = () => W(S => { S.returns = 5; S.move = true; S.life.sr = 20; S.life.n[0] = 50; S.mem.study = 5; }), a = mk(), b = mk(); R.advance(a, 6 * 3600e3); for (let i = 0; i < 6 * 360; i++) R.advance(b, 10e3); assert.deepEqual(all(a), all(b)); assert.ok(R.STUDIES.some(x => a.study[x.id] > 0));
 });
 test('the Canopy Gardens are found at 1e45 sap in one life, and nothing lies past them yet', () => { const S = W(S => { S.life.made = 0.9e45; }); R.pulse(S); assert.equal(S.sec, 3); S.life.made = 1e45; R.pulse(S); assert.equal(S.sec, 4); R.pulse(S); assert.equal(S.sec, 4); });
+test('a pulse starts at 5 s; the first return makes it 2.2 times as fast for good, each Quicker heartwood level 12%, each Heartbeat graft 10%', () => {
+  const at = (r, l, b = 0) => R.pulseMs(G(S => { S.returns = r; S.mem.pulse = l; S.life.graft.beat = b; })); assert.deepEqual([at(0, 0), at(1, 0), at(9, 0), at(1, 1), at(1, 2), at(1, 10)], [5000, 2273, 2273, 2029, 1812, 732]);
+  assert.equal(at(0, 0, 1), Math.round(5000 / 1.1)); assert.equal(at(0, 0, 10), 2500); assert.equal(at(1, 20, 10), 200);   // never under 0.2 s
+  const m = R.MEMORY.find(m => m.id === 'pulse'); for (const l of [0, 1, 2, 8]) assert.ok(Math.abs(+m.eff(l).match(/\u00d7([\d.]+)/)[1] / (at(1, 0) / at(1, l)) - 1) < 0.01, 'text at level ' + l);
+  const S = G(S => { S.life.sr = 3; }); assert.equal(R.pulseMs(S), 5000); assert.ok(R.doReturn(S)); assert.equal(R.pulseMs(S), 2273);
+});

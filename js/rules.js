@@ -1,8 +1,9 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.4.0';
-const PULSE_MS = 2000, PULSE_MIN = 200;
+const VERSION = 2, BUILD = '0.4.1';
+const PULSE_MS = 5000, PULSE_MIN = 200;
+const WAKE = 2.2;                       // the first return wakes the Heartwood: every later life beats this much faster
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const NEED_BASE = 3, NEED_STEP = 0.95;  // rings needed to return: 3, then 0.95 more after each return
@@ -48,7 +49,7 @@ const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
 const GRAFTS = [
   {id:'sapwood', name:'Sapwood graft',   per:0.5,  max:50, what:'All sap',            txt:'Opens the old channels wider.'},
   {id:'deep',    name:'Deep-root graft', per:0.2,  max:50, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
-  {id:'beat',    name:'Heartbeat graft', per:0.04, max:10, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
+  {id:'beat',    name:'Heartbeat graft', per:0.1,  max:10, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
   {id:'echo',    name:'Echo graft',      per:0.05, max:10, what:'Echoes on return',   txt:'The roots listen harder.'},
   {id:'mend',    name:'Mender\u2019s graft', per:0.25, max:20, what:'Deadwood from wounds', txt:'Strips more sound wood out of each wound.', sec:2},
   {id:'listen',  name:'Listening graft', per:0.25, max:20, what:'Study points',       txt:'Lets WARDEN hear more of the ship.', sec:3, mem:'warden'},
@@ -108,7 +109,7 @@ const graftOpen = (S, id) => S.sec >= (GB[id].sec || 1) && (!GB[id].mem || S.mem
 const studyV = (S, id) => Math.pow(SB[id].per, S.study[id]);
 const graftPts = S => S.sec < 1 ? 0 : rings(S) - GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);
 const sapMult = S => Math.pow(2.2, S.mem.sap) * Math.pow(1.4, S.bark.resin) * graftV(S, 'sapwood') * studyV(S, 'flow');
-const pulseSpeed = S => Math.pow(1.12, S.mem.pulse) * graftV(S, 'beat');
+const pulseSpeed = S => (S.returns > 0 ? WAKE : 1) * Math.pow(1.12, S.mem.pulse) * graftV(S, 'beat');
 const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
 const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;

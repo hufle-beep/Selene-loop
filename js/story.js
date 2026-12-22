@@ -14,7 +14,7 @@ const STORY = [
   {id:'ready', pop:1, t:'Your leaves are turning', when:S => S.returns > 0 || canReturn(S),
     x:'The edges have gone brown. Seedlings are grown short-lived on purpose; the vault\u2019s thinking-knot is quite open about it. But the roots have been listening the whole time. Lie down among them and what you learned goes back into the wood, for the next K-7. Open <b>Roots</b> when you are ready.'},
   {id:'ret1', pop:1, t:'Sprouted, again', when:S => S.returns >= 1,
-    x:'Fluid drains from the pod. \u201cMaintenance seedling K-7, sprouted. Work cycle begins.\u201d You have never been here before, and your hands already know where the first root goes. That is an <b>echo</b>. Spend echoes on root memory: it stays with the line for good.'},
+    x:'Fluid drains from the pod. \u201cMaintenance seedling K-7, sprouted. Work cycle begins.\u201d You have never been here before, and your hands already know where the first root goes. That is an <b>echo</b>. The Heartwood heard it too, and beats more than twice as fast now. Spend echoes on root memory: it stays with the line for good.'},
   {id:'pods', t:'Forty-one pods', when:S => S.returns >= 2,
     x:'Forty-one pods in the vault. Most hold spare seedlings, half-grown, waiting for you to fail. The rest are split and dry. One of the split ones is yours.'},
   {id:'galleries', pop:1, t:'The Taproot Galleries', when:S => S.sec >= 1,
