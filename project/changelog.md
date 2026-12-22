@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.3.2 (2026-12-22): automation from the first Runner, by choice
+Owner's asks: "no automation return limit", pick A (R); "the player has to choose to toggle it per game".
+- The automation switches appear once the first Runner is grown, about 2 minutes in, and stay for good. Before, they came with the first return.
+- Every switch starts off in a new game, grafts included. Each game keeps its own choice; games that exist keep theirs, except a first life from 0.3.0 or 0.3.1, where nobody had seen a switch yet: there they are off.
+- Bots, hours to the Heartwood's door, 0.3.1 to 0.3.2, with switches turned on as they appear: always open 2.20 both, 10-minute looks 5.8 both, 3-minute looks 9.1 to 7.9. The pinned time for 3-minute looks changed with this pick.
+- `CLAUDE.md`: Claude merges a picked push itself (owner's pick). Save format unchanged.
+
 ## 0.3.1 (2026-12-22): pulse rings fill from 0
 Owner's ask: "each pulse ring has to fill from scratch again". Pick A (F10).
 - Each pulse ring starts at 0 and needs its whole amount: 10 pulses, then 25% more per ring. Before, one count ran through the whole life: 22 pulses, then 30% more.

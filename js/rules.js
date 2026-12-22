@@ -1,10 +1,9 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 1, BUILD = '0.3.1';
+const VERSION = 1, BUILD = '0.3.2';
 const PULSE_MS = 2000, PULSE_MIN = 200;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
-const AUTO_RETURNS = 1;                 // automation opens after this many returns
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const NEED_BASE = 3, NEED_STEP = 0.95;  // rings needed to return: 3, then 0.95 more after each return
 const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts
@@ -80,8 +79,8 @@ const startSap = l => l ? 10 * Math.pow(12, l) : 10;
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), auto:{}, autoGraft:true, plan:[], log:[], told:{}, done:false, hist:[], life:null};
-  GROWTHS.forEach(x => S.auto[x.id] = true);
+    mem:zero(MEMORY), bark:zero(BARK), auto:{}, autoGraft:false, plan:[], log:[], told:{}, done:false, hist:[], life:null};
+  GROWTHS.forEach(x => S.auto[x.id] = false);   // the player chooses, in each game
   S.life = newLife(S); return S;
 }
 
@@ -107,7 +106,7 @@ const canReturn = S => rings(S) >= needRings(S);
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return !r || S.mem[r[0]] >= r[1]; };
 const barkCost = (S, id) => Math.floor(BB[id].base * Math.pow(BB[id].g, S.bark[id]));
-const autoOpen = S => S.returns >= AUTO_RETURNS;
+const autoOpen = S => S.returns > 0 || S.life.b[1] > 0;   // the switches: from the first Runner on, and in every later life
 const hullOk = S => S.wounds >= HULL;
 
 /* ----- actions: each returns true when it did something ----- */
@@ -196,7 +195,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.plan = ids(o.plan);
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
   S.log.forEach(k => S.told[k] = 1);
-  if (!S.told.auto) { GROWTHS.forEach(x => S.auto[x.id] = true); S.autoGraft = true; }   // the switches were never shown yet (before 0.3.0 they came at the 5th return), so nobody chose off
+  if (!S.returns && !S.told.auto) { GROWTHS.forEach(x => S.auto[x.id] = false); S.autoGraft = false; }   // 0.3.0 and 0.3.1 saved them on before anyone could see a switch
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
   const L = S.life = newLife(S), l = o.life;
   L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pulses = int(l.pulses); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
