@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.4.0 (cold review): a word on the page that only a rebuild changes; two changes in one push whose numbers were credited to one of them; what an older build does with a newer save.
 - 0.3.5 (cold review): a time on the screen that doesn't say whether it is the whole or what is left; a bot number that only holds for one early choice (Boughs or none).
 - 0.2.0 (planted faults): a memory's effect text, the switch to scientific numbers at 1e36 and the rounding of a tampered save had no test; neither had a return at exactly the rings needed.
 - 0.3.0 (cold review): inherited names such as `constructor` in id lists of a tampered save, "off by default" against "chosen off" in old saves, and the root `README.md` when a rule changes.

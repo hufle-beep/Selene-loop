@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 1, BUILD = '0.3.5';
+const VERSION = 2, BUILD = '0.4.0';
 const PULSE_MS = 2000, PULSE_MIN = 200;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -26,6 +26,7 @@ const SECTIONS = [
   {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:1e6},
   {id:'bark',      name:'The Shattered Bark', sub:'Hull \u00b7 the meteor wounds',           at:1e13},
   {id:'heartwood', name:'The Heartwood',      sub:'Navigation and WARDEN\u2019s mind',       at:1e28, hull:true},
+  {id:'gardens',   name:'The Canopy Gardens', sub:'Food, water and light',                at:1e45},   // what is behind the door comes in a later build
 ];
 
 // Root memory: bought with echoes, kept for good.
@@ -38,6 +39,8 @@ const MEMORY = [
   {id:'tier1', name:'Remember the Boughs', base:15,  g:1, max:1, eff:l => l ? 'Boughs can be grown' : 'Opens Boughs',  txt:'The fourth growth, which makes Taproots.', req:['sap', 2]},
   {id:'tier2', name:'Remember the Burls',  base:120, g:1, max:1, eff:l => l ? 'Burls can be grown' : 'Opens Burls',    txt:'The fifth growth, which makes Boughs.', req:['tier1', 1]},
   {id:'tier3', name:'Remember the Crowns', base:900, g:1, max:1, eff:l => l ? 'Crowns can be grown' : 'Opens Crowns',  txt:'The sixth growth, which makes Burls.', req:['tier2', 1]},
+  {id:'warden', name:'Remember WARDEN',   base:500, g:1,   max:1,  eff:l => l ? 'WARDEN studies, under Ship' : 'Opens WARDEN\u2019s studies', txt:'The way one root takes into WARDEN\u2019s mind.', req:['tier2', 1], sec:3},
+  {id:'study',  name:'Shared thought',    base:300, g:2.5, max:20, eff:l => `Study points \u00d7${fx(Math.pow(1.4, l))}`, txt:'WARDEN and the line think side by side.', req:['warden', 1], sec:3},
 ];
 const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
 
@@ -48,6 +51,7 @@ const GRAFTS = [
   {id:'beat',    name:'Heartbeat graft', per:0.04, max:10, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
   {id:'echo',    name:'Echo graft',      per:0.05, max:10, what:'Echoes on return',   txt:'The roots listen harder.'},
   {id:'mend',    name:'Mender\u2019s graft', per:0.25, max:20, what:'Deadwood from wounds', txt:'Strips more sound wood out of each wound.', sec:2},
+  {id:'listen',  name:'Listening graft', per:0.25, max:20, what:'Study points',       txt:'Lets WARDEN hear more of the ship.', sec:3, mem:'warden'},
 ];
 const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
 
@@ -60,6 +64,17 @@ const BARK = [
   {id:'marrow', name:'Marrow lining',   base:20, g:2.2, max:15, eff:l => `Echoes \u00d7${fx(Math.pow(1.12, l))}`,       txt:'Mended wood carries echoes better.'},
 ];
 const BB = {}; BARK.forEach(x => BB[x.id] = x);
+
+// WARDEN's studies: every STUDY_P pulses give points, and they go to the study the player chose. Levels are kept for good.
+// Prices follow what a level is worth: hours each study saves the test players on the way to the Canopy Gardens, against the sap study.
+const STUDY_P = 30, STUDY_G = 2.2;
+const STUDIES = [
+  {id:'flow',  name:'Sap flow',       base:2000, per:10,  max:10, eff:l => `All sap \u00d7${fx(Math.pow(10, l))}`,                 txt:'Where the sap goes, and where it is lost.'},
+  {id:'form',  name:'Growth forms',   base:1400, per:1.3, max:10, eff:l => `Growths made by growths \u00d7${fx(Math.pow(1.3, l))}`, txt:'Why a Bough knows how to make a Taproot.'},
+  {id:'recall', name:'Root recall',   base:1100, per:1.5, max:10, eff:l => `Echoes \u00d7${fx(Math.pow(1.5, l))}`,                 txt:'How the roots keep what a seedling knew.'},
+  {id:'grain', name:'Deadwood grain', base:500,  per:1.6, max:10, eff:l => `Deadwood \u00d7${fx(Math.pow(1.6, l))}`,               txt:'Which wood still holds after the shower.'},
+];
+const SB = {}; STUDIES.forEach(x => SB[x.id] = x);
 
 function fx(n){ return n >= 1000 ? fmt(n) : (+n.toFixed(n < 10 ? 2 : 1)).toString(); }
 let NOTATION = 'names';
@@ -77,10 +92,10 @@ function fmt(n){
 /* ----- state ----- */
 const zero = list => { const o = {}; list.forEach(x => o[x.id] = 0); return o; };
 const startSap = l => l ? 10 * Math.pow(12, l) : 10;
-function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0}; }
+function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), auto:{}, autoGraft:false, plan:[], log:[], told:{}, done:false, hist:[], life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, plan:[], log:[], told:{}, done:false, hist:[], life:null};
   GROWTHS.forEach(x => S.auto[x.id] = false);   // the player chooses, in each game
   S.life = newLife(S); return S;
 }
@@ -89,27 +104,34 @@ function newGame(now){
 const rings = S => S.life.sr + S.life.pr;
 const needRings = S => NEED_BASE + Math.floor(NEED_STEP * S.returns + 1e-9);
 const graftV = (S, id) => 1 + GB[id].per * S.life.graft[id];
+const graftOpen = (S, id) => S.sec >= (GB[id].sec || 1) && (!GB[id].mem || S.mem[GB[id].mem] > 0);
+const studyV = (S, id) => Math.pow(SB[id].per, S.study[id]);
 const graftPts = S => S.sec < 1 ? 0 : rings(S) - GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);
-const sapMult = S => Math.pow(2.2, S.mem.sap) * Math.pow(1.4, S.bark.resin) * graftV(S, 'sapwood');
+const sapMult = S => Math.pow(2.2, S.mem.sap) * Math.pow(1.4, S.bark.resin) * graftV(S, 'sapwood') * studyV(S, 'flow');
 const pulseSpeed = S => Math.pow(1.12, S.mem.pulse) * graftV(S, 'beat');
 const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
 const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
 const growCost = (S, i, k = 0) => GROWTHS[i].base * Math.pow(GROWTHS[i].g, S.life.b[i] + k);
-const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ringMult(S) * (i ? graftV(S, 'deep') : sapMult(S));   // per pulse
+const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ringMult(S) * (i ? graftV(S, 'deep') * studyV(S, 'form') : sapMult(S));   // per pulse
 const sapReq = (S, k) => 50 * Math.pow(8 * Math.pow(0.97, S.mem.ring), k) * Math.pow(1.02, k * k);              // sap made this life
 const pulseReq = k => Math.ceil(10 * Math.pow(1.25, k));                                                       // pulses for ring k alone: each fills from 0
 const PULSE_SUM = [0]; for (let k = 0; k < 120; k++) PULSE_SUM.push(PULSE_SUM[k] + pulseReq(k));                // pulses this life when k rings are closed
 const woundPulses = l => Math.max(8, Math.round(WOUND_P * Math.pow(0.88, l)));
-const woundYield = S => (1 + 0.1 * rings(S)) * Math.pow(1.3, S.bark.knife) * graftV(S, 'mend');
-const echoGain = S => Math.floor(Math.pow(rings(S), 1.35) * Math.pow(1.35, S.mem.gain) * (1 + 0.05 * S.returns) * graftV(S, 'echo') * Math.pow(1.12, S.bark.marrow) + 1e-9);
+const woundYield = S => (1 + 0.1 * rings(S)) * Math.pow(1.3, S.bark.knife) * graftV(S, 'mend') * studyV(S, 'grain');
+const echoGain = S => Math.floor(Math.pow(rings(S), 1.35) * Math.pow(1.35, S.mem.gain) * (1 + 0.05 * S.returns) * graftV(S, 'echo') * studyV(S, 'recall') * Math.pow(1.12, S.bark.marrow) + 1e-9);
 const canReturn = S => rings(S) >= needRings(S);
 const pulseRingMs = S => pulseReq(S.life.pr) * pulseMs(S);           // how long the pulse ring now filling takes, from 0 to closed
 const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a hint: nothing in the rules depends on it
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
-const memOpen = (S, id) => { const r = MB[id].req; return !r || S.mem[r[0]] >= r[1]; };
+const memOpen = (S, id) => { const r = MB[id].req; return S.sec >= (MB[id].sec || 0) && (!r || S.mem[r[0]] >= r[1]); };
 const barkCost = (S, id) => Math.floor(BB[id].base * Math.pow(BB[id].g, S.bark[id]));
 const autoOpen = S => S.returns > 0 || S.life.b[1] > 0;   // the switches: from the first Runner on, and in every later life
+const studyOpen = S => S.mem.warden > 0;
+const studyFull = (S, id) => S.study[id] >= SB[id].max;
+const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(STUDY_G, S.study[id]));
+const studyGain = S => (1 + 0.1 * rings(S)) * Math.pow(1.4, S.mem.study) * graftV(S, 'listen');                 // points each time the bar fills
+const studySort = S => STUDIES.filter(x => !studyFull(S, x.id)).sort((a, b) => studyCost(S, a.id) - studyCost(S, b.id));   // those that can still rise, cheapest first
 const hullOk = S => S.wounds >= HULL;
 
 /* ----- actions: each returns true when it did something ----- */
@@ -125,7 +147,7 @@ function grow(S, i, max = 1){
   const L = S.life; L.sap = Math.max(0, L.sap - p.cost); L.b[i] += p.k; L.n[i] += p.k; return true;
 }
 function graft(S, id){
-  const x = GB[id]; if (!x || S.sec < (x.sec || 1) || graftPts(S) < 1 || S.life.graft[id] >= x.max) return false;
+  const x = GB[id]; if (!x || !graftOpen(S, id) || graftPts(S) < 1 || S.life.graft[id] >= x.max) return false;
   S.life.graft[id]++; S.life.order.push(id); return true;
 }
 function clearGrafts(S){ if (!S.life.order.length) return false; S.life.graft = zero(GRAFTS); S.life.order = []; return true; }
@@ -137,6 +159,18 @@ function remember(S, id){
 const memNext = S => MEMORY.reduce((a, m) => memOpen(S, m.id) && S.mem[m.id] < m.max && memCost(S, m.id) <= S.echoes && (!a || memCost(S, m.id) > memCost(S, a.id)) ? m : a, null);
 // Spends echoes, dearest first, looking again after each level because prices rise. Returns the ids bought, in order.
 function spendEchoes(S){ const got = []; for (let m; (m = memNext(S)) && remember(S, m.id);) got.push(m.id); return got; }
+// Points go into the chosen study until they run out or it is full; the rest wait, and none are lost while this seedling lives.
+function studyFlow(S){
+  const L = S.life;
+  if (S.move && (!S.desk || studyFull(S, S.desk))) studyNext(S);
+  while (L.pts > 0 && S.desk && !studyFull(S, S.desk)) {
+    const id = S.desk, need = studyCost(S, id) - S.put[id];
+    if (L.pts < need) { S.put[id] += L.pts; L.pts = 0; break; }
+    L.pts -= need; S.put[id] = 0; S.study[id]++; if (S.move) studyNext(S);
+  }
+}
+function studyNext(S){ const x = studySort(S)[0]; if (x) S.desk = x.id; }                       // the move-on switch: the cheapest level next
+function choose(S, id){ if (!Object.hasOwn(SB, id) || !studyOpen(S)) return false; if (S.desk === id) { S.desk = ''; S.move = false; } else S.desk = id; studyFlow(S); return true; }   // a second tap rests it, and moving on by itself with it
 function mendBuy(S, id){
   if (!BB[id] || S.sec < 2 || S.bark[id] >= BB[id].max || S.dead < barkCost(S, id)) return false;
   S.dead -= barkCost(S, id); S.bark[id]++; return true;
@@ -151,6 +185,14 @@ function doReturn(S){
 }
 
 /* ----- time ----- */
+// Growths that grow by themselves: the dearest one there is sap for, looking again after each. Equal prices: the higher growth.
+function autoGrow(S){
+  for (let n = 0; n < 600; n++) {
+    let at = -1, top = 0;
+    for (let i = GROWTHS.length - 1; i >= 0; i--) if (S.auto[GROWTHS[i].id] && isOpen(S, i)) { const c = growCost(S, i); if (c <= S.life.sap && c > top) { at = i; top = c; } }
+    if (at < 0) return; grow(S, at);
+  }
+}
 // The next graft in the last seedling's order, which starts over at its end. Full grafts are passed by, so the rest keep even shares.
 function graftNext(S){
   const n = S.plan.length, c = zero(GRAFTS); let at = 0;
@@ -162,7 +204,7 @@ function graftNext(S){
 function pulse(S){
   const L = S.life;
   if (autoOpen(S)) {
-    for (let i = GROWTHS.length - 1; i >= 0; i--) if (S.auto[GROWTHS[i].id]) grow(S, i, 100);
+    autoGrow(S);
     if (S.autoGraft) while (graftPts(S) >= 1 && graftNext(S));
   }
   for (let i = GROWTHS.length - 1; i > 0; i--) if (L.n[i]) L.n[i - 1] += makes(S, i);
@@ -173,7 +215,8 @@ function pulse(S){
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   if (L.made > S.best) S.best = L.made;
   if (S.sec >= 2 && ++S.wp >= woundPulses(S.bark.hands)) { S.wp = 0; S.wounds++; const d = woundYield(S); S.dead += d; S.deadAll += d; }
-  while (S.sec < 3) { const n = SECTIONS[S.sec + 1]; if (L.made < n.at || (n.hull && !hullOk(S))) break; S.sec++; }
+  if (studyOpen(S)) { if (++S.sp >= STUDY_P) { S.sp = 0; L.pts += studyGain(S); } studyFlow(S); }
+  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if (L.made < n.at || (n.hull && !hullOk(S))) break; S.sec++; }
   if (S.sec >= 3) S.done = true;
 }
 // Play ms milliseconds. Whole pulses only; the rest waits in S.acc.
@@ -195,8 +238,10 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, x.max || 1e6));
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
-  S.sec = int(o.sec, 0, 3); S.done = !!o.done; S.autoGraft = !!o.autoGraft;
-  pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark);
+  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft;
+  pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark); pick(STUDIES, o.study, S.study);
+  STUDIES.forEach(x => { const p = num((o.put || {})[x.id]); S.put[x.id] = studyFull(S, x.id) ? 0 : p < studyCost(S, x.id) ? p : studyCost(S, x.id) - 1; });
+  S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
   GROWTHS.forEach(x => S.auto[x.id] = !!(o.auto || {})[x.id]);
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.plan = ids(o.plan);
@@ -205,7 +250,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   if (!S.returns && !S.told.auto) { GROWTHS.forEach(x => S.auto[x.id] = false); S.autoGraft = false; }   // 0.3.0 and 0.3.1 saved them on before anyone could see a switch
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
   const L = S.life = newLife(S), l = o.life;
-  L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pulses = int(l.pulses); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
+  L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pts = num(l.pts); L.pulses = int(l.pulses); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
   L.pulses = Math.max(L.pulses, PULSE_SUM[L.pr]);   // rings closed under the amounts before 0.3.1 stay; pulses beyond them count towards the next ones
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, 1000); });

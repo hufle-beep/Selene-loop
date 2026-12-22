@@ -20,7 +20,8 @@ The game saves by itself, in the browser or the app you play in. The two don't s
 - Echoes buy **root memory**, which is kept for good.
 - **Taproot Galleries:** every ring gives a **graft** to place, until the next return.
 - **The Shattered Bark:** mended wounds give **deadwood** for permanent upgrades.
-- From the first Runner on, growths can grow by themselves, and later seedlings can place grafts in your order. You choose what, with a switch for each. Selene also grows while the game is closed.
+- **The Heartwood:** once WARDEN is remembered, pulses give points for its **studies**, which are kept for good.
+- From the first Runner on, growths can grow by themselves, the dearest affordable one first, and later seedlings can place grafts in your order. You choose what, with a switch for each. Selene also grows while the game is closed.
 
 ## Working on it
 

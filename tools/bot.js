@@ -2,22 +2,24 @@
 const path = require('path'), fs = require('fs');
 const JS = process.env.JS || path.join(__dirname, '../js');   // JS=<folder> plays other rules
 const src = ['rules.js', 'story.js'].map(f => fs.readFileSync(path.join(JS, f), 'utf8')).join('\n');
-const R = new Function(src + '\nreturn {GROWTHS,SECTIONS,slowRings:typeof slowRings === "undefined" ? null : slowRings,spendEchoes:typeof spendEchoes === "undefined" ? null : spendEchoes,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,pulseRingMs:typeof pulseRingMs === "undefined" ? null : pulseRingMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
-const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1};
+const opt = ['graftOpen', 'STUDIES', 'studyOpen', 'studyCost', 'studyGain', 'studySort', 'studyFlow', 'studyV', 'choose', 'autoGrow', 'sapMult', 'woundYield'].map(k => `${k}:typeof ${k} === "undefined" ? null : ${k}`).join();   // missing in older rules
+const R = new Function(src + '\nreturn {' + opt + ',GROWTHS,SECTIONS,slowRings:typeof slowRings === "undefined" ? null : slowRings,spendEchoes:typeof spendEchoes === "undefined" ? null : spendEchoes,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,pulseRingMs:typeof pulseRingMs === "undefined" ? null : pulseRingMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
+const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1, listen:1};
 function play(style, o = {}){
   const S = R.newGame(0), at = {}, big = [0], retT = []; let taps = 0, lastRing = 0, lr = 0, sec = 0, t = 0, wounds = null;
   const step = o.step || 1000, every = 3 * 3600e3, maxMs = (o.maxH || 400) * 3600e3;
   const online = () => style === 'open' || ((t / 3600e3 + 8) % 24 >= 8 && (t / 3600e3 + 8) % 24 < 23 && t % every < (o.look || 600e3));
-  while (t < maxMs && !S.done) {
+  while (t < maxMs && !(o.goal ? S.sec >= o.goal : S.done)) {   // goal: a section's number; without one, the Heartwood's door
     if (!online()) { const d = Math.min(60e3, every - t % every); R.advance(S, d); t += d; } else { R.advance(S, step); t += step; }
     if (S.sec !== sec) { sec = S.sec; at[R.SECTIONS[sec].id] = +(t / 3600e3).toFixed(2); big.push(t); }
     if (wounds === null && S.wounds >= R.HULL) { wounds = +(t / 3600e3).toFixed(2); }
     if (R.rings(S) !== lr) { lr = R.rings(S); lastRing = t; }
     if (!online()) continue;
+    if (S.sec >= 3 && S.mem.warden) { if (o.desk) { if (S.desk !== o.desk) { R.choose(S, o.desk); taps++; } } else if (!S.move) { S.move = true; taps++; } }   // desk: every point to one study
     if (R.autoOpen(S)) { if (!S.autoGraft) { S.autoGraft = true; R.GROWTHS.forEach(g => S.auto[g.id] = true); taps += 7; } }
     else for (let i = 5; i >= 0; i--) while (R.grow(S, i, 1)) taps++;
     while (R.graftPts(S) >= 1) {
-      const c = R.GRAFTS.filter(g => S.sec >= (g.sec || 1) && S.life.graft[g.id] < g.max).sort((a, b) => (S.life.graft[a.id] + 1) / GW[a.id] - (S.life.graft[b.id] + 1) / GW[b.id])[0];
+      const c = R.GRAFTS.filter(g => (R.graftOpen ? R.graftOpen(S, g.id) : S.sec >= (g.sec || 1)) && S.life.graft[g.id] < g.max).sort((a, b) => (S.life.graft[a.id] + 1) / GW[a.id] - (S.life.graft[b.id] + 1) / GW[b.id])[0];
       if (!c || !R.graft(S, c.id)) break; taps++;
     }
     if (S.sec >= 2) for (let ok = 1; ok;) { ok = 0; const b = R.BARK.filter(x => S.bark[x.id] < x.max).sort((a, c) => R.barkCost(S, a.id) - R.barkCost(S, c.id))[0]; if (b && R.mendBuy(S, b.id)) { ok = 1; taps++; big.push(t); } }
@@ -25,7 +27,7 @@ function play(style, o = {}){
     if (o.hint ? R.slowRings(S) : R.canReturn(S) && (idle > Math.max(60e3, len * .12) || (style !== 'open' && len > every * .8))) {   // hint: returns only when the game says rings are slow
       R.doReturn(S); taps++; retT.push(t); lr = 0; lastRing = t;
       if (o.button) { if (R.spendEchoes(S).length) { taps++; big.push(t); } }   // the Spend echoes button in place of buying by hand
-      else for (let ok = 1; ok;) { ok = 0; const m = R.MEMORY.filter(x => S.mem[x.id] < x.max && R.memOpen(S, x.id) && S.echoes >= R.memCost(S, x.id)).sort((a, b) => /tier/.test(b.id) - /tier/.test(a.id) || R.memCost(S, a.id) - R.memCost(S, b.id))[0]; if (m) { R.remember(S, m.id); ok = 1; taps++; big.push(t); } }
+      else for (let ok = 1; ok;) { ok = 0; const m = R.MEMORY.filter(x => S.mem[x.id] < x.max && R.memOpen(S, x.id) && S.echoes >= R.memCost(S, x.id)).sort((a, b) => /tier|warden/.test(b.id) - /tier|warden/.test(a.id) || R.memCost(S, a.id) - R.memCost(S, b.id))[0]; if (m) { R.remember(S, m.id); ok = 1; taps++; big.push(t); } }
     }
   }
   let gap = 0; big.slice(1).forEach((x, i) => gap = Math.max(gap, x - big[i]));
