@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.5.0';
+const VERSION = 2, BUILD = '0.6.0';
 const PULSE_MS = 5000, PULSE_MIN = 200;
 const WAKE = 2.2;                       // the first return wakes the Heartwood: every later life beats this much faster
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
@@ -41,7 +41,7 @@ const MEMORY = [
   {id:'tier1', name:'Remember the Boughs', base:15,  g:1, max:1, eff:l => l ? 'Boughs can be grown' : 'Opens Boughs',  txt:'The fourth growth, which makes Taproots.', req:['sap', 2]},
   {id:'tier2', name:'Remember the Burls',  base:120, g:1, max:1, eff:l => l ? 'Burls can be grown' : 'Opens Burls',    txt:'The fifth growth, which makes Boughs.', req:['tier1', 1]},
   {id:'tier3', name:'Remember the Crowns', base:900, g:1, max:1, eff:l => l ? 'Crowns can be grown' : 'Opens Crowns',  txt:'The sixth growth, which makes Burls.', req:['tier2', 1]},
-  {id:'warden', name:'Remember WARDEN',   base:500, g:1,   max:1,  eff:l => l ? 'WARDEN studies, under Ship' : 'Opens WARDEN\u2019s studies', txt:'The way one root takes into WARDEN\u2019s mind.', req:['tier2', 1], sec:3},
+  {id:'warden', name:'Remember WARDEN',   base:500, g:1,   max:1,  eff:l => l ? 'WARDEN studies, on its own page' : 'Opens WARDEN\u2019s studies', txt:'The way one root takes into WARDEN\u2019s mind.', req:['tier2', 1], sec:3},
   {id:'study',  name:'Shared thought',    base:300, g:2.5, max:20, eff:l => `Study points \u00d7${fx(Math.pow(1.4, l))}`, txt:'WARDEN and the line think side by side.', req:['warden', 1], sec:3},
 ];
 const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
