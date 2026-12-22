@@ -5,9 +5,10 @@ Last updated: 2026-12-22 (0.2.0). The order is Claude's proposal; the owner can 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
 - 0.2.0 Roots page like CIFI's installs and mods, web version, Android app, the Bone and Ash structure.
+- The project safety rules (pick B: HI, SV, SC, OW, PF, CR, CH).
 
 ## 1. Solid ground (next)
-- **Safety rules:** the owner's pick from the proposal of 2026-12-22.
+- **The Softer grain text:** it says each sap ring needs ×8 the last (level 0), but the step really grows, from ×8.2 for the second ring to ×12 by the twelfth. Found by a planted fault, not fixed yet.
 - **Play feedback:** what felt slow or dull in the owner's own play. A look every 3 hours came out at 7.4 h, where the options said about a day.
 
 ## 2. Act I, the rest of CIFI's core

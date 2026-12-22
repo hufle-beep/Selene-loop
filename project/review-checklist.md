@@ -1,0 +1,13 @@
+# Cold review checklist
+
+For a reviewer who has not seen the build. Read the diff, this list and `handover.md`; run what you like, change nothing. Give each finding a severity (high, medium, low), the place, and how to see it. Each review adds what it found new here. Stays under 16,000 bytes.
+
+- **Rules:** can anything be bought twice, for less than its price, or go below zero? Does time away still equal time played? Does a return keep and clear what the texts say?
+- **Saves:** does every fixture still load with nothing lost? What does a tampered or half-written save do? Is any id or storage key gone?
+- **Balance:** did the pinned bot times move without a pick? Is there a wait far longer than the ones before it?
+- **Texts:** do numbers on the screen match the rule behind them? Lore wording as in `CLAUDE.md`.
+- **Tests:** would the new tests fail if the change were undone?
+- **Outside world:** any new address, permission or data that leaves the device?
+
+## Found so far
+- 0.2.0 (planted faults): a memory's effect text, the switch to scientific numbers at 1e36 and the rounding of a tampered save had no test; neither had a return at exactly the rings needed.

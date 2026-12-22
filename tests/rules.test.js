@@ -75,3 +75,13 @@ test('story: told once each, in reach of play, and the lore wording holds', () =
   const txt = ['index.html', 'js/rules.js', 'js/story.js', 'js/app.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8')).join('\n'); assert.ok(txt.length > 50000);
   for (const w of [/the Selene\b(?!:)/i, /ship days?/i, /Babylon|White Star/i, /\bclones?\b/i, /salvage/i]) assert.ok(!w.test(txt), String(w));
 });
+test('the sap ring text follows the memory level; names give way to powers at 1e36', () => {
+  for (const l of [0, 5]) { const S = G(S => S.mem.ring = l), step = R.sapReq(S, 1) / R.sapReq(S, 0) / 1.02;   // the rule adds a further, growing 1.02 the text leaves out (roadmap, step 1)
+    assert.ok(Math.abs(parseFloat(R.MEMORY.find(m => m.id === 'ring').eff(l).match(/\u00d7([\d.]+)/)[1]) - step) < 0.06, `level ${l}: ${step}`); }
+  assert.equal(R.fmt(1e35), '100\u00a0Dc'); assert.equal(R.fmt(1e36), '1.00e36');
+});
+test('a return is open at exactly the rings it needs; echoes and deadwood prices round down', () => {
+  const S = G(S => S.life.sr = 2); assert.ok(!R.canReturn(S)); S.life.sr = 3; assert.ok(R.canReturn(S));
+  assert.equal(R.echoGain(S), Math.floor(Math.pow(3, 1.35))); assert.equal(Math.pow(3, 1.35) % 1 > 0, true);
+  for (const b of R.BARK) { S.bark[b.id] = 1; assert.equal(R.barkCost(S, b.id), Math.floor(b.base * b.g)); S.bark[b.id] = 3; assert.equal(R.barkCost(S, b.id), Math.floor(b.base * Math.pow(b.g, 3))); }
+});

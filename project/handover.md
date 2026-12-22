@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.2.0. Next steps: `roadmap.md`. The proposal for the project safety rules is with the owner.
+**Now:** build 0.2.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`, pick B of 2026-12-22). Waiting on the owner: GitHub Pages turned on, and `.github/rulesets/protect-history.json` imported.
 
 ## Where things are
 | Path | What |
@@ -26,7 +26,8 @@
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
 2. `bash tools/check.sh` (about 15 s; `quick` leaves out the browser and is only for use while building).
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. New ids go into `tests/fixtures/ids.txt`.
-4. Push to `main`. GitHub builds the app in a few minutes and moves the fixed download link to it.
+4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
+5. Push to `main`. GitHub builds the app in a few minutes and moves the fixed download link to it.
 
 ## The app
 - Id `io.github.hufle.seleneloop`; neither the id nor the key may change once it is installed anywhere.

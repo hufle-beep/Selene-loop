@@ -17,3 +17,7 @@ test('a tampered save comes back clean', () => {
   const S = R.fromSave(o); assert.equal(S.echoes, 0); assert.equal(S.dead, 0); assert.equal(S.sec, 3); assert.deepEqual(S.plan, ['sapwood']); assert.equal(S.hist[0].n, 0); assert.ok(S.life.graft.beat <= 10); assert.ok(R.graftPts(S) >= 0);
   R.advance(S, 600e3); assert.ok(isFinite(S.life.sap));
 });
+test('broken counts are rounded down, never up', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.returns = 2.7; o.mem.sap = 1.9; const S = R.fromSave(o); assert.equal(S.returns, 2); assert.equal(S.mem.sap, 1); });
+test('every save version there has been has a fixture', () => {
+  const d = path.join(__dirname, 'fixtures'), v = new Set(fs.readdirSync(d).filter(x => x.endsWith('.json')).map(x => JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')).v)); for (let i = 1; i <= JSON.parse(R.toSave(R.newGame(0))).v; i++) assert.ok(v.has(i), 'version ' + i);
+});

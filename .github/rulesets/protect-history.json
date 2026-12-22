@@ -1,0 +1,10 @@
+{
+  "name": "Protect history",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "hufle-beep/Selene-loop",
+  "enforcement": "active",
+  "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH", "refs/heads/fallback/**/*"], "exclude": []}},
+  "rules": [{"type": "deletion"}, {"type": "non_fast_forward"}],
+  "bypass_actors": []
+}

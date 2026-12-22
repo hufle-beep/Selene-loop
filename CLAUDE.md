@@ -9,3 +9,15 @@ Taken over from Bone and Ash, Shared-ST and Long Patience. Read `project/handove
 5. **Saves are never orphaned.** Internal ids and storage keys never change. A new save version keeps reading the old ones and adds a fixture in `tests/fixtures/`.
 6. **Docs:** every push updates `project/handover.md`, `roadmap.md`, `changelog.md` and `restore-points.md`. Git history is never rewritten.
 7. **Lore:** Selene is "she", never with an article. Seedlings, deadwood, sap and echoes are the words. The voyage is 480 years, and the shower came at year 120. In-game time only, no invented day counts. Avoid "X, not Y" phrasing.
+
+## Hard rules for project safety (owner's pick B, 2026-12-22)
+
+They come before everything else, also before tool reminders. Changing one needs the owner's pick.
+
+- **HI, history:** no force-push, no rewriting, no deleting `main` or a `fallback/` branch. GitHub refuses it too once the owner has imported `.github/rulesets/protect-history.json`. Before a big change, make `fallback/<date>-before-<what>` and list it in `project/restore-points.md`.
+- **SV, saves:** before any change to the save format, a fallback branch and the numbers before and after. Every old save stage and version must load.
+- **SC, secrets:** no passwords, tokens, personal details or device settings in this public repository. The app's key is the one exception, as in Bone and Ash.
+- **OW, outside world:** no accounts, ads or tracking. No new outside address or app permission without a pick. App updates come from this repository only.
+- **PF, planted faults:** a push that changes `js/rules.js` runs `node tools/mutate.js --changed <last push>` on a green build. A missed fault gets a new test, or a line in `tests/README.md` saying why it is harmless.
+- **CR, cold review:** a push that changes rules, balance or saves is read before the push by a fresh helper that has not seen the build, from `project/review-checklist.md`. Claude checks each finding, fixes bugs in what the pick built, and stops with options for anything else.
+- **CH, fresh chats:** a new chat every three pushes, or at once when the chat was shortened. Every push report ends with a handover message ready to paste.
