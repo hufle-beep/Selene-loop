@@ -1,10 +1,11 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 1, BUILD = '0.2.0';
+const VERSION = 1, BUILD = '0.3.0';
 const PULSE_MS = 2000, PULSE_MIN = 200;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
-const AUTO_RETURNS = 5;                 // automation opens after this many returns
+const AUTO_RETURNS = 1;                 // automation opens after this many returns
+const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const NEED_BASE = 3, NEED_STEP = 0.95;  // rings needed to return: 3, then 0.95 more after each return
 const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts
 
@@ -31,7 +32,7 @@ const SECTIONS = [
 const MEMORY = [
   {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, eff:l => `All sap \u00d7${fx(Math.pow(2.2, l))}`,            txt:'Every growth draws richer sap.'},
   {id:'pulse', name:'Quicker heartwood', base:4,   g:1.9,  max:20, eff:l => `Pulses \u00d7${fx(Math.pow(1.12, l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
-  {id:'ring',  name:'Softer grain',      base:8,   g:2.1,  max:12, eff:l => `Each sap ring needs \u00d7${fx(8 * Math.pow(0.97, l))} the last`, txt:'Sap rings close sooner.', req:['pulse', 1]},
+  {id:'ring',  name:'Softer grain',      base:8,   g:2.1,  max:12, eff:l => `Step between sap rings \u00d7${fx(Math.pow(0.97, l))}`, txt:'Sap rings close sooner.', req:['pulse', 1]},
   {id:'gain',  name:'Louder echoes',     base:10,  g:2.3,  max:20, eff:l => `Echoes \u00d7${fx(Math.pow(1.35, l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
   {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6,  eff:l => `Start each life with ${fmt(startSap(l))} sap`,      txt:'The next pod is left with something to drink.', req:['sap', 1]},
   {id:'tier1', name:'Remember the Boughs', base:15,  g:1, max:1, eff:l => l ? 'Boughs can be grown' : 'Opens Boughs',  txt:'The fourth growth, which makes Taproots.', req:['sap', 2]},
@@ -79,8 +80,8 @@ const startSap = l => l ? 10 * Math.pow(12, l) : 10;
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), auto:{}, autoGraft:false, plan:[], log:[], told:{}, done:false, hist:[], life:null};
-  GROWTHS.forEach(x => S.auto[x.id] = false);
+    mem:zero(MEMORY), bark:zero(BARK), auto:{}, autoGraft:true, plan:[], log:[], told:{}, done:false, hist:[], life:null};
+  GROWTHS.forEach(x => S.auto[x.id] = true);
   S.life = newLife(S); return S;
 }
 
@@ -92,10 +93,10 @@ const graftPts = S => S.sec < 1 ? 0 : rings(S) - GRAFTS.reduce((a, x) => a + S.l
 const sapMult = S => Math.pow(2.2, S.mem.sap) * Math.pow(1.4, S.bark.resin) * graftV(S, 'sapwood');
 const pulseSpeed = S => Math.pow(1.12, S.mem.pulse) * graftV(S, 'beat');
 const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
-const ownMult = (S, i) => Math.pow(1.1, S.life.b[i]);        // each one you buy yourself makes that growth 10% stronger
+const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
 const growCost = (S, i, k = 0) => GROWTHS[i].base * Math.pow(GROWTHS[i].g, S.life.b[i] + k);
-const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ownMult(S, i) * (i ? graftV(S, 'deep') : sapMult(S));   // per pulse
+const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ringMult(S) * (i ? graftV(S, 'deep') : sapMult(S));   // per pulse
 const sapReq = (S, k) => 50 * Math.pow(8 * Math.pow(0.97, S.mem.ring), k) * Math.pow(1.02, k * k);              // sap made this life
 const pulseReq = k => Math.ceil(22 * Math.pow(1.3, k));                                                        // pulses this life
 const woundPulses = l => Math.max(8, Math.round(WOUND_P * Math.pow(0.88, l)));
@@ -143,11 +144,19 @@ function doReturn(S){
 }
 
 /* ----- time ----- */
+// The next graft in the last seedling's order, which starts over at its end. Full grafts are passed by, so the rest keep even shares.
+function graftNext(S){
+  const n = S.plan.length, c = zero(GRAFTS); let at = 0;
+  const skip = () => { for (let k = 0; k < n; k++, at++) if (c[S.plan[at % n]] < GB[S.plan[at % n]].max) return true; return false; };
+  for (const _ of S.life.order) { if (!skip()) return false; c[S.plan[at++ % n]]++; }   // walk through what is placed already
+  for (let k = 0; k < n; k++) if (graft(S, S.plan[(at + k) % n])) return true;
+  return false;
+}
 function pulse(S){
   const L = S.life;
   if (autoOpen(S)) {
     for (let i = GROWTHS.length - 1; i >= 0; i--) if (S.auto[GROWTHS[i].id]) grow(S, i, 100);
-    if (S.autoGraft) while (graftPts(S) >= 1) { const id = S.plan[L.order.length]; if (!id || !graft(S, id)) break; }
+    if (S.autoGraft) while (graftPts(S) >= 1 && graftNext(S));
   }
   for (let i = GROWTHS.length - 1; i > 0; i--) if (L.n[i]) L.n[i - 1] += makes(S, i);
   const inc = makes(S, 0); L.sap += inc; L.made += inc; S.sapAll += inc;
@@ -182,10 +191,11 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.sec = int(o.sec, 0, 3); S.done = !!o.done; S.autoGraft = !!o.autoGraft;
   pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark);
   GROWTHS.forEach(x => S.auto[x.id] = !!(o.auto || {})[x.id]);
-  const ids = a => Array.isArray(a) ? a.filter(x => GB[x]).slice(0, 500) : [];
+  const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.plan = ids(o.plan);
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
   S.log.forEach(k => S.told[k] = 1);
+  if (!S.told.auto) { GROWTHS.forEach(x => S.auto[x.id] = true); S.autoGraft = true; }   // the switches were never shown yet (before 0.3.0 they came at the 5th return), so nobody chose off
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
   const L = S.life = newLife(S), l = o.life;
   L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pulses = int(l.pulses); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);

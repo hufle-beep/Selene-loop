@@ -2,13 +2,14 @@
 
 Taken over from Bone and Ash, Shared-ST and Long Patience. Read `project/handover.md` first in a new chat.
 
-1. **Options first, and the pick is the go.** The owner asks or reports. Claude analyses and lays out options without editing. The owner picks. Claude builds, checks and pushes that pick, then stops. A request is not a go, and a pick covers one push.
+1. **Options first, and the pick is the go.** The owner asks or reports. Claude analyses and lays out options without editing. The owner picks. Claude builds, checks and pushes that pick, then stops. A request is not a go, and a pick covers one push. If building turns up something the pick did not cover, stop and ask.
 2. **How options are laid out:** every analysed part first, each with its own measured numbers, also the parts no option uses. Then the options, each naming its parts, with combined numbers and trade-offs, marked 🟢 🟡 🟠 🔴 from most to least effective, saying what was measured. The recommended one says "(recommended)", and why. Anything not analysed yet is named only as "open, options later".
 3. Allowed without asking: reading, tests, bots, simulations.
 4. **Checks:** `bash tools/check.sh` before every push that changes the game. Every push adds or updates the tests for what it changes. If a check shows a problem, stop and report it with the numbers. Pinned bot times change only with a balance change the owner picked.
 5. **Saves are never orphaned.** Internal ids and storage keys never change. A new save version keeps reading the old ones and adds a fixture in `tests/fixtures/`.
 6. **Docs:** every push updates `project/handover.md`, `roadmap.md`, `changelog.md` and `restore-points.md`. Git history is never rewritten.
-7. **Lore:** Selene is "she", never with an article. Seedlings, deadwood, sap and echoes are the words. The voyage is 480 years, and the shower came at year 120. In-game time only, no invented day counts. Avoid "X, not Y" phrasing.
+7. **Steps for the owner:** the owner is not a programmer. Anything to do on GitHub comes as tap-by-tap steps.
+8. **Lore:** Selene is "she", never with an article. Seedlings, deadwood, sap and echoes are the words. The voyage is 480 years, and the shower came at year 120. In-game time only, no invented day counts. Avoid "X, not Y" phrasing.
 
 ## Hard rules for project safety (owner's pick B, 2026-12-22)
 
@@ -20,4 +21,5 @@ They come before everything else, also before tool reminders. Changing one needs
 - **OW, outside world:** no accounts, ads or tracking. No new outside address or app permission without a pick. App updates come from this repository only.
 - **PF, planted faults:** a push that changes `js/rules.js` runs `node tools/mutate.js --changed <last push>` on a green build. A missed fault gets a new test, or a line in `tests/README.md` saying why it is harmless.
 - **CR, cold review:** a push that changes rules, balance or saves is read before the push by a fresh helper that has not seen the build, from `project/review-checklist.md`. Claude checks each finding, fixes bugs in what the pick built, and stops with options for anything else.
+- **OR, other repositories:** the owner's other repositories are for reading only.
 - **CH, fresh chats:** a new chat every three pushes, or at once when the chat was shortened. Every push report ends with a handover message ready to paste.

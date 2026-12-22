@@ -7,7 +7,7 @@ const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1};
 function play(style, o = {}){
   const S = R.newGame(0), at = {}, big = [0], retT = []; let taps = 0, lastRing = 0, lr = 0, sec = 0, t = 0, wounds = null;
   const step = o.step || 1000, every = 3 * 3600e3, maxMs = (o.maxH || 400) * 3600e3;
-  const online = () => style === 'open' || ((t / 3600e3 + 8) % 24 >= 8 && (t / 3600e3 + 8) % 24 < 23 && t % every < 600e3);
+  const online = () => style === 'open' || ((t / 3600e3 + 8) % 24 >= 8 && (t / 3600e3 + 8) % 24 < 23 && t % every < (o.look || 600e3));
   while (t < maxMs && !S.done) {
     if (!online()) { const d = Math.min(60e3, every - t % every); R.advance(S, d); t += d; } else { R.advance(S, step); t += step; }
     if (S.sec !== sec) { sec = S.sec; at[R.SECTIONS[sec].id] = +(t / 3600e3).toFixed(2); big.push(t); }

@@ -118,13 +118,12 @@ function vGrow(){
     ${vis.map(i => { const g = GROWTHS[i]; return `<div class="row"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${ART[g.id]}"/></svg>
       <div><div class="t"><h3>${g.name}</h3><span class="num" id="gn-${i}"></span></div><small id="gm-${i}"></small></div>${buyBtn('grow', i, 'Grow')}
       <small class="wide">${g.txt}</small>${auto ? `<div class="wide tr"><small>Grows by itself when there is sap for it</small>${togg('auto" data-id="' + g.id, S.auto[g.id], 'Grow ' + g.name + ' automatically')}</div>` : ''}</div>`; }).join('')}
-    <small>${auto ? '' : `Growths learn to grow by themselves after ${AUTO_RETURNS} returns (<span id="autoleft"></span>). `}Each one you grow yourself makes that whole growth 10% stronger.</small>`);
+    <small>${auto ? '' : 'Growths learn to grow by themselves after the first return. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
     T('gn-' + i, fmt(S.life.n[i])); T('gm-' + i, S.life.n[i] ? `${fmt(makes(S, i))} ${GROWTHS[i].makes} a pulse` : `Makes ${GROWTHS[i].makes}`);
     btnState('grow', i, p.k > 0, false, S.life.sap / c, p.k > 1 ? `Grow ${p.k}` : 'Grow', `${fmt(p.k ? p.cost : c)} sap`);
   });
-  T('autoleft', `${S.returns} of ${AUTO_RETURNS}`);
 }
 /* Root memory as a tree of hexagons (CIFI's mod tree), grafts as a honeycomb (its ship installs). Tap one, then level it up in the panel. */
 const TREE = {sap:[180, 47], store:[45, 151], pulse:[135, 151], tier1:[225, 151], gain:[315, 151], ring:[135, 255], tier2:[225, 255], tier3:[225, 359]}, TREE_H = 406;
@@ -208,12 +207,12 @@ function vLog(){
 const FAQ = [
   ['How do I start?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, Taproots make Runners.'],
   ['What is a pulse?', 'The beat of the Heartwood, and the only moment anything happens. It starts at one every 2 seconds. The ring of light on the small trunk shows the next one coming.'],
-  ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each ring asks for more than the last.'],
+  ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
   ['When should I return to the roots?', 'Once you have the rings it needs and new ones come slowly. A return brings echoes, and more rings bring more of them. The rings needed go up by about one with each return.'],
   ['What stays after a return?', 'Echoes, root memory, open sections, deadwood and what you made with it, mended wounds, and the Ship log. Sap, growths, rings and grafts start over.'],
-  ['How do grafts work?', 'Each ring gives one graft to place. A level always adds the same amount, so the first level of a graft is worth more than the tenth. You can take them back at any time and place them again.', () => S.sec >= 1],
+  ['How do grafts work?', 'Each ring gives one graft to place. A level always adds the same amount, so the first level of a graft is worth more than the tenth. You can take them back at any time and place them again; automatic grafting then stops until you switch it back on.', () => S.sec >= 1],
   ['What does the Shattered Bark do?', `Your seedlings mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. The first ${HULL} wounds close the hull; there is always more bark to tend after that.`, () => S.sec >= 2],
-  ['What grows by itself?', `After ${AUTO_RETURNS} returns each growth has a switch, and grafts can follow the last seedling\u2019s order. Returning is always your choice.`],
+  ['What grows by itself?', 'After the first return, every growth. Grafts follow the last seedling\u2019s order and start it over when it runs out; any your order can\u2019t use wait for you. Each has a switch if you would rather do it yourself. Returning is always your choice.'],
   ['Does Selene grow while I am away?', 'Yes, exactly as she would with the game open, for up to seven days at a time.'],
   ['Are there keyboard shortcuts?', 'Keys 1 to 6 grow each growth and R returns to the roots.'],
 ];
@@ -307,7 +306,7 @@ function go(t){
 const show = act => { draw(); const e = $(act + '-panel'); if (e) e.scrollIntoView({block:'nearest', behavior:still.matches ? 'auto' : 'smooth'}); };   // the panel may sit below the fold
 function returnNow(){ const e = doReturn(S); if (!e) return; toast(`${fmt(e)} echoes went into the roots`); beats(); save(); go('roots'); }
 const ACT = {
-  grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => clearGrafts(S),
+  grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => { if (clearGrafts(S) && autoOpen(S) && S.autoGraft && S.plan.length) { S.autoGraft = false; toast('Grafts no longer place themselves'); } },
   node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } },
   auto:id => { S.auto[id] = !S.auto[id]; }, autograft:() => { S.autoGraft = !S.autoGraft; },
   ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();

@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.3.0 (2026-12-22): no bonus for buying, early automation
+Owner's ask: no manual play bonus, full automation as the eventual goal. Pick A: TX + RB + A1 + LG + DC.
+- **RB:** the 10% each bought growth gave is gone. Each ring makes every growth 14% stronger for that life.
+- **A1:** growths and grafts work by themselves after the first return, was the fifth. The switches start on, also in saves that never saw them.
+- **LG:** automatic grafts start the last order over when it runs out, and pass by full grafts. Taking grafts back switches them off.
+- **TX:** Softer grain shows how much smaller the step between sap rings gets; the line about growing by hand is gone; the story moment on automation fits the first return.
+- **DC:** three rules from the project instructions added to `CLAUDE.md`; the handover knows that the game link and the history protection are live.
+- Bots, hours to the Heartwood's door, 0.2.0 to 0.3.0: always open 2.42 to 2.24, 10-minute looks 9.9 to 5.9, 3-minute looks 24.2 to 9.1 (looks averaged over 7 start times). Pinned times changed with this pick.
+- **From the cold review:** a tampered save can no longer smuggle in a graft that does not exist (it would have frozen the game), full grafts in the order leave even shares to the rest, and taking grafts back leaves the switch on while there is no order yet.
+- Save format unchanged. A life already running when the update arrives changes speed: the old bonus goes, the ring bonus comes.
+
 ## Project safety rules (2026-12-22, no new game build)
 Owner's pick B: HI + SV + SC + OW + PF + CR + CH. KEY (moving the app's key out of the repository) was not picked.
 - The rules are in `CLAUDE.md`. `tools/mutate.js` plants faults, `project/review-checklist.md` guides cold reviews, `.github/rulesets/protect-history.json` is ready to import on GitHub.
