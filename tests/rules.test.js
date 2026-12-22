@@ -1,0 +1,77 @@
+const test = require('node:test'), assert = require('node:assert');
+const {R} = require('../tools/bot.js');
+const G = f => { const S = R.newGame(0); f && f(S); return S; };
+const all = S => JSON.parse(R.toSave(S));
+
+test('ids are unique, and every requirement and unlock exists', () => {
+  for (const l of [R.GROWTHS, R.MEMORY, R.GRAFTS, R.BARK, R.SECTIONS, R.STORY]) assert.equal(new Set(l.map(x => x.id)).size, l.length);
+  const m = new Set(R.MEMORY.map(x => x.id));
+  R.MEMORY.forEach(x => x.req && assert.ok(m.has(x.req[0]), x.id)); R.GROWTHS.forEach(x => x.mem && assert.ok(m.has(x.mem), x.id));
+});
+test('a new game can always start: the first Rootlet is affordable, a second soon', () => {
+  const S = G(); assert.ok(R.grow(S, 0)); assert.equal(S.life.sap, 0); R.advance(S, 30000); assert.ok(R.grow(S, 0));
+});
+test('nothing is made without a growth, and locked growths cannot be bought', () => {
+  const S = G(); R.advance(S, 60000); assert.equal(S.life.made, 0); S.life.sap = 1e200; assert.ok(!R.grow(S, 3)); assert.ok(R.grow(S, 2));
+});
+test('buying many costs the same as buying one at a time and never overspends', () => {
+  const a = G(S => S.life.sap = 5e4), b = G(S => S.life.sap = 5e4); let k = 0;
+  R.grow(a, 0, 100); while (R.grow(b, 0, 1)) k++;
+  assert.equal(a.life.b[0], k); assert.ok(Math.abs(a.life.sap - b.life.sap) < 1e-6); assert.ok(a.life.sap >= 0);
+});
+test('each growth makes the one before it', () => {
+  const S = G(S => { S.life.n[2] = 10; S.life.b[2] = 1; }); R.advance(S, 2000); assert.ok(S.life.n[1] > 0); assert.equal(S.life.n[0] > 0, true);
+});
+test('rings: each needs more than the last, whatever the memory level', () => {
+  for (const lv of [0, 6, 12]) { const S = G(S => S.mem.ring = lv); for (let k = 0; k < 80; k++) assert.ok(R.sapReq(S, k + 1) > R.sapReq(S, k), `level ${lv}, ring ${k}`); }
+  for (let k = 0; k < 40; k++) assert.ok(R.pulseReq(k + 1) > R.pulseReq(k));
+});
+test('returns: refused too early; the needed rings rise 3, 3, 4, 5', () => {
+  const S = G(); assert.equal(R.doReturn(S), 0); assert.equal(S.returns, 0);
+  assert.deepEqual([0, 1, 2, 3].map(n => { S.returns = n; return R.needRings(S); }), [3, 3, 4, 5]);
+});
+test('a return keeps what it says it keeps, and clears the rest', () => {
+  const S = G(S => { S.sec = 2; S.dead = 50; S.wounds = 12; S.mem.sap = 2; S.bark.resin = 1; S.life.sr = 5; S.life.pr = 3; S.life.n[0] = 9; S.life.b[0] = 9; S.life.sap = 1e9; R.graft(S, 'sapwood'); R.graft(S, 'echo'); });
+  const e = R.echoGain(S); assert.equal(R.doReturn(S), e); assert.equal(S.echoes, e);
+  assert.deepEqual([S.sec, S.dead, S.wounds, S.mem.sap, S.bark.resin], [2, 50, 12, 2, 1]);
+  assert.deepEqual([R.rings(S), S.life.n[0], S.life.b[0], S.life.graft.sapwood, S.life.sap], [0, 0, 0, 0, 10]); assert.deepEqual(S.plan, ['sapwood', 'echo']);
+});
+test('more rings never give fewer echoes', () => { const S = G(); let p = -1; for (let i = 0; i < 80; i++) { S.life.sr = i; const e = R.echoGain(S); assert.ok(e >= p); p = e; } });
+test('grafts: one a ring, closed before the galleries open, all taken back', () => {
+  const S = G(S => S.life.sr = 2); assert.ok(!R.graft(S, 'sapwood')); S.sec = 1; assert.ok(!R.graft(S, 'mend'));
+  assert.ok(R.graft(S, 'sapwood') && R.graft(S, 'sapwood') && !R.graft(S, 'sapwood')); assert.equal(R.graftV(S, 'sapwood'), 2);
+  R.clearGrafts(S); assert.equal(R.graftPts(S), 2);
+});
+test('memory and bark: need their price, stop at the top level', () => {
+  const S = G(S => { S.sec = 2; }); assert.ok(!R.remember(S, 'sap')); S.echoes = 1e300; assert.ok(!R.remember(S, 'tier2'));
+  for (const m of R.MEMORY) { let n = 0; while (R.remember(S, m.id) && n < 999) { S.echoes = 1e300; n++; } assert.equal(S.mem[m.id], m.max, m.id); }
+  for (const b of R.BARK) { S.dead = 1e300; while (R.mendBuy(S, b.id)) S.dead = 1e300; assert.equal(S.bark[b.id], b.max, b.id); }
+});
+test('the Heartwood\u2019s door needs both the sap and the mended hull', () => {
+  const S = G(S => { S.sec = 2; S.life.made = 1e29; S.wounds = 70; }); R.pulse(S); assert.equal(S.sec, 2); S.wounds = R.HULL; R.pulse(S); assert.equal(S.sec, 3); assert.ok(S.done);
+});
+test('automation: off before the 5th return, then buys and grafts by itself', () => {
+  const mk = r => G(S => { S.returns = r; S.sec = 1; S.auto.rootlet = true; S.autoGraft = true; S.plan = ['deep', 'sapwood']; S.life.pr = 0; S.life.sr = 2; });
+  const a = mk(4), b = mk(5); R.advance(a, 4000); R.advance(b, 4000);
+  assert.deepEqual([a.life.b[0], a.life.order.length], [0, 0]); assert.equal(b.life.b[0], 1); assert.deepEqual(b.life.order, ['deep', 'sapwood']);
+});
+test('time away equals time played, to the last digit', () => {
+  const mk = () => { const S = require('../tools/bot.js').play('open', {maxH:1.4}).state; S.done = false; S.autoGraft = true; return S; };
+  const a = mk(), b = mk(), c = mk(), T = 3 * 3600e3 + 777; assert.ok(a.returns >= 5, 'automation is running');
+  R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(T - t, 100); R.advance(b, d); t += d; } for (let t = 0, i = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(c, d); t += d; }
+  assert.deepEqual(all(a), all(b)); assert.deepEqual(all(a), all(c));
+});
+test('a week away stays finite and quick', () => {
+  const S = require('../tools/bot.js').play('open').state, t = Date.now(); R.advance(S, R.AWAY_MAX); const ms = Date.now() - t;
+  const bad = JSON.stringify(all(S), (k, v) => typeof v === 'number' && !isFinite(v) ? 'BAD' : v); assert.ok(!bad.includes('BAD') && !bad.includes('null')); assert.ok(ms < 20000, ms + ' ms'); console.log('week away: ' + ms + ' ms, made ' + S.life.made.toExponential(1));
+});
+test('numbers read well', () => {
+  assert.deepEqual([0, 9.96, 12.5, 999.9, 1000, 1e6, 999999, 1.5e15].map(R.fmt).map(x => x.replace('\u00a0', ' ')), ['0', '9.9', '12.5', '999', '1.00 K', '1.00 M', '999 K', '1.50 Qa']);
+  R.setNotation('sci'); assert.equal(R.fmt(1e15), '1.00e15'); R.setNotation('names'); assert.equal(R.fmt(1e40), '1.00e40');
+});
+test('story: told once each, in reach of play, and the lore wording holds', () => {
+  const r = require('../tools/bot.js'), S = r.play('open').state; const told = R.tell(S).map(b => b.id); assert.deepEqual(R.tell(S), []);
+  const miss = R.STORY.map(b => b.id).filter(i => !told.includes(i)); assert.deepEqual(miss, [], 'never told in a full run');
+  const txt = require('fs').readFileSync(process.env.F || require('path').join(__dirname, '../index.html'), 'utf8').replace(/<style id="fonts">[\s\S]*?<\/style>/, '');
+  for (const w of [/the Selene\b(?!:)/i, /ship days?/i, /Babylon|White Star/i, /\bclones?\b/i, /salvage/i]) assert.ok(!w.test(txt), String(w));
+});

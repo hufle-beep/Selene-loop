@@ -1,0 +1,34 @@
+// Test bots: play the real rules. node tools/bot.js [open|check|idle] prints the milestones as JSON.
+const path = require('path'), fs = require('fs');
+const GAME = process.env.F || path.join(__dirname, '../index.html');
+const src = fs.readFileSync(GAME, 'utf8').match(/<script id="logic">([\s\S]*?)<\/script>/)[1];
+const R = new Function(src + '\nreturn {GROWTHS,SECTIONS,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,AUTO_RETURNS,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,makes,growPlan,sapReq,pulseReq,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
+const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1};
+function play(style, o = {}){
+  const S = R.newGame(0), at = {}, big = [0], retT = []; let taps = 0, lastRing = 0, lr = 0, sec = 0, t = 0, wounds = null;
+  const step = o.step || 1000, every = 3 * 3600e3, maxMs = (o.maxH || 400) * 3600e3;
+  const online = () => style === 'open' || ((t / 3600e3 + 8) % 24 >= 8 && (t / 3600e3 + 8) % 24 < 23 && t % every < 600e3);
+  while (t < maxMs && !S.done) {
+    if (!online()) { const d = Math.min(60e3, every - t % every); R.advance(S, d); t += d; } else { R.advance(S, step); t += step; }
+    if (S.sec !== sec) { sec = S.sec; at[R.SECTIONS[sec].id] = +(t / 3600e3).toFixed(2); big.push(t); }
+    if (wounds === null && S.wounds >= R.HULL) { wounds = +(t / 3600e3).toFixed(2); }
+    if (R.rings(S) !== lr) { lr = R.rings(S); lastRing = t; }
+    if (!online()) continue;
+    if (R.autoOpen(S)) { if (!S.autoGraft) { S.autoGraft = true; R.GROWTHS.forEach(g => S.auto[g.id] = true); taps += 7; } }
+    else for (let i = 5; i >= 0; i--) while (R.grow(S, i, 1)) taps++;
+    while (R.graftPts(S) >= 1) {
+      const c = R.GRAFTS.filter(g => S.sec >= (g.sec || 1) && S.life.graft[g.id] < g.max).sort((a, b) => (S.life.graft[a.id] + 1) / GW[a.id] - (S.life.graft[b.id] + 1) / GW[b.id])[0];
+      if (!c || !R.graft(S, c.id)) break; taps++;
+    }
+    if (S.sec >= 2) for (let ok = 1; ok;) { ok = 0; const b = R.BARK.filter(x => S.bark[x.id] < x.max).sort((a, c) => R.barkCost(S, a.id) - R.barkCost(S, c.id))[0]; if (b && R.mendBuy(S, b.id)) { ok = 1; taps++; big.push(t); } }
+    const len = S.life.ms, idle = t - lastRing;
+    if (R.canReturn(S) && (idle > Math.max(60e3, len * .12) || (style !== 'open' && len > every * .8))) {
+      R.doReturn(S); taps++; retT.push(t); lr = 0; lastRing = t;
+      for (let ok = 1; ok;) { ok = 0; const m = R.MEMORY.filter(x => S.mem[x.id] < x.max && R.memOpen(S, x.id) && S.echoes >= R.memCost(S, x.id)).sort((a, b) => /tier/.test(b.id) - /tier/.test(a.id) || R.memCost(S, a.id) - R.memCost(S, b.id))[0]; if (m) { R.remember(S, m.id); ok = 1; taps++; big.push(t); } }
+    }
+  }
+  let gap = 0; big.slice(1).forEach((x, i) => gap = Math.max(gap, x - big[i]));
+  return {style, done:S.done, hours:+(t / 3600e3).toFixed(2), at, returns:S.returns, firstReturnMin:retT[0] && +(retT[0] / 60e3).toFixed(1), autoAtMin:retT[4] && +(retT[4] / 60e3).toFixed(1), longestWaitMin:+(gap / 60e3).toFixed(1), taps, hullAt:wounds, wounds:S.wounds, mem:S.mem, bark:S.bark, state:S};
+}
+module.exports = {R, play};
+if (require.main === module) { const r = play(process.argv[2] || 'open'); delete r.state; console.log(JSON.stringify(r)); }
