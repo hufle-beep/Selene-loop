@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 1, BUILD = '0.3.2';
+const VERSION = 1, BUILD = '0.3.3';
 const PULSE_MS = 2000, PULSE_MIN = 200;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -130,6 +130,10 @@ function remember(S, id){
   if (!MB[id] || !memOpen(S, id) || S.mem[id] >= MB[id].max || S.echoes < memCost(S, id)) return false;
   S.echoes -= memCost(S, id); S.mem[id]++; return true;
 }
+// The dearest memory that can be bought now; the first in the list when prices are equal
+const memNext = S => MEMORY.reduce((a, m) => memOpen(S, m.id) && S.mem[m.id] < m.max && memCost(S, m.id) <= S.echoes && (!a || memCost(S, m.id) > memCost(S, a.id)) ? m : a, null);
+// Spends echoes, dearest first, looking again after each level because prices rise. Returns the ids bought, in order.
+function spendEchoes(S){ const got = []; for (let m; (m = memNext(S)) && remember(S, m.id);) got.push(m.id); return got; }
 function mendBuy(S, id){
   if (!BB[id] || S.sec < 2 || S.bark[id] >= BB[id].max || S.dead < barkCost(S, id)) return false;
   S.dead -= barkCost(S, id); S.bark[id]++; return true;

@@ -14,7 +14,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.3.2 | automation from the first Runner, by choice | full `check.sh` |
+| 0.3.3 | the Spend echoes button | full `check.sh` |
+| 0.3.2 (`f823619`) | automation from the first Runner, by choice | full `check.sh` |
 | 0.3.1 (`01b09e9`) | pulse rings fill from 0 | full `check.sh` |
 | 0.3.0 (`9f5edb6`) | no bonus for buying, early automation | full `check.sh` |
 | 0.2.0 (last commit `ffac81b`) | Roots page A, web version, Android app | full `check.sh` |

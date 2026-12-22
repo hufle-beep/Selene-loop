@@ -158,7 +158,8 @@ function vRoots(){
       <div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
       <div class="prog"><p><span id="ks"></span><span class="num" id="rs"></span></p><div class="bar"><i id="rsf"></i></div><p><span id="kp"></span><span class="num" id="rp"></span></p><div class="bar c"><i id="rpf"></i></div></div>
       <small id="rethint"></small></div>
-    ${S.returns ? `<div class="head"><h2>Root memory</h2><div class="stat"><div class="c"><b id="ech"></b><small>echoes to spend</small></div></div></div>${treeHtml()}` : ''}
+    ${S.returns ? `<div class="head"><h2>Root memory</h2><div class="stat"><div class="c"><b id="ech"></b><small>echoes to spend</small></div></div></div>
+      <div class="tr"><p>Spend what is left<small>Dearest memory first, until nothing more can be bought</small></p><button class="btn" id="spend" data-act="spend" style="white-space:nowrap;flex:none">Spend echoes</button></div>${treeHtml()}` : ''}
     ${S.sec >= 1 ? combHtml() : ''}
     ${S.returns ? `<details><summary>Past seedlings</summary><table><tr><th>Seedling</th><th>Lived</th><th>Rings</th><th>Echoes</th></tr>${S.hist.map(h => `<tr><td>${h.n}</td><td>${dur(h.ms)}</td><td class="num">${h.r}</td><td class="num">${fmt(h.e)}</td></tr>`).join('')}</table></details>` : ''}`);
   const r = rings(S), n = needRings(S), can = canReturn(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), pn = L.pulses - PULSE_SUM[L.pr];
@@ -168,6 +169,7 @@ function vRoots(){
   T('rethint', can ? 'More rings bring more echoes. The next return will need ' + (NEED_BASE + Math.floor(NEED_STEP * (S.returns + 1) + 1e-9)) + '.' : 'A return ends this seedling\u2019s life. Growths, sap and grafts start over; everything learned stays.');
   T('ech', fmt(S.echoes));
   if (S.returns) {
+    const none = !memNext(S); if ($('spend').disabled !== none) $('spend').disabled = none;
     MEMORY.forEach(m => { const l = S.mem[m.id], o = memOpen(S, m.id); hexSet('node', m.id, m.name, shade(o, l >= m.max, S.echoes, memCost(S, m.id)), !o ? 'Locked' : m.max === 1 ? (l ? 'Known' : 'New') : `${l}/${m.max}`); });
     const m = MB[selM], l = S.mem[selM], mx = l >= m.max, c = memCost(S, selM);
     T('mem-now', `Now: ${m.max === 1 && !l ? 'not known' : m.eff(l)}`); T('mem-next', mx ? '' : `Next: ${m.max === 1 ? m.eff(1) : m.eff(l + 1)}`);
@@ -210,6 +212,7 @@ const FAQ = [
   ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
   ['When should I return to the roots?', 'Once you have the rings it needs and new ones come slowly. A return brings echoes, and more rings bring more of them. The rings needed go up by about one with each return.'],
   ['What stays after a return?', 'Echoes, root memory, open sections, deadwood and what you made with it, mended wounds, and the Ship log. Sap, growths, rings and grafts start over.'],
+  ['How do I spend echoes?', 'On root memory, under Roots. Tap a hexagon to choose for yourself, or press Spend echoes: it buys the dearest memory you can afford, again and again, until nothing more can be bought. What is bought stays for good.', () => S.returns > 0],
   ['How do grafts work?', 'Each ring gives one graft to place. A level always adds the same amount, so the first level of a graft is worth more than the tenth. You can take them back at any time and place them again; automatic grafting then stops until you switch it back on.', () => S.sec >= 1],
   ['What does the Shattered Bark do?', `Your seedlings mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. The first ${HULL} wounds close the hull; there is always more bark to tend after that.`, () => S.sec >= 2],
   ['What grows by itself?', 'Every growth, from your first Runner on, if you turn on its switch on the Growths page. Grafts have a switch under Roots: they follow the last seedling\u2019s order and start it over when it runs out; any your order can\u2019t use wait for you. All switches start off, and each game keeps its own. Returning is always your choice.'],
@@ -282,7 +285,7 @@ const still = matchMedia('(prefers-reduced-motion:reduce)');
 const V = {grow:vGrow, roots:vRoots, ship:vShip, log:vLog, more:vMore};
 function dots(){
   const L = S.life;
-  const on = {grow:tab !== 'grow' && !wide.matches && !autoOpen(S) && GROWTHS.some((g, i) => i < 3 && growPlan(S, i, 1).k), roots:canReturn(S) || graftPts(S) > 0 || (S.returns > 0 && MEMORY.some(m => S.mem[m.id] < m.max && memOpen(S, m.id) && S.echoes >= memCost(S, m.id))),
+  const on = {grow:tab !== 'grow' && !wide.matches && !autoOpen(S) && GROWTHS.some((g, i) => i < 3 && growPlan(S, i, 1).k), roots:canReturn(S) || graftPts(S) > 0 || (S.returns > 0 && !!memNext(S)),
     ship:S.sec >= 2 && BARK.some(x => S.bark[x.id] < x.max && S.dead >= barkCost(S, x.id)), log:!!fresh.log};
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('new', !!on[b.dataset.tab] && b.dataset.tab !== tab));
 }
@@ -306,7 +309,7 @@ function go(t){
 const show = act => { draw(); const e = $(act + '-panel'); if (e) e.scrollIntoView({block:'nearest', behavior:still.matches ? 'auto' : 'smooth'}); };   // the panel may sit below the fold
 function returnNow(){ const e = doReturn(S); if (!e) return; toast(`${fmt(e)} echoes went into the roots`); beats(); save(); go('roots'); }
 const ACT = {
-  grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => { if (clearGrafts(S) && autoOpen(S) && S.autoGraft && S.plan.length) { S.autoGraft = false; toast('Grafts no longer place themselves'); } },
+  grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), spend:() => { const got = spendEchoes(S); if (got.length) toast('Remembered: ' + MEMORY.filter(m => got.includes(m.id)).map(m => { const k = got.filter(x => x === m.id).length; return m.name.replace('Remember the ', '') + (k > 1 ? ` \u00d7${k}` : ''); }).join(', ')); }, bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => { if (clearGrafts(S) && autoOpen(S) && S.autoGraft && S.plan.length) { S.autoGraft = false; toast('Grafts no longer place themselves'); } },
   node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } },
   auto:id => { S.auto[id] = !S.auto[id]; }, autograft:() => { S.autoGraft = !S.autoGraft; },
   ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();
