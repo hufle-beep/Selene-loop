@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 1, BUILD = '0.3.3';
+const VERSION = 1, BUILD = '0.3.4';
 const PULSE_MS = 2000, PULSE_MIN = 200;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger

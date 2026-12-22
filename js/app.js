@@ -165,7 +165,7 @@ function vRoots(){
   const r = rings(S), n = needRings(S), can = canReturn(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), pn = L.pulses - PULSE_SUM[L.pr];
   T('ks', `Sap ring ${L.sr + 1}`); T('kp', `Pulse ring ${L.pr + 1}`); T('rf', `${r} of ${n}`); T('lt', dur(L.ms)); T('nxe', fmt(echoGain(S)));
   T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(pn)} of ${fmt(q)} pulses`); X('rpf', pn / q);
-  T('ret', can ? 'Return to the roots' : `Needs ${n} rings`); if ($('ret').disabled === can) $('ret').disabled = !can;
+  T('ret', can ? 'Return to the roots' : `Return in ${n - r} ring${n - r === 1 ? '' : 's'}`); if ($('ret').disabled === can) $('ret').disabled = !can;
   T('rethint', can ? 'More rings bring more echoes. The next return will need ' + (NEED_BASE + Math.floor(NEED_STEP * (S.returns + 1) + 1e-9)) + '.' : 'A return ends this seedling\u2019s life. Growths, sap and grafts start over; everything learned stays.');
   T('ech', fmt(S.echoes));
   if (S.returns) {
