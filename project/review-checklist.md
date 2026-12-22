@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.8.0 (cold review): a switch that only adds and never moves is beaten by taking all back by hand; a rule that only runs on an action misses saves that already meet it; a goal tied to one section number when a game can skip past it.
 - 0.5.0 (cold review): a switch that vanishes when it is turned off; help that names sections still closed; a switch whose look depends on the page being rebuilt, with no test for it.
 - 0.4.1 (cold review): medians that hide new outliers; a check that something is absent, made on a page where it could never show; a floor that stronger bonuses reach sooner.
 - 0.4.0 (cold review): a word on the page that only a rebuild changes; two changes in one push whose numbers were credited to one of them; what an older build does with a newer save.

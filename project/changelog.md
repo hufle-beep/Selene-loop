@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.8.0 (2026-12-22): returns come last, and every section adds to the ones before
+Owner's asks: "switch grafts and roots. follow the Cifi logic more closely"; "push the returns even further back, after the Warden ... available after the crew is awakened ... the number of K-7's able to be used per return"; "with the number of unlocked modules escalating and growing retroactively after each new unlocked section". Pick A.
+- **Roots** are now the points for rings (before: grafts), with the ring progress on the same page. They open with the Galleries, which now open at 300 sap (before: the first return, or 1M). Levels of sap, growths, deadwood and study points multiply (x1.1, 1.03, 1.1, 1.12) instead of adding.
+- **Growths:** Boughs, Burls and Crowns open for good at 11, 26 and 40 points placed. WARDEN comes with the Heartwood. Neither costs echoes any more.
+- **Grafts** are now the returns (before: roots), the last page. They open with the tenth tended K-7. A return needs 60 rings, 0.3 more after each, and brings 10 times the echoes of its rings for every tended K-7. Root memory is called grafted memory.
+- **Upgrades that grow:** the Bark adds 1, the Heartwood 2, the gardens 3, returns 4. New: Cradle root, Sounding boards, Cradle beams, Seedling care. Echo root, Marrow lining, Root recall and the listening roots stay out of sight until returns open.
+- A tended K-7 takes 4,000 pulses at first (was 1,500).
+- **Switches:** Roots with the Bark, always shared out evenly, also when a new root shows up; memory with the Ember Crown.
+- Bots, hours to the Heartwood / gardens / Ember Crown, 0.7.0 to 0.8.0: always open 2.38 / 4.61 / 6.97 to 2.14 / 4.16 / 6.89; 10-minute looks 5.7 / 9.9 / 16.3 to 5.6 / 9.5 / 14.8; 3-minute looks 9.5 / 15.6 / 26.0 to 7.8 / 13.4 / 21.3. Pinned times changed with this pick.
+- Running games, hours still to go to the Ember Crown, 0.7.0 to 0.8.0: Galleries save 5.81 to 4.82, Bark 4.52 to 3.49, Heartwood door 3.52 to 3.62, with studies 3.34 to 2.35, with every switch 3.21 to 3.20, gardens 0.97 to 0.84, a first life 6.86 to 6.64. Pulse length on loading is unchanged in all seven.
+- Save format stays 2: new entries for the four upgrades, and `plan` (the last seedling's order) is gone. A gardens save goes from 3,818 to 3,225 characters, a first life from 1,057 to 1,090. Fallback branch: `fallback/2026-12-22-before-returns-last`.
+
 ## 0.7.0 (2026-12-22): the Canopy Gardens, and pulses that shorten with progress
 Owner's asks: tended seedlings (CIFI's crew); "revise the speedup of the pulses. Make it escalating instead of one big jump at the beginning"; "as the player advances, the shortening does too, in an escalating manner, like every other upgrade". Pick A.
 - **Pulses:** the jump of 2.2 at the first return is gone. Sections speed them up by 1.4, 1.45, 1.5 and 1.55, each remembered growth (Boughs, Burls, Crowns) by 1.4. Quicker heartwood gives 3% a level (was 12%), the Heartbeat graft 3% (was 10%). New: Taut sinews in the Bark (3%) and the study The slow beat (4%). The shortest pulse is 0.1 s (was 0.2 s).

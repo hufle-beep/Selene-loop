@@ -6,9 +6,9 @@
 |---|---|
 | `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording |
 | `saves.test.js` | round trips, old-save fixtures, tampered and foreign files |
-| `pacing.test.js` | a bot that returns only on the slow-ring hint, and four bot runs (`tools/bot.js`: always open, looks of 10 and of 3 minutes, and on to the Ember Crown's door) with pinned times; these change only with a balance change the owner picked |
+| `pacing.test.js` | a bot that returns only on the slow-ring hint, and bot runs to the Ember Crown's door (`tools/bot.js`: always open, looks of 10 and of 3 minutes, Roots by hand) with pinned times; these change only with a balance change the owner picked |
 | `project.test.js` | the offline list, one version everywhere, ids and storage keys, the app's id and key, no secrets or e-mail addresses, outside addresses and app permissions, the history rule, doc sizes |
-| `browser.js` | real taps in Chrome over http: every page at 360, 390 and 1280 px, options, slots, damaged saves, a second tab, the Roots page, the app's side with a stand-in bridge, offline play |
+| `browser.js` | real taps in Chrome over http: every page at 360, 390 and 1280 px, options, slots, damaged saves, a second tab, Roots, returns from the tenth K-7 on, the app's side with a stand-in bridge, offline play |
 
 `fixtures/` holds one save for each stage and each save version, and `ids.txt`, the ids that may never go.
 `node tools/mutate.js` plants faults in the rules and lists those no test caught. Known harmless ones:
@@ -17,10 +17,9 @@
 - in `autoGrow`, one round more than 600, and which of two growths at exactly the same price goes first;
 - points inside a study at exactly its price in a save: the game never writes that;
 - `>` against `>=` at `SLOW_MS`: no level of pulse memory and Heartbeat graft makes a ring take exactly 10 minutes;
-- the last loop in `graftNext` going one step too far: it only tries a graft again that was just refused;
 - the growth loop in `pulse` starting one step too high: that step does not exist, so nothing happens;
 - in `barkNext`, which of two at exactly the same price goes first, and `<=` 2 for the section: the switch only works from section 3 on, where both are the same;
-- where a section is set to 1 when it is under 1, `<=`: it is then set to the 1 it already is;
+- where a section is set to 1 when it is under 1 on loading, `<=`: it is then set to the 1 it already is;
 - in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;
 - `>` against `>=` where a number is cut to 1e300, or where a tenth is shown (0.004): the result is the same.
 

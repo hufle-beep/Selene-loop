@@ -2,31 +2,34 @@
 const path = require('path'), fs = require('fs');
 const JS = process.env.JS || path.join(__dirname, '../js');   // JS=<folder> plays other rules
 const src = ['rules.js', 'story.js'].map(f => fs.readFileSync(path.join(JS, f), 'utf8')).join('\n');
-const opt = ['graftOpen', 'STUDIES', 'studyOpen', 'studyCost', 'studyGain', 'studySort', 'studyFlow', 'studyV', 'choose', 'autoGrow', 'sapMult', 'woundYield', 'autoGraftOpen', 'autoMemOpen', 'autoBarkOpen', 'spendDead', 'POSTS', 'crewV', 'crewAll', 'tendReq', 'crewFlow', 'sendTo', 'shareOut', 'postOpen', 'milestones', 'pulseSpeed', 'barkNext', 'autoSpend'].map(k => `${k}:typeof ${k} === "undefined" ? null : ${k}`).join();   // missing in older rules
-const R = new Function(src + '\nreturn {' + opt + ',GROWTHS,SECTIONS,slowRings:typeof slowRings === "undefined" ? null : slowRings,spendEchoes:typeof spendEchoes === "undefined" ? null : spendEchoes,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,pulseRingMs:typeof pulseRingMs === "undefined" ? null : pulseRingMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
+const opt = ['graftOpen', 'STUDIES', 'studyOpen', 'studyCost', 'studyGain', 'studySort', 'studyFlow', 'studyV', 'choose', 'autoGrow', 'sapMult', 'woundYield', 'autoGraftOpen', 'autoMemOpen', 'autoBarkOpen', 'spendDead', 'POSTS', 'crewV', 'crewAll', 'tendReq', 'crewFlow', 'sendTo', 'shareOut', 'postOpen', 'milestones', 'pulseSpeed', 'barkNext', 'autoSpend', 'retOpen', 'barkOpen', 'graftAll', 'graftAt', 'graftNext', 'shareRoots', 'tendSpeed', 'studyTakes', 'RET_AT'].map(k => `${k}:typeof ${k} === "undefined" ? null : ${k}`).join();   // missing in older rules
+const R = new Function(src + '\nreturn {' + opt + ',GROWTHS,SECTIONS,slowRings:typeof slowRings === "undefined" ? null : slowRings,spendEchoes:typeof spendEchoes === "undefined" ? null : spendEchoes,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,pulseRingMs:typeof pulseRingMs === "undefined" ? null : pulseRingMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
 const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1, listen:1};
 function play(style, o = {}){
-  const S = R.newGame(0), at = {}, big = [0], retT = []; let taps = 0, lastRing = 0, lr = 0, sec = 0, t = 0, wounds = null, lv = 0;
+  const S = o.state || R.newGame(0), at = {}, big = [0], retT = []; let taps = 0, lastRing = 0, lr = 0, sec = S.sec, t = 0, retAt = null, wounds = null, lv = 0;
+  const even = !!R.retOpen, from = o.start == null ? 8 : o.start;   // even: rules since 0.8.0, where returns come last and root points are shared out evenly, as the switch does. start: the clock time a run begins
   const step = o.step || 1000, every = 3 * 3600e3, maxMs = (o.maxH || 400) * 3600e3;
-  const online = () => style === 'open' || ((t / 3600e3 + 8) % 24 >= 8 && (t / 3600e3 + 8) % 24 < 23 && t % every < (o.look || 600e3));
+  const online = () => style === 'open' || ((t / 3600e3 + from) % 24 >= 8 && (t / 3600e3 + from) % 24 < 23 && t % every < (o.look || 600e3));
   while (t < maxMs && !(o.goal ? S.sec >= o.goal : S.done)) {   // goal: a section's number; without one, the Heartwood's door
     if (!online()) { const d = Math.min(60e3, every - t % every); R.advance(S, d); t += d; } else { R.advance(S, step); t += step; }
     if (S.sec !== sec) { sec = S.sec; at[R.SECTIONS[sec].id] = +(t / 3600e3).toFixed(2); big.push(t); }
     { const n = [...Object.values(S.mem), ...Object.values(S.bark)].reduce((a, x) => a + x, 0); if (n !== lv) { lv = n; big.push(t); } }   // bought by itself counts as something new too
     if (wounds === null && S.wounds >= R.HULL) { wounds = +(t / 3600e3).toFixed(2); }
+    if (retAt === null && R.retOpen && R.retOpen(S)) { retAt = t; at.returns = +(t / 3600e3).toFixed(2); }
     if (R.rings(S) !== lr) { lr = R.rings(S); lastRing = t; }
     if (!online()) continue;
-    if (S.sec >= 3 && S.mem.warden) { if (o.desk) { if (S.desk !== o.desk) { R.choose(S, o.desk); taps++; } } else if (!S.move) { S.move = true; taps++; } }   // desk: every point to one study
+    if (S.sec >= 3 && R.studyOpen && R.studyOpen(S)) { if (o.desk) { if (S.desk !== o.desk) { R.choose(S, o.desk); taps++; } } else if (!S.move) { S.move = true; taps++; } }   // desk: every point to one study
     if (S.sec >= 4 && R.shareOut && (o.post ? S.post !== o.post : !S.share)) { if (o.post) R.sendTo(S, o.post); else R.shareOut(S); taps++; }   // post: every seedling to one place
-    if (R.autoOpen(S)) { if (!S.auto.rootlet) { R.GROWTHS.forEach(g => S.auto[g.id] = true); taps += 6; } if (!S.autoGraft && (R.autoGraftOpen || R.autoOpen)(S)) { S.autoGraft = true; taps++; }
+    if (R.autoOpen(S)) { if (!S.auto.rootlet) { R.GROWTHS.forEach(g => S.auto[g.id] = true); taps += 6; } if (!S.autoGraft && !o.byHand && (R.autoGraftOpen || R.autoOpen)(S)) { S.autoGraft = true; taps++; }
       if (R.autoMemOpen && R.autoMemOpen(S) && !S.autoMem && !o.handMem) { S.autoMem = true; R.autoSpend(S); taps++; } if (R.autoBarkOpen && R.autoBarkOpen(S) && !S.autoBark) { S.autoBark = true; R.autoSpend(S); taps++; } }
     else for (let i = 5; i >= 0; i--) while (R.grow(S, i, 1)) taps++;
+    if (o.again != null && o.again !== S.sec * 2 + R.retOpen(S)) { o.again = S.sec * 2 + R.retOpen(S); R.clearGrafts(S); }   // again: takes every point back and places it anew when something opens
     while (R.graftPts(S) >= 1) {
-      const c = R.GRAFTS.filter(g => (R.graftOpen ? R.graftOpen(S, g.id) : S.sec >= (g.sec || 1)) && S.life.graft[g.id] < g.max).sort((a, b) => (S.life.graft[a.id] + 1) / GW[a.id] - (S.life.graft[b.id] + 1) / GW[b.id])[0];
+      const c = R.GRAFTS.filter(g => (R.graftOpen ? R.graftOpen(S, g.id) : S.sec >= (g.sec || 1)) && S.life.graft[g.id] < g.max).sort((a, b) => even && !o.favour ? S.life.graft[a.id] - S.life.graft[b.id] : (S.life.graft[a.id] + 1) / (GW[a.id] || 1) - (S.life.graft[b.id] + 1) / (GW[b.id] || 1))[0];
       if (!c || !R.graft(S, c.id)) break; taps++;
     }
-    if (S.sec >= 2) for (let ok = 1; ok;) { ok = 0; const b = R.BARK.filter(x => S.bark[x.id] < x.max).sort((a, c) => R.barkCost(S, a.id) - R.barkCost(S, c.id))[0]; if (b && R.mendBuy(S, b.id)) { ok = 1; taps++; big.push(t); } }
-    const len = S.life.ms, idle = t - lastRing;
+    if (S.sec >= 2) for (let ok = 1; ok;) { ok = 0; const b = R.BARK.filter(x => S.bark[x.id] < x.max && (!R.barkOpen || R.barkOpen(S, x.id))).sort((a, c) => R.barkCost(S, a.id) - R.barkCost(S, c.id))[0]; if (b && R.mendBuy(S, b.id)) { ok = 1; taps++; big.push(t); } }
+    const len = even && !retT.length ? t - (retAt || 0) : S.life.ms, idle = t - lastRing;
     if (o.hint ? R.slowRings(S) : R.canReturn(S) && (idle > Math.max(60e3, len * .12) || (style !== 'open' && len > every * .8))) {   // hint: returns only when the game says rings are slow
       R.doReturn(S); taps++; retT.push(t); lr = 0; lastRing = t;
       if (o.button) { if (R.spendEchoes(S).length) { taps++; big.push(t); } }   // the Spend echoes button in place of buying by hand

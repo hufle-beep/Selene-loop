@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-22 (0.7.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-22 (0.8.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -17,25 +17,26 @@ Last updated: 2026-12-22 (0.7.0). The order is Claude's proposal; the owner can 
 - 0.5.0 automation per section: each one opens the switches of the one before it, root memory and deadwood included.
 - 0.6.0 the menu redesign: a page for each upgrade section, whole-card growth buttons, closed things out of sight.
 - 0.7.0 the Canopy Gardens with tended seedlings, pulses that shorten with every step forward, the door to the Ember Crown.
+- 0.8.0 returns come last, after WARDEN and the crew; Roots and Grafts change places; each section adds an upgrade to every menu before it.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
-## Next (owner, 2026-12-22), options first
-Grafts and roots change places, closer to CIFI: Roots become what grafts are now, whole resets become the third unlock under the name Grafts, growth unlocks stay with Roots. Rebalanced so that the game takes as long as in 0.7.0. The owner's words are in the project thread; ids stay.
+**Standing rule (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, more with every step.
 
 ## 1. More automation
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
-- **A better buying order for automatic root memory:** choosing by hand is still faster (`handover.md`).
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.7.0.
+- **Play feedback** on 0.8.0.
 
 ## 2. Act I, the rest of CIFI's core
 - **The end of Act I**, the kindling.
 
 ## 3. Depth
-- **A larger memory tree:** 10 memories now, CIFI has about 217 loop mods. Changes the balance.
-- **The Ember Crown:** what it does. Its door is at 1e75 sap.
+- **Finer prices for grafted memory:** the first return buys many levels at once.
+- **The wait before the Bark:** up to 43 minutes without anything new, always open.
+- **A larger memory tree:** 6 memories for sale now, CIFI has about 217 loop mods. Changes the balance.
+- **The Ember Crown:** what it does, and the five upgrades it adds to the menus before it. Its door is at 1e75 sap and opens the memory switch.
 - **More pulses per pulse** as a later unlock (owner's idea, 2026-12-22). It fits once pulses reach 0.1 s, partway through the gardens, where pulse upgrades stop doing anything.
 - **Milestones or feats** that give small lasting bonuses.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
