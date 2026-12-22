@@ -56,5 +56,11 @@ const STORY = [
   {id:'r15', t:'A question of number', when:S => S.returns >= 8,
     x:'You ask WARDEN how many seedlings there have been. It gives you the figure without delay. Then, unasked, it reads you the list. Every entry says K-7.'},
   {id:'ember', pop:1, t:'The Ember Crown', when:S => S.sec >= 5,
-    x:'The last stair ends under the open dark, and there she is: the Hearth Tree, black and enormous, without a leaf. Deep in the trunk one coal is still awake. The door to it is cold, and nothing you carry will open it yet.<br><br><b>This is as far as this build goes.</b> The Ember Crown comes later. You can keep growing; your save will carry on from here.'},
+    x:'The last stair ends under the open dark, and there she is: the Hearth Tree, black and enormous, without a leaf. Deep in the trunk one coal is still awake. You kneel and breathe on it. After a while, it breathes back.<br><br>The fire grows with every pulse, and each step it climbs makes <b>every pulse count once more</b>. Watch it under <b>Ember</b>. The older pages each have something new to feed it.<br><br>The wood has learned what to do with echoes, too: from your first return on, a switch under <b>Grafts</b> lets them <b>spend themselves</b>.'},
+  {id:'fire1', t:'The first branch', when:S => S.fire >= 1,
+    x:'One branch glows from the inside, low down, and goes on glowing. The next beat of the Heartwood comes twice, close together, like a step and its echo.'},
+  {id:'fire5', t:'Five parts in ten', when:S => S.fire >= 5,
+    x:'\u201cHearthfire at five parts in ten,\u201d says WARDEN. \u201cHull intact.\u201d Then, after a pause: \u201cA different report had been prepared for this moment.\u201d You ask what it said. WARDEN deletes it.'},
+  {id:'lit', pop:1, t:'The Hearth Tree is lit', when:S => fireLit(S),
+    x:'The tenth branch takes. Light climbs the last of the black wood and stands there, gold against the dark, and nothing in Selene tears. Down in the stasis groves the slow lights turn a shade warmer. For one whole beat WARDEN says nothing at all.<br><br><b>This is as far as this build goes.</b> What the fire is for comes later. You can keep growing; your save will carry on from here.'},
 ];

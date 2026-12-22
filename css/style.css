@@ -93,9 +93,11 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:right
 dialog{width:min(92vw,480px);max-height:86vh;overflow:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:10px;padding:20px}dialog::backdrop{background:#0d0904c9}
 dialog h2{color:var(--amber);margin-bottom:10px}dialog p{margin-bottom:12px}dialog .btns{margin-top:16px}dialog .btns .btn{flex:1}
 #toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--fg);color:#1a140c;padding:9px 16px;border-radius:6px;font-weight:500;width:max-content;max-width:90vw;pointer-events:none}
+/* the Hearth Tree */
+.hearth{width:min(100%,300px);margin:0 auto;display:block;fill:none;stroke:var(--line2);stroke-width:4;stroke-linecap:round}.hearth circle{fill:var(--panel2);stroke-width:2}.hearth .on{fill:var(--amber);stroke:#ffd79a;filter:drop-shadow(0 0 5px #f0a03c)}.panel #fk{text-align:center;font-weight:500}
 /* the menu's icons, Log and More at the top, and growths as whole-card buttons */
 nav svg,.tools svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 1px}
-nav button{font-size:.92rem;min-height:58px;padding:5px 0}nav button.new::after{margin-left:12px;top:5px;left:50%}
+nav button{font-size:min(.92rem,4.2vw);min-height:58px;padding:5px 0}nav button.new::after{margin-left:12px;top:5px;left:50%}
 header .wrap{grid-template-columns:auto 1fr auto}.tools{display:grid;gap:0;align-self:start}.tools button{width:44px;height:44px;color:var(--dim);position:relative}.tools svg{margin:0 auto}.tools [aria-current=page]{color:var(--amber)}.tools .new::after{content:'';position:absolute;top:8px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--cyan)}
 .gr{display:grid;background:var(--panel);border-radius:8px;overflow:hidden}
 .gr .buy{width:100%;min-height:72px;display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;align-items:center;text-align:left;padding:10px 12px;border-radius:8px}
