@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first.
 
+## 0.4.0 (2026-12-22): WARDEN's studies, and a new order for automatic growths
+Owner's asks: CIFI's research with points per pulse, one toggle that stays, a gate, points cleared by a return, a new graft and memory, prices weighted by what a study is worth, a sorting toggle; "A go"; "the growth autobuy should also follow the most expensive affordable logic".
+- **The gate:** the root memory "Remember WARDEN" (500 echoes, needs Burls), shown once the Heartwood is open.
+- **Points:** a bar fills every 30 pulses; 1 point, 10% more for each ring. More through the root memory "Shared thought" (x1.4 a level) and the Listening graft (+25% a level), which takes the last sealed place in the honeycomb.
+- **Studies** (under Ship, 10 levels each, kept for good): Sap flow x10 all sap, Growth forms x1.3, Root recall x1.5 echoes, Deadwood grain x1.6. First levels 2,000, 1,400, 1,100 and 500 points, then x2.2 a level. The prices follow the hours a study saved the test players: 100, 70, 55 and 25% of Sap flow.
+- One study is switched on and stays on after a level. Points wait when it is full or none is chosen. A return clears waiting points only.
+- Two switches, both off at the start: "Cheapest first" sorts the list, "Move on by itself" sends the points to the cheapest study after each level.
+- **Growths that grow by themselves** now take the dearest one there is sap for, looking again after each. Before, the highest growth went first.
+- **Next goal:** the Canopy Gardens' door at 1e45 sap in one life. It stays shut until the gardens are built.
+- Bots, hours to the Heartwood's door, before and after the new order: always open 2.20 to 2.19, 10-minute looks 4.53 to 4.55, 3-minute looks 7.08 both. Pinned times changed with this pick. Hours to 1e45 sap in 0.3.5, with the new order alone, and with the studies too: usual bot 9.21, 6.57, 4.56; middle of 25 habits 9.21, 8.53, 5.07; 10-minute looks 13.5, 13.4, 12.9; 3-minute looks 19.1, 19.1, 17.8.
+- **Save format 2.** Version 1 saves load with nothing lost and start with empty studies. Fallback branch: `fallback/2026-12-22-before-studies`.
+
 ## 0.3.5 (2026-12-22): a hint when pulse rings get slow
 Owner's ask: go on with the next steps, first the test bots that took about 28 h. Pick A.
 - **Why they stalled:** such a bot returns once no ring has closed for a fifth of the life. Each pulse ring takes 25% more pulses than the last, so the next one always closes just before that. Its first return came too early to afford Boughs, and it never returned again. A player who waits for rings to stop would do the same. It is no dead end: a return at any point leads to the door.

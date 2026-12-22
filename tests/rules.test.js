@@ -100,7 +100,7 @@ test('each growth buys the ones before it, and never itself or a later one; from
   const S = G(S => { S.life.sap = 5000; }); R.pulse(S); assert.deepEqual(S.life.b, [0, 0, 0, 0, 0, 0]); assert.ok(R.grow(S, 0) && R.grow(S, 1)); S.life.sap = 5000; R.pulse(S); assert.ok(S.life.b[0] > 5 && S.life.b[1] === 1 && S.life.b[2] === 0, S.life.b.join());
   S.life.sap = 1000; assert.ok(R.grow(S, 2)); S.life.sap = 5000; R.pulse(S); assert.ok(S.life.b[1] > 1 && S.life.b[2] === 1); assert.ok(S.life.sap >= 0);   // it pays the same price as by hand
 });
-test('the first prices: Rootlets 10, Runners 100, Taproots 1,000', () => assert.deepEqual([0, 1, 2].map(i => R.growCost(G(), i)), [10, 100, 1000]));
+test('the first prices: Rootlets 10, Runners 100, Taproots 500', () => assert.deepEqual([0, 1, 2].map(i => R.growCost(G(), i)), [10, 100, 500]));
 test('5,000 sap open the Taproot Galleries, 1e13 the Bark', () => {
   const T = G(S => S.life.made = 4999); R.pulse(T); assert.equal(T.sec, 0); T.life.made = 5000; R.pulse(T); assert.deepEqual([T.sec, T.returns], [1, 0]); T.life.made = 0.99e13; R.pulse(T); assert.equal(T.sec, 1); T.life.made = 1e13; R.pulse(T); assert.equal(T.sec, 2);
 });
@@ -181,9 +181,9 @@ test('the slow-ring hint comes with the first pulse ring over 10 minutes, and on
   S.life.sr = 59 - k; assert.ok(!R.canReturn(S) && !R.slowRings(S)); S.life.sr = 60 - k; assert.ok(R.slowRings(S)); S.crew.beds = 9; assert.ok(!R.slowRings(S));
 });
 test('growths that grow by themselves: the dearest affordable first, looked at again after each', () => {
-  const at = sap => { const S = G(S => { S.sec = 1; S.life.b = [10, 3, 0, 0, 0, 0]; S.life.sap = sap; }); R.autoGrow(S); return S; };   // a Rootlet costs 1,100, a Runner 800, a Taproot 1,000
-  const S = at(1900); assert.deepEqual([0, 1, 2].map(i => Math.round(R.growCost(G(S => S.life.b = [10, 3, 0, 0, 0, 0]), i))), [1100, 800, 1000]); assert.deepEqual(S.life.b, [11, 4, 0, 0, 0, 0]); assert.ok(S.life.sap >= 0 && S.life.sap < 1);
-  assert.deepEqual(at(1099).life.b, [10, 3, 1, 0, 0, 0]); assert.deepEqual(at(900).life.b, [10, 4, 0, 0, 0, 0]);   // the higher growth has no special place
+  const at = sap => { const S = G(S => { S.sec = 1; S.life.b = [10, 3, 0, 0, 0, 0]; S.life.sap = sap; }); R.autoGrow(S); return S; };   // a Rootlet costs 1,100, a Runner 800, a Taproot 500
+  const S = at(1900); assert.deepEqual([0, 1, 2].map(i => Math.round(R.growCost(G(S => S.life.b = [10, 3, 0, 0, 0, 0]), i))), [1100, 800, 500]); assert.deepEqual(S.life.b, [11, 4, 0, 0, 0, 0]); assert.ok(S.life.sap >= 0 && S.life.sap < 1);
+  assert.deepEqual(at(1099).life.b, [10, 4, 0, 0, 0, 0]); assert.deepEqual(at(799).life.b, [10, 3, 1, 0, 0, 0]);   // the higher growth has no special place
   assert.equal(at(1e12).life.b[3], 0);   // Boughs are not open
 });
 const W = f => G(S => { S.sec = 3; f && f(S); });   // WARDEN listens
@@ -306,4 +306,13 @@ test('the five upgrades of the Crown make the fire grow by what they say, and no
 test('a return leaves the fire burning', () => { const S = C(S => { ten(S); S.sec = 5; S.life.sr = 90; S.fire = 3; S.burn = 1234; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.fire, S.burn], [3, 1234]); });
 test('the fire: time away gives exactly what time played gives, over several steps', () => {
   const mk = () => C(S => { ten(S); S.sec = 5; S.returns = 5; S.share = S.move = S.autoBark = S.autoGraft = true; S.life.sr = 60; S.life.n[0] = 50; S.study.hearth = 5; S.bark.kiln = 9; S.burn = 3e5; for (const i in S.mem) S.mem[i] = 6; }), a = mk(), b = mk(), T = 3 * 3600e3; R.advance(a, T); for (let i = 0, t = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(b, d); t += d; } assert.deepEqual(all(a), all(b)); assert.ok(a.fire >= 3 && a.fire < 10, a.fire);
+});
+test('110 pulses in one life open the Galleries too, so whoever plants one Rootlet and leaves waits 9 minutes; no later section opens that way', () => {
+  const S = G(); assert.ok(R.grow(S, 0)); R.advance(S, 109 * 5000); assert.deepEqual([S.sec, S.life.pulses], [0, 109]); R.advance(S, 5000); assert.equal(S.sec, 1); assert.ok(S.life.made < 5000);
+  S.life.pulses = 1e6; S.life.made = 0; S.life.sap = 0; S.life.n = [0, 0, 0, 0, 0, 0]; R.pulse(S); assert.equal(S.sec, 1);
+});
+test('once the tree is lit, Roots that place themselves leave the Ember root out and take its points back; by hand it still takes them', () => {
+  const S = C(S => { S.life.sr = 5; S.life.pr = 35; S.life.pulses = R.PULSE_SUM[35]; S.autoGraft = true; S.fire = 9; }); R.pulse(S); assert.ok(S.life.graft.coal >= 5); const n = S.life.order.length;
+  S.fire = 10; S.life.sap = 0; R.pulse(S); assert.equal(S.life.graft.coal, 0); assert.equal(S.life.order.length, n); const o = S.life.order; R.pulse(S); assert.equal(S.life.order, o);
+  S.autoGraft = false; S.life.sr = 60; assert.ok(R.graft(S, 'coal')); assert.equal(S.life.graft.coal, 1);
 });

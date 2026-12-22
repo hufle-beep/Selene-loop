@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.10.0';
+const VERSION = 2, BUILD = '0.11.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -16,21 +16,21 @@ const HULL = 80;                        // meteor wounds to mend before the ward
 const GROWTHS = [
   {id:'rootlet', name:'Rootlets', makes:'sap',      base:10,   g:1.6, rate:2,     txt:'Fine roots that draw sap up from the old wood.'},
   {id:'runner',  name:'Runners',  makes:'Rootlets', base:100,  g:2.0, rate:0.04,  txt:'Long roots that creep along the deck and put out Rootlets.'},
-  {id:'taproot', name:'Taproots', makes:'Runners',  base:1e3,  g:2.5, rate:0.02,  txt:'Thick roots that send Runners into the next gallery.'},
+  {id:'taproot', name:'Taproots', makes:'Runners',  base:500,  g:2.5, rate:0.02,  txt:'Thick roots that send Runners into the next gallery.'},
   {id:'bough',   name:'Boughs',   makes:'Taproots', base:5e7,  g:3.0, rate:0.012, txt:'Living beams. Each one drops Taproots of its own.', mem:'tier1', roots:11, quick:1.4},
   {id:'burl',    name:'Burls',    makes:'Boughs',   base:1e13, g:3.5, rate:0.008, txt:'Knots of stored growth that burst into Boughs.', mem:'tier2', roots:26, quick:1.4},
   {id:'crown',   name:'Crowns',   makes:'Burls',    base:1e19, g:4.0, rate:0.006, txt:'Whole crowns of leaf, heavy with Burls.', mem:'tier3', roots:40, quick:1.4},
 ];
 const GI = {}; GROWTHS.forEach((x, i) => GI[x.id] = i);
 
-// Sections of Selene. at: sap made in one life that opens it.
+// Sections of Selene. at: sap made in one life that opens it. pulses: so many pulses in one life open it as well, for whoever plants little and leaves.
 // quick: every section and every remembered growth makes pulses this many times as fast, for good.
 // The Galleries let every growth buy itself; each later section opens a switch for the one before it: see the Open functions below.
 // And each adds one upgrade to every menu before it, so every step brings more than the last (owner, 2026-12-22): the Bark 1, the Heartwood 2,
 // the gardens 3, returns 4, the Ember Crown 5. On an upgrade, sec is the section that brings it, ret:true means returns do.
 const SECTIONS = [
   {id:'vaults',    name:'Seedling Vaults',    sub:'Root deck \u00b7 seedling stock',         at:0},
-  {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:5e3,  quick:1.4},
+  {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:5e3,  quick:1.4, pulses:110},
   {id:'bark',      name:'The Shattered Bark', sub:'Hull \u00b7 the meteor wounds',           at:1e13, quick:1.45},
   {id:'heartwood', name:'The Heartwood',      sub:'Navigation and WARDEN\u2019s mind',       at:1e28, quick:1.5, hull:true},
   {id:'gardens',   name:'The Canopy Gardens', sub:'Food, water and light',                at:1e45, quick:1.55},
@@ -259,12 +259,13 @@ function autoGrow(S){
   }
 }
 // Roots that place themselves share evenly: the lowest level next, the first in the list when equal.
-const graftNext = S => GRAFTS.reduce((a, x) => graftOpen(S, x.id) && S.life.graft[x.id] < x.max && (!a || S.life.graft[x.id] < S.life.graft[a.id]) ? x : a, null);
+const graftAuto = (S, id) => graftOpen(S, id) && !(id === 'coal' && fireLit(S));   // the Ember root does nothing once the tree is lit
+const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || S.life.graft[x.id] < S.life.graft[a.id]) ? x : a, null);
 // When a root lies more than one level above the lowest (a new section brought one, or they were placed by hand), all points are shared out again,
 // so taking them back and placing them again by hand gains nothing.
 function shareRoots(S){
   let low = Infinity, top = 0, stray = false;   // one round over the list: this runs on every pulse
-  for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (l > top) top = l; if (!graftOpen(S, y.id)) { if (l) stray = true; } else if (l < y.max && l < low) low = l; }
+  for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (l > top) top = l; if (!graftAuto(S, y.id)) { if (l) stray = true; } else if (l < y.max && l < low) low = l; }
   if (low === Infinity) return;
   if (top > low + 1 || stray) clearGrafts(S);
   for (let x; graftPts(S) >= 1 && (x = graftNext(S));) graft(S, x.id);
@@ -292,7 +293,7 @@ function pulse(S){
   if (S.sec >= 4 && crewAll(S) < TEND_MAX) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; crewFlow(S); } }
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { S.sp = over(S.sp, STUDY_P, K); L.pts += studyGain(S); } studyFlow(S); }   // K stays far under STUDY_P: one filling a pulse at most
   const was = S.sec;
-  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if (L.made < n.at || (n.hull && !hullOk(S))) break; S.sec++; }
+  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S))) break; S.sec++; }
   if (S.sec >= 5 && !fireLit(S)) {
     S.burn += K * fireGain(S);
     while (!fireLit(S) && S.burn >= fireReq(S)) { S.burn -= fireReq(S); S.fire++; }

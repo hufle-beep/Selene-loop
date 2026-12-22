@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.10.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.11.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -46,7 +46,7 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.10.0
+## Bot numbers, builds 0.10.0 and 0.11.0
 Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.75 h instead of 6.88. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
 
 | | Always open | 10-minute looks | 3-minute looks |
@@ -73,6 +73,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 ## Roots
 - One point for each ring this life (`graftPts`). `mul` levels multiply, `per` levels (Heartbeat, Echo) add. A return clears them.
 - `growthsOpen` (at each placing, and on loading): once 11, 26 or 40 points are placed in one life, Boughs, Burls or Crowns open for good (`mem.tier1` to `tier3`, as in older saves). Taking points back closes nothing.
+- `graftAuto` is what the switch may place: every open root, without the Ember root once the tree is lit.
 - The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. Without that, taking them back by hand at each opening was 0.3 h faster (cold review). The old order of the last seedling (`plan`) is gone; a save no longer carries it.
 
 ## Returns (the Grafts page)
@@ -88,7 +89,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
 - `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest. `S.crew` holds how many work at each of `POSTS`; nothing takes one away, a return neither.
-- A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place). Every seedling at one post takes 1 to 3.5 h longer, always open (measured on an earlier pulse setting).
+- A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place). Always open on 0.10.0, hours to the Crown: shared 6.9, all at the sap lines 6.4, all at the root beds 6.6, the others 9 and more. To the lit tree sharing is fastest: 9.6, against 10.5 and 10.7; sap lines up to the Crown and shared after it 9.9.
 
 ## The Ember Crown
 - `S.fire` holds the steps (0 to `FIRE_MAX`), `S.burn` the heat towards the next, `fireReq` its price, `fireGain` the heat each time a pulse counts: the product of `coal`, `kiln`, `hearth`, `warm` and `fireK7` (every tended K-7, waiting ones too). A return keeps the fire.
@@ -109,7 +110,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## Automation
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner's pick, 2026-12-22). `S.auto` is read by nothing; it stays in the save, all on, for older builds.
-- The first prices (10, 100, 1,000) and the Galleries' door (5,000) belong together: with the door before the first Runner the chain would never show. The Taproot comes only 14 to 24 s before the door, so its half is hardly seen. Scripts: the project's shared folder, `growth-chain/`.
+- The first prices (10, 100, 500) and the Galleries' door (5,000 sap or 110 pulses in one life) belong together: with the door before the first Runner the chain would never show. The pulses are for whoever plants little and leaves; `pulses` on a section is that second way. Scripts: the project's shared folder, `growth-chain/`.
 - Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), then switches come with the Bark for Roots (`autoGraftOpen`), the Heartwood for deadwood (`autoBarkOpen`), the Ember Crown for grafted memory (`autoMemOpen`). WARDEN's move-on switch comes with WARDEN, as before.
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 - Kept from older builds: a first life whose log has the `auto` moment has all growths buying themselves; Roots or memory that already ran by themselves go on doing so before their section. Once switched off, that switch comes back with its section, and the memory one says so.

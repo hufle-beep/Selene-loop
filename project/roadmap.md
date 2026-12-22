@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-22 (0.10.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-22 (0.11.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -20,6 +20,7 @@ Last updated: 2026-12-22 (0.10.0). The order is Claude's proposal; the owner can
 - 0.8.0 returns come last, after WARDEN and the crew; Roots and Grafts change places; each section adds an upgrade to every menu before it.
 - 0.9.0 the Ember Crown: a fire in ten steps that makes every pulse count more often, with its five upgrades.
 - 0.10.0 growths buy the ones before them, and all of them once the Galleries are open.
+- 0.11.0 a smoother start: Roots after 9 minutes at the latest; automatic Roots skip the Ember root on the lit tree.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -28,11 +29,11 @@ Last updated: 2026-12-22 (0.10.0). The order is Claude's proposal; the owner can
 ## 1. More automation
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
-- **Automation keeps feeding the lit tree:** after the tenth step the Ember root still gets its even share of points (11 of 91 in one game). Leaving it out by hand made 3.3 times the sap in a life over 2 hours (cold review of 0.9.0). No pick yet.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.10.0.
-- **The first minutes of the chain** (cold review of 0.10.0): Taproots buying Runners is hardly seen before the Galleries open, and someone who plants one Rootlet and leaves waits 50 min for the Galleries (8 before). No pick yet.
-- **K-7s placed by hand:** sending every one to the sap lines reaches the Crown in 6.4 h, sharing out in 6.9 h (measured on 0.8.0). It goes against the rule that playing by hand earns nothing. No pick yet.
+- **Play feedback** on 0.11.0.
+
+- **A use for deadwood once the Bark is full** (owner, 2026-12-23). The level limits stay as they are.
+- **A new look for the Bark page** (owner, 2026-12-23), themed, and smoother, more ornate art for the game: organic, biomechanical, magical wood.
 
 ## 2. Act I, the rest of CIFI's core
 - **The end of Act I**, the kindling: what happens once the Hearth Tree's ten steps are lit. The game waits there now.
