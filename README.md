@@ -8,7 +8,10 @@ You are K-7, a seedling grown for a single task. Year 120 of 480: a meteor showe
 
 ## Play
 
-Open `index.html` in any browser, on a phone or a PC. It is one file and works offline. The game saves by itself in that browser; **More → Copy this save** moves a save or keeps it safe.
+- **In the browser:** https://hufle-beep.github.io/Selene-loop/ (on a phone or a PC; after the first visit it also works offline).
+- **Android app:** [SeleneLoop.apk](https://github.com/hufle-beep/Selene-loop/releases/download/android-latest/SeleneLoop.apk). Open the file on the phone to install it. The app finds its own updates under **More**.
+
+The game saves by itself, in the browser or the app you play in. The two don't share saves; **More → Copy this save** moves one or keeps it safe.
 
 ## How it works
 
@@ -21,4 +24,4 @@ Open `index.html` in any browser, on a phone or a PC. It is one file and works o
 
 ## Working on it
 
-`CLAUDE.md` holds the rules, `project/handover.md` how it is built and where it stands. `bash tools/check.sh` runs every check.
+`CLAUDE.md` holds the rules, `project/handover.md` how it is built and where it stands, `project/roadmap.md` what comes next. `bash tools/check.sh` runs every check.

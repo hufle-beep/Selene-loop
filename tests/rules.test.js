@@ -72,6 +72,6 @@ test('numbers read well', () => {
 test('story: told once each, in reach of play, and the lore wording holds', () => {
   const r = require('../tools/bot.js'), S = r.play('open').state; const told = R.tell(S).map(b => b.id); assert.deepEqual(R.tell(S), []);
   const miss = R.STORY.map(b => b.id).filter(i => !told.includes(i)); assert.deepEqual(miss, [], 'never told in a full run');
-  const txt = require('fs').readFileSync(process.env.F || require('path').join(__dirname, '../index.html'), 'utf8').replace(/<style id="fonts">[\s\S]*?<\/style>/, '');
+  const txt = ['index.html', 'js/rules.js', 'js/story.js', 'js/app.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8')).join('\n'); assert.ok(txt.length > 50000);
   for (const w of [/the Selene\b(?!:)/i, /ship days?/i, /Babylon|White Star/i, /\bclones?\b/i, /salvage/i]) assert.ok(!w.test(txt), String(w));
 });

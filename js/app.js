@@ -1,0 +1,348 @@
+/* Screen, input and saving. The rules live in the logic script; this one only calls them. */
+'use strict';
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad:i => 'seleneloop.damaged.' + i, cur:'seleneloop.cur', set:'seleneloop.set'};
+let storeOk = true;
+const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; return null; } };
+const put = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { storeOk = false; return false; } };
+const drop = k => { try { localStorage.removeItem(k); } catch (e) { storeOk = false; } };
+const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+
+/* ----- settings (this device, all slots) ----- */
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], ask:['on', 'off'], upd:['on', 'off']};
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', ask:'on', upd:'on'};
+{ const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; }
+function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; }
+
+/* ----- saves ----- */
+let slot = Math.min(3, Math.max(1, +get(K.cur) || 1)), S, last = Date.now(), halted = false, busy = false, note = '';
+function readSlot(i){   // {S, how}: how = ok, backup (the save was damaged), damaged (nothing usable), empty
+  const raw = get(K.slot(i)); let s = raw && fromSave(parse(raw));
+  if (s) return {S:s, how:'ok'};
+  s = fromSave(parse(get(K.bak(i)) || 'null'));
+  if (raw) put(K.bad(i), raw);   // a damaged save is kept aside, never thrown away
+  return s ? {S:s, how:raw ? 'backup' : 'ok'} : {S:null, how:raw ? 'damaged' : 'empty'};
+}
+function save(){ if (halted || busy || !S) return;   // mid catch-up the stored save still has its old time, so nothing is lost
+  S.at = Date.now(); if (put(K.slot(slot), toSave(S))) put(K.cur, String(slot)); }
+function open(i, fresh){
+  slot = i; const r = fresh ? {S:null, how:'empty'} : readSlot(i);
+  S = r.S || newGame(Date.now()); last = Date.now();
+  if (r.how === 'backup') note = 'This slot\u2019s save was damaged, so its last backup was loaded. The damaged copy is kept.';
+  if (r.how === 'damaged') note = 'This slot\u2019s save was damaged and had no backup, so a new game was started. The damaged copy is kept.';
+  if (r.S) put(K.bak(i), toSave(r.S));
+  const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
+  if (!r.S) drop(K.bak(i));
+  key = {}; dlgQ.length = 0; if ($('dlg').open) $('dlg').close();
+  if (note) { say({h:'About this save', x:esc(note)}); note = ''; }
+  if (away > 0) catchUp(away); else { S.at = Date.now(); save(); }
+}
+
+/* ----- pop-ups ----- */
+const dlgQ = []; let dlgAct = null;
+function say(d){ dlgQ.push(d); nextDlg(); }
+function nextDlg(){
+  const g = $('dlg'); if (g.open || !dlgQ.length) return;
+  const d = dlgQ.shift(); dlgAct = d;
+  g.innerHTML = `<h2 id="dlg-h">${esc(d.h)}</h2><div>${d.x}</div><div class="btns">${(d.b || [['Continue']]).map((b, i) => `<button class="btn${b[2] ? ' ' + b[2] : i === 0 ? ' pri' : ''}" data-dlg="${i}">${esc(b[0])}</button>`).join('')}</div>`;
+  g.showModal();
+}
+function closeDlg(i){ const d = dlgAct; dlgAct = null; $('dlg').close(); const b = d && i != null && (d.b || [])[i]; if (b && b[1]) b[1](); nextDlg(); }
+let toastT; function toast(t){ $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 2600); }
+
+/* ----- time ----- */
+const dur = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h >= 48 ? `${Math.floor(h / 24)} d ${h % 24} h` : h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} s`; };
+
+function catchUp(ms){
+  const total = Math.min(ms, AWAY_MAX), g = S, b = {sap:S.sapAll, r:rings(S), w:S.wounds, d:S.deadAll};
+  busy = true; let left = total;
+  (function part(){   // in slices, so a long absence never freezes the page
+    if (S !== g) { busy = false; return; }
+    const t0 = Date.now();
+    while (left > 0 && Date.now() - t0 < 40) { const d = Math.min(left, 600000); advance(S, d); left -= d; }
+    if (left > 0) { $('goalname').textContent = `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; return void setTimeout(part, 0); }
+    busy = false; last = Date.now(); save();
+    if (SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000) {
+      const rows = [['Sap made', fmt(S.sapAll - b.sap)], ['Rings closed', rings(S) - b.r]];
+      if (S.sec >= 2) rows.push(['Wounds mended', S.wounds - b.w], ['Deadwood', fmt(S.deadAll - b.d)]);
+      say({h:'While you were away', x:`<p>Selene kept growing for ${dur(total)}${ms > AWAY_MAX ? ', the longest that counts' : ''}.</p><table>${rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</table>`});
+    }
+    beats(); draw(true);
+  })();
+}
+function beats(){
+  const due = tell(S); if (!due.length) return;
+  if (tab !== 'log') fresh.log = true;
+  due.forEach(b => { if (b.pop && SET.story === 'pop') say({h:b.t, x:`<p>${b.x}</p>`}); });
+  save();
+}
+function tick(){
+  if (halted || busy || !S) return;
+  const now = Date.now(); let dt = now - last;
+  if (dt < 0) { last = now; return; }   // the device's clock was set back
+  if (dt > 5000) { catchUp(dt); return; }
+  last = now; advance(S, dt); beats(); draw();
+}
+
+/* ----- views: built when their shape changes, then only numbers are written ----- */
+let tab = 'grow', key = {}; const fresh = {};
+const wide = matchMedia('(min-width:900px)');
+const cache = new Map();
+function T(id, v){ v = String(v); const e = $(id); if (e && (cache.get(id) !== v || e.textContent !== v)) { e.textContent = v; cache.set(id, v); } }
+function X(id, f){ const e = $(id); if (e) { const v = `scaleX(${Math.max(0, Math.min(1, f)).toFixed(3)})`; if (e.style.transform !== v) e.style.transform = v; } }
+function build(id, k, html){ if (key[id] === k) return false; key[id] = k; const f = document.activeElement && $(id).contains(document.activeElement) && document.activeElement.id; $(id).innerHTML = html(); if (f && $(f)) $(f).focus(); return true; }
+const ART = {   // drawn for this game
+  rootlet:'M22 4v14M22 18c-2 8-9 9-11 20M22 18c1 9 0 14 0 22M22 18c3 8 9 10 11 18M16 27l-8 3M29 26l8 2',
+  runner:'M3 16c10-8 14 8 24 2 6-4 9-2 14 0M12 14c0 8-3 10-4 16M24 19c1 8 0 11 2 18M36 17c0 7 2 9 1 15M12 22l5 4M25 28l5 3',
+  taproot:'M12 6h20M13 6c1 16 5 22 9 34 4-12 8-18 9-34M17 18l-9 6M27 17l10 5M19 27l-7 6M25 27l7 6',
+  bough:'M4 38c12-4 16-12 20-32M17 24c8 0 13-3 18-9M23 11c4-3 9-3 13-6M12 32c10 2 16 1 24-3M35 15l5 1M36 29l4 3',
+  burl:'M8 40c2-6 0-10 0-14C8 14 14 7 22 7s14 7 14 17c0 5-2 9 1 16M22 14a9 9 0 1 0 9 9c0-5-5-6-8-4s-3 7 1 7M14 33c4 3 11 3 15 0',
+  crown:'M22 41V20M22 28l-8-7M22 25l8-7M10 23C3 22 4 13 10 13 9 5 19 2 23 7c5-5 14-1 13 6 6 1 6 10-1 11'};
+const buyBtn = (act, id, label) => `<button class="buy" id="${act}-${id}" data-act="${act}" data-id="${id}"><i id="${act}f-${id}"></i><b id="${act}l-${id}">${label}</b><span id="${act}c-${id}"></span></button>`;
+const togg = (act, on, label) => `<button class="tog" data-act="${act}" aria-pressed="${!!on}" aria-label="${esc(label)}"></button>`;
+const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-act="set" data-id="${k}" data-v="${v}" aria-pressed="${SET[k] === v}">${t}</button>`).join('')}</div>`;
+function btnState(act, id, ok, max, frac, label, cost){
+  const e = $(`${act}-${id}`); if (!e) return;
+  const c = 'buy' + (max ? ' max' : ok ? ' ok' : ''); if (e.className !== c) e.className = c;
+  const d = String(!ok); if (e.getAttribute('aria-disabled') !== d) e.setAttribute('aria-disabled', d);
+  T(`${act}l-${id}`, label); T(`${act}c-${id}`, cost); X(`${act}f-${id}`, max ? 0 : frac);
+}
+const amtN = () => SET.amt === 'max' ? 100 : +SET.amt;
+
+function vGrow(){
+  const vis = GROWTHS.map((g, i) => i).filter(i => i < 3 ? i === 0 || S.life.b[i - 1] > 0 || S.returns > 0 : isOpen(S, i)), auto = autoOpen(S);
+  build('v-grow', vis.join() + SET.amt + auto + GROWTHS.map(g => +S.auto[g.id]).join(''), () => `
+    <div class="head"><h2>Growths</h2></div>${seg('amt', [['1', 'Grow 1'], ['10', 'Up to 10'], ['max', 'Max']])}
+    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="row"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${ART[g.id]}"/></svg>
+      <div><div class="t"><h3>${g.name}</h3><span class="num" id="gn-${i}"></span></div><small id="gm-${i}"></small></div>${buyBtn('grow', i, 'Grow')}
+      <small class="wide">${g.txt}</small>${auto ? `<div class="wide tr"><small>Grows by itself when there is sap for it</small>${togg('auto" data-id="' + g.id, S.auto[g.id], 'Grow ' + g.name + ' automatically')}</div>` : ''}</div>`; }).join('')}
+    <small>${auto ? '' : `Growths learn to grow by themselves after ${AUTO_RETURNS} returns (<span id="autoleft"></span>). `}Each one you grow yourself makes that whole growth 10% stronger.</small>`);
+  vis.forEach(i => {
+    const p = growPlan(S, i, amtN()), c = growCost(S, i);
+    T('gn-' + i, fmt(S.life.n[i])); T('gm-' + i, S.life.n[i] ? `${fmt(makes(S, i))} ${GROWTHS[i].makes} a pulse` : `Makes ${GROWTHS[i].makes}`);
+    btnState('grow', i, p.k > 0, false, S.life.sap / c, p.k > 1 ? `Grow ${p.k}` : 'Grow', `${fmt(p.k ? p.cost : c)} sap`);
+  });
+  T('autoleft', `${S.returns} of ${AUTO_RETURNS}`);
+}
+/* Root memory as a tree of hexagons (CIFI's mod tree), grafts as a honeycomb (its ship installs). Tap one, then level it up in the panel. */
+const TREE = {sap:[180, 47], store:[45, 151], pulse:[135, 151], tier1:[225, 151], gain:[315, 151], ring:[135, 255], tier2:[225, 255], tier3:[225, 359]}, TREE_H = 406;
+const COMB = [[138, 52], [222, 52], [96, 130], [264, 130], [138, 208], [222, 208]], COMB_H = 260;
+let selM = 'sap', selG = 'sapwood';
+const at = (q, h) => `left:${(q[0] / 3.6).toFixed(2)}%;top:${(q[1] / h * 100).toFixed(2)}%`;
+const shade = (open, full, have, cost) => !open ? 'lock' : full ? 'full' : have >= cost * 3 ? 'g' : have >= cost ? 'y' : 'r';   // cheap, affordable, too expensive
+const SHADE = {lock:'locked', full:'complete', g:'cheap', y:'affordable', r:'too expensive'};
+const hexBtn = (act, id, name, pos, on) => `<button class="hx" id="${act}-${id}" data-act="${act}" data-id="${id}" aria-pressed="${on}" style="${pos}"><b>${name}</b><span id="${act}s-${id}"></span></button>`;
+function hexSet(act, id, name, c, txt){ const e = $(`${act}-${id}`); if (!e) return; if (e.className !== 'hx ' + c) { e.className = 'hx ' + c; } const l = `${name}, ${txt}, ${SHADE[c]}`; if (e.getAttribute('aria-label') !== l) e.setAttribute('aria-label', l); T(`${act}s-${id}`, txt); }
+const panel = (act, id, h, txt, btn) => `<div class="pick" id="${act}-panel"><div><h3>${h}</h3><small>${txt}</small><span class="num" id="${act}-now"></span><span class="num nx" id="${act}-next"></span></div>${buyBtn(act, id, btn)}</div>`;
+function treeHtml(){
+  const line = m => { const a = TREE[m.req[0]], b = TREE[m.id], y = a[1] + 52; return `<path d="M${a[0]} ${a[1]}V${y}H${b[0]}V${b[1]}" stroke="${memOpen(S, m.id) ? '#f0a03c' : '#4a3920'}"/>`; };
+  const m = MB[selM], kids = MEMORY.filter(x => x.req).sort((a, b) => memOpen(S, a.id) - memOpen(S, b.id));
+  return `<div class="hexes" style="aspect-ratio:360/${TREE_H}"><svg viewBox="0 0 360 ${TREE_H}" fill="none" stroke-width="4" aria-hidden="true">${kids.map(line).join('')}</svg>${MEMORY.map(x => hexBtn('node', x.id, x.name.replace('Remember the ', ''), at(TREE[x.id], TREE_H), x.id === selM)).join('')}
+    <div class="cc"><span style="--c:#8fd092">cheap</span><span style="--c:#f2d54b">affordable</span><span style="--c:#b85c45">too expensive</span></div></div>
+    ${panel('mem', m.id, m.name, memOpen(S, m.id) ? m.txt : `Locked. Needs ${MB[m.req[0]].name} level ${m.req[1]}.`, 'Level up')}`;
+}
+function combHtml(){
+  const x = GB[selG], auto = autoOpen(S);
+  return `<div class="head"><h2>Grafts</h2></div><small>One for each ring this life. A return clears them.</small>
+    <div class="hexes" style="aspect-ratio:360/${COMB_H}"><div class="hx full" style="${at([180, 130], COMB_H)}"><b class="big" id="gp"></b><span>to place</span></div>
+    ${COMB.map((q, i) => { const g = GRAFTS[i]; return g && S.sec >= (g.sec || 1) ? hexBtn('comb', g.id, g.name.replace(/ graft$/, ''), at(q, COMB_H), g.id === selG) : `<div class="hx lock" style="${at(q, COMB_H)}"><b>Sealed</b></div>`; }).join('')}</div>
+    ${panel('graft', x.id, x.name, x.txt, 'Graft')}
+    <div class="tr"><button class="btn" data-act="clear" style="white-space:nowrap" ${S.life.order.length ? '' : 'disabled'}>Take all back</button>${auto ? `<p class="cr">Place by themselves<small>${S.plan.length ? 'In the last seedling\u2019s order' : 'From the next life on, in your order'}</small></p>${togg('autograft', S.autoGraft, 'Place grafts automatically')}` : ''}</div>`;
+}
+function vRoots(){
+  const L = S.life;
+  build('v-roots', [S.returns, S.sec, selM, selG, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoOpen(S), S.autoGraft, S.plan.length > 0, L.order.length > 0].join('|'), () => `
+    <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
+      <canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas>
+      <div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
+      <div class="prog"><p><span id="ks"></span><span class="num" id="rs"></span></p><div class="bar"><i id="rsf"></i></div><p><span id="kp"></span><span class="num" id="rp"></span></p><div class="bar c"><i id="rpf"></i></div></div>
+      <small id="rethint"></small></div>
+    ${S.returns ? `<div class="head"><h2>Root memory</h2><div class="stat"><div class="c"><b id="ech"></b><small>echoes to spend</small></div></div></div>${treeHtml()}` : ''}
+    ${S.sec >= 1 ? combHtml() : ''}
+    ${S.returns ? `<details><summary>Past seedlings</summary><table><tr><th>Seedling</th><th>Lived</th><th>Rings</th><th>Echoes</th></tr>${S.hist.map(h => `<tr><td>${h.n}</td><td>${dur(h.ms)}</td><td class="num">${h.r}</td><td class="num">${fmt(h.e)}</td></tr>`).join('')}</table></details>` : ''}`);
+  const r = rings(S), n = needRings(S), can = canReturn(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), prev = L.pr ? pulseReq(L.pr - 1) : 0;
+  T('ks', `Sap ring ${L.sr + 1}`); T('kp', `Pulse ring ${L.pr + 1}`); T('rf', `${r} of ${n}`); T('lt', dur(L.ms)); T('nxe', fmt(echoGain(S)));
+  T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(L.pulses)} of ${fmt(q)} pulses`); X('rpf', (L.pulses - prev) / (q - prev));
+  T('ret', can ? 'Return to the roots' : `Needs ${n} rings`); if ($('ret').disabled === can) $('ret').disabled = !can;
+  T('rethint', can ? 'More rings bring more echoes. The next return will need ' + (NEED_BASE + Math.floor(NEED_STEP * (S.returns + 1) + 1e-9)) + '.' : 'A return ends this seedling\u2019s life. Growths, sap and grafts start over; everything learned stays.');
+  T('ech', fmt(S.echoes));
+  if (S.returns) {
+    MEMORY.forEach(m => { const l = S.mem[m.id], o = memOpen(S, m.id); hexSet('node', m.id, m.name, shade(o, l >= m.max, S.echoes, memCost(S, m.id)), !o ? 'Locked' : m.max === 1 ? (l ? 'Known' : 'New') : `${l}/${m.max}`); });
+    const m = MB[selM], l = S.mem[selM], mx = l >= m.max, c = memCost(S, selM);
+    T('mem-now', `Now: ${m.max === 1 && !l ? 'not known' : m.eff(l)}`); T('mem-next', mx ? '' : `Next: ${m.max === 1 ? m.eff(1) : m.eff(l + 1)}`);
+    btnState('mem', selM, !mx && memOpen(S, selM) && S.echoes >= c, mx, S.echoes / c, mx ? 'Known' : 'Level up', mx ? '' : `${fmt(c)} echo${c === 1 ? '' : 'es'}`);
+  }
+  if (S.sec >= 1) {
+    const p = graftPts(S), x = GB[selG], l = L.graft[selG], mx = l >= x.max; T('gp', p);
+    GRAFTS.forEach(g => hexSet('comb', g.id, g.name, shade(true, L.graft[g.id] >= g.max, p, 1), `${L.graft[g.id]}/${g.max}`));
+    T('graft-now', `Now: ${x.what} \u00d7${fx(graftV(S, selG))}`); T('graft-next', mx ? '' : `Next: \u00d7${fx(graftV(S, selG) + x.per)}`);
+    btnState('graft', selG, p > 0 && !mx, mx, 0, mx ? 'Full' : 'Graft', mx ? '' : p > 0 ? '1 graft' : 'close a ring');
+  }
+}
+function vShip(){
+  build('v-ship', S.sec + '|' + S.done, () => {
+    let h = '';
+    if (S.sec >= 2) h += `<div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
+      <div class="panel"><div class="prog"><p><span id="wn"></span><span class="num" id="wy"></span></p><div class="bar g"><i id="wf"></i></div>${S.done ? '' : `<p><span>Hull mended</span><span class="num" id="hu"></span></p><div class="bar"><i id="huf"></i></div>`}</div></div>
+      ${BARK.map(x => `<div class="row plain"><div><h3>${x.name}</h3><small>${x.txt}</small><br><small class="num" id="be-${x.id}"></small></div>${buyBtn('bark', x.id, 'Make')}</div>`).join('')}`;
+    h += `<h2>Selene</h2>${SECTIONS.map((s, i) => `<div class="row plain${i > S.sec ? ' off' : ''}"><div><h3>${i > S.sec + 1 ? 'Sealed section' : s.name}</h3><small>${i > S.sec + 1 ? 'Beyond the next door' : s.sub}</small></div><small id="sx-${i}">${i <= S.sec ? 'Open' : i === S.sec + 1 ? `<span id="sg"></span>` : ''}</small></div>`).join('')}`;
+    return h;
+  });
+  if (S.sec >= 2) {
+    const wpN = woundPulses(S.bark.hands);
+    T('dw', fmt(S.dead)); T('wn', `Mending wound ${S.wounds + 1}`); T('wy', `+${fmt(woundYield(S))} deadwood`); X('wf', S.wp / wpN); T('hu', `${Math.min(HULL, S.wounds)} of ${HULL} wounds`); X('huf', S.wounds / HULL);
+    BARK.forEach(x => { const l = S.bark[x.id], mx = l >= x.max, c = barkCost(S, x.id); T('be-' + x.id, `Level ${l}. ${x.eff(l)}`); btnState('bark', x.id, !mx && S.dead >= c, mx, S.dead / c, mx ? 'Done' : 'Make', mx ? '' : `${fmt(c)} deadwood`); });
+  }
+  const g = goal(); T('sg', g ? g.pct : '');
+}
+function goal(){
+  const n = SECTIONS[S.sec + 1]; if (!n) return null;
+  const sapF = Math.log10(1 + S.life.made) / Math.log10(1 + n.at), hull = n.hull && !hullOk(S);
+  return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:`${fmt(S.life.made)}`};
+}
+function vLog(){
+  build('v-log', S.log.join() , () => `<h2>Ship log</h2>${S.log.slice().reverse().map(id => STORY.find(b => b.id === id)).filter(Boolean).map(b => `<article class="beat"><h3>${b.t}</h3><p>${b.x}</p></article>`).join('')}`);
+}
+const FAQ = [
+  ['How do I start?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, Taproots make Runners.'],
+  ['What is a pulse?', 'The beat of the Heartwood, and the only moment anything happens. It starts at one every 2 seconds. The ring of light on the small trunk shows the next one coming.'],
+  ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each ring asks for more than the last.'],
+  ['When should I return to the roots?', 'Once you have the rings it needs and new ones come slowly. A return brings echoes, and more rings bring more of them. The rings needed go up by about one with each return.'],
+  ['What stays after a return?', 'Echoes, root memory, open sections, deadwood and what you made with it, mended wounds, and the Ship log. Sap, growths, rings and grafts start over.'],
+  ['How do grafts work?', 'Each ring gives one graft to place. A level always adds the same amount, so the first level of a graft is worth more than the tenth. You can take them back at any time and place them again.', () => S.sec >= 1],
+  ['What does the Shattered Bark do?', `Your seedlings mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. The first ${HULL} wounds close the hull; there is always more bark to tend after that.`, () => S.sec >= 2],
+  ['What grows by itself?', `After ${AUTO_RETURNS} returns each growth has a switch, and grafts can follow the last seedling\u2019s order. Returning is always your choice.`],
+  ['Does Selene grow while I am away?', 'Yes, exactly as she would with the game open, for up to seven days at a time.'],
+  ['Are there keyboard shortcuts?', 'Keys 1 to 6 grow each growth and R returns to the roots.'],
+];
+/* ----- the Android app: its own updates and save files (the page itself is the same everywhere) ----- */
+const APP = window.AndroidBridge && AndroidBridge.versionCode ? AndroidBridge : null, REPO = 'hufle-beep/Selene-loop', APK = `https://github.com/${REPO}/releases/download/android-latest/SeleneLoop.apk`;
+const mine = APP ? APP.versionCode() : 0; let newest = 0, updTxt = '', updBusy = false;
+const upd = t => { updTxt = t; T('updtxt', t); };
+function checkUpdate(manual){
+  if (!APP) return; if (manual) upd('Checking GitHub\u2026');
+  fetch(`https://api.github.com/repos/${REPO}/releases/tags/android-latest`, {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+    const m = /build (\d+)/.exec(j.name || ''); newest = m ? +m[1] : 0;
+    if (newest > mine) { upd(`Build ${newest} is ready. You have build ${mine}.`); if (!manual) toast('An app update is ready, under More'); } else upd(`You have the latest build (${mine}).`);
+  }).catch(e => { if (manual) upd(e === 403 ? 'GitHub limits update checks. Try again in an hour.' : 'Couldn\u2019t reach GitHub. Check your connection.'); });
+}
+window.onAppUpdate = (state, msg) => { if (state !== 'progress') updBusy = false; upd(state === 'progress' ? `Downloading, ${msg}%` : String(msg)); };
+window.onAndroidExport = (ok, msg) => toast(ok ? 'Save file written' : 'Not saved: ' + msg);
+function vMore(){
+  const info = [1, 2, 3].map(i => { const s = i === slot ? S : fromSave(parse(get(K.slot(i)) || 'null')); return s ? `Seedling ${s.returns + 1}, ${SECTIONS[s.sec].name}` : get(K.slot(i)) ? 'Damaged save' : 'Empty'; });
+  const row = (k, t, x) => `<div class="tr"><p>${t}<small>${x}</small></p>${togg('flip" data-id="' + k, SET[k] === 'on', t)}</div>`;
+  const fld = (k, t, x, o) => `<div class="fld"><p>${t}<small>${x}</small></p>${seg(k, o)}</div>`;
+  build('v-more', JSON.stringify(SET) + info.join() + storeOk + S.sec, () => `
+    <h2>Options</h2><div class="panel">
+    ${fld('story', 'Story moments', 'Pop-up: the important ones stop you for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
+    ${row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and lets you change your mind.')}
+    ${fld('away', 'Report after time away', 'What grew while the game was closed. Time away always counts, whichever you choose.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
+    ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
+    ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
+    ${row('motion', 'Moving trunk', 'The light that runs through the rings on each pulse. Off saves a little battery.')}</div>
+    ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || `You have build ${mine}.`)}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without your yes.')}
+      <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
+    <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy your save as text before you close the page.</p>'}
+      <small>The game saves by itself every 15 seconds, ${APP ? 'in this app' : 'in this browser'} only. Copy the save as text to move it or keep it safe.</small>
+      <div>${[1, 2, 3].map(i => `<div class="slot"><div><b>Slot ${i}${i === slot ? ', playing now' : ''}</b><small>${info[i - 1]}</small></div>${i === slot ? '' : `<button class="btn" data-act="slot" data-id="${i}">${info[i - 1] === 'Empty' ? 'New game' : 'Play'}</button>`}</div>`).join('')}</div>
+      <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button>${APP ? '<button class="btn" data-act="share">Share as a file</button>' : ''}<button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>
+    <h2>Help</h2><div>${FAQ.filter(f => !f[2] || f[2]()).map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
+      <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts are placeholders for now. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details></div>
+    <small>Build ${BUILD}</small>`);
+}
+
+/* ----- the trunk: a cross-section with one line for each ring this life ----- */
+function trunk(cv, now){
+  if (!cv || !cv.clientWidth) return;
+  const w = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1), big = w > 150;
+  if (cv.width !== Math.round(w * dpr)) cv.width = cv.height = Math.round(w * dpr);
+  const c = cv.getContext('2d'), L = S.life, R = w / 2, r = R * (big ? .9 : .8), n = L.sr + L.pr; c.setTransform(dpr, 0, 0, dpr, R * dpr, R * dpr); c.clearRect(-R, -R, w, w);
+  const wob = a => 1 + .022 * Math.sin(a * 3 + 1) + .016 * Math.sin(a * 7 + 2) + .01 * Math.sin(a * 13);
+  const loop = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, d = q * wob(a); c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); };
+  loop(r); c.fillStyle = '#4b3417'; c.fill(); c.lineWidth = big ? 9 : 4; c.strokeStyle = '#2b1d0e'; c.stroke();
+  loop(r * .97); c.fillStyle = '#5c411d'; c.fill();
+  c.lineWidth = 1; c.strokeStyle = '#7a582a55'; for (let i = 0; i < (big ? 44 : 18); i++) { const a = i * 2.399, s = .16 + (i * .37 % .5); c.beginPath(); c.moveTo(Math.cos(a) * r * s, Math.sin(a) * r * s); c.lineTo(Math.cos(a) * r * .93, Math.sin(a) * r * .93); c.stroke(); }
+  const f = Math.min(1, (S.acc + (busy ? 0 : now - last)) / pulseMs(S)), beat = SET.motion === 'on' && !still.matches && L.n[0] > 0 ? f : -1, total = Math.max(n + 1, needRings(S)), span = .8;
+  let s = 0, p = 0;
+  for (let i = 0; i < n; i++) {
+    const sapNext = p >= L.pr || (s < L.sr && s / Math.max(1, L.sr) <= p / Math.max(1, L.pr)), at = .12 + span * (i + 1) / total; if (sapNext) s++; else p++;
+    const lit = beat >= 0 ? Math.max(0, 1 - Math.abs(at - beat) * 9) : 0;
+    loop(r * at); c.globalAlpha = .72 + .28 * lit; c.lineWidth = Math.min(big ? 3.4 : 1.8, r * span / total * .5) * (1 + lit * .6); c.strokeStyle = sapNext ? '#f0a03c' : '#63c6d4'; c.stroke();
+  }
+  c.globalAlpha = 1;
+  if (n < needRings(S)) { loop(r * (.12 + span * needRings(S) / total)); c.setLineDash(big ? [3, 7] : [2, 4]); c.lineWidth = 1; c.strokeStyle = '#f2e6c999'; c.stroke(); c.setLineDash([]); }
+  loop(r * .055); c.fillStyle = '#f0a03c'; c.fill();
+  if (S.sec >= 2) { const k = Math.ceil(Math.max(0, HULL - S.wounds) / 5); c.fillStyle = '#1a140c'; for (let i = 0; i < k; i++) { const a = i * 2.399 + 1, z = r * (.05 + (i * .31 % .06)); c.beginPath(); c.ellipse(Math.cos(a) * r * 1.01, Math.sin(a) * r * 1.01, z * 1.3, z * .7, a, 0, 7); c.fill(); } }
+  if (!big) { c.lineWidth = 3; c.lineCap = 'round'; c.strokeStyle = '#4a3920'; c.beginPath(); c.arc(0, 0, R - 2, 0, 7); c.stroke(); if (L.n[0] > 0) { c.strokeStyle = '#63c6d4'; c.beginPath(); c.arc(0, 0, R - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); c.stroke(); } }
+}
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ----- drawing ----- */
+const V = {grow:vGrow, roots:vRoots, ship:vShip, log:vLog, more:vMore};
+function dots(){
+  const L = S.life;
+  const on = {grow:tab !== 'grow' && !wide.matches && !autoOpen(S) && GROWTHS.some((g, i) => i < 3 && growPlan(S, i, 1).k), roots:canReturn(S) || graftPts(S) > 0 || (S.returns > 0 && MEMORY.some(m => S.mem[m.id] < m.max && memOpen(S, m.id) && S.echoes >= memCost(S, m.id))),
+    ship:S.sec >= 2 && BARK.some(x => S.bark[x.id] < x.max && S.dead >= barkCost(S, x.id)), log:!!fresh.log};
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('new', !!on[b.dataset.tab] && b.dataset.tab !== tab));
+}
+function draw(){
+  if (!S || busy) return;
+  T('sapn', fmt(S.life.sap)); T('rate', `+${fmt(makes(S, 0))} a pulse`); T('beat', `a pulse every ${(pulseMs(S) / 1000).toFixed(2)} s`);
+  T('rn', `${rings(S)} of ${needRings(S)} rings`);
+  const g = goal(); T('goalname', g ? g.t : 'The Heartwood\u2019s door is open. More of Selene comes in the next build.'); T('goalpct', g ? g.pct : ''); X('goalbar', g ? g.f : 1);
+  if (wide.matches) vGrow(); V[tab](); dots();
+}
+let frameT = 0;
+function frame(now){ requestAnimationFrame(frame); if (document.hidden || !S || now - frameT < 33) return; frameT = now; const t = Date.now(); trunk($('disc'), t); if (tab === 'roots') trunk($('trunk'), t); }
+function go(t){
+  if (t === 'grow' && wide.matches) t = 'roots';
+  tab = t; delete fresh[t]; for (const k in V) $('v-' + k).hidden = k !== t;
+  document.querySelectorAll('nav button').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  scrollTo(0, 0); draw();
+}
+
+/* ----- input ----- */
+const show = act => { draw(); const e = $(act + '-panel'); if (e) e.scrollIntoView({block:'nearest', behavior:still.matches ? 'auto' : 'smooth'}); };   // the panel may sit below the fold
+function returnNow(){ const e = doReturn(S); if (!e) return; toast(`${fmt(e)} echoes went into the roots`); beats(); save(); go('roots'); }
+const ACT = {
+  grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => clearGrafts(S),
+  node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } },
+  auto:id => { S.auto[id] = !S.auto[id]; }, autograft:() => { S.autoGraft = !S.autoGraft; },
+  ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();
+    say({h:'Return to the roots?', x:`<p>This seedling closed ${rings(S)} rings. Its life ends here, and <b>${fmt(echoGain(S))} echoes</b> stay in the wood.</p><p class="dim">Sap, growths, rings and grafts start over. Root memory, open sections and deadwood stay.</p>`, b:[['Return', returnNow], ['Keep growing']]}); },
+  set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
+  slot(i){ save(); open(+i); go('grow'); },
+  wipe(){ say({h:`Start slot ${slot} over?`, x:'<p>This erases the game in this slot for good. The other slots stay as they are. Copy the save first if you might want it back.</p>', b:[['Keep playing'], ['Erase and start over', () => { open(slot, true); go('grow'); }, 'warn']]}); },
+  updcheck(){ checkUpdate(true); }, updget(){ if (!APP || updBusy) return; if (newest && newest <= mine) return upd(`You have the latest build (${mine}).`); updBusy = true; save(); upd('Downloading\u2026'); APP.downloadUpdate(APK); },
+  share(){ save(); APP.shareFile(`selene-loop-slot${slot}-seedling${S.returns + 1}.json`, toSave(S)); },
+  copy(){ save(); const t = toSave(S), show = () => say({h:'Your save as text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done']]});
+    try { navigator.clipboard.writeText(t).then(() => toast('Save copied'), show); } catch (e) { show(); } },
+  paste(){ say({h:'Load from text', x:`<p>Paste a saved game. It replaces the game in slot ${slot}.</p><textarea id="in" aria-label="Saved game text"></textarea>`, b:[['Load it', () => {
+      const s = fromSave(parse($('in').value.trim())); if (!s) return say({h:'That isn\u2019t a save', x:'<p>The text couldn\u2019t be read as a saved game. Nothing was changed. Check that all of it was copied.</p>'});
+      put(K.bak(slot), toSave(S)); s.at = s.at || Date.now(); put(K.slot(slot), JSON.stringify(Object.assign(parse(toSave(s)), {at:s.at}))); open(slot); go('grow'); toast('Save loaded'); }], ['Cancel']]}); },
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.dlg != null) return closeDlg(+b.dataset.dlg);
+  if (busy || halted) return;
+  if (b.dataset.tab) return go(b.dataset.tab);
+  if (b.dataset.act) { ACT[b.dataset.act](b.dataset.id, b.dataset.v); beats(); draw(); }
+});
+$('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; const d = dlgAct; closeDlg(d && d.b && d.b.findIndex(b => !b[1]) >= 0 ? d.b.findIndex(b => !b[1]) : null); });
+document.addEventListener('keydown', e => {
+  if (busy || halted || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key >= '1' && e.key <= '6') { ACT.grow(+e.key - 1); beats(); draw(); } else if (e.key === 'r' || e.key === 'R') ACT.ret();
+});
+addEventListener('visibilitychange', () => { if (document.hidden) save(); else tick(); });
+addEventListener('pagehide', save);
+addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) { halted = true; dlgQ.length = 0; if ($('dlg').open) $('dlg').close(); say({h:'Open somewhere else', x:'<p>This slot is being played in another tab, so this one has stopped to keep your save safe.</p>', b:[['Play here instead', () => location.reload()]]}); } });
+wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab : tab));
+
+applySet(); open(slot); go('grow');
+if (SET.upd === 'on') checkUpdate(false);
+if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});   // offline play on the web
+setInterval(tick, 100); setInterval(() => { if (!busy) save(); }, 15000); requestAnimationFrame(frame);
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; }, tick, save, draw, go, SET, catchUp, shift(ms){ last -= ms; }, set halted(v){ halted = v; }};   // for the browser checks
+}

@@ -1,0 +1,202 @@
+/* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
+   Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
+'use strict';
+const VERSION = 1, BUILD = '0.2.0';
+const PULSE_MS = 2000, PULSE_MIN = 200;
+const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
+const AUTO_RETURNS = 5;                 // automation opens after this many returns
+const NEED_BASE = 3, NEED_STEP = 0.95;  // rings needed to return: 3, then 0.95 more after each return
+const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts
+
+// Each growth makes the one before it; the first makes sap. Ids never change: saves use them.
+const GROWTHS = [
+  {id:'rootlet', name:'Rootlets', makes:'sap',      base:10,   g:1.6, rate:2,     txt:'Fine roots that draw sap up from the old wood.'},
+  {id:'runner',  name:'Runners',  makes:'Rootlets', base:300,  g:2.0, rate:0.04,  txt:'Long roots that creep along the deck and put out Rootlets.'},
+  {id:'taproot', name:'Taproots', makes:'Runners',  base:2e4,  g:2.5, rate:0.02,  txt:'Thick roots that send Runners into the next gallery.'},
+  {id:'bough',   name:'Boughs',   makes:'Taproots', base:5e7,  g:3.0, rate:0.012, txt:'Living beams. Each one drops Taproots of its own.', mem:'tier1'},
+  {id:'burl',    name:'Burls',    makes:'Boughs',   base:1e13, g:3.5, rate:0.008, txt:'Knots of stored growth that burst into Boughs.', mem:'tier2'},
+  {id:'crown',   name:'Crowns',   makes:'Burls',    base:1e19, g:4.0, rate:0.006, txt:'Whole crowns of leaf, heavy with Burls.', mem:'tier3'},
+];
+const GI = {}; GROWTHS.forEach((x, i) => GI[x.id] = i);
+
+// Sections of Selene. at: sap made in one life that opens it.
+const SECTIONS = [
+  {id:'vaults',    name:'Seedling Vaults',    sub:'Root deck \u00b7 seedling stock',         at:0},
+  {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:1e6},
+  {id:'bark',      name:'The Shattered Bark', sub:'Hull \u00b7 the meteor wounds',           at:1e13},
+  {id:'heartwood', name:'The Heartwood',      sub:'Navigation and WARDEN\u2019s mind',       at:1e28, hull:true},
+];
+
+// Root memory: bought with echoes, kept for good.
+const MEMORY = [
+  {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, eff:l => `All sap \u00d7${fx(Math.pow(2.2, l))}`,            txt:'Every growth draws richer sap.'},
+  {id:'pulse', name:'Quicker heartwood', base:4,   g:1.9,  max:20, eff:l => `Pulses \u00d7${fx(Math.pow(1.12, l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
+  {id:'ring',  name:'Softer grain',      base:8,   g:2.1,  max:12, eff:l => `Each sap ring needs \u00d7${fx(8 * Math.pow(0.97, l))} the last`, txt:'Sap rings close sooner.', req:['pulse', 1]},
+  {id:'gain',  name:'Louder echoes',     base:10,  g:2.3,  max:20, eff:l => `Echoes \u00d7${fx(Math.pow(1.35, l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
+  {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6,  eff:l => `Start each life with ${fmt(startSap(l))} sap`,      txt:'The next pod is left with something to drink.', req:['sap', 1]},
+  {id:'tier1', name:'Remember the Boughs', base:15,  g:1, max:1, eff:l => l ? 'Boughs can be grown' : 'Opens Boughs',  txt:'The fourth growth, which makes Taproots.', req:['sap', 2]},
+  {id:'tier2', name:'Remember the Burls',  base:120, g:1, max:1, eff:l => l ? 'Burls can be grown' : 'Opens Burls',    txt:'The fifth growth, which makes Boughs.', req:['tier1', 1]},
+  {id:'tier3', name:'Remember the Crowns', base:900, g:1, max:1, eff:l => l ? 'Crowns can be grown' : 'Opens Crowns',  txt:'The sixth growth, which makes Burls.', req:['tier2', 1]},
+];
+const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
+
+// Grafts: one point for each ring this life; cleared by a return. Each level adds the same amount, so spreading pays.
+const GRAFTS = [
+  {id:'sapwood', name:'Sapwood graft',   per:0.5,  max:50, what:'All sap',            txt:'Opens the old channels wider.'},
+  {id:'deep',    name:'Deep-root graft', per:0.2,  max:50, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
+  {id:'beat',    name:'Heartbeat graft', per:0.04, max:10, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
+  {id:'echo',    name:'Echo graft',      per:0.05, max:10, what:'Echoes on return',   txt:'The roots listen harder.'},
+  {id:'mend',    name:'Mender\u2019s graft', per:0.25, max:20, what:'Deadwood from wounds', txt:'Strips more sound wood out of each wound.', sec:2},
+];
+const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
+
+// The Shattered Bark: deadwood buys these. They are kept for good.
+const WOUND_P = 30;   // pulses to mend one wound
+const BARK = [
+  {id:'resin',  name:'Resin seams',     base:6,  g:1.7, max:40, eff:l => `All sap \u00d7${fx(Math.pow(1.4, l))}`,       txt:'Sealed bark loses less sap to the dark.'},
+  {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:20, eff:l => `Deadwood \u00d7${fx(Math.pow(1.3, l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
+  {id:'hands',  name:'Practised hands', base:15, g:2.4, max:8,  eff:l => `A wound takes ${woundPulses(l)} pulses`,     txt:'Each wound is mended sooner.'},
+  {id:'marrow', name:'Marrow lining',   base:20, g:2.2, max:15, eff:l => `Echoes \u00d7${fx(Math.pow(1.12, l))}`,       txt:'Mended wood carries echoes better.'},
+];
+const BB = {}; BARK.forEach(x => BB[x.id] = x);
+
+function fx(n){ return n >= 1000 ? fmt(n) : (+n.toFixed(n < 10 ? 2 : 1)).toString(); }
+let NOTATION = 'names';
+const NAMES = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+function fmt(n){
+  if (!isFinite(n)) return '\u221e';
+  if (n < 0) return '-' + fmt(-n);
+  if (n < 1000) return n < 100 && n % 1 > 0.004 ? (Math.floor(n * 10 + 1e-9) / 10).toString() : Math.floor(n + 1e-9).toString();
+  let e = Math.floor(Math.log10(n) + 1e-12), m;
+  if (NOTATION === 'names' && e < 36) { const k = Math.floor(e / 3); m = n / Math.pow(1000, k); const d = m < 10 ? 2 : m < 100 ? 1 : 0, p = Math.pow(10, d); return (Math.floor(m * p + 1e-6) / p).toFixed(d) + '\u00a0' + NAMES[k]; }
+  m = Math.floor(n / Math.pow(10, e) * 100 + 1e-6) / 100;
+  return m.toFixed(2) + 'e' + e;
+}
+
+/* ----- state ----- */
+const zero = list => { const o = {}; list.forEach(x => o[x.id] = 0); return o; };
+const startSap = l => l ? 10 * Math.pow(12, l) : 10;
+function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0}; }
+function newGame(now){
+  const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
+    mem:zero(MEMORY), bark:zero(BARK), auto:{}, autoGraft:false, plan:[], log:[], told:{}, done:false, hist:[], life:null};
+  GROWTHS.forEach(x => S.auto[x.id] = false);
+  S.life = newLife(S); return S;
+}
+
+/* ----- derived numbers ----- */
+const rings = S => S.life.sr + S.life.pr;
+const needRings = S => NEED_BASE + Math.floor(NEED_STEP * S.returns + 1e-9);
+const graftV = (S, id) => 1 + GB[id].per * S.life.graft[id];
+const graftPts = S => S.sec < 1 ? 0 : rings(S) - GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);
+const sapMult = S => Math.pow(2.2, S.mem.sap) * Math.pow(1.4, S.bark.resin) * graftV(S, 'sapwood');
+const pulseSpeed = S => Math.pow(1.12, S.mem.pulse) * graftV(S, 'beat');
+const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
+const ownMult = (S, i) => Math.pow(1.1, S.life.b[i]);        // each one you buy yourself makes that growth 10% stronger
+const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
+const growCost = (S, i, k = 0) => GROWTHS[i].base * Math.pow(GROWTHS[i].g, S.life.b[i] + k);
+const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ownMult(S, i) * (i ? graftV(S, 'deep') : sapMult(S));   // per pulse
+const sapReq = (S, k) => 50 * Math.pow(8 * Math.pow(0.97, S.mem.ring), k) * Math.pow(1.02, k * k);              // sap made this life
+const pulseReq = k => Math.ceil(22 * Math.pow(1.3, k));                                                        // pulses this life
+const woundPulses = l => Math.max(8, Math.round(WOUND_P * Math.pow(0.88, l)));
+const woundYield = S => (1 + 0.1 * rings(S)) * Math.pow(1.3, S.bark.knife) * graftV(S, 'mend');
+const echoGain = S => Math.floor(Math.pow(rings(S), 1.35) * Math.pow(1.35, S.mem.gain) * (1 + 0.05 * S.returns) * graftV(S, 'echo') * Math.pow(1.12, S.bark.marrow) + 1e-9);
+const canReturn = S => rings(S) >= needRings(S);
+const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
+const memOpen = (S, id) => { const r = MB[id].req; return !r || S.mem[r[0]] >= r[1]; };
+const barkCost = (S, id) => Math.floor(BB[id].base * Math.pow(BB[id].g, S.bark[id]));
+const autoOpen = S => S.returns >= AUTO_RETURNS;
+const hullOk = S => S.wounds >= HULL;
+
+/* ----- actions: each returns true when it did something ----- */
+// How many can be bought now, up to max, and what they cost
+function growPlan(S, i, max){
+  if (!isOpen(S, i)) return {k:0, cost:0};
+  let k = 0, cost = 0, c = growCost(S, i);
+  while (k < max && cost + c <= S.life.sap) { cost += c; k++; c *= GROWTHS[i].g; }
+  return {k, cost};
+}
+function grow(S, i, max = 1){
+  const p = growPlan(S, i, max); if (!p.k) return false;
+  const L = S.life; L.sap = Math.max(0, L.sap - p.cost); L.b[i] += p.k; L.n[i] += p.k; return true;
+}
+function graft(S, id){
+  const x = GB[id]; if (!x || S.sec < (x.sec || 1) || graftPts(S) < 1 || S.life.graft[id] >= x.max) return false;
+  S.life.graft[id]++; S.life.order.push(id); return true;
+}
+function clearGrafts(S){ if (!S.life.order.length) return false; S.life.graft = zero(GRAFTS); S.life.order = []; return true; }
+function remember(S, id){
+  if (!MB[id] || !memOpen(S, id) || S.mem[id] >= MB[id].max || S.echoes < memCost(S, id)) return false;
+  S.echoes -= memCost(S, id); S.mem[id]++; return true;
+}
+function mendBuy(S, id){
+  if (!BB[id] || S.sec < 2 || S.bark[id] >= BB[id].max || S.dead < barkCost(S, id)) return false;
+  S.dead -= barkCost(S, id); S.bark[id]++; return true;
+}
+function doReturn(S){
+  if (!canReturn(S)) return 0;
+  const e = echoGain(S), L = S.life;
+  S.echoes += e; S.echoesAll += e; S.returns++;
+  S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
+  if (L.order.length) S.plan = L.order.slice();
+  S.life = newLife(S); S.acc = 0; return e;
+}
+
+/* ----- time ----- */
+function pulse(S){
+  const L = S.life;
+  if (autoOpen(S)) {
+    for (let i = GROWTHS.length - 1; i >= 0; i--) if (S.auto[GROWTHS[i].id]) grow(S, i, 100);
+    if (S.autoGraft) while (graftPts(S) >= 1) { const id = S.plan[L.order.length]; if (!id || !graft(S, id)) break; }
+  }
+  for (let i = GROWTHS.length - 1; i > 0; i--) if (L.n[i]) L.n[i - 1] += makes(S, i);
+  const inc = makes(S, 0); L.sap += inc; L.made += inc; S.sapAll += inc;
+  if (L.sap > 1e300) L.sap = 1e300; if (L.made > 1e300) L.made = 1e300; if (S.sapAll > 1e300) S.sapAll = 1e300;
+  L.pulses++;
+  while (L.made >= sapReq(S, L.sr) && L.sr < 500) L.sr++;
+  while (L.pulses >= pulseReq(L.pr)) L.pr++;
+  if (L.made > S.best) S.best = L.made;
+  if (S.sec >= 2 && ++S.wp >= woundPulses(S.bark.hands)) { S.wp = 0; S.wounds++; const d = woundYield(S); S.dead += d; S.deadAll += d; }
+  while (S.sec < 3) { const n = SECTIONS[S.sec + 1]; if (L.made < n.at || (n.hull && !hullOk(S))) break; S.sec++; }
+  if (S.sec >= 3) S.done = true;
+}
+// Play ms milliseconds. Whole pulses only; the rest waits in S.acc.
+function advance(S, ms){
+  ms = Math.max(0, Math.round(ms)); let left = ms, n = 0;
+  for (;;) {
+    const p = pulseMs(S), want = Math.max(0, p - S.acc);
+    if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
+    left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S); n++;
+  }
+  return n;
+}
+
+/* ----- saves ----- */
+const num = (v, d = 0, max = 1e300) => typeof v === 'number' && isFinite(v) && v >= 0 ? Math.min(v, max) : d;
+const int = (v, d = 0, max = 1e9) => Math.floor(num(v, d, max));
+function fromSave(o){   // takes any parsed JSON; returns a clean state, or null when it isn't a save
+  if (!o || typeof o !== 'object' || !Number.isInteger(o.v) || o.v < 1 || o.v > VERSION || !o.life || typeof o.life !== 'object' || !o.mem) return null;
+  const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, x.max || 1e6));
+  ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
+  ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
+  S.sec = int(o.sec, 0, 3); S.done = !!o.done; S.autoGraft = !!o.autoGraft;
+  pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark);
+  GROWTHS.forEach(x => S.auto[x.id] = !!(o.auto || {})[x.id]);
+  const ids = a => Array.isArray(a) ? a.filter(x => GB[x]).slice(0, 500) : [];
+  S.plan = ids(o.plan);
+  S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
+  S.log.forEach(k => S.told[k] = 1);
+  S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
+  const L = S.life = newLife(S), l = o.life;
+  L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pulses = int(l.pulses); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
+  GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, 1000); });
+  L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < L.sr + L.pr) { L.graft[id]++; L.order.push(id); } });
+  return S;
+}
+function toSave(S){ const o = Object.assign({}, S); delete o.told; return JSON.stringify(o); }
+// Beats that are due now and not told yet; marks them told
+function tell(S){
+  const out = [];
+  STORY.forEach(b => { if (!S.told[b.id] && b.when(S)) { S.told[b.id] = 1; S.log.push(b.id); out.push(b); } });
+  return out;
+}

@@ -1,0 +1,6 @@
+GROWTHS rootlet runner taproot bough burl crown
+MEMORY sap pulse ring gain store tier1 tier2 tier3
+GRAFTS sapwood deep beat echo mend
+BARK resin knife hands marrow
+SECTIONS vaults galleries bark heartwood
+STORY wake root runner ring log1 ready ret1 pods galleries graft short boughs auto bark w10 w25 burls r10 w50 r15 hull door

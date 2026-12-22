@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+// Adapted from Bone and Ash (hufle-beep/bone-and-ash).
+// The version code comes from the CI run number, so every build installs over the last one.
+def ciBuild = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+// The version name carries the game's version from sw.js, e.g. "0.2.0 (build 3)".
+def swFile = rootProject.file('../sw.js')
+def swMatch = swFile.exists() ? (swFile.text =~ /VERSION = 'selene-loop-([^']+)'/) : null
+def gameVersion = (swMatch != null && swMatch.find()) ? swMatch.group(1) : 'dev'
+
+android {
+    namespace 'io.github.hufle.seleneloop'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.hufle.seleneloop'
+        minSdk 26
+        targetSdk 34
+        versionCode ciBuild
+        versionName "${gameVersion} (build ${ciBuild})"
+    }
+
+    signingConfigs {
+        release {
+            // A fixed key in the repo, so updates install over the previous version and keep saves.
+            storeFile file(System.getenv('SL_KEYSTORE') ?: '../seleneloop.keystore')
+            storePassword System.getenv('SL_STORE_PASS') ?: 'seleneloop'
+            keyAlias System.getenv('SL_KEY_ALIAS') ?: 'seleneloop'
+            keyPassword System.getenv('SL_KEY_PASS') ?: 'seleneloop'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+}

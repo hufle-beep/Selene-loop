@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+node_modules/
+
+# The single-file copy that tools/onefile.mjs writes
+dist/
+
+# Secrets and device settings never go into git
+.env
+*.pem
+secrets.json
+local.properties

@@ -1,11 +1,15 @@
 // Browser checks: node tests/browser.js [shots-folder]. Needs Playwright (npm i -g playwright) and Chrome or Chromium.
 const path = require('path'), fs = require('fs'), {execSync} = require('child_process');
 let pw; try { pw = require('playwright'); } catch (e) { pw = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
-const url = 'file://' + path.resolve(process.env.F || path.join(__dirname, '../index.html')), out = process.argv[2];
+// Served over http like the real page: a file:// page can lose its storage on a reload in Chrome.
+const ROOT = path.join(__dirname, '..'), TYPE = {html:'text/html', js:'text/javascript', css:'text/css', svg:'image/svg+xml', png:'image/png', woff2:'font/woff2', webmanifest:'application/manifest+json'};
+const server = require('http').createServer((q, a) => { const f = path.join(ROOT, path.normalize(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, d) => { a.writeHead(e ? 404 : 200, {'content-type':TYPE[f.split('.').pop()] || 'text/plain'}); a.end(e ? '' : d); }); });
+let url = ''; const out = process.argv[2];
 const fix = n => fs.readFileSync(path.join(__dirname, 'fixtures', n + '.json'), 'utf8');
 const errs = []; let n = 0; const ok = (c, what) => { n++; if (!c) { errs.push(what); console.log('FAIL', what); } };
 const TABS = ['grow', 'roots', 'ship', 'log', 'more'];
 (async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r)); url = `http://127.0.0.1:${server.address().port}/`;
   const b = await pw.chromium.launch({executablePath:['/usr/bin/google-chrome', '/usr/bin/chromium'].find(fs.existsSync), args:['--no-sandbox']});
   const page = async (w, h, save, set) => {
     const c = await b.newContext({viewport:{width:w, height:h}, deviceScaleFactor:out ? 2 : 1}), p = await c.newPage(); p.on('pageerror', e => { errs.push(`${w}px: ${e.message}`); console.log('ERR', e.message); });
@@ -23,10 +27,25 @@ const TABS = ['grow', 'roots', 'ship', 'log', 'more'];
     await p.evaluate(() => { K7.S.life.made = 3e4; K7.S.life.pulses = 60; }); await p.waitForTimeout(2300); ok(await p.isVisible('#dlg'), 'the first return is announced'); await clear(p);
     await p.click('[data-tab=roots]'); await layout(p, 'roots, new'); await shot(p, 'new-roots'); await p.click('#ret'); ok(await p.isVisible('#dlg'), 'a return asks first'); await p.click('#dlg [data-dlg="1"]'); ok(await p.evaluate(() => K7.S.returns) === 0, 'keep growing keeps growing');
     await p.click('#ret'); await p.click('#dlg [data-dlg="0"]'); ok(await p.evaluate(() => K7.S.returns) === 1, 'the return goes through'); await clear(p);
-    await p.click('#mem-sap'); ok(await p.evaluate(() => K7.S.mem.sap) === 1, 'echoes buy memory'); await p.context().close();
+    await p.click('#mem-sap'); ok(await p.evaluate(() => K7.S.mem.sap) === 1, 'echoes buy memory'); ok(await p.isVisible('#mem-panel'), 'the panel stays open'); await p.click('#node-pulse'); ok(/Quicker/.test(await p.innerText('#mem-panel')), 'tapping a hexagon opens its panel'); await p.click('#node-tier3'); ok(/Locked. Needs Remember the Burls/.test(await p.innerText('#mem-panel')), 'a locked hexagon names what it needs'); await p.context().close();
   };
   const sizes = async (w, h, size) => {   // every tab at every stage
     for (const f of ['v1-galleries', 'v1-bark', 'v1-door']) { const p = await page(w, h, fix(f), {size, story:'log'}); await clear(p); for (const t of TABS) { if (t === 'grow' && w >= 900) continue; await p.click(`[data-tab=${t}]`); await p.waitForTimeout(120); await layout(p, `${w}px ${size} ${f} ${t}`); if (size === 'm') await shot(p, `${w}-${f}-${t}`); } await p.context().close(); }
+  };
+  const roots = async () => {   // cost colours, the honeycomb and the tree at the smallest size
+    const p = await page(360, 640, fix('v1-galleries'), {story:'log', size:'l'}); await clear(p); await p.click('[data-tab=roots]');
+    const set = e => p.evaluate(e => { K7.S.echoes = e; K7.draw(); return document.getElementById('node-sap').className; }, e), c = await p.evaluate(() => Math.floor(3 * Math.pow(2.1, K7.S.mem.sap)));
+    ok(await set(c - 1) === 'hx r', 'too expensive is red'); ok(await set(c) === 'hx y', 'just affordable is yellow'); ok(await set(c * 3) === 'hx g', 'cheap is green');
+    await p.evaluate(() => { K7.S.autoGraft = false; K7.S.life.sr += 3; K7.draw(); }); const b = await p.evaluate(() => K7.S.life.graft.echo); await p.click('#comb-echo'); await p.waitForTimeout(500); ok(await p.evaluate(() => { const r = document.getElementById('graft-panel').getBoundingClientRect(); return r.top >= 0 && r.bottom <= document.querySelector('nav').getBoundingClientRect().top; }), 'the panel comes into view');
+    await p.click('#graft-echo'); ok(await p.evaluate(() => K7.S.life.graft.echo) === b + 1, 'a graft is placed'); await p.click('[data-act=clear]'); ok(await p.evaluate(() => K7.S.life.order.length) === 0, 'grafts come back');
+    ok(await p.evaluate(() => { const r = [...document.querySelectorAll('[data-act=node]')].map(e => e.getBoundingClientRect()); return r.every((a, i) => r.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1)); }), 'hexagons never overlap');
+    ok(await p.evaluate(() => [...document.querySelectorAll('.hx b')].every(e => e.scrollWidth <= e.parentNode.clientWidth)), 'names fit their hexagons'); await p.context().close();
+  };
+  const app = async () => {   // inside the Android app, with a stand-in for its bridge
+    const c = await b.newContext({viewport:{width:390, height:844}}), p = await c.newPage(); p.on('pageerror', e => errs.push('app: ' + e.message)); await p.route('https://api.github.com/**', r => r.fulfill({json:{name:'Selene Loop for Android (build 7)'}, headers:{'access-control-allow-origin':'*'}}));
+    await p.addInitScript(() => { window.calls = []; window.AndroidBridge = {versionCode:() => 3, shareFile:(n, t) => calls.push(['share', n, t]), downloadUpdate:u => calls.push(['get', u])}; }); await p.goto(url); await p.waitForTimeout(400); await clear(p); await p.click('[data-tab=more]');
+    ok(/Build 7 is ready/.test(await p.innerText('#updtxt')), 'the app finds a newer build'); await p.click('[data-act=share]'); await p.click('[data-act=updget]'); const k = await p.evaluate(() => calls); ok(k[0][0] === 'share' && JSON.parse(k[0][2]).v === 1, 'the app shares a real save'); ok(/Selene-loop\/releases\/download\/android-latest\/SeleneLoop.apk$/.test(k[1][1]), 'the app downloads the fixed link');
+    await p.evaluate(() => { K7.S.dead = 5; dispatchEvent(new Event('pagehide')); }); ok(await p.evaluate(() => JSON.parse(localStorage.getItem('seleneloop.slot.1')).dead) === 5, 'the app saves when it goes to the background'); await layout(p, 'app, more'); await c.close();
   };
   const options = async () => {
     const p = await page(390, 844, fix('v1-bark'), {story:'log'}); await clear(p); await p.click('[data-tab=more]');
@@ -43,6 +62,11 @@ const TABS = ['grow', 'roots', 'ship', 'log', 'more'];
     await p.click('[data-tab=more]'); await p.click('[data-act=slot][data-id="1"]'); await p.waitForTimeout(200); await clear(p); ok(await p.evaluate(() => K7.S.returns) === r, 'slot 1 is untouched');
     const q = await p.context().newPage(); await q.goto(url); await q.waitForTimeout(500); ok(/another tab/.test(await p.innerText('#dlg')), 'a second tab stops the first'); await p.context().close();
   };
-  await Promise.all([fresh(), sizes(390, 844, 'm'), sizes(1280, 860, 'm')]); await Promise.all([sizes(360, 700, 'l'), options(), saves()]);
-  await b.close(); console.log(`browser: ${n} checks, ${errs.length} failed`); process.exit(errs.length ? 1 : 0);
+  const offline = async () => {   // the web version keeps working without a connection, on the same save
+    const p = await page(390, 844, fix('v1-bark'), {story:'log'}); await clear(p); await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise(f => navigator.serviceWorker.addEventListener('controllerchange', f)); return r.active.state; });
+    const n0 = await p.evaluate(() => K7.S.returns); await p.context().setOffline(true); await p.reload(); await p.waitForTimeout(400); await clear(p);
+    ok(await p.evaluate(() => K7.S.returns) === n0, 'plays offline on the same save'); ok(await p.evaluate(() => document.fonts.load('600 16px "Selene Display"').then(f => f.length === 1)), 'the fonts are there offline'); await p.context().close();
+  };
+  await Promise.all([fresh(), sizes(390, 844, 'm'), sizes(1280, 860, 'm'), app()]); await Promise.all([sizes(360, 700, 'l'), options(), saves(), roots(), offline()]);
+  await b.close(); server.close(); console.log(`browser: ${n} checks, ${errs.length} failed`); process.exit(errs.length ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); process.exit(1); });

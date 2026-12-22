@@ -1,0 +1,18 @@
+# Restore points
+
+Nothing is ever deleted from the git history, so every past version can be brought back. Three ways, quickest first:
+
+1. **The app:** the newest five builds stay on the [releases page](https://github.com/hufle-beep/Selene-loop/releases) as `android-build-N`. A newer app cannot be installed over with an older one without uninstalling, so copy the save first (More → Copy this save).
+2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
+3. **Fallback branches**, made before a big change and never deleted without the owner's word.
+
+## Fallback branches
+| Branch | What it holds |
+|---|---|
+| `fallback/2026-12-22-before-folders` | 0.1.0 (`6c16342`), the game as one file, before it was split into folders |
+
+## Known-good versions, newest first
+| Version | What it is | Checks |
+|---|---|---|
+| 0.2.0 | Roots page A, web version, Android app | full `check.sh` |
+| 0.1.0 (`6c16342`) | the core loop | full `check.sh` |

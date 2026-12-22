@@ -1,20 +1,39 @@
 # Handover
 
-**Now:** build 0.1.0, the core loop. Next: the owner plays it; then options for the next push.
+**Now:** build 0.2.0. Next steps: `roadmap.md`. The proposal for the project safety rules is with the owner.
 
-## How it is built
-- `index.html` is the whole game, with no build step. `<script id="logic">` holds the rules and the story, without screen access or randomness. `<script id="ui">` holds the screen, input and saving.
+## Where things are
+| Path | What |
+|---|---|
+| `index.html` | the page itself, no build step |
+| `js/rules.js` | rules and balance tables, saves; no screen access, no randomness |
+| `js/story.js` | the story moments |
+| `js/app.js` | screen, input, saving, the app's update check |
+| `css/`, `icons/` | look, fonts (with their licences), icon |
+| `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
+| `android/` | the app: a WebView around the same files |
+| `.github/workflows/` | builds the app, tags restore points |
+| `tools/`, `tests/` | bots, the full check, the single-file copy; every test (`tests/README.md`) |
+| `project/` | this file, roadmap, changelog, restore points, options |
+
+## How it works
+- The scripts are plain ones, loaded in order: rules, story, app.
 - Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives.
 - Saves: `seleneloop.slot.1` to `.3`, a backup `seleneloop.bak.N` from the last good load, damaged ones kept in `seleneloop.damaged.N`. Options: `seleneloop.set`. `fromSave` cleans everything it reads.
-- Balance lives in the tables at the top of the logic script.
+- The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
-## Tests (`bash tools/check.sh`)
-- `tests/rules.test.js`: the rules, time away against time played, a week away, story and lore wording.
-- `tests/saves.test.js`: round trips, old-save fixtures, tampered and foreign files.
-- `tests/pacing.test.js`: two bots (`tools/bot.js`) with pinned times.
-- `tests/browser.js`: real taps, every tab at 360, 390 and 1280 px, options, slots, damaged saves, a second tab.
+## Every push that changes the game
+1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
+2. `bash tools/check.sh` (about 15 s; `quick` leaves out the browser and is only for use while building).
+3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. New ids go into `tests/fixtures/ids.txt`.
+4. Push to `main`. GitHub builds the app in a few minutes and moves the fixed download link to it.
 
-## Bot numbers, build 0.1.0
+## The app
+- Id `io.github.hufle.seleneloop`; neither the id nor the key may change once it is installed anywhere.
+- The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
+- The web address needs GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
+
+## Bot numbers, build 0.1.0 (0.2.0 changed no numbers)
 | | Always open | A look every 3 hours |
 |---|---|---|
 | First return | 4.6 min | |
@@ -24,6 +43,3 @@
 | Longest wait for something new | 6.4 min | between looks |
 
 The options promised about 2.4 h always open (met) and about a day with a look every 3 hours. That second one came out at 7.4 h.
-
-## Open, options later
-Studies (ST) and tended seedlings (CR), Act II, what the Ember Crown does, sound, a web address for playing, an Android build.
