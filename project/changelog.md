@@ -2,6 +2,11 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.3.4 (2026-12-22): a countdown on the return button
+Owner's ask: "add a countdown to the button, showing how many rings needed to be able to return". Pick A.
+- While a return is not open yet, its button says "Return in 5 rings" and counts down to 1. Before, it named the total ("Needs 19 rings"), which still stands below it.
+- Only the text changed: rules, pace and save format are the same.
+
 ## 0.3.3 (2026-12-22): a button that spends echoes
 Owner's ask: returns not automated yet, "provide a button to automatically distribute remaining echoes", most expensive to cheapest. Pick A (everything, dearest first).
 - **Spend echoes** on the Roots page buys the dearest memory you can afford, looks again because prices rise, and goes on until nothing more can be bought. A short message names what was bought. Buying by hand works as before.
