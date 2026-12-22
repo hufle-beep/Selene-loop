@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.5.0 (cold review): a switch that vanishes when it is turned off; help that names sections still closed; a switch whose look depends on the page being rebuilt, with no test for it.
 - 0.4.1 (cold review): medians that hide new outliers; a check that something is absent, made on a page where it could never show; a floor that stronger bonuses reach sooner.
 - 0.4.0 (cold review): a word on the page that only a rebuild changes; two changes in one push whose numbers were credited to one of them; what an older build does with a newer save.
 - 0.3.5 (cold review): a time on the screen that doesn't say whether it is the whole or what is left; a bot number that only holds for one early choice (Boughs or none).

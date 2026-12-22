@@ -21,7 +21,7 @@ The game saves by itself, in the browser or the app you play in. The two don't s
 - **Taproot Galleries:** every ring gives a **graft** to place, until the next return.
 - **The Shattered Bark:** mended wounds give **deadwood** for permanent upgrades.
 - **The Heartwood:** once WARDEN is remembered, pulses give points for its **studies**, which are kept for good.
-- From the first Runner on, growths can grow by themselves, the dearest affordable one first, and later seedlings can place grafts in your order. You choose what, with a switch for each. Selene also grows while the game is closed.
+- Each section opens automation for the one before it: the Galleries for growths, the Bark for grafts and root memory, the Heartwood for deadwood. The dearest affordable goes first, and grafts follow your order. You choose what, with a switch for each. Selene also grows while the game is closed.
 
 ## Working on it
 

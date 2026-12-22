@@ -14,11 +14,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-22-before-folders` | 0.1.0 (`6c16342`), the game as one file, before it was split into folders |
 | `fallback/2026-12-22-before-studies` | 0.3.5 (`e87f6bb`), before the studies and save format 2 |
 | `fallback/2026-12-22-before-slow-pulse` | 0.4.0 (`7334aa2`), before the 5-second first pulse |
+| `fallback/2026-12-22-before-section-automation` | 0.4.1 (`dbc29ec`), before automation per section and its two new switches in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.4.1 | 5-second first pulse | full `check.sh` |
+| 0.5.0 | automation per section | full `check.sh` |
+| 0.4.1 (`dbc29ec`) | 5-second first pulse | full `check.sh` |
 | 0.4.0 (`7334aa2`) | WARDEN's studies, save format 2 | full `check.sh` |
 | 0.3.5 (`e87f6bb`) | the hint when pulse rings get slow | full `check.sh` |
 | 0.3.4 (`ac75243`) | the rings countdown on the return button | full `check.sh` |

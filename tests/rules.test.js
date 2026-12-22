@@ -65,14 +65,36 @@ test('spending echoes buys at the listed price, always the dearest, and leaves o
 test('the Heartwood\u2019s door needs both the sap and the mended hull', () => {
   const S = G(S => { S.sec = 2; S.life.made = 1e29; S.wounds = 70; }); R.pulse(S); assert.equal(S.sec, 2); S.wounds = R.HULL; R.pulse(S); assert.equal(S.sec, 3); assert.ok(S.done);
 });
-test('automation: every switch starts off; they open with the first Runner, for good', () => {
-  const n = G(); assert.ok(!n.autoGraft && R.GROWTHS.every(g => n.auto[g.id] === false));
-  const mk = f => G(S => { S.sec = 1; S.auto.rootlet = true; S.autoGraft = true; S.plan = ['deep', 'sapwood']; S.life.sr = 2; f(S); });
-  const a = mk(S => S.life.b[0] = 0), b = mk(S => { S.life.sap = 310; assert.ok(!R.autoOpen(S)); R.grow(S, 1); assert.ok(R.autoOpen(S)); }), c = mk(S => S.returns = 1), d = mk(S => { S.returns = 1; S.auto.rootlet = false; S.autoGraft = false; });
-  for (const S of [a, b, c, d]) R.pulse(S);
-  assert.deepEqual([a, b, c, d].map(S => S.life.b[0]), [0, 1, 1, 0]); assert.deepEqual([a, b, c, d].map(S => S.life.order.length), [0, 2, 2, 0]);
-  assert.deepEqual([b.life.b[2], b.auto.runner], [0, false]);   // only what was switched on
-  Object.assign(b.life, {sr:9}); R.doReturn(b); assert.ok(b.life.b[1] === 0 && R.autoOpen(b) && b.auto.rootlet && !b.auto.runner);   // a return keeps the choice
+test('automation: every switch starts off, and each section opens those of the one before it', () => {
+  const n = G(); assert.ok(!n.autoGraft && !n.autoMem && !n.autoBark && R.GROWTHS.every(g => n.auto[g.id] === false));
+  const open = S => [R.autoOpen, R.autoGraftOpen, R.autoMemOpen, R.autoBarkOpen].map(f => +f(S)).join('');
+  assert.deepEqual([0, 1, 2, 3, 4].map(k => open(G(S => { S.sec = k; S.life.b[1] = 5; }))), ['0000', '1000', '1110', '1111', '1111']);   // Runners open nothing any more
+  const mk = f => G(S => { S.sec = 1; S.auto.rootlet = true; S.life.sap = 10; f(S); });
+  const a = mk(S => S.sec = 0), b = mk(() => {}), c = mk(S => S.auto.rootlet = false); for (const S of [a, b, c]) R.pulse(S);
+  assert.deepEqual([a, b, c].map(S => S.life.b[0]), [0, 1, 0]); assert.equal(b.life.b[1], 0);   // only what was switched on
+  Object.assign(b.life, {sr:9}); R.doReturn(b); assert.ok(b.auto.rootlet && !b.auto.runner);   // a return keeps the choice
+});
+test('the first return opens the Taproot Galleries; so does the sap, and later returns open nothing', () => {
+  const S = G(S => S.life.sr = 3); assert.ok(R.doReturn(S)); assert.equal(S.sec, 1); S.life.sr = 9; assert.ok(R.doReturn(S)); assert.equal(S.sec, 1);
+  const T = G(S => S.life.made = 0.99e6); R.pulse(T); assert.equal(T.sec, 0); T.life.made = 1e6; R.pulse(T); assert.deepEqual([T.sec, T.returns], [1, 0]);
+  const B = G(S => { S.sec = 2; S.life.sr = 9; }); R.doReturn(B); assert.equal(B.sec, 2);
+});
+test('switches from before 0.5.0 stay: growths in a first life, grafts before the Bark until they are switched off', () => {
+  const S = G(S => { S.told.auto = 1; S.auto.rootlet = true; S.life.sap = 10; }); assert.ok(R.autoOpen(S)); R.pulse(S); assert.equal(S.life.b[0], 1);
+  const T = G(S => { S.sec = 1; S.returns = 1; S.life.sr = 2; S.plan = ['deep']; S.autoGraft = true; }); assert.ok(R.autoGraftOpen(T)); R.pulse(T); assert.equal(T.life.graft.deep, 2); T.autoGraft = false; assert.ok(!R.autoGraftOpen(T));
+});
+test('root memory by itself: spends at the return like the button, from the Bark on, and Pod reserve counts for the next life', () => {
+  const mk = (sec, on) => G(S => { S.sec = sec; S.returns = 4; S.autoMem = on; S.mem.sap = 2; S.echoes = 100; S.life.sr = 20; });
+  const a = mk(2, true), b = mk(2, false), c = mk(1, true); for (const S of [a, b, c]) assert.ok(R.doReturn(S)); assert.deepEqual(b.mem, c.mem); assert.equal(b.mem.sap, 2); assert.equal(c.echoes, b.echoes);
+  R.spendEchoes(b); assert.deepEqual([a.mem, a.echoes], [b.mem, b.echoes]); assert.ok(a.mem.store > 0); assert.equal(a.life.sap, 10 * Math.pow(12, a.mem.store));
+  const d = G(S => { S.sec = 2; S.returns = 9; S.autoMem = true; S.wounds = R.HULL; S.life.made = 1e29; Object.assign(S.mem, {sap:60, pulse:20, ring:12, gain:20, store:6, tier1:1, tier2:1, tier3:1}); S.echoes = 600; }); R.pulse(d); assert.deepEqual([d.sec, d.mem.warden, d.echoes], [3, 1, 100]);   // what a new section puts up for sale is bought at once
+});
+test('deadwood by itself: the dearest that can be made, looked at again after each, from the Heartwood on', () => {
+  const go = (dead, bark, sec = 3) => { const S = G(S => { S.sec = sec; S.dead = dead; Object.assign(S.bark, bark); S.autoBark = true; }); R.autoSpend(S); return [S.bark.resin, S.bark.knife, S.bark.hands, S.bark.marrow, S.dead].join(' '); };
+  assert.deepEqual([go(5, {}), go(6, {}), go(20, {}), go(43, {}), go(43, {}, 2)], ['0 0 0 0 5', '1 0 0 0 0', '0 0 0 1 0', '0 1 1 1 0', '0 0 0 0 43']);
+  assert.equal(go(1e300, {}).split(' ').slice(0, 4).join(), R.BARK.map(b => b.max).join());
+  const S = G(S => { S.sec = 3; S.dead = 5.5; S.wp = 29; S.autoBark = true; }), T = G(S => { S.sec = 3; S.dead = 5.5; S.wp = 29; }); R.pulse(S); R.pulse(T); assert.deepEqual([S.bark.resin, S.dead, T.bark.resin, T.dead], [1, 0.5, 0, 6.5]);   // a wound pays, and it is spent
+  assert.equal(R.barkNext(G(S => S.dead = 1e9)), null);
 });
 test('time away equals time played, to the last digit', () => {
   const mk = () => { const S = require('../tools/bot.js').play('open', {maxH:1.4}).state; S.done = false; S.autoGraft = true; return S; };
@@ -108,7 +130,7 @@ test('buying gives no bonus, by hand or by itself; each ring makes every growth 
   const S = G(S => { S.life.n = [10, 10, 10, 10, 10, 10]; S.life.b = [1, 1, 1, 1, 1, 1]; }), all = () => S.life.n.map((x, i) => R.makes(S, i)), a = all();
   S.life.b = [9, 9, 9, 9, 9, 9]; assert.deepEqual(all(), a);
   S.life.sr = 1; S.life.pr = 1; all().forEach((x, i) => assert.ok(Math.abs(x / a[i] - 1.14 * 1.14) < 1e-9, 'growth ' + i));
-  const h = G(S => S.returns = 1), s = G(S => S.returns = 1); R.GROWTHS.forEach(g => s.auto[g.id] = true);
+  const h = G(S => { S.returns = 1; S.sec = 1; }), s = G(S => { S.returns = 1; S.sec = 1; }); R.GROWTHS.forEach(g => s.auto[g.id] = true);
   for (let k = 0; k < 1800; k++) { for (;;) { const c = [0, 1, 2, 3, 4, 5].filter(i => R.growPlan(h, i, 1).k).sort((a, b) => R.growCost(h, b) - R.growCost(h, a)); if (!c.length) break; R.grow(h, c[0]); } R.pulse(h); R.pulse(s); }
   assert.ok(s.life.made > 1e4); assert.deepEqual([h.life.made, h.life.n], [s.life.made, s.life.n]);
 });
@@ -175,7 +197,7 @@ test('each study does what its text says', () => {
 });
 test('study prices follow what a level was measured to be worth: 100, 70, 55 and 25 of sap flow', () => { assert.deepEqual(['flow', 'form', 'recall', 'grain'].map(i => R.studyCost(W(), i)), [2000, 1400, 1100, 500]); assert.equal(R.studyCost(W(S => S.study.grain = 3), 'grain'), Math.floor(500 * Math.pow(2.2, 3))); });
 test('studies: time away gives exactly what time played gives', () => {
-  const mk = () => W(S => { S.returns = 5; S.move = true; S.life.sr = 20; S.life.n[0] = 50; S.mem.study = 5; }), a = mk(), b = mk(); R.advance(a, 6 * 3600e3); for (let i = 0; i < 6 * 360; i++) R.advance(b, 10e3); assert.deepEqual(all(a), all(b)); assert.ok(R.STUDIES.some(x => a.study[x.id] > 0));
+  const mk = () => W(S => { S.returns = 5; S.move = true; S.autoBark = true; S.life.sr = 20; S.life.n[0] = 50; S.mem.study = 5; }), a = mk(), b = mk(); R.advance(a, 6 * 3600e3); for (let i = 0; i < 6 * 360; i++) R.advance(b, 10e3); assert.deepEqual(all(a), all(b)); assert.ok(R.STUDIES.some(x => a.study[x.id] > 0) && a.bark.resin > 0);
 });
 test('the Canopy Gardens are found at 1e45 sap in one life, and nothing lies past them yet', () => { const S = W(S => { S.life.made = 0.9e45; }); R.pulse(S); assert.equal(S.sec, 3); S.life.made = 1e45; R.pulse(S); assert.equal(S.sec, 4); R.pulse(S); assert.equal(S.sec, 4); });
 test('a pulse starts at 5 s; the first return makes it 2.2 times as fast for good, each Quicker heartwood level 12%, each Heartbeat graft 10%', () => {

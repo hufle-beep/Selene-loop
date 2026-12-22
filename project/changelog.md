@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.5.0 (2026-12-22): automation per section
+Owner's ask: "gate automation unlocks per section ... unlocking the taproot galleries is what gates the automation for seedling vaults, shattered barks unlocks automation for roots, unlocking the heartwood unlocks automation for the shattered bark"; deadwood "most expensive affordable to cheapest". Pick A.
+- **The Taproot Galleries** open the switches for growths (before: the first Runner). The first return now opens the Galleries too, besides 1M sap in one life.
+- **The Shattered Bark** opens the switches for grafts and, new, for root memory: it spends the echoes at each return, dearest first, before the next life starts.
+- **The Heartwood** opens a new switch for deadwood: the dearest that can be made, looking again after each.
+- Every switch starts off. Returns stay by hand, and WARDEN's move-on switch is as before.
+- The story, the help, the return dialog and the goal line say so. The help no longer names automation from sections that are still closed.
+- Running games: a first life that had its growth switches keeps them, and automatic grafts that are on stay on. Once switched off before the Bark, that switch comes back with the Bark.
+- Bots, hours to the Heartwood / to 1e45 sap, 0.4.1 by hand to 0.5.0 with every switch on: always open 2.33 / 4.17 to 2.68 / 4.53; middle of 25 habits 2.79 / 5.03 to 2.82 / 5.79; 10-minute looks 6.1 / 15.6 to 6.2 / 14.8; 3-minute looks 6.8 / 17.3 to 6.8 / 19.8. With root memory left by hand: 2.23 / 4.25, 2.80 / 5.10, 6.0 / 13.3 and 6.8 / 16.6. Pinned times changed with this pick; the player who returns only on the hint goes from 3.46 to 4.33 h.
+- Save format stays 2, with two new entries (`autoMem`, `autoBark`), 31 more characters on a save of 3,091. Saves without them load with both off. Fallback branch: `fallback/2026-12-22-before-section-automation`.
+
 ## 0.4.1 (2026-12-22): a slower first pulse, woken by the first return
 Owner's ask: "The initial pulse should be 5 seconds, not 2, but recalculate the bonuses that reduce the pulse speed, so the overall game takes the same time as now". Picks: A, then A again once the build showed that the Spend echoes button bought the first design's big jump too late.
 - A pulse takes 5 seconds in the first life, was 2. The first return wakes the Heartwood: every later life beats 2.2 times as fast.

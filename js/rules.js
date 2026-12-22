@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.4.1';
+const VERSION = 2, BUILD = '0.5.0';
 const PULSE_MS = 5000, PULSE_MIN = 200;
 const WAKE = 2.2;                       // the first return wakes the Heartwood: every later life beats this much faster
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
@@ -21,7 +21,8 @@ const GROWTHS = [
 ];
 const GI = {}; GROWTHS.forEach((x, i) => GI[x.id] = i);
 
-// Sections of Selene. at: sap made in one life that opens it.
+// Sections of Selene. at: sap made in one life that opens it. The first return opens the Taproot Galleries as well.
+// Each section opens the switches for the one before it: see the Open functions below.
 const SECTIONS = [
   {id:'vaults',    name:'Seedling Vaults',    sub:'Root deck \u00b7 seedling stock',         at:0},
   {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:1e6},
@@ -96,7 +97,7 @@ const startSap = l => l ? 10 * Math.pow(12, l) : 10;
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, plan:[], log:[], told:{}, done:false, hist:[], life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, plan:[], log:[], told:{}, done:false, hist:[], life:null};
   GROWTHS.forEach(x => S.auto[x.id] = false);   // the player chooses, in each game
   S.life = newLife(S); return S;
 }
@@ -127,7 +128,11 @@ const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a h
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return S.sec >= (MB[id].sec || 0) && (!r || S.mem[r[0]] >= r[1]); };
 const barkCost = (S, id) => Math.floor(BB[id].base * Math.pow(BB[id].g, S.bark[id]));
-const autoOpen = S => S.returns > 0 || S.life.b[1] > 0;   // the switches: from the first Runner on, and in every later life
+// The switches, one section behind: the Galleries open those for growths, the Bark for grafts and root memory, the Heartwood for deadwood.
+const autoOpen = S => S.sec >= 1 || !!S.told.auto;        // told.auto: a first life from before 0.5.0 that had its switches keeps them
+const autoGraftOpen = S => S.sec >= 2 || S.autoGraft;     // on since before 0.5.0: it stays until it is switched off
+const autoMemOpen = S => S.sec >= 2;
+const autoBarkOpen = S => S.sec >= 3;
 const studyOpen = S => S.mem.warden > 0;
 const studyFull = (S, id) => S.study[id] >= SB[id].max;
 const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(STUDY_G, S.study[id]));
@@ -160,6 +165,10 @@ function remember(S, id){
 const memNext = S => MEMORY.reduce((a, m) => memOpen(S, m.id) && S.mem[m.id] < m.max && memCost(S, m.id) <= S.echoes && (!a || memCost(S, m.id) > memCost(S, a.id)) ? m : a, null);
 // Spends echoes, dearest first, looking again after each level because prices rise. Returns the ids bought, in order.
 function spendEchoes(S){ const got = []; for (let m; (m = memNext(S)) && remember(S, m.id);) got.push(m.id); return got; }
+// Deadwood in the same way: the dearest that can be made now, looking again after each
+const barkNext = S => S.sec < 2 ? null : BARK.reduce((a, x) => S.bark[x.id] < x.max && barkCost(S, x.id) <= S.dead && (!a || barkCost(S, x.id) > barkCost(S, a.id)) ? x : a, null);
+function spendDead(S){ for (let x; (x = barkNext(S)) && mendBuy(S, x.id);); }
+function autoSpend(S){ if (S.autoMem && autoMemOpen(S)) spendEchoes(S); if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
 // Points go into the chosen study until they run out or it is full; the rest wait, and none are lost while this seedling lives.
 function studyFlow(S){
   const L = S.life;
@@ -182,6 +191,8 @@ function doReturn(S){
   S.echoes += e; S.echoesAll += e; S.returns++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (L.order.length) S.plan = L.order.slice();
+  if (S.sec < 1) S.sec = 1;   // the first return opens the Taproot Galleries
+  autoSpend(S);               // before the new life starts, so Pod reserve counts for it
   S.life = newLife(S); S.acc = 0; return e;
 }
 
@@ -215,9 +226,11 @@ function pulse(S){
   while (L.made >= sapReq(S, L.sr) && L.sr < 500) L.sr++;
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   if (L.made > S.best) S.best = L.made;
-  if (S.sec >= 2 && ++S.wp >= woundPulses(S.bark.hands)) { S.wp = 0; S.wounds++; const d = woundYield(S); S.dead += d; S.deadAll += d; }
+  if (S.sec >= 2 && ++S.wp >= woundPulses(S.bark.hands)) { S.wp = 0; S.wounds++; const d = woundYield(S); S.dead += d; S.deadAll += d; autoSpend(S); }
   if (studyOpen(S)) { if (++S.sp >= STUDY_P) { S.sp = 0; L.pts += studyGain(S); } studyFlow(S); }
+  const was = S.sec;
   while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if (L.made < n.at || (n.hull && !hullOk(S))) break; S.sec++; }
+  if (S.sec > was) autoSpend(S);   // a new section can put new memory up for sale
   if (S.sec >= 3) S.done = true;
 }
 // Play ms milliseconds. Whole pulses only; the rest waits in S.acc.
@@ -239,7 +252,8 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, x.max || 1e6));
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
-  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft;
+  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark;
+  if (S.returns > 0 && S.sec < 1) S.sec = 1;   // returned before 0.5.0, when a return did not open the Galleries yet
   pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark); pick(STUDIES, o.study, S.study);
   STUDIES.forEach(x => { const p = num((o.put || {})[x.id]); S.put[x.id] = studyFull(S, x.id) ? 0 : p < studyCost(S, x.id) ? p : studyCost(S, x.id) - 1; });
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);

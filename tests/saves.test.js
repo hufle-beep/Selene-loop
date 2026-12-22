@@ -23,7 +23,7 @@ test('every save version there has been has a fixture', () => {
 });
 test('each game keeps its own automation choice through a save, whatever the log says', () => {
   for (const log of [[], ['auto']]) for (const v of [true, false]) {
-    const S = R.newGame(0); S.returns = 3; S.log = log; S.auto.runner = v; S.autoGraft = v; const T = rt(S);
+    const S = R.newGame(0); S.returns = 3; S.log = log; S.auto.runner = v; S.autoGraft = S.autoMem = S.autoBark = v; const T = rt(S); assert.deepEqual([T.autoMem, T.autoBark], [v, v]);
     assert.deepEqual([T.auto.runner, T.autoGraft, T.auto.rootlet], [v, v, false]);
   }
 });
@@ -39,8 +39,8 @@ test('a life from before pulse rings filled from 0 keeps its rings and never sho
 });
 test('a first life from 0.3.1, saved with switches on that nobody had seen, waits for the player to choose', () => {
   const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v1-first-life-031.json'), 'utf8')); assert.ok(o.auto.rootlet && o.autoGraft && o.life.b[1] > 0 && o.returns === 0);
-  const S = R.fromSave(o), b = S.life.b.slice(); assert.ok(R.autoOpen(S) && !S.autoGraft && Object.values(S.auto).every(x => !x)); R.advance(S, 600e3); assert.deepEqual(S.life.b, b);
-  R.tell(S); S.auto.rootlet = true; assert.ok(rt(S).auto.rootlet);   // chosen in the first life: kept
+  const S = R.fromSave(o), b = S.life.b.slice(); assert.ok(!R.autoOpen(S) && !S.autoGraft && Object.values(S.auto).every(x => !x)); R.advance(S, 600e3); assert.deepEqual(S.life.b, b);
+  S.told.auto = 1; S.log.push('auto'); S.auto.rootlet = true; assert.ok(rt(S).auto.rootlet);   // chosen in the first life: kept
   o.returns = 1; assert.ok(R.fromSave(o).auto.rootlet);   // shown since the first return: kept
 });
 test('tampered studies come back clean and play on', () => {
@@ -50,4 +50,9 @@ test('tampered studies come back clean and play on', () => {
 });
 test('a save from before the studies starts them empty, and is written as version 2', () => {
   const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v1-door.json'), 'utf8')), S = R.fromSave(o); assert.equal(o.v, 1); assert.equal(JSON.parse(R.toSave(S)).v, 2); assert.ok(!R.studyOpen(S) && R.memOpen(S, 'warden')); assert.equal(S.desk, ''); assert.equal(S.move, false);
+});
+test('saves from before 0.5.0 start the new switches off; one that has returned finds the Galleries open', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), S = R.fromSave(load('v2-studies.json')); assert.deepEqual([S.autoMem, S.autoBark, S.autoGraft], [false, false, true]);
+  const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(R.fromSave(o).sec, 0); o.returns = 1; assert.equal(R.fromSave(o).sec, 1);
+  const N = load('v2-automation.json'), T = R.fromSave(N); assert.ok(N.autoMem && N.autoBark && T.autoMem && T.autoBark);
 });

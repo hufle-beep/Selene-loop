@@ -19,6 +19,9 @@
 - `>` against `>=` at `SLOW_MS`: no level of pulse memory and Heartbeat graft makes a ring take exactly 10 minutes;
 - the last loop in `graftNext` going one step too far: it only tries a graft again that was just refused;
 - the growth loop in `pulse` starting one step too high: that step does not exist, so nothing happens;
+- in `barkNext`, which of two at exactly the same price goes first, and `<=` 2 for the section: the switch only works from section 3 on, where both are the same;
+- where a section is set to 1 when it is under 1, `<=`: it is then set to the 1 it already is;
+- in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;
 - `>` against `>=` where a number is cut to 1e300, or where a tenth is shown (0.004): the result is the same.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.
