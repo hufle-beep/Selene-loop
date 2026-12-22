@@ -154,6 +154,7 @@ function vRoots(){
   const L = S.life;
   build('v-roots', [S.returns, S.sec, selM, selG, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoOpen(S), S.autoGraft, S.plan.length > 0, L.order.length > 0].join('|'), () => `
     <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
+      <p id="slow" hidden></p>
       <canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas>
       <div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
       <div class="prog"><p><span id="ks"></span><span class="num" id="rs"></span></p><div class="bar"><i id="rsf"></i></div><p><span id="kp"></span><span class="num" id="rp"></span></p><div class="bar c"><i id="rpf"></i></div></div>
@@ -167,6 +168,8 @@ function vRoots(){
   T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(pn)} of ${fmt(q)} pulses`); X('rpf', pn / q);
   T('ret', can ? 'Return to the roots' : `Return in ${n - r} ring${n - r === 1 ? '' : 's'}`); if ($('ret').disabled === can) $('ret').disabled = !can;
   T('rethint', can ? 'More rings bring more echoes. The next return will need ' + (NEED_BASE + Math.floor(NEED_STEP * (S.returns + 1) + 1e-9)) + '.' : 'A return ends this seedling\u2019s life. Growths, sap and grafts start over; everything learned stays.');
+  const slow = slowRings(S); if ($('slow').hidden === slow) $('slow').hidden = !slow;
+  T('slow', slow ? `Pulse rings are slow now: ring ${L.pr + 1} takes ${dur(pulseRingMs(S))} in all. A return now brings ${fmt(echoGain(S))} echoes.` : '');
   T('ech', fmt(S.echoes));
   if (S.returns) {
     const none = !memNext(S); if ($('spend').disabled !== none) $('spend').disabled = none;
@@ -210,7 +213,7 @@ const FAQ = [
   ['How do I start?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, Taproots make Runners.'],
   ['What is a pulse?', 'The beat of the Heartwood, and the only moment anything happens. It starts at one every 2 seconds. The ring of light on the small trunk shows the next one coming.'],
   ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
-  ['When should I return to the roots?', 'Once you have the rings it needs and new ones come slowly. A return brings echoes, and more rings bring more of them. The rings needed go up by about one with each return.'],
+  ['When should I return to the roots?', 'Once you have the rings it needs and new ones come slowly. When a pulse ring takes more than 10 minutes, a line under the return button says so. A return brings echoes, and more rings bring more of them. The rings needed go up by about one with each return.'],
   ['What stays after a return?', 'Echoes, root memory, open sections, deadwood and what you made with it, mended wounds, and the Ship log. Sap, growths, rings and grafts start over.'],
   ['How do I spend echoes?', 'On root memory, under Roots. Tap a hexagon to choose for yourself, or press Spend echoes: it buys the dearest memory you can afford, again and again, until nothing more can be bought. What is bought stays for good.', () => S.returns > 0],
   ['How do grafts work?', 'Each ring gives one graft to place. A level always adds the same amount, so the first level of a graft is worth more than the tenth. You can take them back at any time and place them again; automatic grafting then stops until you switch it back on.', () => S.sec >= 1],

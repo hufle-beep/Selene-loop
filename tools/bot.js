@@ -2,7 +2,7 @@
 const path = require('path'), fs = require('fs');
 const JS = process.env.JS || path.join(__dirname, '../js');   // JS=<folder> plays other rules
 const src = ['rules.js', 'story.js'].map(f => fs.readFileSync(path.join(JS, f), 'utf8')).join('\n');
-const R = new Function(src + '\nreturn {GROWTHS,SECTIONS,spendEchoes:typeof spendEchoes === "undefined" ? null : spendEchoes,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
+const R = new Function(src + '\nreturn {GROWTHS,SECTIONS,slowRings:typeof slowRings === "undefined" ? null : slowRings,spendEchoes:typeof spendEchoes === "undefined" ? null : spendEchoes,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,pulseRingMs:typeof pulseRingMs === "undefined" ? null : pulseRingMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
 const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1};
 function play(style, o = {}){
   const S = R.newGame(0), at = {}, big = [0], retT = []; let taps = 0, lastRing = 0, lr = 0, sec = 0, t = 0, wounds = null;
@@ -22,7 +22,7 @@ function play(style, o = {}){
     }
     if (S.sec >= 2) for (let ok = 1; ok;) { ok = 0; const b = R.BARK.filter(x => S.bark[x.id] < x.max).sort((a, c) => R.barkCost(S, a.id) - R.barkCost(S, c.id))[0]; if (b && R.mendBuy(S, b.id)) { ok = 1; taps++; big.push(t); } }
     const len = S.life.ms, idle = t - lastRing;
-    if (R.canReturn(S) && (idle > Math.max(60e3, len * .12) || (style !== 'open' && len > every * .8))) {
+    if (o.hint ? R.slowRings(S) : R.canReturn(S) && (idle > Math.max(60e3, len * .12) || (style !== 'open' && len > every * .8))) {   // hint: returns only when the game says rings are slow
       R.doReturn(S); taps++; retT.push(t); lr = 0; lastRing = t;
       if (o.button) { if (R.spendEchoes(S).length) { taps++; big.push(t); } }   // the Spend echoes button in place of buying by hand
       else for (let ok = 1; ok;) { ok = 0; const m = R.MEMORY.filter(x => S.mem[x.id] < x.max && R.memOpen(S, x.id) && S.echoes >= R.memCost(S, x.id)).sort((a, b) => /tier/.test(b.id) - /tier/.test(a.id) || R.memCost(S, a.id) - R.memCost(S, b.id))[0]; if (m) { R.remember(S, m.id); ok = 1; taps++; big.push(t); } }
