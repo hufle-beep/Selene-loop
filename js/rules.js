@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 1, BUILD = '0.3.0';
+const VERSION = 1, BUILD = '0.3.1';
 const PULSE_MS = 2000, PULSE_MIN = 200;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const AUTO_RETURNS = 1;                 // automation opens after this many returns
@@ -98,7 +98,8 @@ const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
 const growCost = (S, i, k = 0) => GROWTHS[i].base * Math.pow(GROWTHS[i].g, S.life.b[i] + k);
 const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ringMult(S) * (i ? graftV(S, 'deep') : sapMult(S));   // per pulse
 const sapReq = (S, k) => 50 * Math.pow(8 * Math.pow(0.97, S.mem.ring), k) * Math.pow(1.02, k * k);              // sap made this life
-const pulseReq = k => Math.ceil(22 * Math.pow(1.3, k));                                                        // pulses this life
+const pulseReq = k => Math.ceil(10 * Math.pow(1.25, k));                                                       // pulses for ring k alone: each fills from 0
+const PULSE_SUM = [0]; for (let k = 0; k < 120; k++) PULSE_SUM.push(PULSE_SUM[k] + pulseReq(k));                // pulses this life when k rings are closed
 const woundPulses = l => Math.max(8, Math.round(WOUND_P * Math.pow(0.88, l)));
 const woundYield = S => (1 + 0.1 * rings(S)) * Math.pow(1.3, S.bark.knife) * graftV(S, 'mend');
 const echoGain = S => Math.floor(Math.pow(rings(S), 1.35) * Math.pow(1.35, S.mem.gain) * (1 + 0.05 * S.returns) * graftV(S, 'echo') * Math.pow(1.12, S.bark.marrow) + 1e-9);
@@ -163,7 +164,7 @@ function pulse(S){
   if (L.sap > 1e300) L.sap = 1e300; if (L.made > 1e300) L.made = 1e300; if (S.sapAll > 1e300) S.sapAll = 1e300;
   L.pulses++;
   while (L.made >= sapReq(S, L.sr) && L.sr < 500) L.sr++;
-  while (L.pulses >= pulseReq(L.pr)) L.pr++;
+  while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   if (L.made > S.best) S.best = L.made;
   if (S.sec >= 2 && ++S.wp >= woundPulses(S.bark.hands)) { S.wp = 0; S.wounds++; const d = woundYield(S); S.dead += d; S.deadAll += d; }
   while (S.sec < 3) { const n = SECTIONS[S.sec + 1]; if (L.made < n.at || (n.hull && !hullOk(S))) break; S.sec++; }
@@ -199,6 +200,8 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
   const L = S.life = newLife(S), l = o.life;
   L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pulses = int(l.pulses); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
+  L.pulses = Math.max(L.pulses, PULSE_SUM[L.pr]);   // rings closed under the amounts before 0.3.1 stay; pulses beyond them count towards the next ones
+  while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, 1000); });
   L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < L.sr + L.pr) { L.graft[id]++; L.order.push(id); } });
   return S;

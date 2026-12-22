@@ -2,6 +2,12 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.3.1 (2026-12-22): pulse rings fill from 0
+Owner's ask: "each pulse ring has to fill from scratch again". Pick A (F10).
+- Each pulse ring starts at 0 and needs its whole amount: 10 pulses, then 25% more per ring. Before, one count ran through the whole life: 22 pulses, then 30% more.
+- Bots, hours to the Heartwood's door, 0.3.0 to 0.3.1: always open 2.24 to 2.20, 10-minute looks 5.9 to 5.8, 3-minute looks 9.1 both. Pinned times changed with this pick. The Taproot Galleries open at 0.36 h, was 0.18 h.
+- Save format unchanged. A running life keeps its closed rings, and pulses beyond them count towards the next one.
+
 ## 0.3.0 (2026-12-22): no bonus for buying, early automation
 Owner's ask: no manual play bonus, full automation as the eventual goal. Pick A: TX + RB + A1 + LG + DC.
 - **RB:** the 10% each bought growth gave is gone. Each ring makes every growth 14% stronger for that life.

@@ -30,3 +30,9 @@ test('names every object carries are no grafts: such a save loads and plays on',
   const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {returns:5, sec:1, plan:['constructor', 'toString', ['deep']], log:['auto'], autoGraft:true}); o.life.sr = 4; o.life.order = ['constructor'];
   const S = R.fromSave(o); assert.deepEqual([S.plan, S.life.order], [[], []]); R.advance(S, 1e4); assert.equal(R.graftPts(S), 4);
 });
+test('a life from before pulse rings filled from 0 keeps its rings and never shows an overfull one', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); o.life.pulses = 200; o.life.pr = 9; const S = R.fromSave(o);
+  assert.equal(S.life.pr, 9); R.advance(S, 2000 * 74); assert.equal(S.life.pr, 9); R.advance(S, 2000); assert.equal(S.life.pr, 10);
+  o.life.pulses = 300; assert.equal(R.fromSave(o).life.pulses, 300); assert.equal(R.fromSave(o).life.pr, 9);   // further along than that: nothing is taken
+  o.life.pulses = 21; o.life.pr = 0; assert.equal(R.fromSave(o).life.pr, 1); o.life.pulses = 23; assert.equal(R.fromSave(o).life.pr, 2);   // rings already due close on load
+});

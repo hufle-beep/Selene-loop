@@ -161,9 +161,9 @@ function vRoots(){
     ${S.returns ? `<div class="head"><h2>Root memory</h2><div class="stat"><div class="c"><b id="ech"></b><small>echoes to spend</small></div></div></div>${treeHtml()}` : ''}
     ${S.sec >= 1 ? combHtml() : ''}
     ${S.returns ? `<details><summary>Past seedlings</summary><table><tr><th>Seedling</th><th>Lived</th><th>Rings</th><th>Echoes</th></tr>${S.hist.map(h => `<tr><td>${h.n}</td><td>${dur(h.ms)}</td><td class="num">${h.r}</td><td class="num">${fmt(h.e)}</td></tr>`).join('')}</table></details>` : ''}`);
-  const r = rings(S), n = needRings(S), can = canReturn(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), prev = L.pr ? pulseReq(L.pr - 1) : 0;
+  const r = rings(S), n = needRings(S), can = canReturn(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), pn = L.pulses - PULSE_SUM[L.pr];
   T('ks', `Sap ring ${L.sr + 1}`); T('kp', `Pulse ring ${L.pr + 1}`); T('rf', `${r} of ${n}`); T('lt', dur(L.ms)); T('nxe', fmt(echoGain(S)));
-  T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(L.pulses)} of ${fmt(q)} pulses`); X('rpf', (L.pulses - prev) / (q - prev));
+  T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(pn)} of ${fmt(q)} pulses`); X('rpf', pn / q);
   T('ret', can ? 'Return to the roots' : `Needs ${n} rings`); if ($('ret').disabled === can) $('ret').disabled = !can;
   T('rethint', can ? 'More rings bring more echoes. The next return will need ' + (NEED_BASE + Math.floor(NEED_STEP * (S.returns + 1) + 1e-9)) + '.' : 'A return ends this seedling\u2019s life. Growths, sap and grafts start over; everything learned stays.');
   T('ech', fmt(S.echoes));
@@ -207,7 +207,7 @@ function vLog(){
 const FAQ = [
   ['How do I start?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, Taproots make Runners.'],
   ['What is a pulse?', 'The beat of the Heartwood, and the only moment anything happens. It starts at one every 2 seconds. The ring of light on the small trunk shows the next one coming.'],
-  ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
+  ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
   ['When should I return to the roots?', 'Once you have the rings it needs and new ones come slowly. A return brings echoes, and more rings bring more of them. The rings needed go up by about one with each return.'],
   ['What stays after a return?', 'Echoes, root memory, open sections, deadwood and what you made with it, mended wounds, and the Ship log. Sap, growths, rings and grafts start over.'],
   ['How do grafts work?', 'Each ring gives one graft to place. A level always adds the same amount, so the first level of a graft is worth more than the tenth. You can take them back at any time and place them again; automatic grafting then stops until you switch it back on.', () => S.sec >= 1],

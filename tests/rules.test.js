@@ -102,3 +102,8 @@ test('automatic grafts share evenly once some in the order are full', () => {
   const S = G(S => { S.returns = 1; S.sec = 1; S.life.sr = 45; S.plan = ['beat', 'beat', 'beat', 'echo', 'echo', 'echo', 'deep', 'sapwood']; }); R.pulse(S);
   const g = S.life.graft; assert.deepEqual([g.beat, g.echo, g.deep + g.sapwood], [10, 10, R.rings(S) - 20]); assert.ok(Math.abs(g.deep - g.sapwood) <= 1, JSON.stringify(g));
 });
+test('each pulse ring fills from 0 and needs its whole amount: 10, 13, 16, 20', () => {
+  assert.deepEqual([0, 1, 2, 3, 9].map(R.pulseReq), [10, 13, 16, 20, 75]);
+  const S = G(), at = []; for (let n = 1; n <= 60; n++) { const p = S.life.pr; R.pulse(S); if (S.life.pr > p) at.push(n); } assert.deepEqual(at, [10, 23, 39, 59]);
+  assert.equal(S.life.pulses - R.PULSE_SUM[S.life.pr], 1);
+});

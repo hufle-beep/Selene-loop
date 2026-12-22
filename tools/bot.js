@@ -2,7 +2,7 @@
 const path = require('path'), fs = require('fs');
 const JS = process.env.JS || path.join(__dirname, '../js');   // JS=<folder> plays other rules
 const src = ['rules.js', 'story.js'].map(f => fs.readFileSync(path.join(JS, f), 'utf8')).join('\n');
-const R = new Function(src + '\nreturn {GROWTHS,SECTIONS,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,AUTO_RETURNS,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,makes,growPlan,sapReq,pulseReq,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
+const R = new Function(src + '\nreturn {GROWTHS,SECTIONS,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,AUTO_RETURNS,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
 const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1};
 function play(style, o = {}){
   const S = R.newGame(0), at = {}, big = [0], retT = []; let taps = 0, lastRing = 0, lr = 0, sec = 0, t = 0, wounds = null;

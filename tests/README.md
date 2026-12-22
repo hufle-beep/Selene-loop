@@ -12,6 +12,7 @@
 
 `fixtures/` holds one save for each stage and each save version, and `ids.txt`, the ids that may never go.
 `node tools/mutate.js` plants faults in the rules and lists those no test caught. Known harmless ones:
+- the `PULSE_SUM` table one entry longer: no life gets near its end;
 - the last loop in `graftNext` going one step too far: it only tries a graft again that was just refused;
 - the growth loop in `pulse` starting one step too high: that step does not exist, so nothing happens;
 - `>` against `>=` where a number is cut to 1e300, or where a tenth is shown (0.004): the result is the same.
