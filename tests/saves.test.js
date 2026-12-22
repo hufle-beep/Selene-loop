@@ -2,19 +2,19 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const {R, play} = require('../tools/bot.js');
 const rt = S => R.fromSave(JSON.parse(R.toSave(S)));
 test('a save loads back exactly, at every stage', () => {
-  for (const h of [0, 0.05, 0.5, 1.4, 3.5, 9]) { const S = play('open', {maxH:h, goal:4}).state; R.tell(S); assert.deepEqual(JSON.parse(R.toSave(rt(S))), JSON.parse(R.toSave(S)), h + ' h'); }
+  for (const h of [0, 0.05, 0.5, 1.4, 3.5, 6, 9]) { const S = play('open', {maxH:h, goal:5}).state; R.tell(S); assert.deepEqual(JSON.parse(R.toSave(rt(S))), JSON.parse(R.toSave(S)), h + ' h'); }
 });
 test('a loaded save plays on exactly like the one that was never saved', () => {
   const a = play('open', {maxH:1.4}).state, b = rt(a); R.advance(a, 3600e3); R.advance(b, 3600e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(a)));
 });
 test('old saves still load (add a fixture with every new save version)', () => {
   const d = path.join(__dirname, 'fixtures'), f = fs.readdirSync(d).filter(x => x.endsWith('.json')); assert.ok(f.length >= 2);
-  for (const x of f) { const o = JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')), S = R.fromSave(o); assert.ok(S, x); for (const k of ['returns', 'echoes', 'wounds', 'sec']) assert.deepEqual(S[k], o[k], x + ' ' + k); for (const k of ['mem', 'bark', 'study', 'put']) for (const i in S[k]) assert.equal(S[k][i], (o[k] || {})[i] || 0, `${x} ${k} ${i}`); for (const k of ['mem', 'bark']) for (const i in o[k]) assert.ok(i in S[k], i); for (const k of ['desk', 'move', 'sp']) assert.deepEqual(S[k], k in o ? o[k] : k === 'desk' ? '' : k === 'move' ? false : 0, x + ' ' + k); assert.equal(S.life.pts, o.life.pts || 0); }
+  for (const x of f) { const o = JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')), S = R.fromSave(o); assert.ok(S, x); for (const k of ['returns', 'echoes', 'wounds', 'sec']) assert.deepEqual(S[k], o[k], x + ' ' + k); for (const k of ['mem', 'bark', 'study', 'put', 'crew']) for (const i in S[k]) assert.equal(S[k][i], (o[k] || {})[i] || 0, `${x} ${k} ${i}`); for (const k of ['mem', 'bark']) for (const i in o[k]) assert.ok(i in S[k], i); for (const k of ['desk', 'move', 'sp']) assert.deepEqual(S[k], k in o ? o[k] : k === 'desk' ? '' : k === 'move' ? false : 0, x + ' ' + k); assert.equal(S.life.pts, o.life.pts || 0); assert.deepEqual([S.free, S.tp, S.post, S.share], [o.free || 0, o.tp || 0, o.post || '', !!o.share], x); }
 });
 test('things that are not saves are refused', () => { for (const x of [null, 1, 'x', [], {}, {v:1}, {v:99, life:{}, mem:{}}, {v:0, life:{}, mem:{}}]) assert.equal(R.fromSave(x), null); });
 test('a tampered save comes back clean', () => {
   const o = JSON.parse(R.toSave(play('open', {maxH:1}).state)); Object.assign(o, {echoes:-5, dead:'<b>', sec:77, log:['wake', {}, '<img>'], hist:[{n:'<x>'}, null], plan:['nope', 'sapwood']}); o.life.n = [null, 'a', NaN]; o.life.order = Array(400).fill('beat'); o.life.sap = 1e999;
-  const S = R.fromSave(o); assert.equal(S.echoes, 0); assert.equal(S.dead, 0); assert.equal(S.sec, 4); assert.deepEqual(S.plan, ['sapwood']); assert.equal(S.hist[0].n, 0); assert.ok(S.life.graft.beat <= 10); assert.ok(R.graftPts(S) >= 0);
+  const S = R.fromSave(o); assert.equal(S.echoes, 0); assert.equal(S.dead, 0); assert.equal(S.sec, 5); assert.deepEqual(S.plan, ['sapwood']); assert.equal(S.hist[0].n, 0); assert.ok(S.life.graft.beat <= 10); assert.ok(R.graftPts(S) >= 0);
   R.advance(S, 600e3); assert.ok(isFinite(S.life.sap));
 });
 test('broken counts are rounded down, never up', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.returns = 2.7; o.mem.sap = 1.9; const S = R.fromSave(o); assert.equal(S.returns, 2); assert.equal(S.mem.sap, 1); });
@@ -45,7 +45,7 @@ test('a first life from 0.3.1, saved with switches on that nobody had seen, wait
 });
 test('tampered studies come back clean and play on', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {sec:3, study:{flow:99, form:-1, recall:1.5}, put:{flow:50, form:1e12, recall:'x', grain:499.5}, desk:'constructor', move:1, sp:5000}); o.mem.warden = 1; o.life.pts = -3;
-  const S = R.fromSave(o); assert.deepEqual(S.study, {flow:10, form:0, recall:1, grain:0}); assert.deepEqual(S.put, {flow:0, form:1399, recall:0, grain:499.5}); assert.deepEqual([S.desk, S.move, S.sp, S.life.pts], ['', true, 29, 0]); R.advance(S, 600e3); assert.ok(isFinite(S.life.pts) && S.study.grain >= 1);
+  const S = R.fromSave(o); assert.deepEqual(S.study, {flow:10, form:0, recall:1, tempo:0, grain:0}); assert.deepEqual(S.put, {flow:0, form:1399, recall:0, tempo:0, grain:499.5}); assert.deepEqual([S.desk, S.move, S.sp, S.life.pts], ['', true, 29, 0]); R.advance(S, 600e3); assert.ok(isFinite(S.life.pts) && S.study.grain >= 1);
   for (const x of [undefined, null, 5, []]) { o.study = o.put = x; assert.ok(R.fromSave(o)); }
 });
 test('a save from before the studies starts them empty, and is written as version 2', () => {
@@ -55,4 +55,17 @@ test('saves from before 0.5.0 start the new switches off; one that has returned 
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), S = R.fromSave(load('v2-studies.json')); assert.deepEqual([S.autoMem, S.autoBark, S.autoGraft], [false, false, true]);
   const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(R.fromSave(o).sec, 0); o.returns = 1; assert.equal(R.fromSave(o).sec, 1);
   const N = load('v2-automation.json'), T = R.fromSave(N); assert.ok(N.autoMem && N.autoBark && T.autoMem && T.autoBark);
+});
+test('saves from before the gardens start them empty; tended seedlings and the choice come through a save', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), S = R.fromSave(load('v2-automation.json')); assert.deepEqual([R.crewAll(S), S.tp, S.post, S.share, S.bark.sinew, S.study.tempo], [0, 0, '', false, 0, 0]);
+  const T = R.fromSave(load('v2-gardens.json')); assert.ok(T.share && T.sec === 4 && R.crewAll(T) >= 5 && T.bark.sinew > 0); for (const p of ['', 'hush']) { T.share = false; T.post = p; T.free = 2; const U = rt(T); assert.deepEqual([U.share, U.post, U.free], [false, p, 2]); }
+});
+test('a save that had found the gardens as a closed door is told of their opening, once', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-gardens.json'), 'utf8')); assert.ok(o.log.includes('gardens')); assert.ok(!R.tell(R.fromSave(o)).some(b => b.id === 'gardens'));
+  delete o.crew; const S = R.fromSave(o); assert.ok(R.tell(S).some(b => b.id === 'gardens')); assert.equal(S.log.filter(k => k === 'gardens').length, 1); assert.ok(!R.tell(rt(S)).some(b => b.id === 'gardens'));
+});
+test('tampered seedlings come back clean and play on', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {sec:4, crew:{beds:-3, hush:1.5, desk:1e9, constructor:4}, free:'x', tp:-1, post:'constructor', share:1}); const S = R.fromSave(o);
+  assert.deepEqual(S.crew, {sapline:0, beds:0, hush:1, breach:0, desk:99}); assert.deepEqual([S.free, S.tp, S.post, S.share], [0, 0, '', true]); R.advance(S, 600e3); assert.ok(isFinite(S.life.sap));
+  o.share = false; o.post = ['beds']; assert.equal(R.fromSave(o).post, ''); o.post = 'beds'; assert.equal(R.fromSave(o).post, 'beds'); o.share = true; assert.equal(R.fromSave(o).post, ''); for (const x of [null, 5, []]) { o.crew = x; assert.ok(R.fromSave(o)); }
 });

@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
 
+**Going back past 0.7.0:** older builds load the save, but drop the tended seedlings, Taut sinews and The slow beat, and save without them. Copy the save first here too.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -16,11 +18,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-22-before-slow-pulse` | 0.4.0 (`7334aa2`), before the 5-second first pulse |
 | `fallback/2026-12-22-before-section-automation` | 0.4.1 (`dbc29ec`), before automation per section and its two new switches in the save |
 | `fallback/2026-12-22-before-menu-redesign` | 0.5.0 (`92f8b99`), before the new menu |
+| `fallback/2026-12-22-before-gardens` | 0.6.0 (`afee5bb`), before the seedlings in the save and the new pulse speed |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.6.0 | the menu redesign | full `check.sh` |
+| 0.7.0 | the Canopy Gardens, pulses that shorten with progress | full `check.sh` |
+| 0.6.0 (`afee5bb`) | the menu redesign | full `check.sh` |
 | 0.5.0 (`92f8b99`) | automation per section | full `check.sh` |
 | 0.4.1 (`dbc29ec`) | 5-second first pulse | full `check.sh` |
 | 0.4.0 (`7334aa2`) | WARDEN's studies, save format 2 | full `check.sh` |

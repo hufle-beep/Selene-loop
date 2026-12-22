@@ -2,7 +2,7 @@
 const path = require('path'), fs = require('fs');
 const JS = process.env.JS || path.join(__dirname, '../js');   // JS=<folder> plays other rules
 const src = ['rules.js', 'story.js'].map(f => fs.readFileSync(path.join(JS, f), 'utf8')).join('\n');
-const opt = ['graftOpen', 'STUDIES', 'studyOpen', 'studyCost', 'studyGain', 'studySort', 'studyFlow', 'studyV', 'choose', 'autoGrow', 'sapMult', 'woundYield', 'autoGraftOpen', 'autoMemOpen', 'autoBarkOpen', 'spendDead', 'barkNext', 'autoSpend'].map(k => `${k}:typeof ${k} === "undefined" ? null : ${k}`).join();   // missing in older rules
+const opt = ['graftOpen', 'STUDIES', 'studyOpen', 'studyCost', 'studyGain', 'studySort', 'studyFlow', 'studyV', 'choose', 'autoGrow', 'sapMult', 'woundYield', 'autoGraftOpen', 'autoMemOpen', 'autoBarkOpen', 'spendDead', 'POSTS', 'crewV', 'crewAll', 'tendReq', 'crewFlow', 'sendTo', 'shareOut', 'postOpen', 'milestones', 'pulseSpeed', 'barkNext', 'autoSpend'].map(k => `${k}:typeof ${k} === "undefined" ? null : ${k}`).join();   // missing in older rules
 const R = new Function(src + '\nreturn {' + opt + ',GROWTHS,SECTIONS,slowRings:typeof slowRings === "undefined" ? null : slowRings,spendEchoes:typeof spendEchoes === "undefined" ? null : spendEchoes,MEMORY,GRAFTS,BARK,newGame,advance,grow,graft,remember,mendBuy,doReturn,canReturn,rings,needRings,memCost,memOpen,barkCost,autoOpen,graftPts,growCost,echoGain,HULL,fromSave,toSave,STORY,tell,pulse,pulseMs,pulseRingMs:typeof pulseRingMs === "undefined" ? null : pulseRingMs,makes,growPlan,sapReq,pulseReq,PULSE_SUM:typeof PULSE_SUM === "undefined" ? null : PULSE_SUM,clearGrafts,graftV,autoOpen,fmt,setNotation:v=>{NOTATION=v},AWAY_MAX,hullOk,woundPulses,VERSION};')();
 const GW = {sapwood:3, deep:3, beat:1, echo:1, mend:1, listen:1};
 function play(style, o = {}){
@@ -17,6 +17,7 @@ function play(style, o = {}){
     if (R.rings(S) !== lr) { lr = R.rings(S); lastRing = t; }
     if (!online()) continue;
     if (S.sec >= 3 && S.mem.warden) { if (o.desk) { if (S.desk !== o.desk) { R.choose(S, o.desk); taps++; } } else if (!S.move) { S.move = true; taps++; } }   // desk: every point to one study
+    if (S.sec >= 4 && R.shareOut && (o.post ? S.post !== o.post : !S.share)) { if (o.post) R.sendTo(S, o.post); else R.shareOut(S); taps++; }   // post: every seedling to one place
     if (R.autoOpen(S)) { if (!S.auto.rootlet) { R.GROWTHS.forEach(g => S.auto[g.id] = true); taps += 6; } if (!S.autoGraft && (R.autoGraftOpen || R.autoOpen)(S)) { S.autoGraft = true; taps++; }
       if (R.autoMemOpen && R.autoMemOpen(S) && !S.autoMem && !o.handMem) { S.autoMem = true; R.autoSpend(S); taps++; } if (R.autoBarkOpen && R.autoBarkOpen(S) && !S.autoBark) { S.autoBark = true; R.autoSpend(S); taps++; } }
     else for (let i = 5; i >= 0; i--) while (R.grow(S, i, 1)) taps++;
