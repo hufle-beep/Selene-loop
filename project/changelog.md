@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.6.0 (2026-12-22): the menu redesign
+Owner's asks: "Each upgrade section gets its own tab ... the sections move out from the ship to the log"; "everything not unlocked stays hidden until it unlocks, but the bar at the top still shows the progress to the next mechanic unlock"; "the growths should be whole pushable buttons". Pick A.
+- **Pages:** Growths, Roots, Grafts, Bark and WARDEN in the bottom bar, with icons. Log and More are icons at the top. The Ship page is gone: deadwood is under Bark, the studies under WARDEN, the list of sections in the Log.
+- **Out of sight until open:** pages, memories, sealed grafts, later sections, and help about them. Roots comes with the first ring.
+- **The bar at the top** also shows the way to the first ring, the first return and WARDEN's 500 echoes.
+- **Growths** are whole-card buttons (358 x 72 px at 390 px, were 98 x 48), with the switch below. Their descriptions moved to the help.
+- Page heights at 390 px: Roots 1,873 to 1,362 px, with Grafts 625 px on its own; Ship 2,051 px became Bark 779 and WARDEN 880 px. The header is 23 px taller.
+- No rule, bot time or save changed. Fallback branch: `fallback/2026-12-22-before-menu-redesign`.
+
 ## 0.5.0 (2026-12-22): automation per section
 Owner's ask: "gate automation unlocks per section ... unlocking the taproot galleries is what gates the automation for seedling vaults, shattered barks unlocks automation for roots, unlocking the heartwood unlocks automation for the shattered bark"; deadwood "most expensive affordable to cheapest". Pick A.
 - **The Taproot Galleries** open the switches for growths (before: the first Runner). The first return now opens the Galleries too, besides 1M sap in one life.

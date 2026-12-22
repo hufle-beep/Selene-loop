@@ -15,6 +15,8 @@ The game saves by itself, in the browser or the app you play in. The two don't s
 
 ## How it works
 
+Each part gets its own page once it opens; the bar at the top shows what comes next.
+
 - **Growths** make sap and each other, once every **pulse** of the Heartwood.
 - **Rings** close as a seedling makes sap and lives through pulses. With enough of them it can **return to the roots** for **echoes**.
 - Echoes buy **root memory**, which is kept for good.

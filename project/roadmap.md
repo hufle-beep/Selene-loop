@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-22 (0.5.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-22 (0.6.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -15,21 +15,18 @@ Last updated: 2026-12-22 (0.5.0). The order is Claude's proposal; the owner can 
 - 0.4.0 WARDEN's studies, the door to the Canopy Gardens, and automatic growths take the dearest affordable first.
 - 0.4.1 a first pulse of 5 seconds; the first return makes it 2.2 times as fast.
 - 0.5.0 automation per section: each one opens the switches of the one before it, root memory and deadwood included.
+- 0.6.0 the menu redesign: a page for each upgrade section, whole-card growth buttons, closed things out of sight.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
-
-## Next: menu redesign (owner, 2026-12-22), options first
-- Each upgrade section gets its own tab. Growths and Roots stay; grafts get a tab between Roots and Ship; the list of sections moves from Ship to the Log.
-- Everything not unlocked stays hidden until it unlocks; the bar at the top still shows the way to the next one.
 
 ## 1. More automation
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **A better buying order for automatic root memory:** choosing by hand is still faster (`handover.md`).
-- **Play feedback** on 0.5.0.
+- **Play feedback** on 0.6.0.
 
 ## 2. Act I, the rest of CIFI's core
-- **CR, tended seedlings** in the Canopy Gardens (CIFI's crew). Without it 18.8 h.
+- **Next: CR, tended seedlings** in the Canopy Gardens (CIFI's crew). Without it 18.8 h.
 - **The end of Act I**, the kindling.
 
 ## 3. Depth

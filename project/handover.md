@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.5.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.6.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study, still need it.
 
@@ -24,6 +24,13 @@
 - Saves: `seleneloop.slot.1` to `.3`, a backup `seleneloop.bak.N` from the last good load, damaged ones kept in `seleneloop.damaged.N`. Options: `seleneloop.set`. `fromSave` cleans everything it reads.
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
+## The pages
+- Bottom bar: Growths, Roots, Grafts, Bark, WARDEN. Log and More are icons at the top. The code names are `grow`, `roots`, `grafts`, `bark`, `mind`, `log`, `more`; each has a `v...` function and a `v-...` section.
+- `tabOpen` says when a page is there: Roots from the first ring, Grafts with the Galleries, Bark with the Shattered Bark, WARDEN once remembered. A page that is not open can't be reached (`go`).
+- Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, sealed grafts, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): first ring, first return or 1M sap, the Bark, the Heartwood, 500 echoes for WARDEN, the gardens.
+- A growth is one whole-card button; its switch sits below, because a button can't hold another. Its description is in the help.
+- At 360 px five tabs are 72 px wide each, and a sixth for the gardens leaves 60 px. From 900 px on, the growths stay on the left and have no tab; before Roots is open the Log fills the right side.
+
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
 2. `bash tools/check.sh` (about 15 s; `quick` leaves out the browser and is only for use while building).
@@ -36,7 +43,7 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.5.0
+## Bot numbers, build 0.5.0 (0.6.0 changes no rule)
 Every switch on as soon as it appears (`play(style)`). Single runs start at 8:00.
 
 | | Always open | 10-minute looks every 3 h | 3-minute looks every 3 h |
