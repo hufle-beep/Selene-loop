@@ -1,10 +1,10 @@
 # Handover
 
-**Now:** build 0.8.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.9.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
-**Standing rules for the design (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, so every step brings more than the last (1, 2, 3, 4, then 5 with the Ember Crown). Returns are the last part of Act I's core, after WARDEN and the crew.
+**Standing rules for the design (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, so every step brings more than the last (1, 2, 3, 4, 5). Returns are the last part of Act I's core, after WARDEN and the crew.
 
 ## Where things are
 | Path | What |
@@ -27,12 +27,12 @@
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
 ## The pages
-- Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts. Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `log`, `more`; each has a `v...` function and a `v-...` section.
+- Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts, Ember. Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `ember`, `log`, `more`; each has a `v...` function and a `v-...` section.
 - **Names since 0.8.0:** Roots are the points for rings, Grafts the returns with echoes and grafted memory. In the rules and in saves the points still carry their old name (`GRAFTS`, `life.graft`, `graft`, `graftPts`, `autoGraft`), because ids never change; the memory is `MEMORY` and `S.mem`.
-- `tabOpen` says when a page is there: Roots with the Galleries, Bark with the Shattered Bark, WARDEN with the Heartwood, Gardens with their section, Grafts with the tenth K-7 (or at once in a game that has returned before 0.8.0). A page that is not open can't be reached (`go`).
-- Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown. The Roots page says how many points the next growth needs, without naming it.
+- `tabOpen` says when a page is there: Roots with the Galleries, Bark with the Shattered Bark, WARDEN with the Heartwood, Gardens with their section, Grafts with the tenth K-7 (or at once in a game that has returned before 0.8.0), Ember with the Ember Crown. A page that is not open can't be reached (`go`).
+- Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown, then each step of its fire. The Roots page says how many points the next growth needs, without naming it.
 - A growth is one whole-card button; its switch sits below, because a button can't hold another. Its description is in the help.
-- At 360 px five tabs are 72 px wide each, six with the gardens 60 px. From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side.
+- At 360 px five tabs are 72 px wide each, six with the gardens 60 px, seven with the Ember Crown 51 px. Tab names shrink a little there with large text (`4.2vw`). From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side.
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
@@ -46,7 +46,7 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.8.0
+## Bot numbers, builds 0.8.0 and 0.9.0
 Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.75 h instead of 6.89. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
 
 | | Always open | 10-minute looks | 3-minute looks |
@@ -57,12 +57,15 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 | The Canopy Gardens (1e45) | 4.16 h | 9.5 h | 13.4 h |
 | Returns (ten K-7s) | 5.32 h | 10.6 h | 14.9 h |
 | The Ember Crown's door (1e75) | 6.89 h | 14.8 h | 21.3 h |
+| The fire's first step | 7.24 h | 15.5 h | 22.1 h |
+| The tenth step, the tree is lit | 9.60 h | 18.5 h | 25.5 h |
 
 - In 0.7.0 the Heartwood, gardens and Ember Crown took 2.38 / 4.61 / 6.97 h always open, 5.7 / 9.9 / 16.3 with 10-minute and 9.5 / 15.6 / 26.0 with 3-minute looks.
 - Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 43 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
 - Placing Roots by hand with sap and growths first takes 7.95 h (`{favour:true, byHand:true}`); taking them back and placing them evenly each time something opens takes exactly as long as the switch (`{again:-1, byHand:true}`).
 - Pinned in `pacing.test.js`: single runs that start at 8:00.
 - `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 2 returns and 6.66 h. Without a return the Ember Crown takes 16 h.
+- The table above is from 0.8.0 and holds for 0.9.0: nothing before the Crown changed.
 - **Open:** the first return brings about 350,000 echoes and buys many levels at once. Finer prices would need their own options.
 - Scripts: the project's shared folder, `returns-last/`; the measurements behind older builds are in `changelog.md` and git history.
 
@@ -84,16 +87,25 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
 
 ## The Canopy Gardens
-- The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 means the Ember Crown's door was reached; nothing is behind that yet.
+- The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
 - `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest. `S.crew` holds how many work at each of `POSTS`; nothing takes one away, a return neither.
 - A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place). Every seedling at one post takes 1 to 3.5 h longer, always open (measured on an earlier pulse setting).
+
+## The Ember Crown
+- `S.fire` holds the steps (0 to `FIRE_MAX`), `S.burn` the heat towards the next, `fireReq` its price, `fireGain` the heat each time a pulse counts: the product of `coal`, `kiln`, `hearth`, `warm` and `fireK7` (every tended K-7, waiting ones too). A return keeps the fire.
+- `pulseN` = 1 + `S.fire` is how many times a pulse counts. `pulse` does it as one step of arithmetic, times K. It does not run K pulses one after another, so by-itself buying still happens once a pulse. Numbers shown "a pulse" carry the K; `makes` alone does not.
+- Bars (wounds, K-7s, studies) carry over at most K - 1 (`over`), so with K = 1 they start from 0 exactly as before the Crown.
+- At ten steps `fireLit` holds, `S.burn` stays 0 and the four upgrades say "The tree is lit already". Nothing follows yet.
+- The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).
+- All top-level names of the three scripts share one space with each other; a rules function must not have the name of one inside `app.js` (`beats` did while this was built).
+- Hours to the tenth step without one of the upgrades, against 2.7: Ember root 3.6, Kiln 4.4, Hearthfire 7.1, K-7s 7.3, Warm hands 4.6. Scripts: the project's shared folder, `ember-crown/`.
 
 ## WARDEN's studies
 - Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.
 - `S.move` is the move-on switch, `SET.sort` (this device) the sorting. Both use `studySort`. Resting a study by a second tap also switches move-on off.
 - Prices follow worth, measured before 0.4.0 with four free levels each on the way to 1e45 sap: hours saved always open and with looks were 3.35 / 3.37 for sap, 2.25 / 2.20 growths, 2.38 / 1.33 echoes, 1.16 / 0.29 deadwood. A second way of measuring (levels given the moment the Heartwood opens, always open) gave 3.12, 2.09, 1.99 and 1.79, so deadwood may be somewhat cheap. If a study's effect changes, measure again. Scripts: the project's shared folder, `studies/`.
 - Measured before 0.8.0. In 0.4.1, middle of 25 return habits: 5.03 h with the move-on switch, 6.26 h with every point in Sap flow. With the Spend echoes button 6.35 h (always open), 13.9 and 21.8 h with looks. The five habits that wait for a fifth of a life without a new ring don't get there within 60 h unless they follow the hint.
-- `S.done` still means the Heartwood's door. Bots: `play(style, {goal:4})` goes on to the gardens, `{goal:5}` to the Ember Crown, `{desk:'flow'}` keeps every point on one study.
+- `S.done` still means the Heartwood's door. Bots: `play(style, {goal:4})` goes on to the gardens, `{goal:5}` to the Ember Crown, `{fire:10}` to the lit tree, `{desk:'flow'}` keeps every point on one study.
 - Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. An older build calls such a save damaged, keeps it in `seleneloop.damaged.N` and starts a new game in the slot; no button brings it back. See the warning in `restore-points.md`.
 
 ## Automation

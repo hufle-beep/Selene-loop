@@ -17,7 +17,8 @@ for (const [a, b] of OPS) for (const m of src.matchAll(a)) {
 all.sort((x, y) => x.at - y.at);
 const n = Math.min(want, all.length), pick = Array.from({length:n}, (_, i) => all[Math.floor((i + .5) * all.length / n)]);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'selene-mutate-'));
-const test = dir => new Promise(done => { const p = spawn('node', ['--test', 'tests/rules.test.js', 'tests/saves.test.js', 'tests/pacing.test.js'], {cwd:dir, stdio:'ignore', timeout:30000}); p.on('close', code => done(code !== 0)); });
+// The week-long run is left out: it takes most of the time, and a run cut off by the timeout would count as a fault caught.
+const test = dir => new Promise(done => { const p = spawn('node', ['--test', '--test-skip-pattern=a week away', 'tests/rules.test.js', 'tests/saves.test.js', 'tests/pacing.test.js'], {cwd:dir, stdio:'ignore', timeout:120000}); p.on('close', code => done(code !== 0)); });
 const copy = (name, text) => { const d = path.join(tmp, name); for (const f of ['js', 'tests', 'tools', 'index.html']) fs.cpSync(path.join(root, f), path.join(d, f), {recursive:true}); fs.writeFileSync(path.join(d, file), text); return d; };
 (async () => {
   if (!n) return console.log('no place to plant a fault');
