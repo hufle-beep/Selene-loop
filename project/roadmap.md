@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-22 (0.3.5). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-22 (0.4.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -12,21 +12,22 @@ Last updated: 2026-12-22 (0.3.5). The order is Claude's proposal; the owner can 
 - 0.3.3 the Spend echoes button on the Roots page.
 - 0.3.4 the return button counts down the rings still needed.
 - 0.3.5 a hint to return once pulse rings get slow; the bot that took about 28 h is explained.
+- 0.4.0 WARDEN's studies, the door to the Canopy Gardens, and automatic growths take the dearest affordable first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
 ## 1. More automation
 - **Returns stay by hand for now** (owner, 2026-12-22). Root memory has a button instead (0.3.3).
 - **Later, when the owner wants it: returns, root memory and deadwood by themselves.** Measured on 0.2.0, from the 5th return on: 2.39 h always open, 10.2 h with 10-minute looks, 24.4 h with 3-minute looks, so it saved taps and hardly any hours. Returns alone, with echoes left unspent, slowed always open to 5.8 h, so memory has to come with them or before. Probably needs a save change.
-- **Play feedback** on 0.3.5.
+- **Next push: a slower first pulse** (owner, 2026-12-22): 5 seconds in place of 2, with stronger pulse-speed bonuses, so they feel more rewarding while the whole game takes as long as now.
+- **Play feedback** on 0.4.0.
 
 ## 2. Act I, the rest of CIFI's core
-- **Next: ST, WARDEN's studies** in the Heartwood (CIFI's Research). The strongest missing part: without it the model's Act I takes 28.5 h, with it 12.8 h.
 - **CR, tended seedlings** in the Canopy Gardens (CIFI's crew). Without it 18.8 h.
 - **The end of Act I**, the kindling.
 
 ## 3. Depth
-- **A larger memory tree:** 8 memories now, CIFI has about 217 loop mods. Changes the balance.
+- **A larger memory tree:** 10 memories now, CIFI has about 217 loop mods. Changes the balance.
 - **The Ember Crown:** what it does.
 - **Milestones or feats** that give small lasting bonuses.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.

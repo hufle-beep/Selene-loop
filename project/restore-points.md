@@ -6,15 +6,19 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
+**Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
 | `fallback/2026-12-22-before-folders` | 0.1.0 (`6c16342`), the game as one file, before it was split into folders |
+| `fallback/2026-12-22-before-studies` | 0.3.5 (`e87f6bb`), before the studies and save format 2 |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.3.5 | the hint when pulse rings get slow | full `check.sh` |
+| 0.4.0 | WARDEN's studies, save format 2 | full `check.sh` |
+| 0.3.5 (`e87f6bb`) | the hint when pulse rings get slow | full `check.sh` |
 | 0.3.4 (`ac75243`) | the rings countdown on the return button | full `check.sh` |
 | 0.3.3 (`aae29eb`) | the Spend echoes button | full `check.sh` |
 | 0.3.2 (`f823619`) | automation from the first Runner, by choice | full `check.sh` |

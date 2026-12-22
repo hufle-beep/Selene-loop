@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.3.5. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.4.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; returns, root memory and deadwood still need it.
 
@@ -36,18 +36,22 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.3.5 (the same as 0.3.2)
+## Bot numbers, build 0.4.0
 | | Always open | 10-minute looks every 3 h | 3-minute looks every 3 h |
 |---|---|---|---|
 | First return | 4.8 min | 4.8 min | |
 | Taproot Galleries | 0.36 h | 0.27 h | 0.23 h |
-| The Shattered Bark | 1.09 h | 0.92 h | 2.25 h |
-| The Heartwood's door | 2.20 h, 18 returns | 4.53 h, 4 returns | 7.08 h, 2 returns |
-| The door, average of 7 start times | | 5.8 h | 7.9 h |
+| The Shattered Bark | 1.07 h | 0.92 h | 2.25 h |
+| The Heartwood's door | 2.19 h, 18 returns | 4.55 h, 4 returns | 7.08 h, 2 returns |
+| The Canopy Gardens' door (1e45 sap) | 4.56 h | 10.85 h | 13.80 h |
+| The gardens, average of 7 start times | | 12.9 h | 17.8 h |
+| 1e45 sap without studies, average looks | 6.57 h | 13.4 h | 19.1 h |
+| The same in 0.3.5, before the new growth order | 9.21 h | 13.5 h | 19.1 h |
+| The Heartwood's door, average of 7 start times | | 5.8 h | 7.9 h |
 | The same in 0.3.1 | 2.20 h | 5.8 h | 9.1 h |
 | The same in 0.2.0 | 2.42 h | 9.9 h | 24.2 h |
 
-The bots turn every switch on as soon as it appears, and buy root memory by hand: new growths first, then cheapest. A bot that uses the Spend echoes button instead (`play(style, {button:true})`) takes 2.60 h always open, and 6.5 h and 8.4 h with 10- and 3-minute looks, both averaged over the 7 start times (by hand 2.20, 5.8 and 7.9 h). Over 25 always-open bots with other return habits the medians are 2.85 h by hand and 3.06 h with the button, and single results spread far wider than that, so the gap may be luck.
+The bots turn every switch on as soon as it appears, and buy root memory by hand: new growths first, then cheapest. A bot that uses the Spend echoes button instead (`play(style, {button:true})`) takes 2.59 h always open, and 6.5 h and 8.4 h with 10- and 3-minute looks, both averaged over the 7 start times (by hand 2.19, 5.8 and 7.9 h). Over 25 always-open bots with other return habits the medians are 2.78 h by hand and 3.12 h with the button, and single results spread far wider than that, so the gap may be luck.
 
 **Staying too long:** a player who never returns needs 40.4 h. One who returns once and never again needs 28 to 31 h if that return came within about 6 minutes, too early to afford Boughs, and 5 to 6 h if it came later. Pulse rings each take 25% more pulses, so another ring is always near and nothing tells the player to stop. Since 0.3.5 a line under the return button does (`slowRings`: a return is open and the pulse ring now filling takes over 10 minutes, `SLOW_MS`). It changes no rule. `play(style, {hint:true})` returns only when it shows: 2.99 h always open, 3.39 h with the button, 7.1 h with 10-minute looks (5.8 h with the usual habit) and 7.9 h with 3-minute looks (the same). A return after overstaying is never too late: the door follows 0.6 to 2.2 h later.
 
@@ -55,7 +59,16 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 The looks start at 8:00 (looks from 8:00 to 23:00); the averages start at 8, 10, 12, 14, 16, 19 and 22:00. The 7.4 h given for 0.2.0 was the best case, 10-minute looks from 8:00. The old aim of "about a day" for looking in is given up: any gate that brings it back would reward returning by hand.
 
+## WARDEN's studies
+- Opened by the root memory `warden`, which shows only once the Heartwood is open (`sec:3` on a memory or graft; `mem` on a graft). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.
+- `S.move` is the move-on switch, `SET.sort` (this device) the sorting. Both use `studySort`. Resting a study by a second tap also switches move-on off.
+- Prices follow worth, measured with four free levels each on the way to 1e45 sap: hours saved always open and with looks were 3.35 / 3.37 for sap, 2.25 / 2.20 growths, 2.38 / 1.33 echoes, 1.16 / 0.29 deadwood. A second way of measuring (levels given the moment the Heartwood opens, always open) gave 3.12, 2.09, 1.99 and 1.79, so deadwood may be somewhat cheap. If a study's effect changes, measure again. Scripts: the project's shared folder, `studies/`.
+- Middle of 25 return habits: 5.07 h with the move-on switch, 6.15 h with every point in Sap flow. With the Spend echoes button 6.19 h (always open), 14.7 and 22.6 h with looks. The five habits that wait for a fifth of a life without a new ring don't get there within 60 h unless they follow the hint.
+- `S.sec` 4 means the gardens' door was reached; nothing is behind it yet. `S.done` still means the Heartwood's door. Bots: `play(style, {goal:4})` goes on to the gardens, `{desk:'flow'}` keeps every point on one study.
+- Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. An older build calls such a save damaged, keeps it in `seleneloop.damaged.N` and starts a new game in the slot; no button brings it back. See the warning in `restore-points.md`.
+
 ## Automation
+- Growths: the dearest affordable first, again after each (`autoGrow`), among those switched on.
 - The switches appear once the first Runner is grown (`autoOpen`), and stay for every later life. It is worked out from returns and this life's Runners, so the save has no entry for it. A first return without a Runner opens them too.
 - All switches start off, and each game keeps its own (owner, 2026-12-22). Games keep the switches they were saved with: on in 0.3.0 and 0.3.1, off in 0.2.0. A first life from 0.3.0 or 0.3.1, whose player never saw a switch, loads with them off.
 - The dot on the Growths tab stops once the switches are there, on purpose: it would call for playing by hand.

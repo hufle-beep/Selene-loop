@@ -44,5 +44,11 @@ const STORY = [
   {id:'hull', pop:1, t:'The hull holds', when:S => S.wounds >= HULL,
     x:'The last wound closes under your hands, and for the first time since the shower Selene is one piece of wood. WARDEN lifts the ward-lock: the Hearth Tree\u2019s fire may burn again, once someone reaches the crown. The way there leads through the Heartwood, and its door needs one more thing: enough sap to swing it.'},
   {id:'door', pop:1, t:'The Heartwood\u2019s door', when:S => S.done,
-    x:'Sap floods the last channel and the door swings, slow as a tide. Warm air comes through it, and the beat you have worked to all your lives, much louder. \u201cMaintenance seedling,\u201d says WARDEN, from everywhere. \u201cYou are outside your function.\u201d The door stays open.<br><br><b>This is as far as the first build goes.</b> WARDEN\u2019s mind and the Heartwood\u2019s studies come next. You can keep growing; your save will carry on from here.'},
+    x:'Sap floods the last channel and the door swings, slow as a tide. Warm air comes through it, and the beat you have worked to all your lives, much louder. \u201cMaintenance seedling,\u201d says WARDEN, from everywhere. \u201cYou are outside your function.\u201d The door stays open.<br><br>One root could reach WARDEN\u2019s mind from here. <b>Remember WARDEN</b> under Roots.'},
+  {id:'warden', pop:1, t:'WARDEN listens', when:S => S.mem.warden > 0,
+    x:'The root finds the place where Selene\u2019s thinking is thickest, and stops there. \u201cQuery,\u201d says WARDEN. \u201cA seedling wishes to know something.\u201d It sounds like a mind that has waited a long time to be asked. Choose what it studies under <b>Ship</b>: every pulse brings it a little further.'},
+  {id:'study1', t:'The first answer', when:S => STUDIES.some(x => S.study[x.id] > 0),
+    x:'WARDEN reads you its finding in full, with footnotes. Then it adds, in a lower voice, that nobody has checked its work since year 120, and would you mind.'},
+  {id:'gardens', pop:1, t:'The Canopy Gardens', when:S => S.sec >= 4,
+    x:'High in the trunk a second door, warm to the hand. Light comes through its seams, green and unsteady, and behind it something is dripping. The lock is grown shut. It will take more hands than yours.<br><br><b>This is as far as this build goes.</b> The gardens come next. You can keep growing; your save will carry on from here.'},
 ];
