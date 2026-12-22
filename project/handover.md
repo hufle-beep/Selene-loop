@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.3.2. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.3.3. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; returns, root memory and deadwood still need it.
 
@@ -36,7 +36,7 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.3.2
+## Bot numbers, build 0.3.3 (the same as 0.3.2)
 | | Always open | 10-minute looks every 3 h | 3-minute looks every 3 h |
 |---|---|---|---|
 | First return | 4.8 min | 4.8 min | |
@@ -47,7 +47,7 @@
 | The same in 0.3.1 | 2.20 h | 5.8 h | 9.1 h |
 | The same in 0.2.0 | 2.42 h | 9.9 h | 24.2 h |
 
-The bots turn every switch on as soon as it appears.
+The bots turn every switch on as soon as it appears, and buy root memory by hand: new growths first, then cheapest. A bot that uses the Spend echoes button instead (`play(style, {button:true})`) takes 2.60 h always open, and 6.5 h and 8.4 h with 10- and 3-minute looks, both averaged over the 7 start times (by hand 2.20, 5.8 and 7.9 h). Over 25 always-open bots with other return habits the medians are 2.85 h by hand and 3.06 h with the button, and single results spread far wider than that, so the gap may be luck. A few of the 25 needed about 28 h, also by hand; why is open.
 
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
 
@@ -58,4 +58,5 @@ The looks start at 8:00 (looks from 8:00 to 23:00); the averages start at 8, 10,
 - All switches start off, and each game keeps its own (owner, 2026-12-22). Games keep the switches they were saved with: on in 0.3.0 and 0.3.1, off in 0.2.0. A first life from 0.3.0 or 0.3.1, whose player never saw a switch, loads with them off.
 - The dot on the Growths tab stops once the switches are there, on purpose: it would call for playing by hand.
 - Taking grafts back switches automatic grafts off when there is an order to follow, or they would be placed again on the next pulse.
-- Still by hand: returns, root memory and deadwood.
+- Still by hand: returns, root memory and deadwood. The owner does not want returns automated yet (2026-12-22).
+- **Spend echoes** (`spendEchoes`) on the Roots page: one press buys the dearest affordable memory, looks again, and goes on until nothing is affordable. New growths have no special place; equal prices go in list order.

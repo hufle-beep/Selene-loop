@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.3.3 (2026-12-22): a button that spends echoes
+Owner's ask: returns not automated yet, "provide a button to automatically distribute remaining echoes", most expensive to cheapest. Pick A (everything, dearest first).
+- **Spend echoes** on the Roots page buys the dearest memory you can afford, looks again because prices rise, and goes on until nothing more can be bought. A short message names what was bought. Buying by hand works as before.
+- One new question under More, "How do I spend echoes?".
+- Roadmap: automatic returns moved to later.
+- Pinned bot times and the save format unchanged.
+
 ## 0.3.2 (2026-12-22): automation from the first Runner, by choice
 Owner's asks: "no automation return limit", pick A (R); "the player has to choose to toggle it per game".
 - The automation switches appear once the first Runner is grown, about 2 minutes in, and stay for good. Before, they came with the first return.

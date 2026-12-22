@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-22 (0.3.2). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-22 (0.3.3). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -9,12 +9,15 @@ Last updated: 2026-12-22 (0.3.2). The order is Claude's proposal; the owner can 
 - 0.3.0 solid ground: no bonus for buying, growths by themselves after the first return, the Softer grain text.
 - 0.3.1 pulse rings that fill from 0.
 - 0.3.2 automation from the first Runner on, every switch off at the start.
+- 0.3.3 the Spend echoes button on the Roots page.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
 ## 1. More automation (next)
-- **SR, returns, root memory and deadwood by themselves.** Measured from the 5th return on, on top of 0.2.0: 2.39 h always open, 10.2 h with 10-minute looks, 24.4 h with 3-minute looks, so it saves taps and hardly any hours yet. Returns alone, with echoes left unspent, slow always open to 5.8 h, so memory has to come with them or before. Probably needs a save change.
-- **Play feedback** on 0.3.2.
+- **Returns stay by hand for now** (owner, 2026-12-22). Root memory has a button instead (0.3.3).
+- **Later, when the owner wants it: returns, root memory and deadwood by themselves.** Measured on 0.2.0, from the 5th return on: 2.39 h always open, 10.2 h with 10-minute looks, 24.4 h with 3-minute looks, so it saved taps and hardly any hours. Returns alone, with echoes left unspent, slowed always open to 5.8 h, so memory has to come with them or before. Probably needs a save change.
+- **Bots that take about 28 h:** a few return habits stall that long, also with memory bought by hand. Not looked into yet.
+- **Play feedback** on 0.3.3.
 
 ## 2. Act I, the rest of CIFI's core
 - **ST, WARDEN's studies** in the Heartwood (CIFI's Research). The strongest missing part: without it the model's Act I takes 28.5 h, with it 12.8 h.

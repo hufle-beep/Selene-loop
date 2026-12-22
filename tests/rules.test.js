@@ -47,6 +47,21 @@ test('memory and bark: need their price, stop at the top level', () => {
   for (const m of R.MEMORY) { let n = 0; while (R.remember(S, m.id) && n < 999) { S.echoes = 1e300; n++; } assert.equal(S.mem[m.id], m.max, m.id); }
   for (const b of R.BARK) { S.dead = 1e300; while (R.mendBuy(S, b.id)) S.dead = 1e300; assert.equal(S.bark[b.id], b.max, b.id); }
 });
+test('spending echoes: dearest first, looked at again after each level, until nothing is affordable', () => {
+  const go = (echoes, mem) => { const S = G(S => { S.returns = 1; S.echoes = echoes; Object.assign(S.mem, mem); }), got = R.spendEchoes(S); return [got.join(' '), S.echoes]; };
+  assert.deepEqual(go(2, {}), ['', 2]); assert.deepEqual(go(3, {}), ['sap', 0]);          // the exact price is enough
+  assert.deepEqual(go(19, {}), ['sap sap gain', 0]);   // 3; then 6 (Pod reserve costs 6 too, the list goes first); that opens Louder echoes at 10
+  assert.deepEqual(go(15, {sap:2}), ['tier1', 0]); assert.deepEqual(go(135, {sap:2, tier1:1}), ['tier2 sap', 2]);   // new growths have no special place
+  assert.deepEqual(go(1000, {sap:60, pulse:20, ring:12, gain:20, store:6, tier1:1, tier2:1, tier3:1}), ['', 1000]);
+  const S = G(S => { S.echoes = 1e300; }); R.spendEchoes(S); for (const m of R.MEMORY) assert.equal(S.mem[m.id], m.max, m.id);
+});
+test('spending echoes buys at the listed price, always the dearest, and leaves only what buys nothing', () => {
+  for (const echoes of [40, 95, 400, 2500, 1e5]) {
+    const S = G(S => { S.returns = 3; S.echoes = echoes; S.mem.sap = 2; }), T = G(S => { S.returns = 3; S.echoes = echoes; S.mem.sap = 2; }), can = () => R.MEMORY.filter(m => T.mem[m.id] < m.max && R.memOpen(T, m.id) && R.memCost(T, m.id) <= T.echoes).map(m => R.memCost(T, m.id));
+    for (const id of R.spendEchoes(S)) { assert.equal(R.memCost(T, id), Math.max(...can())); assert.ok(R.remember(T, id)); }
+    assert.deepEqual([S.mem, S.echoes], [T.mem, T.echoes]); assert.deepEqual(can(), []); assert.ok(S.echoes >= 0);
+  }
+});
 test('the Heartwood\u2019s door needs both the sap and the mended hull', () => {
   const S = G(S => { S.sec = 2; S.life.made = 1e29; S.wounds = 70; }); R.pulse(S); assert.equal(S.sec, 2); S.wounds = R.HULL; R.pulse(S); assert.equal(S.sec, 3); assert.ok(S.done);
 });
