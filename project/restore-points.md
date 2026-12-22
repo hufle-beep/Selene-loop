@@ -14,5 +14,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.2.0 | Roots page A, web version, Android app | full `check.sh` |
+| 0.3.1 | pulse rings fill from 0 | full `check.sh` |
+| 0.3.0 (`9f5edb6`) | no bonus for buying, early automation | full `check.sh` |
+| 0.2.0 (last commit `ffac81b`) | Roots page A, web version, Android app | full `check.sh` |
 | 0.1.0 (`6c16342`) | the core loop | full `check.sh` |

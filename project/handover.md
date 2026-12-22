@@ -1,6 +1,8 @@
 # Handover
 
-**Now:** build 0.2.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`, pick B of 2026-12-22). Waiting on the owner: GitHub Pages turned on, and `.github/rulesets/protect-history.json` imported.
+**Now:** build 0.3.1. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+
+**Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; returns, root memory and deadwood still need it.
 
 ## Where things are
 | Path | What |
@@ -32,15 +34,25 @@
 ## The app
 - Id `io.github.hufle.seleneloop`; neither the id nor the key may change once it is installed anywhere.
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
-- The web address needs GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
+- The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.1.0 (0.2.0 changed no numbers)
-| | Always open | A look every 3 hours |
-|---|---|---|
-| First return | 4.6 min | |
-| Taproot Galleries | 0.34 h | 0.22 h |
-| The Shattered Bark | 1.15 h | 5.37 h |
-| The Heartwood's door | 2.42 h, 22 returns | 7.42 h, 5 returns |
-| Longest wait for something new | 6.4 min | between looks |
+## Bot numbers, build 0.3.1
+| | Always open | 10-minute looks every 3 h | 3-minute looks every 3 h |
+|---|---|---|---|
+| First return | 4.8 min | 4.8 min | |
+| Taproot Galleries | 0.36 h | 0.27 h | 0.37 h |
+| The Shattered Bark | 1.09 h | 0.92 h | 3.27 h |
+| The Heartwood's door | 2.20 h, 18 returns | 4.53 h, 4 returns | 7.20 h, 2 returns |
+| The door, average of 7 start times | | 5.8 h | 9.1 h |
+| The same in 0.3.0 | 2.24 h | 5.9 h | 9.1 h |
+| The same in 0.2.0 | 2.42 h | 9.9 h | 24.2 h |
 
-The options promised about 2.4 h always open (met) and about a day with a look every 3 hours. That second one came out at 7.4 h.
+Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
+
+The looks start at 8:00 (looks from 8:00 to 23:00); the averages start at 8, 10, 12, 14, 16, 19 and 22:00. The 7.4 h given for 0.2.0 was the best case, 10-minute looks from 8:00. The old aim of "about a day" for looking in is given up: any gate that brings it back would reward returning by hand.
+
+## Automation
+- Growths and grafts work by themselves after the first return, with switches that start on. A save that never saw the switches also gets them on (`fromSave`, by the story moment `auto`).
+- Saves from 0.2.0 with 5 or more returns keep their switches as they were: "never touched" and "chosen off" look the same there.
+- Taking grafts back switches automatic grafts off when there is an order to follow, or they would be placed again on the next pulse.
+- Still by hand: returns, root memory and deadwood.

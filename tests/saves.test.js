@@ -21,3 +21,18 @@ test('broken counts are rounded down, never up', () => { const o = JSON.parse(R.
 test('every save version there has been has a fixture', () => {
   const d = path.join(__dirname, 'fixtures'), v = new Set(fs.readdirSync(d).filter(x => x.endsWith('.json')).map(x => JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')).v)); for (let i = 1; i <= JSON.parse(R.toSave(R.newGame(0))).v; i++) assert.ok(v.has(i), 'version ' + i);
 });
+test('a save from before the automation switches showed starts with them on; a choice made later is kept', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); o.returns = 3; o.autoGraft = false; for (const k in o.auto) o.auto[k] = false;
+  const on = R.fromSave(o); assert.ok(on.autoGraft && Object.values(on.auto).every(x => x));
+  o.log = ['auto']; const off = R.fromSave(o); assert.ok(!off.autoGraft && Object.values(off.auto).every(x => !x));
+});
+test('names every object carries are no grafts: such a save loads and plays on', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {returns:5, sec:1, plan:['constructor', 'toString', ['deep']], log:['auto'], autoGraft:true}); o.life.sr = 4; o.life.order = ['constructor'];
+  const S = R.fromSave(o); assert.deepEqual([S.plan, S.life.order], [[], []]); R.advance(S, 1e4); assert.equal(R.graftPts(S), 4);
+});
+test('a life from before pulse rings filled from 0 keeps its rings and never shows an overfull one', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); o.life.pulses = 200; o.life.pr = 9; const S = R.fromSave(o);
+  assert.equal(S.life.pr, 9); R.advance(S, 2000 * 74); assert.equal(S.life.pr, 9); R.advance(S, 2000); assert.equal(S.life.pr, 10);
+  o.life.pulses = 300; assert.equal(R.fromSave(o).life.pulses, 300); assert.equal(R.fromSave(o).life.pr, 9);   // further along than that: nothing is taken
+  o.life.pulses = 21; o.life.pr = 0; assert.equal(R.fromSave(o).life.pr, 1); o.life.pulses = 23; assert.equal(R.fromSave(o).life.pr, 2);   // rings already due close on load
+});
