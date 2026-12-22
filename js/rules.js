@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.9.0';
+const VERSION = 2, BUILD = '0.10.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -15,8 +15,8 @@ const HULL = 80;                        // meteor wounds to mend before the ward
 // roots: a growth with this number opens for good once that many root points are placed in one life. Its mem id says in the save that it is open.
 const GROWTHS = [
   {id:'rootlet', name:'Rootlets', makes:'sap',      base:10,   g:1.6, rate:2,     txt:'Fine roots that draw sap up from the old wood.'},
-  {id:'runner',  name:'Runners',  makes:'Rootlets', base:300,  g:2.0, rate:0.04,  txt:'Long roots that creep along the deck and put out Rootlets.'},
-  {id:'taproot', name:'Taproots', makes:'Runners',  base:2e4,  g:2.5, rate:0.02,  txt:'Thick roots that send Runners into the next gallery.'},
+  {id:'runner',  name:'Runners',  makes:'Rootlets', base:100,  g:2.0, rate:0.04,  txt:'Long roots that creep along the deck and put out Rootlets.'},
+  {id:'taproot', name:'Taproots', makes:'Runners',  base:1e3,  g:2.5, rate:0.02,  txt:'Thick roots that send Runners into the next gallery.'},
   {id:'bough',   name:'Boughs',   makes:'Taproots', base:5e7,  g:3.0, rate:0.012, txt:'Living beams. Each one drops Taproots of its own.', mem:'tier1', roots:11, quick:1.4},
   {id:'burl',    name:'Burls',    makes:'Boughs',   base:1e13, g:3.5, rate:0.008, txt:'Knots of stored growth that burst into Boughs.', mem:'tier2', roots:26, quick:1.4},
   {id:'crown',   name:'Crowns',   makes:'Burls',    base:1e19, g:4.0, rate:0.006, txt:'Whole crowns of leaf, heavy with Burls.', mem:'tier3', roots:40, quick:1.4},
@@ -25,12 +25,12 @@ const GI = {}; GROWTHS.forEach((x, i) => GI[x.id] = i);
 
 // Sections of Selene. at: sap made in one life that opens it.
 // quick: every section and every remembered growth makes pulses this many times as fast, for good.
-// Each section opens the switches for the one before it: see the Open functions below.
+// The Galleries let every growth buy itself; each later section opens a switch for the one before it: see the Open functions below.
 // And each adds one upgrade to every menu before it, so every step brings more than the last (owner, 2026-12-22): the Bark 1, the Heartwood 2,
 // the gardens 3, returns 4, the Ember Crown 5. On an upgrade, sec is the section that brings it, ret:true means returns do.
 const SECTIONS = [
   {id:'vaults',    name:'Seedling Vaults',    sub:'Root deck \u00b7 seedling stock',         at:0},
-  {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:300,  quick:1.4},
+  {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:5e3,  quick:1.4},
   {id:'bark',      name:'The Shattered Bark', sub:'Hull \u00b7 the meteor wounds',           at:1e13, quick:1.45},
   {id:'heartwood', name:'The Heartwood',      sub:'Navigation and WARDEN\u2019s mind',       at:1e28, quick:1.5, hull:true},
   {id:'gardens',   name:'The Canopy Gardens', sub:'Food, water and light',                at:1e45, quick:1.55},
@@ -127,7 +127,7 @@ function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTH
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
     mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, log:[], told:{}, done:false, hist:[], life:null};
-  GROWTHS.forEach(x => S.auto[x.id] = false);   // the player chooses, in each game
+  GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
 
@@ -173,8 +173,9 @@ const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]
 const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && S.sec >= (MB[id].sec || 0) && (!r || S.mem[r[0]] >= r[1]); };
 const barkCost = (S, id) => Math.floor(BB[id].base * Math.pow(BB[id].g, S.bark[id]));
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]);
-// The switches, one section behind: the Galleries open those for growths, the Bark for Roots, the Heartwood for deadwood, the Ember Crown for memory.
-const autoOpen = S => S.sec >= 1 || !!S.told.auto;        // told.auto: a first life from before 0.5.0 that had its switches keeps them
+// One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
+const autoOpen = S => S.sec >= 1 || !!S.told.auto;        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
+const growsSelf = (S, i) => isOpen(S, i) && (autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
 const autoGraftOpen = S => S.sec >= 2 || S.autoGraft;     // on since before 0.5.0: it stays until it is switched off
 const autoMemOpen = S => S.sec >= 5 || S.autoMem;         // the same: 0.5.0 to 0.7.0 opened it with the Bark
 const autoBarkOpen = S => S.sec >= 3;
@@ -253,7 +254,7 @@ function doReturn(S){
 function autoGrow(S){
   for (let n = 0; n < 600; n++) {
     let at = -1, top = 0;
-    for (let i = GROWTHS.length - 1; i >= 0; i--) if (S.auto[GROWTHS[i].id] && isOpen(S, i)) { const c = growCost(S, i); if (c <= S.life.sap && c > top) { at = i; top = c; } }
+    for (let i = GROWTHS.length - 1; i >= 0; i--) if (growsSelf(S, i)) { const c = growCost(S, i); if (c <= S.life.sap && c > top) { at = i; top = c; } }
     if (at < 0) return; grow(S, at);
   }
 }
@@ -274,10 +275,8 @@ const over = (have, need, K) => Math.min(have - need, K - 1);
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 function pulse(S){
   const L = S.life, K = pulseN(S);
-  if (autoOpen(S)) {
-    autoGrow(S);
-    if (S.autoGraft) shareRoots(S);
-  }
+  autoGrow(S);
+  if (S.autoGraft && autoOpen(S)) shareRoots(S);
   const ring = ringMult(S), mult = growMult(S);   // the same for every growth, so worked out once
   for (let i = GROWTHS.length - 1; i > 0; i--) if (L.n[i]) L.n[i - 1] += K * (L.n[i] * GROWTHS[i].rate * ring * mult);   // as in makes
   const inc = K * makes(S, 0); L.sap += inc; L.made += inc; S.sapAll += inc;
@@ -327,7 +326,6 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   STUDIES.forEach(x => { const p = num((o.put || {})[x.id]); S.put[x.id] = studyFull(S, x.id) ? 0 : p < studyCost(S, x.id) ? p : studyCost(S, x.id) - 1; });
   S.fire = S.sec >= 5 ? int(o.fire, 0, FIRE_MAX) : 0; S.burn = S.sec < 5 || fireLit(S) ? 0 : Math.min(num(o.burn), fireReq(S) * (1 - 1e-9));
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
-  GROWTHS.forEach(x => S.auto[x.id] = !!(o.auto || {})[x.id]);
   POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, TEND_MAX);
   S.tp = int(o.tp, 0, 1e9); S.post = typeof o.post === 'string' && Object.hasOwn(PB, o.post) ? o.post : ''; S.share = !!o.share; if (S.share) S.post = '';
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
@@ -337,7 +335,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   const old = !Object.hasOwn(o.bark || {}, 'ledger');   // from before 0.8.0
   if (old && !retOpen(S)) S.log = S.log.filter(k => k !== 'ready');   // returns came first then: that they open is told again
   S.log.forEach(k => S.told[k] = 1);
-  if (old && !S.returns && !S.told.auto) { GROWTHS.forEach(x => S.auto[x.id] = false); S.autoGraft = false; }   // 0.3.0 and 0.3.1 saved them on before anyone could see a switch
+  if (old && !S.returns && !S.told.auto) S.autoGraft = false;   // 0.3.0 and 0.3.1 saved it on before anyone could see a switch
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
   const L = S.life = newLife(S), l = o.life;
   L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pts = num(l.pts); L.pulses = int(l.pulses, 0, 1e12); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);

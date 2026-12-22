@@ -2,6 +2,32 @@
 
 Moved word for word from `changelog.md`. Newest first.
 
+## 0.3.5 (2026-12-22): a hint when pulse rings get slow
+Owner's ask: go on with the next steps, first the test bots that took about 28 h. Pick A.
+- **Why they stalled:** such a bot returns once no ring has closed for a fifth of the life. Each pulse ring takes 25% more pulses than the last, so the next one always closes just before that. Its first return came too early to afford Boughs, and it never returned again. A player who waits for rings to stop would do the same. It is no dead end: a return at any point leads to the door.
+- Once a pulse ring takes more than 10 minutes and a return is open, a line under the return button says so and names the echoes a return brings now. "When should I return to the roots?" under More mentions it.
+- Bots, always open, hours to the Heartwood's door: someone who never returns 40.4, someone who returns only when the hint shows 2.99 (7.1 and 7.9 with 10- and 3-minute looks). Slowest of 50 return habits 28.08 without the hint, 4.02 when it is followed too.
+- Rules, pace and save format unchanged; the pinned bot times are the same.
+
+## 0.3.4 (2026-12-22): a countdown on the return button
+Owner's ask: "add a countdown to the button, showing how many rings needed to be able to return". Pick A.
+- While a return is not open yet, its button says "Return in 5 rings" and counts down to 1. Before, it named the total ("Needs 19 rings"), which still stands below it.
+- Only the text changed: rules, pace and save format are the same.
+
+## 0.3.3 (2026-12-22): a button that spends echoes
+Owner's ask: returns not automated yet, "provide a button to automatically distribute remaining echoes", most expensive to cheapest. Pick A (everything, dearest first).
+- **Spend echoes** on the Roots page buys the dearest memory you can afford, looks again because prices rise, and goes on until nothing more can be bought. A short message names what was bought. Buying by hand works as before.
+- One new question under More, "How do I spend echoes?".
+- Roadmap: automatic returns moved to later.
+- Pinned bot times and the save format unchanged.
+
+## 0.3.2 (2026-12-22): automation from the first Runner, by choice
+Owner's asks: "no automation return limit", pick A (R); "the player has to choose to toggle it per game".
+- The automation switches appear once the first Runner is grown, about 2 minutes in, and stay for good. Before, they came with the first return.
+- Every switch starts off in a new game, grafts included. Each game keeps its own choice; games that exist keep theirs, except a first life from 0.3.0 or 0.3.1, where nobody had seen a switch yet: there they are off.
+- Bots, hours to the Heartwood's door, 0.3.1 to 0.3.2, with switches turned on as they appear: always open 2.20 both, 10-minute looks 5.8 both, 3-minute looks 9.1 to 7.9. The pinned time for 3-minute looks changed with this pick.
+- `CLAUDE.md`: Claude merges a picked push itself (owner's pick). Save format unchanged.
+
 ## 0.3.1 (2026-12-22): pulse rings fill from 0
 Owner's ask: "each pulse ring has to fill from scratch again". Pick A (F10).
 - Each pulse ring starts at 0 and needs its whole amount: 10 pulses, then 25% more per ring. Before, one count ran through the whole life: 22 pulses, then 30% more.

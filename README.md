@@ -17,7 +17,7 @@ The game saves by itself, in the browser or the app you play in. The two don't s
 
 Each part gets its own page once it opens; the bar at the top shows what comes next.
 
-- **Growths** make sap and each other, once every **pulse** of the Heartwood.
+- **Growths** make sap and each other, once every **pulse** of the Heartwood. Each new one also buys the ones before it.
 - **Rings** close as a seedling makes sap and lives through pulses, and make every growth stronger.
 - **Taproot Galleries:** every ring gives a point for **Roots**. Enough of them placed open new growths, for good.
 - **The Shattered Bark:** mended wounds give **deadwood** for permanent upgrades.
@@ -27,7 +27,7 @@ Each part gets its own page once it opens; the bar at the top shows what comes n
 - **The Ember Crown:** the Hearth Tree's fire grows by itself, and each of its ten steps makes every pulse count once more.
 - Each new section adds an upgrade to every page before it.
 - Pulses get shorter with every section, every new growth and the upgrades that say so.
-- Each section opens automation for the one before it: the Galleries for growths, the Bark for Roots, the Heartwood for deadwood, the Ember Crown for grafted memory. The dearest affordable goes first, and Roots share evenly. You choose what, with a switch for each. Selene also grows while the game is closed.
+- Each section opens automation for the one before it: the Galleries for all growths, the Bark for Roots, the Heartwood for deadwood, the Ember Crown for grafted memory. The dearest affordable goes first, and Roots share evenly. Growths need no switch; the others have one each. Selene also grows while the game is closed.
 
 ## Working on it
 

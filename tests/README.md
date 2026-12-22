@@ -20,6 +20,7 @@
 - the growth loop in `pulse` starting one step too high: that step does not exist, so nothing happens;
 - the same loop going one step too low: it writes to a place before the first growth, which nothing reads and no save holds;
 - in `shareRoots`, `>` against `>=` and `<` against `<=` while it looks for the highest and lowest level: an equal level changes neither;
+- in `pulse`, `&&` against `||` before `shareRoots` where no root is open: before the Galleries there is none;
 - in `barkNext`, which of two at exactly the same price goes first, and `<=` 2 for the section: the switch only works from section 3 on, where both are the same;
 - where a section is set to 1 when it is under 1 on loading, `<=`: it is then set to the 1 it already is;
 - in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;

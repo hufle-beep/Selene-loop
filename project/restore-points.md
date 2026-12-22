@@ -14,6 +14,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.9.0:** older builds load the save, but drop the fire and the levels of its four upgrades. Copy the save first.
 
+**Going back past 0.10.0:** nothing is lost. Older builds show the growth switches again, all on.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -25,11 +27,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-22-before-gardens` | 0.6.0 (`afee5bb`), before the seedlings in the save and the new pulse speed |
 | `fallback/2026-12-22-before-returns-last` | 0.7.0 (`fb93899`), before returns moved to the end of Act I's core |
 | `fallback/2026-12-22-before-ember-crown` | 0.8.0 (`7b6738c`), before the Ember Crown's fire and its entries in the save |
+| `fallback/2026-12-22-before-growth-chain` | 0.9.0 (`7a74eac`), before growths buy the ones before them and the new first prices |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.9.0 | the Ember Crown: a fire that makes every pulse count more often | full `check.sh` |
+| 0.10.0 | growths buy the ones before them, new first prices | full `check.sh` |
+| 0.9.0 (`7a74eac`) | the Ember Crown: a fire that makes every pulse count more often | full `check.sh` |
 | 0.8.0 (`7b6738c`) | returns last, Roots and Grafts change places, upgrades that grow with every section | full `check.sh` |
 | 0.7.0 (`fb93899`) | the Canopy Gardens, pulses that shorten with progress | full `check.sh` |
 | 0.6.0 (`afee5bb`) | the menu redesign | full `check.sh` |

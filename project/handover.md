@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.9.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.10.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -31,7 +31,7 @@
 - **Names since 0.8.0:** Roots are the points for rings, Grafts the returns with echoes and grafted memory. In the rules and in saves the points still carry their old name (`GRAFTS`, `life.graft`, `graft`, `graftPts`, `autoGraft`), because ids never change; the memory is `MEMORY` and `S.mem`.
 - `tabOpen` says when a page is there: Roots with the Galleries, Bark with the Shattered Bark, WARDEN with the Heartwood, Gardens with their section, Grafts with the tenth K-7 (or at once in a game that has returned before 0.8.0), Ember with the Ember Crown. A page that is not open can't be reached (`go`).
 - Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown, then each step of its fire. The Roots page says how many points the next growth needs, without naming it.
-- A growth is one whole-card button; its switch sits below, because a button can't hold another. Its description is in the help.
+- A growth is one whole-card button; a line below says when it grows by itself. Its description is in the help.
 - At 360 px five tabs are 72 px wide each, six with the gardens 60 px, seven with the Ember Crown 51 px. Tab names shrink a little there with large text (`4.2vw`). From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side.
 
 ## Every push that changes the game
@@ -46,26 +46,25 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, builds 0.8.0 and 0.9.0
-Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.75 h instead of 6.89. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
+## Bot numbers, build 0.10.0
+Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.75 h instead of 6.88. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
 
 | | Always open | 10-minute looks | 3-minute looks |
 |---|---|---|---|
-| The Taproot Galleries (300 sap) | 0.05 h | 0.05 h | 0.05 h |
-| The Shattered Bark (1e13) | 1.06 h | 3.1 h | 4.6 h |
-| The Heartwood (1e28 and the hull) | 2.14 h | 5.6 h | 7.8 h |
-| The Canopy Gardens (1e45) | 4.16 h | 9.5 h | 13.4 h |
-| Returns (ten K-7s) | 5.32 h | 10.6 h | 14.9 h |
-| The Ember Crown's door (1e75) | 6.89 h | 14.8 h | 21.3 h |
-| The fire's first step | 7.24 h | 15.5 h | 22.1 h |
-| The tenth step, the tree is lit | 9.60 h | 18.5 h | 25.5 h |
+| The Taproot Galleries (5,000 sap) | 0.15 h | 0.15 h | 0.17 h |
+| The Shattered Bark (1e13) | 1.04 h | 3.1 h | 3.2 h |
+| The Heartwood (1e28 and the hull) | 2.13 h | 5.6 h | 7.4 h |
+| The Canopy Gardens (1e45) | 4.16 h | 9.5 h | 13.2 h |
+| Returns (ten K-7s) | 5.31 h | 10.6 h | 14.7 h |
+| The Ember Crown's door (1e75) | 6.88 h | 14.8 h | 18.7 h |
+| The fire's first step | 7.24 h | 15.5 h | 19.4 h |
+| The tenth step, the tree is lit | 9.60 h | 18.5 h | 22.9 h |
 
 - In 0.7.0 the Heartwood, gardens and Ember Crown took 2.38 / 4.61 / 6.97 h always open, 5.7 / 9.9 / 16.3 with 10-minute and 9.5 / 15.6 / 26.0 with 3-minute looks.
-- Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 43 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
+- Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 41 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
 - Placing Roots by hand with sap and growths first takes 7.95 h (`{favour:true, byHand:true}`); taking them back and placing them evenly each time something opens takes exactly as long as the switch (`{again:-1, byHand:true}`).
 - Pinned in `pacing.test.js`: single runs that start at 8:00.
 - `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 2 returns and 6.66 h. Without a return the Ember Crown takes 16 h.
-- The table above is from 0.8.0 and holds for 0.9.0: nothing before the Crown changed.
 - **Open:** the first return brings about 350,000 echoes and buys many levels at once. Finer prices would need their own options.
 - Scripts: the project's shared folder, `returns-last/`; the measurements behind older builds are in `changelog.md` and git history.
 
@@ -109,12 +108,13 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. An older build calls such a save damaged, keeps it in `seleneloop.damaged.N` and starts a new game in the slot; no button brings it back. See the warning in `restore-points.md`.
 
 ## Automation
-- Growths: the dearest affordable first, again after each (`autoGrow`), among those switched on.
-- Each section opens the switches of the one before it (owner, 2026-12-22): the Galleries for growths (`autoOpen`), the Bark for Roots (`autoGraftOpen`), the Heartwood for deadwood (`autoBarkOpen`), the Ember Crown for grafted memory (`autoMemOpen`). WARDEN's move-on switch comes with WARDEN, as before.
+- Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner's pick, 2026-12-22). `S.auto` is read by nothing; it stays in the save, all on, for older builds.
+- The first prices (10, 100, 1,000) and the Galleries' door (5,000) belong together: with the door before the first Runner the chain would never show. The Taproot comes only 14 to 24 s before the door, so its half is hardly seen. Scripts: the project's shared folder, `growth-chain/`.
+- Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), then switches come with the Bark for Roots (`autoGraftOpen`), the Heartwood for deadwood (`autoBarkOpen`), the Ember Crown for grafted memory (`autoMemOpen`). WARDEN's move-on switch comes with WARDEN, as before.
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
-- Kept from older builds: a first life whose log has the `auto` moment keeps its growth switches; Roots or memory that already ran by themselves go on doing so before their section. Once switched off, that switch comes back with its section, and the memory one says so.
-- All switches start off, and each game keeps its own (owner, 2026-12-22). Games keep the switches they were saved with: on in 0.3.0 and 0.3.1, off in 0.2.0. A first life from 0.3.0 or 0.3.1, whose player never saw a switch, loads with them off.
-- The dot on the Growths tab stops once the switches are there, on purpose: it would call for playing by hand.
+- Kept from older builds: a first life whose log has the `auto` moment has all growths buying themselves; Roots or memory that already ran by themselves go on doing so before their section. Once switched off, that switch comes back with its section, and the memory one says so.
+- All switches start off, and each game keeps its own (owner, 2026-12-22). A first life from 0.3.0 or 0.3.1, whose player never saw the Roots switch, loads with it off.
+- The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 - Taking root points back switches automatic Roots off, or they would be placed again on the next pulse.
 - Still by hand: returns. The owner does not want returns automated yet (2026-12-22).
 - **Spend echoes** (`spendEchoes`) on the Grafts page: one press buys the dearest affordable memory, looks again, and goes on until nothing is affordable. Equal prices go in list order.
