@@ -120,11 +120,11 @@ const amtN = () => SET.amt === 'max' ? 100 : +SET.amt;
 
 const grown = () => GROWTHS.map((g, i) => i).filter(i => i < 3 ? i === 0 || S.life.b[i - 1] > 0 || S.sec > 0 : isOpen(S, i));   // the growths the player has met
 function vGrow(){
-  const vis = grown(), auto = autoOpen(S);
-  build('v-grow', vis.join() + SET.amt + auto + GROWTHS.map(g => +S.auto[g.id]).join(''), () => `
+  const vis = grown(), auto = autoOpen(S), self = vis.map(i => growsSelf(S, i));
+  build('v-grow', [vis.join(), SET.amt, auto, self.join()].join('|'), () => `
     <div class="head"><h2>Growths</h2></div>${seg('amt', [['1', 'Grow 1'], ['10', 'Up to 10'], ['max', 'Max']])}
-    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${ART[g.id]}"/></svg><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${auto ? `<div class="ga"><small>Grows by itself when there is sap for it</small>${togg('auto" data-id="' + g.id, S.auto[g.id], 'Grow ' + g.name + ' automatically')}</div>` : ''}</div>`; }).join('')}
-    <small>${auto ? '' : 'Once the Taproot Galleries are open, each growth gets a switch to grow by itself. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
+    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${ART[g.id]}"/></svg><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
+    <small>${auto ? '' : 'Each growth keeps the ones before it growing by themselves. Once the Taproot Galleries are open, all of them do. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
     T('gn-' + i, fmt(S.life.n[i])); T('gm-' + i, S.life.n[i] ? `${fmt(pulseN(S) * makes(S, i))} ${GROWTHS[i].makes} a pulse` : `Makes ${GROWTHS[i].makes}`);
@@ -284,7 +284,7 @@ const FAQ = [
   ['When should I return?', 'Once you have the rings it needs and new ones come slowly. When a pulse ring takes more than 10 minutes, a line under the return button says so. A return brings echoes: more with more rings, and more with every tended K-7. The rings needed rise slowly.', () => retOpen(S)],
   ['What stays after a return?', () => `Echoes, grafted memory, open sections and growths, deadwood and what you made with it, mended wounds, WARDEN\u2019s studies with the points already in them, tended K-7s, ${S.sec >= 5 ? 'the Hearth Tree\u2019s fire, ' : ''}and the Ship log. Sap, growths, roots, study points still waiting and rings start over.`, () => retOpen(S)],
   ['How do I spend echoes?', 'On grafted memory, under Grafts. Tap a hexagon to choose for yourself, or press Spend echoes: it buys the dearest memory you can afford, again and again, until nothing more can be bought. What is bought stays for good.', () => S.returns > 0],
-  ['What grows by itself?', () => `Each section you open teaches Selene the work of the one before it. With the Taproot Galleries open, every growth has a switch on the Growths page: the dearest one there is sap for goes first. All switches start off, and each game keeps its own.${retOpen(S) ? ' Returning is always your choice.' : ''}`, () => S.sec >= 1],
+  ['What grows by itself?', () => autoOpen(S) ? `Every growth: the dearest one there is sap for goes first, again and again. You can still grow more by hand, but there is no need to. Each later section teaches Selene the work of the one before it, with a switch that starts off.${retOpen(S) ? ' Returning is always your choice.' : ''}` : 'Each growth takes over the ones before it: once you have a Runner, Rootlets grow by themselves whenever there is sap for them. The newest one is yours to grow. Once the Taproot Galleries are open, all of them grow by themselves.', () => autoOpen(S) || S.life.b[1] > 0],
   ['Can Roots place themselves?', 'Yes, with the Shattered Bark open. The switch is under Roots: every new point goes to the root with the lowest level. When a new root shows up, all points are shared out again, so taking them back yourself gains nothing.', () => S.sec >= 2],
   ['Can deadwood spend itself?', 'Yes, with the Heartwood open. The switch is under Bark: it makes the dearest thing there is deadwood for, and looks again after each.', () => S.sec >= 3],
   ['Can grafted memory spend itself?', 'Yes. The switch is under Grafts: at each return it spends your echoes, dearest first.', () => autoMemOpen(S) && S.returns > 0],
@@ -360,7 +360,7 @@ const tabOpen = {grow:() => true, roots:() => S.sec >= 1, grafts:() => retOpen(S
    bark:() => S.sec >= 2, mind:() => studyOpen(S), gardens:() => S.sec >= 4, ember:() => S.sec >= 5, log:() => true, more:() => true};
 function dots(){
   const L = S.life;
-  const on = {grow:tab !== 'grow' && !wide.matches && !autoOpen(S) && GROWTHS.some((g, i) => i < 3 && growPlan(S, i, 1).k), roots:graftPts(S) > 0 && !!graftNext(S), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)),
+  const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), roots:graftPts(S) > 0 && !!graftNext(S), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)),
     bark:S.sec >= 2 && BARK.some(x => barkOpen(S, x.id) && S.bark[x.id] < x.max && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0, log:!!fresh.log};
   document.querySelectorAll('[data-tab]').forEach(b => { b.hidden = !tabOpen[b.dataset.tab](); });
   document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('new', !!on[b.dataset.tab] && b.dataset.tab !== tab));
@@ -391,7 +391,7 @@ const ACT = {
   grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), spend:() => { const was = {...S.mem}; spendEchoes(S); const got = learned(was); if (got) toast('Remembered: ' + got); }, bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => { if (clearGrafts(S) && S.autoGraft) { S.autoGraft = false; toast(autoGraftOpen(S) ? 'Roots no longer place themselves' : 'Roots no longer place themselves. ' + LATER); } },
   node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } },
   desk:id => { const m = S.move; choose(S, id); if (m && !S.move) toast('Studies rest until you choose one'); }, move:() => { S.move = !S.move; if (S.move) studyFlow(S); },
-  auto:id => { S.auto[id] = !S.auto[id]; }, autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) shareRoots(S); else if (!autoGraftOpen(S)) toast(LATER); },
+  autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) shareRoots(S); else if (!autoGraftOpen(S)) toast(LATER); },
   post:id => sendTo(S, id), evenly:() => shareOut(S),
   automem:() => { S.autoMem = !S.autoMem; if (S.autoMem) ACT.spend(); else if (!autoMemOpen(S)) toast(LATER); }, autobark:() => { S.autoBark = !S.autoBark; autoSpend(S); },
   ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();

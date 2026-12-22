@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.10.0 (2026-12-22): growths buy the ones before them
+Owner's ask: "each generator (growth type) unlocked not only increases, but autobuys the previous ones ... if you have roots, you no longer even have to buy any growths at all ... measure and adjust the relevant numbers so this doesn't lead to a slowdown". Pick A.
+- **The chain:** with a Runner, Rootlets buy themselves; with a Taproot, Runners do too. They pay the usual price, dearest affordable first. The newest growth is bought by hand.
+- **From the Taproot Galleries on, every growth buys itself**, later ones as soon as Roots open them, in every life. The growth switches are gone.
+- **First prices:** Runners 100 sap (was 300), Taproots 1,000 (was 20,000), the Galleries' door 5,000 sap in one life (was 300). At the old numbers the Galleries came before the first Runner, so the chain would never have shown; the chain with the door behind Taproots at the old prices made the Bark and the Crown 8 min later.
+- A new game, always open: first Runner after 2.8 min (was 4.3), first Taproot 8.5 (was 13), Galleries 9 (was 3), Boughs bought 28 (was 31).
+- Bots, Spend echoes button, hours to the Bark / Heartwood / gardens / returns / Crown, 0.9.0 to 0.10.0: always open 1.06 / 2.14 / 4.16 / 5.32 / 6.89 to 1.04 / 2.13 / 4.16 / 5.31 / 6.88; 10-minute looks 3.10 / 5.58 / 9.49 / 10.64 / 14.85 to 3.08 / 5.55 / 9.47 / 10.62 / 14.84; 3-minute looks 4.58 / 7.83 / 13.44 / 14.90 / 21.34 to 3.23 / 7.37 / 13.15 / 14.66 / 18.68. The big gain with 3-minute looks comes from two of the seven start times (8:00 and 10:00), whose Crown now just makes the evening, 13.5 h instead of 22.5; the other five gain up to 0.6 h. With 1-minute looks the same two start times go the other way, 13.2 to 22.5 h (cold review). The tenth step of the fire stays at 9.6 h. Pinned times changed with this pick.
+- **Slower for players who do almost nothing in the first minutes** (cold review): with one Rootlet and then nothing, the Galleries take 50 min instead of 8 and the Bark 90 instead of 66. With 5-second looks every 30 min the Crown takes 9.9 h instead of 9.1. Most other habits are as fast or faster.
+- The Taproot's half of the chain hardly shows: the Galleries open 14 to 24 seconds after the first Taproot, before most players see a Runner buy itself.
+- Leaving out cheap growths by hand gains 2 min at most, so nothing is lost by letting them buy themselves.
+- Running games: open Galleries stay open, growths that were switched off buy themselves now. Of the ten save fixtures from before the Crown's door, 0.8.0 and older, nine reach the Crown as soon as before or sooner; `v1-galleries` takes 4.92 h instead of 4.86.
+- Save format stays 2 and no entry is new or gone. `auto` stays in the save, always on, for older builds. Fallback branch: `fallback/2026-12-22-before-growth-chain`.
+
 ## 0.9.0 (2026-12-22): the Ember Crown
 Owner's asks: "go ember crown"; each new section adds one upgrade to every menu before it. Pick A, "the fire grows with every pulse".
 - **The Ember Crown** opens at its door (1e75 sap, unchanged) and has its own page, Ember. The Hearth Tree's fire grows on every pulse, with nothing to press. It has ten steps: the first needs 380,000 heat, each next one 1.8 times as much.
@@ -78,30 +91,4 @@ Owner's asks: CIFI's research with points per pulse, one toggle that stays, a ga
 - Bots, hours to the Heartwood's door, before and after the new order: always open 2.20 to 2.19, 10-minute looks 4.53 to 4.55, 3-minute looks 7.08 both. Pinned times changed with this pick. Hours to 1e45 sap in 0.3.5, with the new order alone, and with the studies too: usual bot 9.21, 6.57, 4.56; middle of 25 habits 9.21, 8.53, 5.07; 10-minute looks 13.5, 13.4, 12.9; 3-minute looks 19.1, 19.1, 17.8.
 - **Save format 2.** Version 1 saves load with nothing lost and start with empty studies. Fallback branch: `fallback/2026-12-22-before-studies`.
 
-## 0.3.5 (2026-12-22): a hint when pulse rings get slow
-Owner's ask: go on with the next steps, first the test bots that took about 28 h. Pick A.
-- **Why they stalled:** such a bot returns once no ring has closed for a fifth of the life. Each pulse ring takes 25% more pulses than the last, so the next one always closes just before that. Its first return came too early to afford Boughs, and it never returned again. A player who waits for rings to stop would do the same. It is no dead end: a return at any point leads to the door.
-- Once a pulse ring takes more than 10 minutes and a return is open, a line under the return button says so and names the echoes a return brings now. "When should I return to the roots?" under More mentions it.
-- Bots, always open, hours to the Heartwood's door: someone who never returns 40.4, someone who returns only when the hint shows 2.99 (7.1 and 7.9 with 10- and 3-minute looks). Slowest of 50 return habits 28.08 without the hint, 4.02 when it is followed too.
-- Rules, pace and save format unchanged; the pinned bot times are the same.
-
-## 0.3.4 (2026-12-22): a countdown on the return button
-Owner's ask: "add a countdown to the button, showing how many rings needed to be able to return". Pick A.
-- While a return is not open yet, its button says "Return in 5 rings" and counts down to 1. Before, it named the total ("Needs 19 rings"), which still stands below it.
-- Only the text changed: rules, pace and save format are the same.
-
-## 0.3.3 (2026-12-22): a button that spends echoes
-Owner's ask: returns not automated yet, "provide a button to automatically distribute remaining echoes", most expensive to cheapest. Pick A (everything, dearest first).
-- **Spend echoes** on the Roots page buys the dearest memory you can afford, looks again because prices rise, and goes on until nothing more can be bought. A short message names what was bought. Buying by hand works as before.
-- One new question under More, "How do I spend echoes?".
-- Roadmap: automatic returns moved to later.
-- Pinned bot times and the save format unchanged.
-
-## 0.3.2 (2026-12-22): automation from the first Runner, by choice
-Owner's asks: "no automation return limit", pick A (R); "the player has to choose to toggle it per game".
-- The automation switches appear once the first Runner is grown, about 2 minutes in, and stay for good. Before, they came with the first return.
-- Every switch starts off in a new game, grafts included. Each game keeps its own choice; games that exist keep theirs, except a first life from 0.3.0 or 0.3.1, where nobody had seen a switch yet: there they are off.
-- Bots, hours to the Heartwood's door, 0.3.1 to 0.3.2, with switches turned on as they appear: always open 2.20 both, 10-minute looks 5.8 both, 3-minute looks 9.1 to 7.9. The pinned time for 3-minute looks changed with this pick.
-- `CLAUDE.md`: Claude merges a picked push itself (owner's pick). Save format unchanged.
-
-Older entries, from 0.3.1 down: `changelog-2.md`.
+Older entries, from 0.3.5 down: `changelog-2.md`.

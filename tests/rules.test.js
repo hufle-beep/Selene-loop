@@ -86,20 +86,26 @@ test('spending echoes buys at the listed price, always the dearest, and leaves o
 test('the Heartwood\u2019s door needs both the sap and the mended hull', () => {
   const S = G(S => { S.sec = 2; S.life.made = 1e29; S.wounds = 70; }); R.pulse(S); assert.equal(S.sec, 2); S.wounds = R.HULL; R.pulse(S); assert.equal(S.sec, 3); assert.ok(S.done);
 });
-test('automation: every switch starts off, and each section opens those of the one before it', () => {
-  const n = G(); assert.ok(!n.autoGraft && !n.autoMem && !n.autoBark && R.GROWTHS.every(g => n.auto[g.id] === false));
+test('automation: every switch starts off, growths need none, and each section opens those of the one before it', () => {
+  const n = G(); assert.ok(!n.autoGraft && !n.autoMem && !n.autoBark);
   const open = S => [R.autoOpen, R.autoGraftOpen, R.autoMemOpen, R.autoBarkOpen].map(f => +f(S)).join('');
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map(k => open(G(S => { S.sec = k; S.life.b[1] = 5; }))), ['0000', '1000', '1100', '1101', '1101', '1111']);   // Runners open nothing any more
-  const mk = f => G(S => { S.sec = 1; S.auto.rootlet = true; S.life.sap = 10; f(S); });
-  const a = mk(S => S.sec = 0), b = mk(() => {}), c = mk(S => S.auto.rootlet = false); for (const S of [a, b, c]) R.pulse(S);
-  assert.deepEqual([a, b, c].map(S => S.life.b[0]), [0, 1, 0]); assert.equal(b.life.b[1], 0);   // only what was switched on
-  ten(b); b.life.sr = 60; assert.ok(R.doReturn(b)); assert.ok(b.auto.rootlet && !b.auto.runner);   // a return keeps the choice
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(k => open(G(S => { S.sec = k; S.life.b[1] = 5; }))), ['0000', '1000', '1100', '1101', '1101', '1111']);   // Runners don't open the Galleries' part
+  const a = G(), b = G(S => S.sec = 1); for (const S of [a, b]) R.pulse(S); assert.deepEqual([a, b].map(S => S.life.b[0]), [0, 1]);   // the first Rootlet is the player's
+  ten(b); b.life.sr = 60; assert.ok(R.doReturn(b)); R.pulse(b); assert.equal(b.life.b[0], 1);   // the next life starts by itself
 });
-test('300 sap open the Taproot Galleries, 1e13 the Bark', () => {
-  const T = G(S => S.life.made = 299); R.pulse(T); assert.equal(T.sec, 0); T.life.made = 300; R.pulse(T); assert.deepEqual([T.sec, T.returns], [1, 0]); T.life.made = 0.99e13; R.pulse(T); assert.equal(T.sec, 1); T.life.made = 1e13; R.pulse(T); assert.equal(T.sec, 2);
+test('each growth buys the ones before it, and never itself or a later one; from the Galleries on, all buy themselves', () => {
+  const self = f => { const S = G(f); return R.GROWTHS.map((g, i) => +R.growsSelf(S, i)).join(''); };
+  assert.deepEqual([[], [1], [1, 1], [3, 2, 1], [0, 0, 1]].map(b => self(S => b.forEach((n, i) => S.life.b[i] = n))), ['000000', '000000', '100000', '110000', '110000']);
+  assert.equal(self(S => S.sec = 1), '111000'); assert.equal(self(S => { S.sec = 1; S.mem.tier1 = 1; }), '111100'); assert.equal(self(S => { S.sec = 3; S.mem.tier1 = S.mem.tier2 = S.mem.tier3 = 1; }), '111111');   // Boughs and later once Roots have opened them
+  const S = G(S => { S.life.sap = 5000; }); R.pulse(S); assert.deepEqual(S.life.b, [0, 0, 0, 0, 0, 0]); assert.ok(R.grow(S, 0) && R.grow(S, 1)); S.life.sap = 5000; R.pulse(S); assert.ok(S.life.b[0] > 5 && S.life.b[1] === 1 && S.life.b[2] === 0, S.life.b.join());
+  S.life.sap = 1000; assert.ok(R.grow(S, 2)); S.life.sap = 5000; R.pulse(S); assert.ok(S.life.b[1] > 1 && S.life.b[2] === 1); assert.ok(S.life.sap >= 0);   // it pays the same price as by hand
+});
+test('the first prices: Rootlets 10, Runners 100, Taproots 1,000', () => assert.deepEqual([0, 1, 2].map(i => R.growCost(G(), i)), [10, 100, 1000]));
+test('5,000 sap open the Taproot Galleries, 1e13 the Bark', () => {
+  const T = G(S => S.life.made = 4999); R.pulse(T); assert.equal(T.sec, 0); T.life.made = 5000; R.pulse(T); assert.deepEqual([T.sec, T.returns], [1, 0]); T.life.made = 0.99e13; R.pulse(T); assert.equal(T.sec, 1); T.life.made = 1e13; R.pulse(T); assert.equal(T.sec, 2);
 });
 test('switches older games had stay until they are switched off: growths in a first life, Roots before the Bark, memory before the Ember Crown', () => {
-  const S = G(S => { S.told.auto = 1; S.auto.rootlet = true; S.life.sap = 10; }); assert.ok(R.autoOpen(S)); R.pulse(S); assert.equal(S.life.b[0], 1);
+  const S = G(S => { S.told.auto = 1; S.life.sap = 10; }); assert.ok(R.autoOpen(S)); R.pulse(S); assert.equal(S.life.b[0], 1);
   const T = G(S => { S.sec = 1; S.life.sr = 2; S.autoGraft = true; }); assert.ok(R.autoGraftOpen(T)); R.pulse(T); assert.equal(T.life.order.length, 2); T.autoGraft = false; assert.ok(!R.autoGraftOpen(T));
   const M = G(S => { S.sec = 4; S.autoMem = true; }); assert.ok(R.autoMemOpen(M)); M.autoMem = false; assert.ok(!R.autoMemOpen(M));
 });
@@ -117,7 +123,7 @@ test('deadwood by itself: the dearest that can be made, looked at again after ea
 });
 test('time away equals time played, to the last digit', () => {
   const mk = () => { const S = require('../tools/bot.js').play('open', {maxH:1.4}).state; S.done = false; S.autoGraft = true; return S; };
-  const a = mk(), b = mk(), c = mk(), T = 3 * 3600e3 + 777; assert.ok(a.auto.rootlet && a.sec === 2, 'automation is running');
+  const a = mk(), b = mk(), c = mk(), T = 3 * 3600e3 + 777; assert.ok(R.autoOpen(a) && a.sec === 2, 'automation is running');
   R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(T - t, 100); R.advance(b, d); t += d; } for (let t = 0, i = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(c, d); t += d; }
   assert.deepEqual(all(a), all(b)); assert.deepEqual(all(a), all(c));
 });
@@ -149,12 +155,12 @@ test('buying gives no bonus, by hand or by itself; each ring makes every growth 
   const S = G(S => { S.life.n = [10, 10, 10, 10, 10, 10]; S.life.b = [1, 1, 1, 1, 1, 1]; }), all = () => S.life.n.map((x, i) => R.makes(S, i)), a = all();
   S.life.b = [9, 9, 9, 9, 9, 9]; assert.deepEqual(all(), a);
   S.life.sr = 1; S.life.pr = 1; all().forEach((x, i) => assert.ok(Math.abs(x / a[i] - 1.14 * 1.14) < 1e-9, 'growth ' + i));
-  const h = G(S => { S.returns = 1; S.sec = 1; }), s = G(S => { S.returns = 1; S.sec = 1; }); R.GROWTHS.forEach(g => s.auto[g.id] = true);
-  for (let k = 0; k < 1800; k++) { for (;;) { const c = [0, 1, 2, 3, 4, 5].filter(i => R.growPlan(h, i, 1).k).sort((a, b) => R.growCost(h, b) - R.growCost(h, a)); if (!c.length) break; R.grow(h, c[0]); } R.pulse(h); R.pulse(s); }
+  const h = G(S => { S.returns = 1; S.sec = 1; }), s = G(S => { S.returns = 1; S.sec = 1; });
+  for (let k = 0; k < 1800; k++) { for (;;) { const c = [0, 1, 2, 3, 4, 5].filter(i => R.growPlan(h, i, 1).k).sort((a, b) => R.growCost(h, b) - R.growCost(h, a)); if (!c.length) break; R.grow(h, c[0]); } R.pulse(h); R.pulse(s); }   // by hand first, so nothing is left for it to buy by itself
   assert.ok(s.life.made > 1e4); assert.deepEqual([h.life.made, h.life.n], [s.life.made, s.life.n]);
 });
 test('Roots that place themselves share evenly, pass by full ones and those still hidden, and stop when all are full', () => {
-  const S = G(S => { S.sec = 1; S.life.sr = 5; S.autoGraft = true; }); R.pulse(S); assert.deepEqual(S.life.order, ['sapwood', 'deep', 'beat', 'sapwood', 'deep']);
+  const S = G(S => { S.sec = 1; S.life.sap = 0; S.life.sr = 5; S.autoGraft = true; }); R.pulse(S); assert.deepEqual(S.life.order, ['sapwood', 'deep', 'beat', 'sapwood', 'deep']);
   S.life.sr = 60; R.pulse(S); assert.deepEqual([S.life.graft.sapwood, S.life.graft.deep, S.life.graft.beat, S.life.graft.echo], [25, 25, 10, 0]); { const o = S.life.order; R.pulse(S); assert.equal(S.life.order, o); }   // a full root lagging behind is no reason to share out again
   S.life.sr = 200; R.pulse(S); assert.deepEqual([S.life.graft.sapwood, S.life.graft.deep], [50, 50]); assert.equal(R.graftPts(S), 90); assert.equal(R.graftNext(S), null);
   const e = G(S => { S.sec = 2; S.life.sr = 30; S.autoGraft = true; S.life.graft.sapwood = 9; S.life.order = Array(9).fill('sapwood'); }); R.pulse(e); const g = e.life.graft; assert.deepEqual([g.sapwood, g.deep, g.beat, g.mend], [8, 8, 7, 7]);   // uneven ones are shared out again
@@ -175,11 +181,10 @@ test('the slow-ring hint comes with the first pulse ring over 10 minutes, and on
   S.life.sr = 59 - k; assert.ok(!R.canReturn(S) && !R.slowRings(S)); S.life.sr = 60 - k; assert.ok(R.slowRings(S)); S.crew.beds = 9; assert.ok(!R.slowRings(S));
 });
 test('growths that grow by themselves: the dearest affordable first, looked at again after each', () => {
-  const S = G(S => { S.life.b = [10, 1, 0, 0, 0, 0]; S.life.sap = 1700; R.GROWTHS.forEach(g => S.auto[g.id] = true); });   // a Rootlet costs 1,100, a Runner 600
-  assert.equal(Math.round(R.growCost(S, 0)), 1100); assert.equal(R.growCost(S, 1), 600); R.autoGrow(S); assert.deepEqual(S.life.b, [11, 1, 0, 0, 0, 0].map((x, i) => x + (i === 1 ? 1 : 0))); assert.ok(S.life.sap >= 0 && S.life.sap < 1);
-  const T = G(S => { S.life.b = [10, 1, 0, 0, 0, 0]; S.life.sap = 1200; R.GROWTHS.forEach(g => S.auto[g.id] = true); }); R.autoGrow(T); assert.deepEqual(T.life.b.slice(0, 2), [11, 1]);   // the higher growth has no special place
-  T.life.sap = 1e6; T.auto.taproot = false; T.auto.rootlet = false; R.autoGrow(T); assert.equal(T.life.b[2], 0); assert.equal(T.life.b[0], 11); assert.ok(T.life.b[1] > 1);
-  T.life.sap = 1e12; R.GROWTHS.forEach(g => T.auto[g.id] = true); R.autoGrow(T); assert.equal(T.life.b[3], 0);   // Boughs are not remembered
+  const at = sap => { const S = G(S => { S.sec = 1; S.life.b = [10, 3, 0, 0, 0, 0]; S.life.sap = sap; }); R.autoGrow(S); return S; };   // a Rootlet costs 1,100, a Runner 800, a Taproot 1,000
+  const S = at(1900); assert.deepEqual([0, 1, 2].map(i => Math.round(R.growCost(G(S => S.life.b = [10, 3, 0, 0, 0, 0]), i))), [1100, 800, 1000]); assert.deepEqual(S.life.b, [11, 4, 0, 0, 0, 0]); assert.ok(S.life.sap >= 0 && S.life.sap < 1);
+  assert.deepEqual(at(1099).life.b, [10, 3, 1, 0, 0, 0]); assert.deepEqual(at(900).life.b, [10, 4, 0, 0, 0, 0]);   // the higher growth has no special place
+  assert.equal(at(1e12).life.b[3], 0);   // Boughs are not open
 });
 const W = f => G(S => { S.sec = 3; f && f(S); });   // WARDEN listens
 const H = f => G(S => { ten(S); f && f(S); });          // everything up to returns is open
@@ -265,7 +270,7 @@ test('each post makes its own work stronger by what its text says, and leaves th
 test('the gardens: time away gives exactly what time played gives', () => {
   const mk = () => D(S => { S.returns = 5; S.share = true; S.life.sr = 20; S.life.n[0] = 50; }), a = mk(), b = mk(); R.advance(a, 16 * 3600e3); for (let i = 0; i < 16 * 360; i++) R.advance(b, 10e3); assert.deepEqual(all(a), all(b)); assert.ok(R.crewAll(a) >= 5, R.crewAll(a));
 });
-const C = f => G(S => { S.sec = 5; f && f(S); });   // the Ember Crown is open
+const C = f => G(S => { S.sec = 5; S.life.sap = 0; f && f(S); });   // the Ember Crown is open
 test('the fire grows on every pulse from the Crown on; a step needs 380,000 heat, then 1.8 times as much each, and the rest carries over', () => {
   const N = G(S => { S.sec = 4; }); R.pulse(N); assert.deepEqual([N.fire, N.burn], [0, 0]);
   const S = C(); R.pulse(S); assert.equal(S.burn, 1); S.burn = 379998; R.pulse(S); assert.deepEqual([S.fire, S.burn], [0, 379999]); R.pulse(S); assert.deepEqual([S.fire, S.burn], [1, 0]); R.pulse(S); assert.equal(S.burn, 2);   // the first step already feeds the fire itself
@@ -300,5 +305,5 @@ test('the five upgrades of the Crown make the fire grow by what they say, and no
 });
 test('a return leaves the fire burning', () => { const S = C(S => { ten(S); S.sec = 5; S.life.sr = 90; S.fire = 3; S.burn = 1234; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.fire, S.burn], [3, 1234]); });
 test('the fire: time away gives exactly what time played gives, over several steps', () => {
-  const mk = () => C(S => { ten(S); S.sec = 5; S.returns = 5; S.share = S.move = S.autoBark = S.autoGraft = true; S.life.sr = 60; S.life.n[0] = 50; for (const g of R.GROWTHS) S.auto[g.id] = true; S.study.hearth = 5; S.bark.kiln = 9; S.burn = 3e5; for (const i in S.mem) S.mem[i] = 6; }), a = mk(), b = mk(), T = 3 * 3600e3; R.advance(a, T); for (let i = 0, t = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(b, d); t += d; } assert.deepEqual(all(a), all(b)); assert.ok(a.fire >= 3 && a.fire < 10, a.fire);
+  const mk = () => C(S => { ten(S); S.sec = 5; S.returns = 5; S.share = S.move = S.autoBark = S.autoGraft = true; S.life.sr = 60; S.life.n[0] = 50; S.study.hearth = 5; S.bark.kiln = 9; S.burn = 3e5; for (const i in S.mem) S.mem[i] = 6; }), a = mk(), b = mk(), T = 3 * 3600e3; R.advance(a, T); for (let i = 0, t = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(b, d); t += d; } assert.deepEqual(all(a), all(b)); assert.ok(a.fire >= 3 && a.fire < 10, a.fire);
 });

@@ -23,8 +23,8 @@ test('every save version there has been has a fixture', () => {
 });
 test('each game keeps its own automation choice through a save, whatever the log says', () => {
   for (const log of [[], ['auto']]) for (const v of [true, false]) {
-    const S = R.newGame(0); S.returns = 3; S.log = log; S.auto.runner = v; S.autoGraft = S.autoMem = S.autoBark = v; const T = rt(S); assert.deepEqual([T.autoMem, T.autoBark], [v, v]);
-    assert.deepEqual([T.auto.runner, T.autoGraft, T.auto.rootlet], [v, v, false]);
+    const S = R.newGame(0); S.returns = 3; S.log = log; S.autoGraft = S.autoMem = S.autoBark = v; const T = rt(S); assert.deepEqual([T.autoMem, T.autoBark], [v, v]);
+    assert.equal(T.autoGraft, v);
   }
 });
 test('names every object carries are no grafts: such a save loads and plays on', () => {
@@ -37,12 +37,15 @@ test('a life from before pulse rings filled from 0 keeps its rings and never sho
   o.life.pulses = 300; assert.equal(R.fromSave(o).life.pulses, 300); assert.equal(R.fromSave(o).life.pr, 9);   // further along than that: nothing is taken
   o.life.pulses = 21; o.life.pr = 0; assert.equal(R.fromSave(o).life.pr, 1); o.life.pulses = 23; assert.equal(R.fromSave(o).life.pr, 2);   // rings already due close on load
 });
-test('a first life from 0.3.1, saved with switches on that nobody had seen, waits for the player to choose', () => {
-  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v1-first-life-031.json'), 'utf8')); assert.ok(o.auto.rootlet && o.autoGraft && o.life.b[1] > 0 && o.returns === 0);
-  const S = R.fromSave(o), b = S.life.b.slice(); assert.ok(!R.autoOpen(S) && !S.autoGraft && Object.values(S.auto).every(x => !x)); R.advance(S, 600e3); assert.deepEqual(S.life.b, b);
-  S.told.auto = 1; S.log.push('auto'); S.auto.rootlet = true; assert.ok(rt(S).auto.rootlet);   // chosen in the first life: kept
-  o.returns = 1; assert.ok(R.fromSave(o).auto.rootlet);   // shown since the first return: kept
+test('a first life from 0.3.1, saved with a Roots switch on that nobody had seen, starts it off; its Runners buy Rootlets', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v1-first-life-031.json'), 'utf8')); assert.ok(o.autoGraft && o.life.b[1] > 0 && o.returns === 0);
+  const S = R.fromSave(o), b = S.life.b.slice(); assert.ok(!R.autoOpen(S) && !S.autoGraft); S.life.sap = 1e6; S.life.made = 0; R.pulse(S); assert.ok(S.life.b[0] > b[0]);
+  o.log.push('auto'); assert.ok(R.fromSave(o).autoGraft && R.autoOpen(R.fromSave(o))); o.log.pop(); o.returns = 1; assert.ok(R.fromSave(o).autoGraft);   // shown before: kept
 });
+test('growths that were switched off in an older build buy themselves now, and an older build finds its switches on', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-roots.json'), 'utf8')); for (const i in o.auto) o.auto[i] = false; const S = R.fromSave(o); S.life.sap = 1e9; const n = S.life.b[0] + S.life.b[1] + S.life.b[2]; R.pulse(S); assert.ok(S.life.b[0] + S.life.b[1] + S.life.b[2] > n); assert.deepEqual(JSON.parse(R.toSave(S)).auto, {rootlet:true, runner:true, taproot:true, bough:true, burl:true, crown:true});
+});
+test('a first life of 0.9.0, whose Galleries opened at 300 sap, keeps them open under the new 5,000', () => { const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-first-life-090.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.sec === 1 && o.life.made < 5000 && !o.auto.runner); R.pulse(S); assert.equal(S.sec, 1); R.advance(S, 600e3); assert.ok(S.life.b[1] > o.life.b[1] && S.life.b[2] > 0); });
 test('tampered studies come back clean and play on', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {sec:3, study:{flow:99, form:-1, recall:1.5}, put:{flow:50, form:1e12, recall:'x', grain:499.5}, desk:'constructor', move:1, sp:5000}); o.mem.warden = 1; o.life.pts = -3;
   const S = R.fromSave(o); assert.deepEqual(S.study, {flow:10, form:0, recall:1, tempo:0, grain:0, nurse:0, hearth:0}); assert.deepEqual(S.put, {flow:0, form:1399, recall:0, tempo:0, grain:499.5, nurse:0, hearth:0}); assert.deepEqual([S.desk, S.move, S.sp, S.life.pts], ['', true, 29, 0]); R.advance(S, 600e3); assert.ok(isFinite(S.life.pts) && S.study.grain >= 1);
@@ -75,7 +78,7 @@ test('games from before 0.8.0 keep growths, memory and echoes, and are told when
   const T = R.fromSave(load('v2-gardens.json')); assert.ok(R.retOpen(T)); assert.ok(!R.tell(T).some(b => b.id === 'ready'));   // ten K-7s already: nothing closes
 });
 test('enough points placed in an older build open their growth on loading', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.sec = 1; o.life.sr = 26; o.life.order = Array(26).fill('deep'); const S = R.fromSave(o); assert.deepEqual([S.mem.tier1, S.mem.tier2, S.mem.tier3], [1, 1, 0]); o.life.sr = 10; assert.equal(R.fromSave(o).mem.tier1, 0); });
-test('a first life keeps its switches through a save, also before the log has told of them', () => { const S = R.newGame(0); S.sec = 2; S.auto.runner = S.autoGraft = true; assert.ok(rt(S).auto.runner && rt(S).autoGraft); });
+test('a first life keeps its switches through a save, also before the log has told of them', () => { const S = R.newGame(0); S.sec = 2; S.autoGraft = true; assert.ok(rt(S).autoGraft); });
 test('the fire comes through a save; saves from before it start it cold and are told of the Crown again, once', () => {
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-crown-door.json'), S = R.fromSave(o); assert.ok(o.log.includes('ember') && !('fire' in o)); assert.deepEqual([S.sec, S.fire, S.burn], [5, 0, 0]);
   assert.deepEqual(R.tell(S).map(b => b.id), ['ember']); assert.equal(S.log.filter(k => k === 'ember').length, 1); assert.deepEqual(R.tell(rt(S)), []);
