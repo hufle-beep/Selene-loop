@@ -23,6 +23,8 @@ Each part gets its own page once it opens; the bar at the top shows what comes n
 - **Taproot Galleries:** every ring gives a **graft** to place, until the next return.
 - **The Shattered Bark:** mended wounds give **deadwood** for permanent upgrades.
 - **The Heartwood:** once WARDEN is remembered, pulses give points for its **studies**, which are kept for good.
+- **The Canopy Gardens:** seedlings grow up there one after another, and each works for good at the post you choose.
+- Pulses get shorter with every section, every remembered growth and the upgrades that say so.
 - Each section opens automation for the one before it: the Galleries for growths, the Bark for grafts and root memory, the Heartwood for deadwood. The dearest affordable goes first, and grafts follow your order. You choose what, with a switch for each. Selene also grows while the game is closed.
 
 ## Working on it

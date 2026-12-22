@@ -6,7 +6,7 @@
 |---|---|
 | `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording |
 | `saves.test.js` | round trips, old-save fixtures, tampered and foreign files |
-| `pacing.test.js` | a bot that returns only on the slow-ring hint, and four bot runs (`tools/bot.js`: always open, looks of 10 and of 3 minutes, and on to the Canopy Gardens) with pinned times; these change only with a balance change the owner picked |
+| `pacing.test.js` | a bot that returns only on the slow-ring hint, and four bot runs (`tools/bot.js`: always open, looks of 10 and of 3 minutes, and on to the Ember Crown's door) with pinned times; these change only with a balance change the owner picked |
 | `project.test.js` | the offline list, one version everywhere, ids and storage keys, the app's id and key, no secrets or e-mail addresses, outside addresses and app permissions, the history rule, doc sizes |
 | `browser.js` | real taps in Chrome over http: every page at 360, 390 and 1280 px, options, slots, damaged saves, a second tab, the Roots page, the app's side with a stand-in bridge, offline play |
 
