@@ -118,7 +118,7 @@ function vGrow(){
     ${vis.map(i => { const g = GROWTHS[i]; return `<div class="row"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${ART[g.id]}"/></svg>
       <div><div class="t"><h3>${g.name}</h3><span class="num" id="gn-${i}"></span></div><small id="gm-${i}"></small></div>${buyBtn('grow', i, 'Grow')}
       <small class="wide">${g.txt}</small>${auto ? `<div class="wide tr"><small>Grows by itself when there is sap for it</small>${togg('auto" data-id="' + g.id, S.auto[g.id], 'Grow ' + g.name + ' automatically')}</div>` : ''}</div>`; }).join('')}
-    <small>${auto ? '' : 'Growths learn to grow by themselves after the first return. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
+    <small>${auto ? '' : 'Once you have grown a Runner, each growth gets a switch to grow by itself. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
     T('gn-' + i, fmt(S.life.n[i])); T('gm-' + i, S.life.n[i] ? `${fmt(makes(S, i))} ${GROWTHS[i].makes} a pulse` : `Makes ${GROWTHS[i].makes}`);
@@ -212,7 +212,7 @@ const FAQ = [
   ['What stays after a return?', 'Echoes, root memory, open sections, deadwood and what you made with it, mended wounds, and the Ship log. Sap, growths, rings and grafts start over.'],
   ['How do grafts work?', 'Each ring gives one graft to place. A level always adds the same amount, so the first level of a graft is worth more than the tenth. You can take them back at any time and place them again; automatic grafting then stops until you switch it back on.', () => S.sec >= 1],
   ['What does the Shattered Bark do?', `Your seedlings mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. The first ${HULL} wounds close the hull; there is always more bark to tend after that.`, () => S.sec >= 2],
-  ['What grows by itself?', 'After the first return, every growth. Grafts follow the last seedling\u2019s order and start it over when it runs out; any your order can\u2019t use wait for you. Each has a switch if you would rather do it yourself. Returning is always your choice.'],
+  ['What grows by itself?', 'Every growth, from your first Runner on, if you turn on its switch on the Growths page. Grafts have a switch under Roots: they follow the last seedling\u2019s order and start it over when it runs out; any your order can\u2019t use wait for you. All switches start off, and each game keeps its own. Returning is always your choice.'],
   ['Does Selene grow while I am away?', 'Yes, exactly as she would with the game open, for up to seven days at a time.'],
   ['Are there keyboard shortcuts?', 'Keys 1 to 6 grow each growth and R returns to the roots.'],
 ];

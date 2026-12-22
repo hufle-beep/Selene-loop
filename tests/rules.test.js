@@ -50,10 +50,14 @@ test('memory and bark: need their price, stop at the top level', () => {
 test('the Heartwood\u2019s door needs both the sap and the mended hull', () => {
   const S = G(S => { S.sec = 2; S.life.made = 1e29; S.wounds = 70; }); R.pulse(S); assert.equal(S.sec, 2); S.wounds = R.HULL; R.pulse(S); assert.equal(S.sec, 3); assert.ok(S.done);
 });
-test('automation: off before the first return, then buys and grafts by itself', () => {
-  const mk = r => G(S => { S.returns = r; S.sec = 1; S.auto.rootlet = true; S.autoGraft = true; S.plan = ['deep', 'sapwood']; S.life.pr = 0; S.life.sr = 2; });
-  const a = mk(0), b = mk(1); R.advance(a, 4000); R.advance(b, 4000);
-  assert.deepEqual([a.life.b[0], a.life.order.length], [0, 0]); assert.equal(b.life.b[0], 1); assert.deepEqual(b.life.order, ['deep', 'sapwood']);
+test('automation: every switch starts off; they open with the first Runner, for good', () => {
+  const n = G(); assert.ok(!n.autoGraft && R.GROWTHS.every(g => n.auto[g.id] === false));
+  const mk = f => G(S => { S.sec = 1; S.auto.rootlet = true; S.autoGraft = true; S.plan = ['deep', 'sapwood']; S.life.sr = 2; f(S); });
+  const a = mk(S => S.life.b[0] = 0), b = mk(S => { S.life.sap = 310; assert.ok(!R.autoOpen(S)); R.grow(S, 1); assert.ok(R.autoOpen(S)); }), c = mk(S => S.returns = 1), d = mk(S => { S.returns = 1; S.auto.rootlet = false; S.autoGraft = false; });
+  for (const S of [a, b, c, d]) R.pulse(S);
+  assert.deepEqual([a, b, c, d].map(S => S.life.b[0]), [0, 1, 1, 0]); assert.deepEqual([a, b, c, d].map(S => S.life.order.length), [0, 2, 2, 0]);
+  assert.deepEqual([b.life.b[2], b.auto.runner], [0, false]);   // only what was switched on
+  Object.assign(b.life, {sr:9}); R.doReturn(b); assert.ok(b.life.b[1] === 0 && R.autoOpen(b) && b.auto.rootlet && !b.auto.runner);   // a return keeps the choice
 });
 test('time away equals time played, to the last digit', () => {
   const mk = () => { const S = require('../tools/bot.js').play('open', {maxH:1.4}).state; S.done = false; S.autoGraft = true; return S; };
@@ -89,17 +93,17 @@ test('buying gives no bonus, by hand or by itself; each ring makes every growth 
   const S = G(S => { S.life.n = [10, 10, 10, 10, 10, 10]; S.life.b = [1, 1, 1, 1, 1, 1]; }), all = () => S.life.n.map((x, i) => R.makes(S, i)), a = all();
   S.life.b = [9, 9, 9, 9, 9, 9]; assert.deepEqual(all(), a);
   S.life.sr = 1; S.life.pr = 1; all().forEach((x, i) => assert.ok(Math.abs(x / a[i] - 1.14 * 1.14) < 1e-9, 'growth ' + i));
-  const h = G(S => S.returns = 1), s = G(S => S.returns = 1); R.GROWTHS.forEach(g => h.auto[g.id] = false);
+  const h = G(S => S.returns = 1), s = G(S => S.returns = 1); R.GROWTHS.forEach(g => s.auto[g.id] = true);
   for (let k = 0; k < 1800; k++) { for (let i = 5; i >= 0; i--) R.grow(h, i, 100); R.pulse(h); R.pulse(s); }
   assert.ok(s.life.made > 1e4); assert.deepEqual([h.life.made, h.life.n], [s.life.made, s.life.n]);
 });
 test('automatic grafts start the order over at its end, pass by full ones, and stop when all are full', () => {
-  const S = G(S => { S.returns = 1; S.sec = 1; S.life.sr = 5; S.plan = ['deep', 'echo']; }); R.pulse(S); assert.deepEqual(S.life.order, ['deep', 'echo', 'deep', 'echo', 'deep']);
+  const S = G(S => { S.returns = 1; S.sec = 1; S.life.sr = 5; S.plan = ['deep', 'echo']; S.autoGraft = true; }); R.pulse(S); assert.deepEqual(S.life.order, ['deep', 'echo', 'deep', 'echo', 'deep']);
   S.life.sr = 200; S.life.pr = 0; R.pulse(S); assert.deepEqual([S.life.graft.deep, S.life.graft.echo, S.life.graft.sapwood], [50, 10, 0]); assert.equal(R.graftPts(S) > 0, true);
-  const e = G(S => { S.returns = 1; S.sec = 1; S.life.sr = 5; }); R.pulse(e); assert.equal(e.life.order.length, 0); assert.ok(R.graft(e, 'deep')); R.pulse(e); assert.deepEqual(e.life.order, ['deep']);   // no order to follow yet
+  const e = G(S => { S.returns = 1; S.sec = 1; S.life.sr = 5; S.autoGraft = true; }); R.pulse(e); assert.equal(e.life.order.length, 0); assert.ok(R.graft(e, 'deep')); R.pulse(e); assert.deepEqual(e.life.order, ['deep']);   // no order to follow yet
 });
 test('automatic grafts share evenly once some in the order are full', () => {
-  const S = G(S => { S.returns = 1; S.sec = 1; S.life.sr = 45; S.plan = ['beat', 'beat', 'beat', 'echo', 'echo', 'echo', 'deep', 'sapwood']; }); R.pulse(S);
+  const S = G(S => { S.returns = 1; S.sec = 1; S.life.sr = 45; S.autoGraft = true; S.plan = ['beat', 'beat', 'beat', 'echo', 'echo', 'echo', 'deep', 'sapwood']; }); R.pulse(S);
   const g = S.life.graft; assert.deepEqual([g.beat, g.echo, g.deep + g.sapwood], [10, 10, R.rings(S) - 20]); assert.ok(Math.abs(g.deep - g.sapwood) <= 1, JSON.stringify(g));
 });
 test('each pulse ring fills from 0 and needs its whole amount: 10, 13, 16, 20', () => {

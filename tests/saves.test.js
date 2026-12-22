@@ -21,10 +21,11 @@ test('broken counts are rounded down, never up', () => { const o = JSON.parse(R.
 test('every save version there has been has a fixture', () => {
   const d = path.join(__dirname, 'fixtures'), v = new Set(fs.readdirSync(d).filter(x => x.endsWith('.json')).map(x => JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')).v)); for (let i = 1; i <= JSON.parse(R.toSave(R.newGame(0))).v; i++) assert.ok(v.has(i), 'version ' + i);
 });
-test('a save from before the automation switches showed starts with them on; a choice made later is kept', () => {
-  const o = JSON.parse(R.toSave(R.newGame(0))); o.returns = 3; o.autoGraft = false; for (const k in o.auto) o.auto[k] = false;
-  const on = R.fromSave(o); assert.ok(on.autoGraft && Object.values(on.auto).every(x => x));
-  o.log = ['auto']; const off = R.fromSave(o); assert.ok(!off.autoGraft && Object.values(off.auto).every(x => !x));
+test('each game keeps its own automation choice through a save, whatever the log says', () => {
+  for (const log of [[], ['auto']]) for (const v of [true, false]) {
+    const S = R.newGame(0); S.returns = 3; S.log = log; S.auto.runner = v; S.autoGraft = v; const T = rt(S);
+    assert.deepEqual([T.auto.runner, T.autoGraft, T.auto.rootlet], [v, v, false]);
+  }
 });
 test('names every object carries are no grafts: such a save loads and plays on', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {returns:5, sec:1, plan:['constructor', 'toString', ['deep']], log:['auto'], autoGraft:true}); o.life.sr = 4; o.life.order = ['constructor'];
@@ -35,4 +36,10 @@ test('a life from before pulse rings filled from 0 keeps its rings and never sho
   assert.equal(S.life.pr, 9); R.advance(S, 2000 * 74); assert.equal(S.life.pr, 9); R.advance(S, 2000); assert.equal(S.life.pr, 10);
   o.life.pulses = 300; assert.equal(R.fromSave(o).life.pulses, 300); assert.equal(R.fromSave(o).life.pr, 9);   // further along than that: nothing is taken
   o.life.pulses = 21; o.life.pr = 0; assert.equal(R.fromSave(o).life.pr, 1); o.life.pulses = 23; assert.equal(R.fromSave(o).life.pr, 2);   // rings already due close on load
+});
+test('a first life from 0.3.1, saved with switches on that nobody had seen, waits for the player to choose', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v1-first-life-031.json'), 'utf8')); assert.ok(o.auto.rootlet && o.autoGraft && o.life.b[1] > 0 && o.returns === 0);
+  const S = R.fromSave(o), b = S.life.b.slice(); assert.ok(R.autoOpen(S) && !S.autoGraft && Object.values(S.auto).every(x => !x)); R.advance(S, 600e3); assert.deepEqual(S.life.b, b);
+  R.tell(S); S.auto.rootlet = true; assert.ok(rt(S).auto.rootlet);   // chosen in the first life: kept
+  o.returns = 1; assert.ok(R.fromSave(o).auto.rootlet);   // shown since the first return: kept
 });
