@@ -28,11 +28,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-22-before-returns-last` | 0.7.0 (`fb93899`), before returns moved to the end of Act I's core |
 | `fallback/2026-12-22-before-ember-crown` | 0.8.0 (`7b6738c`), before the Ember Crown's fire and its entries in the save |
 | `fallback/2026-12-22-before-growth-chain` | 0.9.0 (`7a74eac`), before growths buy the ones before them and the new first prices |
+| `fallback/2026-12-22-before-smooth-start` | 0.10.0 (`4fbbed4`), before the second way to the Galleries |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.10.0 | growths buy the ones before them, new first prices | full `check.sh` |
+| 0.11.0 | a smoother start, automatic Roots on the lit tree | full `check.sh` |
+| 0.10.0 (`4fbbed4`) | growths buy the ones before them, new first prices | full `check.sh` |
 | 0.9.0 (`7a74eac`) | the Ember Crown: a fire that makes every pulse count more often | full `check.sh` |
 | 0.8.0 (`7b6738c`) | returns last, Roots and Grafts change places, upgrades that grow with every section | full `check.sh` |
 | 0.7.0 (`fb93899`) | the Canopy Gardens, pulses that shorten with progress | full `check.sh` |

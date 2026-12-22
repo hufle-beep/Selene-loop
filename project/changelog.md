@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.11.0 (2026-12-23): a smoother start, and Roots on the lit tree
+Owner's pick: A, after the two weak spots the cold review of 0.10.0 found.
+- **The Galleries open after 110 pulses too** (9.2 min), not only at 5,000 sap. Someone who plants one Rootlet and leaves finds Roots after 9 min (was 50), and the Bark after 1.1 h (was 1.5) if they are back by then.
+- **Taproots cost 500 sap** (was 1,000). The first one comes about 2 min before the Galleries (was 24 s), and one or two Runners buy themselves before Roots open.
+- **Automatic Roots leave out the Ember root once the tree is lit**, where it does nothing, and take its points back. The best life in 2 h after the lit tree makes 4.4e93 sap (was 2.2e93). By hand it can still be placed.
+- The bar at the top names both ways to the Galleries and shows how near the nearer one is.
+- **Upper limits:** the Bark and WARDEN's studies show each level with its limit, such as "Level 3 of 40" (owner's ask: "display the upper limits").
+- 5-second looks, minutes to the Bark / Heartwood: every 30 min 95 / 189 to 77 / 171, every 45 min 118 / 220 to 86 / 189, every hour 104 / 218 to 93 / 212, every 3 h 188 / 379 to 187 / 384.
+- Bots, Spend echoes button: every time to the Crown and the lit tree as in 0.10.0, within 0.02 h. No pinned time changed.
+- Save format unchanged. An older first life with 110 pulses behind it finds the Galleries open on its next pulse. Fallback branch: `fallback/2026-12-22-before-smooth-start`.
+
 ## 0.10.0 (2026-12-22): growths buy the ones before them
 Owner's ask: "each generator (growth type) unlocked not only increases, but autobuys the previous ones ... if you have roots, you no longer even have to buy any growths at all ... measure and adjust the relevant numbers so this doesn't lead to a slowdown". Pick A.
 - **The chain:** with a Runner, Rootlets buy themselves; with a Taproot, Runners do too. They pay the usual price, dearest affordable first. The newest growth is bought by hand.
@@ -79,16 +90,4 @@ Owner's ask: "The initial pulse should be 5 seconds, not 2, but recalculate the 
 - The shortest pulse stays 0.2 seconds. With ten Heartbeat grafts, Quicker heartwood reaches it at level 16, was 18.
 - Save format unchanged. A running game with a return behind it beats 12% slower than before without Heartbeat grafts, and faster with three or more. A game still in its first life beats at 5 seconds from now on.
 
-## 0.4.0 (2026-12-22): WARDEN's studies, and a new order for automatic growths
-Owner's asks: CIFI's research with points per pulse, one toggle that stays, a gate, points cleared by a return, a new graft and memory, prices weighted by what a study is worth, a sorting toggle; "A go"; "the growth autobuy should also follow the most expensive affordable logic".
-- **The gate:** the root memory "Remember WARDEN" (500 echoes, needs Burls), shown once the Heartwood is open.
-- **Points:** a bar fills every 30 pulses; 1 point, 10% more for each ring. More through the root memory "Shared thought" (x1.4 a level) and the Listening graft (+25% a level), which takes the last sealed place in the honeycomb.
-- **Studies** (under Ship, 10 levels each, kept for good): Sap flow x10 all sap, Growth forms x1.3, Root recall x1.5 echoes, Deadwood grain x1.6. First levels 2,000, 1,400, 1,100 and 500 points, then x2.2 a level. The prices follow the hours a study saved the test players: 100, 70, 55 and 25% of Sap flow.
-- One study is switched on and stays on after a level. Points wait when it is full or none is chosen. A return clears waiting points only.
-- Two switches, both off at the start: "Cheapest first" sorts the list, "Move on by itself" sends the points to the cheapest study after each level.
-- **Growths that grow by themselves** now take the dearest one there is sap for, looking again after each. Before, the highest growth went first.
-- **Next goal:** the Canopy Gardens' door at 1e45 sap in one life. It stays shut until the gardens are built.
-- Bots, hours to the Heartwood's door, before and after the new order: always open 2.20 to 2.19, 10-minute looks 4.53 to 4.55, 3-minute looks 7.08 both. Pinned times changed with this pick. Hours to 1e45 sap in 0.3.5, with the new order alone, and with the studies too: usual bot 9.21, 6.57, 4.56; middle of 25 habits 9.21, 8.53, 5.07; 10-minute looks 13.5, 13.4, 12.9; 3-minute looks 19.1, 19.1, 17.8.
-- **Save format 2.** Version 1 saves load with nothing lost and start with empty studies. Fallback branch: `fallback/2026-12-22-before-studies`.
-
-Older entries, from 0.3.5 down: `changelog-2.md`.
+Older entries, from 0.4.0 down: `changelog-2.md`.
