@@ -1,11 +1,12 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 1, BUILD = '0.3.4';
+const VERSION = 1, BUILD = '0.3.5';
 const PULSE_MS = 2000, PULSE_MIN = 200;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const NEED_BASE = 3, NEED_STEP = 0.95;  // rings needed to return: 3, then 0.95 more after each return
+const SLOW_MS = 600000;                 // a pulse ring that takes longer than this brings up the hint to return
 const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts
 
 // Each growth makes the one before it; the first makes sap. Ids never change: saves use them.
@@ -103,6 +104,8 @@ const woundPulses = l => Math.max(8, Math.round(WOUND_P * Math.pow(0.88, l)));
 const woundYield = S => (1 + 0.1 * rings(S)) * Math.pow(1.3, S.bark.knife) * graftV(S, 'mend');
 const echoGain = S => Math.floor(Math.pow(rings(S), 1.35) * Math.pow(1.35, S.mem.gain) * (1 + 0.05 * S.returns) * graftV(S, 'echo') * Math.pow(1.12, S.bark.marrow) + 1e-9);
 const canReturn = S => rings(S) >= needRings(S);
+const pulseRingMs = S => pulseReq(S.life.pr) * pulseMs(S);           // how long the pulse ring now filling takes, from 0 to closed
+const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a hint: nothing in the rules depends on it
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return !r || S.mem[r[0]] >= r[1]; };
 const barkCost = (S, id) => Math.floor(BB[id].base * Math.pow(BB[id].g, S.bark[id]));

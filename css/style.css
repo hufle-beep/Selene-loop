@@ -70,7 +70,7 @@ section.v{display:grid;gap:12px;align-content:start}
 .tog[aria-pressed=true]::before{background:var(--cyan);border-color:var(--cyan)}.tog[aria-pressed=true]::after{transform:translateX(26px);background:#10272b}
 /* roots */
 .con{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center;background:radial-gradient(circle at 50% 45%,#3a2a14,var(--panel) 72%);border-radius:8px;padding:12px}
-.con b{display:block;font:500 1.3rem/1.15 var(--mono)}.cr{text-align:right}.con #nxe{color:var(--cyan)}.con .prog,.con #rethint{grid-column:1/-1}
+.con b{display:block;font:500 1.3rem/1.15 var(--mono)}.cr{text-align:right}.con #nxe{color:var(--cyan)}.con .prog,.con #rethint,.con #slow{grid-column:1/-1}.con #slow{color:var(--cyan)}
 #trunk{grid-column:1/-1;justify-self:center;width:136px;aspect-ratio:1;display:block}
 .prog{width:100%;display:grid;gap:4px;font-size:.9rem}.prog p{display:flex;justify-content:space-between;gap:10px}
 #ret{min-height:52px;padding:6px 8px}#ret:disabled{background:var(--panel2);border-color:var(--line2);color:var(--dim);opacity:1}

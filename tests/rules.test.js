@@ -126,3 +126,9 @@ test('each pulse ring fills from 0 and needs its whole amount: 10, 13, 16, 20', 
   const S = G(), at = []; for (let n = 1; n <= 60; n++) { const p = S.life.pr; R.pulse(S); if (S.life.pr > p) at.push(n); } assert.deepEqual(at, [10, 23, 39, 59]);
   assert.equal(S.life.pulses - R.PULSE_SUM[S.life.pr], 1);
 });
+test('the slow-ring hint comes with the first pulse ring over 10 minutes, and only when a return is open', () => {
+  const S = G(S => S.life.pr = 15); assert.equal(R.pulseRingMs(S), 285 * 2000); assert.ok(!R.slowRings(S));
+  S.life.pr = 16; assert.equal(R.pulseRingMs(S), 356 * 2000); assert.ok(R.slowRings(S));
+  S.mem.pulse = 2; assert.equal(R.pulseRingMs(S), 356 * R.pulseMs(S)); assert.ok(!R.slowRings(S));   // a faster beat puts it off
+  S.mem.pulse = 0; S.returns = 20; assert.ok(!R.canReturn(S) && !R.slowRings(S)); S.life.sr = 6; assert.ok(R.canReturn(S) && R.slowRings(S));
+});

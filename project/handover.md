@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.3.4. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.3.5. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; returns, root memory and deadwood still need it.
 
@@ -36,7 +36,7 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.3.4 (the same as 0.3.2)
+## Bot numbers, build 0.3.5 (the same as 0.3.2)
 | | Always open | 10-minute looks every 3 h | 3-minute looks every 3 h |
 |---|---|---|---|
 | First return | 4.8 min | 4.8 min | |
@@ -47,7 +47,9 @@
 | The same in 0.3.1 | 2.20 h | 5.8 h | 9.1 h |
 | The same in 0.2.0 | 2.42 h | 9.9 h | 24.2 h |
 
-The bots turn every switch on as soon as it appears, and buy root memory by hand: new growths first, then cheapest. A bot that uses the Spend echoes button instead (`play(style, {button:true})`) takes 2.60 h always open, and 6.5 h and 8.4 h with 10- and 3-minute looks, both averaged over the 7 start times (by hand 2.20, 5.8 and 7.9 h). Over 25 always-open bots with other return habits the medians are 2.85 h by hand and 3.06 h with the button, and single results spread far wider than that, so the gap may be luck. A few of the 25 needed about 28 h, also by hand; why is open.
+The bots turn every switch on as soon as it appears, and buy root memory by hand: new growths first, then cheapest. A bot that uses the Spend echoes button instead (`play(style, {button:true})`) takes 2.60 h always open, and 6.5 h and 8.4 h with 10- and 3-minute looks, both averaged over the 7 start times (by hand 2.20, 5.8 and 7.9 h). Over 25 always-open bots with other return habits the medians are 2.85 h by hand and 3.06 h with the button, and single results spread far wider than that, so the gap may be luck.
+
+**Staying too long:** a player who never returns needs 40.4 h. One who returns once and never again needs 28 to 31 h if that return came within about 6 minutes, too early to afford Boughs, and 5 to 6 h if it came later. Pulse rings each take 25% more pulses, so another ring is always near and nothing tells the player to stop. Since 0.3.5 a line under the return button does (`slowRings`: a return is open and the pulse ring now filling takes over 10 minutes, `SLOW_MS`). It changes no rule. `play(style, {hint:true})` returns only when it shows: 2.99 h always open, 3.39 h with the button, 7.1 h with 10-minute looks (5.8 h with the usual habit) and 7.9 h with 3-minute looks (the same). A return after overstaying is never too late: the door follows 0.6 to 2.2 h later.
 
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
 

@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.3.5 (2026-12-22): a hint when pulse rings get slow
+Owner's ask: go on with the next steps, first the test bots that took about 28 h. Pick A.
+- **Why they stalled:** such a bot returns once no ring has closed for a fifth of the life. Each pulse ring takes 25% more pulses than the last, so the next one always closes just before that. Its first return came too early to afford Boughs, and it never returned again. A player who waits for rings to stop would do the same. It is no dead end: a return at any point leads to the door.
+- Once a pulse ring takes more than 10 minutes and a return is open, a line under the return button says so and names the echoes a return brings now. "When should I return to the roots?" under More mentions it.
+- Bots, always open, hours to the Heartwood's door: someone who never returns 40.4, someone who returns only when the hint shows 2.99 (7.1 and 7.9 with 10- and 3-minute looks). Slowest of 50 return habits 28.08 without the hint, 4.02 when it is followed too.
+- Rules, pace and save format unchanged; the pinned bot times are the same.
+
 ## 0.3.4 (2026-12-22): a countdown on the return button
 Owner's ask: "add a countdown to the button, showing how many rings needed to be able to return". Pick A.
 - While a return is not open yet, its button says "Return in 5 rings" and counts down to 1. Before, it named the total ("Needs 19 rings"), which still stands below it.
