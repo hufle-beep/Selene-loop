@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.15.0 (2026-12-23): the voyage's year
+Owner's idea: "no set year, it's done when it's done, the timeline can be dynamic based on the accelerating loop times". Picks: "B: the year follows progress", then "Even steps, Year N of 480".
+- **The Ship log gives the year:** "Year 240 of 480" when K-7 first wakes, and 5 more with each step forward: a section opened, the hull closed, returns, each step of the fire. Act I has 17 steps, so the Hearth Tree is lit in year 325.
+- **Each log entry carries its year.** A moment told late, such as a return after the fire has begun, takes the year of the entry before it, so the years never run backwards.
+- **Why progress:** measured on 0.14.0 to the lit tree, always open / 10-minute / 3-minute looks: rings 3,333 / 452 / 191, lives 38 / 4 / 1, pulses 707,440 / 815,442 / 1,125,605. A year per ring would pass 480 for two of three players. Progress is the same for all, and 480 waits for the end of the game.
+- A help answer, "What year is it?".
+- **Cold review, fixed before the push:** Burls were dated to the Bark's year and moved by 5 when it opened; in a game from before 0.8.0, the early return moments pulled every later entry up to the newest year. Now each entry keeps the year it was told in, checked against a played game.
+- The year hangs on progress alone: no rule or balance number reads it, the save has no entry for it, and no bot time moved.
+
 ## 0.14.0 (2026-12-23): the texts in one voice
 Owner's asks: "calling it mending wounds when there are no wounds left is inconsistent"; "go over the whole game and rewrite if necessary". Picks: B (all fixes and a full story rewrite), then "I approve the full rewrite" after reading the texts.
 - **The Bark mends until the hull holds, then prunes.** The line reads "Mending wound 12 of 80" up to the eightieth wound and "Pruning old bark, cut 81" after it. The label on the trunk, the away report and the help follow. The story moment "The hull holds" says so.
@@ -100,14 +109,3 @@ Owner's asks: "Each upgrade section gets its own tab ... the sections move out f
 - **Growths** are whole-card buttons (358 x 72 px at 390 px, were 98 x 48), with the switch below. Their descriptions moved to the help.
 - Page heights at 390 px: Roots 1,873 to 1,362 px, with Grafts 625 px on its own; Ship 2,051 px became Bark 779 and WARDEN 880 px. The header is 23 px taller.
 - No rule, bot time or save changed. Fallback branch: `fallback/2026-12-22-before-menu-redesign`.
-
-## 0.5.0 (2026-12-22): automation per section
-Owner's ask: "gate automation unlocks per section ... unlocking the taproot galleries is what gates the automation for seedling vaults, shattered barks unlocks automation for roots, unlocking the heartwood unlocks automation for the shattered bark"; deadwood "most expensive affordable to cheapest". Pick A.
-- **The Taproot Galleries** open the switches for growths (before: the first Runner). The first return now opens the Galleries too, besides 1M sap in one life.
-- **The Shattered Bark** opens the switches for grafts and, new, for root memory: it spends the echoes at each return, dearest first, before the next life starts.
-- **The Heartwood** opens a new switch for deadwood: the dearest that can be made, looking again after each.
-- Every switch starts off. Returns stay by hand, and WARDEN's move-on switch is as before.
-- The story, the help, the return dialog and the goal line say so. The help no longer names automation from sections that are still closed.
-- Running games: a first life that had its growth switches keeps them, and automatic grafts that are on stay on. Once switched off before the Bark, that switch comes back with the Bark.
-- Bots, hours to the Heartwood / to 1e45 sap, 0.4.1 by hand to 0.5.0 with every switch on: always open 2.33 / 4.17 to 2.68 / 4.53; middle of 25 habits 2.79 / 5.03 to 2.82 / 5.79; 10-minute looks 6.1 / 15.6 to 6.2 / 14.8; 3-minute looks 6.8 / 17.3 to 6.8 / 19.8. With root memory left by hand: 2.23 / 4.25, 2.80 / 5.10, 6.0 / 13.3 and 6.8 / 16.6. Pinned times changed with this pick; the player who returns only on the hint goes from 3.46 to 4.33 h.
-- Save format stays 2, with two new entries (`autoMem`, `autoBark`), 31 more characters on a save of 3,091. Saves without them load with both off. Fallback branch: `fallback/2026-12-22-before-section-automation`.

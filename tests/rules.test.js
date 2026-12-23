@@ -340,3 +340,27 @@ test('once the tree is lit, Roots that place themselves leave the Ember root out
   S.fire = 10; S.life.sap = 0; R.pulse(S); assert.equal(S.life.graft.coal, 0); assert.equal(S.life.order.length, n); const o = S.life.order; R.pulse(S); assert.equal(S.life.order, o);
   S.autoGraft = false; S.life.sr = 60; assert.ok(R.graft(S, 'coal')); assert.equal(S.life.graft.coal, 1);
 });
+test('the voyage\u2019s year: 240 at the start, 5 more for each step forward, 325 on the lit tree, never past 480, and no entry in the save', () => {
+  const S = G(); assert.deepEqual([R.YEAR_0, R.YEAR_STEP, R.VOYAGE], [240, 5, 480]); assert.equal(R.year(S), 240); assert.equal(R.yearSteps(S), 0);
+  S.sec = 1; assert.equal(R.year(S), 245); S.sec = 2; S.wounds = R.HULL - 1; assert.equal(R.year(S), 250); S.wounds = R.HULL; assert.equal(R.year(S), 255); S.wounds = 5000; assert.equal(R.year(S), 255);
+  S.sec = 4; S.crew.beds = 9; assert.equal(R.year(S), 265); S.crew.beds = 10; assert.equal(R.year(S), 270); S.free = 50; assert.equal(R.year(S), 270);
+  S.sec = 5; S.fire = 1; assert.equal(R.year(S), 280); S.fire = R.FIRE_MAX; assert.equal(R.yearSteps(S), 17); assert.equal(R.year(S), 325);
+  S.returns = 99; S.life.sr = 500; S.ms = 1e12; assert.equal(R.year(S), 325);   // returns, rings and time move nothing
+  const E = G(); E.sec = 47; assert.equal(R.year(E), 475); E.sec = 48; assert.equal(R.year(E), 480); E.sec = 49; assert.equal(R.year(E), 480);   // far past any game: the cap
+  assert.ok(!/year/i.test(R.toSave(G())));
+});
+test('the Ship log\u2019s years: each moment at its step, never backwards, never past this year', () => {
+  const r = require('../tools/bot.js'), S = r.play('open', {fire:10}).state; R.tell(S); const ys = R.logYears(S); assert.equal(R.year(S), 325);
+  assert.equal(ys.length, S.log.length); assert.equal(ys[0], 240); assert.equal(ys[ys.length - 1], 325); assert.ok(ys.every((y, i) => !i || y >= ys[i - 1]));
+  const yr = id => ys[S.log.indexOf(id)]; assert.deepEqual(['galleries', 'bark', 'hull', 'door', 'gardens', 'ready', 'ember', 'fire1', 'fire5', 'lit'].map(yr), [245, 250, 255, 260, 265, 270, 275, 280, 300, 325]);
+  for (const b of R.STORY) assert.ok((b.at || 0) >= 0 && (b.at || 0) <= 17, b.id);
+  const T = G(S => { S.sec = 5; S.wounds = R.HULL; S.crew.beds = 10; S.log = ['wake', 'ember', 'pods', 'nothing', 'lit']; });   // a return told after the Crown keeps the Crown's year; an entry no build knows takes the one before; the lit tree can't lie past now
+  assert.equal(R.year(T), 275); assert.deepEqual(R.logYears(T), [240, 275, 275, 275, 275]);
+  assert.deepEqual(R.logYears(G(S => { S.log = ['lit', 'wake']; })), [240, 240]);
+  // told as play goes, every entry keeps the year it was told in (cold review of 0.15.0: Burls come before the Bark)
+  const adv = R.advance, seen = {}; R.advance = (S, ms) => { adv(S, ms); for (const b of R.tell(S)) seen[b.id] = R.year(S); };
+  let P; try { P = r.play('open', {fire:10}).state; } finally { R.advance = adv; } assert.equal(P.log.length, R.STORY.length); assert.deepEqual(R.logYears(P), P.log.map(id => seen[id]));
+  // a game from before 0.8.0 that returned early: its return moments take the year before them and drag nothing along
+  const O = R.fromSave(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures/v2-gardens.json'), 'utf8'))), oy = R.logYears(O), at = id => oy[O.log.indexOf(id)];
+  assert.ok(O.log.includes('ret1') && O.log.indexOf('ret1') < O.log.indexOf('gardens')); assert.deepEqual(['wake', 'galleries', 'bark', 'hull', 'door', 'gardens'].map(at), [240, 245, 250, 255, 260, 265]); assert.equal(at('ret1'), oy[O.log.indexOf('ret1') - 1]);
+});

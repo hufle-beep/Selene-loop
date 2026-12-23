@@ -22,6 +22,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.14.0:** nothing is lost, only the texts change.
 
+**Going back past 0.15.0:** nothing is lost. Older builds show no year.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -42,7 +44,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.14.0 | the texts in one voice, mending then pruning on the Bark | full `check.sh` |
+| 0.15.0 | the voyage's year in the Ship log | full `check.sh` |
+| 0.14.0 (`653c479`) | the texts in one voice, mending then pruning on the Bark | full `check.sh` |
 | 0.13.0 (`30d0be7`) | painted heartwood: pictures, buttons, moving parts | full `check.sh` |
 | 0.12.0 (`2aae353`) | the Bark as a living trunk, New bark and Nurse logs | full `check.sh` |
 | 0.11.0 (`c738664`) | a smoother start, automatic Roots on the lit tree | full `check.sh` |

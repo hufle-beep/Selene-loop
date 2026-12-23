@@ -4,7 +4,7 @@
 
 | File | What it checks |
 |---|---|
-| `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording and the one voice of 0.14.0 |
+| `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording and the one voice of 0.14.0, the voyage's year |
 | `saves.test.js` | round trips, old-save fixtures, tampered and foreign files |
 | `pacing.test.js` | a bot that returns only on the slow-ring hint, and bot runs to the Ember Crown's door and on to its tenth step (`tools/bot.js`: always open, looks of 10 and of 3 minutes, Roots by hand) with pinned times; these change only with a balance change the owner picked |
 | `project.test.js` | the offline list, one version everywhere, ids and storage keys, the app's id and key, no secrets or e-mail addresses, outside addresses and app permissions, the history rule, doc sizes |
@@ -25,6 +25,7 @@
 - in `barkNext`, which of two at exactly the same price goes first, and `<=` 2 for the section: the switch only works from section 3 on, where both are the same;
 - where a section is set to 1 when it is under 1 on loading, `<=`: it is then set to the 1 it already is;
 - in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;
+- in `logYears`, `>` against `>=` where an entry's year is compared with the one before: an equal year is set to what it already is;
 - `>` against `>=` where a number is cut to 1e300, or where a tenth is shown (0.004): the result is the same.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.

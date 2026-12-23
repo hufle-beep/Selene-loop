@@ -274,7 +274,7 @@ function goal(){
   return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:`${fmt(L.made)}`};
 }
 function vLog(){
-  build('v-log', S.log.join() + S.sec, () => `${sectionsHtml()}<h2>Ship log</h2>${S.log.slice().reverse().map(id => STORY.find(b => b.id === id)).filter(Boolean).map(b => `<article class="beat"><h3>${b.t}</h3><p>${b.x}</p></article>`).join('')}`);
+  build('v-log', S.log.join() + S.sec + '|' + year(S), () => { const ys = logYears(S); return `${sectionsHtml()}<h2>Ship log</h2><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).reverse().map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3><p>${b.x}</p></article>`).join('')}`; });
 }
 const FAQ = [
   ['How do I start?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, for example.'],
@@ -296,6 +296,7 @@ const FAQ = [
   ['Can deadwood spend itself?', 'Yes, with the Heartwood open. The switch is under Bark: it makes the dearest thing there is deadwood for, and looks again after each.', () => S.sec >= 3],
   ['Can grafted memory spend itself?', 'Yes. The switch is under Grafts: at each return it spends your echoes, dearest first.', () => autoMemOpen(S) && S.returns > 0],
   ['Does Selene grow while I am away?', 'Yes, exactly as she would with the game open, for up to seven days at a time.'],
+  ['What year is it?', () => `The Ship log says. Selene\u2019s voyage takes ${VOYAGE} years, and the year moves on by ${YEAR_STEP} with each step forward. It follows what is done, however long that takes.`],
   ['Are there keyboard shortcuts?', () => `Keys 1 to 6 grow each growth${retOpen(S) ? ' and R returns to Selene' : ''}.`],
 ];
 /* ----- the Android app: its own updates and save files (the page itself is the same everywhere) ----- */
