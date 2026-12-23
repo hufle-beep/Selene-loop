@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.13.0 (2026-12-23): painted heartwood
+Owner's asks: "smoother and more ornate, more biomechanical and organic/magical wood growth themed"; "B, you can also redraw buttons and animations in this style ... consistency is key". Picks: style B, then "Yes, all of it".
+- **Page pictures** for Roots, WARDEN, Gardens, Grafts and Ember, next to the Bark's trunk. **Six growth pictures** in place of the line drawings.
+- **Buttons** are carved frames of twined root: dim out of reach, lit when they can be pressed. Hexagons are wood, switches a bead that turns into a pearl, bars sap in a groove.
+- **Moving parts:** one flame on the Hearth Tree for each step of the fire, a slow glow on the page pictures, a shine along the bars. The trunk's rings lie on a painted slice of wood. "Moving trunk" off, or the device's own setting, stops all of it.
+- Size: 19 new files, about 205 KB, all offline. Load on the Ember page in the test browser: 11.4% with the movement, 9.7% without. Not measured on a phone.
+- The page pictures push the content down by 135 to 190 px on a phone. The small icons in the menu stay line drawings: painted ones would blur at 24 px.
+- Rules, balance and saves are unchanged. Fallback branch: `fallback/2026-12-23-before-painted-wood`.
+
 ## 0.12.0 (2026-12-23): the living trunk, and a use for spare deadwood
 Owner's asks: "display the upper limits. for the overflowing deadwood after everything is maxed, there should be a use implemented"; "a new look for the bark menu, themed appropriately"; picks "living trunk for the bark page, please" and "go with your recommendation for deadwood use".
 - **The Bark page is a living trunk:** ten bowls grown into the wood round the wound, joined by roots of resin. Tap one to see what it does, then make it. A ring of resin shows its level against its limit, and what can be made glows slowly. The glow rests with "Motion" off.
@@ -92,15 +101,3 @@ Owner's ask: "gate automation unlocks per section ... unlocking the taproot gall
 - Running games: a first life that had its growth switches keeps them, and automatic grafts that are on stay on. Once switched off before the Bark, that switch comes back with the Bark.
 - Bots, hours to the Heartwood / to 1e45 sap, 0.4.1 by hand to 0.5.0 with every switch on: always open 2.33 / 4.17 to 2.68 / 4.53; middle of 25 habits 2.79 / 5.03 to 2.82 / 5.79; 10-minute looks 6.1 / 15.6 to 6.2 / 14.8; 3-minute looks 6.8 / 17.3 to 6.8 / 19.8. With root memory left by hand: 2.23 / 4.25, 2.80 / 5.10, 6.0 / 13.3 and 6.8 / 16.6. Pinned times changed with this pick; the player who returns only on the hint goes from 3.46 to 4.33 h.
 - Save format stays 2, with two new entries (`autoMem`, `autoBark`), 31 more characters on a save of 3,091. Saves without them load with both off. Fallback branch: `fallback/2026-12-22-before-section-automation`.
-
-## 0.4.1 (2026-12-22): a slower first pulse, woken by the first return
-Owner's ask: "The initial pulse should be 5 seconds, not 2, but recalculate the bonuses that reduce the pulse speed, so the overall game takes the same time as now". Picks: A, then A again once the build showed that the Spend echoes button bought the first design's big jump too late.
-- A pulse takes 5 seconds in the first life, was 2. The first return wakes the Heartwood: every later life beats 2.2 times as fast.
-- The Heartbeat graft gives 10% a level, was 4%. Quicker heartwood stays at 12%.
-- The return dialog, the line under the return button, the help and the story after the first return say so.
-- Bots, hours before and after, to the Heartwood's door / to 1e45 sap: always open 2.19 / 4.56 to 2.33 / 4.17; middle of 25 habits 2.78 / 5.07 to 2.79 / 5.03; 10-minute looks 5.8 / 12.9 to 6.1 / 15.6; 3-minute looks 7.9 / 17.8 to 6.8 / 17.3. With the Spend echoes button: 2.59 / 4.82 to 2.80 / 4.96, looks 6.5 / 14.7 to 6.5 / 13.9 and 8.3 / 22.6 to 6.8 / 21.8. Pinned times changed with this pick.
-- The start is slower: the second Rootlet after 40 seconds (was 16), a return opens after 1.9 minutes (was 0.8). Someone who never returns needs 79.8 h to the door (was 40.4), 3.46 h with the hint. One early return and then none leads to about 25 h if it came within 15 minutes, was 6 minutes. Two of 25 return habits with the Spend echoes button stall the same way, at 28 h; following the hint ends it.
-- The shortest pulse stays 0.2 seconds. With ten Heartbeat grafts, Quicker heartwood reaches it at level 16, was 18.
-- Save format unchanged. A running game with a return behind it beats 12% slower than before without Heartbeat grafts, and faster with three or more. A game still in its first life beats at 5 seconds from now on.
-
-Older entries, from 0.4.0 down: `changelog-2.md`.

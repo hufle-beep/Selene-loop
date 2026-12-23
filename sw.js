@@ -1,12 +1,16 @@
 // Offline play for the web version. The Android app carries the files itself and runs no service worker.
 // VERSION goes up with every push that changes the game, together with BUILD in js/rules.js (tests/project.test.js checks both).
-const VERSION = 'selene-loop-0.12.0';
+const VERSION = 'selene-loop-0.13.0';
 const FILES = [
   'index.html', 'manifest.webmanifest',
-  'css/style.css', 'css/art/trunk.webp',
+  'css/style.css', 'css/art.css',
   'css/fonts/selene-display-500.woff2', 'css/fonts/selene-display-600.woff2',
   'css/fonts/selene-text-400.woff2', 'css/fonts/selene-text-500.woff2', 'css/fonts/selene-text-600.woff2',
   'css/fonts/selene-mono-400.woff2', 'css/fonts/selene-mono-500.woff2',
+  'css/art/bead.webp', 'css/art/bough.webp', 'css/art/burl.webp', 'css/art/button.webp', 'css/art/crown.webp',
+  'css/art/ember.webp', 'css/art/flame.webp', 'css/art/gardens.webp', 'css/art/grafts.webp', 'css/art/hex.webp',
+  'css/art/mind.webp', 'css/art/pearl.webp', 'css/art/rootlet.webp', 'css/art/roots.webp', 'css/art/runner.webp',
+  'css/art/slice.webp', 'css/art/taproot.webp', 'css/art/trunk.webp', 'css/art/wood.webp',
   'js/rules.js', 'js/story.js', 'js/app.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];

@@ -1,0 +1,18 @@
+# The painted pictures (css/art/) and how to remake them
+
+Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's computer with ComfyUI. The set-up is the one of Bone and Ash.
+
+| File | What |
+|---|---|
+| `recipes.json` | every picture: prompt, seed, size. The same seed gives the same picture |
+| `build.py` | cuts the originals to the game's size, evens out their brightness, frees buttons and beads from their background |
+
+**A new picture:** start the prompt with the style sentence most recipes share ("Smooth painterly digital illustration, elegant Art Nouveau ornament ..."), draw two or three seeds, compare them with the set side by side, cut with `build.py`, add the file to `sw.js` and the recipe here.
+
+**Rules learnt**
+- The model takes words literally: "heartwood" draws hearts, "like a carrot" a carrot, "like a bone in its joint" a bone, "an eye of light" a human eye. Describe the shape itself.
+- Negatives are ignored. Say what fills the background.
+- "Plain dark wood" as a background draws planks; "black-brown darkness" stays empty.
+- One object on an even dark background, "large, clearly lit from the upper left", still reads at 60 px.
+- Fixed places (the ten bowls of the trunk): start from a simple drawn guide at denoise 0.74. At 0.6 it stays a diagram, at 0.82 the shapes wander. Measure the true places afterwards.
+- The sampler dpmpp_sde / ddim_uniform, praised online, came out flatter than res_multistep / simple here.

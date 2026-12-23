@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.12.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.13.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -14,6 +14,7 @@
 | `js/story.js` | the story moments |
 | `js/app.js` | screen, input, saving, the app's update check |
 | `css/`, `icons/` | look, fonts (with their licences), pictures (`css/art/`), icon |
+| `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them |
 | `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
 | `android/` | the app: a WebView around the same files |
 | `.github/workflows/` | builds the app, tags restore points |
@@ -33,6 +34,12 @@
 - Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown, then each step of its fire. The Roots page says how many points the next growth needs, without naming it.
 - A growth is one whole-card button; a line below says when it grows by itself. Its description is in the help.
 - At 360 px five tabs are 72 px wide each, six with the gardens 60 px, seven with the Ember Crown 51 px. Tab names shrink a little there with large text (`4.2vw`). From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side.
+
+## The painted look (0.13.0)
+- `css/art.css` lies over `style.css`; without it the game shows its plain look. Pictures: `css/art/`, recipes and rules learnt: `tools/art/README.md`.
+- `.pic` on a page's head puts the picture behind it (`p-roots` and so on; `--p` picture, `--g` place of the glow). `.buy` and `.btn` get their frame from `::before`, so the button's size stays its own; `.ok` lights it.
+- The Hearth Tree is the picture `ember.webp` with a flame per step at `TIPS` (percent of the picture). A new tree picture needs new `TIPS`.
+- Movement runs only with `data-motion=on` on the page, set from the "Moving trunk" option.
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.

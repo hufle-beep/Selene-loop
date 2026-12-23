@@ -18,6 +18,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.12.0:** older builds load the save, but drop the levels of New bark and Nurse logs; the deadwood in them is gone. Copy the save first.
 
+**Going back past 0.13.0:** nothing is lost, only the look changes.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -32,11 +34,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-22-before-growth-chain` | 0.9.0 (`7a74eac`), before growths buy the ones before them and the new first prices |
 | `fallback/2026-12-22-before-smooth-start` | 0.10.0 (`4fbbed4`), before the second way to the Galleries |
 | `fallback/2026-12-23-before-living-trunk` | 0.11.0 (`c738664`), before the trunk page and the two new entries in the save |
+| `fallback/2026-12-23-before-painted-wood` | 0.12.0 (`2aae353`), before the painted look |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.12.0 | the Bark as a living trunk, New bark and Nurse logs | full `check.sh` |
+| 0.13.0 | painted heartwood: pictures, buttons, moving parts | full `check.sh` |
+| 0.12.0 (`2aae353`) | the Bark as a living trunk, New bark and Nurse logs | full `check.sh` |
 | 0.11.0 (`c738664`) | a smoother start, automatic Roots on the lit tree | full `check.sh` |
 | 0.10.0 (`4fbbed4`) | growths buy the ones before them, new first prices | full `check.sh` |
 | 0.9.0 (`7a74eac`) | the Ember Crown: a fire that makes every pulse count more often | full `check.sh` |
