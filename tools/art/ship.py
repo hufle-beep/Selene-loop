@@ -124,13 +124,29 @@ LG=[]
 for s in(1,-1):
   for x in np.linspace(-.45,1.45,13):
     p=at(x,np.pi/2+s*.8);LG.append((p+np.array([0,.012,0])).tolist())
+# grown: where each point goes once the memory core has let her grow (js/ship.js moves her there step by step). The two arms and the four blades close to a bud round the Hearth Tree:
+# their ends meet behind it. The painting, the wounds and the tree stay where they are on the wood
+def bend(vs,g):
+  P2=vs.copy();N2=g.copy();best=np.full(len(vs),.035)
+  for s in(1,-1):
+    for A,B,r,fl,fat in(([[.6,-.02,.26],[.25,.0,.52],[-.2,.03,.76],[-.75,.07,.8],[-1.25,.1,.52],[-1.62,.12,.04]],[[.6,-.02,.26],[.25,.0,.54],[-.2,.02,.8],[-.78,.04,.84],[-1.34,.08,.52],[-1.68,.1,-.07]],[.03,.08,.09,.075,.055,.03],1,.028),
+      ([[.05,-.1,.28],[-.3,-.24,.42],[-.8,-.38,.46],[-1.45,-.46,.34]],[[.05,-.1,.28],[-.36,-.33,.46],[-1.0,-.45,.36],[-1.6,-.1,-.02]],[.09,.13,.085,.006],2.8,.022),
+      ([[.0,.12,.24],[-.3,.24,.42],[-.75,.38,.56],[-1.3,.5,.56]],[[.0,.12,.24],[-.34,.4,.46],[-.98,.62,.4],[-1.62,.28,-.02]],[.09,.12,.08,.006],2.8,.022)):
+      A,B=cr(mir(A,s),40),cr(mir(B,s),40);m=len(A);R=np.interp(np.linspace(0,1,m),np.linspace(0,1,len(r)),r)
+      D=(vs[:,None,:]-A[None])*np.array([1,fl,1]);q=np.linalg.norm(D,axis=2)-R[None];i=q.argmin(1);d=q[np.arange(len(vs)),i];ok=d<best;best[ok]=d[ok];i=i[ok]
+      Ta,Tb=[t/np.linalg.norm(t,axis=1)[:,None] for t in(np.gradient(A,axis=0),np.gradient(B,axis=0))]
+      ta,tb=Ta[i],Tb[i];c=(ta*tb).sum(1)[:,None];x=np.cross(ta,tb);turn=lambda v:v*c+np.cross(x,v)+x*(x*v).sum(1)[:,None]/(1+c)
+      w=i/(m-1);k=np.clip((w-.06)/.3,0,1)[:,None];n=turn(g[ok]);P2[ok]=B[i]+turn(vs[ok]-A[i])+n*k*fat;N2[ok]=n
+  return P2,N2
+P2,N2=bend(vs,g);P2[tr>.5]=vs[tr>.5];N2[tr>.5]=g[tr>.5]
 # pack: neighbours next to each other and only the differences kept, so that it zips well. js/ship.js unpacks it in the same order
-o=np.lexsort((vs[:,1],vs[:,2],np.round(vs[:,0]/.03)));r=np.empty(len(o),int);r[o]=np.arange(len(o));vs,g,sap,ao,tr=vs[o],g[o],sap[o],ao[o],tr[o];i=r[fs];i=i[np.lexsort((i[:,1],i.min(1)))]
+o=np.lexsort((vs[:,1],vs[:,2],np.round(vs[:,0]/.03)));r=np.empty(len(o),int);r[o]=np.arange(len(o));vs,g,sap,ao,tr,P2,N2=vs[o],g[o],sap[o],ao[o],tr[o],P2[o],N2[o];i=r[fs];i=i[np.lexsort((i[:,1],i.min(1)))]
 d=lambda x:np.diff(x.astype(int),axis=0,prepend=0).T.astype('<i2').tobytes()
 bits=np.round(sap*15).astype('u1')|(np.round(ao*7).astype('u1')<<4)|((tr>.5).astype('u1')<<7)
 b=d(np.round(vs/1.8*2047))+d(i)+np.round(g*127).astype('i1').T.tobytes()+bits.tobytes()
+m=np.round((P2-vs)/1.8*2047).T.astype('<i2').tobytes()+np.round(N2*127).astype('i1').T.tobytes()
 T=np.array(TIPS)[np.random.default_rng(5).permutation(len(TIPS))]   # the flames come up here and there, one a step
 q=lambda x:np.round(np.array(x),3).tolist()
 json_=lambda x:json.dumps(x,separators=(',',':'))
-open(os.path.join(R0,'js','ship-mesh.js'),'w').write('// Selene, made by tools/art/ship.py: points, faces, 80 wounds in the order they are mended, branch tips, lights\nconst SHIP_MESH = {v:%d, f:%d, tree:%s, w:%s, tips:%s, lights:%s, d:\'%s\'};\n'%(len(vs),len(i),json_(q(TO)),json_(q(W)),json_(q(T)),json_(q(LG)),base64.b64encode(b).decode()))
+open(os.path.join(R0,'js','ship-mesh.js'),'w').write('// Selene, made by tools/art/ship.py: points, faces, 80 wounds in the order they are mended, branch tips, lights; grown: where each point goes and its normal there\nconst SHIP_MESH = {v:%d, f:%d, tree:%s, w:%s, tips:%s, lights:%s, d:\'%s\',\n  grown:\'%s\'};\n'%(len(vs),len(i),json_(q(TO)),json_(q(W)),json_(q(T)),json_(q(LG)),base64.b64encode(b).decode(),base64.b64encode(m).decode()))
 print(len(vs),'points',len(i),'faces',len(W),'wounds',len(T),'tips')

@@ -60,3 +60,18 @@ html[data-motion=on] .bar i::after{animation:shine 6s linear infinite}
 @keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes flicker{0%,100%{transform:scale(1) rotate(-1.5deg)}30%{transform:scale(.94,1.06) rotate(1.5deg)}60%{transform:scale(1.04,.95) rotate(-.5deg)}80%{transform:scale(.97,1.03) rotate(1deg)}}
 @keyframes shine{0%{translate:-60% 0}60%,100%{translate:60% 0}}
+/* The Eddy: a wound in time, and the one page that is no wood. Neon green and blue on deep water; its two pictures turn against each other */
+#v-eddy{--ea:#4dffb0;--eb:#20d8ff;--dim:#a5dfe2;--fg:#e6ffff;--cyan:#7dffd0;--green:#5cffb1;color:var(--fg);position:relative;isolation:isolate;padding-top:4px}
+#v-eddy::before{content:"";position:absolute;inset:-14px -16px -28px;z-index:-2;background:radial-gradient(120% 420px at 50% 250px,#0b4a5c,#052a3c 40%,#03111d 85%,#020a13)}
+#v-eddy h2{color:#eaffff;text-shadow:0 0 14px #19e6ff}.edh{position:absolute;left:0;top:0;z-index:2}.edy{position:absolute;right:0;top:0;z-index:2;text-align:right;line-height:1.15}.edy b,.edy small{display:block}.edy b{font:500 1.15rem var(--mono);color:#5cffb1;text-shadow:0 0 10px #17ff9a}
+.edw{position:relative;margin:44px -16px 0}.edw .stage{background:none;margin:0 auto;width:100%}
+.ed1,.ed2{position:absolute;left:50%;top:51%;z-index:-1;translate:-50% -50%;pointer-events:none;aspect-ratio:1}.ed1{width:min(165%,820px);background:url(art/eddy.webp) 50%/100% no-repeat;opacity:.9}.ed2{width:min(100%,520px);background:url(art/eddy-rings.webp) 50%/100% no-repeat}
+.edw{overflow-x:clip;overflow-y:visible;padding:0}@supports not (overflow:clip){.edw{overflow:hidden}}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] .ed1{animation:turn 90s linear infinite reverse}html[data-motion=on] .ed2{animation:turn 150s linear infinite}}@keyframes turn{to{rotate:360deg}}
+.s-eddy .sp{background:#02101ae0;box-shadow:0 0 0 1.5px #3b7c8c}.s-eddy .sp b{font-size:3.35cqw;color:#e9ffff}.s-eddy .sp span{color:#7dffd0;font-size:3.5cqw}
+.s-eddy .sp i{inset:-4%;background:radial-gradient(closest-side,#02131ed0 74%,#0d6f7ac0 88%,#8dffe6 96%,#0000);box-shadow:-2px 1px 10px 1px #20d8ffb0,2px -1px 12px 2px #4dffb0a0,0 0 30px 6px #20d8ff40}.s-eddy .sp[aria-pressed=true]{outline-color:#fff}
+.s-eddy .sp.can::after{background:radial-gradient(circle at 38% 32%,#fff,#7dffd0 40%,#10c890 85%);box-shadow:0 0 9px 2px #4dffb0cc}
+.s-eddy .purse{top:51%;translate:-50% -50%}.s-eddy .purse b{font:600 min(2.1rem,9cqw)/1 var(--disp);color:#fff;text-shadow:0 0 6px #7dffe0,0 0 22px #19e6ff}.s-eddy .purse small{color:#c2fbf4;font-size:3.1cqw;display:block}
+#v-eddy :is(.pick,.con,.panel,.tr){background:#031826e6;border:1px solid #1fd8ff66;border-radius:3px 18px;box-shadow:0 0 18px #0fc8ff2e,inset 0 0 22px #0affa814}#v-eddy .tr{padding:10px 12px}#v-eddy .pick h3{color:#8dffd2}
+#v-eddy :is(.buy,.btn)::before{border-image:none;border:1px solid #2c6f80;border-radius:3px 14px;background:#06222e;filter:none}#v-eddy :is(.buy.ok,.btn.pri,#coreall:not(:disabled))::before{border-color:#4dffb0;background:linear-gradient(120deg,#0a5b4c,#0a5670);box-shadow:0 0 16px #20ffd066}
+#v-eddy :is(.buy.ok,.btn.pri)::after{background:none;box-shadow:none}#v-eddy .buy.ok b{color:#d8fff0}#v-eddy .buy.ok span{color:#a9ffe0}#v-eddy .buy i{background:#20d8ff30;border-radius:3px 12px}#v-eddy .btn:disabled::before,#v-eddy .buy.max::before{background:#04141e;border-color:#1d4552}#coreall{white-space:nowrap}

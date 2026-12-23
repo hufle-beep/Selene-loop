@@ -1,0 +1,5 @@
+<body style="margin:0;background:transparent"><canvas id=c width=1100 height=1100></canvas><script>
+const x=c.getContext('2d'),X=275,Y=275;x.scale(2,2);let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;x.globalCompositeOperation='lighter';
+const P=(r,a)=>[X+r*Math.cos(a),Y+r*Math.sin(a)];
+for(let i=0;i<1400;i++){const arm=i%4,r0=34+Math.pow(R(),.8)*225,a0=arm*Math.PI/2+Math.log(r0/20)*2.25+(R()-.5)*(.95-.35*R()),len=.1+R()*.42,h=arm%2?150+R()*18:178+R()*24,f=Math.min(1,Math.max(0,(268-r0)/90));x.strokeStyle=`hsla(${h},100%,${52+R()*18}%,${(.05+R()*.17)*f})`;x.lineWidth=.5+R()*2.2;x.beginPath();for(let k=0;k<=12;k++){const a=a0+len*k/12,r=Math.min(272,r0*Math.exp((a-a0)/2.25)),[p,q]=P(r,a);k?x.lineTo(p,q):x.moveTo(p,q)}x.stroke()}
+</script>

@@ -18,3 +18,46 @@ Older measurements that explain a number in the rules. Read them before changing
 
 ## The Ember Crown
 - Hours to the tenth step without one of the upgrades, against 2.7 (measured on 0.9.0): Ember root 3.6, Kiln 4.4, Hearthfire 7.1, K-7s 7.3, Warm hands 4.6. Scripts: the project's shared folder, `ember-crown/`.
+
+## Act II before 0.29.0
+- Hours in 0.27.0, always open, through the Eddy whenever the hint shows: kindling 10.27, Long Dark 11.0, thrown back at 12.4 / 18.2 / 22.9 / 26.7, Tessaly 30.2, orbit 36.3, which is 26.1 h after the kindling (14.7 h in 0.26.0). The owner asked for 26. Looks of 10 and of 3 minutes: orbit 53.4 / 60.7 (45.5 / 54.6 in 0.26.0), averages of 7 start times. Always open, the Long Current opens with the kindling.
+
+**The Eddy as it was in 0.27.0 and 0.28.0:**
+- Owner's pick "1. New bonuses and three gifts" (2026-12-23). **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is the time it can touch her, `crossed` from Tessaly (`TESSALY` 10) on.
+- `doWinter` makes a new game and puts back only `SHIELDED`: the log, the counts, stored time, the switches and choices, the core memories. Everything else starts over: sections, hull, K-7s, returns, echoes, memory, Bark, studies, fire, kindling, the fight. **A new entry in the save is lost there unless it is put into `SHIELDED`.** The desk is cleared when its study is hours away, or points would wait for it.
+- `S.buds`: the core memories and the highest `S.blaze` it has begun at; `budGain` is what lies beyond. Each: sap x10, fire x1.5, pulses x1.2, study points x1.4.
+- Gifts by `S.winters`: `KEEP_CODES` 1, `KEEP_HULL` 2, `KEEP_GROWTHS` 3 (Boughs, Burls, Crowns).
+- Hours to the Long Dark, run by run: 11.0, 4.1, 2.1, 1.5, 0.8. Orbit without ever using the Eddy: 48.3 h, or 38.0 with returns only on the slow-ring hint (`{hint:true}`; with the Eddy 37.2). Going for 3 core memories at a time takes Act II to 39 h, for 2 to 58 h.
+- Automation stays open once `S.winters` > 0 (`autoOpen`, `autoGraftOpen`, `autoBarkOpen`, `autoMemOpen`), husks only with Tessaly.
+- `winterDue` is only the hint: `BUD_MIN` 4 and `BUD_SHARE` half of those there are. The question before it always shows, also with "Ask before a return" off.
+- **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there. The hull counts for the year only from the Bark on.
+- Saves from before 0.27.0 (no `high`): buds stay as core memories, winters don't count towards the gifts, their log entries go and the Eddy is told of.
+- `sapMult` stops at 1e300, what a number holds.
+- Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
+- Bots: `play(style, {winter:true})` follows the hint. Scripts and texts: the project's shared folder, `act2-longer/`.
+- **The boarders (owner, 2026-12-23):** the Eddy is their home and turns them back too. They are powerful, cannot leave it and know nothing of the wider universe. Should its source be neutralised, or should they learn from Selene to use the resets, they would be a massive threat. Kept for Act III or a later story, undecided; the texts only hint at it.
+
+
+## The ship
+- Measured without a graphics chip at 390 px: a room 2 ms; the ship 35 to 40 ms a picture at 215 px, 27 ms at 150 and 19 ms at 104. She is now drawn all the time the game is open. When one picture takes over 11 ms she rests three times as long before the next (`shipNext`), so about 12 a second without a graphics chip. The browser checks keep her still unless they are about motion.
+
+## Tabs
+- At 360 px five tabs are 72 px wide each, six with the gardens 60 px, seven with the Ember Crown 51 px. Tab names shrink a little there with large text (`4.2vw`). From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side.
+
+## Stored time, speed
+- 10× takes about 0.3 ms of every 100 ms, and 72 h at once about 40 s, on a processor slowed 4 to 6 times. **Not measured on a phone.** Scripts: the project's shared folder, `away-time/`.
+
+## The light on the menus
+- Text on the light has a contrast of at least 4.5 at 320, 360 (large) and 390 px, empty and full; brightness inside a button, full against empty: Roots 5.1, WARDEN 4.0, Bark 3.1, Gardens 1.7, Grafts 5.4, Ember 3.6 times. Scripts and originals: the project's shared folder, `menu-choices/`.
+
+## The shortest pulse
+- With all sections, growths and pulse upgrades full, a pulse takes 0.1 s only with all four pulse upgrades; without any one of them it takes 0.12 s.
+
+## The header with the ship
+- Room for the page at 390 x 866: 429 px large, 540 small (644 before); at 360 x 700 with large text 220 and 331.
+
+## A player who returns only on the hint (to the Ember Crown)
+- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 7.66 h.
+
+## The fifth fire upgrade
+- The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).

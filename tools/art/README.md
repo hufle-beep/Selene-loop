@@ -8,7 +8,8 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 | `build.py` | cuts the originals to the game's size, evens out their brightness, frees buttons and beads from their background |
 | `menus.py` | the pictures the buttons lie on (Roots, WARDEN, Grafts and the Bark's trunk): size, light, and dark bowls at the places in `SPOT` and `KNOT` in `js/app.js` |
 | `guide-*.webp` | the drawn guides those four start from |
-| `ship.py` | Selene herself: her shape and wounds (`js/ship-mesh.js`), and her skin from three paintings (`css/art/ship.webp`) |
+| `ship.py` | Selene herself: her shape and wounds (`js/ship-mesh.js`), the closed form she grows into (`bend`), and her skin from three paintings (`css/art/ship.webp`) |
+| `eddy/` | the Eddy page's two pictures, drawn in a browser (`arms.html`: `eddy.webp`, `rings.html`: `eddy-rings.webp`), and the Whorls (`whorl.py`: `whorl.webp`) |
 
 **Act II's pictures** (sections, grounds, Thorns, boarders): `python3 -I tools/art/build.py <folder> act2`, with the originals as `watch.png`, `thorn.png` and so on. They lie in the project's shared folder, `act2-sections/final/`.
 
