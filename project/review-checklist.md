@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.20.0 (cold review): a snapshot taken for an open question and put back after another pop-up changed the same number; a save made before the answer that forgets what the question was about; pop-up buttons that still work during a catch-up; an Escape handler that serves only some pop-ups; a switch that a short absence forgets; a comment that swallows the rest of its line.
 - 0.17.0 (cold review and the full check): a page that works out an upgrade's effect with its own copy of the number; a test that divides out just what makes a text wrong; a whole number that the number format still shows with decimals.
 - 0.15.0 (cold review): a number worked out anew at each look, from a table of when things happen, can move after it was shown; a test that fills a list all at once hides the order play fills it in; old saves hold moments told under older rules.
 - 0.12.0 (cold review): a new use for something one post brings makes a loop that sharing out hides, so measure every post; a panel that opens half behind the bottom bar, which a check for sideways overflow lets pass.

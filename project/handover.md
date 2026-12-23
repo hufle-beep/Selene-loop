@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.19.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.20.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -24,7 +24,7 @@
 
 ## How it works
 - The scripts are plain ones, loaded in order: rules, story, ship-mesh, ship, app.
-- Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives.
+- Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives. `S.at` is the moment played up to.
 - Saves: `seleneloop.slot.1` to `.3`, a backup `seleneloop.bak.N` from the last good load, damaged ones kept in `seleneloop.damaged.N`. Options: `seleneloop.set`. `fromSave` cleans everything it reads.
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
@@ -58,6 +58,15 @@
 - Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown, then each step of its fire. The Roots page says how many points the next growth needs, without naming it.
 - A growth is one whole-card button; a line below says when it grows by itself. Its description is in the help.
 - At 360 px five tabs are 72 px wide each, six with the gardens 60 px, seven with the Ember Crown 51 px. Tab names shrink a little there with large text (`4.2vw`). From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side.
+
+## Stored time (0.20.0)
+- **Rules:** `S.bank` (ms, at most `BANK_MAX` 72 h), `S.pace` (one of `PACES`), `S.buy` (the buying switch). `flow` plays the open game: `ms` at 1× plus `ms * (pace - 1)` from the store, and sets the speed to 1 when the store is empty. `storeTime` puts time in and returns what did not fit. `S.due` is time away the open question is about, `S.run` what is still to be played at once; both are in the save and shrink as they are used, so closing the game at any moment loses nothing and gives nothing twice. `advance(S, ms, hold)` and `pulse(S, hold)`: with `hold` nothing buys itself. `resting`: the switch is off and a speed above 1× is chosen; then it holds for the whole game, the played part, returns and pop-ups too, or what was saved up would be spent.
+- **Screen:** `gone(ms)` decides what becomes of time away by `SET.gone` (`ask`, `keep`, `now`; this device, all slots). A further absence joins an open question. "Keep it stored" also goes back to 1×. Escape does nothing while some of the time would be lost. Behind any pop-up the game runs at 1× and the store rests. `catchUp` plays `S.run` in slices; what passes meanwhile counts as time away afterwards. Under `ASK_MIN` (5 min) an absence counts as playing, with normal buying.
+- `drawAw` shows the speeds (`#aw`) over the ship; `.small` is the one button, used once the page has scrolled 40 px and where she sits beside the numbers. Without WebGL they are a row of their own. They are there only while time is stored.
+- A hidden page does not tick; it catches up when it shows again.
+- Measured before the build, average hours to the lit tree, every absence treated alike, visits of 3 / 10 / 30 / 60 min every 3 h: at once 22.8 / 18.5 / 17.3 / 12.8; stored at 10× 86.2 / 28.3 / 13.9 / 13.2; at 5× 172 / 52.4 / 18.6 / 13.8; at 2× 441 / 134 / 42.8 / 24.1. So storing suits long visits, and growing at once short ones.
+- Buying off costs much: from the `v2-gardens` fixture, an hour at 10× makes 2.6e114 sap in the life with it on and 8.8e100 with it off, when nothing is bought by hand.
+- 10× takes about 0.3 ms of every 100 ms, and 72 h at once about 40 s, on a processor slowed 4 to 6 times. **Not measured on a phone.** Scripts: the project's shared folder, `away-time/`.
 
 ## The painted menus and the light (0.19.0)
 - Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it, as the Bark has (owner). `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken: the next section's upgrade needs new pictures** (`tools/art/menus.py`, `guide-*.webp`).

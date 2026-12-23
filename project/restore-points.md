@@ -32,6 +32,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.19.0:** nothing is lost, only the look changes.
 
+**Going back past 0.20.0:** older builds load the save, but drop the stored time and use all time away at once. Use the stored time first and answer the question about time away, or copy the save.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -51,11 +53,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-ship` | 0.15.0 (`e64110b`), before the turning ship and the drifting rooms |
 | `fallback/2026-12-23-before-clean-numbers` | 0.16.0 (`93e9865`), before the clean final numbers |
 | `fallback/2026-12-23-before-menu-pictures` | 0.18.0 (`45d9a28`), before the painted menus and the light |
+| `fallback/2026-12-23-before-stored-time` | 0.19.0 (`2adad7f`), before stored time and its five entries in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.19.0 | a picture for each menu, light that grows with every level | full `check.sh` |
+| 0.20.0 | stored time | full `check.sh` |
+| 0.19.0 (`2adad7f`) | a picture for each menu, light that grows with every level | full `check.sh` |
 | 0.18.0 (`45d9a28`) | Selene in the header on every page | full `check.sh` |
 | 0.17.0 (`3062742`) | clean final numbers at the same pace | full `check.sh` |
 | 0.16.0 (`93e9865`) | the turning ship, drifting rooms, no blue circle | full `check.sh` |

@@ -90,3 +90,12 @@ test('a tampered fire comes back clean: whole steps, never past ten, never an ov
   const [f, b] = at(5, 1, 1e300); assert.equal(f, 1); assert.ok(b < 700000 * 1.8 && b > 700000); const S = R.fromSave(o); R.pulse(S); assert.equal(S.fire, 2);
 });
 test('a very long life keeps its pulses through a save', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.life.pulses = 5e9; assert.equal(R.fromSave(o).life.pulses, 5e9); });
+test('stored time comes through a save; saves from before it start with none, at normal speed, with automatic buying on', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-stored.json'), S = R.fromSave(o); assert.deepEqual([S.bank, S.pace, S.buy], [30 * 3600e3 + 1234, 5, false]); assert.deepEqual([rt(S).bank, rt(S).pace, rt(S).buy], [S.bank, 5, false]);
+  for (const f of ['v1-bark.json', 'v2-tenth.json']) { const T = R.fromSave(load(f)); assert.deepEqual([T.bank, T.pace, T.buy], [0, 1, true]); }
+});
+test('a tampered store comes back clean', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))), at = (bank, pace) => { Object.assign(o, {bank, pace}); const S = R.fromSave(o); return [S.bank, S.pace]; };
+  assert.deepEqual([at(1e15, 10), at(-5, 5), at('x', 2), at(99.9, 3), at(0, 10), at(5, '10'), at(NaN, null)], [[72 * 3600e3, 10], [0, 1], [0, 1], [99, 1], [0, 1], [5, 1], [0, 1]]);
+  Object.assign(o, {due:-1, run:'x', buy:0}); { const S = R.fromSave(o); assert.deepEqual([S.due, S.run, S.buy], [0, 0, true]); } Object.assign(o, {due:7.5, run:1e300}); { const S = R.fromSave(o); assert.deepEqual([S.due, S.run], [7, 28 * 86400000]); } delete o.due; delete o.run; assert.deepEqual([R.fromSave(o).due, R.fromSave(o).run], [0, 0]);
+});

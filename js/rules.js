@@ -1,9 +1,10 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.19.0';
+const VERSION = 2, BUILD = '0.20.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
-const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
+const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
+const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const RET_AT = 10;                      // returns, the last part of Act I's core, open with this many tended K-7s
 const NEED_BASE = 60, NEED_STEP = 0.3;  // rings needed to return: 60, then 0.3 more after each return
@@ -140,7 +141,7 @@ const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, log:[], told:{}, done:false, hist:[], life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -278,7 +279,7 @@ function doReturn(S){
   const e = echoGain(S), L = S.life;
   S.echoes += e; S.echoesAll += e; S.returns++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
-  autoSpend(S);               // before the new life starts, so Pod reserve counts for it
+  if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
   S.life = newLife(S); S.acc = 0; return e;
 }
 
@@ -307,10 +308,11 @@ function shareRoots(S){
 // also when an upgrade has just made the bar shorter.
 const over = (have, need, K) => Math.min(have - need, K - 1);
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
-function pulse(S){
+// hold: nothing buys itself on this pulse; what is there waits for the next one that may
+function pulse(S, hold){
   const L = S.life, K = pulseN(S);
-  autoGrow(S);
-  if (S.autoGraft && autoOpen(S)) shareRoots(S);
+  if (!hold) autoGrow(S);
+  if (!hold && S.autoGraft && autoOpen(S)) shareRoots(S);
   const ring = ringMult(S), mult = growMult(S);   // the same for every growth, so worked out once
   for (let i = GROWTHS.length - 1; i > 0; i--) if (L.n[i]) L.n[i - 1] += K * (L.n[i] * GROWTHS[i].rate * ring * mult);   // as in makes
   const inc = K * makes(S, 0); L.sap += inc; L.made += inc; S.sapAll += inc;
@@ -321,7 +323,7 @@ function pulse(S){
   if (L.made > S.best) S.best = L.made;
   if (S.sec >= 2) {   // the shortest wound takes 10 pulses and a pulse counts up to 11 times, so on the lit tree one pulse can finish two
     const need = woundPulses(S.bark.hands); S.wp += K;
-    if (S.wp >= need) { const q = Math.min(Math.floor(S.wp / need), Math.ceil(K / need)), d = q * woundYield(S); S.wp = over(S.wp, q * need, K); S.wounds += q; S.dead += d; S.deadAll += d; autoSpend(S); }
+    if (S.wp >= need) { const q = Math.min(Math.floor(S.wp / need), Math.ceil(K / need)), d = q * woundYield(S); S.wp = over(S.wp, q * need, K); S.wounds += q; S.dead += d; S.deadAll += d; if (!hold) autoSpend(S); }
   }
   if (S.sec >= 4 && crewAll(S) < TEND_MAX) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; crewFlow(S); } }
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { S.sp = over(S.sp, STUDY_P, K); L.pts += studyGain(S); } studyFlow(S); }   // K stays far under STUDY_P: one filling a pulse at most
@@ -332,19 +334,37 @@ function pulse(S){
     while (!fireLit(S) && S.burn >= fireReq(S)) { S.burn -= fireReq(S); S.fire++; }
     if (fireLit(S)) S.burn = 0;   // the tree is lit; what follows comes in a later build
   }
-  if (S.sec > was) autoSpend(S);   // a new section can put something new up for sale
+  if (S.sec > was && !hold) autoSpend(S);   // a new section can put something new up for sale
   if (S.sec >= 3) S.done = true;
 }
 // Play ms milliseconds. Whole pulses only; the rest waits in S.acc.
-function advance(S, ms){
+function advance(S, ms, hold){
   ms = Math.max(0, Math.round(ms)); let left = ms, n = 0;
   for (;;) {
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
-    left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S); n++;
+    left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
   }
   return n;
 }
+// Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
+function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), BANK_MAX - S.bank); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
+function setPace(S, p){ if (!PACES.includes(p) || (p > 1 && !(S.bank > 0))) return false; S.pace = p; return true; }
+// Play ms milliseconds of the open game. Only the extra speed takes from the stored time; when that is gone the speed is 1 again.
+// While stored time runs, the buying switch decides whether anything buys itself.
+// slow: a pop-up is open, so nothing comes from the store; the switch still holds, or what was saved up would be spent meanwhile
+const resting = S => S.pace > 1 && !S.buy;
+function flow(S, ms, slow){
+  ms = Math.max(0, Math.round(ms)); const hold = resting(S), x = slow ? 0 : Math.min(S.bank, ms * (S.pace - 1)); S.bank -= x; if (!S.bank) S.pace = 1;
+  return advance(S, ms + x, hold);
+}
+// Time away waits in S.due while the question about it is open, and in S.run while it is being played at once. Both are in the save,
+// so closing the game at any moment loses none of it and gives none twice.
+function keepDue(S){ const lost = storeTime(S, S.due); S.due = 0; S.pace = 1; return lost; }
+function useDue(S){ useTime(S, S.due); S.due = 0; }
+function useTime(S, ms){ S.run += Math.min(ms, AWAY_MAX); }
+function useBank(S){ S.run += S.bank; S.bank = 0; S.pace = 1; }
+function runTime(S, ms, hold){ const x = Math.min(S.run, ms); S.run -= x; advance(S, x, hold); }
 
 /* ----- saves ----- */
 const num = (v, d = 0, max = 1e300) => typeof v === 'number' && isFinite(v) && v >= 0 ? Math.min(v, max) : d;
@@ -362,6 +382,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
   POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, TEND_MAX);
   S.tp = int(o.tp, 0, 1e9); S.post = typeof o.post === 'string' && Object.hasOwn(PB, o.post) ? o.post : ''; S.share = !!o.share; if (S.share) S.post = '';
+  S.bank = int(o.bank, 0, BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 4 * AWAY_MAX);   // before 0.20.0 there was none: nothing stored, buying on
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
   if (!o.crew) S.log = S.log.filter(k => k !== 'gardens');   // before 0.7.0 the gardens were only a closed door: their opening is told again

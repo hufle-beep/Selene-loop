@@ -383,3 +383,43 @@ test('a full upgrade does in the game exactly what its last number says', () => 
   for (const id in of) { const v = of[id](base(S => { for (const [l, o] of [[R.MEMORY, S.mem], [R.BARK, S.bark], [R.STUDIES, S.study], [R.GRAFTS, S.life.graft]]) if (l.some(x => x.id === id)) o[id] = l.find(x => x.id === id).max; })) / of[id](base()); assert.ok(Math.abs(v / ENDS[id] - 1) < 1e-3, id + ' ' + v); }
   assert.deepEqual(Object.keys(ENDS).filter(id => !of[id]).sort(), ['hands', 'ring', 'store']);   // these three have their own tests
 });
+const {play} = require('../tools/bot.js');   // stored time, 0.20.0
+const same = (a, b) => assert.deepEqual(JSON.parse(R.toSave(a)), JSON.parse(R.toSave(b))), twin = S => R.fromSave(JSON.parse(R.toSave(S))), HOUR = 3600e3;
+test('stored time: at most 72 hours, the rest is handed back, and nothing below zero goes in', () => {
+  const S = R.newGame(0); assert.equal(R.BANK_MAX, 72 * HOUR); assert.equal(R.AWAY_MAX, 168 * HOUR); assert.deepEqual([S.bank, S.pace, S.buy], [0, 1, true]); assert.equal(R.storeTime(S, 50 * HOUR), 0); assert.equal(R.storeTime(S, 30 * HOUR + .4), 8 * HOUR); assert.equal(S.bank, 72 * HOUR); assert.equal(R.storeTime(S, -5), 0); assert.equal(S.bank, 72 * HOUR);
+});
+test('speeds: 1, 2, 5 and 10; none faster than 1 without stored time, and 1 can always be chosen', () => {
+  const S = R.newGame(0); assert.deepEqual(R.PACES, [1, 2, 5, 10]); assert.ok(!R.setPace(S, 5) && S.pace === 1 && R.setPace(S, 1)); S.bank = 1; for (const p of [2, 5, 10, 1]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, 0, NaN, '5']) assert.ok(!R.setPace(S, p) && S.pace === 1);
+});
+test('playing faster gives exactly what the same time played gives, and takes only the extra part from the store', () => {
+  for (const p of R.PACES) for (const h of [0, 1.4, 7.2]) {
+    const S = play('open', {maxH:h, goal:5}).state; S.bank = 20 * HOUR; S.pace = p; const a = twin(S), b = twin(S); for (let i = 0; i < 600; i++) R.flow(a, 100); R.advance(b, 60000 * p); b.bank -= 60000 * (p - 1); same(a, b);
+  }
+});
+test('when the store runs dry in the middle of a step, only what was there is played, and the speed is 1 again', () => {
+  const S = play('open', {maxH:1}).state; S.bank = 250; S.pace = 10; const a = twin(S), b = twin(S); R.flow(a, 100); assert.deepEqual([a.bank, a.pace], [0, 1]); R.advance(b, 350); b.bank = 0; b.pace = 1; same(a, b); R.flow(a, 100); R.advance(b, 100); same(a, b);
+  S.bank = 900; const c = twin(S); R.flow(c, 100); assert.deepEqual([c.bank, c.pace], [0, 1]); S.bank = 901; const d = twin(S); R.flow(d, 100); assert.deepEqual([d.bank, d.pace], [1, 10]);
+});
+test('automatic buying off: nothing buys itself while stored time runs, sap and deadwood pile up, and at normal speed all goes on', () => {
+  const S = play('open', {goal:5, button:true}).state; S.autoGraft = S.autoMem = S.autoBark = true; S.echoes = 1e9; S.dead = 1e9; for (const k in S.bark) S.bark[k] = 0; S.bank = 10 * HOUR; S.pace = 5; S.life.sr += 5; S.fire = 0;
+  const has = x => JSON.stringify([x.life.b, x.life.order, x.bark, x.mem]), off = twin(S), on = twin(S); off.buy = false; const was = has(off), dead = off.dead;
+  R.flow(off, 60000); assert.equal(has(off), was); assert.ok(off.dead > dead && off.life.sap > S.life.sap); R.flow(on, 60000); assert.notEqual(JSON.stringify(on.life.b), JSON.stringify(S.life.b)); assert.notEqual(JSON.stringify(on.bark), JSON.stringify(S.bark)); assert.ok(on.life.order.length > S.life.order.length);
+  off.life.sap = Math.max(off.life.sap, 2 * R.growCost(off, 0)); assert.ok(R.grow(off, 0, 1), 'by hand still works'); R.setPace(off, 1); const b0 = JSON.stringify([off.life.b, off.bark]); R.flow(off, 5000); assert.notEqual(JSON.stringify([off.life.b, off.bark]), b0); assert.equal(off.bank, 10 * HOUR - 4 * 60000);
+  const c = twin(S); c.buy = false; R.advance(c, 600e3, true); assert.equal(has(c), was);   // the same for time away used at once
+  const d = play('open', {goal:3}).state; d.sec = 2; d.autoBark = true; d.dead = 1e9; d.life.made = 1e30; const e = twin(d), kn = JSON.stringify(d.bark); d.wp = e.wp = 0; R.pulse(d, true); assert.ok(d.sec === 3 && JSON.stringify(d.bark) === kn); R.pulse(e); assert.ok(e.sec === 3 && JSON.stringify(e.bark) !== kn);   // also when a section opens
+});
+test('a return leaves the stored time, the speed and the buying switch alone', () => { const S = play('open', {goal:5}).state; S.life.sr = 200; S.bank = 5 * HOUR; S.pace = 2; S.buy = false; assert.ok(R.doReturn(S)); assert.deepEqual([S.bank, S.pace, S.buy], [5 * HOUR, 2, false]); });
+test('time away waits in the save until it is used or stored: none is lost, none counts twice', () => {
+  const S = play('open', {maxH:1}).state; S.bank = 10 * HOUR; S.pace = 5; S.due = 70 * HOUR; const k = twin(S), u = twin(S); assert.equal(k.due, 70 * HOUR);
+  assert.equal(R.keepDue(k), 8 * HOUR); assert.deepEqual([k.bank, k.due, k.run, k.pace], [72 * HOUR, 0, 0, 1]); R.useDue(u); assert.deepEqual([u.bank, u.due, u.run, u.pace], [10 * HOUR, 0, 70 * HOUR, 5]);
+  R.useBank(u); assert.deepEqual([u.bank, u.run, u.pace], [0, 80 * HOUR, 1]); u.run = 0; R.useTime(u, 200 * HOUR); assert.equal(u.run, 168 * HOUR); R.useTime(u, HOUR); assert.equal(u.run, 169 * HOUR);
+  u.run = 1000000; let v = twin(u); const w = twin(u); while (v.run) { R.runTime(v, 300000); v = twin(v); } R.advance(w, 1000000); w.run = 0; same(v, w);   // closed and opened again after every slice
+  const h = play('open', {maxH:2}).state, b = JSON.stringify(h.life.b); h.run = HOUR; R.runTime(h, HOUR, true); assert.equal(JSON.stringify(h.life.b), b); h.run = HOUR; R.runTime(h, HOUR, false); assert.notEqual(JSON.stringify(h.life.b), b);
+});
+test('behind a pop-up the store rests, and what was saved up stays saved', () => {
+  const S = play('open', {maxH:2}).state; S.bank = HOUR; S.pace = 10; const a = twin(S), b = twin(S); R.flow(a, 60000, true); R.advance(b, 60000); same(a, b); S.buy = false; const g = JSON.stringify(S.life.b); R.flow(S, 60000, true); assert.deepEqual([JSON.stringify(S.life.b), S.bank], [g, HOUR]);
+});
+test('a return buys nothing by itself while stored time runs with automatic buying off', () => {
+  const S = play('open', {goal:5}).state; S.life.sr = 200; S.autoMem = S.autoBark = true; S.dead = 1e9; S.bank = HOUR; S.buy = false; for (const k in S.bark) S.bark[k] = 0; const buys = (pace, buy) => { const x = twin(S), was = JSON.stringify([x.mem, x.bark]); x.pace = pace; x.buy = buy; assert.ok(R.doReturn(x)); return JSON.stringify([x.mem, x.bark]) !== was; };
+  assert.deepEqual([buys(5, false), buys(5, true), buys(1, false)], [false, true, true]);
+});
