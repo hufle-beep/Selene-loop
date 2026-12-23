@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.14.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.15.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -31,8 +31,14 @@
 - The owner approved a full rewrite (2026-12-23); the texts are no longer placeholders. The read-through copy is the Claude Doc "Selene Loop 0.14.0: new texts to read".
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
-- **No present year** (owner: "no set year, it's done when it's done"). WARDEN's log is an entry of year 120, the shower. A timeline that moves with the loops is the owner's idea for later: open, options later.
+- WARDEN's log is an entry of year 120, the shower. The present year: next section.
 - Button words: Grow (growths), Place (Roots), Make (Bark), Graft (memory). `rules.test.js` holds the wording checks.
+
+## The voyage's year (0.15.0)
+- `year(S)` = 240 + 5 x `yearSteps(S)`, never past `VOYAGE` (480). Steps: `S.sec`, the hull (`hullOk`), returns (`retOpen`), `S.fire`. Act I has 17, so the lit tree is year 325. It hangs on progress alone, like the pulse: nothing reads it, the save has no entry (owner's picks, 2026-12-23).
+- **A new section or act must add its steps** and leave 480 for the end of the game: 155 years are left after Act I. If steps are added before the lit tree, earlier years shift for everyone; say so in the options.
+- `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
+- Shown on the Log page only (`#yr`, and `small` in each entry's heading). Measured for the options, to the lit tree, always open / 10-minute / 3-minute looks: rings 3,333 / 452 / 191, lives 38 / 4 / 1, pulses 707,440 / 815,442 / 1,125,605.
 
 ## The pages
 - Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts, Ember. Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `ember`, `log`, `more`; each has a `v...` function and a `v-...` section.

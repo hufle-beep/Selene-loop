@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.14.0';
+const VERSION = 2, BUILD = '0.15.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -198,6 +198,11 @@ const studyGain = S => (1 + 0.1 * rings(S)) * Math.pow(1.4, S.mem.study) * graft
 const studyTakes = (S, id) => !!id && added(S, SB[id]) && !studyFull(S, id);        // can points go there now?
 const studySort = S => STUDIES.filter(x => studyTakes(S, x.id)).sort((a, b) => studyCost(S, a.id) - studyCost(S, b.id));   // those that can still rise, cheapest first
 const hullOk = S => S.wounds >= HULL;
+// The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
+// Act I has 17 steps: five sections, the hull, returns and the fire's ten. So the tree is lit in year 325, and 480 waits for the end of the game. The save has no entry for it.
+const YEAR_0 = 240, YEAR_STEP = 5, VOYAGE = 480;
+const yearSteps = S => S.sec + (hullOk(S) ? 1 : 0) + (retOpen(S) ? 1 : 0) + S.fire;
+const year = S => Math.min(VOYAGE, YEAR_0 + YEAR_STEP * yearSteps(S));
 
 /* ----- actions: each returns true when it did something ----- */
 // How many can be bought now, up to max, and what they cost
@@ -367,6 +372,13 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
 }
 function toSave(S){ const o = Object.assign({}, S); delete o.told; return JSON.stringify(o); }
 // Beats that are due now and not told yet; marks them told
+// The year of each entry in the Ship log, in the log's order. at on a story moment is the number of steps it is told at; a moment told later
+// (a return after the fire has begun) takes the year of the entry before it, so the years never run backwards. One told before its step, as a return
+// in a game from before 0.8.0, takes the year of the entry before it too: so no year lies past this one, and none moves once it is shown (cold review).
+function logYears(S){
+  let y = YEAR_0; const now = year(S);
+  return S.log.map(id => { const b = STORY.find(x => x.id === id), at = b ? YEAR_0 + YEAR_STEP * (b.at || 0) : 0; if (at > y && at <= now) y = at; return y; });
+}
 function tell(S){
   const out = [];
   STORY.forEach(b => { if (!S.told[b.id] && b.when(S)) { S.told[b.id] = 1; S.log.push(b.id); out.push(b); } });
