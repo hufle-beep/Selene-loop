@@ -322,7 +322,7 @@ const thornXp = l => THORN.xp * Math.pow(THORN.xpG, l);
 const huskOpen = S => watchOpen(S) && !hiveLoose(S);      // once the hive is gone the Thorns need no more strength
 const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost = (S, id) => huskAt(HB[id], S.fight.up[id]);
 const autoHuskOpen = S => S.sec > WATCH;                  // one section behind, like every switch; it comes with Tessaly, so the Eddy never takes it
-const arrived = S => S.best >= ORBIT && hiveLoose(S);     // neither can be lost again once Tessaly is reached, and 1e173 sap lies beyond it, so the save needs no entry for it
+const arrived = S => S.best >= ORBIT && hiveLoose(S);     // neither can be lost again once Tessaly is reached, and ORBIT lies beyond it, so the save needs no entry for it
 const hullOk = S => S.wounds >= HULL;
 // The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
 // Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The Eddy throws her back to 240; S.high keeps the most steps there ever were, for the years in the Ship log.
@@ -626,7 +626,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pts = num(l.pts); L.pulses = int(l.pulses, 0, 1e12); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
   L.pulses = Math.max(L.pulses, PULSE_SUM[L.pr]);   // rings closed under the amounts before 0.3.1 stay; pulses beyond them count towards the next ones
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
-  GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, 1000); });
+  GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, 1500); });   // 1e300 sap buys 1,465 Rootlets
   L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < rootPts(S)) { L.graft[id]++; L.order.push(id); } });
   growthsOpen(S);   // points placed in an older build count as well
   return S;

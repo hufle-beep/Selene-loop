@@ -129,7 +129,7 @@ function stars(w, h){ sky = document.createElement('canvas'); sky.width = w; sky
 let grown = null, last = 0;
 function ship(to, s, t){   // t: seconds. false until there is something to show. s.grow, 0-1, is how far her arms and blades have closed; she takes a while to get there, and standing still she is there at once
   if (!start() || !texture('ship')) return false; if (!B.v) mesh();
-  dress(s); if (todo.length && !todo[0][1]) return false;
+  s = {grow:0, eddy:0, ...s}; dress(s); if (todo.length && !todo[0][1]) return false;
   const q = size(to, Math.min(2, devicePixelRatio || 1)); if (!q) return false; const [w, h] = q;
   const dt = t - last; last = t; grown = grown === null || dt <= 0 ? s.grow : grown + Math.max(-dt * .4, Math.min(dt * .04, s.grow - grown));
   const e = s.eddy, big = 1 + .08 * grown, a = -.6 + t * .16 + e * .35 * Math.sin(t * .37), i = .30 + .05 * Math.sin(t * .23) + e * .16 * Math.sin(t * .29), l = .05 * Math.sin(t * .31) + e * .2 * Math.sin(t * .21), A = Math.cos(a), D = Math.sin(a), E = Math.cos(i), F = Math.sin(i), G = Math.cos(l), H = Math.sin(l);
