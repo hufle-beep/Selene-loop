@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.29.2';
+const VERSION = 2, BUILD = '0.29.3';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
@@ -374,9 +374,14 @@ function remember(S, id){
 }
 // The dearest memory that can be bought now; the first in the list when prices are equal
 const memNext = S => MEMORY.reduce((a, m) => memOpen(S, m.id) && S.mem[m.id] < m.max && memCost(S, m.id) <= S.echoes && (!a || memCost(S, m.id) > memCost(S, a.id)) ? m : a, null);
-// Spends echoes, dearest first, looking again after each level because prices rise. Returns the ids bought, in order.
-function spendEchoes(S){ const got = []; for (let m; (m = memNext(S)) && remember(S, m.id);) got.push(m.id); return got; }
-// Deadwood in the same way: the dearest that can be made now, looking again after each
+// Spends echoes in rounds (owner's pick, 2026-12-23): one level of each memory there are echoes for, from the dearest to the cheapest, and again until nothing can be bought.
+// A round goes by the prices at its start; a memory opened on the way joins the next one. Returns the ids bought, in order.
+function spendEchoes(S){
+  const got = [];
+  while (memNext(S)) MEMORY.filter(m => memOpen(S, m.id) && S.mem[m.id] < m.max).map(m => [m.id, memCost(S, m.id)]).sort((a, b) => b[1] - a[1]).forEach(([id]) => { if (remember(S, id)) got.push(id); });
+  return got;
+}
+// Deadwood: the dearest that can be made now, looking again after each
 function barkNext(S){   // this runs at every wound, so the quick questions come first
   let a = null, top = 0;
   for (const x of BARK) {
@@ -479,7 +484,8 @@ const graftAuto = (S, id) => graftOpen(S, id) && !(id === 'coal' && fireRests(S)
 const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || S.life.graft[x.id] < S.life.graft[a.id]) ? x : a, null);
 // When a root lies more than one level above the lowest (a new section brought one, or they were placed by hand), all points are shared out again,
 // so taking them back and placing them again by hand gains nothing.
-// Or they follow the last life (owner's pick, 2026-12-23): its points in the same order, each one that this life does not have yet. What it has no place for is shared evenly.
+// Or they follow the last life (owner's pick, 2026-12-23): its points in the same order, each one that this life does not have yet.
+// Points it has no place for wait for the player, and what the player places is part of what the next life follows (owner, 2026-12-24).
 // While the lit tree waits for the codes the switch leaves the Ember root out. Its places in the plan stay, so that it finds them again after the kindling (cold review of 0.22.0).
 function keepCoal(plan, order){
   const o = order.slice(); if (!o.includes('coal')) plan.forEach((id, i) => { if (id === 'coal') o.splice(i, 0, id); });
@@ -490,14 +496,28 @@ function planNext(S){
   for (const id of S.plan) { if (left[id] > 0) left[id]--; else if (graftAuto(S, id) && S.life.graft[id] < GB[id].max) return GB[id]; }
   return null;
 }
-function layRoots(S){   // choosing to follow, or switching Roots on while they follow, lays them out anew, as if it had been so from the start of this life
+// Choosing to follow lays the roots out anew, as if it had been so from the start of this life. Switched on while they follow (keep), what was placed past the last life's order stays as far as there are points.
+function layRoots(S, keep){
   if (!S.autoGraft) return; const n = resting(S) ? graftAll(S) : Infinity;   // while automatic buying rests, only the points already placed move
-  if (S.follow && S.plan.length) { clearGrafts(S); followPlan(S, n); } else if (n === Infinity) shareRoots(S);
+  if (!(S.follow && S.plan.length)) { if (n === Infinity) shareRoots(S); return; }
+  if (keep && n < Infinity) return;   // the pulse after the rest lays what the order still lacks
+  freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n);
+  if (keep) was.forEach(id => { if (++seen[id] > S.life.graft[id]) graft(S, id); });
 }
-function followRoots(S, on){ S.follow = on; layRoots(S); }
+function followRoots(S, on){ if (S.follow === on) return; S.follow = on; layRoots(S); }   // the choice that already stands moves nothing
+const planDone = {order:null, n:0, plan:null, open:0};   // the plan had nothing more to give for this state: points can wait for hours, and asking at every pulse made a week away take twice as long
+// The tree was lit in this life: the Ember root's points are free again, all others stay, and the plan keeps its places for the kindling
+function freeCoal(S){
+  if (!GRAFTS.some(x => S.life.graft[x.id] && !graftAuto(S, x.id))) return;
+  const was = S.life.order, count = l => l.filter(id => id === 'coal').length, more = count(was) - count(S.plan);
+  if (more > 0) S.plan = S.plan.concat(Array(more).fill('coal')).slice(0, 500);
+  clearGrafts(S); was.forEach(id => graftAuto(S, id) && graft(S, id));
+}
 function followPlan(S, n){
-  if (GRAFTS.some(x => S.life.graft[x.id] && !graftAuto(S, x.id))) clearGrafts(S);   // the tree was lit in this life: the Ember root's points go where they still do something
-  for (let x; n > 0 && graftPts(S) >= 1 && (x = graftNext(S)) && graft(S, (planNext(S) || x).id);) n--;
+  const L = S.life; let open = 0; for (let i = 0; i < GRAFTS.length; i++) if (graftAuto(S, GRAFTS[i].id)) open += 1 << i;
+  if (planDone.order === L.order && planDone.n === L.order.length && planDone.plan === S.plan && planDone.open === open) return;
+  freeCoal(S);
+  for (; n > 0 && graftPts(S) >= 1; n--) { const x = planNext(S); if (!x) { Object.assign(planDone, {order:L.order, n:L.order.length, plan:S.plan, open}); return; } graft(S, x.id); }
 }
 function shareRoots(S){
   if (S.follow && S.plan.length) return followPlan(S, Infinity);

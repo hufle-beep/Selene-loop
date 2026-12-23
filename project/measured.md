@@ -12,6 +12,7 @@ Older measurements that explain a number in the rules. Read them before changing
 
 ## Roots
 - Measured, average hours to the lit tree, first life placed by hand (sap and growths first), afterwards sharing / same order / same proportions: always open 11.31 / 11.81 / 12.49, 10-minute looks 25.97 / 26.62 / 27.75, 3-minute looks 27.03 / 28.10 / 29.23. Sharing evenly from the start: 9.14 / 18.51 / 22.81. Scripts: the project's shared folder, `roots-follow/`.
+- **Extra points past the last life's end (0.29.3):** hours with following, first life shared evenly, always open / 10-minute looks, all with echoes spent in rounds. To the lit tree: shared evenly as before 10.0 / 15.3, the order again 10.4 / 17.3, left waiting 11.0 / 18.0, left waiting and placed evenly by hand at each look (as built) 10.0 / 17.9. To orbit: 27.6 / 48.7, 26.4 / 52.1, 35.5 / 57.9 (up to 124 points unused), 24.5 / 49.0. The order again never brought in a root that opened later. Scripts: `roots-and-grafts/`.
 
 ## WARDEN's studies
 - Prices follow worth, measured before 0.4.0 with four free levels each on the way to 1e45 sap: hours saved always open and with looks were 3.35 / 3.37 for sap, 2.25 / 2.20 growths, 2.38 / 1.33 echoes, 1.16 / 0.29 deadwood. A second way of measuring (levels given the moment the Heartwood opens, always open) gave 3.12, 2.09, 1.99 and 1.79, so deadwood may be somewhat cheap. If a study's effect changes, measure again. Scripts: the project's shared folder, `studies/`.

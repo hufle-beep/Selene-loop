@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.29.3 (2026-12-23): Roots follow the last life alone, and echoes buy one of each
+Owner's asks: Like last life "should only use the last game, even if there are more points to spend", and grafted memory should be bought as "one of each affordable starting from most expensive to least expensive, then repeat until nothing can be bought anymore". First pick: "1. Repeat the last life's pattern"; once the cold review showed that it left out every root that opens later, the owner decided: "points accumulate, they do not get assigned, only player assigns them if one gets more after the previous life, then the next follows that".
+- **Roots, Like last life:** points the last life had no place for wait until the player places them, also those for a root it did not have. Before, they were shared evenly. The next life follows what stood at the return, with everything placed by hand; a shorter life leaves less to follow. The dot on the Roots tab shows that points wait.
+- **Grafted memory,** by the switch and by the Spend echoes button: rounds of one level of each memory there are echoes for, dearest first. Before, the dearest was bought again and again.
+- **Kindling to orbit, Roots shared evenly:** always open 9.2 h, from 11.7. Looks of 10 and of 3 minutes (averages of 7 start times): 23.5 and 26.2 h, from 26.8 and 26.2. The kindling comes at 10.2, 20.9 and 25.9 h, from 10.3, 21.5 and 25.9. A player who buys memory by hand, cheapest first, until the switch comes: kindling 3.2 h after the Crown, from 3.0. Four pinned bot tests changed with the pick.
+- **When the tree is lit in mid-life,** roots placed by hand stay where they are; only the Ember root's points come free.
+- **Like last life rests on the player now:** placed at each look, about as fast as before; never placed, up to 124 points lie unused (`measured.md`).
+- **Save:** unchanged.
+
 ## 0.29.2 (2026-12-23): Tessaly waits for three times through the Eddy
 Owner's pick: "A. Tessaly waits for 3 times through".
 - **The rule:** Tessaly needs its sap, as before, and three times through the Eddy. With sap enough and too few times Selene stays in the Contested Boughs and the fire goes on growing. The hint then shows at once, and the top bar counts the times. New lines by Fable on the Eddy page, in the help and in the bar.
@@ -109,13 +118,3 @@ Owner's ask: "for the roots, the automation now only allows to equally distribut
 - The page shows how the last life's points stood. Choosing lays the roots out anew at once.
 - Sharing evenly stays the start, and stays fastest in every way of playing that was measured.
 - **Save:** two new entries, `follow` and `plan`, about 600 characters; still version 2. No balance number changed, and no pinned bot time moved.
-
-## 0.20.0 (2026-12-23): stored time
-Owner's ask: "I want away time. up to 72 hours max stored, and the option for the game to be sped up to speeds 2, 5 and 10 until it runs out. with a switch on the header ... it should be a choice. Like in Cifi", "it shouldnt be totally lost until 72 banked away hours are reached", "choosing normal speed is an option too". Pick: "1. Ask on return, with buying switch".
-- **Coming back after 5 minutes or more, the game asks:** keep the time stored, or let Selene grow for it now, as before and up to seven days. Under More one answer can be fixed for every time: Ask, Store or Grow. Shorter absences count as playing, except with Store.
-- **The store holds 72 hours.** Only what goes past that is lost, and the question says how much.
-- **Speeds 1×, 2×, 5× and 10×** lie over Selene in the header while time is stored; once she is small, one button opens them. Only the extra part comes out of the store. More also has "Use it all now".
-- **Automatic buying** has a switch for that time, on at first. Off, no growth, root, deadwood or memory is bought by itself while time away or stored time is used.
-- **Closing the game while it catches up** no longer starts the catch-up over: it goes on where it was. Time that passes meanwhile counts too; before, it was lost.
-- A hidden page now rests, and the time counts as away when it shows again.
-- **Save:** five new entries, `bank`, `pace`, `buy`, `due` and `run`; still version 2. The save of a lit tree grows from 3,434 to about 3,490 characters. No balance number changed, and no pinned bot time moved.
