@@ -2,6 +2,19 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.19.0 (2026-12-23): a picture for each menu, and light that grows with every level
+Owner's ask: "something similar, though not analogous button and choice design for all sub menus, similar to the bark. also ... the completion level of each bark section and every other upgrade too could be indicated with some sort of gradually brightening biolumimescence". Picks: "A: own picture for each menu", and the four drifting rooms "Move them to the Log".
+- **Roots, WARDEN and Grafts have paintings of their own:** tubers under the stump, seven bowls round an eye of light, pods on a young tree. The Gardens use the five pods of their painting. Tap one to read it, then choose in the panel. The hexagons and the long lists are gone.
+- **Blue-green light shows the level** of every upgrade, the Bark's too: dark at 0, brighter with each level, brightest when full. The root or twig to it lights up as well. The numbers stay.
+- Without a last level the light is full at 100 bought of a growth in this life, 20 K-7s at a post, 20 levels of New bark or Nurse logs.
+- **An amber drop** sits on what can be bought now, and in WARDEN and the Gardens on where points or new K-7s go.
+- **Ember:** the five things that feed the fire are coals that glow with their level; a tap opens their page.
+- **Studies and posts take two taps:** look, then Study or Send here. "Cheapest first" is gone, as all studies are in view.
+- **The drifting rooms are in the Log,** each behind its section, with the Seedling Vaults and the Grafts.
+- Choices in view on opening a page at 390 x 866, before / after: Roots 0 of 8 / 8, WARDEN 0 of 7 / 7, Gardens 0 of 5 / 5, Grafts 0 of 7 / 7, the Bark 7 of 8 as before. At 360 x 740 with large text now 4, 5, 5, 4 and 5.
+- About 75 KB more to download. Speed and battery on a phone are not measured.
+- Looks only: no rule, balance number or save changed.
+
 ## 0.18.0 (2026-12-23): Selene in the header
 Owner's ask: "display the rotating image of Selene on the header, below the numbers on every screen. I want to see her visual state constantly". Pick: "Large, small while you scroll".
 - **She turns below the numbers on every page**, 215 px high at the top of a page. Scrolling down shrinks her to a strip of 104 px, and the page doesn't jump. Opening a page shows her large again.

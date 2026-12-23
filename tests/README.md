@@ -4,7 +4,7 @@
 
 | File | What it checks |
 |---|---|
-| `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording and the one voice of 0.14.0, the voyage's year, clean final numbers, stored time and its speeds, Roots that follow the last life, the kindling and the fire after it, the Eddy, the places of its core memories and its gifts, Whorls, what strengthens everything, how far Selene has grown, the watch, its husks and the arrival in orbit, the growing ring rise and the levels added in 0.26.0 |
+| `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording and the one voice of 0.14.0, the voyage's year, clean final numbers, stored time and its speeds, Roots that follow the last life, the kindling and the fire after it, the Eddy, the places of its core memories and its gifts, Tessaly's wait for three times through it, Whorls, what strengthens everything, how far Selene has grown, the watch, its husks and the arrival in orbit, the growing ring rise and the levels added in 0.26.0 |
 | `saves.test.js` | round trips, old-save fixtures, tampered and foreign files |
 | `pacing.test.js` | a bot that returns only on the slow-ring hint, and bot runs to the Ember Crown's door and on to its tenth step, the kindling and on to orbit through the Eddy (`tools/bot.js`: always open, looks of 10 and of 3 minutes, Roots by hand) with pinned times; these change only with a balance change the owner picked |
 | `project.test.js` | the offline list, one version everywhere, ids and storage keys, the app's id and key, no secrets or e-mail addresses, outside addresses and app permissions, the history rule, doc sizes |

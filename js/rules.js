@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.29.1';
+const VERSION = 2, BUILD = '0.29.2';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
@@ -170,6 +170,7 @@ const GROWN = 110;   // so many core memories placed, and Selene has grown back 
 CORE.forEach(x => { x.val = Array.from({length:CORE_MAX + 2}, (_, l) => x.add ? x.add * l : Math.pow(x.per, l)); });   // worked out once: pulses ask for them all the time
 const coreAt = (id, l) => CB[id].val[l];
 const TESSALY = 10;                                     // reaching it crosses the Eddy: nothing starts over after that
+const TIMES = 3;                                         // so many times through the Eddy before Tessaly opens, or a night away would carry her past the story and the gifts of the second and third (owner's pick, 2026-12-23)
 const KEEP_CODES = 1, KEEP_HULL = 2, KEEP_GROWTHS = 3, KEEP_LAST = 4;  // from this many times on, WARDEN's codes, the closed hull, the later growths and the one the Eddy brought stay as well
 
 // The watch (owner's pick for Act II, 2026-12-23): from the Contested Boughs on a line of security seedlings, the Thorns, fights the boarders by itself, once every second.
@@ -282,7 +283,8 @@ const winterOpen = S => S.sec >= WINTER && S.sec < TESSALY;
 const crossed = S => S.sec >= TESSALY;
 const winterGain = S => winterOpen(S) ? S.blaze * (S.blaze + 1) / 2 : 0;        // core memories one touch sets
 const winterFrom = S => Math.max(WIN_FROM, S.buds + WIN_MORE);                // the kindled step from which the hint shows: past the furthest she has gone, however often that was
-const winterDue = S => winterOpen(S) && S.blaze >= winterFrom(S);   // only a hint: nothing in the rules depends on it
+const heldBack = S => S.sec === TESSALY - 1 && S.winters < TIMES && (S.life.made >= SECTIONS[TESSALY].at || S.hist.some(h => h.sap >= SECTIONS[TESSALY].at));   // a life since the last time through has made enough sap for Tessaly, and only the Eddy is missing; a return changes nothing about that
+const winterDue = S => winterOpen(S) && S.blaze > 0 && (S.blaze >= winterFrom(S) || heldBack(S));   // only a hint: nothing in the rules depends on it
 const coreSeen = S => Math.max(S.coreSec, S.sec);            // a place opens with its section and stays open
 const coreOpen = (S, id) => coreSeen(S) >= CB[id].sec;
 const coreCost = (S, id) => S.core[id] + 1;
@@ -335,7 +337,7 @@ const thornXp = l => THORN.xp * Math.pow(THORN.xpG, l);
 const huskOpen = S => watchOpen(S) && !hiveLoose(S);      // once the hive is gone the Thorns need no more strength
 const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost = (S, id) => huskAt(HB[id], S.fight.up[id]);
 const autoHuskOpen = S => S.sec > WATCH;                  // one section behind, like every switch; it comes with Tessaly, so the Eddy never takes it
-const arrived = S => S.best >= ORBIT && hiveLoose(S);     // neither can be lost again once Tessaly is reached, and ORBIT lies beyond it, so the save needs no entry for it
+const arrived = S => crossed(S) && S.best >= ORBIT && hiveLoose(S);     // none can be lost again once Tessaly is reached, so the save needs no entry for it. Held before Tessaly, a life can make more than ORBIT
 const hullOk = S => S.wounds >= HULL;
 // The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
 // Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The Eddy throws her back to 240; S.high keeps the most steps there ever were, for the years in the Ship log.
@@ -553,7 +555,7 @@ function pulse(S, hold){
   if (S.sec >= 4 && crewAll(S) < TEND_MAX) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; crewFlow(S); } }
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S); }   // with many levels of the core one pulse can fill it more than once, as at the Bark
   const was = S.sec;
-  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled)) break; S.sec++; }
+  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && S.winters < TIMES)) break; S.sec++; }
   if (burning(S)) {
     S.burn += K * fireGain(S);
     while (burning(S) && S.burn >= fireReq(S)) { S.burn -= fireReq(S); if (fireLit(S)) S.blaze++; else S.fire++; }
