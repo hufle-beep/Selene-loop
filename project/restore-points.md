@@ -26,6 +26,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.16.0:** nothing is lost, only the look changes.
 
+**Going back past 0.18.0:** nothing is lost, only the look changes.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -47,7 +49,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.16.0 | the turning ship, drifting rooms, no blue circle | full `check.sh` |
+| 0.18.0 | Selene in the header on every page | full `check.sh` |
+| 0.16.0 (`93e9865`) | the turning ship, drifting rooms, no blue circle | full `check.sh` |
 | 0.15.0 (`e64110b`) | the voyage's year in the Ship log | full `check.sh` |
 | 0.14.0 (`653c479`) | the texts in one voice, mending then pruning on the Bark | full `check.sh` |
 | 0.13.0 (`30d0be7`) | painted heartwood: pictures, buttons, moving parts | full `check.sh` |

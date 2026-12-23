@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.18.0 (2026-12-23): Selene in the header
+Owner's ask: "display the rotating image of Selene on the header, below the numbers on every screen. I want to see her visual state constantly". Pick: "Large, small while you scroll".
+- **She turns below the numbers on every page**, 215 px high at the top of a page. Scrolling down shrinks her to a strip of 104 px, and the page doesn't jump. Opening a page shows her large again.
+- **Beside the numbers** on wide screens and on a phone held sideways, where she takes no height.
+- **The Log page** no longer has a picture of its own at the top.
+- Room for the page at 390 x 866: 429 px while she is large, 540 while small (644 before). At 360 x 700 with large text: 220 and 331.
+- **Her bubble fits whole** at every height and turn; in a low, wide picture it was cut off below.
+- **On phones up to 360 px wide** the upgrade panels put their text below the name and the button: the longest was 406 px high and no longer fitted between the bars, now it is 233.
+- "Moving trunk" off leaves a still picture that follows her state.
+- She is drawn all the time now, so more battery goes into her; speed and battery on a phone are not measured.
+- Looks only: no rule, balance number or save changed.
+
 ## 0.16.0 (2026-12-23): Selene from outside
 Owner's asks: "moving animations and short moving/rotating displays of the ship and it's interiors"; "take inspiration from Moya from Farscape and the White Stars from Babylon 5"; "the damage should show with a gradually repaired state"; "remove the filling blue circle around the trunk". Pick: C, the hybrid, with everything, and "a faint amber shimmering/rippling bubble around the ship".
 - **The ship heads the Ship log:** a seed pod with a leaf prow, root arms that close in a hoop round the Hearth Tree, and leaf fins. She turns slowly among the stars. Shape and paintings are our own.
@@ -11,7 +23,7 @@ Owner's asks: "moving animations and short moving/rotating displays of the ship 
 - **Two new rooms:** the Seedling Vaults with the first story, the stasis groves with "The sleepers".
 - **The blue circle round the trunk is gone.** The trunk is larger by a sixth in the top bar, and its amber heart swells with each pulse.
 - "Moving trunk" off stops all of it. Without WebGL the still pictures stay.
-- About 220 KB more to download. A picture of the ship takes 13 to 18 ms and a room 2 ms on a machine without a graphics chip; not measured on a phone.
+- About 220 KB more to download. A room takes 2 ms a picture on a machine without a graphics chip, the ship 35 to 40 ms at this size (corrected in 0.18.0: the 13 to 18 ms first given here were measured without the bubble); not measured on a phone.
 - Looks only: no rule, number or save changed, no bot time moved.
 
 ## 0.15.0 (2026-12-23): the voyage's year
