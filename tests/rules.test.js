@@ -149,6 +149,8 @@ test('story: told once each, in reach of play, and the lore wording holds', () =
 test('the sap ring text follows the memory level; names give way to powers at 1e36', () => {
   const step = (l, k) => { const S = G(S => S.mem.ring = l); return R.sapReq(S, k + 1) / R.sapReq(S, k); };
   for (const l of [0, 1, 5, 12]) for (const k of [0, 11, 25]) assert.ok(Math.abs(parseFloat(R.MEMORY.find(m => m.id === 'ring').eff(l).match(/\u00d7([\d.]+)/)[1]) - 8 * step(l, k) / step(0, k)) < 0.0051, `level ${l}, ring ${k}`);
+  assert.equal(R.MEMORY.find(m => m.id === 'ring').eff(12), 'Base step between sap rings \u00d75, \u00d78 without it'); assert.ok(Math.abs(R.sapReq(G(S => S.mem.ring = 12), 1) / 50 / 1.02 - 5) < 1e-9);   // later steps widen by themselves: only the base is the upgrade's
+  R.setNotation('sci'); assert.deepEqual([R.fx(1000), R.fx(4e20), R.fx(1.5e20)], ['1e3', '4e20', '1.50e20']); R.setNotation('names'); assert.deepEqual([R.fx(1000), R.fx(1050), R.fx(1000000), R.fx(20500)], ['1\u00a0K', '1.05\u00a0K', '1\u00a0M', '20.5\u00a0K']);
   assert.equal(R.fmt(1e35), '100\u00a0Dc'); assert.equal(R.fmt(1e36), '1.00e36');
 });
 test('a return is open at exactly the rings it needs; echoes and deadwood prices round down', () => {
@@ -372,7 +374,7 @@ test('every upgrade with a last level ends on a clean number, says so, and climb
   for (const x of all) {
     assert.equal(R.lvl(x.id, x.max), ENDS[x.id], x.id); assert.equal(R.lvl(x.id, 0), {ring:8, store:10, hands:30}[x.id] || 1, x.id);
     const up = ENDS[x.id] > R.lvl(x.id, 0); for (let l = 0; l < x.max; l++) assert.ok(up ? R.lvl(x.id, l + 1) > R.lvl(x.id, l) : R.lvl(x.id, l + 1) < R.lvl(x.id, l), x.id + ' ' + l);
-    if (x.eff) assert.ok(x.eff(x.max).replace(/\u00a0/g, ' ').includes(ENDS[x.id] < 1000 ? ENDS[x.id] + (x.id === 'hands' ? ' pulses' : '') : R.fmt(ENDS[x.id]).replace(/\u00a0/g, ' ')), x.eff(x.max)); else assert.equal(R.fx(R.lvl(x.id, x.max)), String(ENDS[x.id]));
+    if (x.eff) assert.ok(x.eff(x.max).replace(/\u00a0/g, ' ').includes(ENDS[x.id] < 1000 ? ENDS[x.id] + (x.id === 'hands' ? ' pulses' : '') : {sap:'400 Qi', store:'30 M', study:'1 K', resin:'700 K', flow:'10 B'}[x.id]), x.eff(x.max)); if (x.eff) assert.ok(!/\d\.\d/.test(x.eff(x.max)), x.eff(x.max)); else assert.equal(R.fx(R.lvl(x.id, x.max)), String(ENDS[x.id]));
   }
 });
 test('a full upgrade does in the game exactly what its last number says', () => {

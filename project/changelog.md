@@ -8,11 +8,13 @@ Owner's ask: "The upgrades final, maxed states should not give or have fraction 
 - Roots: Heartbeat 1.3 to 2, Echo 1.5 to 2, Sapwood 117.4 to 120, Deep 4.38 to 5, Mender's 6.73 to 7, Listening 9.65 to 10, Cradle 1.81 to 2, Ember 2.65 to 3.
 - Bark: Bark-knife kit 190 to 200, Practised hands 11 to 10 pulses, Taut sinews 1.56 to 2, Marrow lining 5.47 to 6, Sounding boards and Cradle beams 1.8 to 2, Kiln 3.14 to 4.
 - Studies: Growth forms 13.8 to 15, Root recall 57.7 to 60, The slow beat 1.48 to 2, Deadwood grain 109.95 to 110, Seedling care 1.63 to 2, Hearthfire 6.19 to 7.
-- Memory: Sweeter sap 351 to 400 Qi, Quicker Heartwood 1.81 to 2, Softer grain a step of 5 (was 5.55; its text now gives the step itself), Louder echoes 404 to 500, Pod reserve 29.9 to 30 M, Shared thought 837 to 1,000, Warm hands 8.92 to 9.
+- Memory: Sweeter sap 351 to 400 Qi, Quicker Heartwood 1.81 to 2, Softer grain a base step of 5 (was 5.55; its text now gives the base step), Louder echoes 404 to 500, Pod reserve 29.9 to 30 M, Shared thought 837 to 1,000, Warm hands 8.92 to 9.
 - **To keep the pace:** sections make pulses 1.25, 1.3, 1.35 and 1.4 times as fast (1.4 to 1.55 before), Boughs, Burls and Crowns 1.2 (1.4), and the fire's first step needs 700,000 heat (380,000).
 - **On the lit tree one pulse can finish two cuts:** it counts 11 times and a cut takes 10, so work would be lost otherwise.
-- Hours before and after, always open: the Bark 1.04 / 1.00, the Heartwood 2.13 / 2.17, the gardens 4.15 / 4.23, returns 5.31 / 5.27, the Ember Crown 6.88 / 6.73, the lit tree 9.59 / 9.14. The lit tree with 10-minute looks 18.5 / 18.5, with 3-minute looks 22.9 / 22.8. Without the slower steps it would be 5.98, 16.1 and 17.3.
-- **A running game before the gardens can pulse slower at first**, until its upgrades fill: the test save at the Bark goes from 0.67 to 1.26 s. From the Ember Crown on it stays at 0.1 s. A fire step in progress keeps its heat against the higher price.
+- Hours before and after, always open: the Bark 1.04 / 1.00, the Heartwood 2.13 / 2.17, the gardens 4.15 / 4.23, returns 5.31 / 5.27, the Ember Crown 6.88 / 6.73, the lit tree 9.59 / 9.14. The lit tree with 10-minute looks 18.5 / 18.5, with 3-minute looks 22.9 / 22.8. With 3-minute looks the gardens come at 13.9 h (13.2), and with every K-7 at the breaches the lit tree at 14.8 h (13.9). Without the slower steps the lit tree would be at 5.98, 16.1 and 17.3.
+- **A running game before the Ember Crown can pulse slower for some hours**, until its upgrades fill: the test save at the Bark goes from 0.67 to 1.26 s, one with the Heartwood from 0.34 to 0.54 s, one at the tenth K-7 from 0.16 to 0.18 s. From the Ember Crown on it stays at 0.1 s. A fire step in progress keeps its heat against the higher price.
+- Effects show no empty decimals: 1 K, 30 M.
+- **Cold review, fixed before the push:** the Softer grain text named a step that holds for the base only; whole numbers still showed decimals (1.00 K); notes that said too little about running games.
 - The save format is unchanged; levels are saved, never what they give.
 
 ## 0.16.0 (2026-12-23): Selene from outside

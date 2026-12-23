@@ -26,6 +26,7 @@
 - where a section is set to 1 when it is under 1 on loading, `<=`: it is then set to the 1 it already is;
 - in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;
 - in `logYears`, `>` against `>=` where an entry's year is compared with the one before: an equal year is set to what it already is;
+- in `lvlOf`, `>=` against `>` at the last level: the line after it then works out the same clean number;
 - `>` against `>=` where a number is cut to 1e300, or where a tenth is shown (0.004): the result is the same.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.

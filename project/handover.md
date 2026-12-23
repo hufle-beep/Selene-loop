@@ -46,8 +46,9 @@
 - `lvl(id, l)` gives what level l is worth, for every upgrade, kept once worked out. `end` is the last level, `from` the start (1 unless named), equal ratios between them, equal steps with `add` (Heartbeat, Echo). `per` is for those without a last level to show (New bark x2, Nurse logs x1.1) and for Sap flow (x10 a level, clean by itself). Ids must be unique across all four lists.
 - K-7 posts, Nurse logs and the K-7s' warmth have no final state and stay as they were.
 - Nearly all of the extra speed came from the four pulse upgrades, so `quick` of sections and growths went down and `FIRE_P` up. Measured with every end clean and nothing held back: the Crown 4.29 h, the lit tree 5.98 h, always open. Higher sap doors in place of that made waits of 3 h and more.
-- With all sections, growths and pulse upgrades full, only the Heartbeat root brings a pulse to 0.1 s; without it a pulse takes 0.12 s.
-- Best life 72 h in, K-7s to one post from the lit tree on, before / after: shared 1.5e120 / 2.1e124, sap lines 7.3e127 / 7.5e130, breaches 4.4e130 / 1.2e132.
+- With all sections, growths and pulse upgrades full, a pulse takes 0.1 s only with all four pulse upgrades; without any one of them it takes 0.12 s.
+- Best life 72 h in, K-7s to one post from the lit tree on, before / after: shared 1.5e120 / 2.1e124, sap lines 7.3e127 / 7.5e130, breaches 4.4e130 / 1.2e132. Hours to the lit tree with every K-7 at one post, before / after: sap lines 10.48 / 10.38, root beds 10.69 / 10.51, listening roots 10.74 / 10.23, breaches 13.91 / 14.77, WARDEN's desk 17.07 / 16.20; sharing stays fastest, 9.59 / 9.14.
+- `fx` shows what upgrades give, without empty decimals; `fmt` shows everything else.
 - Scripts: the project's shared folder, `clean-numbers/`.
 
 ## The pages
@@ -115,12 +116,12 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
 - **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). The level limits of the others stay as they are (owner). Their ring fills towards the next level.
 - `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. If a later build lets the fire climb past ten steps, look at the Kiln's part again.
-- Measured, always open / 10-minute / 3-minute looks from 8:00: first level at 10.6 / 14.0 / 18.5 h; after 72 h 10+9 / 10+10 / 10+9 levels, 25 / 6 / 25% of the deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), 9 h at most between two levels. Nothing before the lit tree changes.
+- Measured on 0.12.0, always open / 10-minute / 3-minute looks from 8:00: first level at 10.6 / 14.0 / 18.5 h; after 72 h 10+9 / 10+10 / 10+9 levels, 25 / 6 / 25% of the deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), 9 h at most between two levels. Nothing before the lit tree changes.
 - **Why x2.5** (owner's pick after the cold review): at x1.5, K-7s at the breaches brought deadwood, that bought Nurse logs, and those brought more K-7s. Best life 72 h in, new K-7s sent to one post from the lit tree on, shared / sap lines / breaches: 0.11.0 4e109 / 2e118 / 5e101, at x1.5 2e120 / 8e123 / 2e149, at x2.5 6e113 / 5e121 / 2e122, at x3 3e113 / 2e120 / 5e119 with 39 to 48% unused. Measure each post, never only sharing, when a deadwood upgrade changes. After the lit tree a post chosen by hand beats sharing, as it already did in 0.11.0. Scripts: the project's shared folder, `bark-look/`.
 - Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.
 
 ## Roots
-- One point for each ring this life (`graftPts`). `mul` levels multiply, `per` levels (Heartbeat, Echo) add. A return clears them.
+- One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `growthsOpen` (at each placing, and on loading): once 11, 26 or 40 points are placed in one life, Boughs, Burls or Crowns open for good (`mem.tier1` to `tier3`, as in older saves). Taking points back closes nothing.
 - `graftAuto` is what the switch may place: every open root, without the Ember root once the tree is lit.
 - The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. Without that, taking them back by hand at each opening was 0.3 h faster (cold review). The old order of the last seedling (`plan`) is gone; a save no longer carries it.
