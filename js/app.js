@@ -14,7 +14,7 @@ const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], ask:['on', 'off'], upd:['on', 'off'], sort:['on', 'off']};
 const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', ask:'on', upd:'on', sort:'off'};
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; }
-function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; }
+function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
 
 /* ----- saves ----- */
 let slot = Math.min(3, Math.max(1, +get(K.cur) || 1)), S, last = Date.now(), halted = false, busy = false, note = '';
@@ -100,13 +100,6 @@ const cache = new Map();
 function T(id, v){ v = String(v); const e = $(id); if (e && (cache.get(id) !== v || e.textContent !== v)) { e.textContent = v; cache.set(id, v); } }
 function X(id, f){ const e = $(id); if (e) { const v = `scaleX(${Math.max(0, Math.min(1, f)).toFixed(3)})`; if (e.style.transform !== v) e.style.transform = v; } }
 function build(id, k, html){ if (key[id] === k) return false; key[id] = k; const f = document.activeElement && $(id).contains(document.activeElement) && document.activeElement.id; $(id).innerHTML = html(); if (f && $(f)) $(f).focus(); return true; }
-const ART = {   // drawn for this game
-  rootlet:'M22 4v14M22 18c-2 8-9 9-11 20M22 18c1 9 0 14 0 22M22 18c3 8 9 10 11 18M16 27l-8 3M29 26l8 2',
-  runner:'M3 16c10-8 14 8 24 2 6-4 9-2 14 0M12 14c0 8-3 10-4 16M24 19c1 8 0 11 2 18M36 17c0 7 2 9 1 15M12 22l5 4M25 28l5 3',
-  taproot:'M12 6h20M13 6c1 16 5 22 9 34 4-12 8-18 9-34M17 18l-9 6M27 17l10 5M19 27l-7 6M25 27l7 6',
-  bough:'M4 38c12-4 16-12 20-32M17 24c8 0 13-3 18-9M23 11c4-3 9-3 13-6M12 32c10 2 16 1 24-3M35 15l5 1M36 29l4 3',
-  burl:'M8 40c2-6 0-10 0-14C8 14 14 7 22 7s14 7 14 17c0 5-2 9 1 16M22 14a9 9 0 1 0 9 9c0-5-5-6-8-4s-3 7 1 7M14 33c4 3 11 3 15 0',
-  crown:'M22 41V20M22 28l-8-7M22 25l8-7M10 23C3 22 4 13 10 13 9 5 19 2 23 7c5-5 14-1 13 6 6 1 6 10-1 11'};
 const buyBtn = (act, id, label) => `<button class="buy" id="${act}-${id}" data-act="${act}" data-id="${id}"><i id="${act}f-${id}"></i><b id="${act}l-${id}">${label}</b><span id="${act}c-${id}"></span></button>`;
 const togg = (act, on, label) => `<button class="tog" data-act="${act}" aria-pressed="${!!on}" aria-label="${esc(label)}"></button>`;
 const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-act="set" data-id="${k}" data-v="${v}" aria-pressed="${SET[k] === v}">${t}</button>`).join('')}</div>`;
@@ -123,7 +116,7 @@ function vGrow(){
   const vis = grown(), auto = autoOpen(S), self = vis.map(i => growsSelf(S, i));
   build('v-grow', [vis.join(), SET.amt, auto, self.join()].join('|'), () => `
     <div class="head"><h2>Growths</h2></div>${seg('amt', [['1', 'Grow 1'], ['10', 'Up to 10'], ['max', 'Max']])}
-    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${ART[g.id]}"/></svg><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
+    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><img src="art/${g.id}.webp" alt="" width="60" height="60"><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
     <small>${auto ? '' : 'Each growth keeps the ones before it growing by themselves. Once the Taproot Galleries are open, all of them do. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
@@ -154,7 +147,7 @@ function vRoots(){
   build('v-roots', [GRAFTS.map(x => +graftOpen(S, x.id)).join(''), selG, autoGraftOpen(S), S.autoGraft, L.order.length > 0, fireLit(S)].join('|'), () => {
     if (!graftOpen(S, selG)) selG = 'sapwood';
     const x = GB[selG], H = combH();
-    return `<div class="head"><h2>Roots</h2></div>
+    return `<div class="head pic p-roots"><h2>Roots</h2></div>
     <div class="con"><canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas>
       <div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
       <div class="prog"><p><span id="ks"></span><span class="num" id="rs"></span></p><div class="bar"><i id="rsf"></i></div><p><span id="kp"></span><span class="num" id="rp"></span></p><div class="bar c"><i id="rpf"></i></div></div>
@@ -176,7 +169,7 @@ function vRoots(){
 /* Grafts: the whole reset. A K-7's life ends, and what it learned is grafted into Selene. */
 function vGrafts(){
   const L = S.life, on = retOpen(S);
-  build('v-grafts', [on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem].join('|'), () => `<div class="head"><h2>Grafts</h2></div>
+  build('v-grafts', [on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem].join('|'), () => `<div class="head pic p-grafts"><h2>Grafts</h2></div>
     <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
       <p id="slow" hidden></p>
       <div><b id="nr"></b><small>rings this life</small></div><div class="cr"><b id="nk"></b><small>K-7s tended</small></div>
@@ -204,7 +197,7 @@ function vGrafts(){
 /* WARDEN's studies (CIFI's Research): one switch on, and the points go there. */
 const studyList = () => SET.sort === 'on' ? studySort(S).concat(STUDIES.filter(x => added(S, x) && studyFull(S, x.id))) : STUDIES.filter(x => added(S, x));
 function studyHtml(){
-  return `<div class="head"><h2>WARDEN\u2019s studies</h2><div class="stat"><div class="c"><b id="sp"></b><small>points waiting</small></div></div></div>
+  return `<div class="head pic p-mind"><h2>WARDEN\u2019s studies</h2><div class="stat"><div class="c"><b id="sp"></b><small>points waiting</small></div></div></div>
     <div class="panel"><div class="prog"><p><span>Every ${STUDY_P} pulses</span><span class="num" id="sy"></span></p><div class="bar c"><i id="sf"></i></div></div>
       <div class="tr"><p>Cheapest first<small>Lists the studies by what the next level costs</small></p>${togg('flip" id="sort" data-id="sort', SET.sort === 'on', 'List the cheapest study first')}</div>
       <div class="tr"><p>Move on by itself<small>After each level, points go to the cheapest study</small></p>${togg('move" id="move', S.move, 'Move on to the cheapest study after each level')}</div></div>
@@ -230,7 +223,7 @@ function vMind(){
 }
 /* The Canopy Gardens (CIFI's crew): one post chosen, and every new seedling goes there. */
 function vGardens(){
-  build('v-gardens', [S.post, S.share, retOpen(S), S.sec].join('|'), () => `<div class="head"><h2>The Canopy Gardens</h2><div class="stat"><div class="c"><b id="ca"></b><small>K-7s</small></div></div></div>
+  build('v-gardens', [S.post, S.share, retOpen(S), S.sec].join('|'), () => `<div class="head pic p-gardens"><h2>The Canopy Gardens</h2><div class="stat"><div class="c"><b id="ca"></b><small>K-7s</small></div></div></div>
     <div class="panel"><div class="prog"><p><span id="cw"></span><span class="num" id="cr"></span></p><div class="bar g"><i id="cf"></i></div></div>
       <div class="tr"><p>Share out evenly<small>Each new K-7 goes where the fewest are</small></p>${togg('evenly" id="evenly', S.share, 'Share new K-7s out evenly')}</div></div>
     <small id="cn"></small>${S.sec >= 5 ? '<small id="cx"></small>' : ''}
@@ -241,14 +234,14 @@ function vGardens(){
   POSTS.filter(x => postOpen(S, x.id)).forEach(x => T('ce-' + x.id, `${S.crew[x.id]} here. ${x.what} \u00d7${fx(crewV(S, x.id))}, each one \u00d7${x.per}`));
 }
 /* The Ember Crown: the Hearth Tree, one branch for each step of its fire. It burns by itself; the page shows how far it is and what feeds it. */
-const HEARTH = 'M100 146V60M100 118C84 108 66 108 48 100M100 110C116 100 136 101 154 92M100 92C84 82 62 80 42 66M100 84C118 74 140 74 160 58M100 70C90 56 76 48 60 36M100 66C110 50 126 44 142 30M100 60C97 44 90 32 86 16M100 60C104 44 112 30 116 14M72 80C60 68 46 56 28 44M129 73C144 62 158 48 174 36M100 146l-16 5M100 146l16 5';
-const TIPS = [[48, 100], [154, 92], [42, 66], [160, 58], [28, 44], [174, 36], [60, 36], [142, 30], [86, 16], [116, 14]];   // lit from the lowest up
+const TIPS = [[24, 45], [78, 50], [11, 48], [86, 35], [19, 31], [72, 34], [36, 37], [66, 24], [30, 23], [50, 27]];   // where each branch burns on the picture, in percent; lit from the lowest up
 const feeds = () => [['Ember root', 'Roots', graftV(S, 'coal')], ['Kiln', 'Bark', Math.pow(1.1, S.bark.kiln)], ['Hearthfire', 'WARDEN', studyV(S, 'hearth')], ['Tended K-7s', 'Gardens', fireK7(S)]]
   .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'Grafts', Math.pow(1.2, S.mem.warm)]] : []);
 function vEmber(){
   const n = S.fire, lit = fireLit(S), f = feeds();
-  build('v-ember', [n, f.length].join('|'), () => `<div class="head"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>steps of the fire</small></div></div></div>
-    <div class="panel"><svg class="hearth" viewBox="0 0 200 154" role="img" aria-label="The Hearth Tree, ${n} of ${FIRE_MAX} branches burning"><path d="${HEARTH}"/><circle class="on" cx="100" cy="132" r="5"/>${TIPS.map(([x, y], i) => `<circle${i < n ? ' class="on"' : ''} cx="${x}" cy="${y}" r="6"/>`).join('')}</svg>
+  build('v-ember', [n, f.length].join('|'), () => `<div class="head pic p-ember"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>steps of the fire</small></div></div>
+      <div class="hearth" role="img" aria-label="The Hearth Tree, ${n} of ${FIRE_MAX} branches burning"><i class="on coal" style="left:50.8%;top:91%;--n:0"></i>${TIPS.slice(0, n).map(([x, y], i) => `<i class="on" style="left:${x}%;top:${y}%;--n:${i + 1}"></i>`).join('')}</div></div>
+    <div class="panel">
       <p id="fk"></p>${lit ? '' : '<div class="prog"><p><span id="fn"></span><span class="num" id="fr"></span></p><div class="bar"><i id="ff"></i></div><p><span id="fg"></span><span class="num" id="ft"></span></p></div>'}</div>
     <small>${lit ? 'The whole tree is lit. What comes after it is not part of this build yet.' : 'The fire grows on every pulse, by itself. Each step makes every pulse count once more: for sap, growths, rings, wounds, studies, K-7s and the fire itself. A return leaves it burning.'}</small>
     ${lit ? '' : `<h2>What feeds it</h2><table>${f.map((x, i) => `<tr><td>${x[0]}<br><small>${x[1]}</small></td><td class="num" id="fv-${i}"></td></tr>`).join('')}</table>`}`);
@@ -329,6 +322,7 @@ function vMore(){
 }
 
 /* ----- the trunk: a cross-section with one line for each ring this life ----- */
+const SLICE = new Image(); SLICE.src = 'art/slice.webp';
 function trunk(cv, now){
   if (!cv || !cv.clientWidth) return;
   const w = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1), big = w > 150;
@@ -336,9 +330,8 @@ function trunk(cv, now){
   const c = cv.getContext('2d'), L = S.life, R = w / 2, r = R * (big ? .9 : .8), n = L.sr + L.pr; c.setTransform(dpr, 0, 0, dpr, R * dpr, R * dpr); c.clearRect(-R, -R, w, w);
   const wob = a => 1 + .022 * Math.sin(a * 3 + 1) + .016 * Math.sin(a * 7 + 2) + .01 * Math.sin(a * 13);
   const loop = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, d = q * wob(a); c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); };
-  loop(r); c.fillStyle = '#4b3417'; c.fill(); c.lineWidth = big ? 9 : 4; c.strokeStyle = '#2b1d0e'; c.stroke();
-  loop(r * .97); c.fillStyle = '#5c411d'; c.fill();
-  c.lineWidth = 1; c.strokeStyle = '#7a582a55'; for (let i = 0; i < (big ? 44 : 18); i++) { const a = i * 2.399, s = .16 + (i * .37 % .5); c.beginPath(); c.moveTo(Math.cos(a) * r * s, Math.sin(a) * r * s); c.lineTo(Math.cos(a) * r * .93, Math.sin(a) * r * .93); c.stroke(); }
+  if (SLICE.naturalWidth) { const q = r * 1.06; c.drawImage(SLICE, -q, -q, q * 2, q * 2); c.globalAlpha = .5; loop(r * .97); c.fillStyle = '#1f1208'; c.fill(); c.globalAlpha = 1; }
+  else { loop(r); c.fillStyle = '#4b3417'; c.fill(); }   // the picture is not here yet
   const f = Math.min(1, (S.acc + (busy ? 0 : now - last)) / pulseMs(S)), beat = SET.motion === 'on' && !still.matches && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
   let s = 0, p = 0;
   for (let i = 0; i < n; i++) {

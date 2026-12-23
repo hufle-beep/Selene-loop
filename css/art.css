@@ -1,0 +1,56 @@
+/* Painted wood: the pictures in art/ laid over the plain look of style.css. Loaded after it. */
+:root{--frame:url(../art/button.webp) 48 60 fill/15px 19px stretch;--wood:url(../art/wood.webp)}
+header,nav,.row,.panel,.gr,.con,.pick,dialog{background-image:var(--wood);background-size:512px 160px}
+.row,.panel,.gr,.con,.pick{box-shadow:inset 0 1px #6b4a2a88,inset 0 -1px #0b0704,0 2px 6px #0006}
+.con{background-image:radial-gradient(circle at 50% 30%,#4a331a99,#241b1000 70%),var(--wood)}
+header{box-shadow:0 2px 10px #0009}nav{box-shadow:0 -2px 10px #0009}
+/* page pictures: the head lies on them */
+.pic{position:relative;isolation:isolate;margin:-14px -16px 0;padding:14px 16px;height:200px;align-items:flex-start!important;align-content:flex-start;justify-content:space-between;overflow:hidden;text-shadow:0 1px 3px #000,0 0 10px #000}
+.pic small{color:var(--fg)}
+.pic::before,.pic::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#1a140ce0,#1a140c70 30%,#1a140c00 48%,#1a140c00 68%,#1a140c),var(--p) 50% 45%/cover}
+.pic::after{z-index:-1;background:radial-gradient(circle at var(--g),var(--gc),#0000 var(--gr,26%));mix-blend-mode:screen;opacity:.5}
+.p-roots{--p:url(../art/roots.webp);--g:80% 52%;--gc:#f0a03c66;--gr:34%}
+.p-mind{--p:url(../art/mind.webp);--g:50% 46%;--gc:#8fe6ee99}
+.p-gardens{--p:url(../art/gardens.webp);--g:50% 8%;--gc:#ffc97a88;--gr:44%}.p-gardens::before{background-position:50% 0,50% 40%}
+.p-grafts{--p:url(../art/grafts.webp);--g:50% 62%;--gc:#f0a03c88;--gr:24%}.p-grafts::before{background-position:50% 0,50% 8%}
+.p-ember{--p:url(../art/ember.webp);--g:50.8% 88%;--gc:#ff9d3caa;--gr:20%;height:auto;aspect-ratio:780/540}.p-ember::before{background:linear-gradient(#1a140ce0,#1a140c60 18%,#1a140c00 30%,#1a140c00 88%,#1a140c),var(--p) 50%/100% 100%}
+.hearth{position:absolute;inset:0;z-index:-1;width:auto;margin:0;max-width:none}
+.hearth i{position:absolute;width:5.6%;aspect-ratio:78/170;translate:-50% -88%;background:url(../art/flame.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 7px #ff9d3c);transform-origin:50% 90%}
+.hearth .on{fill:none;stroke:none}.hearth .coal{width:2.6%}
+/* buttons: a carved frame of twined root. Dim when out of reach, lit from within when it can be pressed */
+.buy,.btn,.gr .buy{border-color:transparent;background:none;isolation:isolate;border-radius:14px}
+.buy::before,.btn::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid transparent;border-image:var(--frame);filter:brightness(.8) saturate(.8)}
+.btn{position:relative;flex:none}
+.buy i{inset:4px 5px;border-radius:9px;background:linear-gradient(#ffc56a38,#f0a03c40 40%,#c8742038)}
+.buy.ok,.gr .buy.ok,.btn.pri{background:none;border-color:transparent;color:#fff3d6;text-shadow:0 1px 2px #000,0 0 5px #000a}
+.buy.ok span,.gr .buy.ok .gc span{color:#ffe2ae}.buy.ok b,.gr .buy.ok .gc b{color:#ffc56a}
+.buy.ok::before,.btn.pri::before{filter:brightness(1.35) saturate(1.2)}
+.buy.ok::after,.btn.pri::after{content:"";position:absolute;inset:4px 5px;z-index:-1;border-radius:10px;background:radial-gradient(ellipse at 50% 110%,#f0a03c70,#f0a03c1c 60%,#0000);box-shadow:inset 0 0 9px #f0a03c66}
+.buy.max{border-style:solid}.buy.max::before{filter:brightness(.55) saturate(.6)}.buy.max b{color:var(--dim)}
+#ret:disabled{background:none;border-color:transparent}.btn.warn{border-color:transparent}.btn:disabled{opacity:1;color:var(--dim)}.btn:disabled::before{filter:brightness(.55) saturate(.6)}
+.seg{border:0;border-radius:12px;background:#120b06;box-shadow:inset 0 2px 5px #000,0 0 0 1px #6b4a2a;padding:3px;gap:3px}.seg button{border-left:0;border-radius:9px}
+.seg button[aria-pressed=true]{background:linear-gradient(#ffd08acc,#f0a03ccc 45%,#b9651dcc),url(../art/button.webp) 50%/170%;color:#1a0f05;box-shadow:0 1px 3px #000}
+/* small buttons: a thinner frame and room for two lines inside it */
+.row .buy,.pick .buy{min-width:118px;min-height:60px;padding:9px 17px;--frame:url(../art/button.webp) 48 60 fill/11px 14px stretch}.btn{padding:8px 20px;min-height:48px;--frame:url(../art/button.webp) 48 60 fill/11px 14px stretch}
+/* growths */
+.gr .buy{grid-template-columns:56px 1fr auto}.gr .buy img{width:64px;height:64px;margin:-4px;display:block;position:relative;mix-blend-mode:lighten;filter:brightness(1.3);-webkit-mask:radial-gradient(farthest-side,#000 88%,#0000);mask:radial-gradient(farthest-side,#000 88%,#0000)}
+/* switches: a bead in a groove, a pearl when on */
+.tog::before{background:#120b06;border-color:#6b4a2a;box-shadow:inset 0 2px 5px #000}.tog::after{top:9px;left:1px;width:26px;height:26px;background:url(../art/bead.webp) 50%/cover;box-shadow:0 1px 3px #000}
+.tog[aria-pressed=true]::before{background:linear-gradient(#17464e,#2f8c99);border-color:#63c6d4}.tog[aria-pressed=true]::after{background:url(../art/pearl.webp) 50%/cover;box-shadow:0 0 9px #8fe6ee}
+/* bars: sap in a groove */
+.bar{height:9px;border-radius:5px;background:#120b06;box-shadow:inset 0 1px 3px #000,0 1px #6b4a2a66}
+.bar i{overflow:hidden;position:relative;background:linear-gradient(#ffd591,#f0a03c 38%,#b9651d)}.bar.c i{background:linear-gradient(#c9f4f8,#63c6d4 38%,#2f7f8c)}.bar.g i{background:linear-gradient(#d3f2cf,#8fd092 38%,#4a7f4f)}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 42%,#fff7 50%,#fff0 58%);translate:-60% 0}
+/* hexagons */
+.hx::after{background:linear-gradient(var(--t,#0006) 0 0),url(../art/hex.webp) 50%/112% 112%}.hx b,.hx span{text-shadow:0 1px 2px #000,0 0 4px #000}.hx span{color:#ecd9ae}
+.hx.g{--t:#3f6b3a8c}.hx.y{--t:#8a6d158c}.hx.r{--t:#5c1f1480}.hx.full{--t:#c77a1f80}.hx.lock{--t:#0d0805b0}
+@media(min-width:900px){.pic{margin:0;border-radius:10px;height:230px}.p-ember{height:auto}}
+/* moving parts: only what is seen moves, and all of it stops with "Moving trunk" off */
+@media(prefers-reduced-motion:no-preference){
+html[data-motion=on] .pic::after{animation:breathe 5s ease-in-out infinite}
+html[data-motion=on] .hearth i{animation:flicker 1.7s ease-in-out infinite;animation-delay:calc(var(--n)*-.37s)}
+html[data-motion=on] .bar i::after{animation:sap 6s linear infinite}
+.tog::after{transition:transform .25s ease-out}}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-1.5deg)}30%{transform:scale(.94,1.06) rotate(1.5deg)}60%{transform:scale(1.04,.95) rotate(-.5deg)}80%{transform:scale(.97,1.03) rotate(1deg)}}
+@keyframes sap{0%{translate:-60% 0}60%,100%{translate:60% 0}}

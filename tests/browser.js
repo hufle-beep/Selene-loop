@@ -2,7 +2,7 @@
 const path = require('path'), fs = require('fs'), {execSync} = require('child_process');
 let pw; try { pw = require('playwright'); } catch (e) { pw = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
 // Served over http like the real page: a file:// page can lose its storage on a reload in Chrome.
-const ROOT = path.join(__dirname, '..'), TYPE = {html:'text/html', js:'text/javascript', css:'text/css', svg:'image/svg+xml', png:'image/png', woff2:'font/woff2', webmanifest:'application/manifest+json'};
+const ROOT = path.join(__dirname, '..'), TYPE = {html:'text/html', js:'text/javascript', css:'text/css', svg:'image/svg+xml', png:'image/png', woff2:'font/woff2', webp:'image/webp', webmanifest:'application/manifest+json'};
 const server = require('http').createServer((q, a) => { const f = path.join(ROOT, path.normalize(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, d) => { a.writeHead(e ? 404 : 200, {'content-type':TYPE[f.split('.').pop()] || 'text/plain'}); a.end(e ? '' : d); }); });
 let url = ''; const out = process.argv[2];
 const fix = n => fs.readFileSync(path.join(__dirname, 'fixtures', n + '.json'), 'utf8');

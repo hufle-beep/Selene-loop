@@ -3,10 +3,13 @@
 const VERSION = 'selene-loop-0.11.0';
 const FILES = [
   'index.html', 'manifest.webmanifest',
-  'css/style.css',
+  'css/style.css', 'css/art.css',
   'css/fonts/selene-display-500.woff2', 'css/fonts/selene-display-600.woff2',
   'css/fonts/selene-text-400.woff2', 'css/fonts/selene-text-500.woff2', 'css/fonts/selene-text-600.woff2',
   'css/fonts/selene-mono-400.woff2', 'css/fonts/selene-mono-500.woff2',
+  'art/bead.webp', 'art/bough.webp', 'art/burl.webp', 'art/button.webp', 'art/crown.webp', 'art/ember.webp',
+  'art/flame.webp', 'art/gardens.webp', 'art/grafts.webp', 'art/hex.webp', 'art/mind.webp', 'art/pearl.webp',
+  'art/rootlet.webp', 'art/roots.webp', 'art/runner.webp', 'art/slice.webp', 'art/taproot.webp', 'art/wood.webp',
   'js/rules.js', 'js/story.js', 'js/app.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
