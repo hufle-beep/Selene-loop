@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-22 (0.11.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-23 (0.13.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -21,6 +21,8 @@ Last updated: 2026-12-22 (0.11.0). The order is Claude's proposal; the owner can
 - 0.9.0 the Ember Crown: a fire in ten steps that makes every pulse count more often, with its five upgrades.
 - 0.10.0 growths buy the ones before them, and all of them once the Galleries are open.
 - 0.11.0 a smoother start: Roots after 9 minutes at the latest; automatic Roots skip the Ember root on the lit tree.
+- 0.12.0 the Bark as a living trunk, with New bark and Nurse logs for spare deadwood.
+- 0.13.0 painted heartwood: pictures, buttons and moving parts in one style.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -30,10 +32,8 @@ Last updated: 2026-12-22 (0.11.0). The order is Claude's proposal; the owner can
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.11.0.
-
-- **A use for deadwood once the Bark is full** (owner, 2026-12-23). The level limits stay as they are.
-- **A new look for the Bark page** (owner, 2026-12-23), themed, and smoother, more ornate art for the game: organic, biomechanical, magical wood.
+- **Play feedback** on 0.13.0.
+- **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
 - **The end of Act I**, the kindling: what happens once the Hearth Tree's ten steps are lit. The game waits there now.

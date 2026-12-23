@@ -57,7 +57,7 @@ const dur = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m
 
 const atMin = () => pulseMs(S) === PULSE_MIN ? '. Pulses are at their shortest already' : '';   // pulse upgrades do nothing more then
 const atLit = () => fireLit(S) ? '. The tree is lit already' : '';   // and nothing makes the fire grow then
-const LAST = {pulse:atMin, beat:atMin, sinew:atMin, tempo:atMin, warm:atLit, coal:atLit, kiln:atLit, hearth:atLit}, spent = id => LAST[id] ? LAST[id]() : '';
+const LAST = {pulse:atMin, beat:atMin, sinew:atMin, tempo:atMin, warm:atLit, coal:atLit, kiln:atLit, hearth:atLit, log:() => crewAll(S) >= TEND_MAX ? '. All the K-7s are up' : ''}, spent = id => LAST[id] ? LAST[id]() : '';
 const levels = S => STUDIES.reduce((a, x) => a + S.study[x.id], 0);
 function catchUp(ms){
   const total = Math.min(ms, AWAY_MAX), g = S, b = {sap:S.sapAll, r:rings(S), w:S.wounds, d:S.deadAll, l:levels(S), c:crewAll(S), f:S.fire};
@@ -205,15 +205,27 @@ function studyHtml(){
       <div class="prog wide"><p><span>${S.desk !== x.id ? 'Resting' : studyFull(S, x.id) ? 'Points wait here' : 'Studying'}</span><span class="num" id="sc-${x.id}"></span></p><div class="bar c"><i id="sb-${x.id}"></i></div></div></div>`).join('')}`;
 }
 const sectionsHtml = () => `<h2>Selene</h2>${SECTIONS.map((x, i) => i > S.sec ? '' : `<div class="row plain"><div><h3>${x.name}</h3><small>${x.sub}</small></div><small>Open</small></div>`).join('')}`;
+/* The Bark as a living trunk: a bowl in the wood for each upgrade, round the wound being mended. The buttons lie on the bowls in css/art/trunk.webp, whose
+   centres are KNOT in 390 x 500 units, so another picture has to keep them (tests/browser.js looks). Tap one, then make it in the panel. */
+const KNOT = {resin:[65, 64], knife:[197.5, 62.5], hands:[324.5, 63.5], sinew:[64.5, 187], ledger:[327.5, 186.5], cradle:[64.5, 315], marrow:[327.5, 313], newbark:[64, 435.5], kiln:[196, 435], log:[322.5, 434.5]};
+let selB = 'resin'; const lev = (x, l) => x.last ? `level ${l}` : `level ${l} of ${x.max}`;   // the last two have no limit to show; their ring fills towards the next level
 function vBark(){
-  const list = BARK.filter(x => barkOpen(S, x.id));
-  build('v-bark', [list.map(x => x.id).join(), S.done, autoBarkOpen(S), S.autoBark].join('|'), () => `<div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
-      <div class="panel"><div class="prog"><p><span id="wn"></span><span class="num" id="wy"></span></p><div class="bar g"><i id="wf"></i></div>${S.done ? '' : `<p><span>Hull mended</span><span class="num" id="hu"></span></p><div class="bar"><i id="huf"></i></div>`}</div>
-      ${autoBarkOpen(S) ? `<div class="tr"><p>Spend by itself<small>Dearest first, until nothing more can be made</small></p>${togg('autobark" id="autobark', S.autoBark, 'Spend deadwood automatically')}</div>` : ''}</div>
-      ${list.map(x => `<div class="row plain"><div><h3>${x.name}</h3><small>${x.txt}</small><br><small class="num" id="be-${x.id}"></small></div>${buyBtn('bark', x.id, 'Make')}</div>`).join('')}`);
-    const wpN = woundPulses(S.bark.hands);
-    T('dw', fmt(S.dead)); T('wn', `Mending wound ${S.wounds + 1}`); T('wy', `+${fmt(woundYield(S))} deadwood`); X('wf', S.wp / wpN); T('hu', `${Math.min(HULL, S.wounds)} of ${HULL} wounds`); X('huf', S.wounds / HULL);
-    list.forEach(x => { const l = S.bark[x.id], mx = l >= x.max, c = barkCost(S, x.id); T('be-' + x.id, `Level ${l} of ${x.max}. ${x.eff(l)}${spent(x.id)}`); btnState('bark', x.id, !mx && S.dead >= c, mx, S.dead / c, mx ? 'Done' : 'Make', mx ? '' : `${fmt(c)} deadwood`); });
+  const list = BARK.filter(x => barkOpen(S, x.id)); if (!list.some(x => x.id === selB)) selB = 'resin';
+  const b = BB[selB];
+  build('v-bark', [list.map(x => x.id).join(), selB, S.done, autoBarkOpen(S), S.autoBark, SET.motion].join('|'), () => `<div class="trunk${SET.motion === 'on' ? ' mv' : ''}">
+      ${list.map(x => `<button class="kn" id="knot-${x.id}" data-act="knot" data-id="${x.id}" aria-pressed="${x.id === selB}" style="left:${(KNOT[x.id][0] / 3.9).toFixed(2)}%;top:${(KNOT[x.id][1] / 5).toFixed(2)}%"><b>${x.name}</b><span id="knots-${x.id}"></span></button>`).join('')}<p class="wound" aria-hidden="true"><small>wound</small><b id="wk"></b></p></div>
+    <div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
+    ${panel('bark', b.id, b.name, b.txt, 'Make')}
+    <div class="panel"><div class="prog"><p><span id="wn"></span><span class="num" id="wy"></span></p><div class="bar g"><i id="wf"></i></div>${S.done ? '' : `<p><span>Hull mended</span><span class="num" id="hu"></span></p><div class="bar"><i id="huf"></i></div>`}</div>
+      ${autoBarkOpen(S) ? `<div class="tr"><p>Spend by itself<small>Dearest first, until nothing more can be made</small></p>${togg('autobark" id="autobark', S.autoBark, 'Spend deadwood automatically')}</div>` : ''}</div>`);
+  T('dw', fmt(S.dead)); T('wk', fmt(S.wounds + 1)); T('wn', `Mending wound ${S.wounds + 1}`); T('wy', `+${fmt(woundYield(S))} deadwood`); X('wf', S.wp / woundPulses(S.bark.hands)); T('hu', `${Math.min(HULL, S.wounds)} of ${HULL} wounds`); X('huf', S.wounds / HULL);
+  list.forEach(x => {
+    const e = $('knot-' + x.id), l = S.bark[x.id], mx = barkDone(S, x.id), ok = !mx && S.dead >= barkCost(S, x.id), c = 'kn' + (mx ? ' full' : ok ? ' ok' : ''), f = (x.last ? (mx ? 1 : Math.min(1, S.dead / barkCost(S, x.id))) : l / x.max).toFixed(2), say = `${x.name}, ${lev(x, l)}, ${mx ? 'complete' : ok ? 'affordable' : 'too expensive'}`;
+    if (e.className !== c) e.className = c; if (e.style.getPropertyValue('--l') !== f) e.style.setProperty('--l', f); if (e.getAttribute('aria-label') !== say) e.setAttribute('aria-label', say); T('knots-' + x.id, x.last ? String(l) : `${l}/${x.max}`);
+  });
+  const l = S.bark[b.id], mx = barkDone(S, b.id), c = barkCost(S, b.id), v = lev(b, l);
+  T('bark-now', `${v[0].toUpperCase() + v.slice(1)}. ${b.eff(l)}${spent(b.id)}`); T('bark-next', mx ? '' : 'Next: ' + b.eff(l + 1));
+  btnState('bark', b.id, !mx && S.dead >= c, mx, S.dead / c, mx ? 'Done' : 'Make', mx ? '' : `${fmt(c)} deadwood`);
 }
 function vMind(){
   build('v-mind', [studyOpen(S), S.desk, S.move, SET.sort, studyList().map(x => x.id + +studyFull(S, x.id)).join()].join('|'), studyHtml);
@@ -271,6 +283,7 @@ const FAQ = [
   ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
   ['How do Roots work?', () => `Each ring gives one point to place. ${S.sec >= 2 ? 'Most levels multiply' : 'Levels of sap and growths multiply'} what came before; the Heartbeat root${retOpen(S) ? ' and the Echo root add' : ' adds'} the same amount each time. Placing enough points opens new growths, for good. You can take the points back at any time and place them again${autoGraftOpen(S) ? '; if they were placing themselves, that stops until you switch it on again' : ''}.`, () => S.sec >= 1],
   ['What does the Shattered Bark do?', `Your seedlings mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. The first ${HULL} wounds close the hull; there is always more bark to tend after that.`, () => S.sec >= 2],
+  ['What is deadwood for once the Bark is full?', 'New bark and Nurse logs. They show up on the trunk when everything else there is done, and they have no last level: each one costs two and a half times the one before. Nurse logs stop when the last K-7 is up.', () => S.sec >= 5 && barkFull(S)],
   ['How do WARDEN\u2019s studies work?', `Every ${STUDY_P} pulses WARDEN gathers points, more with more rings. Under WARDEN, switch on the study they go to. It keeps them until you choose another. Points wait while no study can take them. Levels stay for good.`, () => studyOpen(S)],
   ['What do the tended K-7s do?', () => `They grow up one after another, each after more pulses than the last, and none is ever lost. Under Gardens, choose the post new ones go to, or share them out evenly. Each makes the work at its post stronger and stays there. Without a choice they wait.${S.sec >= 5 ? ' Every one of them also warms the Hearth Tree\u2019s fire, wherever it works.' : ''}`, () => S.sec >= 4],
   ['How does the Ember Crown work?', `The Hearth Tree\u2019s fire grows on every pulse, by itself, and there is nothing to press. After each of its ${FIRE_MAX} steps every pulse counts once more, so after all of them a pulse does the work of ${FIRE_MAX + 1}. Where a page asks for a number of pulses, each one counts that often too. The Ember page lists what makes the fire grow faster and which page each comes from.`, () => S.sec >= 5],
@@ -302,7 +315,7 @@ function vMore(){
   const info = [1, 2, 3].map(i => { const s = i === slot ? S : fromSave(parse(get(K.slot(i)) || 'null')); return s ? `Seedling ${s.returns + 1}, ${SECTIONS[s.sec].name}` : get(K.slot(i)) ? 'Damaged save' : 'Empty'; });
   const row = (k, t, x) => `<div class="tr"><p>${t}<small>${x}</small></p>${togg('flip" data-id="' + k, SET[k] === 'on', t)}</div>`;
   const fld = (k, t, x, o) => `<div class="fld"><p>${t}<small>${x}</small></p>${seg(k, o)}</div>`;
-  build('v-more', JSON.stringify(SET) + info.join() + storeOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S), () => `
+  build('v-more', JSON.stringify(SET) + info.join() + storeOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + barkFull(S), () => `
     <h2>Options</h2><div class="panel">
     ${fld('story', 'Story moments', 'Pop-up: the important ones stop you for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
     ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and lets you change your mind.') : ''}
@@ -355,7 +368,7 @@ const tabOpen = {grow:() => true, roots:() => S.sec >= 1, grafts:() => retOpen(S
 function dots(){
   const L = S.life;
   const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), roots:graftPts(S) > 0 && !!graftNext(S), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)),
-    bark:S.sec >= 2 && BARK.some(x => barkOpen(S, x.id) && S.bark[x.id] < x.max && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0, log:!!fresh.log};
+    bark:S.sec >= 2 && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0, log:!!fresh.log};
   document.querySelectorAll('[data-tab]').forEach(b => { b.hidden = !tabOpen[b.dataset.tab](); });
   document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('new', !!on[b.dataset.tab] && b.dataset.tab !== tab));
 }
@@ -383,7 +396,7 @@ function returnNow(){ const was = {...S.mem}, e = doReturn(S); if (!e) return; c
 const LATER = 'This switch comes back with a later section';   // an older game had it earlier
 const ACT = {
   grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), spend:() => { const was = {...S.mem}; spendEchoes(S); const got = learned(was); if (got) toast('Remembered: ' + got); }, bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => { if (clearGrafts(S) && S.autoGraft) { S.autoGraft = false; toast(autoGraftOpen(S) ? 'Roots no longer place themselves' : 'Roots no longer place themselves. ' + LATER); } },
-  node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } },
+  node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } }, knot(id){ if (BB[id]) { selB = id; show('bark'); } },
   desk:id => { const m = S.move; choose(S, id); if (m && !S.move) toast('Studies rest until you choose one'); }, move:() => { S.move = !S.move; if (S.move) studyFlow(S); },
   autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) shareRoots(S); else if (!autoGraftOpen(S)) toast(LATER); },
   post:id => sendTo(S, id), evenly:() => shareOut(S),

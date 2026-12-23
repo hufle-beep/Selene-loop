@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.11.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.13.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -13,7 +13,8 @@
 | `js/rules.js` | rules and balance tables, saves; no screen access, no randomness |
 | `js/story.js` | the story moments |
 | `js/app.js` | screen, input, saving, the app's update check |
-| `css/`, `icons/` | look, fonts (with their licences), icon |
+| `css/`, `icons/` | look, fonts (with their licences), pictures (`css/art/`), icon |
+| `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them |
 | `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
 | `android/` | the app: a WebView around the same files |
 | `.github/workflows/` | builds the app, tags restore points |
@@ -33,6 +34,12 @@
 - Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown, then each step of its fire. The Roots page says how many points the next growth needs, without naming it.
 - A growth is one whole-card button; a line below says when it grows by itself. Its description is in the help.
 - At 360 px five tabs are 72 px wide each, six with the gardens 60 px, seven with the Ember Crown 51 px. Tab names shrink a little there with large text (`4.2vw`). From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side.
+
+## The painted look (0.13.0)
+- `css/art.css` lies over `style.css`; without it the game shows its plain look. Pictures: `css/art/`, recipes and rules learnt: `tools/art/README.md`.
+- `.pic` on a page's head puts the picture behind it (`p-roots` and so on; `--p` picture, `--g` place of the glow). `.buy` and `.btn` get their frame from `::before`, so the button's size stays its own; `.ok` lights it.
+- The Hearth Tree is the picture `ember.webp` with a flame per step at `TIPS` (percent of the picture). A new tree picture needs new `TIPS`.
+- Movement runs only with `data-motion=on` on the page, set from the "Moving trunk" option.
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
@@ -69,6 +76,15 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - Scripts: the project's shared folder, `returns-last/`; the measurements behind older builds are in `changelog.md` and git history.
 
 **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule.
+
+## The Bark
+- **The page is a living trunk** (owner's picks, 2026-12-23): `css/art/trunk.webp`, 936 x 1200, painted on the owner's computer, with ten dark bowls round a wound. The buttons lie on the bowls by `KNOT` in `app.js` (centres in 390 x 500 units), so a new picture keeps those places and keeps the bowls dark; the browser test measures it. A bowl whose upgrade is not there yet stays empty. Every bowl is taken now: the next section's upgrade needs a picture with one more.
+- Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
+- **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). The level limits of the others stay as they are (owner). Their ring fills towards the next level.
+- `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. If a later build lets the fire climb past ten steps, look at the Kiln's part again.
+- Measured, always open / 10-minute / 3-minute looks from 8:00: first level at 10.6 / 14.0 / 18.5 h; after 72 h 10+9 / 10+10 / 10+9 levels, 25 / 6 / 25% of the deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), 9 h at most between two levels. Nothing before the lit tree changes.
+- **Why x2.5** (owner's pick after the cold review): at x1.5, K-7s at the breaches brought deadwood, that bought Nurse logs, and those brought more K-7s. Best life 72 h in, new K-7s sent to one post from the lit tree on, shared / sap lines / breaches: 0.11.0 4e109 / 2e118 / 5e101, at x1.5 2e120 / 8e123 / 2e149, at x2.5 6e113 / 5e121 / 2e122, at x3 3e113 / 2e120 / 5e119 with 39 to 48% unused. Measure each post, never only sharing, when a deadwood upgrade changes. After the lit tree a post chosen by hand beats sharing, as it already did in 0.11.0. Scripts: the project's shared folder, `bark-look/`.
+- Prices are worked out once (`cost`), because spending by itself asks at every wound. `powers` keeps the powers of studies, roots and growths in the same way; the values are exactly those of `Math.pow`.
 
 ## Roots
 - One point for each ring this life (`graftPts`). `mul` levels multiply, `per` levels (Heartbeat, Echo) add. A return clears them.

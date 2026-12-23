@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first.
 
+## 0.4.1 (2026-12-22): a slower first pulse, woken by the first return
+Owner's ask: "The initial pulse should be 5 seconds, not 2, but recalculate the bonuses that reduce the pulse speed, so the overall game takes the same time as now". Picks: A, then A again once the build showed that the Spend echoes button bought the first design's big jump too late.
+- A pulse takes 5 seconds in the first life, was 2. The first return wakes the Heartwood: every later life beats 2.2 times as fast.
+- The Heartbeat graft gives 10% a level, was 4%. Quicker heartwood stays at 12%.
+- The return dialog, the line under the return button, the help and the story after the first return say so.
+- Bots, hours before and after, to the Heartwood's door / to 1e45 sap: always open 2.19 / 4.56 to 2.33 / 4.17; middle of 25 habits 2.78 / 5.07 to 2.79 / 5.03; 10-minute looks 5.8 / 12.9 to 6.1 / 15.6; 3-minute looks 7.9 / 17.8 to 6.8 / 17.3. With the Spend echoes button: 2.59 / 4.82 to 2.80 / 4.96, looks 6.5 / 14.7 to 6.5 / 13.9 and 8.3 / 22.6 to 6.8 / 21.8. Pinned times changed with this pick.
+- The start is slower: the second Rootlet after 40 seconds (was 16), a return opens after 1.9 minutes (was 0.8). Someone who never returns needs 79.8 h to the door (was 40.4), 3.46 h with the hint. One early return and then none leads to about 25 h if it came within 15 minutes, was 6 minutes. Two of 25 return habits with the Spend echoes button stall the same way, at 28 h; following the hint ends it.
+- The shortest pulse stays 0.2 seconds. With ten Heartbeat grafts, Quicker heartwood reaches it at level 16, was 18.
+- Save format unchanged. A running game with a return behind it beats 12% slower than before without Heartbeat grafts, and faster with three or more. A game still in its first life beats at 5 seconds from now on.
+
+Older entries, from 0.4.0 down: `changelog-2.md`.
+
 ## 0.4.0 (2026-12-22): WARDEN's studies, and a new order for automatic growths
 Owner's asks: CIFI's research with points per pulse, one toggle that stays, a gate, points cleared by a return, a new graft and memory, prices weighted by what a study is worth, a sorting toggle; "A go"; "the growth autobuy should also follow the most expensive affordable logic".
 - **The gate:** the root memory "Remember WARDEN" (500 echoes, needs Burls), shown once the Heartwood is open.

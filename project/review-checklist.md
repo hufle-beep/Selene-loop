@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.12.0 (cold review): a new use for something one post brings makes a loop that sharing out hides, so measure every post; a panel that opens half behind the bottom bar, which a check for sideways overflow lets pass.
 - 0.11.0 (cold review): a longer line in the fixed top bar that wraps on phones, which the layout check lets pass; a help sentence missing from the key that rebuilds its page.
 - 0.10.0 (cold review): averages over start times that hide a jump at the evening's edge; players who do almost nothing at the start, whom no bot plays.
 - 0.9.0 (cold review): automation that goes on paying for something that has stopped working; a story text that names a switch some players don't have yet; a new factor shown in one place and tested only there.
