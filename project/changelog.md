@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.19.0 (2026-12-23): a picture for each menu, and light that grows with every level
+Owner's ask: "something similar, though not analogous button and choice design for all sub menus, similar to the bark. also ... the completion level of each bark section and every other upgrade too could be indicated with some sort of gradually brightening biolumimescence". Picks: "A: own picture for each menu", and the four drifting rooms "Move them to the Log".
+- **Roots, WARDEN and Grafts have paintings of their own:** tubers under the stump, seven bowls round an eye of light, pods on a young tree. The Gardens use the five pods of their painting. Tap one to read it, then choose in the panel. The hexagons and the long lists are gone.
+- **Blue-green light shows the level** of every upgrade, the Bark's too: dark at 0, brighter with each level, brightest when full. The root or twig to it lights up as well. The numbers stay.
+- Without a last level the light is full at 100 bought of a growth in this life, 20 K-7s at a post, 20 levels of New bark or Nurse logs.
+- **An amber drop** sits on what can be bought now, and in WARDEN and the Gardens on where points or new K-7s go.
+- **Ember:** the five things that feed the fire are coals that glow with their level; a tap opens their page.
+- **Studies and posts take two taps:** look, then Study or Send here. "Cheapest first" is gone, as all studies are in view.
+- **The drifting rooms are in the Log,** each behind its section, with the Seedling Vaults and the Grafts.
+- Choices in view on opening a page at 390 x 866, before / after: Roots 0 of 8 / 8, WARDEN 0 of 7 / 7, Gardens 0 of 5 / 5, Grafts 0 of 7 / 7, the Bark 7 of 8 as before. At 360 x 740 with large text now 4, 5, 5, 4 and 5.
+- About 75 KB more to download. Speed and battery on a phone are not measured.
+- Looks only: no rule, balance number or save changed.
+
 ## 0.18.0 (2026-12-23): Selene in the header
 Owner's ask: "display the rotating image of Selene on the header, below the numbers on every screen. I want to see her visual state constantly". Pick: "Large, small while you scroll".
 - **She turns below the numbers on every page**, 215 px high at the top of a page. Scrolling down shrinks her to a strip of 104 px, and the page doesn't jump. Opening a page shows her large again.
@@ -107,14 +120,3 @@ Owner's ask: "each generator (growth type) unlocked not only increases, but auto
 - Running games: open Galleries stay open, growths that were switched off buy themselves now. Of the ten save fixtures from before the Crown's door, 0.8.0 and older, nine reach the Crown as soon as before or sooner; `v1-galleries` takes 4.92 h instead of 4.86.
 - Save format stays 2 and no entry is new or gone. `auto` stays in the save, always on, for older builds. Fallback branch: `fallback/2026-12-22-before-growth-chain`.
 
-## 0.9.0 (2026-12-22): the Ember Crown
-Owner's asks: "go ember crown"; each new section adds one upgrade to every menu before it. Pick A, "the fire grows with every pulse".
-- **The Ember Crown** opens at its door (1e75 sap, unchanged) and has its own page, Ember. The Hearth Tree's fire grows on every pulse, with nothing to press. It has ten steps: the first needs 380,000 heat, each next one 1.8 times as much.
-- **Each step makes every pulse count once more**, up to 11 times: growths, sap, pulse rings, wounds, studies, K-7s and the fire itself.
-- **Five upgrades that feed it:** Ember root (x1.05, 20 levels), Kiln in the Bark (x1.1, from 100 M deadwood, 12), Hearthfire under WARDEN (x1.2, from 200,000 points, 10), every tended K-7 wherever it works (x1.05), Warm hands in the Grafts (x1.2, from 10 B echoes, 12).
-- After the tenth step the tree is lit and the game waits there; the kindling is a later step. Three new story moments, and the Crown's own text is rewritten.
-- Bots, Spend echoes button, hours from the Crown's door to the tenth step: always open 2.71 (first step 0.35), 10-minute looks 3.6, 3-minute looks 4.2 (averages of 7 start times). All K-7s placed by hand from the door on: breaches 2.42, sap lines 2.92, root beds 2.93.
-- **Nothing before the Crown changed:** all ten older save fixtures reach its door in the same time as in 0.8.0, to the hundredth of an hour, with the same pulse length on loading.
-- Games that stood at the door in 0.8.0 are told that it is open. They light the tree in 2.72 h, or in 1.91 and 1.35 h after waiting there for 3 and 8 h.
-- Working out a week away takes about 14 s in the test, was 19 s on the same machine: a pulse works out what all growths share only once.
-- Save format stays 2: new entries `fire`, `burn`, `life.graft` points in `coal`, `bark.kiln`, `study.hearth`, `mem.warm`, 67 more characters on every save. Saves without them load with the fire cold. Fallback branch: `fallback/2026-12-22-before-ember-crown`.

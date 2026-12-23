@@ -30,6 +30,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.18.0:** nothing is lost, only the look changes.
 
+**Going back past 0.19.0:** nothing is lost, only the look changes.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -48,11 +50,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-text-rewrite` | 0.13.0 (`30d0be7`), before the story was rewritten |
 | `fallback/2026-12-23-before-ship` | 0.15.0 (`e64110b`), before the turning ship and the drifting rooms |
 | `fallback/2026-12-23-before-clean-numbers` | 0.16.0 (`93e9865`), before the clean final numbers |
+| `fallback/2026-12-23-before-menu-pictures` | 0.18.0 (`45d9a28`), before the painted menus and the light |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.18.0 | Selene in the header on every page | full `check.sh` |
+| 0.19.0 | a picture for each menu, light that grows with every level | full `check.sh` |
+| 0.18.0 (`45d9a28`) | Selene in the header on every page | full `check.sh` |
 | 0.17.0 (`3062742`) | clean final numbers at the same pace | full `check.sh` |
 | 0.16.0 (`93e9865`) | the turning ship, drifting rooms, no blue circle | full `check.sh` |
 | 0.15.0 (`e64110b`) | the voyage's year in the Ship log | full `check.sh` |

@@ -11,8 +11,8 @@ const drop = k => { try { localStorage.removeItem(k); } catch (e) { storeOk = fa
 const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
 /* ----- settings (this device, all slots) ----- */
-const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], ask:['on', 'off'], upd:['on', 'off'], sort:['on', 'off']};
-const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', ask:'on', upd:'on', sort:'off'};
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], ask:['on', 'off'], upd:['on', 'off']};
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', ask:'on', upd:'on'};
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; }
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
 
@@ -116,68 +116,78 @@ function vGrow(){
   const vis = grown(), auto = autoOpen(S), self = vis.map(i => growsSelf(S, i));
   build('v-grow', [vis.join(), SET.amt, auto, self.join()].join('|'), () => `
     <div class="head"><h2>Growths</h2></div>${seg('amt', [['1', 'Grow 1'], ['10', 'Up to 10'], ['max', 'Max']])}
-    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><img src="css/art/${g.id}.webp" alt="" width="60" height="60"><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
+    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><span class="gi"><img src="css/art/${g.id}.webp" alt="" width="60" height="60"></span><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
     <small>${auto ? '' : 'Each growth keeps the ones before it growing by themselves. Once the Taproot Galleries are open, all of them do. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
     T('gn-' + i, fmt(S.life.n[i])); T('gm-' + i, S.life.n[i] ? `${fmt(pulseN(S) * makes(S, i))} ${GROWTHS[i].makes} a pulse` : `Makes ${GROWTHS[i].makes}`);
-    btnState('grow', i, p.k > 0, false, S.life.sap / c, p.k > 1 ? `Grow ${p.k}` : 'Grow', `${fmt(p.k ? p.cost : c)} sap`);
+    setG($('grow-' + i), S.life.b[i] / GLOW_GROW); btnState('grow', i, p.k > 0, false, S.life.sap / c, p.k > 1 ? `Grow ${p.k}` : 'Grow', `${fmt(p.k ? p.cost : c)} sap`);
   });
 }
-/* Roots as a honeycomb (CIFI's ship installs), grafted memory as a tree of hexagons (its mod tree). Tap one, then level it up in the panel. */
-const TREE = {sap:[180, 47], store:[45, 151], pulse:[135, 151], study:[225, 151], gain:[315, 151], ring:[135, 255], warm:[315, 47]}, treeH = () => Math.max(...MEMORY.filter(x => memOpen(S, x.id)).map(x => TREE[x.id][1])) + 48;
-const COMB = {sapwood:[138, 52], deep:[222, 52], beat:[96, 130], mend:[264, 130], listen:[138, 208], tend:[222, 208], echo:[180, 286], coal:[264, 286]}, combH = () => Math.max(...GRAFTS.filter(x => graftOpen(S, x.id)).map(x => COMB[x.id][1])) + 52;
-let selM = 'sap', selG = 'sapwood';
-const at = (q, h) => `left:${(q[0] / 3.6).toFixed(2)}%;top:${(q[1] / h * 100).toFixed(2)}%`;
-const shade = (open, full, have, cost) => !open ? 'lock' : full ? 'full' : have >= cost * 3 ? 'g' : have >= cost ? 'y' : 'r';   // cheap, affordable, too expensive
-const SHADE = {lock:'locked', full:'complete', g:'cheap', y:'affordable', r:'too expensive'};
-const hexBtn = (act, id, name, pos, on) => `<button class="hx" id="${act}-${id}" data-act="${act}" data-id="${id}" aria-pressed="${on}" style="${pos}"><b>${name}</b><span id="${act}s-${id}"></span></button>`;
-function hexSet(act, id, name, c, txt){ const e = $(`${act}-${id}`); if (!e) return; if (e.className !== 'hx ' + c) { e.className = 'hx ' + c; } const l = `${name}, ${txt}, ${SHADE[c]}`; if (e.getAttribute('aria-label') !== l) e.setAttribute('aria-label', l); T(`${act}s-${id}`, txt); }
-const panel = (act, id, h, txt, btn) => `<div class="pick" id="${act}-panel"><div><h3>${h}</h3><small>${txt}</small><span class="num" id="${act}-now"></span><span class="num nx" id="${act}-next"></span></div>${buyBtn(act, id, btn)}</div>`;
-function treeHtml(){
-  const line = m => { const a = TREE[m.req[0]], b = TREE[m.id], y = a[1] + 52; return `<path d="M${a[0]} ${a[1]}V${y}H${b[0]}V${b[1]}" stroke="${memOpen(S, m.id) ? '#f0a03c' : '#4a3920'}"/>`; };
-  if (!memOpen(S, selM)) selM = 'sap';
-  const TREE_H = treeH(), m = MB[selM], seen = MEMORY.filter(x => memOpen(S, x.id)), kids = seen.filter(x => x.req).slice();
-  return `<div class="hexes" style="aspect-ratio:360/${TREE_H}"><svg viewBox="0 0 360 ${TREE_H}" fill="none" stroke-width="4" aria-hidden="true">${kids.map(line).join('')}</svg>${seen.map(x => hexBtn('node', x.id, x.name, at(TREE[x.id], TREE_H), x.id === selM)).join('')}
-    <div class="cc"><span style="--c:#8fd092">cheap</span><span style="--c:#f2d54b">affordable</span><span style="--c:#b85c45">too expensive</span></div></div>
-    ${panel('mem', m.id, m.name, m.txt, 'Graft')}`;
+/* The menus as pictures: a bowl for each upgrade in a painting of its own, as on the Bark. Tap one, then buy it in the panel.
+   SPOT: centre and half the width and height of each bowl in css/art/menu-*.webp, in units of a picture 390 wide, h its height; another picture has to keep them
+   (tests/browser.js looks). VEIN: the painted roots that lead to each bowl, for the light that runs in them. */
+const SPOT = {
+  roots:{h:412, p:{beat:[57, 149, 30, 37], sapwood:[150, 177, 31, 37], deep:[240.5, 177, 31, 37], mend:[333, 149, 30, 37], listen:[59, 282, 31, 37], echo:[151, 322, 31, 37], coal:[240.5, 322, 31, 37], tend:[333, 282, 30, 37]}},
+  mind:{h:397, p:{flow:[197, 54, 35, 35], form:[309, 103, 35, 35], recall:[337, 230, 34, 34], tempo:[261, 329, 35, 35], grain:[130, 329, 35, 35], nurse:[55, 230, 34, 34], hearth:[85, 103, 35, 35]}},
+  grafts:{h:412, p:{sap:[196, 315, 29, 40], store:[61, 275, 29, 40], gain:[327, 275, 29, 40], study:[61, 126, 29, 40], warm:[326, 126, 29, 40], pulse:[196, 192, 29, 40], ring:[196, 67, 29, 40]}},
+  gardens:{h:272, p:{sapline:[56.5, 124, 33, 37], beds:[124, 131, 33, 37], hush:[194, 143, 33, 37], breach:[264, 131, 33, 37], desk:[331, 124, 33, 37]}},
+};
+const spiral = ([x, y]) => { const a = Math.atan2(y - 197, x - 201); return [[106, 0], [99, .28], [90, .61], [73, .98], [49, 1.34]].map(([r, t]) => [201 + r * Math.cos(a - t), 197 + r * Math.sin(a - t)]); };   // WARDEN's arms wind out from the pearl
+const VEIN = {
+  roots:{beat:[[171, 78], [141, 99], [108, 90], [78, 83], [63, 93], [58, 105]], mend:[[222, 84], [252, 99], [282, 90], [312, 83], [329, 93], [333, 105]], sapwood:[[189, 90], [174, 108], [157, 114], [151, 133]], deep:[[207, 90], [222, 108], [235, 117], [240, 133]],
+    listen:[[174, 78], [144, 102], [114, 123], [107, 162], [102, 195], [72, 213], [61, 236]], tend:[[222, 78], [252, 102], [279, 129], [287, 171], [294, 195], [321, 216], [330, 236]], echo:[[196, 66], [192, 120], [191, 168], [197, 204], [191, 231], [162, 252], [151, 276]], coal:[[198, 66], [200, 110], [194, 160], [198, 210], [210, 240], [234, 258], [240, 276]]},
+  mind:Object.fromEntries(Object.entries(SPOT.mind.p).map(([k, q]) => [k, spiral(q)])),
+  grafts:{sap:[[196, 408], [194, 385], [196, 360]], pulse:[[194, 235], [192, 256], [194, 273]], ring:[[196, 150], [195, 130], [196, 110]], store:[[180, 267], [157, 243], [126, 222], [90, 219], [66, 230]], gain:[[207, 267], [231, 243], [264, 225], [300, 222], [324, 230]], study:[[174, 255], [126, 219], [108, 201], [78, 189], [62, 172]], warm:[[222, 252], [258, 222], [279, 192], [318, 180], [327, 170]]},
+};
+const curve = P => 'M' + P[0].map(v => v.toFixed(1)).join(' ') + P.slice(1).map((c, i) => { const b = P[i], a = P[i - 1] || b, d = P[i + 2] || c, q = (u, v, w, s) => (v + s * (w - u) / 6).toFixed(1); return `C${q(a[0], b[0], c[0], 1)} ${q(a[1], b[1], c[1], 1)} ${q(b[0], c[0], d[0], -1)} ${q(b[1], c[1], d[1], -1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; }).join('');
+/* The glow says how far an upgrade is: dark at 0, brightest when full. An amber drop marks what can be bought now, or where points and new K-7s go. */
+const GLOW_GROW = 100, GLOW_POST = 20, GLOW_LAST = 20;   // what has no last level shines fully at this many: growths bought this life, K-7s at a post, New bark and Nurse logs
+const glow = f => (f > 0 ? .1 + .9 * Math.pow(Math.min(1, f), 1.25) : 0).toFixed(2);
+const setG = (e, f) => { const v = glow(f); if (e && e.style.getPropertyValue('--g') !== v) e.style.setProperty('--g', v); };
+const spots = (page, act, list, sel, mid = '') => { const m = SPOT[page], h = m.h; return `<div class="stage s-${page}" style="aspect-ratio:390/${h}">${VEIN[page] ? `<svg viewBox="0 0 390 ${h}" aria-hidden="true">${list.map(x => { const d = curve(VEIN[page][x.id]); return `<g id="${act}v-${x.id}"><path d="${d}"/><path d="${d}"/><path d="${d}"/></g>`; }).join('')}</svg>` : ''}${mid}
+    ${list.map(x => { const [a, b, rx, ry] = m.p[x.id]; return `<button class="sp" id="${act}-${x.id}" data-act="${act}" data-id="${x.id}" aria-pressed="${x.id === sel}" style="left:${(a / 3.9).toFixed(2)}%;top:${(b / h * 100).toFixed(2)}%;width:${(rx / 1.95).toFixed(2)}%;aspect-ratio:${rx}/${ry}"><i></i><b>${x.name.replace(/ root$/, '').replace(/^The (?!slow)(.)/, (_, c) => c.toUpperCase())}</b><span id="${act}s-${x.id}"></span></button>`; }).join('')}</div>`; };
+function spotSet(act, x, f, txt, full, can, say){
+  const e = $(`${act}-${x.id}`), c = 'sp' + (full ? ' full' : '') + (can ? ' can' : ''), l = `${x.name}, ${txt}, ${say}`;
+  if (e.className !== c) e.className = c; if (e.getAttribute('aria-label') !== l) e.setAttribute('aria-label', l); setG(e, f); setG($(`${act}v-${x.id}`), f); T(`${act}s-${x.id}`, txt);
 }
+const BUY = (full, can) => full ? 'complete' : can ? 'affordable' : 'too expensive';
+let selM = 'sap', selG = 'sapwood', selW = 'flow', selP = 'sapline';
+const panel = (act, id, h, txt, btn) => `<div class="pick" id="${act}-panel"><div><h3>${h}</h3><small>${txt}</small><span class="num" id="${act}-now"></span><span class="num nx" id="${act}-next"></span></div>${buyBtn(act, id, btn)}</div>`;
 function vRoots(){
   const L = S.life;
   build('v-roots', [GRAFTS.map(x => +graftOpen(S, x.id)).join(''), selG, autoGraftOpen(S), S.autoGraft, L.order.length > 0, fireLit(S)].join('|'), () => {
     if (!graftOpen(S, selG)) selG = 'sapwood';
-    const x = GB[selG], H = combH();
-    return `<div class="head pic p-roots"><h2>Roots</h2></div>
-    <div class="con"><canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas>
-      <div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
+    const x = GB[selG];
+    return `${spots('roots', 'comb', GRAFTS.filter(g => graftOpen(S, g.id)), selG, '<canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas><p class="hub"><b id="gp"></b><small>to place</small></p>')}
+    ${panel('graft', x.id, x.name, x.txt, 'Place')}
+    <h2>Roots</h2>
+    <div class="con"><div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
       <div class="prog"><p><span id="ks"></span><span class="num" id="rs"></span></p><div class="bar"><i id="rsf"></i></div><p><span id="kp"></span><span class="num" id="rp"></span></p><div class="bar c"><i id="rpf"></i></div></div>
       <small id="gnx"></small></div>
     <small>Each ring gives one point to place.${retOpen(S) ? ' A return clears them.' : ''}</small>
-    <div class="hexes" style="aspect-ratio:360/${H}"><div class="hx full" style="${at([180, 130], H)}"><b class="big" id="gp"></b><span>to place</span></div>
-    ${GRAFTS.map(g => graftOpen(S, g.id) ? hexBtn('comb', g.id, g.name.replace(/ root$/, ''), at(COMB[g.id], H), g.id === selG) : '').join('')}</div>
-    ${panel('graft', x.id, x.name, x.txt, 'Place')}
     <div class="tr"><button class="btn" data-act="clear" style="white-space:nowrap" ${L.order.length ? '' : 'disabled'}>Take all back</button>${autoGraftOpen(S) ? `<p class="cr">Place by themselves<small>Always shared out evenly${fireLit(S) ? ', without the Ember root on the lit tree' : ''}</small></p>${togg('autograft" id="autograft', S.autoGraft, 'Place roots automatically')}` : ''}</div>`; });
   const r = rings(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), pn = L.pulses - PULSE_SUM[L.pr], next = GROWTHS.find((g, i) => g.roots && !isOpen(S, i));
   T('ks', `Sap ring ${L.sr + 1}`); T('kp', `Pulse ring ${L.pr + 1}`); T('rf', r); T('lt', dur(L.ms));
   T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(pn)} of ${fmt(q)} pulses`); X('rpf', pn / q);
   T('gnx', next ? `A new growth opens at ${next.roots} points placed: ${graftAll(S)} so far.` : '');
   const p = graftPts(S), l = L.graft[selG], mx = l >= GB[selG].max; T('gp', p);
-  GRAFTS.forEach(g => hexSet('comb', g.id, g.name, shade(true, L.graft[g.id] >= g.max, p, 1), `${L.graft[g.id]}/${g.max}`));
+  GRAFTS.forEach(g => { if (!graftOpen(S, g.id)) return; const n = L.graft[g.id], full = n >= g.max, can = !full && p > 0; spotSet('comb', g, n / g.max, `${n}/${g.max}`, full, can, full ? 'complete' : can ? 'a point can go here' : 'close a ring for a point'); });
   T('graft-now', `Now: ${GB[selG].what} \u00d7${fx(graftV(S, selG))}${spent(selG)}`); T('graft-next', mx ? '' : `Next: \u00d7${fx(graftAt(selG, l + 1))}`);
   btnState('graft', selG, p > 0 && !mx, mx, 0, mx ? 'Full' : 'Place', mx ? '' : p > 0 ? '1 point' : 'close a ring');
 }
 /* Grafts: the whole reset. A K-7's life ends, and what it learned is grafted into Selene. */
 function vGrafts(){
   const L = S.life, on = retOpen(S);
-  build('v-grafts', [on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem].join('|'), () => `<div class="head pic p-grafts"><h2>Grafts</h2></div>
+  build('v-grafts', [on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem].join('|'), () => { if (!memOpen(S, selM)) selM = 'sap'; const m = MB[selM]; return `${S.returns ? `${spots('grafts', 'node', MEMORY.filter(x => memOpen(S, x.id)), selM, '<p class="purse"><b id="ech"></b><small>echoes to spend</small></p>')}
+    ${panel('mem', m.id, m.name, m.txt, 'Graft')}` : ''}<h2>Grafts</h2>
     <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
       <p id="slow" hidden></p>
       <div><b id="nr"></b><small>rings this life</small></div><div class="cr"><b id="nk"></b><small>K-7s tended</small></div>
       <small id="rethint"></small></div>
-    ${S.returns ? `<div class="head"><h2>Grafted memory</h2><div class="stat"><div class="c"><b id="ech"></b><small>echoes to spend</small></div></div></div>
-      <div class="tr"><p>Spend what is left<small>Dearest memory first, until nothing more can be bought</small></p><button class="btn" id="spend" data-act="spend" style="white-space:nowrap;flex:none">Spend echoes</button></div>
-      ${autoMemOpen(S) ? `<div class="tr"><p>Spend by itself<small>At each return, dearest memory first</small></p>${togg('automem" id="automem', S.autoMem, 'Spend echoes automatically')}</div>` : ''}${treeHtml()}
-    <details><summary>Past seedlings</summary><table><tr><th>Seedling</th><th>Lived</th><th>Rings</th><th>Echoes</th></tr>${S.hist.map(h => `<tr><td>${h.n}</td><td>${dur(h.ms)}</td><td class="num">${h.r}</td><td class="num">${fmt(h.e)}</td></tr>`).join('')}</table></details>` : ''}`);
+    ${S.returns ? `<div class="tr"><p>Spend what is left<small>Dearest memory first, until nothing more can be bought</small></p><button class="btn" id="spend" data-act="spend" style="white-space:nowrap;flex:none">Spend echoes</button></div>
+      ${autoMemOpen(S) ? `<div class="tr"><p>Spend by itself<small>At each return, dearest memory first</small></p>${togg('automem" id="automem', S.autoMem, 'Spend echoes automatically')}</div>` : ''}
+    <details><summary>Past seedlings</summary><table><tr><th>Seedling</th><th>Lived</th><th>Rings</th><th>Echoes</th></tr>${S.hist.map(h => `<tr><td>${h.n}</td><td>${dur(h.ms)}</td><td class="num">${h.r}</td><td class="num">${fmt(h.e)}</td></tr>`).join('')}</table></details>` : ''}`; });
   const r = rings(S), n = needRings(S), can = canReturn(S);
   T('nr', `${r} of ${n}`); T('nk', on ? crewAll(S) : `${crewAll(S)} of ${RET_AT}`); T('nxe', on ? fmt(echoGain(S)) : '0');
   T('ret', can ? 'Return to Selene' : !on ? `Needs ${RET_AT} K-7s` : `Return in ${n - r} ring${n - r === 1 ? '' : 's'}`); if ($('ret').disabled === can) $('ret').disabled = !can;
@@ -188,23 +198,27 @@ function vGrafts(){
   T('slow', slow ? `Pulse rings are slow now: ring ${L.pr + 1} takes ${dur(pulseRingMs(S))} in all. A return now brings ${fmt(echoGain(S))} echoes.` : '');
   if (S.returns) {
     T('ech', fmt(S.echoes)); const none = !memNext(S); if ($('spend').disabled !== none) $('spend').disabled = none;
-    MEMORY.forEach(m => { if (!memOpen(S, m.id)) return; const l = S.mem[m.id]; hexSet('node', m.id, m.name, shade(true, l >= m.max, S.echoes, memCost(S, m.id)), `${l}/${m.max}`); });
+    MEMORY.forEach(m => { if (!memOpen(S, m.id)) return; const l = S.mem[m.id], full = l >= m.max, can = !full && S.echoes >= memCost(S, m.id); spotSet('node', m, l / m.max, `${l}/${m.max}`, full, can, BUY(full, can)); });
     const m = MB[selM], l = S.mem[selM], mx = l >= m.max, c = memCost(S, selM);
     T('mem-now', `Now: ${m.eff(l)}${spent(m.id)}`); T('mem-next', mx ? '' : `Next: ${m.eff(l + 1)}`);
     btnState('mem', selM, !mx && S.echoes >= c, mx, S.echoes / c, mx ? 'Known' : 'Graft', mx ? '' : `${fmt(c)} echo${c === 1 ? '' : 'es'}`);
   }
 }
-/* WARDEN's studies (CIFI's Research): one switch on, and the points go there. */
-const studyList = () => SET.sort === 'on' ? studySort(S).concat(STUDIES.filter(x => added(S, x) && studyFull(S, x.id))) : STUDIES.filter(x => added(S, x));
+/* WARDEN's studies (CIFI's Research): tap a bowl to read it, choose it in the panel, and the points go there. */
+const chosen = (act, id, on, can, a, b) => `<button class="buy${can ? ' ok' : ' max'}" id="${act}-${id}" data-act="${act}" data-id="${id}" aria-pressed="${on}" aria-disabled="${!can}"><b>${can ? on ? b : a : 'Complete'}</b></button>`;
+const studyList = () => STUDIES.filter(x => added(S, x));
 function studyHtml(){
-  return `<div class="head pic p-mind"><h2>WARDEN\u2019s studies</h2><div class="stat"><div class="c"><b id="sp"></b><small>points waiting</small></div></div></div>
+  const x = SB[selW];
+  return `${spots('mind', 'lens', studyList(), selW, '<p class="hub"><b id="sp"></b><small>waiting</small></p>')}
+    <div class="pick" id="mind-panel"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="se-now"></span><span class="num nx" id="se-next"></span></div>${chosen('desk', x.id, S.desk === x.id, !studyFull(S, x.id) || S.desk === x.id, 'Study', 'Rest')}
+      <div class="prog wide"><p><span>${S.desk !== x.id ? 'Resting' : studyFull(S, x.id) ? 'Points wait here' : 'Studying'}</span><span class="num" id="sc"></span></p><div class="bar c"><i id="sb"></i></div></div></div>
+    <h2>WARDEN\u2019s studies</h2>
     <div class="panel"><div class="prog"><p><span>Every ${STUDY_P} pulses</span><span class="num" id="sy"></span></p><div class="bar c"><i id="sf"></i></div></div>
-      <div class="tr"><p>Cheapest first<small>Lists the studies by what the next level costs</small></p>${togg('flip" id="sort" data-id="sort', SET.sort === 'on', 'List the cheapest study first')}</div>
-      <div class="tr"><p>Move on by itself<small>After each level, points go to the cheapest study</small></p>${togg('move" id="move', S.move, 'Move on to the cheapest study after each level')}</div></div>
-    ${studyList().map(x => `<div class="row plain"><div><h3>${x.name}</h3><small>${x.txt}</small><br><small class="num" id="se-${x.id}"></small></div>${togg('desk" id="desk-' + x.id + '" data-id="' + x.id, S.desk === x.id, 'Send points to ' + x.name)}
-      <div class="prog wide"><p><span>${S.desk !== x.id ? 'Resting' : studyFull(S, x.id) ? 'Points wait here' : 'Studying'}</span><span class="num" id="sc-${x.id}"></span></p><div class="bar c"><i id="sb-${x.id}"></i></div></div></div>`).join('')}`;
+      <div class="tr"><p>Move on by itself<small>After each level, points go to the cheapest study</small></p>${togg('move" id="move', S.move, 'Move on to the cheapest study after each level')}</div></div>`;
 }
-const sectionsHtml = () => `<div class="head"><h2>Selene</h2></div>${SECTIONS.map((x, i) => i > S.sec ? '' : `<div class="row plain"><div><h3>${x.name}</h3><small>${x.sub}</small></div><small>Open</small></div>`).join('')}`;
+const SEC_ROOM = {vaults:'vault', galleries:'roots', heartwood:'mind', gardens:'gardens'};   // the sections with a room of their own; the Bark and the Ember Crown are painted on their pages
+const placeHtml = (name, sub, room) => room ? `<div class="pic room sec p-${room}"><div><h3>${name}</h3><small>${sub}</small></div></div>` : `<div class="row plain"><div><h3>${name}</h3><small>${sub}</small></div></div>`;
+const sectionsHtml = () => `<div class="head"><h2>Selene</h2></div>${SECTIONS.map((x, i) => i > S.sec ? '' : placeHtml(x.name, x.sub, SEC_ROOM[x.id])).join('')}${tabOpen.grafts() ? placeHtml('Grafts', 'Memory \u00b7 where Selene keeps what a seedling learned', 'grafts') : ''}`;
 /* The Bark as a living trunk: a bowl in the wood for each upgrade, round the wound being mended. The buttons lie on the bowls in css/art/trunk.webp, whose
    centres are KNOT in 390 x 500 units, so another picture has to keep them (tests/browser.js looks). Tap one, then make it in the panel. */
 const KNOT = {resin:[65, 64], knife:[197.5, 62.5], hands:[324.5, 63.5], sinew:[64.5, 187], ledger:[327.5, 186.5], cradle:[64.5, 315], marrow:[327.5, 313], newbark:[64, 435.5], kiln:[196, 435], log:[322.5, 434.5]};
@@ -212,7 +226,7 @@ let selB = 'resin'; const lev = (x, l) => x.last ? `level ${l}` : `level ${l} of
 function vBark(){
   const list = BARK.filter(x => barkOpen(S, x.id)); if (!list.some(x => x.id === selB)) selB = 'resin';
   const b = BB[selB];
-  build('v-bark', [list.map(x => x.id).join(), selB, S.done, autoBarkOpen(S), S.autoBark, SET.motion].join('|'), () => `<div class="trunk${SET.motion === 'on' ? ' mv' : ''}">
+  build('v-bark', [list.map(x => x.id).join(), selB, S.done, autoBarkOpen(S), S.autoBark].join('|'), () => `<div class="trunk">
       ${list.map(x => `<button class="kn" id="knot-${x.id}" data-act="knot" data-id="${x.id}" aria-pressed="${x.id === selB}" style="left:${(KNOT[x.id][0] / 3.9).toFixed(2)}%;top:${(KNOT[x.id][1] / 5).toFixed(2)}%"><b>${x.name}</b><span id="knots-${x.id}"></span></button>`).join('')}<p class="wound" aria-hidden="true"><small id="wl"></small><b id="wk"></b></p></div>
     <div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
     ${panel('bark', b.id, b.name, b.txt, 'Make')}
@@ -220,35 +234,40 @@ function vBark(){
       ${autoBarkOpen(S) ? `<div class="tr"><p>Spend by itself<small>Dearest first, until nothing more can be made</small></p>${togg('autobark" id="autobark', S.autoBark, 'Spend deadwood automatically')}</div>` : ''}</div>`);
   T('dw', fmt(S.dead)); T('wl', hullOk(S) ? 'cut' : 'wound'); T('wk', fmt(S.wounds + 1)); T('wn', hullOk(S) ? `Pruning old bark, cut ${fmt(S.wounds + 1)}` : `Mending wound ${S.wounds + 1} of ${HULL}`); T('wy', `+${fmt(woundYield(S))} deadwood`); X('wf', S.wp / woundPulses(S.bark.hands)); T('hu', `${Math.min(HULL, S.wounds)} of ${HULL} wounds`); X('huf', S.wounds / HULL);
   list.forEach(x => {
-    const e = $('knot-' + x.id), l = S.bark[x.id], mx = barkDone(S, x.id), ok = !mx && S.dead >= barkCost(S, x.id), c = 'kn' + (mx ? ' full' : ok ? ' ok' : ''), f = (x.last ? (mx ? 1 : Math.min(1, S.dead / barkCost(S, x.id))) : l / x.max).toFixed(2), say = `${x.name}, ${lev(x, l)}, ${mx ? 'complete' : ok ? 'affordable' : 'too expensive'}`;
-    if (e.className !== c) e.className = c; if (e.style.getPropertyValue('--l') !== f) e.style.setProperty('--l', f); if (e.getAttribute('aria-label') !== say) e.setAttribute('aria-label', say); T('knots-' + x.id, x.last ? String(l) : `${l}/${x.max}`);
+    const e = $('knot-' + x.id), l = S.bark[x.id], mx = barkDone(S, x.id), ok = !mx && S.dead >= barkCost(S, x.id), c = 'kn' + (mx ? ' full' : ok ? ' can' : ''), f = (x.last ? (mx ? 1 : Math.min(1, S.dead / barkCost(S, x.id))) : l / x.max).toFixed(2), say = `${x.name}, ${lev(x, l)}, ${mx ? 'complete' : ok ? 'affordable' : 'too expensive'}`;
+    if (e.className !== c) e.className = c; if (e.style.getPropertyValue('--l') !== f) e.style.setProperty('--l', f); setG(e, x.last ? (mx ? 1 : l / GLOW_LAST) : l / x.max); if (e.getAttribute('aria-label') !== say) e.setAttribute('aria-label', say); T('knots-' + x.id, x.last ? String(l) : `${l}/${x.max}`);
   });
   const l = S.bark[b.id], mx = barkDone(S, b.id), c = barkCost(S, b.id), v = lev(b, l);
   T('bark-now', `${v[0].toUpperCase() + v.slice(1)}. ${b.eff(l)}${spent(b.id)}`); T('bark-next', mx ? '' : 'Next: ' + b.eff(l + 1));
   btnState('bark', b.id, !mx && S.dead >= c, mx, S.dead / c, mx ? 'Done' : 'Make', mx ? '' : `${fmt(c)} deadwood`);
 }
 function vMind(){
-  build('v-mind', [studyOpen(S), S.desk, S.move, SET.sort, studyList().map(x => x.id + +studyFull(S, x.id)).join()].join('|'), studyHtml);
-    T('sp', fmt(S.life.pts)); T('sy', `+${fmt(studyGain(S))} points`); X('sf', S.sp / STUDY_P);
-    studyList().forEach(x => { const l = S.study[x.id], mx = studyFull(S, x.id), c = studyCost(S, x.id);
-      T('se-' + x.id, `Level ${l} of ${x.max}. ${x.eff(l)}${spent(x.id)}`); T('sc-' + x.id, mx ? 'Complete' : `${fmt(S.put[x.id])} of ${fmt(c)} points`); X('sb-' + x.id, mx ? 1 : S.put[x.id] / c); });
+  if (!added(S, SB[selW])) selW = 'flow';
+  build('v-mind', [selW, S.desk, S.move, studyList().map(x => x.id + +studyFull(S, x.id)).join()].join('|'), studyHtml);
+  T('sp', fmt(S.life.pts)); T('sy', `+${fmt(studyGain(S))} points`); X('sf', S.sp / STUDY_P);
+  studyList().forEach(x => { const l = S.study[x.id], mx = studyFull(S, x.id), on = S.desk === x.id; spotSet('lens', x, (l + (mx ? 0 : Math.min(1, S.put[x.id] / studyCost(S, x.id)))) / x.max, `${l}/${x.max}`, mx, on, (mx ? 'complete' : '') + (mx && on ? ', ' : '') + (on ? 'points go here' : mx ? '' : 'resting')); });
+  const x = SB[selW], l = S.study[selW], mx = studyFull(S, selW), c = studyCost(S, selW);
+  T('se-now', `Level ${l} of ${x.max}. ${x.eff(l)}${spent(selW)}`); T('se-next', mx ? '' : `Next: ${x.eff(l + 1)}`); T('sc', mx ? 'Complete' : `${fmt(S.put[selW])} of ${fmt(c)} points`); X('sb', mx ? 1 : S.put[selW] / c);
 }
 /* The Canopy Gardens (CIFI's crew): one post chosen, and every new seedling goes there. */
 function vGardens(){
-  build('v-gardens', [S.post, S.share, retOpen(S), S.sec].join('|'), () => `<div class="head pic p-gardens"><h2>The Canopy Gardens</h2><div class="stat"><div class="c"><b id="ca"></b><small>K-7s</small></div></div></div>
+  if (!postOpen(S, selP)) selP = 'sapline';
+  build('v-gardens', [selP, S.post, S.share, retOpen(S), S.sec].join('|'), () => { const x = PB[selP]; return `${spots('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)), selP)}
+    <div class="pick" id="gardens-panel"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="ce-now"></span><span class="num nx" id="ce-next"></span></div>${chosen('post', x.id, S.post === x.id, true, 'Send here', 'Let them wait')}</div>
+    <div class="head"><h2>The Canopy Gardens</h2><div class="stat"><div class="c"><b id="ca"></b><small>K-7s</small></div></div></div>
     <div class="panel"><div class="prog"><p><span id="cw"></span><span class="num" id="cr"></span></p><div class="bar g"><i id="cf"></i></div></div>
       <div class="tr"><p>Share out evenly<small>Each new K-7 goes where the fewest are</small></p>${togg('evenly" id="evenly', S.share, 'Share new K-7s out evenly')}</div></div>
-    <small id="cn"></small>${S.sec >= 5 ? '<small id="cx"></small>' : ''}
-    ${POSTS.filter(x => postOpen(S, x.id)).map(x => `<div class="row plain"><div><h3>${x.name}</h3><small>${x.txt}</small><br><small class="num" id="ce-${x.id}"></small></div>${togg('post" id="post-' + x.id + '" data-id="' + x.id, S.post === x.id, 'Send new K-7s to ' + x.name)}</div>`).join('')}`);
+    <small id="cn"></small>${S.sec >= 5 ? '<small id="cx"></small>' : ''}`; });
   const n = crewAll(S), full = n >= TEND_MAX, q = tendReq(S);
   T('ca', n); T('cw', full ? 'Every bed is empty' : `K-7 number ${n + 1} is growing`); T('cr', full ? '' : `${fmt(S.tp)} of ${fmt(q)} pulses`); X('cf', full ? 1 : S.tp / q);
   T('cn', S.free ? `${S.free} waiting. Choose a post, or share them out.` : 'A K-7 stays at its post for good.'); T('cx', `Wherever they work, all of them warm the Hearth Tree\u2019s fire: it grows \u00d7${fx(fireK7(S))} as fast, each one \u00d7${FIRE_K7}${atLit()}.`);
-  POSTS.filter(x => postOpen(S, x.id)).forEach(x => T('ce-' + x.id, `${S.crew[x.id]} here. ${x.what} \u00d7${fx(crewV(S, x.id))}, each one \u00d7${x.per}`));
+  POSTS.filter(x => postOpen(S, x.id)).forEach(x => { const k = S.crew[x.id], on = S.post === x.id; spotSet('pod', x, k / GLOW_POST, String(k), false, on, `K-7s here${on ? ', new ones too' : ''}`); });
+  T('ce-now', `${S.crew[selP]} here. ${PB[selP].what} \u00d7${fx(crewV(S, selP))}`); T('ce-next', `Each one \u00d7${PB[selP].per}`);
 }
 /* The Ember Crown: the Hearth Tree, one branch for each step of its fire. It burns by itself; the page shows how far it is and what feeds it. */
 const TIPS = [[24, 45], [78, 50], [11, 48], [86, 35], [19, 31], [72, 34], [36, 37], [66, 24], [30, 23], [50, 27]];   // where each branch burns on the picture, in percent; lit from the lowest up
-const feeds = () => [['Ember root', 'Roots', graftV(S, 'coal')], ['Kiln', 'Bark', barkV(S, 'kiln')], ['Hearthfire', 'WARDEN', studyV(S, 'hearth')], ['Tended K-7s', 'Gardens', fireK7(S)]]
-  .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'Grafts', memV(S, 'warm')]] : []);
+const feeds = () => [['Ember root', 'roots', 'Roots', graftV(S, 'coal'), S.life.graft.coal / GB.coal.max], ['Kiln', 'bark', 'the Bark', barkV(S, 'kiln'), S.bark.kiln / BB.kiln.max], ['Hearthfire', 'mind', 'WARDEN', studyV(S, 'hearth'), S.study.hearth / SB.hearth.max], ['K-7s', 'gardens', 'the Gardens', fireK7(S), crewAll(S) / TEND_MAX]]
+  .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'grafts', 'Grafts', memV(S, 'warm'), S.mem.warm / MB.warm.max]] : []);   // name, page, what the page is called, what it does, how far it is
 function vEmber(){
   const n = S.fire, lit = fireLit(S), f = feeds();
   build('v-ember', [n, f.length].join('|'), () => `<div class="head pic p-ember"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>steps of the fire</small></div></div>
@@ -256,12 +275,12 @@ function vEmber(){
     <div class="panel">
       <p id="fk"></p>${lit ? '' : '<div class="prog"><p><span id="fn"></span><span class="num" id="fr"></span></p><div class="bar"><i id="ff"></i></div><p><span id="fg"></span><span class="num" id="ft"></span></p></div>'}</div>
     <small>${lit ? 'The whole tree is lit. What comes after it is not part of this build yet.' : 'The fire grows on every pulse, by itself. Each step makes every pulse count once more: for sap, growths, rings, the Bark, studies, K-7s and the fire itself. A return leaves it burning.'}</small>
-    ${lit ? '' : `<h2>What feeds it</h2><table>${f.map((x, i) => `<tr><td>${x[0]}<br><small>${x[1]}</small></td><td class="num" id="fv-${i}"></td></tr>`).join('')}</table>`}`);
+    ${lit ? '' : `<h2>What feeds it</h2><div class="coals">${f.map((x, i) => `<button class="coal" id="coal-${i}" data-act="visit" data-id="${x[1]}"><i></i><b>${x[0]}</b><span id="fv-${i}"></span></button>`).join('')}</div>`}`);
   T('fs', `${n} of ${FIRE_MAX}`); T('fk', pulseN(S) === 1 ? 'Every pulse counts once.' : `Every pulse counts ${pulseN(S)} times.`);
   if (lit) return;
   const g = pulseN(S) * fireGain(S), q = fireReq(S);
   T('fn', `Step ${n + 1}`); T('fr', `${fmt(S.burn)} of ${fmt(q)} heat`); X('ff', S.burn / q); T('fg', `+${fmt(g)} a pulse`); T('ft', `${dur(Math.ceil((q - S.burn) / g) * pulseMs(S))} left`);
-  f.forEach((x, i) => T('fv-' + i, `\u00d7${fx(x[2])}`));
+  f.forEach((x, i) => { const e = $('coal-' + i), v = `\u00d7${fx(x[3])}`, l = `${x[0]}, ${v}, opens ${x[2]}`; T('fv-' + i, v); setG(e, x[4]); e.classList.toggle('full', x[4] >= 1); if (e.getAttribute('aria-label') !== l) e.setAttribute('aria-label', l); });
 }
 // The way to the next thing that opens, for the bar at the top
 function goal(){
@@ -281,16 +300,17 @@ const FAQ = [
   ['What are the growths like?', () => grown().map(i => `<b>${GROWTHS[i].name}.</b> ${GROWTHS[i].txt}`).join('<br>')],
   ['What is a pulse?', `The beat of the Heartwood, and the only moment anything happens. It starts at one every ${PULSE_MS / 1000} seconds. It gets faster as more of Selene opens, and with every upgrade that says so. It never beats more often than ${1000 / PULSE_MIN} times a second. The amber heart of the small trunk swells with each one, and light runs outward through its rings.`],
   ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
+  ['What do the lights mean?', () => `The blue-green glow shows how far something has come: dark at the start, brightest when it is full. What has no last level shines fully at ${GLOW_GROW} growths of a kind bought in this life${S.sec >= 4 ? `, ${GLOW_POST} K-7s at one post` : ''}${barkFull(S) ? ` or ${GLOW_LAST} levels of New bark and Nurse logs` : ''}.${S.sec >= 1 ? ' An amber drop marks what you can have now' + (studyOpen(S) ? ', and under WARDEN' + (S.sec >= 4 ? ' and Gardens' : '') + ' the place you have chosen' : '') + '.' : ''}`],
   ['How do Roots work?', () => `Each ring gives one point to place. ${S.sec >= 2 ? 'Most levels multiply' : 'Levels of sap and growths multiply'} what came before; the Heartbeat root${retOpen(S) ? ' and the Echo root add' : ' adds'} the same amount each time. Placing enough points opens new growths, for good. You can take the points back at any time and place them again${autoGraftOpen(S) ? '; if they were placing themselves, that stops until you switch it on again' : ''}.`, () => S.sec >= 1],
   ['What does the Shattered Bark do?', `You mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. Eighty wounds close the hull. After that you prune the old bark at the same pace, and every cut gives deadwood as before.`, () => S.sec >= 2],
   ['What is deadwood for once the Bark is full?', 'New bark and Nurse logs. They show up on the trunk when everything else there is done, and they have no last level: each one costs two and a half times the one before. Nurse logs stop when the last K-7 is up.', () => S.sec >= 5 && barkFull(S)],
-  ['How do WARDEN\u2019s studies work?', `Every ${STUDY_P} pulses WARDEN gathers points, more with more rings. Under WARDEN, switch on the study they go to. It keeps them until you choose another. Points wait while no study can take them. Levels stay for good.`, () => studyOpen(S)],
+  ['How do WARDEN\u2019s studies work?', `Every ${STUDY_P} pulses WARDEN gathers points, more with more rings. Under WARDEN, tap a study and choose it, and the points go there until you choose another. Points wait while no study can take them. Levels stay for good.`, () => studyOpen(S)],
   ['What do the tended K-7s do?', () => `They grow up one after another, each after more pulses than the last, and none is ever lost. Under Gardens, choose the post new ones go to, or share them out evenly. Each makes the work at its post stronger and stays there. Without a choice they wait.${S.sec >= 5 ? ' Every one of them also warms the Hearth Tree\u2019s fire, wherever it works.' : ''}`, () => S.sec >= 4],
-  ['How does the Ember Crown work?', `The Hearth Tree\u2019s fire grows on every pulse, by itself, and there is nothing to press. After each of its ${FIRE_MAX} steps every pulse counts once more, so after all of them a pulse does the work of ${FIRE_MAX + 1}. Where a page asks for a number of pulses, each one counts that often too. The Ember page lists what makes the fire grow faster and which page each comes from.`, () => S.sec >= 5],
+  ['How does the Ember Crown work?', `The Hearth Tree\u2019s fire grows on every pulse, by itself, and there is nothing to press. After each of its ${FIRE_MAX} steps every pulse counts once more, so after all of them a pulse does the work of ${FIRE_MAX + 1}. Where a page asks for a number of pulses, each one counts that often too. The Ember page shows what makes the fire grow faster, and a tap there opens the page it comes from.`, () => S.sec >= 5],
   ['What does a new section change on the older pages?', 'Each one adds an upgrade to every upgrade page before it, so each brings more than the last. They show up by themselves.', () => S.sec >= 2],
   ['When should I return?', 'Once you have the rings it needs and new ones come slowly. When a pulse ring takes more than 10 minutes, a line under the return button says so. A return brings echoes: more with more rings, and more with every tended K-7. The rings needed rise slowly.', () => retOpen(S)],
   ['What stays after a return?', () => `Echoes, grafted memory, open sections and growths, deadwood and what you made with it, your work at the Bark, WARDEN\u2019s studies with the points already in them, tended K-7s, ${S.sec >= 5 ? 'the Hearth Tree\u2019s fire, ' : ''}and the Ship log. Sap, growths, roots, study points still waiting and rings start over.`, () => retOpen(S)],
-  ['How do I spend echoes?', 'On grafted memory, under Grafts. Tap a hexagon to choose for yourself, or press Spend echoes: it grafts the dearest memory you have echoes for, again and again, until the echoes run short. Grafted memory stays for good.', () => S.returns > 0],
+  ['How do I spend echoes?', 'On grafted memory, under Grafts. Tap a pod to choose for yourself, or press Spend echoes: it grafts the dearest memory you have echoes for, again and again, until the echoes run short. Grafted memory stays for good.', () => S.returns > 0],
   ['What grows by itself?', () => autoOpen(S) ? `Every growth: the dearest one there is sap for goes first, again and again. You can still grow more by hand, but there is no need to. Each later section teaches Selene the work of the one before it, with a switch that starts off.${retOpen(S) ? ' Returning is always your choice.' : ''}` : 'Each growth takes over the ones before it: once you have a Runner, Rootlets grow by themselves whenever there is sap for them. The newest one is yours to grow. Once the Taproot Galleries are open, all of them grow by themselves.', () => autoOpen(S) || S.life.b[1] > 0],
   ['Can Roots place themselves?', () => `Yes, with the Shattered Bark open. The switch is under Roots: every new point goes to the root with the lowest level. When a new root shows up, all points are shared out again, so taking them back yourself gains nothing.${fireLit(S) ? ' The Ember root gets none now that the Hearth Tree is lit.' : ''}`, () => S.sec >= 2],
   ['Can deadwood spend itself?', 'Yes, with the Heartwood open. The switch is under Bark: it makes the dearest thing there is deadwood for, and looks again after each.', () => S.sec >= 3],
@@ -434,7 +454,9 @@ function returnNow(){ const was = {...S.mem}, e = doReturn(S); if (!e) return; c
 const LATER = 'This switch comes back with a later section';   // an older game had it earlier
 const ACT = {
   grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), spend:() => { const was = {...S.mem}; spendEchoes(S); const got = learned(was); if (got) toast('Remembered: ' + got); }, bark:id => mendBuy(S, id), graft:id => graft(S, id), clear:() => { if (clearGrafts(S) && S.autoGraft) { S.autoGraft = false; toast(autoGraftOpen(S) ? 'Roots no longer place themselves' : 'Roots no longer place themselves. ' + LATER); } },
-  node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } }, knot(id){ if (BB[id]) { selB = id; show('bark'); } },
+  node(id){ if (MB[id]) { selM = id; show('mem'); } }, comb(id){ if (GB[id]) { selG = id; show('graft'); } }, lens(id){ if (SB[id]) { selW = id; show('mind'); } }, pod(id){ if (PB[id]) { selP = id; show('gardens'); } },
+  visit(id){ const pick = {roots:() => { selG = 'coal'; }, bark:() => { selB = 'kiln'; }, mind:() => { selW = 'hearth'; }, grafts:() => { selM = 'warm'; }}[id]; if (pick) pick(); go(id); },   // a coal opens the page that feeds it, with its upgrade chosen
+  knot(id){ if (BB[id]) { selB = id; show('bark'); } },
   desk:id => { const m = S.move; choose(S, id); if (m && !S.move) toast('Studies rest until you choose one'); }, move:() => { S.move = !S.move; if (S.move) studyFlow(S); },
   autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) shareRoots(S); else if (!autoGraftOpen(S)) toast(LATER); },
   post:id => sendTo(S, id), evenly:() => shareOut(S),
