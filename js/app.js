@@ -218,7 +218,7 @@ function studyHtml(){
 }
 const SEC_ROOM = {vaults:'vault', galleries:'roots', heartwood:'mind', gardens:'gardens'};   // the sections with a room of their own; the Bark and the Ember Crown are painted on their pages
 const placeHtml = (name, sub, room) => room ? `<div class="pic room sec p-${room}"><div><h3>${name}</h3><small>${sub}</small></div></div>` : `<div class="row plain"><div><h3>${name}</h3><small>${sub}</small></div></div>`;
-const sectionsHtml = () => `<div class="head pic p-ship"><h2>Selene</h2><canvas data-ship role="img"></canvas></div>${SECTIONS.map((x, i) => i > S.sec ? '' : placeHtml(x.name, x.sub, SEC_ROOM[x.id])).join('')}${tabOpen.grafts() ? placeHtml('Grafts', 'Memory \u00b7 where Selene keeps what a seedling learned', 'grafts') : ''}`;
+const sectionsHtml = () => `<div class="head"><h2>Selene</h2></div>${SECTIONS.map((x, i) => i > S.sec ? '' : placeHtml(x.name, x.sub, SEC_ROOM[x.id])).join('')}${tabOpen.grafts() ? placeHtml('Grafts', 'Memory \u00b7 where Selene keeps what a seedling learned', 'grafts') : ''}`;
 /* The Bark as a living trunk: a bowl in the wood for each upgrade, round the wound being mended. The buttons lie on the bowls in css/art/trunk.webp, whose
    centres are KNOT in 390 x 500 units, so another picture has to keep them (tests/browser.js looks). Tap one, then make it in the panel. */
 const KNOT = {resin:[65, 64], knife:[197.5, 62.5], hands:[324.5, 63.5], sinew:[64.5, 187], ledger:[327.5, 186.5], cradle:[64.5, 315], marrow:[327.5, 313], newbark:[64, 435.5], kiln:[196, 435], log:[322.5, 434.5]};
@@ -404,7 +404,7 @@ function draw(){
   if (wide.matches) vGrow(); V[tab](); dots();
 }
 let frameT = 0;
-/* ----- the moving pictures (js/ship.js): the ship on the Log page, and a slow drift through the rooms ----- */
+/* ----- the moving pictures (js/ship.js): the ship in the header, and a slow drift through the rooms ----- */
 const ROOM_OF = {wake:'vault', w50:'grove'}, AT = {roots:[.5, .45], mind:[.5, .45], gardens:[.5, .4], grafts:[.5, .08], vault:[.5, .6], grove:[.5, .55]};   // which story moment shows a room, and the part of each picture that shows
 const roomPic = id => ROOM_OF[id] ? `<div class="pic room p-${ROOM_OF[id]}"></div>` : '';
 function shipState(S){   // read from the game, never saved: wounds, sap from the Galleries on, WARDEN's lights, the gardens' green, the fire
@@ -413,15 +413,20 @@ function shipState(S){   // read from the game, never saved: wounds, sap from th
 }
 const shipText = S => ['Selene from outside, in her bubble of warm air', S.sec >= 2 ? hullOk(S) ? 'all her wounds closed' : `${S.wounds} of ${HULL} wounds closed` : '', S.sec >= 5 ? fireLit(S) ? 'the Hearth Tree lit' : `the Hearth Tree at step ${S.fire} of ${FIRE_MAX}` : ''].filter(Boolean).join(', ');
 const seen = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
-let roomT = 0, shipT = 0, shipKey = '';
+let roomT = 0, shipT = 0, shipUp = 0, shipNext = 0, shipKey = '';
 function pictures(now){
   const moves = SET.motion === 'on' && !still.matches, box = $('dlg').open ? $('dlg') : document;
-  const e = box.querySelector('canvas[data-ship]');
-  if (e && SHIP.dead) e.parentNode.classList.add('flat');   // no WebGL: the heading alone
-  else if (e && seen(e)) {
-    const s = shipState(S), k = [Object.values(s).join(), e.clientWidth, e.width].join('|');   // standing still it is drawn again only when something changed
-    if (moves) shipT += Math.min(100, now - pictT) / 1000;
-    if ((moves || k !== shipKey) && SHIP.ship(e, s, shipT)) shipKey = [Object.values(s).join(), e.clientWidth, e.width].join('|');
+  const e = document.querySelector('canvas[data-ship]'), h = e.closest('header');
+  if (SHIP.dead) h.classList.add('flat');   // no WebGL: the numbers alone
+  else {
+    const s = shipState(S), up = Math.max(0, Math.min(scrollY, -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && box === document;   // up: how far the header has slid. She stands still behind a pop-up
+    if (up !== shipUp) { shipUp = up; shipNext = 0; h.style.setProperty('--s', up + 'px'); e.style.height = up ? `calc(100% - ${up}px)` : ''; }
+    const key = () => [Object.values(s).join(), e.clientWidth, e.clientHeight, e.width].join('|');   // standing still she is drawn again only when something changed
+    if (turns) shipT += Math.min(100, now - pictT) / 1000;
+    if (now >= shipNext && (turns || key() !== shipKey)) {   // a slow machine draws her less often, so that taps never wait for her: at most a third of the time goes into her
+      const t0 = performance.now(); if (SHIP.ship(e, s, shipT)) shipKey = key();
+      const cost = performance.now() - t0; shipNext = cost > 11 ? now + Math.min(400, cost * 3) : 0;
+    }
     const t = shipText(S); if (e.getAttribute('aria-label') !== t) e.setAttribute('aria-label', t);
   }
   pictT = now; if (now - roomT < 48) return; roomT = now;   // the rooms drift slowly, so 20 pictures a second are enough

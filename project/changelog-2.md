@@ -1,6 +1,30 @@
 # Changelog, older entries
 
-Moved word for word from `changelog.md`. Newest first.
+Moved word for word from `changelog.md`. Newest first. The two oldest are in `changelog-3.md`.
+
+## 0.9.0 (2026-12-22): the Ember Crown
+Owner's asks: "go ember crown"; each new section adds one upgrade to every menu before it. Pick A, "the fire grows with every pulse".
+- **The Ember Crown** opens at its door (1e75 sap, unchanged) and has its own page, Ember. The Hearth Tree's fire grows on every pulse, with nothing to press. It has ten steps: the first needs 380,000 heat, each next one 1.8 times as much.
+- **Each step makes every pulse count once more**, up to 11 times: growths, sap, pulse rings, wounds, studies, K-7s and the fire itself.
+- **Five upgrades that feed it:** Ember root (x1.05, 20 levels), Kiln in the Bark (x1.1, from 100 M deadwood, 12), Hearthfire under WARDEN (x1.2, from 200,000 points, 10), every tended K-7 wherever it works (x1.05), Warm hands in the Grafts (x1.2, from 10 B echoes, 12).
+- After the tenth step the tree is lit and the game waits there; the kindling is a later step. Three new story moments, and the Crown's own text is rewritten.
+- Bots, Spend echoes button, hours from the Crown's door to the tenth step: always open 2.71 (first step 0.35), 10-minute looks 3.6, 3-minute looks 4.2 (averages of 7 start times). All K-7s placed by hand from the door on: breaches 2.42, sap lines 2.92, root beds 2.93.
+- **Nothing before the Crown changed:** all ten older save fixtures reach its door in the same time as in 0.8.0, to the hundredth of an hour, with the same pulse length on loading.
+- Games that stood at the door in 0.8.0 are told that it is open. They light the tree in 2.72 h, or in 1.91 and 1.35 h after waiting there for 3 and 8 h.
+- Working out a week away takes about 14 s in the test, was 19 s on the same machine: a pulse works out what all growths share only once.
+- Save format stays 2: new entries `fire`, `burn`, `life.graft` points in `coal`, `bark.kiln`, `study.hearth`, `mem.warm`, 67 more characters on every save. Saves without them load with the fire cold. Fallback branch: `fallback/2026-12-22-before-ember-crown`.
+
+## 0.8.0 (2026-12-22): returns come last, and every section adds to the ones before
+Owner's asks: "switch grafts and roots. follow the Cifi logic more closely"; "push the returns even further back, after the Warden ... available after the crew is awakened ... the number of K-7's able to be used per return"; "with the number of unlocked modules escalating and growing retroactively after each new unlocked section". Pick A.
+- **Roots** are now the points for rings (before: grafts), with the ring progress on the same page. They open with the Galleries, which now open at 300 sap (before: the first return, or 1M). Levels of sap, growths, deadwood and study points multiply (x1.1, 1.03, 1.1, 1.12) instead of adding.
+- **Growths:** Boughs, Burls and Crowns open for good at 11, 26 and 40 points placed. WARDEN comes with the Heartwood. Neither costs echoes any more.
+- **Grafts** are now the returns (before: roots), the last page. They open with the tenth tended K-7. A return needs 60 rings, 0.3 more after each, and brings 10 times the echoes of its rings for every tended K-7. Root memory is called grafted memory.
+- **Upgrades that grow:** the Bark adds 1, the Heartwood 2, the gardens 3, returns 4. New: Cradle root, Sounding boards, Cradle beams, Seedling care. Echo root, Marrow lining, Root recall and the listening roots stay out of sight until returns open.
+- A tended K-7 takes 4,000 pulses at first (was 1,500).
+- **Switches:** Roots with the Bark, always shared out evenly, also when a new root shows up; memory with the Ember Crown.
+- Bots, hours to the Heartwood / gardens / Ember Crown, 0.7.0 to 0.8.0: always open 2.38 / 4.61 / 6.97 to 2.14 / 4.16 / 6.89; 10-minute looks 5.7 / 9.9 / 16.3 to 5.6 / 9.5 / 14.8; 3-minute looks 9.5 / 15.6 / 26.0 to 7.8 / 13.4 / 21.3. Pinned times changed with this pick.
+- Running games, hours still to go to the Ember Crown, 0.7.0 to 0.8.0: Galleries save 5.81 to 4.82, Bark 4.52 to 3.49, Heartwood door 3.52 to 3.62, with studies 3.34 to 2.35, with every switch 3.21 to 3.20, gardens 0.97 to 0.84, a first life 6.86 to 6.64. Pulse length on loading is unchanged in all seven.
+- Save format stays 2: new entries for the four upgrades, and `plan` (the last seedling's order) is gone. A gardens save goes from 3,818 to 3,225 characters, a first life from 1,057 to 1,090. Fallback branch: `fallback/2026-12-22-before-returns-last`.
 
 ## 0.7.0 (2026-12-22): the Canopy Gardens, and pulses that shorten with progress
 Owner's asks: tended seedlings (CIFI's crew); "revise the speedup of the pulses. Make it escalating instead of one big jump at the beginning"; "as the player advances, the shortening does too, in an escalating manner, like every other upgrade". Pick A.
@@ -103,18 +127,3 @@ Owner's ask: no manual play bonus, full automation as the eventual goal. Pick A:
 Owner's pick B: HI + SV + SC + OW + PF + CR + CH. KEY (moving the app's key out of the repository) was not picked.
 - The rules are in `CLAUDE.md`. `tools/mutate.js` plants faults, `project/review-checklist.md` guides cold reviews, `.github/rulesets/protect-history.json` is ready to import on GitHub.
 - New tests: every save version has a fixture, broken counts, the switch to scientific numbers, the sap ring text, a return at exactly the rings needed, rounding of echoes and prices, no e-mail addresses, outside addresses and app permissions, the history rule.
-
-## 0.2.0 (2026-12-22): the Roots page, the web address, the Android app
-Owner's picks and asks: Roots page A (LC + MT + CC + GH), "create the android app and the game link too", "look to ST-Shared and Ash and Bone" for app, structure and workflow, "establish a roadmap".
-- **Roots page:** the loop console, root memory as a tree of hexagons with levels and a panel for now and next, green, yellow and red cost colours, and grafts as a honeycomb (moved here from Ship). Balance and saves unchanged.
-- **Android app** (`android/`, `.github/workflows/android.yml`), adapted from Bone and Ash: finds its own updates, shares a save as a file, keeps the last five builds.
-- **Web version:** plays offline after the first visit (`sw.js`), installable (`manifest.webmanifest`).
-- **Structure as in Bone and Ash:** `js/`, `css/`, `icons/`, `project/`, `tools/`, `tests/`; a restore point on each of the newest five commits; `tools/onefile.js` packs a single-file copy.
-- **Tests:** `tests/project.test.js` (shipped files, versions, ids, app key, no secrets, doc sizes); browser checks for the Roots page, the app and offline play. The browser checks now run over http: Chrome can drop a file:// page's storage on a reload, which made "time away is reported" fail now and then.
-
-## 0.1.0 (2026-12-22): the core loop
-Owner's pick B: CH + RR + GR + DW + AU (`project/options-core.md`).
-- Six growths, pulses, sap and pulse rings, returns, echoes and eight root memories.
-- Seedling Vaults, Taproot Galleries (five grafts), The Shattered Bark (80 wounds, four upgrades), up to the Heartwood's door.
-- Growths and grafts by themselves from the fifth return; time away for up to seven days.
-- 22 story moments, Ship log, options, three save slots, save as text, help.

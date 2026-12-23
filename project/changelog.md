@@ -2,6 +2,32 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.19.0 (2026-12-23): a picture for each menu, and light that grows with every level
+Owner's ask: "something similar, though not analogous button and choice design for all sub menus, similar to the bark. also ... the completion level of each bark section and every other upgrade too could be indicated with some sort of gradually brightening biolumimescence". Picks: "A: own picture for each menu", and the four drifting rooms "Move them to the Log".
+- **Roots, WARDEN and Grafts have paintings of their own:** tubers under the stump, seven bowls round an eye of light, pods on a young tree. The Gardens use the five pods of their painting. Tap one to read it, then choose in the panel. The hexagons and the long lists are gone.
+- **Blue-green light shows the level** of every upgrade, the Bark's too: dark at 0, brighter with each level, brightest when full. The root or twig to it lights up as well. The numbers stay.
+- Without a last level the light is full at 100 bought of a growth in this life, 20 K-7s at a post, 20 levels of New bark or Nurse logs.
+- **An amber drop** sits on what can be bought now, and in WARDEN and the Gardens on where points or new K-7s go.
+- **Ember:** the five things that feed the fire are coals that glow with their level; a tap opens their page.
+- **Studies and posts take two taps:** look, then Study or Send here. "Cheapest first" is gone, as all studies are in view.
+- **The drifting rooms are in the Log,** each behind its section, with the Seedling Vaults and the Grafts.
+- Choices in view on opening a page at 390 x 866, before / after: Roots 0 of 8 / 8, WARDEN 0 of 7 / 7, Gardens 0 of 5 / 5, Grafts 0 of 7 / 7, the Bark 7 of 8 as before. At 360 x 740 with large text now 4, 5, 5, 4 and 5.
+- About 75 KB more to download. Speed and battery on a phone are not measured.
+- Looks only: no rule, balance number or save changed.
+
+## 0.18.0 (2026-12-23): Selene in the header
+Owner's ask: "display the rotating image of Selene on the header, below the numbers on every screen. I want to see her visual state constantly". Pick: "Large, small while you scroll".
+- **She turns below the numbers on every page**, 215 px high at the top of a page. Scrolling down shrinks her to a strip of 104 px, and the page doesn't jump. Opening a page shows her large again.
+- **Beside the numbers** on wide screens and on a phone held sideways, where she takes no height.
+- **The Log page** no longer has a picture of its own at the top.
+- Room for the page at 390 x 866: 429 px while she is large, 540 while small (644 before). At 360 x 700 with large text: 220 and 331.
+- **Her bubble fits whole** at every height and turn; in a low, wide picture it was cut off below.
+- **On phones up to 360 px wide** the upgrade panels put their text below the name and the button: the longest was 406 px high and no longer fitted between the bars, now it is 233.
+- "Moving trunk" off leaves a still picture that follows her state.
+- On a slow machine she is drawn less often, so that taps never wait for her.
+- She is drawn all the time now, so more battery goes into her; speed and battery on a phone are not measured.
+- Looks only: no rule, balance number or save changed.
+
 ## 0.17.0 (2026-12-23): clean final numbers
 Owner's ask: "The upgrades final, maxed states should not give or have fraction numbers", with Heartbeat, Taut sinews, the Bark-knife kit and Practised hands as examples. Pick: "A: all clean, today's pace".
 - **All 29 upgrades that ended on a fraction now end on a whole number,** rounded up, so none ends weaker (Resin seams goes from 700,038 to 700,000, which reads the same). Levels in between climb there in equal ratios; the Heartbeat and Echo roots add 0.1 a level.
@@ -26,7 +52,7 @@ Owner's asks: "moving animations and short moving/rotating displays of the ship 
 - **Two new rooms:** the Seedling Vaults with the first story, the stasis groves with "The sleepers".
 - **The blue circle round the trunk is gone.** The trunk is larger by a sixth in the top bar, and its amber heart swells with each pulse.
 - "Moving trunk" off stops all of it. Without WebGL the still pictures stay.
-- About 220 KB more to download. A picture of the ship takes 13 to 18 ms and a room 2 ms on a machine without a graphics chip; not measured on a phone.
+- About 220 KB more to download. A room takes 2 ms a picture on a machine without a graphics chip, the ship 35 to 40 ms at this size (corrected in 0.18.0: the 13 to 18 ms first given here were measured without the bubble); not measured on a phone.
 - Looks only: no rule, number or save changed, no bot time moved.
 
 ## 0.15.0 (2026-12-23): the voyage's year
@@ -94,26 +120,3 @@ Owner's ask: "each generator (growth type) unlocked not only increases, but auto
 - Running games: open Galleries stay open, growths that were switched off buy themselves now. Of the ten save fixtures from before the Crown's door, 0.8.0 and older, nine reach the Crown as soon as before or sooner; `v1-galleries` takes 4.92 h instead of 4.86.
 - Save format stays 2 and no entry is new or gone. `auto` stays in the save, always on, for older builds. Fallback branch: `fallback/2026-12-22-before-growth-chain`.
 
-## 0.9.0 (2026-12-22): the Ember Crown
-Owner's asks: "go ember crown"; each new section adds one upgrade to every menu before it. Pick A, "the fire grows with every pulse".
-- **The Ember Crown** opens at its door (1e75 sap, unchanged) and has its own page, Ember. The Hearth Tree's fire grows on every pulse, with nothing to press. It has ten steps: the first needs 380,000 heat, each next one 1.8 times as much.
-- **Each step makes every pulse count once more**, up to 11 times: growths, sap, pulse rings, wounds, studies, K-7s and the fire itself.
-- **Five upgrades that feed it:** Ember root (x1.05, 20 levels), Kiln in the Bark (x1.1, from 100 M deadwood, 12), Hearthfire under WARDEN (x1.2, from 200,000 points, 10), every tended K-7 wherever it works (x1.05), Warm hands in the Grafts (x1.2, from 10 B echoes, 12).
-- After the tenth step the tree is lit and the game waits there; the kindling is a later step. Three new story moments, and the Crown's own text is rewritten.
-- Bots, Spend echoes button, hours from the Crown's door to the tenth step: always open 2.71 (first step 0.35), 10-minute looks 3.6, 3-minute looks 4.2 (averages of 7 start times). All K-7s placed by hand from the door on: breaches 2.42, sap lines 2.92, root beds 2.93.
-- **Nothing before the Crown changed:** all ten older save fixtures reach its door in the same time as in 0.8.0, to the hundredth of an hour, with the same pulse length on loading.
-- Games that stood at the door in 0.8.0 are told that it is open. They light the tree in 2.72 h, or in 1.91 and 1.35 h after waiting there for 3 and 8 h.
-- Working out a week away takes about 14 s in the test, was 19 s on the same machine: a pulse works out what all growths share only once.
-- Save format stays 2: new entries `fire`, `burn`, `life.graft` points in `coal`, `bark.kiln`, `study.hearth`, `mem.warm`, 67 more characters on every save. Saves without them load with the fire cold. Fallback branch: `fallback/2026-12-22-before-ember-crown`.
-
-## 0.8.0 (2026-12-22): returns come last, and every section adds to the ones before
-Owner's asks: "switch grafts and roots. follow the Cifi logic more closely"; "push the returns even further back, after the Warden ... available after the crew is awakened ... the number of K-7's able to be used per return"; "with the number of unlocked modules escalating and growing retroactively after each new unlocked section". Pick A.
-- **Roots** are now the points for rings (before: grafts), with the ring progress on the same page. They open with the Galleries, which now open at 300 sap (before: the first return, or 1M). Levels of sap, growths, deadwood and study points multiply (x1.1, 1.03, 1.1, 1.12) instead of adding.
-- **Growths:** Boughs, Burls and Crowns open for good at 11, 26 and 40 points placed. WARDEN comes with the Heartwood. Neither costs echoes any more.
-- **Grafts** are now the returns (before: roots), the last page. They open with the tenth tended K-7. A return needs 60 rings, 0.3 more after each, and brings 10 times the echoes of its rings for every tended K-7. Root memory is called grafted memory.
-- **Upgrades that grow:** the Bark adds 1, the Heartwood 2, the gardens 3, returns 4. New: Cradle root, Sounding boards, Cradle beams, Seedling care. Echo root, Marrow lining, Root recall and the listening roots stay out of sight until returns open.
-- A tended K-7 takes 4,000 pulses at first (was 1,500).
-- **Switches:** Roots with the Bark, always shared out evenly, also when a new root shows up; memory with the Ember Crown.
-- Bots, hours to the Heartwood / gardens / Ember Crown, 0.7.0 to 0.8.0: always open 2.38 / 4.61 / 6.97 to 2.14 / 4.16 / 6.89; 10-minute looks 5.7 / 9.9 / 16.3 to 5.6 / 9.5 / 14.8; 3-minute looks 9.5 / 15.6 / 26.0 to 7.8 / 13.4 / 21.3. Pinned times changed with this pick.
-- Running games, hours still to go to the Ember Crown, 0.7.0 to 0.8.0: Galleries save 5.81 to 4.82, Bark 4.52 to 3.49, Heartwood door 3.52 to 3.62, with studies 3.34 to 2.35, with every switch 3.21 to 3.20, gardens 0.97 to 0.84, a first life 6.86 to 6.64. Pulse length on loading is unchanged in all seven.
-- Save format stays 2: new entries for the four upgrades, and `plan` (the last seedling's order) is gone. A gardens save goes from 3,818 to 3,225 characters, a first life from 1,057 to 1,090. Fallback branch: `fallback/2026-12-22-before-returns-last`.

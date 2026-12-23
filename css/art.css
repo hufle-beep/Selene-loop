@@ -1,9 +1,9 @@
 /* Painted wood: the pictures in art/ laid over the plain look of style.css. Loaded after it. */
 :root{--frame:url(art/button.webp) 48 60 fill/15px 19px stretch;--wood:url(art/wood.webp)}
-header,nav,.row,.panel,.gr,.con,.pick,dialog{background-image:var(--wood);background-size:512px 160px}
+header,header>.wrap,nav,.row,.panel,.gr,.con,.pick,dialog{background-image:var(--wood);background-size:512px 160px}
 .row,.panel,.gr,.con,.pick{box-shadow:inset 0 1px #6b4a2a88,inset 0 -1px #0b0704,0 2px 6px #0006}
 .con{background-image:radial-gradient(circle at 50% 30%,#4a331a99,#241b1000 70%),var(--wood)}
-header{box-shadow:0 2px 10px #0009}nav{box-shadow:0 -2px 10px #0009}
+header{box-shadow:0 2px 10px #0009;background-position:0 var(--s,0)}nav{box-shadow:0 -2px 10px #0009}
 /* page pictures: the head lies on them */
 .pic{position:relative;isolation:isolate;margin:-14px -16px 0;padding:14px 16px;height:200px;align-items:flex-start!important;align-content:flex-start;justify-content:space-between;overflow:hidden;text-shadow:0 1px 3px #000,0 0 10px #000}
 .pic small{color:var(--fg)}
@@ -22,8 +22,6 @@ header{box-shadow:0 2px 10px #0009}nav{box-shadow:0 -2px 10px #0009}
 .pic.room{margin:8px 0;height:150px;padding:0;border-radius:8px}.pic.room::before{background:var(--p) 50% 58%/cover}
 .pic canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;-webkit-mask:linear-gradient(#0002,#0009 30%,#000 48%,#000 68%,#0000);mask:linear-gradient(#0002,#0009 30%,#000 48%,#000 68%,#0000)}
 .pic.room.sec{display:flex;height:132px;margin:0;padding:10px 14px;align-items:flex-end!important}.pic.room.sec::after{animation:none!important;opacity:1;mix-blend-mode:normal;background:linear-gradient(#0000 35%,#120b06d8)}.pic.room canvas{-webkit-mask:none;mask:none}.pic.live::before{background:var(--bg)}
-.p-ship{height:auto;aspect-ratio:390/215;max-height:360px;width:calc(100% + 32px)}.p-ship::before{background:radial-gradient(ellipse at 50% 50%,#2a1b0e,var(--bg) 72%)}.p-ship::after{content:none}.p-ship canvas{-webkit-mask:none;mask:none;z-index:-1}
-.p-ship.flat{aspect-ratio:auto}.p-ship.flat canvas{display:none}
 /* buttons: a carved frame of twined root. Dim when out of reach, lit from within when it can be pressed */
 .buy,.btn,.gr .buy{border-color:transparent;background:none;isolation:isolate;border-radius:14px}
 .buy::before,.btn::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid transparent;border-image:var(--frame);filter:brightness(.8) saturate(.8)}
@@ -49,7 +47,7 @@ header{box-shadow:0 2px 10px #0009}nav{box-shadow:0 -2px 10px #0009}
 .bar{height:9px;border-radius:5px;background:#120b06;box-shadow:inset 0 1px 3px #000,0 1px #6b4a2a66}
 .bar i{overflow:hidden;position:relative;background:linear-gradient(#ffd591,#f0a03c 38%,#b9651d)}.bar.c i{background:linear-gradient(#c9f4f8,#63c6d4 38%,#2f7f8c)}.bar.g i{background:linear-gradient(#d3f2cf,#8fd092 38%,#4a7f4f)}
 .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 42%,#fff7 50%,#fff0 58%);translate:-60% 0}
-@media(min-width:900px){.pic{margin:0;border-radius:10px;height:230px}.p-ember{height:auto}.p-ship{width:100%}.pic.room{margin:8px 0;height:210px}.pic.room.sec{margin:0}}
+@media(min-width:900px){.pic{margin:0;border-radius:10px;height:230px}.p-ember{height:auto}.pic.room{margin:8px 0;height:210px}.pic.room.sec{margin:0}}
 @media(max-width:400px){.row .buy,.pick .buy{min-width:98px;min-height:54px;padding:7px 12px}.pick{padding:10px 12px}}
 /* moving parts: only what is seen moves, and all of it stops with "Moving trunk" off */
 @media(prefers-reduced-motion:no-preference){
