@@ -48,6 +48,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.27.0:** 0.26.0 loads the save, but the Eddy is wintering again: core memories count as buds without the faster pulses and studies, and in a game thrown back whose tree is not kindled again they are lost. Copy the save first.
 
+**Going back past 0.28.0:** nothing is lost. Older builds count every K-7 at the listening roots at once and show the log newest first.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -75,10 +77,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-fight` | 0.24.0 (`2f7c056`), before the watch and its two new entries in the save |
 | `fallback/2026-12-23-before-ring-rise` | 0.25.0 (`2716087`), before the growing ring rise, the slower bonuses and the new entry in the save |
 | `fallback/2026-12-23-before-the-eddy` | 0.26.0 (`900efcf`), before the Eddy, its full reset and the new entry in the save |
+| `fallback/2026-12-23-before-moving-k7s` | 0.27.0 (`ddd884f`), before K-7s can be moved and the new entry in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.27.0 (`ddd884f`) | the Eddy: core memories, three gifts, a full reset of Act II | full `check.sh` |
 | 0.26.0 (`900efcf`) | rings that rise by more and more, slower bonuses | full `check.sh` |
 | 0.25.0 (`2716087`) | the watch, and the arrival in orbit | full `check.sh` |
 | 0.24.0 (`2f7c056`) | wintering, the second kind of return | full `check.sh` |

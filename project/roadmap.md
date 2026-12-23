@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-23 (0.27.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-23 (0.28.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -37,6 +37,7 @@ Last updated: 2026-12-23 (0.27.0). The order is Claude's proposal; the owner can
 - 0.25.0 the watch: Thorns against the boarders, the hive ship, four upgrades from it, and the arrival in orbit. Act II is complete.
 - 0.26.0 rings that rise by more and more, and bonuses that fill over hours, with 106 new levels.
 - 0.27.0 the Eddy: a full reset of Act II with a page of its own, core memories and three gifts, 26 h from the kindling to orbit.
+- 0.28.0 K-7s that can be moved at any time, and the Ship log from oldest to newest.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -46,7 +47,7 @@ Last updated: 2026-12-23 (0.27.0). The order is Claude's proposal; the owner can
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.27.0.
+- **Play feedback** on 0.28.0.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
@@ -66,8 +67,8 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Done in 0.27.0:** the Eddy in place of wintering, with a page of its own and a full reset.
 - **Older story moments** that don't fit a second time after the Eddy.
 - **Done in 0.25.0:** the watch and the hive ship, the arrival in orbit (1e173 sap in one life since 0.26.0), pictures for the Long Current, the Long Dark, Turnover and the Contested Boughs.
-- **Next, a short push (owner, 2026-12-23, options first):** redistributing the K-7s in the Gardens, and the Ship log's story from oldest to newest.
-- **Before the Watch rework (owner, 2026-12-23, options first):** a graft that stokes the fire in the last empty bowl, from the kindling on. That bowl is Fire-keeping's, which opens only at Tessaly now, so moving it is one option; the Tessaly story names it.
+- **Done in 0.28.0:** redistributing the K-7s in the Gardens, and the Ship log from oldest to newest.
+- **Next, before the Watch rework (owner, 2026-12-23, options first):** a graft that stokes the fire in the last empty bowl, from the kindling on. That bowl is Fire-keeping's, which opens only at Tessaly now, so moving it is one option; the Tessaly story names it.
 - **After it: husks for all of Selene** (owner's ask, 2026-12-23, options first): a category for each tab and resource, with several levels each. Husks now help sap, the fire, WARDEN and the pulse count; Roots, deadwood, K-7s and echoes have nothing.
 - **The star charts and the long brake**, something to do at Turnover and Tessaly, with their own options.
 - **Pictures** for Tessaly and for the Eddy (it uses the Long Dark's now). The owner sees drafts first.

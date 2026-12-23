@@ -138,7 +138,7 @@ test('a wintered game of 0.26.0 keeps all it has: its buds are core memories, an
   for (const f of ['v1-door.json', 'v2-kindled.json', 'v2-act2.json']) { const T = R.fromSave(load(f)); assert.deepEqual([T.buds, T.winters, T.high], [0, 0, 0]); } assert.deepEqual(R.tell(R.fromSave(load('v2-act2.json'))).map(b => b.id), ['winter'], 'a game already in the Long Dark is told of it, once'); assert.ok(!R.tell(R.fromSave(load('v2-tessaly.json'))).some(b => b.id === 'winter'), 'past Tessaly nobody is');
 });
 test('a game thrown back by the Eddy comes through a save whole, before its tree is kindled again; tampered ones come back clean', () => {
-  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-eddy.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.buds > 0 && o.winters === 2 && !o.kindled && o.sec > 0 && o.sec < 5 && o.high === 30 && o.codes === R.CODES_P && o.autoMem); assert.deepEqual(JSON.parse(R.toSave(S)), o); assert.deepEqual(R.tell(S), []); assert.deepEqual([R.autoMemOpen(S), R.hullOk(S), R.year(S) < 270], [true, true, true]);
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-eddy.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.buds > 0 && o.winters === 2 && !o.kindled && o.sec > 0 && o.sec < 5 && o.high === 30 && o.codes === R.CODES_P && o.autoMem); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, late:0}); assert.deepEqual(R.tell(S), []); assert.deepEqual([R.autoMemOpen(S), R.hullOk(S), R.year(S) < 270], [true, true, true]);
   const b = rt(S); R.advance(S, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
   const at = x => { const T = R.fromSave({...o, ...x}); return [T.buds, T.winters, T.high]; }; assert.deepEqual([at({buds:-1, winters:'x', high:-3}), at({buds:2.7, winters:1.5, high:1e9}), at({buds:1e9, winters:3, high:null})], [[0, 0, 0], [2, 1, 48], [R.BLAZE_MAX, 3, 0]]); assert.equal(R.fromSave({...o, codes:-5}).codes, R.CODES_P); assert.equal(R.fromSave({...o, winters:0, codes:5}).codes, 0);
 });
@@ -165,4 +165,10 @@ test('the sap for orbit rose from 1e160 to 1e173 in 0.26.0: an older game that h
 test('a game of 0.26.0, with levels past the old last ones, comes through a save and plays on', () => {
   const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-rise.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.rise === 11 && S.mem.gain > 20 && S.bark.knife > 20 && S.study.grain > 10); for (const k of ['mem', 'bark', 'study', 'rise', 'codes', 'put']) assert.deepEqual(S[k], o[k], k);
   assert.equal(R.needRings(S), 96); const b = rt(S); R.advance(S, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
+});
+test('K-7s moved to the listening roots in this life (0.28.0) come through a save, and an older game has none', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-moved.json'), S = R.fromSave(o); assert.ok(o.late === 4 && S.late === 4 && R.crewHeard(S) === S.crew.hush - 4 && !R.moveCrew(S)); assert.equal(rt(S).late, 4);
+  for (const [x, n] of [[-1, 0], ['x', 0], [2.9, 2], [null, 0], [1e9, S.crew.hush]]) { o.late = x; assert.equal(R.fromSave(o).late, n); }
+  for (const f of ['v2-tessaly.json', 'v2-gardens.json', 'v1-door.json']) { const T = R.fromSave(load(f)); assert.equal(T.late, 0); assert.equal(R.crewHeard(T), T.crew.hush); }
+  const a = R.fromSave(load('v2-moved.json')), b = rt(a); R.advance(a, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(a)));
 });
