@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.29.1. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.29.2. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -164,13 +164,11 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - After it `S.fire` stays 10 and `S.blaze` counts the steps: `fireReq` goes on from the ten (x1.8 each), each gives all sap x`BLAZE` (10). `BLAZE_MAX` 200 only keeps numbers finite.
 - `keepCoal`: while the lit tree waits, a return keeps the Ember root's places in the last life's plan, or a player who follows it would find the root gone after the kindling.
 - A save without `codes` is told of the lit tree again, because that text now explains the codes.
-- Scripts and paintings: the project's shared folder, `act1-end/`.
 
 ## Act II (0.23.0)
-- Owner's pick "A: five sections with wintering" (2026-12-23). Still to come, each with its own options: the star charts and the long brake (Turnover and Tessaly), a picture for Tessaly.
-- Tessaly has no upgrade of its own since. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire. This takes the place of "one upgrade for every menu" in Act II.
+- Owner's pick "A: five sections with wintering" (2026-12-23); what is still to come is in `roadmap.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
 - `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
-- Hours, always open, through the Eddy whenever the hint shows: kindling 10.27, orbit 11.72 h later, 4 times through, Tessaly at 21.2, longest wait 39 min. Looks of 10 and of 3 minutes: about 21 h, often only once through. Older numbers: `measured.md`. Always open, the Long Current opens with the kindling.
+- Hours, always open, through the Eddy whenever the hint shows: kindling 10.27, orbit 11.72 h later, 4 times through, Tessaly at 21.2, longest wait 39 min. Looks of 10 and of 3 minutes: 26.8 and 26.2 h, three times through (21.2 and 20.3 h and mostly once before 0.29.2; averages of 7 start times).
 - **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are.  A save further ahead keeps it.
 - **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Because of the limit any split ends near even.
 
@@ -182,16 +180,17 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **Whorls** (`eddy:true` in `GROWTHS`, `tier4`, 55 points in Roots) only once `S.winters` > 0.
 - **Sap goals** from Turnover on rose with it (`was` holds the old ones, for saves from 0.22.0), or skipping the Eddy would be the fastest way. The story's reason: Selene grows with each core memory placed and drinks more.
 - Hours to the Long Dark, run by run: 10.65, 1.94, 0.36, 0.27, 0.09. Never using the Eddy: none within 60 h. The hint (`winterDue`) shows from `winterFrom`: 9 steps, then 3 past `S.buds` (owner, 0.29.1; scripts: `eddy-hint/`). The question before it always shows.
+- **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words. Variants measured: `eddy-short/`.
 - Automation stays open once `S.winters` > 0 (`autoOpen`, `autoGraftOpen`, `autoBarkOpen`, `autoMemOpen`), husks only with Tessaly.
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
 - **Saves from before 0.29.0** (no `core`): `oldCore` turns core memories and the four husk upgrades for Selene into places worth at least the same. Those husk ids stay in the save as `OLD_HUSKS`. Before 0.27.0 (no `high`): winters don't count towards the gifts, their log entries go.
 - `sapMult` stops at 1e300, what a number holds.
 - `allV`, `milestones` and `crewAll` run many times a pulse: a loop there slows long absences.
 - **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
-- The page's look is in `css/art.css`; pictures `eddy`, `eddy-rings`, `whorl` from `tools/art/eddy/`.
+- Look: `css/art.css`; pictures from `tools/art/eddy/`.
 - Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts and texts: the shared folder, `eddy-points/`.
-- **The boarders (owner):** the Eddy is their home. For Act III see `roadmap.md`; the texts only hint at it.
+- **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
 ## The watch (0.25.0)
 - Owner's pick "A. Whole fight and arrival" (2026-12-23). From the Contested Boughs on (`WATCH` 9, `watchOpen`), Thorns fight the boarders by themselves, on the Watch page. `S.fight`: `g` ground, `st` fight on it (0 to 19), `k` boarders beaten in it, `hp` and `eh` health of both, `rest` seconds left lying, `husk`, `all` husks ever, `xp`, `lv`, `falls`, `kills`, `up` levels, `s` the second counted up to. A return leaves it alone; the Eddy starts it over.

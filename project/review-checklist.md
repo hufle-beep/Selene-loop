@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.29.2 (cold review): a gate put in front of a section lets what lies behind it be reached first, so look for every rule that took "past this number" to mean "past this section"; a state read from this life that a return wipes while its reason stands.
 - 0.29.1 (cold review): a help line that gives a rule and leaves out its lower limit.
 - 0.29.0 (cold review and the full check): a list that finds "the next one" and meets an entry not everyone can get; a value inside a built page that its key does not name; an old limit in the save that a raised goal now passes; story tied to a number that converting an old save fills at once (left: it tells such a player why Selene is suddenly larger and the goals are higher); a drawing that fails when a caller leaves out a new part of the state; a new factor asked for many times a pulse, which made a week away a third slower.
 - 0.28.0 (cold review and the full check): again a comment that swallows the rest of its line, this time another button's handler; a new name in the rules that a browser check already used for its own.

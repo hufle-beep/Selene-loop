@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-23 (0.29.1). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-23 (0.29.2). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -40,6 +40,7 @@ Last updated: 2026-12-23 (0.29.1). The order is Claude's proposal; the owner can
 - 0.28.0 K-7s that can be moved at any time, and the Ship log from oldest to newest.
 - 0.29.0 the Eddy as a return with points in eleven places, five upgrades that strengthen everything, Whorls, and a Selene who grows; 19 h from the kindling to orbit.
 - 0.29.1 the Eddy's hint waits for a higher fire; 12 h from the kindling to orbit.
+- 0.29.2 Tessaly waits for three times through the Eddy, so short visits get its whole story.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -49,7 +50,7 @@ Last updated: 2026-12-23 (0.29.1). The order is Claude's proposal; the owner can
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.29.1.
+- **Play feedback** on 0.29.2.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
@@ -74,6 +75,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **The star charts and the long brake**, something to do at Turnover and Tessaly, with their own options.
 - **Done in 0.29.0:** the Eddy with points, its page and pictures, Fire-keeping from the kindling on.
 - **Done in 0.29.1:** when the Eddy's hint shows, from step 9 on and then 3 past her furthest.
+- **Done in 0.29.2:** Tessaly opens only after three times through the Eddy.
 - **A picture** for Tessaly. The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.
 - **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.

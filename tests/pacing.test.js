@@ -26,6 +26,9 @@ test('always open: orbit 11.7 h after the kindling, and every time she is back i
   const a = f.at; near(a.dark === undefined ? 0 : dark[0], 10.65, 0.1, 'the Long Dark'); [1.94, 0.36, 0.27, 0.09].forEach((h, i) => near(dark[i + 1], h, 0.1, 'back there, time ' + (i + 1))); assert.equal(dark.length, 5); dark.reduce((x, y) => { assert.ok(y < x, dark.join(' ')); return y; });
   assert.equal(f.state.winters, 4); near(a.tessaly, 21.16, 0.3, 'Tessaly'); near(a.ground3 - a.boughs, 0.4, 0.05, 'Selene clear'); near(a.ground6 - a.boughs, 1.07, 0.1, 'the hive loose'); near(a.orbit - a.kindled, 11.72, 0.3, 'orbit'); assert.ok(f.longestWaitMin <= 45, f.longestWaitMin); assert.ok(R.arrived(f.state) && R.grownV(f.state) === 1);
 });
+// Tessaly waits for three times through the Eddy (0.29.2): short visits used to be carried past it overnight, after once. Always open goes four times anyway, so its hours above did not move.
+// 26.8 and 26.2 h on average over 7 start times (21.2 and 20.3 before); these two start at 8:00
+for (const [min, h] of [[10, 31.4], [3, 27.35]]) test(`looks of ${min} minutes: three times through the Eddy, then orbit ${h} h after the kindling`, () => { const f = play('check', {button:true, orbit:true, winter:true, look:min * 60e3, maxH:80}); assert.ok(R.arrived(f.state)); assert.equal(f.state.winters, 3); near(f.at.orbit - f.at.kindled, h, 0.3, 'orbit'); });
 // The rings a return needs and the slower bonuses (0.26.0), as measured for the owner's pick
 test('returning whenever the button lights: 16 returns to the kindling, each one buys something, and the bonuses fill hours after the first', () => {
   const S = R.newGame(0), at = {}; let t = 0, idle = 0, first = 0; const lv = () => R.MEMORY.reduce((a, m) => a + (m.open ? 0 : S.mem[m.id]), 0);

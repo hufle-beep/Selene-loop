@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.29.2 (2026-12-23): Tessaly waits for three times through the Eddy
+Owner's pick: "A. Tessaly waits for 3 times through".
+- **The rule:** Tessaly needs its sap, as before, and three times through the Eddy. With sap enough and too few times Selene stays in the Contested Boughs and the fire goes on growing. The hint then shows at once, and the top bar counts the times. New lines by Fable on the Eddy page, in the help and in the bar.
+- **Why:** sections open while a player is away. Short visits were carried to Tessaly after one time through, and missed the story and the gifts of the second and third.
+- **Kindling to orbit:** always open 11.7 h, unchanged. Looks of 10 and of 3 minutes (averages of 7 start times): 26.8 and 26.2 h with three times through, from 21.2 and 20.3 h with 1.0 and 1.1. Two pinned bot times are new, none changed.
+- **Orbit** is told only once Tessaly is open: held long enough, a life can make more sap than orbit takes (found by the cold review).
+- **Save:** unchanged. A game already at Tessaly stays there; one before it with fewer than three times through is held.
+
 ## 0.29.1 (2026-12-23): the Eddy's hint waits for a higher fire
 Owner's pick: "A. Step 9, then 3 past her furthest".
 - **The hint** comes from kindled step 9 on, and after a time through the Eddy 3 steps past the furthest she has gone (from step 4, and 2 later each time). It is still only a hint: the Eddy can touch her from the first step on.
@@ -111,16 +119,3 @@ Owner's ask: "I want away time. up to 72 hours max stored, and the option for th
 - **Closing the game while it catches up** no longer starts the catch-up over: it goes on where it was. Time that passes meanwhile counts too; before, it was lost.
 - A hidden page now rests, and the time counts as away when it shows again.
 - **Save:** five new entries, `bank`, `pace`, `buy`, `due` and `run`; still version 2. The save of a lit tree grows from 3,434 to about 3,490 characters. No balance number changed, and no pinned bot time moved.
-
-## 0.19.0 (2026-12-23): a picture for each menu, and light that grows with every level
-Owner's ask: "something similar, though not analogous button and choice design for all sub menus, similar to the bark. also ... the completion level of each bark section and every other upgrade too could be indicated with some sort of gradually brightening biolumimescence". Picks: "A: own picture for each menu", and the four drifting rooms "Move them to the Log".
-- **Roots, WARDEN and Grafts have paintings of their own:** tubers under the stump, seven bowls round an eye of light, pods on a young tree. The Gardens use the five pods of their painting. Tap one to read it, then choose in the panel. The hexagons and the long lists are gone.
-- **Blue-green light shows the level** of every upgrade, the Bark's too: dark at 0, brighter with each level, brightest when full. The root or twig to it lights up as well. The numbers stay.
-- Without a last level the light is full at 100 bought of a growth in this life, 20 K-7s at a post, 20 levels of New bark or Nurse logs.
-- **An amber drop** sits on what can be bought now, and in WARDEN and the Gardens on where points or new K-7s go.
-- **Ember:** the five things that feed the fire are coals that glow with their level; a tap opens their page.
-- **Studies and posts take two taps:** look, then Study or Send here. "Cheapest first" is gone, as all studies are in view.
-- **The drifting rooms are in the Log,** each behind its section, with the Seedling Vaults and the Grafts.
-- Choices in view on opening a page at 390 x 866, before / after: Roots 0 of 8 / 8, WARDEN 0 of 7 / 7, Gardens 0 of 5 / 5, Grafts 0 of 7 / 7, the Bark 7 of 8 as before. At 360 x 740 with large text now 4, 5, 5, 4 and 5.
-- About 75 KB more to download. Speed and battery on a phone are not measured.
-- Looks only: no rule, balance number or save changed.
