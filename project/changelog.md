@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.14.0 (2026-12-23): the texts in one voice
+Owner's asks: "calling it mending wounds when there are no wounds left is inconsistent"; "go over the whole game and rewrite if necessary". Picks: B (all fixes and a full story rewrite), then "I approve the full rewrite" after reading the texts.
+- **The Bark mends until the hull holds, then prunes.** The line reads "Mending wound 12 of 80" up to the eightieth wound and "Pruning old bark, cut 81" after it. The label on the trunk, the away report and the help follow. The story moment "The hull holds" says so.
+- **All 31 story moments rewritten in one voice:** the seedling is "you", WARDEN is "it", "she" is Selene alone. 28 of them changed. Two have new titles: "The first Rootlet" and "A channel fills".
+- **Contradictions gone:** one seedling mends before the gardens; WARDEN enters every tended seedling as K-7 and notes their names beside it; the garden seedlings grow once the door is open; "the vault's thinking-knot" is WARDEN.
+- **WARDEN's log is dated** "entry of year 120 of 480", the year of the shower. No text says which year it is now (owner: "no set year, it's done when it's done").
+- **Short texts:** Practised hands, Mender's root, the breaches, three section subtitles, "Quicker Heartwood", and the memory button says Graft. Help answers say "graft" and "upgrade" where they said "buy".
+- Texts only: no rule, number or save changed, no bot time moved. Story ids are the same, so a Ship log shows the new wording for moments already told.
+- Planted faults on `js/rules.js`: see the push report. No cold review: rules, balance and saves are untouched.
+
 ## 0.13.0 (2026-12-23): painted heartwood
 Owner's asks: "smoother and more ornate, more biomechanical and organic/magical wood growth themed"; "B, you can also redraw buttons and animations in this style ... consistency is key". Picks: style B, then "Yes, all of it".
 - **Page pictures** for Roots, WARDEN, Gardens, Grafts and Ember, next to the Bark's trunk. **Six growth pictures** in place of the line drawings.
