@@ -20,6 +20,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.13.0:** nothing is lost, only the look changes.
 
+**Going back past 0.14.0:** nothing is lost, only the texts change.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -35,11 +37,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-22-before-smooth-start` | 0.10.0 (`4fbbed4`), before the second way to the Galleries |
 | `fallback/2026-12-23-before-living-trunk` | 0.11.0 (`c738664`), before the trunk page and the two new entries in the save |
 | `fallback/2026-12-23-before-painted-wood` | 0.12.0 (`2aae353`), before the painted look |
+| `fallback/2026-12-23-before-text-rewrite` | 0.13.0 (`30d0be7`), before the story was rewritten |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.13.0 | painted heartwood: pictures, buttons, moving parts | full `check.sh` |
+| 0.14.0 | the texts in one voice, mending then pruning on the Bark | full `check.sh` |
+| 0.13.0 (`30d0be7`) | painted heartwood: pictures, buttons, moving parts | full `check.sh` |
 | 0.12.0 (`2aae353`) | the Bark as a living trunk, New bark and Nurse logs | full `check.sh` |
 | 0.11.0 (`c738664`) | a smoother start, automatic Roots on the lit tree | full `check.sh` |
 | 0.10.0 (`4fbbed4`) | growths buy the ones before them, new first prices | full `check.sh` |

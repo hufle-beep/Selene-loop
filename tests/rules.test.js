@@ -140,6 +140,11 @@ test('story: told once each, in reach of play, and the lore wording holds', () =
   const miss = R.STORY.map(b => b.id).filter(i => !told.includes(i)); assert.deepEqual(miss, [], 'never told in a full run');
   const txt = ['index.html', 'js/rules.js', 'js/story.js', 'js/app.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8')).join('\n'); assert.ok(txt.length > 50000);
   for (const w of [/the Selene\b(?!:)/i, /ship days?/i, /Babylon|White Star/i, /\bclones?\b/i, /salvage/i]) assert.ok(!w.test(txt), String(w));
+  // 0.14.0, one voice: "she" is Selene alone, WARDEN has one name, one seedling mends before the gardens, and nothing is mended after the hull holds
+  for (const w of [/she is: the Hearth/i, /thinking-knot/i, /Your seedlings mend/, /Placeholder texts/, /sound wood out of/, /always more bark to tend/, /\bbuys? the dearest memory/]) assert.ok(!w.test(txt), String(w));
+  assert.equal(new Set(R.STORY.map(b => b.t)).size, R.STORY.length, 'two moments share a title'); assert.ok(R.STORY.every(b => !/first root\b/i.test(b.t)));
+  assert.ok(/eightieth wound/.test(R.STORY.find(b => b.id === 'hull').x) && /pruning/.test(R.STORY.find(b => b.id === 'hull').x) && R.HULL === 80);   // the story names the number the rules use
+  assert.ok(!/Year 120 of 480\./.test(txt) && /entry of year 120 of 480/.test(txt));   // the log is dated to the shower; no text says which year it is now (owner, 2026-12-23)
 });
 test('the sap ring text follows the memory level; names give way to powers at 1e36', () => {
   const step = (l, k) => { const S = G(S => S.mem.ring = l); return R.sapReq(S, k + 1) / R.sapReq(S, k); };

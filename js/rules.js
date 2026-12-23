@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.13.0';
+const VERSION = 2, BUILD = '0.14.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -9,7 +9,7 @@ const RET_AT = 10;                      // returns, the last part of Act I's cor
 const NEED_BASE = 60, NEED_STEP = 0.3;  // rings needed to return: 60, then 0.3 more after each return
 const ECHO_K7 = 10;                     // each tended K-7 brings this many times the echoes of the rings
 const SLOW_MS = 600000;                 // a pulse ring that takes longer than this brings up the hint to return
-const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts
+const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts; after them the same work is called pruning, cut by cut (texts only)
 
 // Each growth makes the one before it; the first makes sap. Ids never change: saves use them.
 // roots: a growth with this number opens for good once that many root points are placed in one life. Its mem id says in the save that it is open.
@@ -32,15 +32,15 @@ const SECTIONS = [
   {id:'vaults',    name:'Seedling Vaults',    sub:'Root deck \u00b7 seedling stock',         at:0},
   {id:'galleries', name:'Taproot Galleries',  sub:'Power \u00b7 the sap flow',               at:5e3,  quick:1.4, pulses:110},
   {id:'bark',      name:'The Shattered Bark', sub:'Hull \u00b7 the meteor wounds',           at:1e13, quick:1.45},
-  {id:'heartwood', name:'The Heartwood',      sub:'Navigation and WARDEN\u2019s mind',       at:1e28, quick:1.5, hull:true},
-  {id:'gardens',   name:'The Canopy Gardens', sub:'Food, water and light',                at:1e45, quick:1.55},
-  {id:'ember',     name:'The Ember Crown',    sub:'The Hearth Tree and its fire',          at:1e75},   // makes no pulse shorter: its fire makes each one count more often
+  {id:'heartwood', name:'The Heartwood',      sub:'Mind \u00b7 navigation and WARDEN',       at:1e28, quick:1.5, hull:true},
+  {id:'gardens',   name:'The Canopy Gardens', sub:'Life \u00b7 food, water and light',                at:1e45, quick:1.55},
+  {id:'ember',     name:'The Ember Crown',    sub:'Fire \u00b7 the Hearth Tree',          at:1e75},   // makes no pulse shorter: its fire makes each one count more often
 ];
 
 // Grafted memory: bought with echoes, kept for good. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
 const MEMORY = [
   {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, eff:l => `All sap \u00d7${fx(Math.pow(2.2, l))}`,            txt:'Every growth draws richer sap.'},
-  {id:'pulse', name:'Quicker heartwood', base:4,   g:1.9,  max:20, eff:l => `Pulses \u00d7${fx(Math.pow(1.03, l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
+  {id:'pulse', name:'Quicker Heartwood', base:4,   g:1.9,  max:20, eff:l => `Pulses \u00d7${fx(Math.pow(1.03, l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
   {id:'ring',  name:'Softer grain',      base:8,   g:2.1,  max:12, eff:l => `Step between sap rings \u00d7${fx(Math.pow(0.97, l))}`, txt:'Sap rings close sooner.', req:['pulse', 1]},
   {id:'gain',  name:'Louder echoes',     base:10,  g:2.3,  max:20, eff:l => `Echoes \u00d7${fx(Math.pow(1.35, l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
   {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6,  eff:l => `Start each life with ${fmt(startSap(l))} sap`,      txt:'The next pod is left with something to drink.', req:['sap', 1]},
@@ -57,7 +57,7 @@ const GRAFTS = [
   {id:'deep',    name:'Deep root',      mul:1.03, max:50, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
   {id:'beat',    name:'Heartbeat root', per:0.03, max:10, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
   {id:'echo',    name:'Echo root',      per:0.05, max:10, what:'Echoes on return',   txt:'The wood listens harder.', ret:true},
-  {id:'mend',    name:'Mender\u2019s root', mul:1.1, max:20, what:'Deadwood from wounds', txt:'Strips more sound wood out of each wound.', sec:2},
+  {id:'mend',    name:'Mender\u2019s root', mul:1.1, max:20, what:'Deadwood', txt:'Loosens more dead wood at every cut.', sec:2},
   {id:'listen',  name:'Listening root', mul:1.12, max:20, what:'Study points',       txt:'Lets WARDEN hear more of the ship.', sec:3},
   {id:'tend',    name:'Cradle root',    mul:1.03, max:20, what:'Speed at which K-7s grow', txt:'Carries warm sap under the garden beds.', sec:4},
   {id:'coal',    name:'Ember root',     mul:1.05, max:20, what:'Growth of the fire', txt:'Brings the Hearth Tree resin from the deepest channels.', sec:5},
@@ -69,7 +69,7 @@ const WOUND_P = 30;   // pulses to mend one wound
 const BARK = [
   {id:'resin',  name:'Resin seams',     base:6,  g:1.7, max:40, eff:l => `All sap \u00d7${fx(Math.pow(1.4, l))}`,       txt:'Sealed bark loses less sap to the dark.'},
   {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:20, eff:l => `Deadwood \u00d7${fx(Math.pow(1.3, l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
-  {id:'hands',  name:'Practised hands', base:15, g:2.4, max:8,  eff:l => `A wound takes ${woundPulses(l)} pulses`,     txt:'Each wound is mended sooner.'},
+  {id:'hands',  name:'Practised hands', base:15, g:2.4, max:8,  eff:l => `Work at the Bark takes ${woundPulses(l)} pulses`, txt:'Every wound and every cut goes quicker.'},
   {id:'sinew',  name:'Taut sinews',     base:10, g:2,   max:15, eff:l => `Pulses \u00d7${fx(Math.pow(1.03, l))} as fast`, txt:'Living cord strung through the mended wood carries the beat sooner.'},
   {id:'marrow', name:'Marrow lining',   base:20, g:2.2, max:15, eff:l => `Echoes \u00d7${fx(Math.pow(1.12, l))}`,       txt:'Mended wood carries echoes better.', ret:true},
   {id:'ledger', name:'Sounding boards', base:40, g:2.2, max:15, eff:l => `Study points \u00d7${fx(Math.pow(1.04, l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
@@ -103,7 +103,7 @@ const POSTS = [
   {id:'sapline', name:'The sap lines',    per:2.5,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
   {id:'beds',    name:'The root beds',    per:1.15, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck.'},
   {id:'hush',    name:'The listening roots', per:1.3, what:'Echoes',                txt:'They sit still and help the wood remember.', ret:true},
-  {id:'breach',  name:'The breaches',     per:2.2,  what:'Deadwood',                txt:'They work the wounds of the Shattered Bark.'},
+  {id:'breach',  name:'The breaches',     per:2.2,  what:'Deadwood',                txt:'They work the Shattered Bark beside you.'},
   {id:'desk',    name:'WARDEN\u2019s desk', per:1.3, what:'Study points',           txt:'They carry WARDEN what it asks for, and a few things it didn\u2019t.'},
 ];
 const PB = {}; POSTS.forEach(x => PB[x.id] = x);
