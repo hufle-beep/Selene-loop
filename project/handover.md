@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.22.0. Act I is complete. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.23.0. Act I is complete, and the five sections of Act II are in. **Next push: wintering**, the second kind of return, already picked (see Act II below); its fallback branch and save numbers come first. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -32,12 +32,13 @@
 - The owner approved a full rewrite (2026-12-23); the texts are no longer placeholders. The read-through copy is the Claude Doc "Selene Loop 0.14.0: new texts to read".
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
+- The texts of Act II (0.23.0) and the end of the kindling's were written by the model Fable, as the owner asked (2026-12-23). Let Fable write new story texts.
 - WARDEN's log is an entry of year 120, the shower. The present year: next section.
 - Button words: Grow (growths), Place (Roots), Make (Bark), Graft (memory). `rules.test.js` holds the wording checks.
 
 ## The voyage's year (0.15.0)
 - `year(S)` = 240 + 5 x `yearSteps(S)`, never past `VOYAGE` (480). Steps: `S.sec`, the hull (`hullOk`), returns (`retOpen`), `S.fire`, the kindling. Act I has 18, so the lit tree is year 325 and the kindling 330. It hangs on progress alone, like the pulse: nothing reads it, the save has no entry (owner's picks, 2026-12-23).
-- **A new section or act must add its steps** and leave 480 for the end of the game: 150 years are left after Act I. If steps are added before the lit tree, earlier years shift for everyone; say so in the options.
+- **A new section must add its steps.** Act II's five sections add `LEG` = 6 steps each, so they stand at 360, 390, 420, 450 and Tessaly at 480: the voyage's years are used up. If steps are added before the lit tree, earlier years shift for everyone; say so in the options.
 - `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
 - Shown on the Log page only (`#yr`, and `small` in each entry's heading). Measured for the options, to the lit tree, always open / 10-minute / 3-minute looks: rings 3,333 / 452 / 191, lives 38 / 4 / 1, pulses 707,440 / 815,442 / 1,125,605.
 
@@ -47,7 +48,6 @@
 - K-7 posts, Nurse logs and the K-7s' warmth have no final state and stay as they were.
 - Nearly all of the extra speed came from the four pulse upgrades, so `quick` of sections and growths went down and `FIRE_P` up. Measured with every end clean and nothing held back: the Crown 4.29 h, the lit tree 5.98 h, always open. Higher sap doors in place of that made waits of 3 h and more.
 - With all sections, growths and pulse upgrades full, a pulse takes 0.1 s only with all four pulse upgrades; without any one of them it takes 0.12 s.
-- Best life 72 h in, K-7s to one post from the lit tree on, before / after: shared 1.5e120 / 2.1e124, sap lines 7.3e127 / 7.5e130, breaches 4.4e130 / 1.2e132. Hours to the lit tree with every K-7 at one post, before / after: sap lines 10.48 / 10.38, root beds 10.69 / 10.51, listening roots 10.74 / 10.23, breaches 13.91 / 14.77, WARDEN's desk 17.07 / 16.20; sharing stays fastest, 9.59 / 9.14.
 - `fx` shows what upgrades give, without empty decimals; `fmt` shows everything else.
 - Scripts: the project's shared folder, `clean-numbers/`.
 
@@ -96,7 +96,7 @@
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
-2. `bash tools/check.sh` (about a minute without a graphics chip; `quick` leaves out the browser and is only for use while building).
+2. `bash tools/check.sh` (a minute to five, by machine; `quick` leaves out the browser and is only for use while building). The speed test "a week away" allows 20 s and sits near it on a slow cloud machine: 2026-12-23, seven runs each, 0.22.0 took 14.5 to 21.6 s and 0.23.0 13.7 to 21.0 s. Compare with the build before when it fails.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
 5. Push the branch, open a pull request and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
@@ -106,7 +106,7 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, build 0.17.0
+## Bot numbers up to the kindling (Act II: its own section)
 Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.69 h instead of 6.73. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
 
 | | Always open | 10-minute looks | 3-minute looks |
@@ -120,8 +120,6 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 | The fire's first step | 7.05 h | 15.6 h | 19.6 h |
 | The tenth step, the tree is lit | 9.14 h | 18.5 h | 22.8 h |
 | The kindling | 10.67 h | 19.9 h | 25.0 h |
-| The fifth step after it | 11.01 h | 20.3 h | 25.4 h |
-| The tenth | 12.99 h | 22.6 h | 27.5 h |
 
 - In 0.7.0 the Heartwood, gardens and Ember Crown took 2.38 / 4.61 / 6.97 h always open, 5.7 / 9.9 / 16.3 with 10-minute and 9.5 / 15.6 / 26.0 with 3-minute looks.
 - Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
@@ -162,7 +160,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
-- `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest. `S.crew` holds how many work at each of `POSTS`; nothing takes one away, a return neither.
+- `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest (or like the last return; both within `AHEAD`, see Act II). `S.crew` holds how many work at each of `POSTS`; nothing takes one away, a return neither.
 - A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place). Always open on 0.10.0, hours to the Crown: shared 6.9, all at the sap lines 6.4, all at the root beds 6.6, the others 9 and more. To the lit tree sharing is fastest: 9.6, against 10.5 and 10.7; sap lines up to the Crown and shared after it 9.9.
 
 ## The Ember Crown
@@ -177,17 +175,23 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 ## The kindling (0.22.0)
 - Owner's pick "C: B plus five new upgrades". **Act I ends here.** `S.codes` holds the points in WARDEN's kindling codes, up to `CODES_P` (3e10). `studyFlow` sends points there once no open study can take any (`codesOpen`), chosen study or none, from the Crown on. `pulse` sets `S.kindled` when the tree is lit and the codes are full; nothing has to be pressed.
 - After it `S.fire` stays 10 and `S.blaze` counts the steps: `fireReq` goes on from the ten (x1.8 each), each gives all sap x`BLAZE` (10). `BLAZE_MAX` 200 only keeps numbers finite.
-- `kin:true` on an upgrade means the kindling brings it (`added`): `draught`, `ash`, `steady`, `keep`. The gardens' part is `fireK7`, which counts every K-7 twice, and is no post on purpose. **The owner wants these unlocks stretched over Act II's sections later** (`roadmap.md`).
-- Steps after the kindling 48 h in, always open / 10-minute / 3-minute looks: 23 / 19.3 / 18.6. Longest wait up to then about 5 h. K-7s all at one post from the lit tree on, steps and best life after 72 h: shared 25 / 1.9e151, sap lines 23 / 1.2e155, root beds 23 / 1.2e152, listening roots 25 / 2.4e146, breaches 29 / 1.6e164, WARDEN's desk 23 / 3.0e139. The breaches led before this build too (5.6e132 against 2.0e124 shared): their deadwood buys Nurse logs until all 99 K-7s are up.
 - `keepCoal`: while the lit tree waits, a return keeps the Ember root's places in the last life's plan, or a player who follows it would find the root gone after the kindling.
 - A save without `codes` is told of the lit tree again, because that text now explains the codes. Every fixture loads in 0.22.0 with exactly what 0.21.0 gives it, and plays the same until its tree is lit. The points idle on a lit tree flow into the codes (`v2-lit.json`, made by 0.21.0).
 - Scripts and paintings: the project's shared folder, `act1-end/`.
+
+## Act II (0.23.0)
+- Owner's pick "A: five sections with wintering" (2026-12-23). **First push (this one):** the sections, their story, the unlocks spread over them, the K-7 limit, and K-7s that share out like the last return. **Second push: wintering.** After that, what else each section does, its pictures, and the arrival in orbit, each with its own options.
+- Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade for the fire (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 twice 9 (`k7Twice`, `TWICE`; no post on purpose), Fire-keeping 10. This takes the place of "one upgrade for every menu" in Act II.
+- `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
+- Hours, always open / 10-minute / 3-minute looks: Long Current 14.9 / 20.0 / 25.1, Long Dark 19.9 / 20.9 / 26.4, Turnover 29.4 / 24.5 / 30.5, Contested Boughs 45.8 / 35.4 / 38.2, Tessaly 66.5 / 49.8 / 53.9. **Slow on purpose until wintering is in**: with it the options measured Tessaly at 33.2 / 36.8 / 47.3.
+- **Wintering, as picked:** opens with the Long Dark. Starts over: sap, roots, echoes, memory, deadwood, bark, studies and the fire's steps since the kindling. Stays: K-7s, the lit tree, open sections and growths. One bud for each fire step beyond the best before; each bud makes all sap x10 and the fire x1.5 as fast. Buds for every step each time ran away. It needs a hint for when to winter: at +25 / 50 / 100% buds the act ended at 38.7 / 37.5 / 49.2 h always open. Its story text is Fable's to write. `act2/notes.md` in the project's shared folder has every number.
+- **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are. All at the breaches reaches Tessaly at 56.8 h against 66.5 shared, always open; without wintering that gap is wider than the 36.1 against 37.5 of the options. Looks: no difference. A save further ahead keeps it.
+- **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: K-7s never leave a post, so shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Tessaly at 62.1 h always open. Because of the limit any split ends near even.
 
 ## WARDEN's studies
 - Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.
 - `S.move` is the move-on switch; it uses `studySort`. Resting a study also switches move-on off.
 - Prices follow worth, measured before 0.4.0 with four free levels each on the way to 1e45 sap: hours saved always open and with looks were 3.35 / 3.37 for sap, 2.25 / 2.20 growths, 2.38 / 1.33 echoes, 1.16 / 0.29 deadwood. A second way of measuring (levels given the moment the Heartwood opens, always open) gave 3.12, 2.09, 1.99 and 1.79, so deadwood may be somewhat cheap. If a study's effect changes, measure again. Scripts: the project's shared folder, `studies/`.
-- Measured before 0.8.0. In 0.4.1, middle of 25 return habits: 5.03 h with the move-on switch, 6.26 h with every point in Sap flow. With the Spend echoes button 6.35 h (always open), 13.9 and 21.8 h with looks. The five habits that wait for a fifth of a life without a new ring don't get there within 60 h unless they follow the hint.
 - `S.done` still means the Heartwood's door. Bots: `play(style, {goal:4})` goes on to the gardens, `{goal:5}` to the Ember Crown, `{fire:10}` to the lit tree, `{fire:11}` to the first step after the kindling, `{desk:'flow'}` keeps every point on one study.
 - Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. An older build calls such a save damaged, keeps it in `seleneloop.damaged.N` and starts a new game in the slot; no button brings it back. See the warning in `restore-points.md`.
 

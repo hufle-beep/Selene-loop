@@ -27,6 +27,7 @@
 - in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;
 - in `logYears`, `>` against `>=` where an entry's year is compared with the one before: an equal year is set to what it already is;
 - in `lvlOf`, `>=` against `>` at the last level: the line after it then works out the same clean number;
+- in `added`, `>` against `>=` at `ACT1` for a game kindled in 0.22.0: a kindled game is always at the Ember Crown or further, so the upgrades of section 5 are open either way;
 - `>` against `>=` where a number is cut to 1e300, where a tenth is shown (0.004), or `<` against `<=` at exactly 10 in `fx`: the result is the same.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.

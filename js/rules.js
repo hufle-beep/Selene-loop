@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.22.0';
+const VERSION = 2, BUILD = '0.23.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
@@ -36,7 +36,15 @@ const SECTIONS = [
   {id:'heartwood', name:'The Heartwood',      sub:'Mind \u00b7 navigation and WARDEN',       at:1e28, quick:1.35, hull:true},
   {id:'gardens',   name:'The Canopy Gardens', sub:'Life \u00b7 food, water and light',                at:1e45, quick:1.4},
   {id:'ember',     name:'The Ember Crown',    sub:'Fire \u00b7 the Hearth Tree',          at:1e75},   // makes no pulse shorter: its fire makes each one count more often
+  // Act II (owner's pick, 2026-12-23): five sections along the current, found after the kindling, each with one more upgrade for the fire in place of one for every menu.
+  // They make no pulse shorter either: at 0.1 s it has been as short as it gets since the Crown.
+  {id:'current', name:'The Long Current',     sub:'Act II \u00b7 Selene gathers speed',        at:1e105, act:2},
+  {id:'dark',    name:'The Long Dark',        sub:'Act II \u00b7 no star is near',             at:1e110, act:2},
+  {id:'turn',    name:'Turnover',             sub:'Act II \u00b7 she turns and starts to brake', at:1e120, act:2},
+  {id:'boughs',  name:'The Contested Boughs', sub:'Act II \u00b7 boarders in the outer wood',  at:1e132, act:2},
+  {id:'tessaly', name:'Tessaly',              sub:'Act II \u00b7 the end of the current',      at:1e145, act:2},
 ];
+const ACT1 = 5;   // the last section of Act I
 
 // What a level of an upgrade gives. end: what the last level gives, always a clean number (owner, 2026-12-23); the levels before it climb there
 // in equal ratios from from (1 if none is named), or in equal steps with add. per: each level multiplies by this much, for those without a last level to
@@ -55,7 +63,7 @@ const MEMORY = [
   {id:'tier1', max:1, open:'roots'}, {id:'tier2', max:1, open:'roots'}, {id:'tier3', max:1, open:'roots'}, {id:'warden', max:1, open:'heartwood'},   // in saves since the first builds
   {id:'study',  name:'Shared thought',    base:300, g:2.5, max:20, end:1000, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
   {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
-  {id:'keep',  name:'Fire-keeping',      base:1e13, g:3, max:12, end:9, eff:l => `The fire grows \u00d7${fx(lvl('keep', l))} as fast`, txt:'Each new seedling knows by the sound of a fire what it needs.', req:['sap', 1], sec:5, kin:true},
+  {id:'keep',  name:'Fire-keeping',      base:1e13, g:3, max:12, end:9, eff:l => `The fire grows \u00d7${fx(lvl('keep', l))} as fast`, txt:'Each new seedling knows by the sound of a fire what it needs.', req:['sap', 1], sec:10},
 ];
 const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
 
@@ -70,7 +78,7 @@ const GRAFTS = [
   {id:'listen',  name:'Listening root', max:20, end:10, what:'Study points',       txt:'Lets WARDEN hear more of the ship.', sec:3},
   {id:'tend',    name:'Cradle root',    max:20, end:2, what:'Speed at which K-7s grow', txt:'Carries warm sap under the garden beds.', sec:4},
   {id:'coal',    name:'Ember root',     max:20, end:3, what:'Growth of the fire', txt:'Brings the Hearth Tree resin from the deepest channels.', sec:5},
-  {id:'draught', name:'Draught root',   max:20, end:3, what:'Growth of the fire', txt:'Draws air up through the hollow channels, all the way to the coals.', sec:5, kin:true},
+  {id:'draught', name:'Draught root',   max:20, end:3, what:'Growth of the fire', txt:'Draws air up through the hollow channels, all the way to the coals.', sec:6},
 ];
 const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
 
@@ -85,7 +93,7 @@ const BARK = [
   {id:'ledger', name:'Sounding boards', base:40, g:2.2, max:15, end:2, eff:l => `Study points \u00d7${fx(lvl('ledger', l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
   {id:'cradle', name:'Cradle beams',    base:200, g:2.2, max:15, end:2, eff:l => `K-7s grow \u00d7${fx(lvl('cradle', l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
   {id:'kiln',   name:'Kiln',            base:1e8, g:3, max:12, end:4, eff:l => `The fire grows \u00d7${fx(lvl('kiln', l))} as fast`, txt:'Dries deadwood until it burns slow and clean.', sec:5},
-  {id:'ash',    name:'Ash glaze',       base:2e13, g:3, max:12, end:4, eff:l => `The fire grows \u00d7${fx(lvl('ash', l))} as fast`, txt:'Ash and resin, rubbed into the bark around the Crown, so that the heat stays with the fire.', sec:5, kin:true},
+  {id:'ash',    name:'Ash glaze',       base:2e13, g:3, max:12, end:4, eff:l => `The fire grows \u00d7${fx(lvl('ash', l))} as fast`, txt:'Ash and resin, rubbed into the bark around the Crown, so that the heat stays with the fire.', sec:7},
 ];
 // Without a real end (max only keeps the numbers finite; no game gets near it): they come once everything above is full, so that deadwood always has a use (owner, 2026-12-23).
 BARK.push(
@@ -105,7 +113,7 @@ const STUDIES = [
   {id:'grain', name:'Deadwood grain', base:500,  max:10, end:110, eff:l => `Deadwood \u00d7${fx(lvl('grain', l))}`,               txt:'Which wood still holds after the shower.'},
   {id:'nurse', name:'Seedling care',  base:1200, max:10, end:2, eff:l => `K-7s grow \u00d7${fx(lvl('nurse', l))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
   {id:'hearth', name:'Hearthfire',   base:200000, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('hearth', l))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
-  {id:'steady', name:'Steady burning',  base:3e9, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('steady', l))} as fast`, txt:'How to feed a fire that has no last step.', sec:5, kin:true},
+  {id:'steady', name:'Steady burning',  base:3e9, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('steady', l))} as fast`, txt:'How to feed a fire that has no last step.', sec:8},
 ];
 const SB = {}; STUDIES.forEach(x => SB[x.id] = x);
 [MEMORY, GRAFTS, BARK, STUDIES].forEach(ups);   // no id is in two of these lists
@@ -120,14 +128,15 @@ const POSTS = [
   {id:'desk',    name:'WARDEN\u2019s desk', per:1.3, what:'Study points',           txt:'They carry WARDEN what it asks for, and a few things it didn\u2019t.'},
 ];
 const PB = {}; POSTS.forEach(x => PB[x.id] = x);
+const AHEAD = 5;   // a post holds at most this many K-7s more than the emptiest one, so that sending all to one place gains little over sharing (owner's pick, 2026-12-23)
 
 // The Ember Crown: the Hearth Tree's fire grows on every pulse, by itself. Each step makes every pulse count once more, up to 11 times after ten.
 // Its upgrade in the gardens has no post of its own: every tended K-7 warms the fire, wherever it works, so placing them by hand gains little.
 const FIRE_MAX = 10, FIRE_P = 700000, FIRE_G = 1.8, FIRE_K7 = 1.05;
 // The kindling, the end of Act I (owner's pick, 2026-12-23): WARDEN releases its codes for study points that no study can take any more, and with them the lit tree
 // kindles by itself. From then on the fire burns on without a last step: each step costs FIRE_G times the one before, as the ten did, and gives all sap BLAZE times.
-// It brings one more upgrade for the fire to every menu (kin:true); the gardens' has no post again: every K-7 warms the fire a second time.
-const CODES_P = 3e10, BLAZE = 10, BLAZE_MAX = 200;   // BLAZE_MAX only keeps the numbers finite; no game gets near it
+// Act II's sections bring one more upgrade each for it; the one of the Contested Boughs has no post again: every K-7 warms the fire a second time (TWICE).
+const CODES_P = 3e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9;   // BLAZE_MAX only keeps the numbers finite; no game gets near it
 
 // What an upgrade gives: a whole number shows no empty decimals (500 K, never 500.0 K)
 function fx(n){ return n >= 1000 ? fmt(n).replace(/\.0+(?=\u00a0|e|$)/, '') : (+n.toFixed(n < 10 ? 2 : 1)).toString(); }
@@ -149,7 +158,7 @@ const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -159,7 +168,7 @@ const rings = S => S.life.sr + S.life.pr;
 const needRings = S => NEED_BASE + Math.floor(NEED_STEP * S.returns + 1e-9);
 const crewAll = S => { let n = S.free; for (const x of POSTS) n += S.crew[x.id]; return n; };
 const retOpen = S => crewAll(S) >= RET_AT;                                             // tended K-7s are never lost, so this stays open
-const added = (S, x) => S.sec >= (x.sec || 0) && (!x.ret || retOpen(S)) && (!x.kin || S.kindled);             // is the section that brings this upgrade open?
+const added = (S, x) => (S.sec >= (x.sec || 0) || (S.early && x.sec > ACT1)) && (!x.ret || retOpen(S));             // is the section that brings this upgrade open?
 // Powers of the same few numbers are asked for on every pulse, so each is worked out once and kept. The values are exactly those of Math.pow.
 const powers = g => { const t = []; return l => t[l] === undefined ? t[l] = Math.pow(g, l) : t[l]; };
 GROWTHS.forEach(x => x.pow = powers(x.g));
@@ -178,7 +187,8 @@ const milestones = S => SECTIONS.reduce((a, x, i) => i <= S.sec && x.quick ? a *
 const pulseSpeed = S => milestones(S) * memV(S, 'pulse') * graftV(S, 'beat') * barkV(S, 'sinew') * studyV(S, 'tempo');
 const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
 const pulseN = S => 1 + S.fire;                               // how many times a pulse counts: one more for each step of the fire
-const fireK7 = S => Math.pow(FIRE_K7, crewAll(S) * (S.kindled ? 2 : 1));
+const k7Twice = S => S.sec >= TWICE || S.early;               // early: a game kindled in 0.22.0, where the kindling itself brought all five upgrades of Act II, keeps them open
+const fireK7 = S => Math.pow(FIRE_K7, crewAll(S) * (k7Twice(S) ? 2 : 1));
 const fireGain = S => graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * fireK7(S) * graftV(S, 'draught') * barkV(S, 'ash') * studyV(S, 'steady') * memV(S, 'keep');   // heat each time a pulse counts
 const fireReq = S => FIRE_P * Math.pow(FIRE_G, S.fire + S.blaze);      // heat for the next step
 const fireLit = S => S.fire >= FIRE_MAX;
@@ -205,7 +215,7 @@ BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max; l++) x.cost.push(Ma
 const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 // Nothing more to make: at its last level, or it would do nothing any more. The lit tree needs no Kiln until it is kindled, and after the last K-7 no logs.
 const barkDone = (S, id) => S.bark[id] >= BB[id].max || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= TEND_MAX);
-const barkFull = S => BARK.every(x => x.last || (x.kin && !S.kindled) || barkDone(S, x.id));
+const barkFull = S => BARK.every(x => x.last || (x.sec > ACT1 && !added(S, x)) || barkDone(S, x.id));
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
 // One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
 const autoOpen = S => S.sec >= 1 || !!S.told.auto;        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
@@ -221,9 +231,9 @@ const studyTakes = (S, id) => !!id && added(S, SB[id]) && !studyFull(S, id);    
 const studySort = S => STUDIES.filter(x => studyTakes(S, x.id)).sort((a, b) => studyCost(S, a.id) - studyCost(S, b.id));   // those that can still rise, cheapest first
 const hullOk = S => S.wounds >= HULL;
 // The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
-// Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330, and 480 waits for the end of the game. The save has no entry for it.
-const YEAR_0 = 240, YEAR_STEP = 5, VOYAGE = 480;
-const yearSteps = S => S.sec + (hullOk(S) ? 1 : 0) + (retOpen(S) ? 1 : 0) + S.fire + (S.kindled ? 1 : 0);
+// Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The save has no entry for it.
+const YEAR_0 = 240, YEAR_STEP = 5, VOYAGE = 480, LEG = 6;
+const yearSteps = S => Math.min(S.sec, ACT1) + LEG * Math.max(0, S.sec - ACT1) + (hullOk(S) ? 1 : 0) + (retOpen(S) ? 1 : 0) + S.fire + (S.kindled ? 1 : 0);
 const year = S => Math.min(VOYAGE, YEAR_0 + YEAR_STEP * yearSteps(S));
 
 /* ----- actions: each returns true when it did something ----- */
@@ -278,9 +288,18 @@ function studyNext(S){ const x = studySort(S)[0]; if (x) S.desk = x.id; }       
 function choose(S, id){ if (!Object.hasOwn(SB, id) || !studyOpen(S) || !added(S, SB[id])) return false; if (S.desk === id) { S.desk = ''; S.move = false; } else S.desk = id; studyFlow(S); return true; }   // a second tap rests it, and moving on by itself with it
 const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listening roots come with returns
 // Seedlings that are grown go to the chosen post, or evenly to all when sharing is on; without either they wait, and none is lost.
+// The chosen post takes them until it is AHEAD of the emptiest one, sharing by the last return likewise; then they go where the fewest are.
+const crewLast = S => POSTS.some(x => S.crewWas[x.id] > 0);      // has there been a return with K-7s at work?
 function crewFlow(S){
-  while (S.free > 0) { const id = S.share ? POSTS.filter(x => postOpen(S, x.id)).reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id : S.post; if (!id || !postOpen(S, id)) return; S.free--; S.crew[id]++; }
+  while (S.free > 0) {
+    if (!S.share && !(S.post && postOpen(S, S.post))) return;
+    const open = POSTS.filter(x => postOpen(S, x.id)), few = open.reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id, room = id => S.crew[id] < S.crew[few] + AHEAD;
+    const id = S.share ? S.asLast && crewLast(S) ? crewNext(S, open.filter(x => room(x.id))) : few : room(S.post) ? S.post : few;
+    S.free--; S.crew[id]++;
+  }
 }
+// Like the last return: the next K-7 goes to the post that is furthest behind its share of then. Without a share a post gets one only when no other has room.
+function crewNext(S, list){ const want = x => S.crewWas[x.id] / (S.crew[x.id] + 1); return list.reduce((a, x) => want(x) > want(a) || (want(x) === want(a) && S.crew[x.id] < S.crew[a.id]) ? x : a).id; }
 function sendTo(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id)) return false; S.post = S.post === id ? '' : id; S.share = false; crewFlow(S); return true; }   // a second tap: new ones wait
 function shareOut(S){ if (S.sec < 4) return false; S.share = !S.share; S.post = ''; crewFlow(S); return true; }
 function mendBuy(S, id){
@@ -293,6 +312,7 @@ function doReturn(S){
   S.echoes += e; S.echoesAll += e; S.returns++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
+  if (!(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return
   if (L.order.length) S.plan = fireRests(S) ? keepCoal(S.plan, L.order) : L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
   S.life = newLife(S); S.acc = 0; return e;
 }
@@ -363,7 +383,7 @@ function pulse(S, hold){
   if (S.sec >= 4 && crewAll(S) < TEND_MAX) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; crewFlow(S); } }
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { S.sp = over(S.sp, STUDY_P, K); L.pts += studyGain(S); } studyFlow(S); }   // K stays far under STUDY_P: one filling a pulse at most
   const was = S.sec;
-  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S))) break; S.sec++; }
+  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled)) break; S.sec++; }
   if (burning(S)) {
     S.burn += K * fireGain(S);
     while (burning(S) && S.burn >= fireReq(S)) { S.burn -= fireReq(S); if (fireLit(S)) S.blaze++; else S.fire++; }
@@ -419,6 +439,10 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
   POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, TEND_MAX);
   S.tp = int(o.tp, 0, 1e9); S.post = typeof o.post === 'string' && Object.hasOwn(PB, o.post) ? o.post : ''; S.share = !!o.share; if (S.share) S.post = '';
+  S.asLast = !!o.asLast; POSTS.forEach(x => S.crewWas[x.id] = int((o.crewWas || {})[x.id], 0, TEND_MAX));   // before 0.23.0 no return kept them
+  if (!S.kindled) S.sec = Math.min(S.sec, ACT1);
+  S.early = S.kindled && (o.early === true || !Object.hasOwn(o, 'early'));
+  if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= SECTIONS[S.sec + 1].at) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
   S.bank = int(o.bank, 0, BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 4 * AWAY_MAX);   // before 0.20.0 there was none: nothing stored, buying on
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name

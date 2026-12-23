@@ -113,10 +113,12 @@ function catchUp(lg, title, over){   // plays S.run. last stays where it is, so 
     beats(); draw(true);
   })();
 }
+// A game kindled in 0.22.0 has had these sections' upgrades since then, so their story moments say so.
+const had = b => S.early && ['current', 'dark', 'turn', 'stair', 'tessaly'].includes(b.id) ? '<p><small>In your game this has fed the fire since the kindling.</small></p>' : '';
 function beats(){
   const due = tell(S); if (!due.length) return;
   if (tab !== 'log') fresh.log = true;
-  due.forEach(b => { if (b.pop && SET.story === 'pop') say({h:b.t, x:`${roomPic(b.id)}<p>${b.x}</p>`}); });
+  due.forEach(b => { if (b.pop && SET.story === 'pop') say({h:b.t, x:`${roomPic(b.id)}<p>${b.x}</p>${had(b)}`}); });
   save();
 }
 function tick(){
@@ -293,15 +295,16 @@ function vMind(){
 /* The Canopy Gardens (CIFI's crew): one post chosen, and every new seedling goes there. */
 function vGardens(){
   if (!postOpen(S, selP)) selP = 'sapline';
-  build('v-gardens', [selP, S.post, S.share, retOpen(S), S.sec].join('|'), () => { const x = PB[selP]; return `${spots('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)), selP)}
+  build('v-gardens', [selP, S.post, S.share, S.asLast, retOpen(S), S.sec, S.returns > 0, POSTS.map(x => S.crewWas[x.id]).join()].join('|'), () => { const x = PB[selP]; return `${spots('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)), selP)}
     <div class="pick" id="gardens-panel"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="ce-now"></span><span class="num nx" id="ce-next"></span></div>${chosen('post', x.id, S.post === x.id, true, 'Send here', 'Let them wait')}</div>
     <div class="head"><h2>The Canopy Gardens</h2><div class="stat"><div class="c"><b id="ca"></b><small>K-7s</small></div></div></div>
     <div class="panel"><div class="prog"><p><span id="cw"></span><span class="num" id="cr"></span></p><div class="bar g"><i id="cf"></i></div></div>
-      <div class="tr"><p>Share out evenly<small>Each new K-7 goes where the fewest are</small></p>${togg('evenly" id="evenly', S.share, 'Share new K-7s out evenly')}</div></div>
+      <div class="tr"><p>Share out by themselves<small>${S.asLast && crewLast(S) ? 'New K-7s keep the shares named below' : 'Each new K-7 goes where the fewest are'}</small></p>${togg('evenly" id="evenly', S.share, 'Share new K-7s out by themselves')}</div></div>
+    ${S.returns > 0 ? `<div class="fld"><p>How they share out<small>${crewLast(S) ? (S.asLast ? S.share ? 'They keep the shares of this return: ' : 'Once the switch above is on, they keep the shares of this return: ' : 'Your last return: ') + POSTS.filter(x => S.crewWas[x.id]).map(x => `${x.name.replace(/^The /, '').replace(/^./, c => c.toUpperCase())} ${S.crewWas[x.id]}`).join(', ') : S.asLast ? 'Evenly until your next return, then by the shares of that moment.' : 'The first return to follow is your next one.'}</small></p><div class="seg" role="group" aria-label="How new K-7s share out">${[['', 'Share evenly'], ['1', 'Like last return']].map(([v, t]) => `<button data-act="crewlike" data-id="${v}" aria-pressed="${S.asLast === !!v}">${t}</button>`).join('')}</div></div>` : ''}
     <small id="cn"></small>${S.sec >= 5 ? '<small id="cx"></small>' : ''}`; });
   const n = crewAll(S), full = n >= TEND_MAX, q = tendReq(S);
   T('ca', n); T('cw', full ? 'Every bed is empty' : `K-7 number ${n + 1} is growing`); T('cr', full ? '' : `${fmt(S.tp)} of ${fmt(q)} pulses`); X('cf', full ? 1 : S.tp / q);
-  T('cn', S.free ? `${S.free} waiting. Choose a post, or share them out.` : 'A K-7 stays at its post for good.'); T('cx', `Wherever they work, all of them warm the Hearth Tree\u2019s fire: it grows \u00d7${fx(fireK7(S))} as fast, each one \u00d7${FIRE_K7}${S.kindled ? ', and since the kindling once more' : atLit()}.`);
+  T('cn', S.free ? `${S.free} waiting. Choose a post, or share them out.` : `A K-7 stays at its post for good. A post takes new ones until it is ${AHEAD} ahead of the emptiest; after that they go where the fewest are.`); T('cx', `Wherever they work, all of them warm the Hearth Tree\u2019s fire: it grows \u00d7${fx(fireK7(S))} as fast, each one \u00d7${FIRE_K7}${k7Twice(S) ? ', and since the ' + (S.sec >= TWICE ? 'Contested Boughs' : 'kindling') + ' once more' : atLit()}.`);
   POSTS.filter(x => postOpen(S, x.id)).forEach(x => { const k = S.crew[x.id], on = S.post === x.id; spotSet('pod', x, k / GLOW_POST, String(k), false, on, `K-7s here${on ? ', new ones too' : ''}`); });
   T('ce-now', `${S.crew[selP]} here. ${PB[selP].what} \u00d7${fx(crewV(S, selP))}`); T('ce-next', `Each one \u00d7${PB[selP].per}`);
 }
@@ -309,7 +312,7 @@ function vGardens(){
 const TIPS = [[24, 45], [78, 50], [11, 48], [86, 35], [19, 31], [72, 34], [36, 37], [66, 24], [30, 23], [50, 27]];   // where each branch burns on the picture, in percent; lit from the lowest up
 const feeds = () => [['Ember root', 'roots', 'Roots', graftV(S, 'coal'), S.life.graft.coal / GB.coal.max, 'coal'], ['Kiln', 'bark', 'the Bark', barkV(S, 'kiln'), S.bark.kiln / BB.kiln.max, 'kiln'], ['Hearthfire', 'mind', 'WARDEN', studyV(S, 'hearth'), S.study.hearth / SB.hearth.max, 'hearth'], ['K-7s', 'gardens', 'the Gardens', fireK7(S), crewAll(S) / TEND_MAX, '']]
   .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'grafts', 'Grafts', memV(S, 'warm'), S.mem.warm / MB.warm.max, 'warm']] : [])   // name, page, what the page is called, what it does, how far it is, the upgrade
-  .concat(S.kindled ? [['Draught root', 'roots', 'Roots', graftV(S, 'draught'), S.life.graft.draught / GB.draught.max, 'draught'], ['Ash glaze', 'bark', 'the Bark', barkV(S, 'ash'), S.bark.ash / BB.ash.max, 'ash'], ['Steady burning', 'mind', 'WARDEN', studyV(S, 'steady'), S.study.steady / SB.steady.max, 'steady']] : [])
+  .concat([['draught', GB, 'roots', 'Roots', graftV, S.life.graft], ['ash', BB, 'bark', 'the Bark', barkV, S.bark], ['steady', SB, 'mind', 'WARDEN', studyV, S.study]].filter(([id, l]) => added(S, l[id])).map(([id, l, tab, page, v, have]) => [l[id].name, tab, page, v(S, id), have[id] / l[id].max, id]))   // Act II brings these one by one
   .concat(S.returns && memOpen(S, 'keep') ? [['Fire-keeping', 'grafts', 'Grafts', memV(S, 'keep'), S.mem.keep / MB.keep.max, 'keep']] : []);
 const codesLeft = () => { const g = studyGain(S) / STUDY_P * pulseN(S); return Math.ceil((CODES_P - S.codes) / g) * pulseMs(S); };   // how long at the pace of now
 function vEmber(){
@@ -336,14 +339,14 @@ function goal(){
   if (S.sec >= 4 && !retOpen(S)) return {t:`Grafts: tend ${RET_AT} K-7s`, f:crewAll(S) / RET_AT, pct:`${crewAll(S)} of ${RET_AT}`};
   if (S.sec >= 5 && !fireLit(S)) return {t:`The Hearth Tree: step ${S.fire + 1} of ${FIRE_MAX}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
   if (fireRests(S)) return {t:codesOpen(S) || S.codes ? 'The kindling: WARDEN\u2019s codes' : 'The kindling: finish every study', f:S.codes / CODES_P, pct:`${Math.floor(S.codes / CODES_P * 100)}%`};
-  if (S.kindled && burning(S)) return {t:`The kindled fire: step ${S.blaze + 1}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
+  if (S.sec === SECTIONS.length - 1 && burning(S)) return {t:`The kindled fire: step ${S.blaze + 1}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
   const n = SECTIONS[S.sec + 1]; if (!n) return null;
   const sapF = Math.log10(1 + L.made) / Math.log10(1 + n.at), hull = n.hull && !hullOk(S);
   if (n.pulses) return {t:`${n.name}: ${fmt(n.at)} sap or ${n.pulses} pulses`, f:Math.max(sapF, L.pulses / n.pulses), pct:`${Math.floor(Math.max(sapF, L.pulses / n.pulses) * 100)}%`};   // how near the nearer of the two is: both numbers would not fit a phone
   return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:`${fmt(L.made)}`};
 }
 function vLog(){
-  build('v-log', S.log.join() + S.sec + '|' + year(S), () => { const ys = logYears(S); return `${sectionsHtml()}<h2>Ship log</h2><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).reverse().map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3>${roomPic(b.id)}<p>${b.x}</p></article>`).join('')}`; });
+  build('v-log', S.log.join() + S.sec + '|' + year(S), () => { const ys = logYears(S); return `${sectionsHtml()}<h2>Ship log</h2><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).reverse().map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3>${roomPic(b.id)}<p>${b.x}</p>${had(b)}</article>`).join('')}`; });
 }
 const FAQ = [
   ['How do I start?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, for example.'],
@@ -355,10 +358,10 @@ const FAQ = [
   ['What does the Shattered Bark do?', `You mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. Eighty wounds close the hull. After that you prune the old bark at the same pace, and every cut gives deadwood as before.`, () => S.sec >= 2],
   ['What is deadwood for once the Bark is full?', 'New bark and Nurse logs. They show up on the trunk when everything else there is done, and they have no last level: each one costs two and a half times the one before. Nurse logs stop when the last K-7 is up.', () => S.sec >= 5 && (barkFull(S) || S.bark.newbark + S.bark.log > 0)],
   ['How do WARDEN\u2019s studies work?', () => `Every ${STUDY_P} pulses WARDEN gathers points, more with more rings. Under WARDEN, tap a study and choose it, and the points go there until you choose another. Points wait while no study can take them${S.sec >= 5 ? ', except for those that go to the kindling codes once every study is finished' : ''}. Levels stay for good.`, () => studyOpen(S)],
-  ['What do the tended K-7s do?', () => `They grow up one after another, each after more pulses than the last, and none is ever lost. Under Gardens, choose the post new ones go to, or share them out evenly. Each makes the work at its post stronger and stays there. Without a choice they wait.${S.sec >= 5 ? ' Every one of them also warms the Hearth Tree\u2019s fire, wherever it works.' : ''}`, () => S.sec >= 4],
+  ['What do the tended K-7s do?', () => `They grow up one after another, each after more pulses than the last, and none is ever lost. Under Gardens, choose the post new ones go to, or let them share out by themselves.${S.returns > 0 ? ' They go where the fewest are, or, with Like last return, keep the shares the posts had at the last return before that choice, however often you return. To set new shares, send K-7s to posts yourself and return.' : ''} A post takes new ones until it is ${AHEAD} ahead of the emptiest one; after that they go where the fewest are. Each makes the work at its post stronger and stays there. Without a choice they wait.${S.sec >= 5 ? ' Every one of them also warms the Hearth Tree\u2019s fire, wherever it works.' : ''}`, () => S.sec >= 4],
   ['How does the Ember Crown work?', `The Hearth Tree\u2019s fire grows on every pulse, by itself, and there is nothing to press. After each of its ${FIRE_MAX} steps every pulse counts once more, so after all of them a pulse does the work of ${FIRE_MAX + 1}. Where a page asks for a number of pulses, each one counts that often too. The Ember page shows what makes the fire grow faster, and a tap there opens the page it comes from.`, () => S.sec >= 5],
-  ['What is the kindling?', () => `What the lit tree is for. WARDEN keeps its codes and releases them for ${fmt(CODES_P)} study points. Points go there by themselves once no study can take any more, and none that are there are lost in a return. With the last of them the tree kindles.${S.kindled ? ` Since then the fire has no last step: each one makes all sap \u00d7${BLAZE}, and every page before the Ember Crown has one more thing to feed it. In the Gardens that is every K-7, which warms the fire a second time.` : ''}`, () => fireLit(S)],
-  ['What does a new section change on the older pages?', 'Each one adds an upgrade to every upgrade page before it, so each brings more than the last. They show up by themselves.', () => S.sec >= 2],
+  ['What is the kindling?', () => `What the lit tree is for. WARDEN keeps its codes and releases them for ${fmt(CODES_P)} study points. Points go there by themselves once no study can take any more, and none that are there are lost in a return. With the last of them the tree kindles.${S.kindled ? ` Since then the fire has no last step: each one makes all sap \u00d7${BLAZE}, and ${S.early ? 'five more things feed it' : 'the sections that lie along the current each bring one more thing to feed it'}.` : ''}`, () => fireLit(S)],
+  ['What does a new section change on the older pages?', () => `Each one adds an upgrade to every upgrade page before it, so each brings more than the last.${S.kindled && !S.early ? ' After the kindling each brings one more thing to feed the Hearth Tree\u2019s fire.' : ''} They show up by themselves.`, () => S.sec >= 2],
   ['When should I return?', 'Once you have the rings it needs and new ones come slowly. When a pulse ring takes more than 10 minutes, a line under the return button says so. A return brings echoes: more with more rings, and more with every tended K-7. The rings needed rise slowly.', () => retOpen(S)],
   ['What stays after a return?', () => `Echoes, grafted memory, open sections and growths, deadwood and what you made with it, your work at the Bark, WARDEN\u2019s studies with the points already in them, tended K-7s, ${S.sec >= 5 ? 'the Hearth Tree\u2019s fire, ' : ''}${fireLit(S) ? 'WARDEN\u2019s codes, ' : ''}and the Ship log. Sap, growths, roots, study points still waiting and rings start over.`, () => retOpen(S)],
   ['How do I spend echoes?', 'On grafted memory, under Grafts. Tap a pod to choose for yourself, or press Spend echoes: it grafts the dearest memory you have echoes for, again and again, until the echoes run short. Grafted memory stays for good.', () => S.returns > 0],
@@ -369,7 +372,7 @@ const FAQ = [
   ['Does Selene grow while I am away?', () => `Yes, if you want her to. When you come back after 5 minutes or more, the game asks: Selene can grow for that time at once, for up to seven days, just as she would with the game open. Or you keep it stored. The store holds ${BANK_MAX / 3600000} hours, and only what goes past that is lost. Under More you can give one answer for every time.`],
   ['What is stored time for?', `Playing faster. While time is stored, the speeds ${PACES.map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. You can also use all of it at once, under More.`],
   ['What does automatic buying do with stored time?', 'It has a switch of its own, under More and in the question when you come back. On, everything that buys itself goes on doing so. Off, no growth or root, nothing on the Bark and no memory is bought by itself while time away is used at once or a speed above 1\u00d7 is on, so Selene saves up. You can still buy by hand.'],
-  ['What year is it?', () => `The Ship log says. Selene\u2019s voyage takes ${VOYAGE} years, and the year moves on by ${YEAR_STEP} with each step forward. It follows what is done, however long that takes.`],
+  ['What year is it?', () => `The Ship log says. Selene\u2019s voyage takes ${VOYAGE} years, and the year moves on by ${YEAR_STEP} with each step forward${S.kindled ? `, and by ${YEAR_STEP * LEG} with each section after the kindling` : ''}. It follows what is done, however long that takes.`],
   ['Are there keyboard shortcuts?', () => `Keys 1 to 6 grow each growth${retOpen(S) ? ' and R returns to Selene' : ''}.`],
 ];
 /* ----- the Android app: its own updates and save files (the page itself is the same everywhere) ----- */
@@ -520,7 +523,7 @@ const ACT = {
   pace:id => { setPace(S, +id); awOpen = false; }, speeds:() => { awOpen = true; drawAw(); $('aw').querySelector('[aria-pressed=true]').focus({preventScroll:true}); },
   buying:() => { S.buy = !S.buy; document.querySelectorAll('[data-act=buying]').forEach(b => b.setAttribute('aria-pressed', S.buy)); },
   useall:() => S.bank && say({h:'Use all stored time now?', x:`<p>Selene grows for ${hrs(S.bank)} at once, and the store is empty afterwards.${S.buy ? '' : ' Nothing buys itself meanwhile, because automatic buying is off.'}</p>`, b:[['Use it now', () => { useBank(S); catchUp(true, 'Stored time used'); }], ['Keep it stored']]}),
-  post:id => sendTo(S, id), evenly:() => shareOut(S),
+  post:id => sendTo(S, id), evenly:() => shareOut(S), crewlike:v => { S.asLast = !!v; crewFlow(S); },
   automem:() => { S.autoMem = !S.autoMem; if (S.autoMem) { if (!resting(S)) ACT.spend(); } else if (!autoMemOpen(S)) toast(LATER); }, autobark:() => { S.autoBark = !S.autoBark; if (!resting(S)) autoSpend(S); },
   ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();
     say({h:'Return to Selene?', x:`<p>This seedling closed ${rings(S)} rings. Its life ends here, and with ${crewAll(S)} K-7s tended, <b>${fmt(echoGain(S))} echoes</b> stay in the wood.</p><p class="dim">Sap, growths, roots and rings start over. Grafted memory, deadwood, studies, tended K-7s${S.sec >= 5 ? ', the fire' : ''} and open sections stay.${S.life.pts >= 1 ? ` ${fmt(S.life.pts)} study points still waiting are lost.` : ''}</p>`, b:[['Return', returnNow], ['Keep growing']]}); },

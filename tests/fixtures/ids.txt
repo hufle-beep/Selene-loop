@@ -2,7 +2,7 @@ GROWTHS rootlet runner taproot bough burl crown
 MEMORY sap pulse ring gain store tier1 tier2 tier3 warden study warm keep
 GRAFTS sapwood deep beat echo mend listen tend coal draught
 BARK resin knife hands marrow sinew ledger cradle kiln newbark log ash
-SECTIONS vaults galleries bark heartwood gardens ember
+SECTIONS vaults galleries bark heartwood gardens ember current dark turn boughs tessaly
 STUDIES flow form recall grain tempo nurse hearth steady
-STORY wake root runner ring log1 ready ret1 pods galleries graft short boughs auto bark w10 w25 burls r10 w50 r15 hull door warden study1 gardens tended tend10 ember fire1 fire5 lit kindle blaze1
+STORY wake root runner ring log1 ready ret1 pods galleries graft short boughs auto bark w10 w25 burls r10 w50 r15 hull door warden study1 gardens tended tend10 ember fire1 fire5 lit kindle blaze1 current draught dark glaze turn steady stair tessaly keeping
 POSTS sapline beds hush breach desk
