@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.23.0 (cold review): a rule that takes its own result as its next target drifts, and a test with one round misses it; a choice that looks taken while the switch it needs is off; story that announces what an older save has had for long.
 - 0.22.0 (cold review): something that rests for a while and wakes again is forgotten by what copies the last life; a text rewritten for a new rule never reaches players who were told the old one; a help entry tied to a state that can now end again.
 - 0.21.0 (cold review): a new branch that returns before an older safeguard further down (points stuck on a root that does nothing any more); a remembered list wiped by an empty life; a list that names what is still closed.
 - 0.20.0 (cold review): a snapshot taken for an open question and put back after another pop-up changed the same number; a save made before the answer that forgets what the question was about; pop-up buttons that still work during a catch-up; an Escape handler that serves only some pop-ups; a switch that a short absence forgets; a comment that swallows the rest of its line.

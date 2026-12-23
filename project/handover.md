@@ -96,7 +96,7 @@
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
-2. `bash tools/check.sh` (about a minute without a graphics chip; `quick` leaves out the browser and is only for use while building).
+2. `bash tools/check.sh` (a minute to five, by machine; `quick` leaves out the browser and is only for use while building). The speed test "a week away" allows 20 s and sits near it on a slow cloud machine: 2026-12-23, six runs, 0.22.0 took 18.3 to 19.8 s and 0.23.0 14.4 to 21.0 s. Compare with the build before when it fails.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
 5. Push the branch, open a pull request and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
@@ -186,7 +186,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Hours, always open / 10-minute / 3-minute looks: Long Current 14.9 / 20.0 / 25.1, Long Dark 19.9 / 20.9 / 26.4, Turnover 29.4 / 24.5 / 30.5, Contested Boughs 45.8 / 35.4 / 38.2, Tessaly 66.5 / 49.8 / 53.9. **Slow on purpose until wintering is in**: with it the options measured Tessaly at 33.2 / 36.8 / 47.3.
 - **Wintering, as picked:** opens with the Long Dark. Starts over: sap, roots, echoes, memory, deadwood, bark, studies and the fire's steps since the kindling. Stays: K-7s, the lit tree, open sections and growths. One bud for each fire step beyond the best before; each bud makes all sap x10 and the fire x1.5 as fast. Buds for every step each time ran away. It needs a hint for when to winter: at +25 / 50 / 100% buds the act ended at 38.7 / 37.5 / 49.2 h always open. Its story text is Fable's to write. `act2/notes.md` in the project's shared folder has every number.
 - **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are. All at the breaches reaches Tessaly at 56.8 h against 66.5 shared, always open; without wintering that gap is wider than the 36.1 against 37.5 of the options. Looks: no difference. A save further ahead keeps it.
-- **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`; `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Tessaly at 61.9 h always open. Because of the limit any split ends near even.
+- **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: K-7s never leave a post, so shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Tessaly at 62.1 h always open. Because of the limit any split ends near even.
 
 ## WARDEN's studies
 - Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.

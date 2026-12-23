@@ -8,7 +8,7 @@ Owner's picks: "A: five sections with wintering" (this is its first push; winter
 - **The five fire upgrades of 0.22.0 come one by one**, one with each section: Draught root, Ash glaze, Steady burning, every K-7 warming the fire twice, Fire-keeping. A game kindled in 0.22.0 keeps all five.
 - **Nine new story moments**, and a new last paragraph for the kindling, written by Fable (owner's wish).
 - **K-7s: at most 5 more at one post than at the emptiest.** After that new ones go where the fewest are. What is already further ahead stays.
-- **Gardens, after the first return: "Share evenly" or "Like last return".** New K-7s then keep the shares the posts had at the last return, within the same limit.
+- **Gardens, after the first return: "Share evenly" or "Like last return".** New K-7s then keep the shares the posts had at the last return, within the same limit and through later returns, until K-7s are sent by hand again.
 - **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 66.5 / 49.8 / 53.9. Nothing up to the kindling changes. One pinned bot time changed with the pick: after the kindling the fire climbs more slowly, and the Long Current opens 4.2 h later, always open.
 - **Save:** three new entries, `asLast`, `crewWas` and `early`; still version 2. Every older save loads with all it had.
 

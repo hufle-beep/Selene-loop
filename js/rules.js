@@ -312,7 +312,7 @@ function doReturn(S){
   S.echoes += e; S.echoesAll += e; S.returns++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
-  S.crewWas = Object.assign({}, S.crew);
+  if (!(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return
   if (L.order.length) S.plan = fireRests(S) ? keepCoal(S.plan, L.order) : L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
   S.life = newLife(S); S.acc = 0; return e;
 }
