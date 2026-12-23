@@ -38,6 +38,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.22.0:** older builds load the save with the tree lit, but drop WARDEN's codes, the kindling, the steps after it and the levels of the four new upgrades. Copy the save first.
 
+**Going back past 0.23.0:** 0.22.0 loads the save at the Ember Crown, with the kindling, the fire's steps and all levels, and opens all five fire upgrades at once; it forgets the sections of Act II and the K-7s of the last return. Back in 0.23.0, such a game keeps the five open and finds its sections again by its best life.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -60,11 +62,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-stored-time` | 0.19.0 (`2adad7f`), before stored time and its five entries in the save |
 | `fallback/2026-12-23-before-roots-follow` | 0.20.0 (`a717617`), before Roots that follow the last life and their two entries in the save |
 | `fallback/2026-12-23-before-kindling` | 0.21.0 (`2eebee7`), before the kindling and its three new entries in the save |
+| `fallback/2026-12-23-before-act2` | 0.22.0 (`8816916`), before Act II's sections and three new entries in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.21.0 | Roots that follow the last life | full `check.sh` |
+| 0.22.0 (`8816916`) | the kindling and the end of Act I | full `check.sh` |
+| 0.21.0 (`2eebee7`) | Roots that follow the last life | full `check.sh` |
 | 0.20.0 (`a717617`) | stored time | full `check.sh` |
 | 0.19.0 (`2adad7f`) | a picture for each menu, light that grows with every level | full `check.sh` |
 | 0.18.0 (`45d9a28`) | Selene in the header on every page | full `check.sh` |

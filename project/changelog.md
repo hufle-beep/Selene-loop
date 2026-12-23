@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.23.0 (2026-12-23): Act II, its five sections
+Owner's picks: "A: five sections with wintering" (this is its first push; wintering is the next), and "for the K-7's distribution once automated, there should also be an option to follow the last return".
+- **Five sections after the kindling:** The Long Current, The Long Dark, Turnover, The Contested Boughs and Tessaly, at 1e105, 1e110, 1e120, 1e132 and 1e145 sap in one life. The bar at the top names the next one, the Log lists those found, and each moves the voyage 30 years on, to 480 at Tessaly.
+- **The five fire upgrades of 0.22.0 come one by one**, one with each section: Draught root, Ash glaze, Steady burning, every K-7 warming the fire twice, Fire-keeping. A game kindled in 0.22.0 keeps all five.
+- **Nine new story moments**, and a new last paragraph for the kindling, written by Fable (owner's wish).
+- **K-7s: at most 5 more at one post than at the emptiest.** After that new ones go where the fewest are. What is already further ahead stays.
+- **Gardens, after the first return: "Share evenly" or "Like last return".** New K-7s then keep the shares the posts had at the last return, within the same limit.
+- **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 66.5 / 49.8 / 53.9. Nothing up to the kindling changes. One pinned bot time changed with the pick: after the kindling the fire climbs more slowly, and the Long Current opens 4.2 h later, always open.
+- **Save:** three new entries, `asLast`, `crewWas` and `early`; still version 2. Every older save loads with all it had.
+
 ## 0.22.0 (2026-12-23): the kindling, and the end of Act I
 Owner's pick: "C: B plus five new upgrades": the story, WARDEN's codes, a fire that burns on, and one more upgrade for it on every page.
 - **WARDEN's kindling codes:** once every study is finished, study points go into them by themselves, 30 billion in all. Ember, WARDEN and the bar at the top show how far they are. A return keeps them.
@@ -110,16 +120,3 @@ Owner's asks: "smoother and more ornate, more biomechanical and organic/magical 
 - Size: 19 new files, about 205 KB, all offline. Load on the Ember page in the test browser: 11.4% with the movement, 9.7% without. Not measured on a phone.
 - The page pictures push the content down by 135 to 190 px on a phone. The small icons in the menu stay line drawings: painted ones would blur at 24 px.
 - Rules, balance and saves are unchanged. Fallback branch: `fallback/2026-12-23-before-painted-wood`.
-
-## 0.12.0 (2026-12-23): the living trunk, and a use for spare deadwood
-Owner's asks: "display the upper limits. for the overflowing deadwood after everything is maxed, there should be a use implemented"; "a new look for the bark menu, themed appropriately"; picks "living trunk for the bark page, please" and "go with your recommendation for deadwood use".
-- **The Bark page is a living trunk:** ten bowls grown into the wood round the wound, joined by roots of resin. Tap one to see what it does, then make it. A ring of resin shows its level against its limit, and what can be made glows slowly. The glow rests with "Motion" off.
-- **New bark:** every layer doubles all sap. **Nurse logs:** K-7s grow 1.1 times as fast. Both show up once the rest of the Bark is done, cost 20 T deadwood at first and 2.5 times as much each time, and have no last level. "Spend by itself" makes them too. Nurse logs stop at the 99th K-7.
-- **The Kiln counts as done once the tree is lit**, where it did nothing more, so its last levels take no more deadwood.
-- Bots, after 3 days, always open / 10-minute / 3-minute looks from 8:00: 25 / 6 / 25% of all deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), best life 1.7e121 / 2.9e128 / 8.4e127 sap (was 3.0e117 / 6.0e123 / 1.6e123). The first level comes after 10.6 / 14.0 / 18.5 h.
-- **Price step 2.5** (owner's second pick, "each level costs 2.5 times the last"): the cold review found that at 1.5, sending every K-7 to the breaches beat all else by 25 orders of magnitude. Now the breaches and the sap lines end up equally good.
-- Every time up to the lit tree is as in 0.11.0. No pinned time changed.
-- A panel opened by a tap now comes fully into view between the bars, also under Roots and Grafts, on small phones and with large text.
-- The page is 848 px high on a 390 px phone with everything open. The picture works offline and in the single-file copy.
-- Working out a week away takes 15.5 s in the test, was 19.5 on the same machine right after. Prices and powers are kept once worked out; five hours on from the gardens save, every number is the same as in 0.11.0.
-- Save format stays 2, two new entries (`bark.newbark`, `bark.log`), 20 more characters. Fallback branch: `fallback/2026-12-23-before-living-trunk`.

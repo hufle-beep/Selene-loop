@@ -92,7 +92,7 @@ test('a tampered fire comes back clean: whole steps, never past ten, never an ov
 test('a tree lit before the kindling was built waits for the codes, and the points that lay idle go into them', () => {
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-lit.json'), S = R.fromSave(o); assert.ok(!('codes' in o) && !('kindled' in o) && o.fire === 10 && o.life.pts > 1e9);
   assert.deepEqual([S.fire, S.codes, S.kindled, S.blaze, S.burn, S.life.pts, S.mem.keep, S.bark.ash, S.study.steady, S.life.graft.draught], [10, 0, false, 0, 0, o.life.pts, 0, 0, 0, 0]); assert.deepEqual(R.tell(S).map(b => b.id), ['lit']); assert.deepEqual(R.tell(rt(S)), []); R.pulse(S); assert.ok(S.codes >= o.life.pts && S.life.pts === 0);
-  R.advance(S, 3 * 3600e3); assert.ok(S.kindled && S.blaze > 0); assert.deepEqual(R.tell(S).map(b => b.id), ['kindle', 'blaze1']);
+  R.advance(S, 3 * 3600e3); assert.ok(S.kindled && S.blaze > 0 && !S.early); assert.deepEqual(R.tell(S).map(b => b.id).slice(0, 2), ['kindle', 'blaze1']);
 });
 test('the kindling comes through a save: codes part-way, and the steps after it', () => {
   const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-kindled.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.kindled && o.blaze === 3); assert.deepEqual([S.kindled, S.codes, S.blaze, S.burn, S.fire], [true, 3e10, 3, o.burn, 10]); assert.ok(S.burn > 0); assert.deepEqual(R.tell(S), []);
@@ -121,4 +121,14 @@ test('the last life\u2019s roots and the choice come through a save; older saves
   assert.deepEqual(R.fromSave(load('v1-door.json')).plan, load('v1-door.json').plan);   // builds before 0.8.0 kept the last life's order under the same name
   for (const f of ['v2-returns.json', 'v2-stored.json']) { const T = R.fromSave(load(f)); assert.deepEqual([T.plan, T.follow], [[], false]); }
   Object.assign(o, {plan:['constructor', 'deep', ['beat'], 5, 'nothing', ...Array(900).fill('beat')], follow:1}); const T = R.fromSave(o); assert.deepEqual([T.plan.length, T.plan[0], T.plan[1], T.follow], [500, 'deep', 'beat', true]); T.autoGraft = true; R.advance(T, 60000); assert.ok(R.graftPts(T) >= 0 && T.life.graft.beat <= 10); for (const x of [null, 'deep', {}, 7]) { o.plan = x; assert.deepEqual(R.fromSave(o).plan, []); }
+});
+test('Act II in a save: closed before the kindling, a game kindled in 0.22.0 keeps its five upgrades and finds the sections its best life has earned', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-kindled.json'), S = R.fromSave(o); assert.ok(!('early' in o) && S.early && S.sec === 5 && R.k7Twice(S)); assert.ok(rt(S).early && rt(S).sec === 5);
+  for (const [best, sec] of [[0.9e105, 5], [1e105, 6], [1e121, 8], [1e200, 10]]) { o.best = best; assert.equal(R.fromSave(o).sec, sec, String(best)); }
+  const n = JSON.parse(R.toSave(R.fromSave(load('v2-kindled.json')))); n.early = false; n.best = 1e200; { const T = R.fromSave(n); assert.deepEqual([T.early, T.sec], [false, 5], 'a newer game opens them by playing'); } n.sec = 8; assert.equal(R.fromSave(n).sec, 8); n.kindled = false; n.early = true; { const T = R.fromSave(n); assert.deepEqual([T.sec, T.early], [5, false]); } n.kindled = true; n.sec = 99; assert.equal(R.fromSave(n).sec, 10);
+});
+test('the K-7s of the last return and the choice to share like it come through a save; older saves have neither, and tampered ones come back clean', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-act2.json'), S = R.fromSave(o); assert.ok(o.asLast && o.sec === 7 && o.kindled && !o.early); assert.deepEqual([S.asLast, S.crewWas, S.sec, rt(S).crewWas, rt(S).asLast], [true, o.crewWas, 7, o.crewWas, true]); assert.ok(R.crewLast(S)); assert.deepEqual(R.tell(S), []); const b = rt(S); R.advance(S, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
+  for (const f of ['v1-door.json', 'v2-gardens.json', 'v2-kindled.json']) { const T = R.fromSave(load(f)); assert.ok(!T.asLast && !R.crewLast(T)); }
+  Object.assign(o, {crewWas:{beds:-3, hush:1e9, desk:'x', constructor:4}, asLast:1}); assert.deepEqual([R.fromSave(o).crewWas, R.fromSave(o).asLast], [{sapline:0, beds:0, hush:99, breach:0, desk:0}, true]); for (const x of [null, 5, []]) { o.crewWas = x; assert.ok(!R.crewLast(R.fromSave(o))); }
 });

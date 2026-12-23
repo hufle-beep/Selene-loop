@@ -65,7 +65,7 @@ test('what an old save holds for a hidden upgrade waits for it: points in Root r
   const M = G(S => { S.sec = 4; S.desk = 'recall'; S.move = true; S.life.pts = 5; }); R.studyFlow(M); assert.equal(M.desk, 'grain');   // moving on by itself, it takes another
 });
 test('memory and bark: need their price, stop at the top level', () => {
-  const S = G(S => { ten(S); S.sec = 5; S.fire = 10; S.kindled = true; }); assert.ok(!R.remember(S, 'sap')); S.echoes = 1e300; assert.ok(!R.remember(S, 'gain')); for (const i of ['tier1', 'tier2', 'tier3', 'warden']) assert.ok(!R.memOpen(S, i) && !R.remember(S, i), i);   // Roots and the Heartwood open those
+  const S = G(S => { ten(S); S.sec = 10; S.fire = 10; S.kindled = true; }); assert.ok(!R.remember(S, 'sap')); S.echoes = 1e300; assert.ok(!R.remember(S, 'gain')); for (const i of ['tier1', 'tier2', 'tier3', 'warden']) assert.ok(!R.memOpen(S, i) && !R.remember(S, i), i);   // Roots and the Heartwood open those
   for (const m of R.MEMORY.filter(m => !m.open)) { let n = 0; while (R.remember(S, m.id) && n < 999) { S.echoes = 1e300; n++; } assert.equal(S.mem[m.id], m.max, m.id); }
   for (const b of R.BARK) { S.dead = 1e300; while (R.mendBuy(S, b.id)) S.dead = 1e300; assert.equal(S.bark[b.id], b.max, b.id); }
 });
@@ -74,7 +74,7 @@ test('spending echoes: dearest first, looked at again after each level, until no
   assert.deepEqual(go(2, {}), ['', 2]); assert.deepEqual(go(3, {}), ['sap', 0]);          // the exact price is enough
   assert.deepEqual(go(19, {}), ['sap sap gain', 0]);   // 3; then 6 (Pod reserve costs 6 too, the list goes first); that opens Louder echoes at 10
   assert.deepEqual(go(1000, {sap:60, pulse:20, ring:12, gain:20, store:6}), ['', 1000]);   // the Heartwood is closed: nothing of WARDEN's is for sale
-  const S = G(S => { S.echoes = 1e300; S.sec = 5; }); R.spendEchoes(S); for (const m of R.MEMORY.filter(m => !m.open)) assert.equal(S.mem[m.id], m.kin ? 0 : m.max, m.id);
+  const S = G(S => { S.echoes = 1e300; S.sec = 5; }); R.spendEchoes(S); for (const m of R.MEMORY.filter(m => !m.open)) assert.equal(S.mem[m.id], m.sec > 5 ? 0 : m.max, m.id);
 });
 test('spending echoes buys at the listed price, always the dearest, and leaves only what buys nothing', () => {
   for (const echoes of [40, 95, 400, 2500, 1e5]) {
@@ -135,8 +135,10 @@ test('numbers read well', () => {
   assert.deepEqual([0, 9.96, 12.5, 999.9, 1000, 1e6, 999999, 1.5e15].map(R.fmt).map(x => x.replace('\u00a0', ' ')), ['0', '9.9', '12.5', '999', '1.00 K', '1.00 M', '999 K', '1.50 Qa']);
   R.setNotation('sci'); assert.equal(R.fmt(1e15), '1.00e15'); R.setNotation('names'); assert.equal(R.fmt(1e40), '1.00e40');
 });
+// a whole game's story: play to the first step after the kindling, then the sections of Act II one by one, each at its own amount of sap
+const voyage = (S, seen = () => {}) => { for (const x of R.SECTIONS.filter(x => x.act)) { S.life.made = Math.max(S.life.made, x.at); S.dead = S.echoes = 1e15; S.life.pts += 1e13; S.life.sr = Math.max(S.life.sr, 90); for (let i = 0; i < 3; i++) { R.pulse(S); seen(S); } } return S; };
 test('story: told once each, in reach of play, and the lore wording holds', () => {
-  const r = require('../tools/bot.js'), S = r.play('open', {fire:11}).state; const told = R.tell(S).map(b => b.id); assert.deepEqual(R.tell(S), []);
+  const r = require('../tools/bot.js'), S = voyage(r.play('open', {fire:11}).state); const told = R.tell(S).map(b => b.id); assert.deepEqual(R.tell(S), []);
   const miss = R.STORY.map(b => b.id).filter(i => !told.includes(i)); assert.deepEqual(miss, [], 'never told in a full run');
   const txt = ['index.html', 'js/rules.js', 'js/story.js', 'js/app.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8')).join('\n'); assert.ok(txt.length > 50000);
   for (const w of [/the Selene\b(?!:)/i, /ship days?/i, /Babylon|White Star/i, /\bclones?\b/i, /salvage/i]) assert.ok(!w.test(txt), String(w));
@@ -220,7 +222,7 @@ test('the move-on switch takes the cheapest level next; the sorted list leaves o
   S.study.grain = 10; assert.deepEqual(R.studySort(S).map(x => x.id), ['recall', 'tempo', 'nurse', 'form', 'flow']); S.study.grain = 0;
   S.life.pts = 500 + 1100; S.move = true; R.studyFlow(S); assert.deepEqual([S.study.grain, S.study.recall, S.desk, S.life.pts], [1, 1, 'grain', 0]);
   S.desk = 'flow'; S.life.pts = 10; R.studyFlow(S); assert.deepEqual([S.desk, S.put.flow], ['flow', 10]);   // a hand-picked study is finished first
-  S.life.pts = 1e12; R.studyFlow(S); for (const x of R.STUDIES) assert.equal(S.study[x.id], x.id === 'hearth' || x.kin ? 0 : x.max); assert.ok(S.life.pts > 0); R.studyFlow(S);
+  S.life.pts = 1e12; R.studyFlow(S); for (const x of R.STUDIES) assert.equal(S.study[x.id], x.id === 'hearth' || x.sec > 5 ? 0 : x.max); assert.ok(S.life.pts > 0); R.studyFlow(S);
 });
 test('each study does what its text says', () => {
   const val = {flow:S => R.sapMult(S), form:S => R.makes(S, 1), recall:S => R.echoGain(S), grain:S => R.woundYield(S), tempo:S => R.pulseSpeed(S), nurse:S => R.tendSpeed(S), hearth:S => R.fireGain(S), steady:S => R.fireGain(S)};
@@ -231,7 +233,7 @@ test('study prices follow what a level was measured to be worth: 100, 70, 55 and
 test('studies: time away gives exactly what time played gives', () => {
   const mk = () => W(S => { S.returns = 5; S.move = true; S.autoBark = true; S.life.sr = 20; S.life.n[0] = 50; S.mem.study = 5; }), a = mk(), b = mk(); R.advance(a, 6 * 3600e3); for (let i = 0; i < 6 * 360; i++) R.advance(b, 10e3); assert.deepEqual(all(a), all(b)); assert.ok(R.STUDIES.some(x => a.study[x.id] > 0) && a.bark.resin > 0);
 });
-test('the Canopy Gardens are found at 1e45 sap in one life, the Ember Crown at 1e75, and no section lies past it yet', () => { const S = W(S => { S.life.made = 0.9e45; }); R.pulse(S); assert.equal(S.sec, 3); S.life.made = 1e45; R.pulse(S); assert.equal(S.sec, 4); S.life.made = 0.9e75; R.pulse(S); assert.equal(S.sec, 4); S.life.made = 1e75; R.pulse(S); assert.equal(S.sec, 5); R.pulse(S); assert.equal(S.sec, 5); });
+test('the Canopy Gardens are found at 1e45 sap in one life, the Ember Crown at 1e75, and nothing past it without the kindling', () => { const S = W(S => { S.life.made = 0.9e45; }); R.pulse(S); assert.equal(S.sec, 3); S.life.made = 1e45; R.pulse(S); assert.equal(S.sec, 4); S.life.made = 0.9e75; R.pulse(S); assert.equal(S.sec, 4); S.life.made = 1e75; R.pulse(S); assert.equal(S.sec, 5); R.pulse(S); assert.equal(S.sec, 5); });
 test('a pulse starts at 5 s and gets shorter with every step forward: sections in growing steps, each remembered growth 1.2', () => {
   const at = f => R.pulseMs(G(f)); assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => at(S => S.sec = i)), [1, 1.25, 1.25 * 1.3, 1.25 * 1.3 * 1.35, 1.25 * 1.3 * 1.35 * 1.4, 1.25 * 1.3 * 1.35 * 1.4].map(x => Math.round(5000 / x)));
   const q = R.SECTIONS.slice(1, 5).map(x => x.quick); assert.ok(q.every((x, i) => !i || x > q[i - 1]), 'each section speeds pulses up more than the one before');
@@ -294,7 +296,7 @@ test('each step makes a pulse count once more, for everything it does: 1 time, t
 });
 test('New bark and Nurse logs: there once all the rest of the Bark is done, without a last level a game could reach', () => {
   const full = (f = () => {}) => C(S => { ten(S); for (const b of R.BARK) if (!b.last) S.bark[b.id] = b.max; S.dead = 1e15; f(S); }), open = S => ['newbark', 'log'].map(i => +R.barkOpen(S, i)).join('');
-  assert.equal(open(full()), '11'); for (const b of R.BARK.filter(x => !x.last)) { const S = full(S => { S.bark[b.id]--; if (b.kin) { S.fire = 10; S.kindled = true; } }); assert.equal(open(S), '00', b.id); assert.ok(!R.mendBuy(S, 'newbark') && !R.mendBuy(S, 'log')); }
+  assert.equal(open(full()), '11'); for (const b of R.BARK.filter(x => !x.last)) { const S = full(S => { S.bark[b.id]--; if (b.sec > 5) { S.fire = 10; S.kindled = true; S.sec = b.sec; } }); assert.equal(open(S), '00', b.id); assert.ok(!R.mendBuy(S, 'newbark') && !R.mendBuy(S, 'log')); }
   assert.equal(open(full(S => S.sec = 4)), '00'); assert.equal(open(full(S => { S.bark.kiln = 3; S.bark.newbark = 2; })), '10', 'one that was made before stays');
   const S = full(); assert.deepEqual([R.barkCost(S, 'newbark'), R.barkCost(S, 'log')], [2e13, 2e13]); assert.ok(R.mendBuy(S, 'newbark') && R.mendBuy(S, 'log')); assert.deepEqual([S.dead, R.barkCost(S, 'newbark'), R.barkCost(S, 'log')], [9.6e14, 5e13, 5e13]);
   const say = (id, l) => +R.BARK.find(x => x.id === id).eff(l).match(/\u00d7([\d.]+)/)[1], a = full(), b = full(S => S.bark.newbark = 3), c = full(S => S.bark.log = 3);
@@ -324,10 +326,10 @@ test('while a pulse counts once, a bar starts again from 0, also when an upgrade
   const S = G(S => { S.sec = 4; S.wp = 29; S.tp = 1e6; S.bark.hands = 8; }); R.pulse(S); assert.deepEqual([S.wounds, S.wp, S.free, S.tp], [1, 0, 1, 0]);
 });
 // The kindling (0.22.0): WARDEN's codes, the fire that burns on, and one more upgrade for it on every page
-const lit = f => C(S => { ten(S); S.sec = 5; S.fire = 10; for (const x of R.STUDIES) S.study[x.id] = x.kin ? 0 : x.max; f && f(S); }), kindled = f => lit(S => { S.kindled = true; S.codes = R.CODES_P; f && f(S); });
+const lit = f => C(S => { ten(S); S.sec = 5; S.fire = 10; for (const x of R.STUDIES) S.study[x.id] = x.sec > 5 ? 0 : x.max; f && f(S); }), kindled = f => lit(S => { S.kindled = true; S.codes = R.CODES_P; f && f(S); }), far = f => kindled(S => { S.sec = 10; f && f(S); });   // far: all of Act II is open
 test('points no study can take go to the kindling codes, with a study chosen or none, and to nothing while one can still rise', () => {
   assert.equal(R.CODES_P, 3e10); for (const o of [{}, {desk:'flow'}, {move:true}]) { const S = lit(S => { Object.assign(S, o); S.life.pts = 1e9; }); assert.ok(R.codesOpen(S)); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts], [1e9, 0]); }
-  for (const x of R.STUDIES.filter(x => !x.kin)) { const S = lit(S => { S.study[x.id]--; S.life.pts = 1e3; }); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts, R.codesOpen(S)], [0, 1e3, false], x.id); }   // the last study only has to be chosen
+  for (const x of R.STUDIES.filter(x => !(x.sec > 5))) { const S = lit(S => { S.study[x.id]--; S.life.pts = 1e3; }); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts, R.codesOpen(S)], [0, 1e3, false], x.id); }   // the last study only has to be chosen
   const T = lit(S => { S.study.flow = 9; S.move = true; S.life.pts = 2e12; }); R.studyFlow(T); assert.deepEqual([T.study.flow, T.codes], [10, 3e10]); assert.ok(Math.abs(T.life.pts - (2e12 - 3e10 - Math.floor(2000 * Math.pow(2.2, 9)))) < 1, 'what is left after the codes stays'); assert.ok(!R.codesOpen(T), 'full codes take no more');
   const N = G(S => { S.sec = 4; S.life.pts = 1e9; for (const x of R.STUDIES) S.study[x.id] = x.max; }); R.studyFlow(N); assert.equal(N.codes, 0, 'not before the Crown');
   const E = lit(S => { S.fire = 3; S.life.pts = 5; }); R.studyFlow(E); assert.equal(E.codes, 5, 'also before the tree is lit');
@@ -343,18 +345,44 @@ test('after the kindling every step costs 1.8 times the one before, gives all sa
   assert.ok(Math.abs(R.sapMult(S) / sap / 100 - 1) < 1e-9); assert.equal(R.blazeV(S), 100); for (const f of [R.echoGain, R.studyGain, R.woundYield, R.tendSpeed, R.pulseSpeed, S => R.makes(S, 1)]) assert.equal(f(kindled(S => S.blaze = 5)), f(kindled()));
   const Z = kindled(S => { S.blaze = R.BLAZE_MAX - 1; S.burn = R.fireReq(S) * 9; S.life.n[0] = 1e200; }); R.pulse(Z); assert.deepEqual([Z.blaze, Z.burn, R.burning(Z)], [R.BLAZE_MAX, 0, false]); R.pulse(Z); assert.ok(isFinite(Z.life.sap) && isFinite(Z.life.made) && Z.burn === 0);
 });
-test('the kindling brings one more upgrade to every page, none of them before it, and wakes the Kiln and the Ember root', () => {
-  const kin = [['keep', R.MEMORY], ['draught', R.GRAFTS], ['ash', R.BARK], ['steady', R.STUDIES]]; for (const [id, l] of kin) assert.equal(l.filter(x => x.kin).map(x => x.id).join(), id);
-  const rich = S => { S.echoes = 1e300; S.dead = 1e300; S.life.sr = 90; S.mem.sap = 1; S.bark.kiln = 3; }, a = lit(rich), b = kindled(rich);
-  assert.deepEqual([a, b].map(S => [R.remember(S, 'keep'), R.graft(S, 'draught'), R.mendBuy(S, 'ash'), R.choose(S, 'steady'), R.mendBuy(S, 'kiln'), S.study.steady]), [[false, false, false, false, false, 0], [true, true, true, true, true, 0]]);
-  assert.deepEqual([a, b].map(S => R.barkDone(S, 'kiln')), [true, false]); const auto = f => { const S = f(S => { S.life.sr = 5; S.life.pr = 40; S.life.pulses = R.PULSE_SUM[40]; S.autoGraft = true; S.study.steady = 0; }); R.pulse(S); return S.life.graft; }; assert.ok(auto(lit).coal === 0 && auto(lit).draught === 0 && auto(kindled).coal > 0 && auto(kindled).draught > 0);
-  assert.deepEqual([R.memCost(a, 'keep'), R.barkCost(a, 'ash'), R.studyCost(a, 'steady')], [1e13, 2e13, 3e9]);
-  const S = lit(S => { S.codes = 3e10; S.echoes = 1e14; S.dead = 1e14; S.autoMem = S.autoBark = true; for (const m of R.MEMORY) if (!m.open && !m.kin) S.mem[m.id] = m.max; for (const x of R.BARK) if (!x.last && !x.kin) S.bark[x.id] = x.max; S.crew.beds = 99; }), H = R.fromSave(all(S)); R.pulse(S); assert.ok(S.kindled && S.mem.keep > 0 && S.bark.ash > 0, 'what spends itself buys them at once'); R.pulse(H, true); assert.ok(H.kindled && !H.mem.keep && !H.bark.ash, 'but not while buying rests');
+test('the kindling wakes the Kiln and the Ember root, and brings no upgrade of its own', () => {
+  const rich = S => { S.echoes = 1e300; S.dead = 1e300; S.life.sr = 90; S.mem.sap = 1; S.bark.kiln = 3; }, a = lit(rich), b = kindled(rich), buy = S => [R.remember(S, 'keep'), R.graft(S, 'draught'), R.mendBuy(S, 'ash'), R.choose(S, 'steady'), R.mendBuy(S, 'kiln')];
+  assert.deepEqual([buy(a), buy(b)], [[false, false, false, false, false], [false, false, false, false, true]]); assert.equal(R.k7Twice(b), false);
+  const auto = f => { const S = f(S => { S.life.sr = 5; S.life.pr = 40; S.life.pulses = R.PULSE_SUM[40]; S.autoGraft = true; }); R.pulse(S); return S.life.graft; }; assert.ok(auto(lit).coal === 0 && auto(kindled).coal > 0 && auto(kindled).draught === 0 && auto(far).draught > 0);
+  const full = S => { S.dead = 1e14; for (const x of R.BARK) if (!x.last && !(x.sec > 5)) S.bark[x.id] = x.max; }; assert.ok(R.barkOpen(kindled(full), 'newbark'), 'Ash glaze still out of sight holds up neither New bark nor Nurse logs'); assert.ok(!R.barkOpen(kindled(S => { full(S); S.sec = 7; }), 'newbark'));
 });
-test('the five upgrades of the kindling make the fire grow by what they say, and nothing else', () => {
-  const v = f => R.fireGain(kindled(f)) / R.fireGain(kindled()), said = (l, id, n) => +l.find(x => x.id === id).eff(n).match(/\u00d7([\d.]+)/)[1], near = (a, b) => assert.ok(Math.abs(a / b - 1) < 0.005, a + ' ' + b);
+// Act II (0.23.0): five sections along the current, one more upgrade with each
+test('Act II: five sections at 1e105, 1e110, 1e120, 1e132 and 1e145 sap in one life, none before the kindling, all in one pulse when there is enough', () => {
+  assert.deepEqual(R.SECTIONS.filter(x => x.act).map(x => [x.id, x.at]), [['current', 1e105], ['dark', 1e110], ['turn', 1e120], ['boughs', 1e132], ['tessaly', 1e145]]); assert.ok(R.SECTIONS.every((x, i) => !!x.act === i > 5));
+  R.SECTIONS.forEach((x, i) => { if (!x.act) return; const S = kindled(S => { S.sec = i - 1; S.life.made = x.at * .99; }); R.pulse(S); assert.equal(S.sec, i - 1, x.id); S.life.made = x.at; R.pulse(S); assert.equal(S.sec, i, x.id); });
+  const L = lit(S => { S.life.made = 1e150; }); R.pulse(L); assert.equal(L.sec, 5); L.codes = R.CODES_P; R.pulse(L); assert.ok(L.kindled); R.pulse(L); assert.equal(L.sec, 10); R.pulse(L); assert.equal(L.sec, 10); L.life.sr = 90; assert.ok(R.doReturn(L)); assert.equal(L.sec, 10, 'a return closes nothing');
+  assert.ok(R.SECTIONS.every(x => !x.act || !x.quick));
+});
+test('each section of Act II brings one upgrade for the fire: Draught root, Ash glaze, Steady burning, every K-7 once more, Fire-keeping', () => {
+  const have = sec => { const S = kindled(S => { S.sec = sec; S.mem.sap = 1; }); return [R.graftOpen(S, 'draught'), R.barkOpen(S, 'ash'), R.studySort(S).some(x => x.id === 'steady'), R.k7Twice(S), R.memOpen(S, 'keep')].map(Number).join(''); };
+  assert.deepEqual([5, 6, 7, 8, 9, 10].map(have), ['00000', '10000', '11000', '11100', '11110', '11111']); { const S = kindled(S => { S.early = true; S.mem.sap = 1; }); assert.ok(R.graftOpen(S, 'draught') && R.barkOpen(S, 'ash') && R.studySort(S).some(x => x.id === 'steady') && R.k7Twice(S) && R.memOpen(S, 'keep'), 'a game kindled in 0.22.0 keeps all five'); assert.ok(!R.barkOpen(kindled(S => { S.early = true; for (const x of R.BARK) if (!x.last && x.id !== 'ash') S.bark[x.id] = x.max; }), 'newbark')); }
+  const S = far(); assert.deepEqual([R.memCost(S, 'keep'), R.barkCost(S, 'ash'), R.studyCost(S, 'steady')], [1e13, 2e13, 3e9]);
+  const A = kindled(S => { S.life.made = 1e145; S.echoes = 1e14; S.dead = 1e14; S.autoMem = S.autoBark = true; for (const m of R.MEMORY) if (!m.open && !(m.sec > 5)) S.mem[m.id] = m.max; for (const x of R.BARK) if (!x.last && !(x.sec > 5)) S.bark[x.id] = x.max; S.crew.beds = 99; }), H = R.fromSave(all(A)); R.pulse(A); assert.ok(A.sec === 10 && A.mem.keep > 0 && A.bark.ash > 0, 'what spends itself buys them at once'); R.pulse(H, true); assert.ok(H.sec === 10 && !H.mem.keep && !H.bark.ash, 'but not while buying rests');
+});
+test('the five upgrades of Act II make the fire grow by what they say, and nothing else; levels bought before their section keep working', () => {
+  const v = f => R.fireGain(far(f)) / R.fireGain(far()), said = (l, id, n) => +l.find(x => x.id === id).eff(n).match(/\u00d7([\d.]+)/)[1], near = (a, b) => assert.ok(Math.abs(a / b - 1) < 0.005, a + ' ' + b);
   near(v(S => S.life.graft.draught = 4), Math.pow(3, 4 / 20)); near(v(S => S.bark.ash = 5), said(R.BARK, 'ash', 5)); near(v(S => S.study.steady = 5), said(R.STUDIES, 'steady', 5)); near(v(S => S.mem.keep = 5), said(R.MEMORY, 'keep', 5));
-  near(R.fireK7(kindled()), Math.pow(1.05, 20)); near(R.fireK7(lit()), Math.pow(1.05, 10)); const more = S => { S.life.graft.draught = 9; S.bark.ash = 9; S.study.steady = 9; S.mem.keep = 9; }; for (const f of [R.sapMult, R.echoGain, R.studyGain, R.woundYield, R.tendSpeed, R.pulseSpeed]) assert.equal(f(kindled(more)), f(kindled()));
+  near(R.fireK7(far()), Math.pow(1.05, 20)); near(R.fireK7(kindled()), Math.pow(1.05, 10)); near(R.fireK7(kindled(S => S.early = true)), Math.pow(1.05, 20)); const more = S => { S.life.graft.draught = 9; S.bark.ash = 9; S.study.steady = 9; S.mem.keep = 9; }; for (const f of [R.sapMult, R.echoGain, R.studyGain, R.woundYield, R.tendSpeed, R.pulseSpeed]) assert.equal(f(far(more)), f(far()));
+  near(R.fireGain(kindled(more)) / R.fireGain(kindled()), v(more));
+});
+test('no post gets more than 5 K-7s ahead of the emptiest one there is; what is already further ahead stays', () => {
+  assert.equal(R.AHEAD, 5); const at = S => R.POSTS.map(x => S.crew[x.id]).join(' '), S = D(S => { S.free = 5; S.post = 'breach'; }); R.crewFlow(S); assert.equal(at(S), '0 0 0 5 0'); S.free = 1; R.crewFlow(S); assert.equal(at(S), '1 0 0 5 0'); S.free = 3; R.crewFlow(S); assert.equal(at(S), '1 1 0 6 1', 'the listening roots are still closed and hold nobody up');
+  S.free = 2; R.crewFlow(S); assert.deepEqual([at(S), R.crewAll(S)], ['2 1 1 6 1', 11]);
+  const F = D(S => { S.crew.breach = 40; S.post = 'breach'; S.free = 4; }); R.crewFlow(F); assert.deepEqual([F.crew.breach, F.free, F.crew.sapline + F.crew.beds + F.crew.hush + F.crew.desk], [40, 0, 4]);
+  const T = D(S => { S.crew.beds = 10; S.post = 'desk'; }); for (let i = 0; i < 89; i++) { T.free = 1; R.crewFlow(T); const v = R.POSTS.filter(x => x.id !== 'beds').map(x => T.crew[x.id]); assert.ok(T.crew.desk <= Math.min(...Object.values(T.crew)) + 5 && Math.max(...v) === T.crew.desk, at(T)); }
+});
+test('sharing like the last return: new K-7s keep the shares of that moment, within the same 5, and evenly until there has been one', () => {
+  const at = S => R.POSTS.map(x => S.crew[x.id]).join(' '), mk = f => D(S => { S.share = S.asLast = true; S.crew.beds = 2; S.crew.sapline = 4; S.crew.hush = S.crew.breach = 2; S.crew.desk = 1; f && f(S); });
+  const N = mk(S => S.free = 1); assert.ok(!R.crewLast(N)); R.crewFlow(N); assert.equal(at(N), '4 2 2 2 2', 'no return yet: where the fewest are');
+  const S = mk(S => { S.life.sr = 90; S.free = 0; S.crew.breach = 3; }); assert.equal(R.crewAll(S), 12); assert.ok(R.doReturn(S)); assert.deepEqual(S.crewWas, S.crew); assert.ok(R.crewLast(S)); S.free = 12; R.crewFlow(S); assert.equal(at(S), '7 4 4 7 2'); assert.ok(S.crew.sapline === Math.max(...Object.values(S.crew)) && S.crew.desk === Math.min(...Object.values(S.crew)) && S.crew.sapline - S.crew.desk <= 5, at(S));
+  const Z = D(S => { S.share = S.asLast = true; S.crewWas.beds = 9; S.crew.beds = 9; S.crew.sapline = S.crew.hush = S.crew.breach = S.crew.desk = 5; S.free = 1; }); R.crewFlow(Z); assert.equal(at(Z), '5 10 5 5 5'); Z.free = 1; R.crewFlow(Z); assert.equal(at(Z), '6 10 5 5 5', 'a post without a share gets one only when no other has room');
+  S.asLast = false; const c = {...S.crew}; S.free = 1; R.crewFlow(S); assert.equal(S.crew.desk, c.desk + 1, 'evenly again'); const was = {...S.crewWas}; S.crew.desk++; assert.deepEqual(S.crewWas, was, 'kept apart from the posts of now');
+  const W = D(S => { S.asLast = true; S.crewWas.beds = 3; S.free = 2; }); R.crewFlow(W); assert.equal(W.free, 2, 'without sharing or a post they still wait');
 });
 test('a return keeps the codes, the kindling and every step after it', () => { const S = kindled(S => { S.life.sr = 90; S.blaze = 7; S.burn = 1234; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.fire, S.kindled, S.codes, S.blaze, S.burn], [10, true, 3e10, 7, 1234]); const L = lit(S => { S.life.sr = 90; S.codes = 5e9; }); assert.ok(R.doReturn(L)); assert.equal(L.codes, 5e9); });
 test('through the kindling and on, time away gives exactly what time played gives', () => {
@@ -384,22 +412,22 @@ test('the voyage\u2019s year: 240 at the start, 5 more for each step forward, 32
   const S = G(); assert.deepEqual([R.YEAR_0, R.YEAR_STEP, R.VOYAGE], [240, 5, 480]); assert.equal(R.year(S), 240); assert.equal(R.yearSteps(S), 0);
   S.sec = 1; assert.equal(R.year(S), 245); S.sec = 2; S.wounds = R.HULL - 1; assert.equal(R.year(S), 250); S.wounds = R.HULL; assert.equal(R.year(S), 255); S.wounds = 5000; assert.equal(R.year(S), 255);
   S.sec = 4; S.crew.beds = 9; assert.equal(R.year(S), 265); S.crew.beds = 10; assert.equal(R.year(S), 270); S.free = 50; assert.equal(R.year(S), 270);
-  S.sec = 5; S.fire = 1; assert.equal(R.year(S), 280); S.fire = R.FIRE_MAX; assert.equal(R.yearSteps(S), 17); assert.equal(R.year(S), 325); S.kindled = true; assert.equal(R.year(S), 330); S.blaze = 40; assert.equal(R.year(S), 330); S.kindled = false; S.blaze = 0;
+  S.sec = 5; S.fire = 1; assert.equal(R.year(S), 280); S.fire = R.FIRE_MAX; assert.equal(R.yearSteps(S), 17); assert.equal(R.year(S), 325); S.kindled = true; assert.equal(R.year(S), 330); S.blaze = 40; assert.equal(R.year(S), 330); assert.deepEqual([6, 7, 8, 9, 10].map(n => { S.sec = n; return R.year(S); }), [360, 390, 420, 450, 480]); assert.equal(R.SECTIONS.length, 11); S.sec = 5; S.kindled = false; S.blaze = 0;
   S.returns = 99; S.life.sr = 500; S.ms = 1e12; assert.equal(R.year(S), 325);   // returns, rings and time move nothing
-  const E = G(); E.sec = 47; assert.equal(R.year(E), 475); E.sec = 48; assert.equal(R.year(E), 480); E.sec = 49; assert.equal(R.year(E), 480);   // far past any game: the cap
+  const E = far(S => { S.wounds = R.HULL; }); assert.equal(R.yearSteps(E), 48); E.sec = 11; assert.equal(R.year(E), 480);   // Tessaly is the voyage's last year, and nothing goes past it
   assert.ok(!/year/i.test(R.toSave(G())));
 });
 test('the Ship log\u2019s years: each moment at its step, never backwards, never past this year', () => {
-  const r = require('../tools/bot.js'), S = r.play('open', {fire:11}).state; R.tell(S); const ys = R.logYears(S); assert.equal(R.year(S), 330);
-  assert.equal(ys.length, S.log.length); assert.equal(ys[0], 240); assert.equal(ys[ys.length - 1], 330); assert.ok(ys.every((y, i) => !i || y >= ys[i - 1]));
-  const yr = id => ys[S.log.indexOf(id)]; assert.deepEqual(['galleries', 'bark', 'hull', 'door', 'gardens', 'ready', 'ember', 'fire1', 'fire5', 'lit', 'kindle', 'blaze1'].map(yr), [245, 250, 255, 260, 265, 270, 275, 280, 300, 325, 330, 330]);
-  for (const b of R.STORY) assert.ok((b.at || 0) >= 0 && (b.at || 0) <= 18, b.id);
+  const r = require('../tools/bot.js'), S = r.play('open', {fire:11}).state; R.tell(S); assert.equal(R.year(S), 330); voyage(S, R.tell); const ys = R.logYears(S); assert.equal(R.year(S), 480);
+  assert.equal(ys.length, S.log.length); assert.equal(ys[0], 240); assert.equal(ys[ys.length - 1], 480); assert.ok(ys.every((y, i) => !i || y >= ys[i - 1]));
+  const yr = id => ys[S.log.indexOf(id)]; assert.deepEqual(['galleries', 'bark', 'hull', 'door', 'gardens', 'ready', 'ember', 'fire1', 'fire5', 'lit', 'kindle', 'blaze1', 'current', 'draught', 'dark', 'glaze', 'turn', 'steady', 'stair', 'tessaly', 'keeping'].map(yr), [245, 250, 255, 260, 265, 270, 275, 280, 300, 325, 330, 330, 360, 360, 390, 390, 420, 420, 450, 480, 480]);
+  for (const b of R.STORY) assert.ok((b.at || 0) >= 0 && (b.at || 0) <= 48, b.id);
   const T = G(S => { S.sec = 5; S.wounds = R.HULL; S.crew.beds = 10; S.log = ['wake', 'ember', 'pods', 'nothing', 'lit']; });   // a return told after the Crown keeps the Crown's year; an entry no build knows takes the one before; the lit tree can't lie past now
   assert.equal(R.year(T), 275); assert.deepEqual(R.logYears(T), [240, 275, 275, 275, 275]);
   assert.deepEqual(R.logYears(G(S => { S.log = ['lit', 'wake']; })), [240, 240]);
   // told as play goes, every entry keeps the year it was told in (cold review of 0.15.0: Burls come before the Bark)
   const adv = R.advance, seen = {}; R.advance = (S, ms) => { adv(S, ms); for (const b of R.tell(S)) seen[b.id] = R.year(S); };
-  let P; try { P = r.play('open', {fire:11}).state; } finally { R.advance = adv; } assert.equal(P.log.length, R.STORY.length); assert.deepEqual(R.logYears(P), P.log.map(id => seen[id]));
+  let P; try { P = r.play('open', {fire:11}).state; } finally { R.advance = adv; } voyage(P, S => { for (const b of R.tell(S)) seen[b.id] = R.year(S); }); assert.equal(P.log.length, R.STORY.length); assert.deepEqual(R.logYears(P), P.log.map(id => seen[id]));
   // a game from before 0.8.0 that returned early: its return moments take the year before them and drag nothing along
   const O = R.fromSave(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures/v2-gardens.json'), 'utf8'))), oy = R.logYears(O), at = id => oy[O.log.indexOf(id)];
   assert.ok(O.log.includes('ret1') && O.log.indexOf('ret1') < O.log.indexOf('gardens')); assert.deepEqual(['wake', 'galleries', 'bark', 'hull', 'door', 'gardens'].map(at), [240, 245, 250, 255, 260, 265]); assert.equal(at('ret1'), oy[O.log.indexOf('ret1') - 1]);
@@ -487,7 +515,7 @@ test('a life that ends without roots leaves the setup before it', () => { const 
 test('switched on while they follow, Roots are laid out as in the last life; sharing evenly leaves what lies there', () => {
   const S = lived({autoGraft:false}); S.life.sr = 7; S.life.pr = 0; for (let i = 0; i < 7; i++) R.graft(S, 'mend'); const T = R.fromSave(JSON.parse(R.toSave(S))); S.follow = true; S.autoGraft = true; R.layRoots(S); assert.equal(S.life.order.join(' '), FIRST); R.layRoots(T); assert.equal(T.life.graft.mend, 7); T.autoGraft = true; R.layRoots(T); assert.equal(T.life.graft.mend, 1);
 });
-test('with every root full, following neither loops nor places more', () => { const S = lived({follow:true}); S.life.sr = 300; R.shareRoots(S); const n = R.graftAll(S); assert.equal(n, R.GRAFTS.reduce((a, x) => a + (x.kin ? 0 : x.max), 0)); R.shareRoots(S); assert.equal(R.graftAll(S), n); });
+test('with every root full, following neither loops nor places more', () => { const S = lived({follow:true}); S.life.sr = 300; R.shareRoots(S); const n = R.graftAll(S); assert.equal(n, R.GRAFTS.reduce((a, x) => a + (x.sec > 5 ? 0 : x.max), 0)); R.shareRoots(S); assert.equal(R.graftAll(S), n); });
 test('following through the kindling: the lit tree leaves the Ember root out, and its places in the plan wait for it', () => {
   const S = lived({follow:true}); assert.equal(S.plan.join(' '), 'deep deep coal beat deep tend sapwood'); S.fire = 10; assert.ok(!place(S, 40).includes('coal'));
   const mid = S.life.order.slice(); for (let i = 0; i < 2; i++) { S.life.sr = 90; assert.ok(R.doReturn(S)); assert.equal(S.plan.indexOf('coal'), 2, 'return ' + i); assert.equal(S.plan.filter(x => x === 'coal').length, 1); assert.equal(place(S, 6), 'deep deep beat deep tend sapwood'); S.life.order = mid.slice(); S.life.graft = {...S.life.graft}; }
