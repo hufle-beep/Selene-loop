@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.15.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.16.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -12,6 +12,7 @@
 | `index.html` | the page itself, no build step |
 | `js/rules.js` | rules and balance tables, saves; no screen access, no randomness |
 | `js/story.js` | the story moments |
+| `js/ship.js`, `js/ship-mesh.js` | the turning ship and the drifting rooms (WebGL); her shape |
 | `js/app.js` | screen, input, saving, the app's update check |
 | `css/`, `icons/` | look, fonts (with their licences), pictures (`css/art/`), icon |
 | `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them |
@@ -22,7 +23,7 @@
 | `project/` | this file, roadmap, changelog, restore points, options |
 
 ## How it works
-- The scripts are plain ones, loaded in order: rules, story, app.
+- The scripts are plain ones, loaded in order: rules, story, ship-mesh, ship, app.
 - Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives.
 - Saves: `seleneloop.slot.1` to `.3`, a backup `seleneloop.bak.N` from the last good load, damaged ones kept in `seleneloop.damaged.N`. Options: `seleneloop.set`. `fromSave` cleans everything it reads.
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
@@ -54,9 +55,19 @@
 - The Hearth Tree is the picture `ember.webp` with a flame per step at `TIPS` (percent of the picture). A new tree picture needs new `TIPS`.
 - Movement runs only with `data-motion=on` on the page, set from the "Moving trunk" option.
 
+## The moving pictures (0.16.0)
+- `js/ship.js` draws on one hidden WebGL canvas and copies to the page: `SHIP.ship(canvas, state, seconds)` and `SHIP.room(canvas, name, part, seconds)`. `pictures` in `app.js` calls them for what is in sight, the ship up to 30 and the rooms up to 20 times a second. With "Moving trunk" off the rooms are the still pictures and the ship is one still picture, drawn again when her state changes.
+- **Her state is read from the game, never saved** (`shipState`): wounds closed (in thirds for the one being mended), sap from the Galleries on, WARDEN's lights with the Heartwood, green with the gardens and their K-7s, a flame for each step of the fire, better wood with the hull, the Heartwood and New bark. **A new section or act can add its own look there.**
+- The skin (painting, wounds, scars, moss) is kept as a picture of its own. A closed wound redraws only its patch; anything larger redraws one of three sides a frame.
+- The amber bubble is the owner's wish: the Hearth Tree can't burn in open space, so the ship carries her air. It must enclose fins and flames (`S` in `ship`).
+- Rooms: the heads of Roots, WARDEN, Gardens and Grafts, and two that only the story shows (`ROOM_OF`): the Seedling Vaults at the first waking, the stasis groves with "The sleepers". Ember stays still because its flames sit on fixed places, the Bark because its buttons do.
+- Without WebGL the still pictures stay and the ship's picture is left out. When the phone takes the graphics away, everything is set up again, up to three times.
+- The blue circle round the small and the large trunk is gone (owner); the amber heart swells with each pulse, less the faster they come.
+- Measured without a graphics chip at 390 px: a room 2 ms, the ship 13 to 18 ms a picture. **Not measured: speed and battery on a phone.**
+
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
-2. `bash tools/check.sh` (about 15 s; `quick` leaves out the browser and is only for use while building).
+2. `bash tools/check.sh` (about a minute without a graphics chip; `quick` leaves out the browser and is only for use while building).
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
 5. Push the branch, open a pull request and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
