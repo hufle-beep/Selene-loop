@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.12.0 (2026-12-23): the living trunk, and a use for spare deadwood
+Owner's asks: "display the upper limits. for the overflowing deadwood after everything is maxed, there should be a use implemented"; "a new look for the bark menu, themed appropriately"; picks "living trunk for the bark page, please" and "go with your recommendation for deadwood use".
+- **The Bark page is a living trunk:** ten bowls grown into the wood round the wound, joined by roots of resin. Tap one to see what it does, then make it. A ring of resin shows its level against its limit, and what can be made glows slowly. The glow rests with "Motion" off.
+- **New bark:** every layer doubles all sap. **Nurse logs:** K-7s grow 1.1 times as fast. Both show up once the rest of the Bark is done, cost 20 T deadwood at first and 2.5 times as much each time, and have no last level. "Spend by itself" makes them too. Nurse logs stop at the 99th K-7.
+- **The Kiln counts as done once the tree is lit**, where it did nothing more, so its last levels take no more deadwood.
+- Bots, after 3 days, always open / 10-minute / 3-minute looks from 8:00: 25 / 6 / 25% of all deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), best life 1.7e121 / 2.9e128 / 8.4e127 sap (was 3.0e117 / 6.0e123 / 1.6e123). The first level comes after 10.6 / 14.0 / 18.5 h.
+- **Price step 2.5** (owner's second pick, "each level costs 2.5 times the last"): the cold review found that at 1.5, sending every K-7 to the breaches beat all else by 25 orders of magnitude. Now the breaches and the sap lines end up equally good.
+- Every time up to the lit tree is as in 0.11.0. No pinned time changed.
+- A panel opened by a tap now comes fully into view between the bars, also under Roots and Grafts, on small phones and with large text.
+- The page is 848 px high on a 390 px phone with everything open. The picture works offline and in the single-file copy.
+- Working out a week away takes 15.5 s in the test, was 19.5 on the same machine right after. Prices and powers are kept once worked out; five hours on from the gardens save, every number is the same as in 0.11.0.
+- Save format stays 2, two new entries (`bark.newbark`, `bark.log`), 20 more characters. Fallback branch: `fallback/2026-12-23-before-living-trunk`.
+
 ## 0.11.0 (2026-12-23): a smoother start, and Roots on the lit tree
 Owner's pick: A, after the two weak spots the cold review of 0.10.0 found.
 - **The Galleries open after 110 pulses too** (9.2 min), not only at 5,000 sap. Someone who plants one Rootlet and leaves finds Roots after 9 min (was 50), and the Bark after 1.1 h (was 1.5) if they are back by then.

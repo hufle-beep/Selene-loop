@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.11.0';
+const VERSION = 2, BUILD = '0.12.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -76,6 +76,11 @@ const BARK = [
   {id:'cradle', name:'Cradle beams',    base:200, g:2.2, max:15, eff:l => `K-7s grow \u00d7${fx(Math.pow(1.04, l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
   {id:'kiln',   name:'Kiln',            base:1e8, g:3, max:12, eff:l => `The fire grows \u00d7${fx(Math.pow(1.1, l))} as fast`, txt:'Dries deadwood until it burns slow and clean.', sec:5},
 ];
+// Without a real end (max only keeps the numbers finite; no game gets near it): they come once everything above is full, so that deadwood always has a use (owner, 2026-12-23).
+BARK.push(
+  {id:'newbark', name:'New bark', base:2e13, g:2.5, max:300, last:true, eff:l => `All sap \u00d7${fx(Math.pow(2, l))}`,          txt:'Deadwood laid in layers over the mended wounds, until Selene grows into it.', sec:5},
+  {id:'log',     name:'Nurse logs', base:2e13, g:2.5, max:300, last:true, eff:l => `K-7s grow \u00d7${fx(Math.pow(1.1, l))} as fast`, txt:'Old wood laid along the garden beds. Seedlings grow best on what came before them.', sec:5},
+);
 const BB = {}; BARK.forEach(x => BB[x.id] = x);
 
 // WARDEN's studies: every STUDY_P pulses give points, and they go to the study the player chose. Levels are kept for good.
@@ -137,15 +142,18 @@ const needRings = S => NEED_BASE + Math.floor(NEED_STEP * S.returns + 1e-9);
 const crewAll = S => { let n = S.free; for (const x of POSTS) n += S.crew[x.id]; return n; };
 const retOpen = S => crewAll(S) >= RET_AT;                                             // tended K-7s are never lost, so this stays open
 const added = (S, x) => S.sec >= (x.sec || 0) && (!x.ret || retOpen(S));             // is the section that brings this upgrade open?
-const graftAt = (id, l) => GB[id].mul ? Math.pow(GB[id].mul, l) : 1 + GB[id].per * l;
+// Powers of the same few numbers are asked for on every pulse, so each is worked out once and kept. The values are exactly those of Math.pow.
+const powers = g => { const t = []; return l => t[l] === undefined ? t[l] = Math.pow(g, l) : t[l]; };
+[...GRAFTS.filter(x => x.mul), ...STUDIES, ...GROWTHS].forEach(x => x.pow = powers(x.mul || x.per || x.g));
+const graftAt = (id, l) => GB[id].mul ? GB[id].pow(l) : 1 + GB[id].per * l;
 const graftV = (S, id) => graftAt(id, S.life.graft[id]);
 const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
-const studyV = (S, id) => Math.pow(SB[id].per, S.study[id]);
+const studyV = (S, id) => SB[id].pow(S.study[id]);
 const graftPts = S => S.sec < 1 ? 0 : rings(S) - graftAll(S);
-const sapMult = S => Math.pow(2.2, S.mem.sap) * Math.pow(1.4, S.bark.resin) * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline');
+const sapMult = S => Math.pow(2.2, S.mem.sap) * Math.pow(1.4, S.bark.resin) * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * (S.bark.newbark ? Math.pow(2, S.bark.newbark) : 1);
 const crewV = (S, id) => Math.pow(PB[id].per, S.crew[id]);
-const tendSpeed = S => graftV(S, 'tend') * Math.pow(1.04, S.bark.cradle) * studyV(S, 'nurse');
+const tendSpeed = S => graftV(S, 'tend') * Math.pow(1.04, S.bark.cradle) * studyV(S, 'nurse') * (S.bark.log ? Math.pow(1.1, S.bark.log) : 1);
 const tendReq = S => Math.round(TEND_P * Math.pow(TEND_G, crewAll(S)) / tendSpeed(S));                          // pulses for the next K-7
 const milestones = S => SECTIONS.reduce((a, x, i) => i <= S.sec && x.quick ? a * x.quick : a, 1) * GROWTHS.reduce((a, x) => x.quick && S.mem[x.mem] ? a * x.quick : a, 1);
 const pulseSpeed = S => milestones(S) * Math.pow(1.03, S.mem.pulse) * graftV(S, 'beat') * Math.pow(1.03, S.bark.sinew) * studyV(S, 'tempo');
@@ -157,7 +165,7 @@ const fireReq = S => FIRE_P * Math.pow(FIRE_G, S.fire);      // heat for the nex
 const fireLit = S => S.fire >= FIRE_MAX;
 const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
-const growCost = (S, i, k = 0) => GROWTHS[i].base * Math.pow(GROWTHS[i].g, S.life.b[i] + k);
+const growCost = (S, i, k = 0) => GROWTHS[i].base * GROWTHS[i].pow(S.life.b[i] + k);
 const growMult = S => graftV(S, 'deep') * studyV(S, 'form') * crewV(S, 'beds');
 const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ringMult(S) * (i ? growMult(S) : sapMult(S));             // each time a pulse counts
 const sapReq = (S, k) => 50 * Math.pow(8 * Math.pow(0.97, S.mem.ring), k) * Math.pow(1.02, k * k);              // sap made this life
@@ -171,8 +179,12 @@ const pulseRingMs = S => Math.ceil(pulseReq(S.life.pr) / pulseN(S)) * pulseMs(S)
 const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a hint: nothing in the rules depends on it
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && S.sec >= (MB[id].sec || 0) && (!r || S.mem[r[0]] >= r[1]); };
-const barkCost = (S, id) => Math.floor(BB[id].base * Math.pow(BB[id].g, S.bark[id]));
-const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]);
+BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max; l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
+const barkCost = (S, id) => BB[id].cost[S.bark[id]];
+// Nothing more to make: at its last level, or it would do nothing any more. The lit tree needs no Kiln, and after the last K-7 no logs.
+const barkDone = (S, id) => S.bark[id] >= BB[id].max || (id === 'kiln' && fireLit(S)) || (id === 'log' && crewAll(S) >= TEND_MAX);
+const barkFull = S => BARK.every(x => x.last || barkDone(S, x.id));
+const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
 // One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
 const autoOpen = S => S.sec >= 1 || !!S.told.auto;        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
 const growsSelf = (S, i) => isOpen(S, i) && (autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
@@ -214,7 +226,13 @@ const memNext = S => MEMORY.reduce((a, m) => memOpen(S, m.id) && S.mem[m.id] < m
 // Spends echoes, dearest first, looking again after each level because prices rise. Returns the ids bought, in order.
 function spendEchoes(S){ const got = []; for (let m; (m = memNext(S)) && remember(S, m.id);) got.push(m.id); return got; }
 // Deadwood in the same way: the dearest that can be made now, looking again after each
-const barkNext = S => BARK.reduce((a, x) => barkOpen(S, x.id) && S.bark[x.id] < x.max && barkCost(S, x.id) <= S.dead && (!a || barkCost(S, x.id) > barkCost(S, a.id)) ? x : a, null);
+function barkNext(S){   // this runs at every wound, so the quick questions come first
+  let a = null, top = 0;
+  for (const x of BARK) {
+    const l = S.bark[x.id], c = x.cost[l]; if (l < x.max && c <= S.dead && c > top && barkOpen(S, x.id) && !barkDone(S, x.id)) { a = x; top = c; }
+  }
+  return a;
+}
 function spendDead(S){ for (let x; (x = barkNext(S)) && mendBuy(S, x.id);); }
 function autoSpend(S){ if (S.autoMem && autoMemOpen(S)) spendEchoes(S); if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
 // Points go into the chosen study until they run out or it is full; the rest wait, and none are lost while this seedling lives.
@@ -237,7 +255,7 @@ function crewFlow(S){
 function sendTo(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id)) return false; S.post = S.post === id ? '' : id; S.share = false; crewFlow(S); return true; }   // a second tap: new ones wait
 function shareOut(S){ if (S.sec < 4) return false; S.share = !S.share; S.post = ''; crewFlow(S); return true; }
 function mendBuy(S, id){
-  if (!BB[id] || !barkOpen(S, id) || S.bark[id] >= BB[id].max || S.dead < barkCost(S, id)) return false;
+  if (!BB[id] || !barkOpen(S, id) || barkDone(S, id) || S.dead < barkCost(S, id)) return false;
   S.dead -= barkCost(S, id); S.bark[id]++; return true;
 }
 function doReturn(S){
