@@ -116,7 +116,7 @@ test('grafted memory by itself: spends at the return like the button, and Pod re
 });
 test('deadwood by itself: the dearest that can be made, looked at again after each, from the Heartwood on', () => {
   const go = (dead, bark, sec = 3) => { const S = G(S => { S.sec = sec; S.dead = dead; Object.assign(S.bark, bark); S.autoBark = true; }); R.autoSpend(S); return R.BARK.map(b => S.bark[b.id]).concat(S.dead).join(' '); };
-  assert.deepEqual([go(5, {}), go(6, {}), go(20, {}), go(43, {}), go(43, {}, 2)], ['0 0 0 0 0 0 0 0 5', '1 0 0 0 0 0 0 0 0', '0 0 1 0 0 0 0 0 5', '0 0 0 0 0 1 0 0 3', '0 0 0 0 0 0 0 0 43']);
+  assert.deepEqual([go(5, {}), go(6, {}), go(20, {}), go(43, {}), go(43, {}, 2)], ['0 0 0 0 0 0 0 0 0 0 5', '1 0 0 0 0 0 0 0 0 0 0', '0 0 1 0 0 0 0 0 0 0 5', '0 0 0 0 0 1 0 0 0 0 3', '0 0 0 0 0 0 0 0 0 0 43']);
   assert.equal(go(1e300, {}).split(' ').slice(0, 8).join(), '40,20,8,15,0,15,0,0');   // the hidden ones stay out
   const S = G(S => { S.sec = 3; S.dead = 5.5; S.wp = 29; S.autoBark = true; }), T = G(S => { S.sec = 3; S.dead = 5.5; S.wp = 29; }); R.pulse(S); R.pulse(T); assert.deepEqual([S.bark.resin, S.dead, T.bark.resin, T.dead], [1, 0.5, 0, 6.5]);   // a wound pays, and it is spent
   assert.equal(R.barkNext(G(S => S.dead = 1e9)), null);
@@ -284,6 +284,25 @@ test('each step makes a pulse count once more, for everything it does: 1 time, t
   const was = R.makes(a, 2); R.pulse(a); R.pulse(b); assert.deepEqual([a.life.pulses, b.life.pulses, a.wp, b.wp, a.sp, b.sp, a.tp, b.tp], [1, 5, 1, 5, 1, 5, 1, 5]);
   assert.ok(Math.abs(a.life.n[1] - 100 - was) < 1e-9 && Math.abs(b.life.n[1] - 100 - 5 * was) < 1e-9); assert.ok(Math.abs(b.life.made - 5 * s0 * b.life.n[0] / 100) < 1e-6 && Math.abs(b.sapAll - b.life.made) < 1e-9); assert.ok(Math.abs(b.burn / a.burn - 5) < 1e-9);
   const R1 = C(S => { S.life.pr = 20; }), one = R.pulseRingMs(R1); R1.fire = 4; assert.equal(R.pulseRingMs(R1), Math.ceil(R.pulseReq(20) / 5) * R.pulseMs(R1)); assert.ok(R.pulseRingMs(R1) < one / 4.9);
+});
+test('New bark and Nurse logs: there once all the rest of the Bark is done, without a last level a game could reach', () => {
+  const full = (f = () => {}) => C(S => { ten(S); for (const b of R.BARK) if (!b.last) S.bark[b.id] = b.max; S.dead = 1e15; f(S); }), open = S => ['newbark', 'log'].map(i => +R.barkOpen(S, i)).join('');
+  assert.equal(open(full()), '11'); for (const b of R.BARK.filter(x => !x.last)) { const S = full(S => S.bark[b.id]--); assert.equal(open(S), '00', b.id); assert.ok(!R.mendBuy(S, 'newbark') && !R.mendBuy(S, 'log')); }
+  assert.equal(open(full(S => S.sec = 4)), '00'); assert.equal(open(full(S => { S.bark.kiln = 3; S.bark.newbark = 2; })), '10', 'one that was made before stays');
+  const S = full(); assert.deepEqual([R.barkCost(S, 'newbark'), R.barkCost(S, 'log')], [2e13, 2e13]); assert.ok(R.mendBuy(S, 'newbark') && R.mendBuy(S, 'log')); assert.deepEqual([S.dead, R.barkCost(S, 'newbark'), R.barkCost(S, 'log')], [9.6e14, 5e13, 5e13]);
+  const say = (id, l) => +R.BARK.find(x => x.id === id).eff(l).match(/\u00d7([\d.]+)/)[1], a = full(), b = full(S => S.bark.newbark = 3), c = full(S => S.bark.log = 3);
+  assert.equal(R.sapMult(b) / R.sapMult(a), 8); assert.equal(say('newbark', 3), 8); assert.ok(Math.abs(R.tendSpeed(c) / R.tendSpeed(a) - 1.331) < 1e-9); assert.ok(Math.abs(say('log', 3) - 1.331) < 0.006);
+  assert.equal(R.sapMult(c), R.sapMult(a)); assert.equal(R.tendSpeed(b), R.tendSpeed(a));   // each does its own thing only
+  for (const f of [R.fireGain, R.woundYield, R.studyGain, R.pulseMs, R.echoGain]) { assert.equal(f(b), f(a)); assert.equal(f(c), f(a)); }
+});
+test('the lit tree needs no Kiln, and after the last K-7 no logs: they take no more deadwood', () => {
+  const near = f => C(S => { for (const b of R.BARK) if (!b.last) S.bark[b.id] = b.max; S.bark.kiln = 10; S.dead = 1e15; f(S); });
+  const cold = near(S => S.fire = 9), lit = near(S => S.fire = 10); assert.deepEqual([R.barkDone(cold, 'kiln'), R.barkFull(cold), R.barkDone(lit, 'kiln'), R.barkFull(lit)], [false, false, true, true]);
+  assert.ok(R.mendBuy(cold, 'kiln') && !R.mendBuy(lit, 'kiln')); assert.ok(R.barkOpen(lit, 'newbark') && R.barkOpen(lit, 'kiln'));
+  lit.dead = 0; for (let i = 0; i < 200; i++) { lit.dead += 1e13; R.spendDead(lit); } assert.equal(lit.bark.kiln, 10); assert.ok(lit.bark.newbark > 3 && Math.abs(lit.bark.newbark - lit.bark.log) <= 1, 'spending by itself keeps both level');
+  const one = near(S => { S.fire = 10; S.dead = 2e13; }); R.spendDead(one); assert.deepEqual([one.bark.newbark, one.bark.log, one.dead], [1, 0, 0], 'equal prices go in list order');
+  const last = near(S => { S.fire = 10; S.crew.beds = 98; S.bark.log = 2; }); assert.ok(R.mendBuy(last, 'log')); last.free = 1; assert.ok(!R.mendBuy(last, 'log') && R.barkOpen(last, 'log')); R.spendDead(last); assert.equal(last.bark.log, 3); assert.ok(last.bark.newbark > 2);
+  assert.equal(R.barkOpen(near(S => { S.fire = 10; S.crew.beds = 99; }), 'log'), false, 'with every K-7 up and no log made, there is nothing to show');
 });
 test('bars carry over what a pulse brought past their end, and never more', () => {
   const S = C(S => { S.fire = 10; S.wp = 25; S.sp = 25; S.tp = 3995; S.life.pr = 40; S.life.pulses = R.PULSE_SUM[40]; }), g = R.studyGain(S), y = R.woundYield(S); R.pulse(S); assert.deepEqual([S.wounds, S.wp, S.sp, S.free, S.tp], [1, 6, 6, 1, 6]); assert.equal(S.life.pts, g); assert.equal(S.dead, y);
