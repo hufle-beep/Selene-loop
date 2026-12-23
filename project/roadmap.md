@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-23 (0.26.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-23 (0.27.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -36,6 +36,7 @@ Last updated: 2026-12-23 (0.26.0). The order is Claude's proposal; the owner can
 - 0.24.0 wintering, the second kind of return, with buds that stay.
 - 0.25.0 the watch: Thorns against the boarders, the hive ship, four upgrades from it, and the arrival in orbit. Act II is complete.
 - 0.26.0 rings that rise by more and more, and bonuses that fill over hours, with 106 new levels.
+- 0.27.0 the Eddy: a full reset of Act II with a page of its own, core memories and three gifts, 26 h from the kindling to orbit.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -45,14 +46,13 @@ Last updated: 2026-12-23 (0.26.0). The order is Claude's proposal; the owner can
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.26.0.
+- **Play feedback** on 0.27.0.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
 - Done with 0.22.0.
 
 ## 3. Depth
-- **A longer Act II for always-open play:** 15 h from the kindling to orbit, 26 h before 0.26.0.
 - **The Roots page** refills in every life.
 - **The wait before the Bark:** up to 39 minutes without anything new, always open.
 - **A larger memory tree:** 6 memories for sale now, CIFI has about 217 loop mods. Changes the balance.
@@ -63,10 +63,17 @@ Last updated: 2026-12-23 (0.26.0). The order is Claude's proposal; the owner can
 Owner's pick "A: five sections with wintering" (2026-12-23). One push after another:
 - **Done in 0.23.0:** the five sections, their story, the unlocks spread over them, the K-7 limit, "Like last return" for K-7s.
 - **Done in 0.24.0:** wintering, the second kind of return, from the Long Dark on.
+- **Done in 0.27.0:** the Eddy in place of wintering, with a page of its own and a full reset.
+- **Older story moments** that don't fit a second time after the Eddy.
 - **Done in 0.25.0:** the watch and the hive ship, the arrival in orbit (1e173 sap in one life since 0.26.0), pictures for the Long Current, the Long Dark, Turnover and the Contested Boughs.
+- **Next, a short push (owner, 2026-12-23, options first):** redistributing the K-7s in the Gardens, and the Ship log's story from oldest to newest.
+- **Before the Watch rework (owner, 2026-12-23, options first):** a graft that stokes the fire in the last empty bowl, from the kindling on. That bowl is Fire-keeping's, which opens only at Tessaly now, so moving it is one option; the Tessaly story names it.
+- **After it: husks for all of Selene** (owner's ask, 2026-12-23, options first): a category for each tab and resource, with several levels each. Husks now help sap, the fire, WARDEN and the pulse count; Roots, deadwood, K-7s and echoes have nothing.
 - **The star charts and the long brake**, something to do at Turnover and Tessaly, with their own options.
-- **Pictures** for Tessaly and for the wintering panel. The owner sees drafts first.
+- **Pictures** for Tessaly and for the Eddy (it uses the Long Dark's now). The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.
+- **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
+- **Farming the Eddy, for later chapters (owner, 2026-12-23; the owner decides the structure of Act III first):** once the colony stands, Selene farms the Eddy and grows into its mothership and warship. Its bonuses: more levels to unlock in every upgrade category, one more growth, and maybe a category for weapon systems and a starfighter bay. Husk upgrades should also reach the growths somehow, maybe through a central node that makes everything else more efficient (Act III).
 
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).

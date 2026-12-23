@@ -2,6 +2,33 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.17.0 (2026-12-23): clean final numbers
+Owner's ask: "The upgrades final, maxed states should not give or have fraction numbers", with Heartbeat, Taut sinews, the Bark-knife kit and Practised hands as examples. Pick: "A: all clean, today's pace".
+- **All 29 upgrades that ended on a fraction now end on a whole number,** rounded up, so none ends weaker (Resin seams goes from 700,038 to 700,000, which reads the same). Levels in between climb there in equal ratios; the Heartbeat and Echo roots add 0.1 a level.
+- Roots: Heartbeat 1.3 to 2, Echo 1.5 to 2, Sapwood 117.4 to 120, Deep 4.38 to 5, Mender's 6.73 to 7, Listening 9.65 to 10, Cradle 1.81 to 2, Ember 2.65 to 3.
+- Bark: Bark-knife kit 190 to 200, Practised hands 11 to 10 pulses, Taut sinews 1.56 to 2, Marrow lining 5.47 to 6, Sounding boards and Cradle beams 1.8 to 2, Kiln 3.14 to 4.
+- Studies: Growth forms 13.8 to 15, Root recall 57.7 to 60, The slow beat 1.48 to 2, Deadwood grain 109.95 to 110, Seedling care 1.63 to 2, Hearthfire 6.19 to 7.
+- Memory: Sweeter sap 351 to 400 Qi, Quicker Heartwood 1.81 to 2, Softer grain a base step of 5 (was 5.55; its text now gives the base step), Louder echoes 404 to 500, Pod reserve 29.9 to 30 M, Shared thought 837 to 1,000, Warm hands 8.92 to 9.
+- **To keep the pace:** sections make pulses 1.25, 1.3, 1.35 and 1.4 times as fast (1.4 to 1.55 before), Boughs, Burls and Crowns 1.2 (1.4), and the fire's first step needs 700,000 heat (380,000).
+- **On the lit tree one pulse can finish two cuts:** it counts 11 times and a cut takes 10, so work would be lost otherwise.
+- Hours before and after, always open: the Bark 1.04 / 1.00, the Heartwood 2.13 / 2.17, the gardens 4.15 / 4.23, returns 5.31 / 5.27, the Ember Crown 6.88 / 6.73, the lit tree 9.59 / 9.14. The lit tree with 10-minute looks 18.5 / 18.5, with 3-minute looks 22.9 / 22.8. With 3-minute looks the gardens come at 13.9 h (13.2), and with every K-7 at the breaches the lit tree at 14.8 h (13.9). Without the slower steps the lit tree would be at 5.98, 16.1 and 17.3.
+- **A running game before the Ember Crown can pulse slower for some hours**, until its upgrades fill: the test save at the Bark goes from 0.67 to 1.26 s, one with the Heartwood from 0.34 to 0.54 s, one at the tenth K-7 from 0.16 to 0.18 s. From the Ember Crown on it stays at 0.1 s. A fire step in progress keeps its heat against the higher price.
+- Effects show no empty decimals: 1 K, 30 M.
+- **Cold review, fixed before the push:** the Softer grain text named a step that holds for the base only; whole numbers still showed decimals (1.00 K); notes that said too little about running games.
+- The save format is unchanged; levels are saved, never what they give.
+
+## 0.16.0 (2026-12-23): Selene from outside
+Owner's asks: "moving animations and short moving/rotating displays of the ship and it's interiors"; "take inspiration from Moya from Farscape and the White Stars from Babylon 5"; "the damage should show with a gradually repaired state"; "remove the filling blue circle around the trunk". Pick: C, the hybrid, with everything, and "a faint amber shimmering/rippling bubble around the ship".
+- **The ship heads the Ship log:** a seed pod with a leaf prow, root arms that close in a hoop round the Hearth Tree, and leaf fins. She turns slowly among the stars. Shape and paintings are our own.
+- **She shows the game's state:** eighty wounds that close one by one and leave amber scars; sap in her veins from the Galleries on; lights with WARDEN; green with the gardens; a flame for each step of the fire. Nothing new is saved.
+- **The bubble:** a faint amber shell with slow ripples holds the air the Hearth Tree burns in.
+- **The page pictures drift** on Roots, WARDEN, Gardens and Grafts, and their sap glows. Ember and the Bark stay still, because flames and buttons sit on fixed places there.
+- **Two new rooms:** the Seedling Vaults with the first story, the stasis groves with "The sleepers".
+- **The blue circle round the trunk is gone.** The trunk is larger by a sixth in the top bar, and its amber heart swells with each pulse.
+- "Moving trunk" off stops all of it. Without WebGL the still pictures stay.
+- About 220 KB more to download. A room takes 2 ms a picture on a machine without a graphics chip, the ship 35 to 40 ms at this size (corrected in 0.18.0: the 13 to 18 ms first given here were measured without the bubble); not measured on a phone.
+- Looks only: no rule, number or save changed, no bot time moved.
+
 ## 0.15.0 (2026-12-23): the voyage's year
 Owner's idea: "no set year, it's done when it's done, the timeline can be dynamic based on the accelerating loop times". Picks: "B: the year follows progress", then "Even steps, Year N of 480".
 - **The Ship log gives the year:** "Year 240 of 480" when K-7 first wakes, and 5 more with each step forward: a section opened, the hull closed, returns, each step of the fire. Act I has 17 steps, so the Hearth Tree is lit in year 325.
@@ -90,22 +117,3 @@ Owner's asks: "switch grafts and roots. follow the Cifi logic more closely"; "pu
 - Bots, hours to the Heartwood / gardens / Ember Crown, 0.7.0 to 0.8.0: always open 2.38 / 4.61 / 6.97 to 2.14 / 4.16 / 6.89; 10-minute looks 5.7 / 9.9 / 16.3 to 5.6 / 9.5 / 14.8; 3-minute looks 9.5 / 15.6 / 26.0 to 7.8 / 13.4 / 21.3. Pinned times changed with this pick.
 - Running games, hours still to go to the Ember Crown, 0.7.0 to 0.8.0: Galleries save 5.81 to 4.82, Bark 4.52 to 3.49, Heartwood door 3.52 to 3.62, with studies 3.34 to 2.35, with every switch 3.21 to 3.20, gardens 0.97 to 0.84, a first life 6.86 to 6.64. Pulse length on loading is unchanged in all seven.
 - Save format stays 2: new entries for the four upgrades, and `plan` (the last seedling's order) is gone. A gardens save goes from 3,818 to 3,225 characters, a first life from 1,057 to 1,090. Fallback branch: `fallback/2026-12-22-before-returns-last`.
-
-## 0.7.0 (2026-12-22): the Canopy Gardens, and pulses that shorten with progress
-Owner's asks: tended seedlings (CIFI's crew); "revise the speedup of the pulses. Make it escalating instead of one big jump at the beginning"; "as the player advances, the shortening does too, in an escalating manner, like every other upgrade". Pick A.
-- **Pulses:** the jump of 2.2 at the first return is gone. Sections speed them up by 1.4, 1.45, 1.5 and 1.55, each remembered growth (Boughs, Burls, Crowns) by 1.4. Quicker heartwood gives 3% a level (was 12%), the Heartbeat graft 3% (was 10%). New: Taut sinews in the Bark (3%) and the study The slow beat (4%). The shortest pulse is 0.1 s (was 0.2 s).
-- **Tended seedlings:** once the gardens are open, one grows every 1,500 pulses, each taking 12% longer, up to 99. Each works at one post for good: all sap x2.5, growths made by growths x1.15, echoes x1.3, deadwood x2.2 or study points x1.3. New ones go to a chosen post, or are shared out evenly by a switch; without either they wait. Both start off. WARDEN's desk takes nobody before WARDEN is remembered.
-- **A page for the gardens**, and the next door: the Ember Crown at 1e75 sap, closed for now. Saves that had found the gardens as a closed door are told of the opening.
-- At 0.1 s the light ring on the small trunk stands still, and pulse upgrades say that they do nothing more.
-- Bots, hours to the Heartwood / gardens / Ember Crown with every switch on, 0.6.0 (without seedlings) to 0.7.0: always open 2.68 / 4.53 / 13.1 to 2.38 / 4.61 / 6.97; 10-minute looks 6.2 / 14.8 / 32.6 to 5.7 / 9.9 / 16.3; 3-minute looks 6.8 / 19.8 / 45.1 to 9.5 / 15.6 / 26.0. Pinned times changed with this pick.
-- Running games: a pulse goes from 1.05 to 1.48 s after an hour of play, is about the same from two to three hours, longer again from about 3.5 h until the gardens open (0.27 to 0.33 s after 4 hours), and shorter after that.
-- Save format stays 2, with new entries (`crew`, `free`, `tp`, `post`, `share`, `bark.sinew`, `study.tempo`), 129 more characters on a save of 3,122. Saves without them load with all of them empty or off. Fallback branch: `fallback/2026-12-22-before-gardens`.
-
-## 0.6.0 (2026-12-22): the menu redesign
-Owner's asks: "Each upgrade section gets its own tab ... the sections move out from the ship to the log"; "everything not unlocked stays hidden until it unlocks, but the bar at the top still shows the progress to the next mechanic unlock"; "the growths should be whole pushable buttons". Pick A.
-- **Pages:** Growths, Roots, Grafts, Bark and WARDEN in the bottom bar, with icons. Log and More are icons at the top. The Ship page is gone: deadwood is under Bark, the studies under WARDEN, the list of sections in the Log.
-- **Out of sight until open:** pages, memories, sealed grafts, later sections, and help about them. Roots comes with the first ring.
-- **The bar at the top** also shows the way to the first ring, the first return and WARDEN's 500 echoes.
-- **Growths** are whole-card buttons (358 x 72 px at 390 px, were 98 x 48), with the switch below. Their descriptions moved to the help.
-- Page heights at 390 px: Roots 1,873 to 1,362 px, with Grafts 625 px on its own; Ship 2,051 px became Bark 779 and WARDEN 880 px. The header is 23 px taller.
-- No rule, bot time or save changed. Fallback branch: `fallback/2026-12-22-before-menu-redesign`.

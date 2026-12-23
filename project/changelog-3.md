@@ -2,6 +2,25 @@
 
 Moved word for word from `changelog-2.md`. Newest first.
 
+## 0.7.0 (2026-12-22): the Canopy Gardens, and pulses that shorten with progress
+Owner's asks: tended seedlings (CIFI's crew); "revise the speedup of the pulses. Make it escalating instead of one big jump at the beginning"; "as the player advances, the shortening does too, in an escalating manner, like every other upgrade". Pick A.
+- **Pulses:** the jump of 2.2 at the first return is gone. Sections speed them up by 1.4, 1.45, 1.5 and 1.55, each remembered growth (Boughs, Burls, Crowns) by 1.4. Quicker heartwood gives 3% a level (was 12%), the Heartbeat graft 3% (was 10%). New: Taut sinews in the Bark (3%) and the study The slow beat (4%). The shortest pulse is 0.1 s (was 0.2 s).
+- **Tended seedlings:** once the gardens are open, one grows every 1,500 pulses, each taking 12% longer, up to 99. Each works at one post for good: all sap x2.5, growths made by growths x1.15, echoes x1.3, deadwood x2.2 or study points x1.3. New ones go to a chosen post, or are shared out evenly by a switch; without either they wait. Both start off. WARDEN's desk takes nobody before WARDEN is remembered.
+- **A page for the gardens**, and the next door: the Ember Crown at 1e75 sap, closed for now. Saves that had found the gardens as a closed door are told of the opening.
+- At 0.1 s the light ring on the small trunk stands still, and pulse upgrades say that they do nothing more.
+- Bots, hours to the Heartwood / gardens / Ember Crown with every switch on, 0.6.0 (without seedlings) to 0.7.0: always open 2.68 / 4.53 / 13.1 to 2.38 / 4.61 / 6.97; 10-minute looks 6.2 / 14.8 / 32.6 to 5.7 / 9.9 / 16.3; 3-minute looks 6.8 / 19.8 / 45.1 to 9.5 / 15.6 / 26.0. Pinned times changed with this pick.
+- Running games: a pulse goes from 1.05 to 1.48 s after an hour of play, is about the same from two to three hours, longer again from about 3.5 h until the gardens open (0.27 to 0.33 s after 4 hours), and shorter after that.
+- Save format stays 2, with new entries (`crew`, `free`, `tp`, `post`, `share`, `bark.sinew`, `study.tempo`), 129 more characters on a save of 3,122. Saves without them load with all of them empty or off. Fallback branch: `fallback/2026-12-22-before-gardens`.
+
+## 0.6.0 (2026-12-22): the menu redesign
+Owner's asks: "Each upgrade section gets its own tab ... the sections move out from the ship to the log"; "everything not unlocked stays hidden until it unlocks, but the bar at the top still shows the progress to the next mechanic unlock"; "the growths should be whole pushable buttons". Pick A.
+- **Pages:** Growths, Roots, Grafts, Bark and WARDEN in the bottom bar, with icons. Log and More are icons at the top. The Ship page is gone: deadwood is under Bark, the studies under WARDEN, the list of sections in the Log.
+- **Out of sight until open:** pages, memories, sealed grafts, later sections, and help about them. Roots comes with the first ring.
+- **The bar at the top** also shows the way to the first ring, the first return and WARDEN's 500 echoes.
+- **Growths** are whole-card buttons (358 x 72 px at 390 px, were 98 x 48), with the switch below. Their descriptions moved to the help.
+- Page heights at 390 px: Roots 1,873 to 1,362 px, with Grafts 625 px on its own; Ship 2,051 px became Bark 779 and WARDEN 880 px. The header is 23 px taller.
+- No rule, bot time or save changed. Fallback branch: `fallback/2026-12-22-before-menu-redesign`.
+
 ## 0.5.0 (2026-12-22): automation per section
 Owner's ask: "gate automation unlocks per section ... unlocking the taproot galleries is what gates the automation for seedling vaults, shattered barks unlocks automation for roots, unlocking the heartwood unlocks automation for the shattered bark"; deadwood "most expensive affordable to cheapest". Pick A.
 - **The Taproot Galleries** open the switches for growths (before: the first Runner). The first return now opens the Galleries too, besides 1M sap in one life.
