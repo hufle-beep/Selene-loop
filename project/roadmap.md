@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-23 (0.21.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-23 (0.22.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -31,6 +31,7 @@ Last updated: 2026-12-23 (0.21.0). The order is Claude's proposal; the owner can
 - 0.19.0 a picture for each menu with the choices in it, and light that grows with every level.
 - 0.20.0 stored time: up to 72 hours of time away, used at 2, 5 or 10 times the speed or all at once, by choice.
 - 0.21.0 automatic Roots can follow the last life.
+- 0.22.0 the end of Act I: WARDEN's codes, the kindling, a fire that burns on, and five new upgrades.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -40,11 +41,11 @@ Last updated: 2026-12-23 (0.21.0). The order is Claude's proposal; the owner can
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.21.0.
+- **Play feedback** on 0.22.0.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
-- **The end of Act I**, the kindling: what happens once the Hearth Tree's ten steps are lit. The game waits there now.
+- Done with 0.22.0. After the kindling the fire climbs without a last step until Act II is there.
 
 ## 3. Depth
 - **Finer prices for grafted memory:** the first return buys many levels at once.
@@ -54,7 +55,9 @@ Last updated: 2026-12-23 (0.21.0). The order is Claude's proposal; the owner can
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
 
 ## 4. Act II
-- Sections, a second kind of reset, and the story after the kindling. A fallback branch comes first.
+- Sections, a second kind of reset, and the story after the kindling. A fallback branch comes first. How many sections it has is not decided yet.
+- **Stretch the new unlocks over the act** (owner, 2026-12-23): once it is clear how Act II looks, its upgrades should open one by one as its sections are reached. That includes the five fire upgrades of 0.22.0, which now all open with the kindling (`kin` in `js/rules.js`); their size may need adjusting. Levels already bought in a save must keep working.
+- 150 years of the voyage are left for everything after Act I.
 
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).

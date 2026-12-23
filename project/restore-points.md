@@ -36,6 +36,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.21.0:** older builds load the save, but forget the last life's roots and share evenly.
 
+**Going back past 0.22.0:** older builds load the save with the tree lit, but drop WARDEN's codes, the kindling, the steps after it and the levels of the four new upgrades. Copy the save first.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -57,6 +59,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-menu-pictures` | 0.18.0 (`45d9a28`), before the painted menus and the light |
 | `fallback/2026-12-23-before-stored-time` | 0.19.0 (`2adad7f`), before stored time and its five entries in the save |
 | `fallback/2026-12-23-before-roots-follow` | 0.20.0 (`a717617`), before Roots that follow the last life and their two entries in the save |
+| `fallback/2026-12-23-before-kindling` | 0.21.0 (`2eebee7`), before the kindling and its three new entries in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |

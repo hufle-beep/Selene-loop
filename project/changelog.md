@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.22.0 (2026-12-23): the kindling, and the end of Act I
+Owner's pick: "C: B plus five new upgrades": the story, WARDEN's codes, a fire that burns on, and one more upgrade for it on every page.
+- **WARDEN's kindling codes:** once every study is finished, study points go into them by themselves, 30 billion in all. Ember, WARDEN and the bar at the top show how far they are. A return keeps them.
+- **The tree kindles by itself** when it is lit and the codes are complete. Selene catches the current again, WARDEN begins the long waking, and the voyage reaches year 330. Two new story moments.
+- **The fire has no last step any more.** Each step after the kindling gives all sap ×10. The Ember root, Kiln, Hearthfire and Warm hands work again.
+- **Five new upgrades, all for the fire:** Draught root (Roots), Ash glaze (Bark), Steady burning (WARDEN), Fire-keeping (Grafts), and in the Gardens every K-7 warms the fire a second time.
+- **New paintings** for Roots, the Bark, WARDEN and Grafts, each with one more bowl. The echoes to spend stand in the middle at the top of Grafts.
+- **Hours, always open / 10-minute / 3-minute looks:** kindled at 10.7 / 19.9 / 25.0, the fifth step after it at 11.0 / 20.3 / 25.4. Nothing before the lit tree changes, and no pinned bot time moved.
+- **Save:** three new entries, `codes`, `kindled` and `blaze`, and the four new upgrades; still version 2. Every older save loads with all it had. Points that lay idle on a lit tree go into the codes, and the story tells of the lit tree once more.
+- **Roots that follow the last life** keep the Ember root's places while the lit tree waits, and use them again after the kindling.
+
 ## 0.21.0 (2026-12-23): Roots that follow the last life
 Owner's ask: "for the roots, the automation now only allows to equally distribute, there should also be an option to follow the setup of the previous return too". Pick: "1. Same order as last life".
 - **Under Roots, after the first return: "Share evenly" or "Like last life".** Following places the points in the same order as in the life before. Points that life had no place for go to the root with the lowest level.
@@ -112,14 +123,3 @@ Owner's asks: "display the upper limits. for the overflowing deadwood after ever
 - The page is 848 px high on a 390 px phone with everything open. The picture works offline and in the single-file copy.
 - Working out a week away takes 15.5 s in the test, was 19.5 on the same machine right after. Prices and powers are kept once worked out; five hours on from the gardens save, every number is the same as in 0.11.0.
 - Save format stays 2, two new entries (`bark.newbark`, `bark.log`), 20 more characters. Fallback branch: `fallback/2026-12-23-before-living-trunk`.
-
-## 0.11.0 (2026-12-23): a smoother start, and Roots on the lit tree
-Owner's pick: A, after the two weak spots the cold review of 0.10.0 found.
-- **The Galleries open after 110 pulses too** (9.2 min), not only at 5,000 sap. Someone who plants one Rootlet and leaves finds Roots after 9 min (was 50), and the Bark after 1.1 h (was 1.5) if they are back by then.
-- **Taproots cost 500 sap** (was 1,000). The first one comes about 2 min before the Galleries (was 24 s), and one or two Runners buy themselves before Roots open.
-- **Automatic Roots leave out the Ember root once the tree is lit**, where it does nothing, and take its points back. The best life in 2 h after the lit tree makes 4.4e93 sap (was 2.2e93). By hand it can still be placed.
-- The bar at the top names both ways to the Galleries and shows how near the nearer one is.
-- **Upper limits:** the Bark and WARDEN's studies show each level with its limit, such as "Level 3 of 40" (owner's ask: "display the upper limits").
-- 5-second looks, minutes to the Bark / Heartwood: every 30 min 95 / 189 to 77 / 171, every 45 min 118 / 220 to 86 / 189, every hour 104 / 218 to 93 / 212, every 3 h 188 / 379 to 187 / 384.
-- Bots, Spend echoes button: every time to the Crown and the lit tree as in 0.10.0, within 0.02 h. No pinned time changed.
-- Save format unchanged. An older first life with 110 pulses behind it finds the Galleries open on its next pulse. Fallback branch: `fallback/2026-12-22-before-smooth-start`.

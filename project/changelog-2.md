@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.11.0 (2026-12-23): a smoother start, and Roots on the lit tree
+Owner's pick: A, after the two weak spots the cold review of 0.10.0 found.
+- **The Galleries open after 110 pulses too** (9.2 min), not only at 5,000 sap. Someone who plants one Rootlet and leaves finds Roots after 9 min (was 50), and the Bark after 1.1 h (was 1.5) if they are back by then.
+- **Taproots cost 500 sap** (was 1,000). The first one comes about 2 min before the Galleries (was 24 s), and one or two Runners buy themselves before Roots open.
+- **Automatic Roots leave out the Ember root once the tree is lit**, where it does nothing, and take its points back. The best life in 2 h after the lit tree makes 4.4e93 sap (was 2.2e93). By hand it can still be placed.
+- The bar at the top names both ways to the Galleries and shows how near the nearer one is.
+- **Upper limits:** the Bark and WARDEN's studies show each level with its limit, such as "Level 3 of 40" (owner's ask: "display the upper limits").
+- 5-second looks, minutes to the Bark / Heartwood: every 30 min 95 / 189 to 77 / 171, every 45 min 118 / 220 to 86 / 189, every hour 104 / 218 to 93 / 212, every 3 h 188 / 379 to 187 / 384.
+- Bots, Spend echoes button: every time to the Crown and the lit tree as in 0.10.0, within 0.02 h. No pinned time changed.
+- Save format unchanged. An older first life with 110 pulses behind it finds the Galleries open on its next pulse. Fallback branch: `fallback/2026-12-22-before-smooth-start`.
+
 ## 0.10.0 (2026-12-22): growths buy the ones before them
 Owner's ask: "each generator (growth type) unlocked not only increases, but autobuys the previous ones ... if you have roots, you no longer even have to buy any growths at all ... measure and adjust the relevant numbers so this doesn't lead to a slowdown". Pick A.
 - **The chain:** with a Runner, Rootlets buy themselves; with a Taproot, Runners do too. They pay the usual price, dearest affordable first. The newest growth is bought by hand.
@@ -99,15 +110,3 @@ Owner's ask: go on with the next steps, first the test bots that took about 28 h
 - Once a pulse ring takes more than 10 minutes and a return is open, a line under the return button says so and names the echoes a return brings now. "When should I return to the roots?" under More mentions it.
 - Bots, always open, hours to the Heartwood's door: someone who never returns 40.4, someone who returns only when the hint shows 2.99 (7.1 and 7.9 with 10- and 3-minute looks). Slowest of 50 return habits 28.08 without the hint, 4.02 when it is followed too.
 - Rules, pace and save format unchanged; the pinned bot times are the same.
-
-## 0.3.4 (2026-12-22): a countdown on the return button
-Owner's ask: "add a countdown to the button, showing how many rings needed to be able to return". Pick A.
-- While a return is not open yet, its button says "Return in 5 rings" and counts down to 1. Before, it named the total ("Needs 19 rings"), which still stands below it.
-- Only the text changed: rules, pace and save format are the same.
-
-## 0.3.3 (2026-12-22): a button that spends echoes
-Owner's ask: returns not automated yet, "provide a button to automatically distribute remaining echoes", most expensive to cheapest. Pick A (everything, dearest first).
-- **Spend echoes** on the Roots page buys the dearest memory you can afford, looks again because prices rise, and goes on until nothing more can be bought. A short message names what was bought. Buying by hand works as before.
-- One new question under More, "How do I spend echoes?".
-- Roadmap: automatic returns moved to later.
-- Pinned bot times and the save format unchanged.
