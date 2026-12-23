@@ -87,6 +87,6 @@ test('the fire comes through a save; saves from before it start it cold and are 
 test('a tampered fire comes back clean: whole steps, never past ten, never an overfull step, none before the Crown', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))), at = (sec, fire, burn) => { Object.assign(o, {sec, fire, burn}); const S = R.fromSave(o); return [S.fire, S.burn]; };
   assert.deepEqual([at(5, 99, 5), at(5, 10, 5), at(5, -1, 'x'), at(5, 2.7, 100), at(4, 3, 100), at(5, null, NaN)], [[10, 0], [10, 0], [0, 0], [2, 100], [0, 0], [0, 0]]);
-  const [f, b] = at(5, 1, 1e300); assert.equal(f, 1); assert.ok(b < 380000 * 1.8 && b > 380000); const S = R.fromSave(o); R.pulse(S); assert.equal(S.fire, 2);
+  const [f, b] = at(5, 1, 1e300); assert.equal(f, 1); assert.ok(b < 700000 * 1.8 && b > 700000); const S = R.fromSave(o); R.pulse(S); assert.equal(S.fire, 2);
 });
 test('a very long life keeps its pulses through a save', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.life.pulses = 5e9; assert.equal(R.fromSave(o).life.pulses, 5e9); });
