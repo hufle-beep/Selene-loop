@@ -328,7 +328,7 @@ const lit = f => C(S => { ten(S); S.sec = 5; S.fire = 10; for (const x of R.STUD
 test('points no study can take go to the kindling codes, with a study chosen or none, and to nothing while one can still rise', () => {
   assert.equal(R.CODES_P, 3e10); for (const o of [{}, {desk:'flow'}, {move:true}]) { const S = lit(S => { Object.assign(S, o); S.life.pts = 1e9; }); assert.ok(R.codesOpen(S)); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts], [1e9, 0]); }
   for (const x of R.STUDIES.filter(x => !x.kin)) { const S = lit(S => { S.study[x.id]--; S.life.pts = 1e3; }); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts, R.codesOpen(S)], [0, 1e3, false], x.id); }   // the last study only has to be chosen
-  const T = lit(S => { S.study.flow = 9; S.move = true; S.life.pts = 2e12; }); R.studyFlow(T); assert.deepEqual([T.study.flow, T.codes], [10, 3e10]); assert.ok(Math.abs(T.life.pts - (2e12 - 3e10 - Math.floor(2000 * Math.pow(2.2, 9)))) < 1, 'what is left after the codes stays');
+  const T = lit(S => { S.study.flow = 9; S.move = true; S.life.pts = 2e12; }); R.studyFlow(T); assert.deepEqual([T.study.flow, T.codes], [10, 3e10]); assert.ok(Math.abs(T.life.pts - (2e12 - 3e10 - Math.floor(2000 * Math.pow(2.2, 9)))) < 1, 'what is left after the codes stays'); assert.ok(!R.codesOpen(T), 'full codes take no more');
   const N = G(S => { S.sec = 4; S.life.pts = 1e9; for (const x of R.STUDIES) S.study[x.id] = x.max; }); R.studyFlow(N); assert.equal(N.codes, 0, 'not before the Crown');
   const E = lit(S => { S.fire = 3; S.life.pts = 5; }); R.studyFlow(E); assert.equal(E.codes, 5, 'also before the tree is lit');
 });
