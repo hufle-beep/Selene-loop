@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.23.0. Act I is complete, and the five sections of Act II are in. **Next push: wintering**, the second kind of return, already picked (see Act II below); its fallback branch and save numbers come first. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.24.0. Act I is complete; Act II has its five sections and wintering. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -121,11 +121,10 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 | The tenth step, the tree is lit | 9.14 h | 18.5 h | 22.8 h |
 | The kindling | 10.67 h | 19.9 h | 25.0 h |
 
-- In 0.7.0 the Heartwood, gardens and Ember Crown took 2.38 / 4.61 / 6.97 h always open, 5.7 / 9.9 / 16.3 with 10-minute and 9.5 / 15.6 / 26.0 with 3-minute looks.
 - Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
 - Placing Roots by hand with sap and growths first takes 8.22 h (`{favour:true, byHand:true}`); taking them back and placing them evenly each time something opens takes exactly as long as the switch (`{again:-1, byHand:true}`).
 - Pinned in `pacing.test.js`: single runs that start at 8:00.
-- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 2 returns and 6.36 h. On 0.11.0, without a return the Ember Crown takes 16 h.
+- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 2 returns and 6.36 h.
 - **Open:** the first return brings about 350,000 echoes and buys many levels at once. Finer prices would need their own options.
 - Scripts: the project's shared folder, `returns-last/`; the measurements behind older builds are in `changelog.md` and git history.
 
@@ -180,13 +179,19 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Scripts and paintings: the project's shared folder, `act1-end/`.
 
 ## Act II (0.23.0)
-- Owner's pick "A: five sections with wintering" (2026-12-23). **First push (this one):** the sections, their story, the unlocks spread over them, the K-7 limit, and K-7s that share out like the last return. **Second push: wintering.** After that, what else each section does, its pictures, and the arrival in orbit, each with its own options.
+- Owner's pick "A: five sections with wintering" (2026-12-23). Still to come, each with its own options: what else each section does, its pictures, the arrival in orbit.
 - Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade for the fire (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 twice 9 (`k7Twice`, `TWICE`; no post on purpose), Fire-keeping 10. This takes the place of "one upgrade for every menu" in Act II.
 - `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
-- Hours, always open / 10-minute / 3-minute looks: Long Current 14.9 / 20.0 / 25.1, Long Dark 19.9 / 20.9 / 26.4, Turnover 29.4 / 24.5 / 30.5, Contested Boughs 45.8 / 35.4 / 38.2, Tessaly 66.5 / 49.8 / 53.9. **Slow on purpose until wintering is in**: with it the options measured Tessaly at 33.2 / 36.8 / 47.3.
-- **Wintering, as picked:** opens with the Long Dark. Starts over: sap, roots, echoes, memory, deadwood, bark, studies and the fire's steps since the kindling. Stays: K-7s, the lit tree, open sections and growths. One bud for each fire step beyond the best before; each bud makes all sap x10 and the fire x1.5 as fast. Buds for every step each time ran away. It needs a hint for when to winter: at +25 / 50 / 100% buds the act ended at 38.7 / 37.5 / 49.2 h always open. Its story text is Fable's to write. `act2/notes.md` in the project's shared folder has every number.
-- **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are. All at the breaches reaches Tessaly at 56.8 h against 66.5 shared, always open; without wintering that gap is wider than the 36.1 against 37.5 of the options. Looks: no difference. A save further ahead keeps it.
+- Hours, always open / 10-minute / 3-minute looks, wintering on the hint: Long Current 14.9 / 20.0 / 25.1, Long Dark 19.9 / 20.9 / 26.4, Turnover 22.1 / 26.8 / 35.3, Contested Boughs 29.2 / 33.3 / 40.9, Tessaly 33.2 / 36.8 / 47.3, 1e160 sap 37.5 / 40.5 / 52.9. Without wintering Tessaly takes 66.5 / 49.8 / 53.9.
+- **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are. All at the breaches from the lit tree on reaches 1e160 sap at 36.2 h against 37.5 shared, always open; from the kindling on 32.1. Looks: no difference. A save further ahead keeps it.
 - **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: K-7s never leave a post, so shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Tessaly at 62.1 h always open. Because of the limit any split ends near even.
+
+## Wintering (0.24.0)
+- `doWinter`, from section `WINTER` (7, the Long Dark) on. `S.buds` is both the buds and the highest `S.blaze` a winter has begun at; `budGain` is what lies beyond it. Buds for every step each time ran away. `budSap` x10, `budFire` x1.5 a bud.
+- Starts over: `life`, echoes, memory for sale, dead, bark, study, put, blaze, burn. Everything else stays, the switches too. The life's roots become the plan (`endLife`), as at a return.
+- `winterDue` is only the hint: `BUD_MIN` 4 and `BUD_SHARE` half of the buds there are. 1e160 sap always open at a share of 25 / 50 / 75 / 100%: 38.7 / 37.5 / 36.8 / 49.2 h; at every single bud over 80 h. Back at the old best after 0.9 to 4 h always open, up to 15 h with looks that fall into a night.
+- `sapMult` stops at 1e300: steps and buds together could pass what a number holds, and 0 growths times that is no number.
+- Bots: `play(style, {winter:true})` follows the hint. Scripts: the project's shared folder, `wintering/`.
 
 ## WARDEN's studies
 - Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.

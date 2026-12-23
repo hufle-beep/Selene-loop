@@ -2,6 +2,15 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.13.0 (2026-12-23): painted heartwood
+Owner's asks: "smoother and more ornate, more biomechanical and organic/magical wood growth themed"; "B, you can also redraw buttons and animations in this style ... consistency is key". Picks: style B, then "Yes, all of it".
+- **Page pictures** for Roots, WARDEN, Gardens, Grafts and Ember, next to the Bark's trunk. **Six growth pictures** in place of the line drawings.
+- **Buttons** are carved frames of twined root: dim out of reach, lit when they can be pressed. Hexagons are wood, switches a bead that turns into a pearl, bars sap in a groove.
+- **Moving parts:** one flame on the Hearth Tree for each step of the fire, a slow glow on the page pictures, a shine along the bars. The trunk's rings lie on a painted slice of wood. "Moving trunk" off, or the device's own setting, stops all of it.
+- Size: 19 new files, about 205 KB, all offline. Load on the Ember page in the test browser: 11.4% with the movement, 9.7% without. Not measured on a phone.
+- The page pictures push the content down by 135 to 190 px on a phone. The small icons in the menu stay line drawings: painted ones would blur at 24 px.
+- Rules, balance and saves are unchanged. Fallback branch: `fallback/2026-12-23-before-painted-wood`.
+
 ## 0.12.0 (2026-12-23): the living trunk, and a use for spare deadwood
 Owner's asks: "display the upper limits. for the overflowing deadwood after everything is maxed, there should be a use implemented"; "a new look for the bark menu, themed appropriately"; picks "living trunk for the bark page, please" and "go with your recommendation for deadwood use".
 - **The Bark page is a living trunk:** ten bowls grown into the wood round the wound, joined by roots of resin. Tap one to see what it does, then make it. A ring of resin shows its level against its limit, and what can be made glows slowly. The glow rests with "Motion" off.
