@@ -1,4 +1,4 @@
-# The painted pictures (art/) and how to remake them
+# The painted pictures (css/art/) and how to remake them
 
 Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's computer with ComfyUI. The set-up is the one of Bone and Ash.
 

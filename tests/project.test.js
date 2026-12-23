@@ -5,7 +5,7 @@ const walk = d => fs.readdirSync(path.join(root, d), {withFileTypes:true}).flatM
 const build = read('js/rules.js').match(/BUILD = '([^']+)'/)[1];
 test('the offline list names every shipped file, and nothing else', () => {
   const list = [...read('sw.js').matchAll(/^  '.*$/gm)].flatMap(m => [...m[0].matchAll(/'([^']+)'/g)].map(x => x[1])).sort();
-  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons', 'art'].flatMap(walk).filter(f => !/OFL/.test(f))].sort());
+  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons'].flatMap(walk).filter(f => !/OFL/.test(f))].sort());
   for (const [, f] of read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(list.includes(f), f);
 });
 test('the version is the same everywhere', () => {

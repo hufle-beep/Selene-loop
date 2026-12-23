@@ -4,7 +4,7 @@ import sys
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageOps
 import numpy as np,os
 from collections import deque
-S=sys.argv[1].rstrip('/')+'/';O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','art','')
+S=sys.argv[1].rstrip('/')+'/';O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','css','art','')
 # ORIGINALS: roots mind gardens grafts ember, i_<growth>, u_plaque (button, wood), u_hex, u_pearl, u_bead, u_slice, u_flame, all .webp
 def sv(i,n,q=76): i.save(O+n+'.webp',quality=q,method=6)
 # one light for all: pull every picture's mean brightness towards the set's

@@ -2,10 +2,10 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), out = process.argv[2] || path.join(root, 'dist/selene-loop.html');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const pic = f => `data:image/webp;base64,${fs.readFileSync(path.join(root, f)).toString('base64')}`;
-const art = read('css/art.css').replace(/url\(\.\.\/(art\/[^)]+)\)/g, (m, f) => `url(${pic(f)})`);
+const art = read('css/art.css').replace(/url\((art\/[^)]+)\)/g, (m, f) => `url(${pic('css/' + f)})`);
 const css = read('css/style.css').replace(/url\((fonts\/[^)]+)\)/g, (m, f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(root, 'css', f)).toString('base64')})`);
 // app.js names two kinds of picture itself: the growths and the slice of the trunk
-const inline = t => `const PICS = ${JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(root, 'art')).map(f => ['art/' + f, pic('art/' + f)])))};\n` + t.replace('src="art/${g.id}.webp"', 'src="${PICS[`art/${g.id}.webp`]}"').replace("SLICE.src = 'art/slice.webp'", "SLICE.src = PICS['art/slice.webp']");
+const inline = t => `const PICS = ${JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(root, 'css/art')).map(f => ['css/art/' + f, pic('css/art/' + f)])))};\n` + t.replace('src="css/art/${g.id}.webp"', 'src="${PICS[`css/art/${g.id}.webp`]}"').replace("SLICE.src = 'css/art/slice.webp'", "SLICE.src = PICS['css/art/slice.webp']");
 const html = read('index.html').replace(/<link rel="(manifest|icon|apple-touch-icon)"[^>]*>\n/g, '')
   .replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}</style>`)
   .replace('<link rel="stylesheet" href="css/art.css">', () => `<style>\n${art}</style>`)

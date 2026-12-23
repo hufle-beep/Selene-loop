@@ -7,9 +7,9 @@ const FILES = [
   'css/fonts/selene-display-500.woff2', 'css/fonts/selene-display-600.woff2',
   'css/fonts/selene-text-400.woff2', 'css/fonts/selene-text-500.woff2', 'css/fonts/selene-text-600.woff2',
   'css/fonts/selene-mono-400.woff2', 'css/fonts/selene-mono-500.woff2',
-  'art/bead.webp', 'art/bough.webp', 'art/burl.webp', 'art/button.webp', 'art/crown.webp', 'art/ember.webp',
-  'art/flame.webp', 'art/gardens.webp', 'art/grafts.webp', 'art/hex.webp', 'art/mind.webp', 'art/pearl.webp',
-  'art/rootlet.webp', 'art/roots.webp', 'art/runner.webp', 'art/slice.webp', 'art/taproot.webp', 'art/wood.webp',
+  'css/art/bead.webp', 'css/art/bough.webp', 'css/art/burl.webp', 'css/art/button.webp', 'css/art/crown.webp', 'css/art/ember.webp',
+  'css/art/flame.webp', 'css/art/gardens.webp', 'css/art/grafts.webp', 'css/art/hex.webp', 'css/art/mind.webp', 'css/art/pearl.webp',
+  'css/art/rootlet.webp', 'css/art/roots.webp', 'css/art/runner.webp', 'css/art/slice.webp', 'css/art/taproot.webp', 'css/art/wood.webp',
   'js/rules.js', 'js/story.js', 'js/app.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];

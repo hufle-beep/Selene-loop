@@ -116,7 +116,7 @@ function vGrow(){
   const vis = grown(), auto = autoOpen(S), self = vis.map(i => growsSelf(S, i));
   build('v-grow', [vis.join(), SET.amt, auto, self.join()].join('|'), () => `
     <div class="head"><h2>Growths</h2></div>${seg('amt', [['1', 'Grow 1'], ['10', 'Up to 10'], ['max', 'Max']])}
-    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><img src="art/${g.id}.webp" alt="" width="60" height="60"><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
+    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><img src="css/art/${g.id}.webp" alt="" width="60" height="60"><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
     <small>${auto ? '' : 'Each growth keeps the ones before it growing by themselves. Once the Taproot Galleries are open, all of them do. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
@@ -322,7 +322,7 @@ function vMore(){
 }
 
 /* ----- the trunk: a cross-section with one line for each ring this life ----- */
-const SLICE = new Image(); SLICE.src = 'art/slice.webp';
+const SLICE = new Image(); SLICE.src = 'css/art/slice.webp';
 function trunk(cv, now){
   if (!cv || !cv.clientWidth) return;
   const w = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1), big = w > 150;

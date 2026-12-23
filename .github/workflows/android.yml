@@ -13,7 +13,6 @@ on:
       - 'js/**'
       - 'css/**'
       - 'icons/**'
-      - 'art/**'
       - 'android/**'
       - '.github/workflows/android.yml'
   workflow_dispatch:
@@ -44,12 +43,12 @@ jobs:
         run: |
           A=android/app/src/main/assets
           cp index.html manifest.webmanifest sw.js "$A/"
-          cp -r js css icons art "$A/"
+          cp -r js css icons "$A/"
           # every file the game's offline list names must be in the app (a missing one is a blank screen)
           node -e "
             const fs = require('fs');
             const t = fs.readFileSync('sw.js', 'utf8');
-            const files = [...t.matchAll(/'((?:js|css|icons|art)\/[^']+|index\.html|manifest\.webmanifest)'/g)].map((m) => m[1]);
+            const files = [...t.matchAll(/'((?:js|css|icons)\/[^']+|index\.html|manifest\.webmanifest)'/g)].map((m) => m[1]);
             const missing = files.filter((f) => !fs.existsSync('$A/' + f));
             if (!files.length || missing.length) { console.error('missing in the app:', files.length ? missing : 'no files read from sw.js'); process.exit(1); }
             console.log(files.length + ' files from sw.js are in the app');
