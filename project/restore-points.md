@@ -34,6 +34,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.20.0:** older builds load the save, but drop the stored time and use all time away at once. Use the stored time first and answer the question about time away, or copy the save.
 
+**Going back past 0.21.0:** older builds load the save, but forget the last life's roots and share evenly.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -54,11 +56,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-clean-numbers` | 0.16.0 (`93e9865`), before the clean final numbers |
 | `fallback/2026-12-23-before-menu-pictures` | 0.18.0 (`45d9a28`), before the painted menus and the light |
 | `fallback/2026-12-23-before-stored-time` | 0.19.0 (`2adad7f`), before stored time and its five entries in the save |
+| `fallback/2026-12-23-before-roots-follow` | 0.20.0 (`a717617`), before Roots that follow the last life and their two entries in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.20.0 | stored time | full `check.sh` |
+| 0.21.0 | Roots that follow the last life | full `check.sh` |
+| 0.20.0 (`a717617`) | stored time | full `check.sh` |
 | 0.19.0 (`2adad7f`) | a picture for each menu, light that grows with every level | full `check.sh` |
 | 0.18.0 (`45d9a28`) | Selene in the header on every page | full `check.sh` |
 | 0.17.0 (`3062742`) | clean final numbers at the same pace | full `check.sh` |

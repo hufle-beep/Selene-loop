@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.20.0';
+const VERSION = 2, BUILD = '0.21.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
@@ -141,7 +141,7 @@ const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -280,6 +280,7 @@ function doReturn(S){
   S.echoes += e; S.echoesAll += e; S.returns++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
+  if (L.order.length) S.plan = L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
   S.life = newLife(S); S.acc = 0; return e;
 }
 
@@ -297,7 +298,23 @@ const graftAuto = (S, id) => graftOpen(S, id) && !(id === 'coal' && fireLit(S));
 const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || S.life.graft[x.id] < S.life.graft[a.id]) ? x : a, null);
 // When a root lies more than one level above the lowest (a new section brought one, or they were placed by hand), all points are shared out again,
 // so taking them back and placing them again by hand gains nothing.
+// Or they follow the last life (owner's pick, 2026-12-23): its points in the same order, each one that this life does not have yet. What it has no place for is shared evenly.
+function planNext(S){
+  const left = Object.assign({}, S.life.graft);
+  for (const id of S.plan) { if (left[id] > 0) left[id]--; else if (graftAuto(S, id) && S.life.graft[id] < GB[id].max) return GB[id]; }
+  return null;
+}
+function layRoots(S){   // choosing to follow, or switching Roots on while they follow, lays them out anew, as if it had been so from the start of this life
+  if (!S.autoGraft) return; const n = resting(S) ? graftAll(S) : Infinity;   // while automatic buying rests, only the points already placed move
+  if (S.follow && S.plan.length) { clearGrafts(S); followPlan(S, n); } else if (n === Infinity) shareRoots(S);
+}
+function followRoots(S, on){ S.follow = on; layRoots(S); }
+function followPlan(S, n){
+  if (GRAFTS.some(x => S.life.graft[x.id] && !graftAuto(S, x.id))) clearGrafts(S);   // the tree was lit in this life: the Ember root's points go where they still do something
+  for (let x; n > 0 && graftPts(S) >= 1 && (x = graftNext(S)) && graft(S, (planNext(S) || x).id);) n--;
+}
 function shareRoots(S){
+  if (S.follow && S.plan.length) return followPlan(S, Infinity);
   let low = Infinity, top = 0, stray = false;   // one round over the list: this runs on every pulse
   for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (l > top) top = l; if (!graftAuto(S, y.id)) { if (l) stray = true; } else if (l < y.max && l < low) low = l; }
   if (low === Infinity) return;
@@ -384,6 +401,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.tp = int(o.tp, 0, 1e9); S.post = typeof o.post === 'string' && Object.hasOwn(PB, o.post) ? o.post : ''; S.share = !!o.share; if (S.share) S.post = '';
   S.bank = int(o.bank, 0, BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 4 * AWAY_MAX);   // before 0.20.0 there was none: nothing stored, buying on
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
+  S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
   if (!o.crew) S.log = S.log.filter(k => k !== 'gardens');   // before 0.7.0 the gardens were only a closed door: their opening is told again
   if (!Object.hasOwn(o, 'fire')) S.log = S.log.filter(k => k !== 'ember');   // the same for the Ember Crown before 0.9.0

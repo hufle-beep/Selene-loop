@@ -99,3 +99,9 @@ test('a tampered store comes back clean', () => {
   assert.deepEqual([at(1e15, 10), at(-5, 5), at('x', 2), at(99.9, 3), at(0, 10), at(5, '10'), at(NaN, null)], [[72 * 3600e3, 10], [0, 1], [0, 1], [99, 1], [0, 1], [5, 1], [0, 1]]);
   Object.assign(o, {due:-1, run:'x', buy:0}); { const S = R.fromSave(o); assert.deepEqual([S.due, S.run, S.buy], [0, 0, true]); } Object.assign(o, {due:7.5, run:1e300}); { const S = R.fromSave(o); assert.deepEqual([S.due, S.run], [7, 28 * 86400000]); } delete o.due; delete o.run; assert.deepEqual([R.fromSave(o).due, R.fromSave(o).run], [0, 0]);
 });
+test('the last life\u2019s roots and the choice come through a save; older saves share evenly and have none to follow', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-follow.json'), S = R.fromSave(o); assert.ok(o.plan.length > 50 && S.follow); assert.deepEqual([S.plan, rt(S).plan, rt(S).follow], [o.plan, o.plan, true]); assert.deepEqual(S.life.order, o.life.order);
+  assert.deepEqual(R.fromSave(load('v1-door.json')).plan, load('v1-door.json').plan);   // builds before 0.8.0 kept the last life's order under the same name
+  for (const f of ['v2-returns.json', 'v2-stored.json']) { const T = R.fromSave(load(f)); assert.deepEqual([T.plan, T.follow], [[], false]); }
+  Object.assign(o, {plan:['constructor', 'deep', ['beat'], 5, 'nothing', ...Array(900).fill('beat')], follow:1}); const T = R.fromSave(o); assert.deepEqual([T.plan.length, T.plan[0], T.plan[1], T.follow], [500, 'deep', 'beat', true]); T.autoGraft = true; R.advance(T, 60000); assert.ok(R.graftPts(T) >= 0 && T.life.graft.beat <= 10); for (const x of [null, 'deep', {}, 7]) { o.plan = x; assert.deepEqual(R.fromSave(o).plan, []); }
+});
