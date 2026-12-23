@@ -174,7 +174,8 @@ test('an older game gets places in the core worth at least what its core memorie
     const b = rt(S); assert.deepEqual([b.core, b.coreSec, b.pts], [S.core, S.coreSec, 0]); R.advance(S, 600e3); R.advance(b, 600e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S))); }
   for (const f of ['v1-door.json', 'v2-kindled.json', 'v2-act2.json']) { const S = R.fromSave(load(f)); assert.ok(Object.values(S.core).every(x => !x) && S.coreSec === 0 && S.pts === 0, f); }
   const o = load('v2-fight.json'); o.fight.up.nerve = 9; o.fight.up.lantern = 10; const S = R.fromSave(o); assert.equal(S.core.nerve, 5); assert.ok(R.coreV(S, 'study') >= 1.4 ** o.buds * 100);
-  for (const [high, sec] of [[24, 7], [30, 7], [36, 8], [42, 9], [48, 10]]) assert.equal(R.fromSave({...load('v2-eddy.json'), high}).coreSec, sec, String(high));
+  for (const [f, w] of [['v2-eddy', [8, 7, 8, 11]], ['v2-fight', [19, 14, 18, 21]]]) assert.deepEqual(['sap', 'study', 'fire', 'pulse'].map(k => R.fromSave(load(f + '.json')).core[k]), w, f + ': enough, and no more than that');
+  for (const [high, sec] of [[24, 7], [30, 7], [35, 7], [36, 8], [41, 8], [42, 9], [48, 10]]) assert.equal(R.fromSave({...load('v2-eddy.json'), high}).coreSec, sec, String(high));
 });
 test('tampered core memories come back clean', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {pts:-4, coreSec:99, core:{sap:2.7, grow:-1, dead:1e9, study:'x', constructor:5}}); const S = R.fromSave(o); assert.deepEqual([S.pts, S.coreSec, S.core.sap, S.core.grow, S.core.dead, S.core.study, Object.keys(S.core).length], [0, 10, 2, 0, R.CORE_MAX, 0, 11]); R.advance(S, 60e3); assert.ok(isFinite(S.life.sap)); o.pts = 7.9; assert.equal(R.fromSave(o).pts, 7);

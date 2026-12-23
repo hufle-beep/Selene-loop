@@ -167,7 +167,8 @@ const CORE = [
 ];
 const CB = {}; CORE.forEach(x => CB[x.id] = x);
 const GROWN = 110;   // so many core memories placed, and Selene has grown back to her full size: her arms and blades meet behind the Hearth Tree (only the picture and the Ship log ask)
-const coreAt = (id, l) => CB[id].add ? CB[id].add * l : Math.pow(CB[id].per, l);
+CORE.forEach(x => { x.val = Array.from({length:CORE_MAX + 2}, (_, l) => x.add ? x.add * l : Math.pow(x.per, l)); });   // worked out once: pulses ask for them all the time
+const coreAt = (id, l) => CB[id].val[l];
 const TESSALY = 10;                                     // reaching it crosses the Eddy: nothing starts over after that
 const KEEP_CODES = 1, KEEP_HULL = 2, KEEP_GROWTHS = 3, KEEP_LAST = 4;  // from this many times on, WARDEN's codes, the closed hull, the later growths and the one the Eddy brought stay as well
 
@@ -230,7 +231,7 @@ function newGame(now){
 /* ----- derived numbers ----- */
 const rings = S => S.life.sr + S.life.pr;
 const needRings = S => needAt(S.rise);
-const crewAll = S => { let n = S.free; for (const x of POSTS) n += S.crew[x.id]; return n; };
+const crewAll = S => { const c = S.crew; return S.free + c.beds + c.sapline + c.desk + c.hush + c.breach; };   // every one of POSTS by name: a pulse asks ten times and more, and a loop here slowed long absences
 const retOpen = S => crewAll(S) >= RET_AT;                                             // only the Eddy takes tended K-7s, so no return closes this
 const added = (S, x) => (x.kin ? S.kindled : S.sec >= (x.sec || 0) || (S.early && x.sec > ACT1)) && (!x.ret || retOpen(S));             // is the section that brings this upgrade open?
 // Powers of the same few numbers are asked for on every pulse, so each is worked out once and kept. The values are exactly those of Math.pow.
@@ -247,13 +248,24 @@ const rootPts = S => rings(S) + coreV(S, 'root');                               
 const graftPts = S => S.sec < 1 ? 0 : rootPts(S) - graftAll(S);
 // What makes everything stronger: sap, growths made by growths, echoes, deadwood, study points, the speed at which K-7s grow, and the fire
 const k7All = S => k7Twice(S) ? 1 + (K7_ALL - 1) * crewAll(S) * (crewAll(S) + 1) / (TEND_MAX * (TEND_MAX + 1)) : 1;
-const allV = S => coreV(S, 'all') * memV(S, 'keep') * graftV(S, 'draught') * barkV(S, 'ash') * studyV(S, 'steady') * k7All(S);
+// Every pulse asks for it several times, so the last answer is kept with the six levels it hangs on; without that a week away took a third longer.
+const allWas = {core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
+function allV(S){
+  const w = allWas, core = S.core.all, keep = S.mem.keep, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S);
+  if (w.core !== core || w.keep !== keep || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
+    w.core = core; w.keep = keep; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
+    w.v = coreAt('all', core) * lvl('keep', keep) * graftAt('draught', draught) * lvl('ash', ash) * lvl('steady', steady) * k7;
+  }
+  return w.v;
+}
 const sapMult = S => Math.min(1e300, allV(S) * coreV(S, 'sap') * memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S));   // steps and the core together could pass what a number holds
 const crewHeard = S => S.crew.hush - S.late;                       // late: K-7s moved to the listening roots in this life, which bring echoes only once it has ended
 const crewV = (S, id) => Math.pow(PB[id].per, id === 'hush' ? crewHeard(S) : S.crew[id]);
 const tendSpeed = S => allV(S) * coreV(S, 'tend') * graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
 const tendReq = S => Math.round(TEND_P * Math.pow(TEND_G, crewAll(S)) / tendSpeed(S));                          // pulses for the next K-7
-const milestones = S => SECTIONS.reduce((a, x, i) => i <= S.sec && x.quick ? a * x.quick : a, 1) * GROWTHS.reduce((a, x) => x.quick && S.mem[x.mem] ? a * x.quick : a, 1);
+const milesOf = S => SECTIONS.reduce((a, x, i) => i <= S.sec && x.quick ? a * x.quick : a, 1) * GROWTHS.reduce((a, x) => x.quick && S.mem[x.mem] ? a * x.quick : a, 1);
+const milesWas = [];   // asked for before every pulse, and it hangs on the sections and the later growths alone, so each answer is kept
+const milestones = S => { const m = S.mem, k = S.sec * 16 + (m.tier1 ? 1 : 0) + (m.tier2 ? 2 : 0) + (m.tier3 ? 4 : 0) + (m.tier4 ? 8 : 0); return milesWas[k] === undefined ? milesWas[k] = milesOf(S) : milesWas[k]; };
 const pulseSpeed = S => coreV(S, 'pulse') * milestones(S) * memV(S, 'pulse') * graftV(S, 'beat') * barkV(S, 'sinew') * studyV(S, 'tempo');
 const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
 const pulseN = S => 1 + S.fire + coreV(S, 'nerve');             // how many times a pulse counts: one more for each step of the fire, and for each level of the Contested Boughs in the core
@@ -455,7 +467,7 @@ const studyFirst = id => !(SB[id].sec > 3) && !SB[id].ret;   // there as soon as
 function autoGrow(S){
   for (let n = 0; n < 600; n++) {
     let at = -1, top = 0;
-    for (let i = GROWTHS.length - 1; i >= 0; i--) if (growsSelf(S, i)) { const c = growCost(S, i); if (c <= S.life.sap && c > top) { at = i; top = c; } }
+    for (let i = GROWTHS.length - 1; i >= 0; i--) { const c = growCost(S, i); if (c <= S.life.sap && c > top && growsSelf(S, i)) { at = i; top = c; } }
     if (at < 0) return; grow(S, at);
   }
 }

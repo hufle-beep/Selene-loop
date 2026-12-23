@@ -129,6 +129,12 @@ test('time away equals time played, to the last digit', () => {
   R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(T - t, 100); R.advance(b, d); t += d; } for (let t = 0, i = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(c, d); t += d; }
   assert.deepEqual(all(a), all(b)); assert.deepEqual(all(a), all(c));
 });
+test('what is kept between pulses follows every change', () => {
+  const S = R.newGame(0); R.POSTS.forEach((x, i) => { S.crew[x.id] = 10 ** i; }); S.free = 2; assert.equal(R.crewAll(S), 11113, 'every post counts, and who waits');
+  const T = R.newGame(0); T.sec = 5; const all = [R.sapMult(T)]; for (const f of [() => T.core.all++, () => T.mem.keep++, () => T.life.graft.draught++, () => T.bark.ash++, () => T.study.steady++, () => { T.sec = 9; T.free = 9; }]) { f(); all.push(R.sapMult(T)); } for (let i = 1; i < all.length; i++) assert.ok(all[i] > all[i - 1], 'step ' + i);
+  const speed = [R.pulseSpeed(T)]; for (const t of ['tier1', 'tier2', 'tier3', 'tier4']) { T.mem[t] = 1; speed.push(R.pulseSpeed(T)); } T.sec++; speed.push(R.pulseSpeed(T)); assert.deepEqual(speed, [...speed].sort((a, b) => a - b)); assert.ok(speed[1] > speed[0] && speed[2] > speed[1] && speed[3] > speed[2]);
+  assert.equal(R.sapMult(R.newGame(0)), 1, 'another game does not get the last one\u2019s');
+});
 test('a week away stays finite and quick', () => {
   const S = require('../tools/bot.js').play('open').state, t = Date.now(); R.advance(S, R.AWAY_MAX); const ms = Date.now() - t;
   const bad = JSON.stringify(all(S), (k, v) => typeof v === 'number' && !isFinite(v) ? 'BAD' : v); assert.ok(!bad.includes('BAD') && !bad.includes('null')); assert.ok(ms < 20000, ms + ' ms'); console.log('week away: ' + ms + ' ms, made ' + S.life.made.toExponential(1));
