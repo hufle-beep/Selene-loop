@@ -309,7 +309,7 @@ function vMore(){
     ${fld('away', 'Report after time away', 'What grew while the game was closed. Time away always counts, whichever you choose.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
-    ${row('motion', 'Moving trunk', 'The light that runs through the rings on each pulse. Off saves a little battery.')}</div>
+    ${row('motion', 'Moving trunk', 'The light in the rings, the flames and the glow of the pictures. Off saves a little battery.')}</div>
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || `You have build ${mine}.`)}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without your yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy your save as text before you close the page.</p>'}

@@ -1,0 +1,115 @@
+{
+ "model": "Z-Image-Turbo bf16 (qwen_3_4b as lumina2, ae), 8 steps, cfg 1, res_multistep / simple, ModelSamplingAuraFlow shift 3",
+ "pictures": {
+  "trunk": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. The broad trunk of a great living tree, seen straight on, filling the whole picture. Ten round hollow bowls are grown into the wood like knotholes, each with a smooth thick rolled rim of new wood and an empty, plain, almost black inside. In the centre of the trunk a larger oval wound is healing, thick smooth rolls of new wood close around it in concentric folds, and through its opening lies black night with small white stars. From the wound thick polished roots run in ornate curves to every bowl like veins, a thin line of amber sap glowing along each one. The wood between them has fine flowing grain that bends around every bowl. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 22,
+   "width": 832,
+   "height": 1064,
+   "start": "guide",
+   "denoise": 0.74
+  },
+  "gardens": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. The inside of a round living hall, its walls ribbed by smooth arches of wood that follow each other upward into a dome like the inside of a seed pod. Between the arches, thick smooth roots carry open pods shaped like cupped hands, full of small dark olive green leaves, ferns and curling sprouts. Many thick polished roots run along the ribs and branch like veins, with amber sap glowing inside them. High in the centre the arches meet around a soft round amber light. The whole picture is filled with wood, roots and small green leaves. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "grafts": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. Extreme close view of living wood that fills the whole picture from edge to edge. A slender young green-brown twig with two small closed buds rises out of the exact centre of the picture, growing from a round hollow in old dark wood. Many thick smooth rolls of old wood close around the foot of the twig in overlapping concentric folds, thin curling root tendrils wind around it and bind it fast, and clear amber resin glows warmly in the seam. Faint rings of pale cyan light run outward through the grain of the old wood. Thick smooth roots flow outward in long ornate curves to every edge of the picture. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 55,
+   "width": 1536,
+   "height": 1024
+  },
+  "ember": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One enormous bare winter tree, black-brown and without leaves, whole and upright in the exact centre of the picture. The smooth trunk is braided from thick twisting roots like muscle, and ten strong bare branches fan out evenly to the left and right in long ornate curves, each one ending in a clear separate curled tip. In a dark hollow at the foot of the trunk one single small coal glows amber. Thick roots spread along the lower edge. Behind the tree only empty black-brown darkness with a few tiny stars. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "roots": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich heartwood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. The inside of a living root, seen from within as a wide round passage that curves gently away to the right. Its walls are ribbed by smooth arches of wood that follow each other like the rings of a windpipe. Many thick polished roots run along the walls and across the ribs, branch like veins into finer threads, and carry amber sap that shines through the wood and lights the ribs around it. Deep inside, the passage bends out of sight in a soft amber glow. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 22,
+   "width": 1536,
+   "height": 1024
+  },
+  "mind": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich heartwood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. A great round knot of braided living roots in the exact centre of the picture, grown in concentric folds like growth rings, and at its heart one smooth glowing pearl of plain pale cyan light, evenly lit all over like a small moon. Smooth root sinews hold the knot from all sides and run out to the edges of the picture, with hair-thin cyan veins glowing along them. Around it only black-brown darkness and curved roots; the top edge and the bottom quarter sink into soft shadow. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 22,
+   "width": 1248,
+   "height": 832
+  },
+  "rootlet": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, large, centred and filling most of the picture, on an even flat black-brown background. Lit clearly from the upper left so its shape stands out bright warm honey brown against the dark, readable at a very small size. The object: a young plant root, one short stem at the top that parts into three long thick curling root tips pointing down and outward like a claw, a round bead of glowing amber sap where they part.",
+   "seed": 22,
+   "width": 768,
+   "height": 768
+  },
+  "runner": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, large, centred and filling most of the picture, on an even flat black-brown background. Lit clearly from the upper left so its shape stands out bright warm honey brown against the dark, readable at a very small size. The object: one short creeping root bent into a high arch like a small bridge, complete with both ends inside the picture, three root tufts hanging down from it, round beads of glowing amber sap along its back.",
+   "seed": 44,
+   "width": 768,
+   "height": 768
+  },
+  "taproot": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, large, centred and filling most of the picture, on an even flat black-brown background. Lit clearly from the upper left so its shape stands out bright warm honey brown against the dark, readable at a very small size. The object: one thick dark brown wooden root, upright and exactly vertical, broad like a tree stump at the top and tapering down to a sharp point, its lower half made of smooth ribbed wooden segments with glowing amber sap between them, four side roots curling evenly to left and right.",
+   "seed": 55,
+   "width": 768,
+   "height": 768
+  },
+  "bough": {
+   "prompt": "Smooth painterly digital illustration with elegant Art Nouveau curves. Polished dark heartwood with fine flowing grain, rounded forms like muscle and tendon, soft blended shading, clean edges. Warm honey amber light glowing from within, deep black-brown shadows, tiny touches of pale cyan. Muted palette of black-brown, umber and honey amber. Rich fine detail, calm magical mood. One single object, large, centred and filling most of the picture, on an even flat black-brown background. Lit clearly from the upper left so its shape stands out bright honey brown against the dark, readable at a very small size. The object: one thick curved living branch rising from the lower left to the upper right, three smooth side branches, each ending in a round closed bud glowing amber.",
+   "seed": 22,
+   "width": 768,
+   "height": 768
+  },
+  "burl": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, large, centred and filling most of the picture, on an even flat black-brown background. Lit clearly from the upper left so its shape stands out bright warm honey brown against the dark, readable at a very small size. The object: a round knot of wood seen straight from the front, a thick smooth root wound into a flat tight spiral, one coil around the other, with thin glowing amber sap in the groove between the coils and two short curled root ends at its lower edge.",
+   "seed": 22,
+   "width": 768,
+   "height": 768
+  },
+  "crown": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, large, centred and filling most of the picture, on an even flat black-brown background. Lit clearly from the upper left so its shape stands out bright warm honey brown against the dark, readable at a very small size. The object: a round tree crown on a short thick trunk, its branches woven into an ornate symmetrical lattice with small round amber lights between them.",
+   "seed": 22,
+   "width": 768,
+   "height": 768
+  },
+  "button": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, centred, seen exactly from the front, on an even flat black-brown background. The object: a long rectangular wooden plaque with softly rounded corners, a slender even raised rim of two smooth roots twining around each other all along its edge, and a wide, flat, plain, dark polished centre with quiet straight grain. The plaque is perfectly level and symmetrical.",
+   "seed": 22,
+   "width": 1536,
+   "height": 768
+  },
+  "slice": {
+   "prompt": "Smooth painterly digital illustration with elegant Art Nouveau curves. Polished dark heartwood with fine flowing grain, rounded forms like muscle and tendon, soft blended shading, clean edges. Warm honey amber light glowing from within, deep black-brown shadows, tiny touches of pale cyan. Muted palette of black-brown, umber and honey amber. Rich fine detail, calm magical mood. One single object, centred, seen exactly from the front, on an even flat black-brown background. The object: a perfectly round slice of a tree trunk seen straight from above, filling almost the whole picture, with many fine even growth rings around the exact centre, a thin smooth rim of dark bark, and thin cracks filled with glowing amber resin running from the centre outward.",
+   "seed": 22,
+   "width": 1024,
+   "height": 1024
+  },
+  "flame": {
+   "prompt": "Smooth painterly digital illustration with elegant Art Nouveau curves. Polished dark heartwood with fine flowing grain, rounded forms like muscle and tendon, soft blended shading, clean edges. Warm honey amber light glowing from within, deep black-brown shadows, tiny touches of pale cyan. Muted palette of black-brown, umber and honey amber. Rich fine detail, calm magical mood. One single object, centred, seen exactly from the front, on an even flat black-brown background. The object: one small upright flame of honey amber and pale gold light, shaped like a curling leaf bud, smooth and soft at the edges.",
+   "seed": 22,
+   "width": 768,
+   "height": 1024
+  },
+  "pearl": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single perfectly round smooth pearl of plain pale cyan light, evenly lit, alone in the exact centre of an empty pure black background, filling half of the picture.",
+   "seed": 22,
+   "width": 768,
+   "height": 768
+  },
+  "bead": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single perfectly round smooth bead of polished amber brown wood with fine spiral grain and a soft highlight at the upper left, alone in the exact centre of an empty pure black background, filling half of the picture.",
+   "seed": 22,
+   "width": 768,
+   "height": 768
+  },
+  "hex": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, centred, seen exactly from the front, on an even flat black-brown background. The object: a six-sided wooden tile, a regular hexagon standing on one point, with a slender even raised rim of polished root all along its edge and a wide, flat, plain, dark polished centre with quiet grain.",
+   "seed": 44,
+   "width": 1024,
+   "height": 1024
+  }
+ }
+}
