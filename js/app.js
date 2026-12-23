@@ -247,8 +247,8 @@ function vGardens(){
 }
 /* The Ember Crown: the Hearth Tree, one branch for each step of its fire. It burns by itself; the page shows how far it is and what feeds it. */
 const TIPS = [[24, 45], [78, 50], [11, 48], [86, 35], [19, 31], [72, 34], [36, 37], [66, 24], [30, 23], [50, 27]];   // where each branch burns on the picture, in percent; lit from the lowest up
-const feeds = () => [['Ember root', 'Roots', graftV(S, 'coal')], ['Kiln', 'Bark', Math.pow(1.1, S.bark.kiln)], ['Hearthfire', 'WARDEN', studyV(S, 'hearth')], ['Tended K-7s', 'Gardens', fireK7(S)]]
-  .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'Grafts', Math.pow(1.2, S.mem.warm)]] : []);
+const feeds = () => [['Ember root', 'Roots', graftV(S, 'coal')], ['Kiln', 'Bark', barkV(S, 'kiln')], ['Hearthfire', 'WARDEN', studyV(S, 'hearth')], ['Tended K-7s', 'Gardens', fireK7(S)]]
+  .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'Grafts', memV(S, 'warm')]] : []);
 function vEmber(){
   const n = S.fire, lit = fireLit(S), f = feeds();
   build('v-ember', [n, f.length].join('|'), () => `<div class="head pic p-ember"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>steps of the fire</small></div></div>

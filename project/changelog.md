@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.17.0 (2026-12-23): clean final numbers
+Owner's ask: "The upgrades final, maxed states should not give or have fraction numbers", with Heartbeat, Taut sinews, the Bark-knife kit and Practised hands as examples. Pick: "A: all clean, today's pace".
+- **All 29 upgrades that ended on a fraction now end on a whole number,** rounded up, so none ends weaker (Resin seams goes from 700,038 to 700,000, which reads the same). Levels in between climb there in equal ratios; the Heartbeat and Echo roots add 0.1 a level.
+- Roots: Heartbeat 1.3 to 2, Echo 1.5 to 2, Sapwood 117.4 to 120, Deep 4.38 to 5, Mender's 6.73 to 7, Listening 9.65 to 10, Cradle 1.81 to 2, Ember 2.65 to 3.
+- Bark: Bark-knife kit 190 to 200, Practised hands 11 to 10 pulses, Taut sinews 1.56 to 2, Marrow lining 5.47 to 6, Sounding boards and Cradle beams 1.8 to 2, Kiln 3.14 to 4.
+- Studies: Growth forms 13.8 to 15, Root recall 57.7 to 60, The slow beat 1.48 to 2, Deadwood grain 109.95 to 110, Seedling care 1.63 to 2, Hearthfire 6.19 to 7.
+- Memory: Sweeter sap 351 to 400 Qi, Quicker Heartwood 1.81 to 2, Softer grain a step of 5 (was 5.55; its text now gives the step itself), Louder echoes 404 to 500, Pod reserve 29.9 to 30 M, Shared thought 837 to 1,000, Warm hands 8.92 to 9.
+- **To keep the pace:** sections make pulses 1.25, 1.3, 1.35 and 1.4 times as fast (1.4 to 1.55 before), Boughs, Burls and Crowns 1.2 (1.4), and the fire's first step needs 700,000 heat (380,000).
+- **On the lit tree one pulse can finish two cuts:** it counts 11 times and a cut takes 10, so work would be lost otherwise.
+- Hours before and after, always open: the Bark 1.04 / 1.00, the Heartwood 2.13 / 2.17, the gardens 4.15 / 4.23, returns 5.31 / 5.27, the Ember Crown 6.88 / 6.73, the lit tree 9.59 / 9.14. The lit tree with 10-minute looks 18.5 / 18.5, with 3-minute looks 22.9 / 22.8. Without the slower steps it would be 5.98, 16.1 and 17.3.
+- **A running game before the gardens can pulse slower at first**, until its upgrades fill: the test save at the Bark goes from 0.67 to 1.26 s. From the Ember Crown on it stays at 0.1 s. A fire step in progress keeps its heat against the higher price.
+- The save format is unchanged; levels are saved, never what they give.
+
 ## 0.16.0 (2026-12-23): Selene from outside
 Owner's asks: "moving animations and short moving/rotating displays of the ship and it's interiors"; "take inspiration from Moya from Farscape and the White Stars from Babylon 5"; "the damage should show with a gradually repaired state"; "remove the filling blue circle around the trunk". Pick: C, the hybrid, with everything, and "a faint amber shimmering/rippling bubble around the ship".
 - **The ship heads the Ship log:** a seed pod with a leaf prow, root arms that close in a hoop round the Hearth Tree, and leaf fins. She turns slowly among the stars. Shape and paintings are our own.
