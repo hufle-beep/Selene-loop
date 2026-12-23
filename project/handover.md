@@ -41,6 +41,16 @@
 - `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
 - Shown on the Log page only (`#yr`, and `small` in each entry's heading). Measured for the options, to the lit tree, always open / 10-minute / 3-minute looks: rings 3,333 / 452 / 191, lives 38 / 4 / 1, pulses 707,440 / 815,442 / 1,125,605.
 
+## Clean final numbers (0.17.0)
+- **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end`; `rules.test.js` (`ENDS`) lists them all and checks the rule, the text and the effect.
+- `lvl(id, l)` gives what level l is worth, for every upgrade, kept once worked out. `end` is the last level, `from` the start (1 unless named), equal ratios between them, equal steps with `add` (Heartbeat, Echo). `per` is for those without a last level to show (New bark x2, Nurse logs x1.1) and for Sap flow (x10 a level, clean by itself). Ids must be unique across all four lists.
+- K-7 posts, Nurse logs and the K-7s' warmth have no final state and stay as they were.
+- Nearly all of the extra speed came from the four pulse upgrades, so `quick` of sections and growths went down and `FIRE_P` up. Measured with every end clean and nothing held back: the Crown 4.29 h, the lit tree 5.98 h, always open. Higher sap doors in place of that made waits of 3 h and more.
+- With all sections, growths and pulse upgrades full, a pulse takes 0.1 s only with all four pulse upgrades; without any one of them it takes 0.12 s.
+- Best life 72 h in, K-7s to one post from the lit tree on, before / after: shared 1.5e120 / 2.1e124, sap lines 7.3e127 / 7.5e130, breaches 4.4e130 / 1.2e132. Hours to the lit tree with every K-7 at one post, before / after: sap lines 10.48 / 10.38, root beds 10.69 / 10.51, listening roots 10.74 / 10.23, breaches 13.91 / 14.77, WARDEN's desk 17.07 / 16.20; sharing stays fastest, 9.59 / 9.14.
+- `fx` shows what upgrades give, without empty decimals; `fmt` shows everything else.
+- Scripts: the project's shared folder, `clean-numbers/`.
+
 ## The pages
 - Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts, Ember. Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `ember`, `log`, `more`; each has a `v...` function and a `v-...` section.
 - **Names since 0.8.0:** Roots are the points for rings, Grafts the returns with echoes and grafted memory. In the rules and in saves the points still carry their old name (`GRAFTS`, `life.graft`, `graft`, `graftPts`, `autoGraft`), because ids never change; the memory is `MEMORY` and `S.mem`.
@@ -65,7 +75,7 @@
 - Rooms: the heads of Roots, WARDEN, Gardens and Grafts, and two that only the story shows (`ROOM_OF`): the Seedling Vaults at the first waking, the stasis groves with "The sleepers". Ember stays still because its flames sit on fixed places, the Bark because its buttons do.
 - Without WebGL the still pictures stay and the header is as low as its numbers (`flat`). When the phone takes the graphics away, everything is set up again, up to three times.
 - The blue circle round the small and the large trunk is gone (owner); the amber heart swells with each pulse, less the faster they come.
-- Measured without a graphics chip at 390 px: a room 2 ms; the ship 35 to 40 ms a picture at 215 px, 27 ms at 150 and 19 ms at 104. (The 13 to 18 ms given with 0.16.0 were measured without the bubble.) She is now drawn all the time the game is open. **Not measured: speed and battery on a phone.**
+- Measured without a graphics chip at 390 px: a room 2 ms; the ship 35 to 40 ms a picture at 215 px, 27 ms at 150 and 19 ms at 104. (The 13 to 18 ms given with 0.16.0 were measured without the bubble.) She is now drawn all the time the game is open. When one picture takes over 11 ms she rests three times as long before the next (`shipNext`), so about 12 a second without a graphics chip. The browser checks keep her still unless they are about motion: a dozen pages drawing her at once made fixed waits slip. **Not measured: speed and battery on a phone.**
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
@@ -79,25 +89,25 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers, builds 0.10.0 and 0.11.0
-Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.75 h instead of 6.88. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
+## Bot numbers, build 0.17.0
+Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.69 h instead of 6.73. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
 
 | | Always open | 10-minute looks | 3-minute looks |
 |---|---|---|---|
 | The Taproot Galleries (5,000 sap) | 0.15 h | 0.15 h | 0.17 h |
-| The Shattered Bark (1e13) | 1.04 h | 3.1 h | 3.2 h |
-| The Heartwood (1e28 and the hull) | 2.13 h | 5.6 h | 7.4 h |
-| The Canopy Gardens (1e45) | 4.16 h | 9.5 h | 13.2 h |
-| Returns (ten K-7s) | 5.31 h | 10.6 h | 14.7 h |
-| The Ember Crown's door (1e75) | 6.88 h | 14.8 h | 18.7 h |
-| The fire's first step | 7.24 h | 15.5 h | 19.4 h |
-| The tenth step, the tree is lit | 9.60 h | 18.5 h | 22.9 h |
+| The Shattered Bark (1e13) | 1.00 h | 3.0 h | 3.3 h |
+| The Heartwood (1e28 and the hull) | 2.17 h | 5.6 h | 7.5 h |
+| The Canopy Gardens (1e45) | 4.23 h | 9.6 h | 13.9 h |
+| Returns (ten K-7s) | 5.27 h | 10.7 h | 14.9 h |
+| The Ember Crown's door (1e75) | 6.73 h | 14.9 h | 18.7 h |
+| The fire's first step | 7.05 h | 15.6 h | 19.6 h |
+| The tenth step, the tree is lit | 9.14 h | 18.5 h | 22.8 h |
 
 - In 0.7.0 the Heartwood, gardens and Ember Crown took 2.38 / 4.61 / 6.97 h always open, 5.7 / 9.9 / 16.3 with 10-minute and 9.5 / 15.6 / 26.0 with 3-minute looks.
-- Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 41 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
-- Placing Roots by hand with sap and growths first takes 7.95 h (`{favour:true, byHand:true}`); taking them back and placing them evenly each time something opens takes exactly as long as the switch (`{again:-1, byHand:true}`).
+- Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
+- Placing Roots by hand with sap and growths first takes 8.22 h (`{favour:true, byHand:true}`); taking them back and placing them evenly each time something opens takes exactly as long as the switch (`{again:-1, byHand:true}`).
 - Pinned in `pacing.test.js`: single runs that start at 8:00.
-- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 2 returns and 6.66 h. Without a return the Ember Crown takes 16 h.
+- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 2 returns and 6.36 h. On 0.11.0, without a return the Ember Crown takes 16 h.
 - **Open:** the first return brings about 350,000 echoes and buys many levels at once. Finer prices would need their own options.
 - Scripts: the project's shared folder, `returns-last/`; the measurements behind older builds are in `changelog.md` and git history.
 
@@ -108,12 +118,12 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
 - **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). The level limits of the others stay as they are (owner). Their ring fills towards the next level.
 - `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. If a later build lets the fire climb past ten steps, look at the Kiln's part again.
-- Measured, always open / 10-minute / 3-minute looks from 8:00: first level at 10.6 / 14.0 / 18.5 h; after 72 h 10+9 / 10+10 / 10+9 levels, 25 / 6 / 25% of the deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), 9 h at most between two levels. Nothing before the lit tree changes.
+- Measured on 0.12.0, always open / 10-minute / 3-minute looks from 8:00: first level at 10.6 / 14.0 / 18.5 h; after 72 h 10+9 / 10+10 / 10+9 levels, 25 / 6 / 25% of the deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), 9 h at most between two levels. Nothing before the lit tree changes.
 - **Why x2.5** (owner's pick after the cold review): at x1.5, K-7s at the breaches brought deadwood, that bought Nurse logs, and those brought more K-7s. Best life 72 h in, new K-7s sent to one post from the lit tree on, shared / sap lines / breaches: 0.11.0 4e109 / 2e118 / 5e101, at x1.5 2e120 / 8e123 / 2e149, at x2.5 6e113 / 5e121 / 2e122, at x3 3e113 / 2e120 / 5e119 with 39 to 48% unused. Measure each post, never only sharing, when a deadwood upgrade changes. After the lit tree a post chosen by hand beats sharing, as it already did in 0.11.0. Scripts: the project's shared folder, `bark-look/`.
-- Prices are worked out once (`cost`), because spending by itself asks at every wound. `powers` keeps the powers of studies, roots and growths in the same way; the values are exactly those of `Math.pow`.
+- Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.
 
 ## Roots
-- One point for each ring this life (`graftPts`). `mul` levels multiply, `per` levels (Heartbeat, Echo) add. A return clears them.
+- One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `growthsOpen` (at each placing, and on loading): once 11, 26 or 40 points are placed in one life, Boughs, Burls or Crowns open for good (`mem.tier1` to `tier3`, as in older saves). Taking points back closes nothing.
 - `graftAuto` is what the switch may place: every open root, without the Ember root once the tree is lit.
 - The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. Without that, taking them back by hand at each opening was 0.3 h faster (cold review). The old order of the last seedling (`plan`) is gone; a save no longer carries it.
@@ -124,7 +134,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - Growths and WARDEN are no longer bought with echoes: those memories have `open` and are never for sale.
 - Games from before 0.8.0 keep growths, memory, echoes and their Grafts page, where echoes can still be spent. Returns wait for ten K-7s, and the story tells of it again.
 
-**The pulse:** `pulseMs` is 5 s (`PULSE_MS`) divided by `pulseSpeed`, never under 0.1 s (`PULSE_MIN`). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open: 3.6 s with the Galleries, about 1 s at the Bark, 0.34 s at the Heartwood, 0.17 s at the gardens, 0.1 s before the Ember Crown. Upgrades alone, without the milestones, made looks need 10.4 to 11.3 h to the Heartwood. At 0.1 s a week away takes about twice as long to work out as at 0.2 s. Scripts: the project's shared folder, `gardens-and-pulses/`.
+**The pulse:** `pulseMs` is 5 s (`PULSE_MS`) divided by `pulseSpeed`, never under 0.1 s (`PULSE_MIN`). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open, on reaching each: 3.3 s at the Galleries, 1.1 s at the Bark, 0.44 s at the Heartwood, 0.19 s at the gardens, 0.1 s at the Ember Crown. Upgrades alone, without the milestones, made looks need 10.4 to 11.3 h to the Heartwood. At 0.1 s a week away takes about twice as long to work out as at 0.2 s. Scripts: the project's shared folder, `gardens-and-pulses/`.
 
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
 
@@ -136,11 +146,11 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 ## The Ember Crown
 - `S.fire` holds the steps (0 to `FIRE_MAX`), `S.burn` the heat towards the next, `fireReq` its price, `fireGain` the heat each time a pulse counts: the product of `coal`, `kiln`, `hearth`, `warm` and `fireK7` (every tended K-7, waiting ones too). A return keeps the fire.
 - `pulseN` = 1 + `S.fire` is how many times a pulse counts. `pulse` does it as one step of arithmetic, times K. It does not run K pulses one after another, so by-itself buying still happens once a pulse. Numbers shown "a pulse" carry the K; `makes` alone does not.
-- Bars (wounds, K-7s, studies) carry over at most K - 1 (`over`), so with K = 1 they start from 0 exactly as before the Crown.
+- Bars (wounds, K-7s, studies) carry over at most K - 1 (`over`), so with K = 1 they start from 0 exactly as before the Crown. On the lit tree (K = 11) a pulse can finish two cuts, because the shortest takes 10.
 - At ten steps `fireLit` holds, `S.burn` stays 0 and the four upgrades say "The tree is lit already". Nothing follows yet.
 - The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).
 - All top-level names of the three scripts share one space with each other; a rules function must not have the name of one inside `app.js` (`beats` did while this was built).
-- Hours to the tenth step without one of the upgrades, against 2.7: Ember root 3.6, Kiln 4.4, Hearthfire 7.1, K-7s 7.3, Warm hands 4.6. Scripts: the project's shared folder, `ember-crown/`.
+- Hours to the tenth step without one of the upgrades, against 2.7 (measured on 0.9.0): Ember root 3.6, Kiln 4.4, Hearthfire 7.1, K-7s 7.3, Warm hands 4.6. Scripts: the project's shared folder, `ember-crown/`.
 
 ## WARDEN's studies
 - Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.

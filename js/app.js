@@ -247,8 +247,8 @@ function vGardens(){
 }
 /* The Ember Crown: the Hearth Tree, one branch for each step of its fire. It burns by itself; the page shows how far it is and what feeds it. */
 const TIPS = [[24, 45], [78, 50], [11, 48], [86, 35], [19, 31], [72, 34], [36, 37], [66, 24], [30, 23], [50, 27]];   // where each branch burns on the picture, in percent; lit from the lowest up
-const feeds = () => [['Ember root', 'Roots', graftV(S, 'coal')], ['Kiln', 'Bark', Math.pow(1.1, S.bark.kiln)], ['Hearthfire', 'WARDEN', studyV(S, 'hearth')], ['Tended K-7s', 'Gardens', fireK7(S)]]
-  .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'Grafts', Math.pow(1.2, S.mem.warm)]] : []);
+const feeds = () => [['Ember root', 'Roots', graftV(S, 'coal')], ['Kiln', 'Bark', barkV(S, 'kiln')], ['Hearthfire', 'WARDEN', studyV(S, 'hearth')], ['Tended K-7s', 'Gardens', fireK7(S)]]
+  .concat(S.returns && memOpen(S, 'warm') ? [['Warm hands', 'Grafts', memV(S, 'warm')]] : []);
 function vEmber(){
   const n = S.fire, lit = fireLit(S), f = feeds();
   build('v-ember', [n, f.length].join('|'), () => `<div class="head pic p-ember"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>steps of the fire</small></div></div>
@@ -393,17 +393,20 @@ function shipState(S){   // read from the game, never saved: wounds, sap from th
 }
 const shipText = S => ['Selene from outside, in her bubble of warm air', S.sec >= 2 ? hullOk(S) ? 'all her wounds closed' : `${S.wounds} of ${HULL} wounds closed` : '', S.sec >= 5 ? fireLit(S) ? 'the Hearth Tree lit' : `the Hearth Tree at step ${S.fire} of ${FIRE_MAX}` : ''].filter(Boolean).join(', ');
 const seen = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
-let roomT = 0, shipT = 0, shipUp = 0, shipKey = '';
+let roomT = 0, shipT = 0, shipUp = 0, shipNext = 0, shipKey = '';
 function pictures(now){
   const moves = SET.motion === 'on' && !still.matches, box = $('dlg').open ? $('dlg') : document;
   const e = document.querySelector('canvas[data-ship]'), h = e.closest('header');
   if (SHIP.dead) h.classList.add('flat');   // no WebGL: the numbers alone
   else {
     const s = shipState(S), up = Math.max(0, Math.min(scrollY, -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && box === document;   // up: how far the header has slid. She stands still behind a pop-up
-    if (up !== shipUp) { shipUp = up; h.style.setProperty('--s', up + 'px'); e.style.height = up ? `calc(100% - ${up}px)` : ''; }
+    if (up !== shipUp) { shipUp = up; shipNext = 0; h.style.setProperty('--s', up + 'px'); e.style.height = up ? `calc(100% - ${up}px)` : ''; }
     const key = () => [Object.values(s).join(), e.clientWidth, e.clientHeight, e.width].join('|');   // standing still she is drawn again only when something changed
     if (turns) shipT += Math.min(100, now - pictT) / 1000;
-    if ((turns || key() !== shipKey) && SHIP.ship(e, s, shipT)) shipKey = key();
+    if (now >= shipNext && (turns || key() !== shipKey)) {   // a slow machine draws her less often, so that taps never wait for her: at most a third of the time goes into her
+      const t0 = performance.now(); if (SHIP.ship(e, s, shipT)) shipKey = key();
+      const cost = performance.now() - t0; shipNext = cost > 11 ? now + Math.min(400, cost * 3) : 0;
+    }
     const t = shipText(S); if (e.getAttribute('aria-label') !== t) e.setAttribute('aria-label', t);
   }
   pictT = now; if (now - roomT < 48) return; roomT = now;   // the rooms drift slowly, so 20 pictures a second are enough

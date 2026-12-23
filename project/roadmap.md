@@ -26,6 +26,7 @@ Last updated: 2026-12-23 (0.18.0). The order is Claude's proposal; the owner can
 - 0.14.0 the texts in one voice: the whole story rewritten, and the Bark prunes once the hull holds.
 - 0.15.0 the voyage's year in the Ship log: 240 at the start, 5 more with each step forward.
 - 0.16.0 Selene from outside, turning and healing in her bubble of air; drifting rooms; no blue circle round the trunk.
+- 0.17.0 clean final numbers: every upgrade with a last level ends on a whole number, at the same pace.
 - 0.18.0 Selene in the header on every page, large at the top and small while it scrolls.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
@@ -44,7 +45,7 @@ Last updated: 2026-12-23 (0.18.0). The order is Claude's proposal; the owner can
 
 ## 3. Depth
 - **Finer prices for grafted memory:** the first return buys many levels at once.
-- **The wait before the Bark:** up to 41 minutes without anything new, always open.
+- **The wait before the Bark:** up to 39 minutes without anything new, always open.
 - **A larger memory tree:** 6 memories for sale now, CIFI has about 217 loop mods. Changes the balance.
 - **Milestones or feats** that give small lasting bonuses.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
