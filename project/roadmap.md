@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-23 (0.29.2). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-23 (0.29.3). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -41,6 +41,7 @@ Last updated: 2026-12-23 (0.29.2). The order is Claude's proposal; the owner can
 - 0.29.0 the Eddy as a return with points in eleven places, five upgrades that strengthen everything, Whorls, and a Selene who grows; 19 h from the kindling to orbit.
 - 0.29.1 the Eddy's hint waits for a higher fire; 12 h from the kindling to orbit.
 - 0.29.2 Tessaly waits for three times through the Eddy, so short visits get its whole story.
+- 0.29.3 Roots that follow the last life alone and leave extra points for the player, and echoes that buy one of each memory per round.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -50,7 +51,7 @@ Last updated: 2026-12-23 (0.29.2). The order is Claude's proposal; the owner can
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.29.2.
+- **Play feedback** on 0.29.3.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core

@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.20.0 (2026-12-23): stored time
+Owner's ask: "I want away time. up to 72 hours max stored, and the option for the game to be sped up to speeds 2, 5 and 10 until it runs out. with a switch on the header ... it should be a choice. Like in Cifi", "it shouldnt be totally lost until 72 banked away hours are reached", "choosing normal speed is an option too". Pick: "1. Ask on return, with buying switch".
+- **Coming back after 5 minutes or more, the game asks:** keep the time stored, or let Selene grow for it now, as before and up to seven days. Under More one answer can be fixed for every time: Ask, Store or Grow. Shorter absences count as playing, except with Store.
+- **The store holds 72 hours.** Only what goes past that is lost, and the question says how much.
+- **Speeds 1×, 2×, 5× and 10×** lie over Selene in the header while time is stored; once she is small, one button opens them. Only the extra part comes out of the store. More also has "Use it all now".
+- **Automatic buying** has a switch for that time, on at first. Off, no growth, root, deadwood or memory is bought by itself while time away or stored time is used.
+- **Closing the game while it catches up** no longer starts the catch-up over: it goes on where it was. Time that passes meanwhile counts too; before, it was lost.
+- A hidden page now rests, and the time counts as away when it shows again.
+- **Save:** five new entries, `bank`, `pace`, `buy`, `due` and `run`; still version 2. The save of a lit tree grows from 3,434 to about 3,490 characters. No balance number changed, and no pinned bot time moved.
+
 ## 0.19.0 (2026-12-23): a picture for each menu, and light that grows with every level
 Owner's ask: "something similar, though not analogous button and choice design for all sub menus, similar to the bark. also ... the completion level of each bark section and every other upgrade too could be indicated with some sort of gradually brightening biolumimescence". Picks: "A: own picture for each menu", and the four drifting rooms "Move them to the Log".
 - **Roots, WARDEN and Grafts have paintings of their own:** tubers under the stump, seven bowls round an eye of light, pods on a young tree. The Gardens use the five pods of their painting. Tap one to read it, then choose in the panel. The hexagons and the long lists are gone.

@@ -15,6 +15,8 @@
 - in `barkNext`, `<` against `<=` at the last level: `barkDone` asks the same again, the first question only saves time;
 - the `PULSE_SUM` table one entry longer: no life gets near its end;
 - in `studyFlow`, `>` against `>=` at 0 points, for a study and for the kindling codes: they then get 0 more;
+- in `spendEchoes`, `<` against `<=` at a memory's last level: `remember` refuses a full one;
+- in `freeCoal`, `>` against `>=` at no Ember root point more than the plan has: the plan then gets 0 more;
 - in `autoGrow`, one round more than 600, and which of two growths at exactly the same price goes first;
 - points inside a study at exactly its price in a save: the game never writes that;
 - `>` against `>=` at `SLOW_MS`: no level of pulse memory and Heartbeat graft makes a ring take exactly 10 minutes;
