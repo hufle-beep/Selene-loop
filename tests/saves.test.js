@@ -48,7 +48,7 @@ test('growths that were switched off in an older build buy themselves now, and a
 test('a first life of 0.9.0, whose Galleries opened at 300 sap, keeps them open under the new 5,000', () => { const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-first-life-090.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.sec === 1 && o.life.made < 5000 && !o.auto.runner); R.pulse(S); assert.equal(S.sec, 1); R.advance(S, 600e3); assert.ok(S.life.b[1] > o.life.b[1] && S.life.b[2] > 0); });
 test('tampered studies come back clean and play on', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {sec:3, study:{flow:99, form:-1, recall:1.5}, put:{flow:50, form:1e12, recall:'x', grain:499.5}, desk:'constructor', move:1, sp:5000}); o.mem.warden = 1; o.life.pts = -3;
-  const S = R.fromSave(o); assert.deepEqual(S.study, {flow:10, form:0, recall:1, tempo:0, grain:0, nurse:0, hearth:0}); assert.deepEqual(S.put, {flow:0, form:1399, recall:0, tempo:0, grain:499.5, nurse:0, hearth:0}); assert.deepEqual([S.desk, S.move, S.sp, S.life.pts], ['', true, 29, 0]); R.advance(S, 600e3); assert.ok(isFinite(S.life.pts) && S.study.grain >= 1);
+  const S = R.fromSave(o); assert.deepEqual(S.study, {flow:10, form:0, recall:1, tempo:0, grain:0, nurse:0, hearth:0, steady:0}); assert.deepEqual(S.put, {flow:0, form:1399, recall:0, tempo:0, grain:499.5, nurse:0, hearth:0, steady:0}); assert.deepEqual([S.desk, S.move, S.sp, S.life.pts], ['', true, 29, 0]); R.advance(S, 600e3); assert.ok(isFinite(S.life.pts) && S.study.grain >= 1);
   for (const x of [undefined, null, 5, []]) { o.study = o.put = x; assert.ok(R.fromSave(o)); }
 });
 test('a save from before the studies starts them empty, and is written as version 2', () => {
@@ -73,7 +73,7 @@ test('tampered seedlings come back clean and play on', () => {
   o.share = false; o.post = ['beds']; assert.equal(R.fromSave(o).post, ''); o.post = 'beds'; assert.equal(R.fromSave(o).post, 'beds'); o.share = true; assert.equal(R.fromSave(o).post, ''); for (const x of [null, 5, []]) { o.crew = x; assert.ok(R.fromSave(o)); }
 });
 test('games from before 0.8.0 keep growths, memory and echoes, and are told when returns open again', () => {
-  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-studies.json'), S = R.fromSave(o); assert.ok(o.log.includes('ready') && S.returns > 0 && !R.retOpen(S) && !R.canReturn(S)); assert.deepEqual([S.mem, S.echoes], [{...o.mem, warm:0}, o.echoes]);
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-studies.json'), S = R.fromSave(o); assert.ok(o.log.includes('ready') && S.returns > 0 && !R.retOpen(S) && !R.canReturn(S)); assert.deepEqual([S.mem, S.echoes], [{...o.mem, warm:0, keep:0}, o.echoes]);
   assert.ok(!R.tell(S).some(b => b.id === 'ready')); S.crew.beds = 10; assert.ok(R.tell(S).some(b => b.id === 'ready')); assert.ok(!R.tell(rt(S)).some(b => b.id === 'ready'));
   const T = R.fromSave(load('v2-gardens.json')); assert.ok(R.retOpen(T)); assert.ok(!R.tell(T).some(b => b.id === 'ready'));   // ten K-7s already: nothing closes
 });
@@ -88,6 +88,23 @@ test('a tampered fire comes back clean: whole steps, never past ten, never an ov
   const o = JSON.parse(R.toSave(R.newGame(0))), at = (sec, fire, burn) => { Object.assign(o, {sec, fire, burn}); const S = R.fromSave(o); return [S.fire, S.burn]; };
   assert.deepEqual([at(5, 99, 5), at(5, 10, 5), at(5, -1, 'x'), at(5, 2.7, 100), at(4, 3, 100), at(5, null, NaN)], [[10, 0], [10, 0], [0, 0], [2, 100], [0, 0], [0, 0]]);
   const [f, b] = at(5, 1, 1e300); assert.equal(f, 1); assert.ok(b < 700000 * 1.8 && b > 700000); const S = R.fromSave(o); R.pulse(S); assert.equal(S.fire, 2);
+});
+test('a tree lit before the kindling was built waits for the codes, and the points that lay idle go into them', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-lit.json'), S = R.fromSave(o); assert.ok(!('codes' in o) && !('kindled' in o) && o.fire === 10 && o.life.pts > 1e9);
+  assert.deepEqual([S.fire, S.codes, S.kindled, S.blaze, S.burn, S.life.pts, S.mem.keep, S.bark.ash, S.study.steady, S.life.graft.draught], [10, 0, false, 0, 0, o.life.pts, 0, 0, 0, 0]); assert.deepEqual(R.tell(S).map(b => b.id), ['lit']); assert.deepEqual(R.tell(rt(S)), []); R.pulse(S); assert.ok(S.codes >= o.life.pts && S.life.pts === 0);
+  R.advance(S, 3 * 3600e3); assert.ok(S.kindled && S.blaze > 0); assert.deepEqual(R.tell(S).map(b => b.id), ['kindle', 'blaze1']);
+});
+test('the kindling comes through a save: codes part-way, and the steps after it', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-kindled.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.kindled && o.blaze === 3); assert.deepEqual([S.kindled, S.codes, S.blaze, S.burn, S.fire], [true, 3e10, 3, o.burn, 10]); assert.ok(S.burn > 0); assert.deepEqual(R.tell(S), []);
+  for (const [l, k] of [[R.MEMORY, 'mem'], [R.BARK, 'bark'], [R.STUDIES, 'study']]) assert.deepEqual(S[k], o[k]); assert.deepEqual(S.life.graft, o.life.graft); assert.ok(S.life.graft.draught > 0);
+  const b = rt(S); R.advance(S, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
+  const T = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-lit.json'), 'utf8'))); R.pulse(T); assert.ok(T.codes > 0 && !T.kindled); assert.equal(rt(T).codes, T.codes);
+});
+test('a tampered kindling comes back clean: never before the lit tree, and the codes whole once it is kindled', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))), at = (sec, fire, kindled, codes, blaze, burn = 0) => { Object.assign(o, {sec, fire, kindled, codes, blaze, burn}); const S = R.fromSave(o); return [S.kindled, S.codes, S.blaze, S.burn]; };
+  assert.deepEqual([at(5, 9, true, 5, 4), at(5, 10, true, 5, 4, 7), at(5, 10, 1, 5, 4, 7), at(4, 10, true, 5, 4), at(5, 10, false, 1e99, 4), at(5, 10, true, 0, 1e9, 7), at(5, 10, true, 0, 2.7), at(5, 10, false, 'x', -1)],
+    [[false, 5, 0, 0], [true, 3e10, 4, 7], [false, 5, 0, 0], [false, 0, 0, 0], [false, 3e10, 0, 0], [true, 3e10, R.BLAZE_MAX, 0], [true, 3e10, 2, 0], [false, 0, 0, 0]]);
+  const [k, , n, b] = at(5, 10, true, 0, 3, 1e300); assert.ok(k && n === 3 && b < 700000 * Math.pow(1.8, 13)); const S = R.fromSave(o); R.pulse(S); assert.equal(S.blaze, 4);
 });
 test('a very long life keeps its pulses through a save', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.life.pulses = 5e9; assert.equal(R.fromSave(o).life.pulses, 5e9); });
 test('stored time comes through a save; saves from before it start with none, at normal speed, with automatic buying on', () => {
