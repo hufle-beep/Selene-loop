@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.25.0. Act I and Act II are complete: five sections, wintering, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.26.0. Act I and Act II are complete: five sections, wintering, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -104,25 +104,25 @@
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
 ## Bot numbers up to the kindling (Act II: its own section)
-Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.69 h instead of 6.73. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
+Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 7.21 h instead of 7.20. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
 
 | | Always open | 10-minute looks | 3-minute looks |
 |---|---|---|---|
 | The Taproot Galleries (5,000 sap) | 0.15 h | 0.15 h | 0.17 h |
 | The Shattered Bark (1e13) | 1.00 h | 3.0 h | 3.3 h |
-| The Heartwood (1e28 and the hull) | 2.17 h | 5.6 h | 7.5 h |
-| The Canopy Gardens (1e45) | 4.23 h | 9.6 h | 13.9 h |
-| Returns (ten K-7s) | 5.27 h | 10.7 h | 14.9 h |
-| The Ember Crown's door (1e75) | 6.73 h | 14.9 h | 18.7 h |
-| The fire's first step | 7.05 h | 15.6 h | 19.6 h |
-| The tenth step, the tree is lit | 9.14 h | 18.5 h | 22.8 h |
-| The kindling | 10.67 h | 19.9 h | 25.0 h |
+| The Heartwood (1e28 and the hull) | 2.20 h | 5.7 h | 7.5 h |
+| The Canopy Gardens (1e45) | 4.49 h | 9.8 h | 14.0 h |
+| Returns (ten K-7s) | 5.75 h | 11.1 h | 15.2 h |
+| The Ember Crown's door (1e75) | 7.20 h | 16.8 h | 19.9 h |
+| The fire's first step | 7.76 h | 17.4 h | 20.7 h |
+| The tenth step, the tree is lit | 10.16 h | 20.3 h | 23.9 h |
+| The kindling | 10.27 h | 21.5 h | 25.9 h |
 
 - Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
-- Placing Roots by hand with sap and growths first takes 8.22 h (`{favour:true, byHand:true}`); taking them back and placing them evenly each time something opens takes exactly as long as the switch (`{again:-1, byHand:true}`).
+- Placing Roots by hand with sap and growths first takes 10.00 h (`{favour:true, byHand:true}`); taking them back and placing them evenly each time something opens takes exactly as long as the switch (`{again:-1, byHand:true}`).
 - Pinned in `pacing.test.js`: single runs that start at 8:00.
-- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 2 returns and 6.36 h.
-- **Open:** the first return brings about 350,000 echoes and buys many levels at once. Finer prices would need their own options.
+- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 7.66 h.
+- **The bonuses fill over hours** (0.26.0, owner's pick): `mid` on an upgrade is its old last level and what that gives; the levels after it climb on to `end`, so nothing bought lost worth. Measure a new price with a player who returns whenever the button lights, too. Scripts and rejected variants: the shared folder, `return-pacing/options-2.md`.
 - Scripts: the project's shared folder, `returns-last/`; the measurements behind older builds are in `changelog.md` and git history.
 
 **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule.
@@ -130,7 +130,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 ## The Bark
 - **The page is a living trunk** (owner's picks, 2026-12-23): `css/art/trunk.webp`, 936 x 1200, painted on the owner's computer, with eleven dark bowls round a wound (new in 0.22.0). The buttons lie on the bowls by `KNOT` in `app.js` (centres in 390 x 500 units), so a new picture keeps those places and keeps the bowls dark; the browser test measures it. A bowl whose upgrade is not there yet stays empty. Every bowl is taken now: the next section's upgrade needs a picture with one more.
 - Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
-- **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). The level limits of the others stay as they are (owner). Their ring fills towards the next level.
+- **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). Their ring fills towards the next level.
 - `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. The kindling wakes the Kiln again, and until it and Ash glaze are full, New bark and Nurse logs show only if one was made before.
 - Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.
 
@@ -142,7 +142,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - **Like last life** (0.21.0, owner's pick "Same order as last life"): `S.follow` chooses it, `S.plan` is the order of the life before, kept at every return (`doReturn`), also while sharing evenly. `planNext` gives the first point of the plan this life does not have yet and skips full roots and the Ember root on the lit tree; without one, `graftNext` shares evenly. A life that ends without roots leaves the plan as it was. Choosing it (`followRoots`), or switching Roots on while they follow, lays the roots out anew (`layRoots`); when the tree is lit in the middle of a life, `followPlan` does so too, for the Ember root's points. A root new since the last life gets points only once the plan is through. The choice shows after the first return. Builds before 0.8.0 used `plan` for the same list, so their saves bring it along.
 
 ## Returns (the Grafts page)
-- `retOpen`: `RET_AT` = 10 tended K-7s. They are never lost, so it never closes again. `needRings` starts at 60 and rises by 0.3 a return. `echoGain` multiplies by 10 for each tended K-7, waiting ones included.
+- `retOpen`: `RET_AT` = 10 tended K-7s. They are never lost, so it never closes again. `needRings` is `needAt(S.rise)`: 60, then +1, +1, +2, +2, +3, +3 ... (0.26.0). `S.rise` counts returns since the last wintering; carried on through one, the Contested Boughs took 81 h. `echoGain` counts `ECHO_K7` (2) for each tended K-7, waiting ones included.
 - `added(S, x)` decides whether an upgrade is there: `sec` is the section that brings it, `ret:true` means returns do. Every list uses it. An upgrade a player of an older build already has keeps working while it is hidden; points and K-7s sent to a hidden one wait.
 - Growths and WARDEN are no longer bought with echoes: those memories have `open` and are never for sale.
 - Games from before 0.8.0 keep growths, memory, echoes and their Grafts page, where echoes can still be spent. Returns wait for ten K-7s, and the story tells of it again.
@@ -163,10 +163,9 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - At ten steps `fireLit` holds, `S.burn` stays 0 and the four upgrades say that the fire waits for WARDEN's codes (`fireRests`), until the kindling.
 - The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).
 - All top-level names of the three scripts share one space with each other; a rules function must not have the name of one inside `app.js` (`beats` did while this was built).
-- Hours to the tenth step without one of the upgrades, against 2.7 (measured on 0.9.0): Ember root 3.6, Kiln 4.4, Hearthfire 7.1, K-7s 7.3, Warm hands 4.6. Scripts: the project's shared folder, `ember-crown/`.
 
 ## The kindling (0.22.0)
-- Owner's pick "C: B plus five new upgrades". **Act I ends here.** `S.codes` holds the points in WARDEN's kindling codes, up to `CODES_P` (3e10). `studyFlow` sends points there once no open study can take any (`codesOpen`), chosen study or none, from the Crown on. `pulse` sets `S.kindled` when the tree is lit and the codes are full; nothing has to be pressed.
+- Owner's pick "C: B plus five new upgrades". **Act I ends here.** `S.codes` holds the points in WARDEN's kindling codes, up to `CODES_P` (8e10 since 0.26.0; an older save keeps its share). `studyFlow` sends points there once no open study can take any (`codesOpen`), chosen study or none, from the Crown on. `pulse` sets `S.kindled` when the tree is lit and the codes are full; nothing has to be pressed.
 - After it `S.fire` stays 10 and `S.blaze` counts the steps: `fireReq` goes on from the ten (x1.8 each), each gives all sap x`BLAZE` (10). `BLAZE_MAX` 200 only keeps numbers finite.
 - `keepCoal`: while the lit tree waits, a return keeps the Ember root's places in the last life's plan, or a player who follows it would find the root gone after the kindling.
 - A save without `codes` is told of the lit tree again, because that text now explains the codes. Every fixture loads in 0.22.0 with exactly what 0.21.0 gives it, and plays the same until its tree is lit. The points idle on a lit tree flow into the codes (`v2-lit.json`, made by 0.21.0).
@@ -176,7 +175,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Owner's pick "A: five sections with wintering" (2026-12-23). Still to come, each with its own options: the star charts and the long brake (Turnover and Tessaly), pictures for Tessaly and the wintering panel.
 - Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade for the fire (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 twice 9 (`k7Twice`, `TWICE`; no post on purpose), Fire-keeping 10. This takes the place of "one upgrade for every menu" in Act II.
 - `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
-- Hours, always open / 10-minute / 3-minute looks, wintering on the hint: Long Current 14.9 / 20.0 / 25.1, Long Dark 19.9 / 20.9 / 26.4, Turnover 22.1 / 26.8 / 35.3, Contested Boughs 29.2 / 33.3 / 40.9, Tessaly 33.2 / 36.8 / 47.3, 1e160 sap 37.5 / 40.5 / 52.9. Without wintering Tessaly takes 66.5 / 49.8 / 53.9.
+- Hours in 0.26.0, always open / 10-minute / 3-minute looks, wintering on the hint: Long Dark 11.0 / 21.9 / 26.4, Turnover 15.6 / 26.2 / 34.4, Contested Boughs 17.8 / 34.2 / 41.3, Tessaly 18.9 / 37.4 / 45.7, orbit 25.0 / 45.5 / 54.6. Always open, the Long Current opens with the kindling. The other hours in this section and the next are from 0.24.0.
 - **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are. All at the breaches from the lit tree on reaches 1e160 sap at 36.2 h against 37.5 shared, always open; from the kindling on 32.1. Looks: no difference. A save further ahead keeps it.
 - **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: K-7s never leave a post, so shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Tessaly at 62.1 h always open. Because of the limit any split ends near even.
 
@@ -194,9 +193,9 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - `HUSKS`: hooks, plates and salve for the Thorns (x1.12 a level, 10 g and x1.2 each), and four for Selene: Husk plating (sap), Tinder gland (fire), Cold lantern (WARDEN), Long nerve (each pulse counts more), three of them found in the hive ship.
 - `autoHusk` comes with Tessaly (`autoHuskOpen`), cheapest first (`huskNext`). Off at the start like every switch.
 - **The last ground pays what is missing:** at `hiveLoose` the husks are lifted to what Selene's own open levels still cost (`huskLeft`). Without it a player who puts all husks into the Thorns ends with 3e9 of the 6e9 needed and nothing left to earn.
-- **Arrival:** `ORBIT` 1e160 sap in one life with the hive cut loose (`arrived`); the story ends Act II there. The game runs on.
+- **Arrival:** `ORBIT` 1e173 sap in one life (1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose (`arrived`); the story ends Act II there. The game runs on.
 - A save from before is told of Tessaly again, because its last paragraph is new; `fight` missing is how it is known.
-- Hours to orbit, always open / 10-minute / 3-minute looks: 36.5 / 43.0 / 54.3. The plan said 36.5 / 41.9 / 52.8: there the husks were spent by themselves the moment Tessaly opened, here the switch waits for the next look. Selene is clear 2.2 h after the Boughs open and the hive loose after 7.2 h, always open.
+- Hours to orbit in 0.25.0: 36.5 / 43.0 / 54.3 (0.26.0: see Act II). The plan said 36.5 / 41.9 / 52.8: there the husks were spent by themselves the moment Tessaly opened, here the switch waits for the next look. Selene is clear 2.2 h after the Boughs open and the hive loose after 7.2 h, always open.
 - Bots: `{orbit:true}`. Scripts and drawings: the project's shared folder, `act2-sections/`.
 
 ## WARDEN's studies
