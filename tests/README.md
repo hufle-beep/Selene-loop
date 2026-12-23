@@ -4,11 +4,11 @@
 
 | File | What it checks |
 |---|---|
-| `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording and the one voice of 0.14.0, the voyage's year, clean final numbers |
+| `rules.test.js` | the rules, time away against time played, a week away, that every story moment is reached, the lore wording and the one voice of 0.14.0, the voyage's year, clean final numbers, stored time and its speeds |
 | `saves.test.js` | round trips, old-save fixtures, tampered and foreign files |
 | `pacing.test.js` | a bot that returns only on the slow-ring hint, and bot runs to the Ember Crown's door and on to its tenth step (`tools/bot.js`: always open, looks of 10 and of 3 minutes, Roots by hand) with pinned times; these change only with a balance change the owner picked |
 | `project.test.js` | the offline list, one version everywhere, ids and storage keys, the app's id and key, no secrets or e-mail addresses, outside addresses and app permissions, the history rule, doc sizes |
-| `browser.js` | real taps in Chrome over http: the turning ship and the drifting rooms (healing, resting, coming back, no WebGL), her place in the header (large, small while a page scrolls, beside the numbers where it is wide or low; pages stand still unless a check asks for motion), every page at 360, 390 and 1280 px, options, slots, damaged saves, a second tab, Roots, the Bark's mending and pruning line, every bowl of every menu (dark under its button, none overlap, names fit, the panel comes into view), the light that follows the level, returns from the tenth K-7 on, the Ember Crown, the app's side with a stand-in bridge, offline play |
+| `browser.js` | real taps in Chrome over http: the turning ship and the drifting rooms (healing, resting, coming back, no WebGL), her place in the header (large, small while a page scrolls, beside the numbers where it is wide or low; pages stand still unless a check asks for motion), every page at 360, 390 and 1280 px, options, slots, damaged saves, a second tab, Roots, the Bark's mending and pruning line, every bowl of every menu (dark under its button, none overlap, names fit, the panel comes into view), the light that follows the level, returns from the tenth K-7 on, the Ember Crown, the app's side with a stand-in bridge, offline play, stored time (the question on return, the store, the speeds, the buying switch, a hidden page) |
 
 `fixtures/` holds one save for each stage and each save version, and `ids.txt`, the ids that may never go.
 `node tools/mutate.js` plants faults in the rules and lists those no test caught. Known harmless ones:

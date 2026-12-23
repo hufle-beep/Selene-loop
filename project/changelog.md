@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.20.0 (2026-12-23): stored time
+Owner's ask: "I want away time. up to 72 hours max stored, and the option for the game to be sped up to speeds 2, 5 and 10 until it runs out. with a switch on the header ... it should be a choice. Like in Cifi", "it shouldnt be totally lost until 72 banked away hours are reached", "choosing normal speed is an option too". Pick: "1. Ask on return, with buying switch".
+- **Coming back after 5 minutes or more, the game asks:** keep the time stored, or let Selene grow for it now, as before and up to seven days. Under More one answer can be fixed for every time: Ask, Store or Grow. Shorter absences count as playing, except with Store.
+- **The store holds 72 hours.** Only what goes past that is lost, and the question says how much.
+- **Speeds 1×, 2×, 5× and 10×** lie over Selene in the header while time is stored; once she is small, one button opens them. Only the extra part comes out of the store. More also has "Use it all now".
+- **Automatic buying** has a switch for that time, on at first. Off, no growth, root, deadwood or memory is bought by itself while time away or stored time is used.
+- **Closing the game while it catches up** no longer starts the catch-up over: it goes on where it was. Time that passes meanwhile counts too; before, it was lost.
+- A hidden page now rests, and the time counts as away when it shows again.
+- **Save:** five new entries, `bank`, `pace`, `buy`, `due` and `run`; still version 2. The save of a lit tree grows from 3,434 to about 3,490 characters. No balance number changed, and no pinned bot time moved.
+
 ## 0.19.0 (2026-12-23): a picture for each menu, and light that grows with every level
 Owner's ask: "something similar, though not analogous button and choice design for all sub menus, similar to the bark. also ... the completion level of each bark section and every other upgrade too could be indicated with some sort of gradually brightening biolumimescence". Picks: "A: own picture for each menu", and the four drifting rooms "Move them to the Log".
 - **Roots, WARDEN and Grafts have paintings of their own:** tubers under the stump, seven bowls round an eye of light, pods on a young tree. The Gardens use the five pods of their painting. Tap one to read it, then choose in the panel. The hexagons and the long lists are gone.
@@ -106,17 +116,3 @@ Owner's pick: A, after the two weak spots the cold review of 0.10.0 found.
 - 5-second looks, minutes to the Bark / Heartwood: every 30 min 95 / 189 to 77 / 171, every 45 min 118 / 220 to 86 / 189, every hour 104 / 218 to 93 / 212, every 3 h 188 / 379 to 187 / 384.
 - Bots, Spend echoes button: every time to the Crown and the lit tree as in 0.10.0, within 0.02 h. No pinned time changed.
 - Save format unchanged. An older first life with 110 pulses behind it finds the Galleries open on its next pulse. Fallback branch: `fallback/2026-12-22-before-smooth-start`.
-
-## 0.10.0 (2026-12-22): growths buy the ones before them
-Owner's ask: "each generator (growth type) unlocked not only increases, but autobuys the previous ones ... if you have roots, you no longer even have to buy any growths at all ... measure and adjust the relevant numbers so this doesn't lead to a slowdown". Pick A.
-- **The chain:** with a Runner, Rootlets buy themselves; with a Taproot, Runners do too. They pay the usual price, dearest affordable first. The newest growth is bought by hand.
-- **From the Taproot Galleries on, every growth buys itself**, later ones as soon as Roots open them, in every life. The growth switches are gone.
-- **First prices:** Runners 100 sap (was 300), Taproots 1,000 (was 20,000), the Galleries' door 5,000 sap in one life (was 300). At the old numbers the Galleries came before the first Runner, so the chain would never have shown; the chain with the door behind Taproots at the old prices made the Bark and the Crown 8 min later.
-- A new game, always open: first Runner after 2.8 min (was 4.3), first Taproot 8.5 (was 13), Galleries 9 (was 3), Boughs bought 28 (was 31).
-- Bots, Spend echoes button, hours to the Bark / Heartwood / gardens / returns / Crown, 0.9.0 to 0.10.0: always open 1.06 / 2.14 / 4.16 / 5.32 / 6.89 to 1.04 / 2.13 / 4.16 / 5.31 / 6.88; 10-minute looks 3.10 / 5.58 / 9.49 / 10.64 / 14.85 to 3.08 / 5.55 / 9.47 / 10.62 / 14.84; 3-minute looks 4.58 / 7.83 / 13.44 / 14.90 / 21.34 to 3.23 / 7.37 / 13.15 / 14.66 / 18.68. The big gain with 3-minute looks comes from two of the seven start times (8:00 and 10:00), whose Crown now just makes the evening, 13.5 h instead of 22.5; the other five gain up to 0.6 h. With 1-minute looks the same two start times go the other way, 13.2 to 22.5 h (cold review). The tenth step of the fire stays at 9.6 h. Pinned times changed with this pick.
-- **Slower for players who do almost nothing in the first minutes** (cold review): with one Rootlet and then nothing, the Galleries take 50 min instead of 8 and the Bark 90 instead of 66. With 5-second looks every 30 min the Crown takes 9.9 h instead of 9.1. Most other habits are as fast or faster.
-- The Taproot's half of the chain hardly shows: the Galleries open 14 to 24 seconds after the first Taproot, before most players see a Runner buy itself.
-- Leaving out cheap growths by hand gains 2 min at most, so nothing is lost by letting them buy themselves.
-- Running games: open Galleries stay open, growths that were switched off buy themselves now. Of the ten save fixtures from before the Crown's door, 0.8.0 and older, nine reach the Crown as soon as before or sooner; `v1-galleries` takes 4.92 h instead of 4.86.
-- Save format stays 2 and no entry is new or gone. `auto` stays in the save, always on, for older builds. Fallback branch: `fallback/2026-12-22-before-growth-chain`.
-

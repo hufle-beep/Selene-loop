@@ -2,6 +2,35 @@
 
 Moved word for word from `changelog-2.md`. Newest first.
 
+## 0.3.2 (2026-12-22): automation from the first Runner, by choice
+Owner's asks: "no automation return limit", pick A (R); "the player has to choose to toggle it per game".
+- The automation switches appear once the first Runner is grown, about 2 minutes in, and stay for good. Before, they came with the first return.
+- Every switch starts off in a new game, grafts included. Each game keeps its own choice; games that exist keep theirs, except a first life from 0.3.0 or 0.3.1, where nobody had seen a switch yet: there they are off.
+- Bots, hours to the Heartwood's door, 0.3.1 to 0.3.2, with switches turned on as they appear: always open 2.20 both, 10-minute looks 5.8 both, 3-minute looks 9.1 to 7.9. The pinned time for 3-minute looks changed with this pick.
+- `CLAUDE.md`: Claude merges a picked push itself (owner's pick). Save format unchanged.
+
+## 0.3.1 (2026-12-22): pulse rings fill from 0
+Owner's ask: "each pulse ring has to fill from scratch again". Pick A (F10).
+- Each pulse ring starts at 0 and needs its whole amount: 10 pulses, then 25% more per ring. Before, one count ran through the whole life: 22 pulses, then 30% more.
+- Bots, hours to the Heartwood's door, 0.3.0 to 0.3.1: always open 2.24 to 2.20, 10-minute looks 5.9 to 5.8, 3-minute looks 9.1 both. Pinned times changed with this pick. The Taproot Galleries open at 0.36 h, was 0.18 h.
+- Save format unchanged. A running life keeps its closed rings, and pulses beyond them count towards the next one.
+
+## 0.3.0 (2026-12-22): no bonus for buying, early automation
+Owner's ask: no manual play bonus, full automation as the eventual goal. Pick A: TX + RB + A1 + LG + DC.
+- **RB:** the 10% each bought growth gave is gone. Each ring makes every growth 14% stronger for that life.
+- **A1:** growths and grafts work by themselves after the first return, was the fifth. The switches start on, also in saves that never saw them.
+- **LG:** automatic grafts start the last order over when it runs out, and pass by full grafts. Taking grafts back switches them off.
+- **TX:** Softer grain shows how much smaller the step between sap rings gets; the line about growing by hand is gone; the story moment on automation fits the first return.
+- **DC:** three rules from the project instructions added to `CLAUDE.md`; the handover knows that the game link and the history protection are live.
+- Bots, hours to the Heartwood's door, 0.2.0 to 0.3.0: always open 2.42 to 2.24, 10-minute looks 9.9 to 5.9, 3-minute looks 24.2 to 9.1 (looks averaged over 7 start times). Pinned times changed with this pick.
+- **From the cold review:** a tampered save can no longer smuggle in a graft that does not exist (it would have frozen the game), full grafts in the order leave even shares to the rest, and taking grafts back leaves the switch on while there is no order yet.
+- Save format unchanged. A life already running when the update arrives changes speed: the old bonus goes, the ring bonus comes.
+
+## Project safety rules (2026-12-22, no new game build)
+Owner's pick B: HI + SV + SC + OW + PF + CR + CH. KEY (moving the app's key out of the repository) was not picked.
+- The rules are in `CLAUDE.md`. `tools/mutate.js` plants faults, `project/review-checklist.md` guides cold reviews, `.github/rulesets/protect-history.json` is ready to import on GitHub.
+- New tests: every save version has a fixture, broken counts, the switch to scientific numbers, the sap ring text, a return at exactly the rings needed, rounding of echoes and prices, no e-mail addresses, outside addresses and app permissions, the history rule.
+
 ## 0.2.0 (2026-12-22): the Roots page, the web address, the Android app
 Owner's picks and asks: Roots page A (LC + MT + CC + GH), "create the android app and the game link too", "look to ST-Shared and Ash and Bone" for app, structure and workflow, "establish a roadmap".
 - **Roots page:** the loop console, root memory as a tree of hexagons with levels and a panel for now and next, green, yellow and red cost colours, and grafts as a honeycomb (moved here from Ship). Balance and saves unchanged.

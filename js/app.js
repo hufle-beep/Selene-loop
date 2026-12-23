@@ -11,8 +11,8 @@ const drop = k => { try { localStorage.removeItem(k); } catch (e) { storeOk = fa
 const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
 /* ----- settings (this device, all slots) ----- */
-const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], ask:['on', 'off'], upd:['on', 'off']};
-const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', ask:'on', upd:'on'};
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off']};
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', gone:'ask', ask:'on', upd:'on'};
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; }
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
 
@@ -25,8 +25,8 @@ function readSlot(i){   // {S, how}: how = ok, backup (the save was damaged), da
   if (raw) put(K.bad(i), raw);   // a damaged save is kept aside, never thrown away
   return s ? {S:s, how:raw ? 'backup' : 'ok'} : {S:null, how:raw ? 'damaged' : 'empty'};
 }
-function save(){ if (halted || busy || !S) return;   // mid catch-up the stored save still has its old time, so nothing is lost
-  S.at = Date.now(); if (put(K.slot(slot), toSave(S))) put(K.cur, String(slot)); }
+function save(){ if (halted || !S) return;   // at is the moment played up to, also while the page is hidden; what a catch-up still has to play is in the save too (S.run)
+  S.at = last; if (put(K.slot(slot), toSave(S))) put(K.cur, String(slot)); }
 function open(i, fresh){
   slot = i; const r = fresh ? {S:null, how:'empty'} : readSlot(i);
   S = r.S || newGame(Date.now()); last = Date.now();
@@ -35,9 +35,9 @@ function open(i, fresh){
   if (r.S) put(K.bak(i), toSave(r.S));
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
   if (!r.S) drop(K.bak(i));
-  key = {}; dlgQ.length = 0; if ($('dlg').open) $('dlg').close();
+  key = {}; busy = false; dlgAct = null; dlgQ.length = 0; if ($('dlg').open) $('dlg').close();
   if (note) { say({h:'About this save', x:esc(note)}); note = ''; }
-  if (away > 0) catchUp(away); else { S.at = Date.now(); save(); }
+  if (away > 0 || S.due || S.run) gone(away); else { S.at = Date.now(); save(); }
 }
 
 /* ----- pop-ups ----- */
@@ -45,9 +45,11 @@ const dlgQ = []; let dlgAct = null;
 function say(d){ dlgQ.push(d); nextDlg(); }
 function nextDlg(){
   const g = $('dlg'); if (g.open || !dlgQ.length) return;
-  const d = dlgQ.shift(); dlgAct = d;
-  g.innerHTML = `<h2 id="dlg-h">${esc(d.h)}</h2><div>${d.x}</div><div class="btns">${(d.b || [['Continue']]).map((b, i) => `<button class="btn${b[2] ? ' ' + b[2] : i === 0 ? ' pri' : ''}" data-dlg="${i}">${esc(b[0])}</button>`).join('')}</div>`;
-  g.showModal();
+  dlgAct = dlgQ.shift(); fillDlg(); g.showModal();
+}
+function fillDlg(){   // h and x may be functions: worked out when the pop-up shows
+  const d = dlgAct, now = v => typeof v === 'function' ? v() : v;
+  $('dlg').innerHTML = `<h2 id="dlg-h">${esc(now(d.h))}</h2><div>${now(d.x)}</div><div class="btns${d.col ? ' col' : ''}">${(d.b || [['Continue']]).map((b, i) => `<button class="btn${b[2] ? ' ' + b[2] : i === 0 ? ' pri' : ''}" data-dlg="${i}"${d.col && !i ? ' autofocus' : ''}>${esc(b[0])}</button>`).join('')}</div>`;
 }
 function closeDlg(i){ const d = dlgAct; dlgAct = null; $('dlg').close(); const b = d && i != null && (d.b || [])[i]; if (b && b[1]) b[1](); nextDlg(); }
 let toastT; function toast(t){ $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 2600); }
@@ -59,22 +61,53 @@ const atMin = () => pulseMs(S) === PULSE_MIN ? '. Pulses are at their shortest a
 const atLit = () => fireLit(S) ? '. The tree is lit already' : '';   // and nothing makes the fire grow then
 const LAST = {pulse:atMin, beat:atMin, sinew:atMin, tempo:atMin, warm:atLit, coal:atLit, kiln:atLit, hearth:atLit, log:() => crewAll(S) >= TEND_MAX ? '. All the K-7s are up' : ''}, spent = id => LAST[id] ? LAST[id]() : '';
 const levels = S => STUDIES.reduce((a, x) => a + S.study[x.id], 0);
-function catchUp(ms){
-  const total = Math.min(ms, AWAY_MAX), g = S, b = {sap:S.sapAll, r:rings(S), w:S.wounds, d:S.deadAll, l:levels(S), c:crewAll(S), f:S.fire};
-  busy = true; let left = total;
+const hrs = ms => { const m = Math.floor(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : m ? `${m} min` : `${Math.ceil(ms / 1000)} s`; };
+/* ----- time away: used at once, or stored (at most 72 hours) and used by playing faster ----- */
+const ASK_MIN = 300000;
+function gone(ms){
+  last = Date.now();
+  if (S.due || (SET.gone === 'ask' && ms >= ASK_MIN)) S.due += ms;   // away again with the question still open: it is about both now
+  else if (SET.gone === 'keep' && ms > 5000) { const lost = storeTime(S, ms); if (ms >= ASK_MIN) toast(`${hrs(ms - lost)} stored${lost ? '. The store is full' : ''}`); }
+  else { const lg = S.run > 0 || ms >= ASK_MIN; useTime(S, ms); return catchUp(lg, '', ms > AWAY_MAX); }   // a short absence counts as playing
+  save(); if (S.run) catchUp(true); else draw();   // S.run: the game was closed in the middle of a catch-up
+  if (S.due) askDue();
+}
+function askDue(){
+  if (dlgAct && dlgAct.away) return fillDlg();
+  if (dlgQ.some(d => d.away)) return;
+  const full = BANK_MAX / 3600000, room = () => BANK_MAX - S.bank;
+  say({away:true, col:true, h:() => `You were away for ${dur(S.due)}`, x:() => `<p>${S.bank ? `Stored already: ${hrs(S.bank)} of ${full} h. ` : ''}${S.due > room() ? `The store has room for ${hrs(room())} of this; the other ${hrs(S.due - room())} would be lost.` : 'Kept in the store, it stays until you use it.'}${S.pace > 1 ? ' The speed goes back to 1\u00d7 then.' : ''}</p>${S.due > AWAY_MAX ? '<p>If Selene grows now, seven days count.</p>' : ''}<div class="tr"><p>Automatic buying<small>While time away or stored time is used</small></p>${togg('buying', S.buy, 'Automatic buying')}</div>`,
+    b:[['Keep it stored', () => { keepDue(S); save(); draw(); }], ['Let Selene grow for it now', () => { const over = S.due > AWAY_MAX; useDue(S); catchUp(true, '', over); }]]});
+}
+let awOpen = false;
+function drawAw(){   // the speeds over her picture, there as long as time is stored
+  const e = $('aw'), on = S.bank > 0; if (e.hidden === on) e.hidden = !on; if (!on) { awOpen = false; return; }
+  if (!e.firstChild) e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><p>Stored<b id="awt"></b></p><div class="ps" role="group" aria-label="Speed">${PACES.map(p => `<button data-act="pace" data-id="${p}">${p}\u00d7</button>`).join('')}</div>`;
+  const small = beside.matches || (!SHIP.dead && scrollY > 40); if (!small) awOpen = false;
+  e.classList.toggle('small', small); e.classList.toggle('open', awOpen); $('awc').classList.toggle('on', S.pace > 1);
+  T('awt', hrs(S.bank)); T('awc', `${S.pace}\u00d7 \u00b7 ${S.bank >= 3600000 ? Math.floor(S.bank / 3600000) + ' h' : hrs(S.bank)}`);
+  const t = `Speed ${S.pace}, ${hrs(S.bank)} stored. Choose a speed`; if (S.bank >= 60000 && $('awc').getAttribute('aria-label') !== t) $('awc').setAttribute('aria-label', t);
+  e.querySelectorAll('[data-act=pace]').forEach(b => { const v = String(+b.dataset.id === S.pace); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
+}
+const beside = matchMedia('(min-width:900px),(min-width:640px) and (max-height:500px)');   // where she sits beside the numbers, as in style.css
+let long = false;   // the buying switch counts for long absences and stored time; a short absence is played as if the game had been open
+function catchUp(lg, title, over){   // plays S.run. last stays where it is, so what passes meanwhile counts afterwards
+  long = lg || (busy && long); if (busy) return;   // one is running already: it takes the added time with it
+  const g = S; let total = S.run, was = total; const b = {sap:S.sapAll, r:rings(S), w:S.wounds, d:S.deadAll, l:levels(S), c:crewAll(S), f:S.fire};
+  busy = true; save();
   (function part(){   // in slices, so a long absence never freezes the page
-    if (S !== g) { busy = false; return; }
-    const t0 = Date.now();
-    while (left > 0 && Date.now() - t0 < 40) { const d = Math.min(left, 600000); advance(S, d); left -= d; }
-    if (left > 0) { $('goalname').textContent = `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; return void setTimeout(part, 0); }
-    busy = false; last = Date.now(); save();
+    if (S !== g) return;   // another game was opened
+    const t0 = Date.now(); if (S.run > was) total += S.run - was;
+    while (S.run > 0 && Date.now() - t0 < 40) runTime(S, 600000, long && !S.buy || resting(S));
+    const left = was = S.run; if (left > 0) { $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; return void setTimeout(part, 0); }
+    busy = false; save();
     if (SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000) {
       const rows = [['Sap made', fmt(S.sapAll - b.sap)], ['Rings closed', rings(S) - b.r]];
       if (S.sec >= 2) rows.push([b.w >= HULL ? 'Cuts pruned' : 'Wounds mended', S.wounds - b.w], ['Deadwood', fmt(S.deadAll - b.d)]);
       if (studyOpen(S)) rows.push(['Study levels', levels(S) - b.l]);
       if (S.sec >= 4) rows.push(['K-7s tended', crewAll(S) - b.c]);
       if (S.sec >= 5 && b.f < FIRE_MAX) rows.push(['Steps of the fire', S.fire - b.f]);
-      say({h:'While you were away', x:`<p>Selene kept growing for ${dur(total)}${ms > AWAY_MAX ? ', the longest that counts' : ''}.</p><table>${rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</table>`});
+      say({h:title || 'While you were away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p><table>${rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</table>`});
     }
     beats(); draw(true);
   })();
@@ -89,8 +122,9 @@ function tick(){
   if (halted || busy || !S) return;
   const now = Date.now(); let dt = now - last;
   if (dt < 0) { last = now; return; }   // the device's clock was set back
-  if (dt > 5000) { catchUp(dt); return; }
-  last = now; advance(S, dt); beats(); draw();
+  if (dt > 5000) { gone(dt); return; }
+  last = now; flow(S, dt, $('dlg').open);   // behind a pop-up the store rests
+  beats(); draw();
 }
 
 /* ----- views: built when their shape changes, then only numbers are written ----- */
@@ -101,6 +135,7 @@ function T(id, v){ v = String(v); const e = $(id); if (e && (cache.get(id) !== v
 function X(id, f){ const e = $(id); if (e) { const v = `scaleX(${Math.max(0, Math.min(1, f)).toFixed(3)})`; if (e.style.transform !== v) e.style.transform = v; } }
 function build(id, k, html){ if (key[id] === k) return false; key[id] = k; const f = document.activeElement && $(id).contains(document.activeElement) && document.activeElement.id; $(id).innerHTML = html(); if (f && $(f)) $(f).focus(); return true; }
 const buyBtn = (act, id, label) => `<button class="buy" id="${act}-${id}" data-act="${act}" data-id="${id}"><i id="${act}f-${id}"></i><b id="${act}l-${id}">${label}</b><span id="${act}c-${id}"></span></button>`;
+const PAUSED = 'Paused: automatic buying is off while stored time runs';
 const togg = (act, on, label) => `<button class="tog" data-act="${act}" aria-pressed="${!!on}" aria-label="${esc(label)}"></button>`;
 const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-act="set" data-id="${k}" data-v="${v}" aria-pressed="${SET[k] === v}">${t}</button>`).join('')}</div>`;
 function btnState(act, id, ok, max, frac, label, cost){
@@ -113,10 +148,10 @@ const amtN = () => SET.amt === 'max' ? 100 : +SET.amt;
 
 const grown = () => GROWTHS.map((g, i) => i).filter(i => i < 3 ? i === 0 || S.life.b[i - 1] > 0 || S.sec > 0 : isOpen(S, i));   // the growths the player has met
 function vGrow(){
-  const vis = grown(), auto = autoOpen(S), self = vis.map(i => growsSelf(S, i));
-  build('v-grow', [vis.join(), SET.amt, auto, self.join()].join('|'), () => `
+  const vis = grown(), auto = autoOpen(S), self = vis.map(i => growsSelf(S, i)), rest = resting(S);   // the buying switch is off and stored time runs
+  build('v-grow', [vis.join(), SET.amt, auto, self.join(), rest].join('|'), () => `
     <div class="head"><h2>Growths</h2></div>${seg('amt', [['1', 'Grow 1'], ['10', 'Up to 10'], ['max', 'Max']])}
-    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><span class="gi"><img src="css/art/${g.id}.webp" alt="" width="60" height="60"></span><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? '<div class="ga"><small>Grows by itself when there is sap for it</small></div>' : ''}</div>`; }).join('')}
+    ${vis.map(i => { const g = GROWTHS[i]; return `<div class="gr"><button class="buy gb" id="grow-${i}" data-act="grow" data-id="${i}"><i id="growf-${i}"></i><span class="gi"><img src="css/art/${g.id}.webp" alt="" width="60" height="60"></span><span class="gt"><strong>${g.name}</strong> <em id="gn-${i}"></em><small id="gm-${i}"></small></span><span class="gc"><b id="growl-${i}">Grow</b><span id="growc-${i}"></span></span></button>${self[i] ? `<div class="ga"><small>${rest ? 'Waits for you: automatic buying is off' : 'Grows by itself when there is sap for it'}</small></div>` : ''}</div>`; }).join('')}
     <small>${auto ? '' : 'Each growth keeps the ones before it growing by themselves. Once the Taproot Galleries are open, all of them do. '}Each ring makes every growth ${Math.round(RING_GROW * 100 - 100)}% stronger for this life.</small>`);
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
@@ -156,7 +191,7 @@ let selM = 'sap', selG = 'sapwood', selW = 'flow', selP = 'sapline';
 const panel = (act, id, h, txt, btn) => `<div class="pick" id="${act}-panel"><div><h3>${h}</h3><small>${txt}</small><span class="num" id="${act}-now"></span><span class="num nx" id="${act}-next"></span></div>${buyBtn(act, id, btn)}</div>`;
 function vRoots(){
   const L = S.life;
-  build('v-roots', [GRAFTS.map(x => +graftOpen(S, x.id)).join(''), selG, autoGraftOpen(S), S.autoGraft, L.order.length > 0, fireLit(S)].join('|'), () => {
+  build('v-roots', [GRAFTS.map(x => +graftOpen(S, x.id)).join(''), selG, autoGraftOpen(S), S.autoGraft, L.order.length > 0, fireLit(S), resting(S)].join('|'), () => {
     if (!graftOpen(S, selG)) selG = 'sapwood';
     const x = GB[selG];
     return `${spots('roots', 'comb', GRAFTS.filter(g => graftOpen(S, g.id)), selG, '<canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas><p class="hub"><b id="gp"></b><small>to place</small></p>')}
@@ -166,7 +201,7 @@ function vRoots(){
       <div class="prog"><p><span id="ks"></span><span class="num" id="rs"></span></p><div class="bar"><i id="rsf"></i></div><p><span id="kp"></span><span class="num" id="rp"></span></p><div class="bar c"><i id="rpf"></i></div></div>
       <small id="gnx"></small></div>
     <small>Each ring gives one point to place.${retOpen(S) ? ' A return clears them.' : ''}</small>
-    <div class="tr"><button class="btn" data-act="clear" style="white-space:nowrap" ${L.order.length ? '' : 'disabled'}>Take all back</button>${autoGraftOpen(S) ? `<p class="cr">Place by themselves<small>Always shared out evenly${fireLit(S) ? ', without the Ember root on the lit tree' : ''}</small></p>${togg('autograft" id="autograft', S.autoGraft, 'Place roots automatically')}` : ''}</div>`; });
+    <div class="tr"><button class="btn" data-act="clear" style="white-space:nowrap" ${L.order.length ? '' : 'disabled'}>Take all back</button>${autoGraftOpen(S) ? `<p class="cr">Place by themselves<small>${resting(S) ? PAUSED : `Always shared out evenly${fireLit(S) ? ', without the Ember root on the lit tree' : ''}`}</small></p>${togg('autograft" id="autograft', S.autoGraft, 'Place roots automatically')}` : ''}</div>`; });
   const r = rings(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), pn = L.pulses - PULSE_SUM[L.pr], next = GROWTHS.find((g, i) => g.roots && !isOpen(S, i));
   T('ks', `Sap ring ${L.sr + 1}`); T('kp', `Pulse ring ${L.pr + 1}`); T('rf', r); T('lt', dur(L.ms));
   T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(pn)} of ${fmt(q)} pulses`); X('rpf', pn / q);
@@ -179,14 +214,14 @@ function vRoots(){
 /* Grafts: the whole reset. A K-7's life ends, and what it learned is grafted into Selene. */
 function vGrafts(){
   const L = S.life, on = retOpen(S);
-  build('v-grafts', [on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem].join('|'), () => { if (!memOpen(S, selM)) selM = 'sap'; const m = MB[selM]; return `${S.returns ? `${spots('grafts', 'node', MEMORY.filter(x => memOpen(S, x.id)), selM, '<p class="purse"><b id="ech"></b><small>echoes to spend</small></p>')}
+  build('v-grafts', [on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem, resting(S)].join('|'), () => { if (!memOpen(S, selM)) selM = 'sap'; const m = MB[selM]; return `${S.returns ? `${spots('grafts', 'node', MEMORY.filter(x => memOpen(S, x.id)), selM, '<p class="purse"><b id="ech"></b><small>echoes to spend</small></p>')}
     ${panel('mem', m.id, m.name, m.txt, 'Graft')}` : ''}<h2>Grafts</h2>
     <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
       <p id="slow" hidden></p>
       <div><b id="nr"></b><small>rings this life</small></div><div class="cr"><b id="nk"></b><small>K-7s tended</small></div>
       <small id="rethint"></small></div>
     ${S.returns ? `<div class="tr"><p>Spend what is left<small>Dearest memory first, until nothing more can be bought</small></p><button class="btn" id="spend" data-act="spend" style="white-space:nowrap;flex:none">Spend echoes</button></div>
-      ${autoMemOpen(S) ? `<div class="tr"><p>Spend by itself<small>At each return, dearest memory first</small></p>${togg('automem" id="automem', S.autoMem, 'Spend echoes automatically')}</div>` : ''}
+      ${autoMemOpen(S) ? `<div class="tr"><p>Spend by itself<small>${resting(S) ? PAUSED : 'At each return, dearest memory first'}</small></p>${togg('automem" id="automem', S.autoMem, 'Spend echoes automatically')}</div>` : ''}
     <details><summary>Past seedlings</summary><table><tr><th>Seedling</th><th>Lived</th><th>Rings</th><th>Echoes</th></tr>${S.hist.map(h => `<tr><td>${h.n}</td><td>${dur(h.ms)}</td><td class="num">${h.r}</td><td class="num">${fmt(h.e)}</td></tr>`).join('')}</table></details>` : ''}`; });
   const r = rings(S), n = needRings(S), can = canReturn(S);
   T('nr', `${r} of ${n}`); T('nk', on ? crewAll(S) : `${crewAll(S)} of ${RET_AT}`); T('nxe', on ? fmt(echoGain(S)) : '0');
@@ -226,12 +261,12 @@ let selB = 'resin'; const lev = (x, l) => x.last ? `level ${l}` : `level ${l} of
 function vBark(){
   const list = BARK.filter(x => barkOpen(S, x.id)); if (!list.some(x => x.id === selB)) selB = 'resin';
   const b = BB[selB];
-  build('v-bark', [list.map(x => x.id).join(), selB, S.done, autoBarkOpen(S), S.autoBark].join('|'), () => `<div class="trunk">
+  build('v-bark', [list.map(x => x.id).join(), selB, S.done, autoBarkOpen(S), S.autoBark, resting(S)].join('|'), () => `<div class="trunk">
       ${list.map(x => `<button class="kn" id="knot-${x.id}" data-act="knot" data-id="${x.id}" aria-pressed="${x.id === selB}" style="left:${(KNOT[x.id][0] / 3.9).toFixed(2)}%;top:${(KNOT[x.id][1] / 5).toFixed(2)}%"><b>${x.name}</b><span id="knots-${x.id}"></span></button>`).join('')}<p class="wound" aria-hidden="true"><small id="wl"></small><b id="wk"></b></p></div>
     <div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
     ${panel('bark', b.id, b.name, b.txt, 'Make')}
     <div class="panel"><div class="prog"><p><span id="wn"></span><span class="num" id="wy"></span></p><div class="bar g"><i id="wf"></i></div>${S.done ? '' : `<p><span>Hull mended</span><span class="num" id="hu"></span></p><div class="bar"><i id="huf"></i></div>`}</div>
-      ${autoBarkOpen(S) ? `<div class="tr"><p>Spend by itself<small>Dearest first, until nothing more can be made</small></p>${togg('autobark" id="autobark', S.autoBark, 'Spend deadwood automatically')}</div>` : ''}</div>`);
+      ${autoBarkOpen(S) ? `<div class="tr"><p>Spend by itself<small>${resting(S) ? PAUSED : 'Dearest first, until nothing more can be made'}</small></p>${togg('autobark" id="autobark', S.autoBark, 'Spend deadwood automatically')}</div>` : ''}</div>`);
   T('dw', fmt(S.dead)); T('wl', hullOk(S) ? 'cut' : 'wound'); T('wk', fmt(S.wounds + 1)); T('wn', hullOk(S) ? `Pruning old bark, cut ${fmt(S.wounds + 1)}` : `Mending wound ${S.wounds + 1} of ${HULL}`); T('wy', `+${fmt(woundYield(S))} deadwood`); X('wf', S.wp / woundPulses(S.bark.hands)); T('hu', `${Math.min(HULL, S.wounds)} of ${HULL} wounds`); X('huf', S.wounds / HULL);
   list.forEach(x => {
     const e = $('knot-' + x.id), l = S.bark[x.id], mx = barkDone(S, x.id), ok = !mx && S.dead >= barkCost(S, x.id), c = 'kn' + (mx ? ' full' : ok ? ' can' : ''), f = (x.last ? (mx ? 1 : Math.min(1, S.dead / barkCost(S, x.id))) : l / x.max).toFixed(2), say = `${x.name}, ${lev(x, l)}, ${mx ? 'complete' : ok ? 'affordable' : 'too expensive'}`;
@@ -315,7 +350,9 @@ const FAQ = [
   ['Can Roots place themselves?', () => `Yes, with the Shattered Bark open. The switch is under Roots: every new point goes to the root with the lowest level. When a new root shows up, all points are shared out again, so taking them back yourself gains nothing.${fireLit(S) ? ' The Ember root gets none now that the Hearth Tree is lit.' : ''}`, () => S.sec >= 2],
   ['Can deadwood spend itself?', 'Yes, with the Heartwood open. The switch is under Bark: it makes the dearest thing there is deadwood for, and looks again after each.', () => S.sec >= 3],
   ['Can grafted memory spend itself?', 'Yes. The switch is under Grafts: at each return it spends your echoes, dearest first.', () => autoMemOpen(S) && S.returns > 0],
-  ['Does Selene grow while I am away?', 'Yes, exactly as she would with the game open, for up to seven days at a time.'],
+  ['Does Selene grow while I am away?', () => `Yes, if you want her to. When you come back after 5 minutes or more, the game asks: Selene can grow for that time at once, for up to seven days, just as she would with the game open. Or you keep it stored. The store holds ${BANK_MAX / 3600000} hours, and only what goes past that is lost. Under More you can give one answer for every time.`],
+  ['What is stored time for?', `Playing faster. While time is stored, the speeds ${PACES.map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. You can also use all of it at once, under More.`],
+  ['What does automatic buying do with stored time?', 'It has a switch of its own, under More and in the question when you come back. On, everything that buys itself goes on doing so. Off, no growth or root, nothing on the Bark and no memory is bought by itself while time away is used at once or a speed above 1\u00d7 is on, so Selene saves up. You can still buy by hand.'],
   ['What year is it?', () => `The Ship log says. Selene\u2019s voyage takes ${VOYAGE} years, and the year moves on by ${YEAR_STEP} with each step forward. It follows what is done, however long that takes.`],
   ['Are there keyboard shortcuts?', () => `Keys 1 to 6 grow each growth${retOpen(S) ? ' and R returns to Selene' : ''}.`],
 ];
@@ -336,11 +373,14 @@ function vMore(){
   const info = [1, 2, 3].map(i => { const s = i === slot ? S : fromSave(parse(get(K.slot(i)) || 'null')); return s ? `Seedling ${s.returns + 1}, ${SECTIONS[s.sec].name}` : get(K.slot(i)) ? 'Damaged save' : 'Empty'; });
   const row = (k, t, x) => `<div class="tr"><p>${t}<small>${x}</small></p>${togg('flip" data-id="' + k, SET[k] === 'on', t)}</div>`;
   const fld = (k, t, x, o) => `<div class="fld"><p>${t}<small>${x}</small></p>${seg(k, o)}</div>`;
-  build('v-more', JSON.stringify(SET) + info.join() + storeOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + barkFull(S), () => `
+  build('v-more', JSON.stringify(SET) + info.join() + storeOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + barkFull(S) + (S.bank > 0) + S.buy, () => `
     <h2>Options</h2><div class="panel">
     ${fld('story', 'Story moments', 'Pop-up: the important ones stop you for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
     ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and lets you change your mind.') : ''}
-    ${fld('away', 'Report after time away', 'What grew while the game was closed. Time away always counts, whichever you choose.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
+    ${fld('gone', 'Time away', `Ask: after 5 minutes or more. Store: it waits, up to ${BANK_MAX / 3600000} hours. Grow: Selene grows for it at once, up to seven days.`, [['ask', 'Ask'], ['keep', 'Store'], ['now', 'Grow']])}
+    <div class="tr"><p>Automatic buying<small>While time away or stored time is used. Off, Selene saves up what she makes.</small></p>${togg('buying', S.buy, 'Automatic buying')}</div>
+    ${S.bank > 0 ? '<div class="tr"><p>Stored time<small id="bankt"></small></p><button class="btn" data-act="useall">Use it all now</button></div>' : ''}
+    ${fld('away', 'Report after time away', 'What grew in that time.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
     ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. Off saves battery.')}</div>
@@ -353,6 +393,7 @@ function vMore(){
     <h2>Help</h2><div>${FAQ.filter(f => !f[2] || f[2]()).map(f => `<details><summary>${f[0]}</summary><p>${typeof f[1] === 'function' ? f[1]() : f[1]}</p></details>`).join('')}
       <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts are placeholders for now. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details></div>
     <small>Build ${BUILD}</small>`);
+  T('bankt', `${hrs(S.bank)} of ${BANK_MAX / 3600000} h`);
 }
 
 /* ----- the trunk: a cross-section with one line for each ring this life ----- */
@@ -366,7 +407,7 @@ function trunk(cv, now){
   const loop = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, d = q * wob(a); c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); };
   if (SLICE.naturalWidth) { const q = r * 1.06; c.drawImage(SLICE, -q, -q, q * 2, q * 2); c.globalAlpha = .5; loop(r * .97); c.fillStyle = '#1f1208'; c.fill(); c.globalAlpha = 1; }
   else { loop(r); c.fillStyle = '#4b3417'; c.fill(); }   // the picture is not here yet
-  const f = Math.min(1, (S.acc + (busy ? 0 : now - last)) / pulseMs(S)), beat = SET.motion === 'on' && !still.matches && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
+  const fast = busy || $('dlg').open ? 1 : S.pace, every = pulseMs(S) / fast, f = every < PULSE_MIN ? now % PULSE_MIN / PULSE_MIN : Math.min(1, (S.acc / fast + (busy ? 0 : now - last)) / every), beat = SET.motion === 'on' && !still.matches && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
   let s = 0, p = 0;
   for (let i = 0; i < n; i++) {
     const sapNext = p >= L.pr || (s < L.sr && s / Math.max(1, L.sr) <= p / Math.max(1, L.pr)), at = .12 + span * (i + 1) / total; if (sapNext) s++; else p++;
@@ -376,7 +417,7 @@ function trunk(cv, now){
   c.globalAlpha = 1;
   if (n < need) { loop(r * (.12 + span * need / total)); c.setLineDash(big ? [3, 7] : [2, 4]); c.lineWidth = 1; c.strokeStyle = '#f2e6c999'; c.stroke(); c.setLineDash([]); }
   {   // the heart swells with each pulse, less the faster they come, so it never flickers. Before the first ring it is the only sign of one
-    const k = beat >= 0 ? Math.pow(1 - beat, 2) * Math.min(1, pulseMs(S) / 1000) : 0;
+    const k = beat >= 0 ? Math.pow(1 - beat, 2) * Math.min(1, every / 1000) : 0;
     if (k > 0) { c.globalAlpha = .35 * k; loop(r * (.07 + .13 * k)); c.fillStyle = '#ffc56a'; c.fill(); c.globalAlpha = 1; }
     loop(r * (.055 + .03 * k)); c.fillStyle = '#f0a03c'; c.fill();
   }
@@ -401,7 +442,7 @@ function draw(){
   T('sapn', fmt(S.life.sap)); T('rate', `+${fmt(pulseN(S) * makes(S, 0))} a pulse`); T('beat', `${pulseMs(S) === PULSE_MIN ? 'shortest pulse,' : 'a pulse every'} ${(pulseMs(S) / 1000).toFixed(2)} s${S.fire ? `, \u00d7${pulseN(S)}` : ''}`);
   T('rn', retOpen(S) ? `${rings(S)} of ${needRings(S)} rings` : `${rings(S)} ring${rings(S) === 1 ? '' : 's'}`);
   const g = goal(); T('goalname', g ? g.t : 'The Hearth Tree is lit. More of Selene comes in a later build.'); T('goalpct', g ? g.pct : ''); X('goalbar', g ? g.f : 1);
-  if (wide.matches) vGrow(); V[tab](); dots();
+  if (wide.matches) vGrow(); V[tab](); dots(); drawAw();
 }
 let frameT = 0;
 /* ----- the moving pictures (js/ship.js): the ship in the header, and a slow drift through the rooms ----- */
@@ -458,9 +499,12 @@ const ACT = {
   visit(id){ const pick = {roots:() => { selG = 'coal'; }, bark:() => { selB = 'kiln'; }, mind:() => { selW = 'hearth'; }, grafts:() => { selM = 'warm'; }}[id]; if (pick) pick(); go(id); },   // a coal opens the page that feeds it, with its upgrade chosen
   knot(id){ if (BB[id]) { selB = id; show('bark'); } },
   desk:id => { const m = S.move; choose(S, id); if (m && !S.move) toast('Studies rest until you choose one'); }, move:() => { S.move = !S.move; if (S.move) studyFlow(S); },
-  autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) shareRoots(S); else if (!autoGraftOpen(S)) toast(LATER); },
+  autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) { if (!resting(S)) shareRoots(S); } else if (!autoGraftOpen(S)) toast(LATER); },
+  pace:id => { setPace(S, +id); awOpen = false; }, speeds:() => { awOpen = true; drawAw(); $('aw').querySelector('[aria-pressed=true]').focus({preventScroll:true}); },
+  buying:() => { S.buy = !S.buy; document.querySelectorAll('[data-act=buying]').forEach(b => b.setAttribute('aria-pressed', S.buy)); },
+  useall:() => S.bank && say({h:'Use all stored time now?', x:`<p>Selene grows for ${hrs(S.bank)} at once, and the store is empty afterwards.${S.buy ? '' : ' Nothing buys itself meanwhile, because automatic buying is off.'}</p>`, b:[['Use it now', () => { useBank(S); catchUp(true, 'Stored time used'); }], ['Keep it stored']]}),
   post:id => sendTo(S, id), evenly:() => shareOut(S),
-  automem:() => { S.autoMem = !S.autoMem; if (S.autoMem) ACT.spend(); else if (!autoMemOpen(S)) toast(LATER); }, autobark:() => { S.autoBark = !S.autoBark; autoSpend(S); },
+  automem:() => { S.autoMem = !S.autoMem; if (S.autoMem) { if (!resting(S)) ACT.spend(); } else if (!autoMemOpen(S)) toast(LATER); }, autobark:() => { S.autoBark = !S.autoBark; if (!resting(S)) autoSpend(S); },
   ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();
     say({h:'Return to Selene?', x:`<p>This seedling closed ${rings(S)} rings. Its life ends here, and with ${crewAll(S)} K-7s tended, <b>${fmt(echoGain(S))} echoes</b> stay in the wood.</p><p class="dim">Sap, growths, roots and rings start over. Grafted memory, deadwood, studies, tended K-7s${S.sec >= 5 ? ', the fire' : ''} and open sections stay.${S.life.pts >= 1 ? ` ${fmt(S.life.pts)} study points still waiting are lost.` : ''}</p>`, b:[['Return', returnNow], ['Keep growing']]}); },
   set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
@@ -477,16 +521,17 @@ const ACT = {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.dlg != null) return closeDlg(+b.dataset.dlg);
-  if (busy || halted) return;
+  if (halted || (busy && b.dataset.act !== 'buying')) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.act) { ACT[b.dataset.act](b.dataset.id, b.dataset.v); beats(); draw(); }
 });
-$('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; const d = dlgAct; closeDlg(d && d.b && d.b.findIndex(b => !b[1]) >= 0 ? d.b.findIndex(b => !b[1]) : null); });
+$('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; const d = dlgAct, i = d && d.b ? d.b.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= BANK_MAX - S.bank) closeDlg(0); } else closeDlg(i >= 0 ? i : null); });   // Escape keeps time away stored, and does nothing when some of it would be lost
+$('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open && !halted) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
 document.addEventListener('keydown', e => {
   if (busy || halted || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key >= '1' && e.key <= '6') { ACT.grow(+e.key - 1); beats(); draw(); } else if (e.key === 'r' || e.key === 'R') ACT.ret();
 });
-addEventListener('visibilitychange', () => { if (document.hidden) save(); else tick(); });
+addEventListener('visibilitychange', () => { tick(); if (document.hidden) save(); });   // a hidden page rests: when it shows again, that was time away
 addEventListener('pagehide', save);
 addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) { halted = true; dlgQ.length = 0; if ($('dlg').open) $('dlg').close(); say({h:'Open somewhere else', x:'<p>This slot is being played in another tab, so this one has stopped to keep your save safe.</p>', b:[['Play here instead', () => location.reload()]]}); } });
 wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab : tab));
@@ -494,6 +539,6 @@ wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab :
 applySet(); open(slot); go('grow');
 if (SET.upd === 'on') checkUpdate(false);
 if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});   // offline play on the web
-setInterval(tick, 100); setInterval(() => { if (!busy) save(); }, 15000); requestAnimationFrame(frame);
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; }, tick, save, draw, go, SET, catchUp, shift(ms){ last -= ms; }, set halted(v){ halted = v; }};   // for the browser checks
+setInterval(() => { if (!document.hidden) tick(); }, 100); setInterval(() => { if (!busy) save(); }, 15000); requestAnimationFrame(frame);
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; }, tick, save, draw, go, SET, get busy(){ return busy; }, shift(ms){ last -= ms; }, set halted(v){ halted = v; }};   // for the browser checks
 }
