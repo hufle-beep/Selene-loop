@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.28.0 (2026-12-23): K-7s that can be moved, and the log from oldest to newest
+Owner's asks: "a respec/redistribution option for the K-7's in the Garden" and the log entries "from oldest to newest order". Picks: "A: Any time, echoes wait" and "1: Turned, with a Newest button".
+- **Gardens, Move all:** lays every K-7 out anew by the choice that stands: a post first, evenly, or like the last return. As often as you like; the limit of 5 above the emptiest post stays. The line beside the button says where they would go.
+- **The listening roots:** K-7s moved there bring echoes only from the return after next. New ones count at once, as before.
+- **The Ship log** runs from oldest to newest, and Newest jumps to the last entry.
+- **Measured, always open, kindling / orbit:** evenly 10.27 / 36.3 h, unchanged; moving to what is needed 9.28 / 34.8 (without moving, the best single post 9.44 / 35.7). Moving everyone to the listening roots before each return as well: the same 9.28 / 34.8; without the wait for echoes it would be 8.86 / 33.6. No pinned bot time changed.
+- **Save:** one new entry, `late`; still version 2. All 24 older test saves load as before and stand exactly the same after another hour.
+
 ## 0.27.0 (2026-12-23): the Eddy
 Owner's asks: wintering with its own tab that "resets everything" but "provides bonuses so getting there gets faster each time", 26 h to planetfall, told as "a temporal anomaly" with a shielded memory core, crossed at Tessaly. Pick: "1. New bonuses and three gifts".
 - **The Eddy, a new page from the Long Dark on,** takes the place of wintering. It throws Selene back to year 240: every section and page is earned again, with the hull, K-7s, echoes, memory, studies, the fire and the Watch. The Ship log, stored time and every switch for automation stay.

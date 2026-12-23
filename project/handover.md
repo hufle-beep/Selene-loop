@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.27.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.28.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -29,24 +29,23 @@
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
 ## The texts (0.14.0)
-- The owner approved a full rewrite (2026-12-23); the texts are no longer placeholders. The read-through copy is the Claude Doc "Selene Loop 0.14.0: new texts to read".
+- The owner approved a full rewrite (2026-12-23). Read-through copy: the Claude Doc "Selene Loop 0.14.0: new texts to read".
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
-- The texts of Act II (0.23.0) and the end of the kindling's were written by the model Fable, as the owner asked (2026-12-23). Let Fable write new story texts.
+- The model Fable writes new story texts (owner, 2026-12-23).
 - WARDEN's log is an entry of year 120, the shower. The present year: next section.
 - Button words: Grow (growths), Place (Roots), Make (Bark), Graft (memory). `rules.test.js` holds the wording checks.
 
 ## The voyage's year (0.15.0)
 - `year(S)` = 240 + 5 x `yearSteps(S)`, never past `VOYAGE` (480). Steps: `S.sec`, the hull (`hullOk`, from the Bark on), returns (`retOpen`), `S.fire`, the kindling. Act I has 18, so the lit tree is year 325 and the kindling 330. It hangs on progress alone, like the pulse: nothing reads it (owner's picks, 2026-12-23).
 - **A new section must add its steps.** Act II's five sections add `LEG` = 6 steps each, so they stand at 360, 390, 420, 450 and Tessaly at 480: the voyage's years are used up. If steps are added before the lit tree, earlier years shift for everyone; say so in the options.
-- `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. After the Eddy: see there. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
+- The log runs from oldest to newest, with a Newest button (0.28.0). `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. After the Eddy: see there. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
 - Shown on the Log page only (`#yr`, and `small` in each entry's heading).
 
 ## Clean final numbers (0.17.0)
 - **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end`; `rules.test.js` (`ENDS`) lists them all and checks the rule, the text and the effect.
 - `lvl(id, l)` gives what level l is worth, for every upgrade, kept once worked out. `end` is the last level, `from` the start (1 unless named), equal ratios between them, equal steps with `add` (Heartbeat, Echo). `per` is for those without a last level to show (New bark x2, Nurse logs x1.1) and for Sap flow (x10 a level, clean by itself). Ids must be unique across all four lists.
 - K-7 posts, Nurse logs and the K-7s' warmth have no final state and stay as they were.
-- Nearly all of the extra speed came from the four pulse upgrades, so `quick` of sections and growths went down and `FIRE_P` up. Measured with every end clean and nothing held back: the Crown 4.29 h, the lit tree 5.98 h, always open. Higher sap doors in place of that made waits of 3 h and more.
 - With all sections, growths and pulse upgrades full, a pulse takes 0.1 s only with all four pulse upgrades; without any one of them it takes 0.12 s.
 - `fx` shows what upgrades give, without empty decimals; `fmt` shows everything else.
 - Scripts: the project's shared folder, `clean-numbers/`.
@@ -119,7 +118,6 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 | The kindling | 10.27 h | 21.5 h | 25.9 h |
 
 - Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
-- Pinned in `pacing.test.js`: single runs that start at 8:00.
 - `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 7.66 h.
 - **The bonuses fill over hours** (0.26.0, owner's pick): `mid` on an upgrade is its old last level and what that gives; the levels after it climb on to `end`, so nothing bought lost worth. Measure a new price with a player who returns whenever the button lights, too. Scripts and rejected variants: the shared folder, `return-pacing/options-2.md`.
 - Scripts: the project's shared folder, `returns-last/`; the measurements behind older builds are in `changelog.md` and git history.
@@ -152,8 +150,9 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
-- `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest (or like the last return; both within `AHEAD`, see Act II). `S.crew` holds how many work at each of `POSTS`; nothing takes one away, a return neither.
-- A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place). To the lit tree sharing is fastest (0.10.0).
+- `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest (or like the last return; both within `AHEAD`, see Act II). `S.crew` holds how many work at each of `POSTS`; no return takes one away.
+- **Move all** (0.28.0, owner's pick "Any time, echoes wait"): `moveCrew` lays every K-7 out anew by the choice that stands (`crewPlan`: post, evenly or like the last return, within `AHEAD`), as often as the player likes. Whoever is new at the listening roots after a move is counted in `S.late` and brings no echoes until a return has set it to 0 (`crewHeard`); without that, moving everyone there and back around each return reached the kindling in 8.86 h in place of 9.28. With it, that gains nothing. Scripts: the shared folder, `k7-redistribute/`.
+- A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place).
 
 ## The Ember Crown
 - `S.fire` holds the steps (0 to `FIRE_MAX`), `S.burn` the heat towards the next, `fireReq` its price, `fireGain` the heat each time a pulse counts: the product of `coal`, `kiln`, `hearth`, `warm` and `fireK7` (every tended K-7, waiting ones too). A return keeps the fire.
@@ -174,9 +173,9 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Owner's pick "A: five sections with wintering" (2026-12-23). Still to come, each with its own options: the star charts and the long brake (Turnover and Tessaly), pictures for Tessaly and the Eddy.
 - Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade for the fire (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 twice 9 (`k7Twice`, `TWICE`; no post on purpose), Fire-keeping 10. This takes the place of "one upgrade for every menu" in Act II.
 - `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
-- Hours in 0.27.0, always open, through the Eddy whenever the hint shows: kindling 10.27, Long Dark 11.0, thrown back at 12.4 / 18.2 / 22.9 / 26.7, Tessaly 30.2, orbit 36.3, which is 26.1 h after the kindling (14.7 h in 0.26.0). The owner asked for 26. Looks of 10 and of 3 minutes: orbit 53.4 / 60.7 (45.5 / 54.6 in 0.26.0), averages of 7 start times. Always open, the Long Current opens with the kindling. The other hours in this section are from 0.24.0.
+- Hours in 0.27.0, always open, through the Eddy whenever the hint shows: kindling 10.27, Long Dark 11.0, thrown back at 12.4 / 18.2 / 22.9 / 26.7, Tessaly 30.2, orbit 36.3, which is 26.1 h after the kindling (14.7 h in 0.26.0). The owner asked for 26. Looks of 10 and of 3 minutes: orbit 53.4 / 60.7 (45.5 / 54.6 in 0.26.0), averages of 7 start times. Always open, the Long Current opens with the kindling.
 - **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are.  A save further ahead keeps it.
-- **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: K-7s never leave a post, so shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Because of the limit any split ends near even.
+- **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Because of the limit any split ends near even.
 
 ## The Eddy (0.27.0; wintering until then)
 - Owner's pick "1. New bonuses and three gifts" (2026-12-23). **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is the time it can touch her, `crossed` from Tessaly (`TESSALY` 10) on.

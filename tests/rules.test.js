@@ -393,6 +393,22 @@ test('sharing like the last return: new K-7s keep the shares of that moment, wit
   { const T = D(S => { R.BARK.forEach(b => { if (!b.last && b.sec !== 5) S.bark[b.id] = b.max; }); }); assert.ok(T.sec < 5 && !R.barkFull(T), 'the Bark is not full while the Kiln is still to come'); }
   const W = D(S => { S.asLast = true; S.crewWas.beds = 3; S.free = 2; }); R.crewFlow(W); assert.equal(W.free, 2, 'without sharing or a post they still wait');
 });
+test('K-7s laid out anew follow the choice that stands, any number of times, and none is lost', () => {
+  const at = S => R.POSTS.map(x => S.crew[x.id]).join(' '), S = D(S => { S.crew.sapline = 40; S.crew.desk = 3; }); assert.deepEqual([R.crewPlan(S), R.moveCrew(S), at(S)], [null, false, '40 0 0 0 3'], 'without a choice nobody moves');
+  S.share = true; assert.ok(R.crewMoves(S, R.crewPlan(S))); assert.equal(at(S), '40 0 0 0 3', 'a plan moves nobody'); assert.ok(R.moveCrew(S)); assert.equal(at(S), '9 9 9 8 8'); assert.ok(!R.crewMoves(S, R.crewPlan(S)) && !R.moveCrew(S), 'they stand so already');
+  R.sendTo(S, 'breach'); assert.equal(at(S), '9 9 9 8 8', 'choosing a post moves nobody'); assert.ok(R.moveCrew(S)); assert.equal(at(S), '8 8 8 12 7'); assert.equal(R.crewAll(S), 43);
+  R.shareOut(S); S.asLast = true; Object.assign(S.crewWas, {sapline:3, beds:1, hush:1, breach:1, desk:1}); assert.ok(R.moveCrew(S)); assert.equal(at(S), '12 8 8 8 7'); assert.equal(R.crewAll(S), 43);
+  const F = D(S => { S.crew.sapline = 9; S.post = 'desk'; }); assert.ok(R.moveCrew(F)); assert.equal(at(F), '1 1 0 1 6', 'the listening roots stay closed until the tenth'); const E = D(S => { S.sec = 3; S.share = true; }); assert.ok(R.crewPlan(E) === null && !R.moveCrew(E)); assert.ok(!R.moveCrew(D(S => S.share = true)), 'nobody there yet');
+  const W = D(S => { S.post = 'hush'; S.free = 2; S.crew.beds = 3; }); assert.equal(R.crewPlan(W), null, 'a chosen post that is still closed takes nobody'); assert.ok(!R.moveCrew(W)); assert.deepEqual([W.free, W.crew.beds], [2, 3]);
+});
+test('K-7s moved to the listening roots bring echoes only from the return after next, so moving them there and back around a return gains nothing', () => {
+  const mk = f => D(S => { for (const x of R.POSTS) S.crew[x.id] = 10; S.life.sr = 90; S.share = true; f && f(S); }), S = mk(), e = R.echoGain(S), v = R.crewV(S, 'hush');
+  R.sendTo(S, 'hush'); assert.ok(R.moveCrew(S)); assert.deepEqual([S.crew.hush, S.late, R.crewHeard(S), R.crewV(S, 'hush'), R.echoGain(S)], [14, 4, 10, v, e]);
+  const T = R.fromSave(JSON.parse(R.toSave(S))); assert.equal(T.late, 4); assert.equal(R.doReturn(S), e); assert.equal(S.late, 0); S.life.sr = 90; assert.ok(R.echoGain(S) > 2 * e, 'one whole life later they count');
+  S.free = 1; S.late = 2; const h = R.crewHeard(S); R.crewFlow(S); S.free = 0; assert.ok(R.crewHeard(S) >= h, 'a new K-7 counts at once');
+  const B = mk(); R.sendTo(B, 'desk'); R.moveCrew(B); const less = R.crewHeard(B); assert.ok(less < 10 && B.late === 0 && R.echoGain(B) < e); R.shareOut(B); R.moveCrew(B); assert.deepEqual([B.crew.hush, B.late, R.crewHeard(B)], [10, 10 - less, less], 'who has left begins again');
+  const C = mk(); R.sendTo(C, 'hush'); R.moveCrew(C); R.sendTo(C, 'desk'); R.moveCrew(C); assert.ok(C.late === 0 && R.crewHeard(C) === C.crew.hush, 'moved away again, nobody waits');
+});
 // The Eddy (0.27.0): it throws her back to the start, and the memory core is shielded. The code still calls it winter
 const winters = f => kindled(S => { S.sec = 7; S.blaze = 9; f && f(S); });
 test('the Eddy opens with the Long Dark, sets one core memory for each kindled step past the highest before, and is crossed at Tessaly', () => {
@@ -408,7 +424,7 @@ test('each core memory: all sap x10, the fire x1.5, pulses x1.2, study points x1
   const Z = winters(S => { S.buds = S.blaze = R.BLAZE_MAX; S.life.n[0] = 0; }); R.pulse(Z); assert.ok(R.sapMult(Z) === 1e300 && Z.life.sap === Z.life.sap && isFinite(Z.life.sap) && isFinite(R.studyGain(Z)) && R.pulseMs(Z) === 100, 'steps and core memories together never pass what a number holds');
 });
 test('the Eddy starts everything over but for the memory core: a new game with core memories, the log, the counts and the choices', () => {
-  const mk = n => winters(S => { for (const [l, k] of [[R.MEMORY, 'mem'], [R.BARK, 'bark'], [R.STUDIES, 'study']]) for (const x of l) S[k][x.id] = 1; S.put.flow = 50; S.echoes = 5e9; S.echoesAll = 6e9; S.sapAll = 1e112; S.dead = 7e9; S.deadAll = 8e9; S.burn = 1234; S.wounds = 900; S.wp = 5; S.sp = 3; S.returns = 12; S.rise = 9; S.best = 1e111; S.tp = 77; S.free = 2; S.crew.desk = 14; S.crewWas.beds = 3; S.winters = n; S.sec = 9; S.at = 5e9; S.ms = 4e8; S.done = true;
+  const mk = n => winters(S => { for (const [l, k] of [[R.MEMORY, 'mem'], [R.BARK, 'bark'], [R.STUDIES, 'study']]) for (const x of l) S[k][x.id] = 1; S.put.flow = 50; S.echoes = 5e9; S.echoesAll = 6e9; S.sapAll = 1e112; S.dead = 7e9; S.deadAll = 8e9; S.burn = 1234; S.wounds = 900; S.wp = 5; S.sp = 3; S.returns = 12; S.rise = 9; S.best = 1e111; S.tp = 77; S.free = 2; S.crew.desk = 14; S.crew.hush = S.late = 2; S.crewWas.beds = 3; S.winters = n; S.sec = 9; S.at = 5e9; S.ms = 4e8; S.done = true;
     S.autoMem = S.autoBark = S.autoGraft = S.share = S.asLast = S.follow = S.move = true; S.desk = 'form'; S.bank = 1e6; S.pace = 2; S.buy = false; S.due = 7; S.run = 9; S.plan = ['deep']; S.log = ['wake', 'dark']; S.told = {wake:1, dark:1}; Object.assign(S.fight, {g:2, st:3, husk:9, lv:4, s:400000}); S.fight.up.hook = 5; S.life.sr = 30; S.life.sap = S.life.made = 1e50; S.life.pts = 8; S.life.n = [5, 5, 5, 5, 5, 5]; S.life.b = [5, 5, 5, 5, 5, 5]; S.life.graft.beat = 1; S.life.order = ['beat']; S.hist = [{n:12, e:1, r:1, ms:1, sap:1}]; S.acc = 40; });
   for (const n of [0, 1, 2, 7]) {
     const S = mk(n), was = all(S), steps = R.yearSteps(S); assert.equal(R.doWinter(S), 9); const now = all(S), want = all(R.newGame(0));
