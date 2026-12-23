@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.20.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.21.0. Next steps: `roadmap.md`. The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -143,7 +143,9 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `growthsOpen` (at each placing, and on loading): once 11, 26 or 40 points are placed in one life, Boughs, Burls or Crowns open for good (`mem.tier1` to `tier3`, as in older saves). Taking points back closes nothing.
 - `graftAuto` is what the switch may place: every open root, without the Ember root once the tree is lit.
-- The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. Without that, taking them back by hand at each opening was 0.3 h faster (cold review). The old order of the last seedling (`plan`) is gone; a save no longer carries it.
+- The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. Without that, taking them back by hand at each opening was 0.3 h faster (cold review). 
+- **Like last life** (0.21.0, owner's pick "Same order as last life"): `S.follow` chooses it, `S.plan` is the order of the life before, kept at every return (`doReturn`), also while sharing evenly. `planNext` gives the first point of the plan this life does not have yet and skips full roots and the Ember root on the lit tree; without one, `graftNext` shares evenly. A life that ends without roots leaves the plan as it was. Choosing it (`followRoots`), or switching Roots on while they follow, lays the roots out anew (`layRoots`); when the tree is lit in the middle of a life, `followPlan` does so too, for the Ember root's points. A root new since the last life gets points only once the plan is through. The choice shows after the first return. Builds before 0.8.0 used `plan` for the same list, so their saves bring it along.
+- Measured, average hours to the lit tree, first life placed by hand (sap and growths first), afterwards sharing / same order / same proportions: always open 11.31 / 11.81 / 12.49, 10-minute looks 25.97 / 26.62 / 27.75, 3-minute looks 27.03 / 28.10 / 29.23. Sharing evenly from the start: 9.14 / 18.51 / 22.81. Scripts: the project's shared folder, `roots-follow/`.
 
 ## Returns (the Grafts page)
 - `retOpen`: `RET_AT` = 10 tended K-7s. They are never lost, so it never closes again. `needRings` starts at 60 and rises by 0.3 a return. `echoGain` multiplies by 10 for each tended K-7, waiting ones included.

@@ -423,3 +423,31 @@ test('a return buys nothing by itself while stored time runs with automatic buyi
   const S = play('open', {goal:5}).state; S.life.sr = 200; S.autoMem = S.autoBark = true; S.dead = 1e9; S.bank = HOUR; S.buy = false; for (const k in S.bark) S.bark[k] = 0; const buys = (pace, buy) => { const x = twin(S), was = JSON.stringify([x.mem, x.bark]); x.pace = pace; x.buy = buy; assert.ok(R.doReturn(x)); return JSON.stringify([x.mem, x.bark]) !== was; };
   assert.deepEqual([buys(5, false), buys(5, true), buys(1, false)], [false, true, true]);
 });
+// Roots that follow the last life, 0.21.0
+const lived = (o = {}) => { const S = play('open', {goal:5}).state; S.autoGraft = false; R.clearGrafts(S); S.life.sr = 60; S.life.pr = 5; for (const id of ['deep', 'deep', 'coal', 'beat', 'deep', 'tend', 'sapwood']) assert.ok(R.graft(S, id)); assert.ok(R.doReturn(S)); S.autoGraft = true; return Object.assign(S, o); };
+const place = (S, n) => { S.life.sr = n; S.life.pr = 0; R.shareRoots(S); return S.life.order.join(' '); }, FIRST = 'deep deep coal beat deep tend sapwood';
+test('following: the points go down one by one in the order of the last life', () => {
+  const S = lived({follow:true}); assert.deepEqual(S.plan.join(' '), FIRST); assert.equal(R.graftAll(S), 0); for (let n = 1; n <= 7; n++) assert.equal(place(S, n), FIRST.split(' ').slice(0, n).join(' '));
+  assert.equal(place(S, 9), FIRST + ' echo mend'); assert.equal(place(S, 10), FIRST + ' echo mend listen');   // what that life had no place for: the lowest level
+  S.life.pr = 5; S.life.sr = 60; R.shareRoots(S); const all = S.life.order.slice(); assert.ok(R.doReturn(S)); assert.deepEqual(S.plan, all); assert.equal(place(S, 9), FIRST + ' echo mend');   // the next life goes on from there
+});
+test('following skips what is full, what does nothing any more and what this life already has', () => {
+  const S = lived({follow:true}); S.fire = 10; assert.equal(place(S, 6), 'deep deep beat deep tend sapwood'); assert.ok(!place(S, 40).includes('coal'));
+  const T = lived({follow:true}); T.plan = Array(12).fill('beat').concat('deep'); assert.equal(place(T, 11), Array(10).fill('beat').join(' ') + ' deep');
+  const U = lived({follow:true, autoGraft:false}); U.life.sr = 2; R.graft(U, 'tend'); R.graft(U, 'listen'); U.autoGraft = true; assert.equal(place(U, 4), 'tend listen deep deep'); assert.equal(place(U, 8), 'tend listen deep deep coal beat deep sapwood');
+});
+test('sharing evenly stays as it was, also with a last life to follow, and following without one shares evenly', () => {
+  const S = lived(), T = lived({follow:true, plan:[]}), U = lived({plan:[]}), a = place(S, 30); assert.equal(a, place(U, 30)); assert.equal(place(T, 30), a); assert.notEqual(place(lived({follow:true}), 30), a);
+});
+test('choosing it lays the roots out anew; with the switch off nothing moves, and while automatic buying rests no new point is placed', () => {
+  const S = lived(), even = place(S, 7); R.followRoots(S, true); assert.equal(S.life.order.join(' '), FIRST); R.followRoots(S, false); assert.ok(!S.follow); assert.deepEqual([...S.life.order].sort(), even.split(' ').sort());
+  const T = lived(); const was = place(T, 7); T.autoGraft = false; R.followRoots(T, true); assert.ok(T.follow && T.life.order.join(' ') === was); T.autoGraft = true; R.followRoots(T, false); T.pace = 5; T.buy = false; T.life.sr = 9; const now = R.graftAll(T); R.followRoots(T, true); assert.equal(T.life.order.join(' '), FIRST.split(' ').slice(0, now).join(' ')); assert.equal(now, 7); R.followRoots(T, false); assert.equal(R.graftAll(T), 7);
+  const U = lived({plan:[]}), old = place(U, 7); R.followRoots(U, true); assert.equal(U.life.order.join(' '), old);
+});
+test('on every pulse the switch follows too, and growths still open from the points placed', () => { const S = lived({follow:true}); S.mem.tier1 = 0; S.life.sr = 20; R.pulse(S); assert.equal(S.life.order.slice(0, 7).join(' '), FIRST); assert.ok(R.graftAll(S) >= 20 && S.mem.tier1 === 1); });
+test('following: when the tree is lit in the middle of a life, the Ember root\u2019s points go where they still do something', () => { const S = lived({follow:true}); assert.ok(place(S, 7).includes('coal')); S.fire = 10; R.pulse(S); assert.ok(S.life.graft.coal === 0 && S.life.order.join(' ').startsWith('deep deep beat deep tend sapwood')); });
+test('a life that ends without roots leaves the setup before it', () => { const S = lived({follow:true}); S.life.sr = 90; S.autoGraft = false; assert.ok(R.doReturn(S)); assert.equal(S.plan.join(' '), FIRST); });
+test('switched on while they follow, Roots are laid out as in the last life; sharing evenly leaves what lies there', () => {
+  const S = lived({autoGraft:false}); S.life.sr = 7; S.life.pr = 0; for (let i = 0; i < 7; i++) R.graft(S, 'mend'); const T = R.fromSave(JSON.parse(R.toSave(S))); S.follow = true; S.autoGraft = true; R.layRoots(S); assert.equal(S.life.order.join(' '), FIRST); R.layRoots(T); assert.equal(T.life.graft.mend, 7); T.autoGraft = true; R.layRoots(T); assert.equal(T.life.graft.mend, 1);
+});
+test('with every root full, following neither loops nor places more', () => { const S = lived({follow:true}); S.life.sr = 300; R.shareRoots(S); const n = R.graftAll(S); assert.equal(n, R.GRAFTS.reduce((a, x) => a + x.max, 0)); R.shareRoots(S); assert.equal(R.graftAll(S), n); });
