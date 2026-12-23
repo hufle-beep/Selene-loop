@@ -119,7 +119,8 @@ function ship(to, s, t){   // t: seconds. false until there is something to show
   dress(s); if (todo.length && !todo[0][1]) return false;
   const q = size(to, Math.min(2, devicePixelRatio || 1)); if (!q) return false; const [w, h] = q;
   const a = -.6 + t * .16, i = .30 + .05 * Math.sin(t * .23), l = .05 * Math.sin(t * .31), A = Math.cos(a), D = Math.sin(a), E = Math.cos(i), F = Math.sin(i), G = Math.cos(l), H = Math.sin(l);
-  const R = [A, F * D, -E * D, D * H, E * G - F * A * H, F * G + E * A * H, D * G, -E * H - F * A * G, E * A * G - F * H], z = Math.min(1, w / h / 1.86) * 2.8, V = [z, z * w / h];
+  const R = [A, F * D, -E * D, D * H, E * G - F * A * H, F * G + E * A * H, D * G, -E * H - F * A * G, E * A * G - F * H], z = Math.min(1, 1.85 / (w / h)) * 2.8, V = [z, z * w / h];   // in a low, wide picture the height decides
+  gl.viewport(0, cv.height - h + Math.round(.0231 * z * w / 2), w, h);   // seen from above, the bubble reaches further down than up: this centres it, so it fits whole at every turn
   gl.clearColor(0, 0, 0, 0); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, cv.height - h, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
   const air = (face, on) => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); gl.cullFace(face); gl.depthMask(false); use('air', {R, V, S:[1.95, .88, 1.22], T:t, warm:on}); only(B.ball, 3); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, B.bi); gl.drawElements(gl.TRIANGLES, B.bn, gl.UNSIGNED_SHORT, 0); gl.disable(gl.CULL_FACE); gl.depthMask(true); gl.disable(gl.BLEND); };
   gl.bindTexture(gl.TEXTURE_2D, B.skin); const o = SHIP_MESH.tree; use('hull', {R, V, T:t, sap:s.sap, fire:s.fire / 10, hub:[o[0], o[1] + .3, o[2]]}); hullMesh();
@@ -127,7 +128,7 @@ function ship(to, s, t){   // t: seconds. false until there is something to show
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
   for (const [b, n, m, d] of [[B.lights, s.lights ? SHIP_MESH.lights.length : 0, 0, .017], [B.tips, Math.min(s.fire, SHIP_MESH.tips.length), 1, .042]]) if (n) { use('dots', {R, V, T:t, z:d * w, flame:m, col:[.45, .95, 1]}); only(b, 3); gl.drawArrays(gl.POINTS, 0, n); }
   gl.depthMask(true); gl.disable(gl.BLEND); air(gl.BACK, 1);
-  const x = to.getContext('2d'); if (!sky || sky.width !== w || sky.height !== h) stars(w, h); const m = t * w * .004 % w; x.clearRect(0, 0, w, h); x.drawImage(sky, -m, 0); x.drawImage(sky, w - m, 0); x.drawImage(cv, 0, 0, w, h, 0, 0, w, h); return true;
+  const x = to.getContext('2d'); if (!sky || sky.width !== w || sky.height < h) stars(w, h); const m = t * w * .004 % w; x.clearRect(0, 0, w, h); x.drawImage(sky, -m, 0); x.drawImage(sky, w - m, 0); x.drawImage(cv, 0, 0, w, h, 0, 0, w, h); return true;
 }
 function room(to, name, at, t){   // at: which part of the picture shows, as in CSS background-position (0 to 1)
   if (!start()) return false; const p = texture(name); if (!p) return false; const q = size(to, Math.min(2, devicePixelRatio || 1)); if (!q) return false; const [w, h] = q, k = Math.max(w / p.w, h / p.h), cw = w / k / p.w, ch = h / k / p.h;
