@@ -24,6 +24,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.15.0:** nothing is lost. Older builds show no year.
 
+**Going back past 0.16.0:** nothing is lost, only the look changes.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -40,11 +42,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-living-trunk` | 0.11.0 (`c738664`), before the trunk page and the two new entries in the save |
 | `fallback/2026-12-23-before-painted-wood` | 0.12.0 (`2aae353`), before the painted look |
 | `fallback/2026-12-23-before-text-rewrite` | 0.13.0 (`30d0be7`), before the story was rewritten |
+| `fallback/2026-12-23-before-ship` | 0.15.0 (`e64110b`), before the turning ship and the drifting rooms |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
-| 0.15.0 | the voyage's year in the Ship log | full `check.sh` |
+| 0.16.0 | the turning ship, drifting rooms, no blue circle | full `check.sh` |
+| 0.15.0 (`e64110b`) | the voyage's year in the Ship log | full `check.sh` |
 | 0.14.0 (`653c479`) | the texts in one voice, mending then pruning on the Bark | full `check.sh` |
 | 0.13.0 (`30d0be7`) | painted heartwood: pictures, buttons, moving parts | full `check.sh` |
 | 0.12.0 (`2aae353`) | the Bark as a living trunk, New bark and Nurse logs | full `check.sh` |

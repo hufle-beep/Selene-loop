@@ -82,7 +82,7 @@ function catchUp(ms){
 function beats(){
   const due = tell(S); if (!due.length) return;
   if (tab !== 'log') fresh.log = true;
-  due.forEach(b => { if (b.pop && SET.story === 'pop') say({h:b.t, x:`<p>${b.x}</p>`}); });
+  due.forEach(b => { if (b.pop && SET.story === 'pop') say({h:b.t, x:`${roomPic(b.id)}<p>${b.x}</p>`}); });
   save();
 }
 function tick(){
@@ -204,7 +204,7 @@ function studyHtml(){
     ${studyList().map(x => `<div class="row plain"><div><h3>${x.name}</h3><small>${x.txt}</small><br><small class="num" id="se-${x.id}"></small></div>${togg('desk" id="desk-' + x.id + '" data-id="' + x.id, S.desk === x.id, 'Send points to ' + x.name)}
       <div class="prog wide"><p><span>${S.desk !== x.id ? 'Resting' : studyFull(S, x.id) ? 'Points wait here' : 'Studying'}</span><span class="num" id="sc-${x.id}"></span></p><div class="bar c"><i id="sb-${x.id}"></i></div></div></div>`).join('')}`;
 }
-const sectionsHtml = () => `<h2>Selene</h2>${SECTIONS.map((x, i) => i > S.sec ? '' : `<div class="row plain"><div><h3>${x.name}</h3><small>${x.sub}</small></div><small>Open</small></div>`).join('')}`;
+const sectionsHtml = () => `<div class="head pic p-ship"><h2>Selene</h2><canvas data-ship role="img"></canvas></div>${SECTIONS.map((x, i) => i > S.sec ? '' : `<div class="row plain"><div><h3>${x.name}</h3><small>${x.sub}</small></div><small>Open</small></div>`).join('')}`;
 /* The Bark as a living trunk: a bowl in the wood for each upgrade, round the wound being mended. The buttons lie on the bowls in css/art/trunk.webp, whose
    centres are KNOT in 390 x 500 units, so another picture has to keep them (tests/browser.js looks). Tap one, then make it in the panel. */
 const KNOT = {resin:[65, 64], knife:[197.5, 62.5], hands:[324.5, 63.5], sinew:[64.5, 187], ledger:[327.5, 186.5], cradle:[64.5, 315], marrow:[327.5, 313], newbark:[64, 435.5], kiln:[196, 435], log:[322.5, 434.5]};
@@ -274,12 +274,12 @@ function goal(){
   return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:`${fmt(L.made)}`};
 }
 function vLog(){
-  build('v-log', S.log.join() + S.sec + '|' + year(S), () => { const ys = logYears(S); return `${sectionsHtml()}<h2>Ship log</h2><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).reverse().map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3><p>${b.x}</p></article>`).join('')}`; });
+  build('v-log', S.log.join() + S.sec + '|' + year(S), () => { const ys = logYears(S); return `${sectionsHtml()}<h2>Ship log</h2><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).reverse().map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3>${roomPic(b.id)}<p>${b.x}</p></article>`).join('')}`; });
 }
 const FAQ = [
   ['How do I start?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, for example.'],
   ['What are the growths like?', () => grown().map(i => `<b>${GROWTHS[i].name}.</b> ${GROWTHS[i].txt}`).join('<br>')],
-  ['What is a pulse?', `The beat of the Heartwood, and the only moment anything happens. It starts at one every ${PULSE_MS / 1000} seconds. It gets faster as more of Selene opens, and with every upgrade that says so. It never beats more often than ${1000 / PULSE_MIN} times a second. The ring of light on the small trunk shows the next one coming.`],
+  ['What is a pulse?', `The beat of the Heartwood, and the only moment anything happens. It starts at one every ${PULSE_MS / 1000} seconds. It gets faster as more of Selene opens, and with every upgrade that says so. It never beats more often than ${1000 / PULSE_MIN} times a second. The amber heart of the small trunk swells with each one, and light runs outward through its rings.`],
   ['What are rings?', 'Your progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
   ['How do Roots work?', () => `Each ring gives one point to place. ${S.sec >= 2 ? 'Most levels multiply' : 'Levels of sap and growths multiply'} what came before; the Heartbeat root${retOpen(S) ? ' and the Echo root add' : ' adds'} the same amount each time. Placing enough points opens new growths, for good. You can take the points back at any time and place them again${autoGraftOpen(S) ? '; if they were placing themselves, that stops until you switch it on again' : ''}.`, () => S.sec >= 1],
   ['What does the Shattered Bark do?', `You mend one wound every ${WOUND_P} pulses at first, and each wound gives deadwood. More rings mean more deadwood. Eighty wounds close the hull. After that you prune the old bark at the same pace, and every cut gives deadwood as before.`, () => S.sec >= 2],
@@ -323,7 +323,7 @@ function vMore(){
     ${fld('away', 'Report after time away', 'What grew while the game was closed. Time away always counts, whichever you choose.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
-    ${row('motion', 'Moving trunk', 'The light in the rings, the flames and the glow of the pictures. Off saves a little battery.')}</div>
+    ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. Off saves battery.')}</div>
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || `You have build ${mine}.`)}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without your yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy your save as text before you close the page.</p>'}
@@ -341,7 +341,7 @@ function trunk(cv, now){
   if (!cv || !cv.clientWidth) return;
   const w = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1), big = w > 150;
   if (cv.width !== Math.round(w * dpr)) cv.width = cv.height = Math.round(w * dpr);
-  const c = cv.getContext('2d'), L = S.life, R = w / 2, r = R * (big ? .9 : .8), n = L.sr + L.pr; c.setTransform(dpr, 0, 0, dpr, R * dpr, R * dpr); c.clearRect(-R, -R, w, w);
+  const c = cv.getContext('2d'), L = S.life, R = w / 2, r = R * .93, n = L.sr + L.pr; c.setTransform(dpr, 0, 0, dpr, R * dpr, R * dpr); c.clearRect(-R, -R, w, w);
   const wob = a => 1 + .022 * Math.sin(a * 3 + 1) + .016 * Math.sin(a * 7 + 2) + .01 * Math.sin(a * 13);
   const loop = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, d = q * wob(a); c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); };
   if (SLICE.naturalWidth) { const q = r * 1.06; c.drawImage(SLICE, -q, -q, q * 2, q * 2); c.globalAlpha = .5; loop(r * .97); c.fillStyle = '#1f1208'; c.fill(); c.globalAlpha = 1; }
@@ -355,9 +355,12 @@ function trunk(cv, now){
   }
   c.globalAlpha = 1;
   if (n < need) { loop(r * (.12 + span * need / total)); c.setLineDash(big ? [3, 7] : [2, 4]); c.lineWidth = 1; c.strokeStyle = '#f2e6c999'; c.stroke(); c.setLineDash([]); }
-  loop(r * .055); c.fillStyle = '#f0a03c'; c.fill();
+  {   // the heart swells with each pulse, less the faster they come, so it never flickers. Before the first ring it is the only sign of one
+    const k = beat >= 0 ? Math.pow(1 - beat, 2) * Math.min(1, pulseMs(S) / 1000) : 0;
+    if (k > 0) { c.globalAlpha = .35 * k; loop(r * (.07 + .13 * k)); c.fillStyle = '#ffc56a'; c.fill(); c.globalAlpha = 1; }
+    loop(r * (.055 + .03 * k)); c.fillStyle = '#f0a03c'; c.fill();
+  }
   if (S.sec >= 2) { const k = Math.ceil(Math.max(0, HULL - S.wounds) / 5); c.fillStyle = '#1a140c'; for (let i = 0; i < k; i++) { const a = i * 2.399 + 1, z = r * (.05 + (i * .31 % .06)); c.beginPath(); c.ellipse(Math.cos(a) * r * 1.01, Math.sin(a) * r * 1.01, z * 1.3, z * .7, a, 0, 7); c.fill(); } }
-  if (!big) { c.lineWidth = 3; c.lineCap = 'round'; c.strokeStyle = '#4a3920'; c.beginPath(); c.arc(0, 0, R - 2, 0, 7); c.stroke(); if (L.n[0] > 0) { c.strokeStyle = '#63c6d4'; c.beginPath(); c.arc(0, 0, R - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (pulseMs(S) < 250 ? 1 : f)); c.stroke(); } }
 }
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -381,7 +384,36 @@ function draw(){
   if (wide.matches) vGrow(); V[tab](); dots();
 }
 let frameT = 0;
-function frame(now){ requestAnimationFrame(frame); if (document.hidden || !S || now - frameT < 33) return; frameT = now; const t = Date.now(); trunk($('disc'), t); if (tab === 'roots') trunk($('trunk'), t); }
+/* ----- the moving pictures (js/ship.js): the ship on the Log page, and a slow drift through the rooms ----- */
+const ROOM_OF = {wake:'vault', w50:'grove'}, AT = {roots:[.5, .45], mind:[.5, .45], gardens:[.5, .4], grafts:[.5, .08], vault:[.5, .6], grove:[.5, .55]};   // which story moment shows a room, and the part of each picture that shows
+const roomPic = id => ROOM_OF[id] ? `<div class="pic room p-${ROOM_OF[id]}"></div>` : '';
+function shipState(S){   // read from the game, never saved: wounds, sap from the Galleries on, WARDEN's lights, the gardens' green, the fire
+  const m = Math.min(HULL, S.wounds + (S.wounds < HULL && S.sec >= 2 ? Math.floor(3 * Math.min(1, S.wp / woundPulses(S.bark.hands))) / 3 : 0)), h = Math.floor(m) / HULL;
+  return {w:m, sap:S.sec >= 1 ? .3 + .7 * h : 0, k:Math.min(1, .6 * h + (S.sec >= 3 ? .15 : 0) + .25 * Math.min(1, S.bark.newbark / 5)), lights:S.sec >= 3 ? 1 : 0, green:S.sec >= 4 ? .4 + .6 * Math.min(1, Math.floor(crewAll(S) / 5) / 10) : 0, fire:S.fire};
+}
+const shipText = S => ['Selene from outside, in her bubble of warm air', S.sec >= 2 ? hullOk(S) ? 'all her wounds closed' : `${S.wounds} of ${HULL} wounds closed` : '', S.sec >= 5 ? fireLit(S) ? 'the Hearth Tree lit' : `the Hearth Tree at step ${S.fire} of ${FIRE_MAX}` : ''].filter(Boolean).join(', ');
+const seen = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+let roomT = 0, shipT = 0, shipKey = '';
+function pictures(now){
+  const moves = SET.motion === 'on' && !still.matches, box = $('dlg').open ? $('dlg') : document;
+  const e = box.querySelector('canvas[data-ship]');
+  if (e && SHIP.dead) e.parentNode.classList.add('flat');   // no WebGL: the heading alone
+  else if (e && seen(e)) {
+    const s = shipState(S), k = [Object.values(s).join(), e.clientWidth, e.width].join('|');   // standing still it is drawn again only when something changed
+    if (moves) shipT += Math.min(100, now - pictT) / 1000;
+    if ((moves || k !== shipKey) && SHIP.ship(e, s, shipT)) shipKey = [Object.values(s).join(), e.clientWidth, e.width].join('|');
+    const t = shipText(S); if (e.getAttribute('aria-label') !== t) e.setAttribute('aria-label', t);
+  }
+  pictT = now; if (now - roomT < 48) return; roomT = now;   // the rooms drift slowly, so 20 pictures a second are enough
+  for (const d of box.querySelectorAll('.pic')) {
+    const n = (d.className.match(/p-(\w+)/) || [])[1]; if (!SHIP.ROOMS[n]) continue; let c = d.querySelector('canvas');
+    if (!moves || SHIP.dead) { if (c) { c.remove(); d.classList.remove('live'); } continue; }
+    if (!seen(d)) continue; if (!c) { c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); d.append(c); }
+    if (SHIP.room(c, n, AT[n], now / 1000)) d.classList.add('live');
+  }
+}
+let pictT = 0;
+function frame(now){ requestAnimationFrame(frame); if (document.hidden || !S || now - frameT < 33) return; frameT = now; const t = Date.now(); trunk($('disc'), t); if (tab === 'roots') trunk($('trunk'), t); if (!busy) pictures(now); }
 function go(t){
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left

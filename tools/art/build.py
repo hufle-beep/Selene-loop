@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageOps
 import numpy as np,os
 from collections import deque
 S=sys.argv[1].rstrip('/')+'/';O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','css','art','')
-# ORIGINALS: roots mind gardens grafts ember, i_<growth>, u_plaque (button, wood), u_hex, u_pearl, u_bead, u_slice, u_flame, all .webp
+# ORIGINALS: roots mind gardens grafts ember vault grove, i_<growth>, u_plaque (button, wood), u_hex, u_pearl, u_bead, u_slice, u_flame, all .webp
 def sv(i,n,q=76): i.save(O+n+'.webp',quality=q,method=6)
 # one light for all: pull every picture's mean brightness towards the set's
 def grade(i,target):
@@ -14,6 +14,7 @@ for n in('roots','mind','gardens','grafts','ember'):
   i=Image.open(S+n+'.webp').convert('RGB');i=grade(i,48 if n!='ember' else 34)
   h=504 if n!='ember' else 540
   sc=max(780/i.width,h/i.height);i=i.resize((round(i.width*sc),round(i.height*sc)),Image.LANCZOS);x=(i.width-780)//2;y=(i.height-h)//2;sv(i.crop((x,y,x+780,y+h)),n)
+for n in('vault','grove'):sv(Image.open(S+n+'.webp').convert('RGB').resize((780,520),Image.LANCZOS),n)
 # growths: crop to the object, on the button's own dark, soft edge
 for n in('rootlet','runner','taproot','bough','burl','crown'):
   i=Image.open(S+'i_'+n+'.webp').convert('RGB');a=np.asarray(i).astype(int);mk=(a.max(2)>62)
