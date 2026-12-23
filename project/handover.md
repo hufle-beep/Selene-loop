@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.24.0. Act I is complete; Act II has its five sections and wintering. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.25.0. Act I and Act II are complete: five sections, wintering, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; only returns, and choosing what to study and where seedlings work, still need it.
 
@@ -20,7 +20,7 @@
 | `android/` | the app: a WebView around the same files |
 | `.github/workflows/` | builds the app, tags restore points |
 | `tools/`, `tests/` | bots, the full check, the single-file copy; every test (`tests/README.md`) |
-| `project/` | this file, roadmap, changelog, restore points, options |
+| `project/` | this file, roadmap, changelog, restore points, options; `measured.md`: why x2.5 for New bark, study prices, stored time, Roots that follow |
 
 ## How it works
 - The scripts are plain ones, loaded in order: rules, story, ship-mesh, ship, app.
@@ -52,7 +52,7 @@
 - Scripts: the project's shared folder, `clean-numbers/`.
 
 ## The pages
-- Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts, Ember. Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `ember`, `log`, `more`; each has a `v...` function and a `v-...` section.
+- Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts, Ember, Watch (`nav.many` from eight tabs on: 49 px each at 390, 45 at 360). Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `ember`, `log`, `more`; each has a `v...` function and a `v-...` section.
 - **Names since 0.8.0:** Roots are the points for rings, Grafts the returns with echoes and grafted memory. In the rules and in saves the points still carry their old name (`GRAFTS`, `life.graft`, `graft`, `graftPts`, `autoGraft`), because ids never change; the memory is `MEMORY` and `S.mem`.
 - `tabOpen` says when a page is there: Roots with the Galleries, Bark with the Shattered Bark, WARDEN with the Heartwood, Gardens with their section, Grafts with the tenth K-7 (or at once in a game that has returned before 0.8.0), Ember with the Ember Crown. A page that is not open can't be reached (`go`).
 - Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown, then each step of its fire. The Roots page says how many points the next growth needs, without naming it.
@@ -64,8 +64,6 @@
 - **Screen:** `gone(ms)` decides what becomes of time away by `SET.gone` (`ask`, `keep`, `now`; this device, all slots). A further absence joins an open question. "Keep it stored" also goes back to 1×. Escape does nothing while some of the time would be lost. Behind any pop-up the game runs at 1× and the store rests. `catchUp` plays `S.run` in slices; what passes meanwhile counts as time away afterwards. Under `ASK_MIN` (5 min) an absence counts as playing, with normal buying.
 - `drawAw` shows the speeds (`#aw`) over the ship; `.small` is the one button, used once the page has scrolled 40 px and where she sits beside the numbers. Without WebGL they are a row of their own. They are there only while time is stored.
 - A hidden page does not tick; it catches up when it shows again.
-- Measured before the build, average hours to the lit tree, every absence treated alike, visits of 3 / 10 / 30 / 60 min every 3 h: at once 22.8 / 18.5 / 17.3 / 12.8; stored at 10× 86.2 / 28.3 / 13.9 / 13.2; at 5× 172 / 52.4 / 18.6 / 13.8; at 2× 441 / 134 / 42.8 / 24.1. So storing suits long visits, and growing at once short ones.
-- Buying off costs much: from the `v2-gardens` fixture, an hour at 10× makes 2.6e114 sap in the life with it on and 8.8e100 with it off, when nothing is bought by hand.
 - 10× takes about 0.3 ms of every 100 ms, and 72 h at once about 40 s, on a processor slowed 4 to 6 times. **Not measured on a phone.** Scripts: the project's shared folder, `away-time/`.
 
 ## The painted menus and the light (0.19.0)
@@ -91,8 +89,7 @@
 - The amber bubble is the owner's wish: the Hearth Tree can't burn in open space, so the ship carries her air. It must enclose fins and flames (`S` in `ship`). The zoom (1.85) and the shift in `ship` keep it whole at every turn and height; both were worked out from its size, so a larger bubble needs them anew.
 - Rooms: in the Log behind their sections (`SEC_ROOM`, owner, 0.19.0) and in the story (`ROOM_OF`): the Seedling Vaults, Roots, WARDEN, the gardens, the Grafts, and the stasis groves with "The sleepers" only there. The menus, the Bark and Ember stay still, because their buttons and flames sit on fixed places.
 - Without WebGL the still pictures stay and the header is as low as its numbers (`flat`). When the phone takes the graphics away, everything is set up again, up to three times.
-- The blue circle round the small and the large trunk is gone (owner); the amber heart swells with each pulse, less the faster they come.
-- Measured without a graphics chip at 390 px: a room 2 ms; the ship 35 to 40 ms a picture at 215 px, 27 ms at 150 and 19 ms at 104. (The 13 to 18 ms given with 0.16.0 were measured without the bubble.) She is now drawn all the time the game is open. When one picture takes over 11 ms she rests three times as long before the next (`shipNext`), so about 12 a second without a graphics chip. The browser checks keep her still unless they are about motion: a dozen pages drawing her at once made fixed waits slip. **Not measured: speed and battery on a phone.**
+- Measured without a graphics chip at 390 px: a room 2 ms; the ship 35 to 40 ms a picture at 215 px, 27 ms at 150 and 19 ms at 104. She is now drawn all the time the game is open. When one picture takes over 11 ms she rests three times as long before the next (`shipNext`), so about 12 a second without a graphics chip. The browser checks keep her still unless they are about motion: a dozen pages drawing her at once made fixed waits slip. **Not measured: speed and battery on a phone.**
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
@@ -135,8 +132,6 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
 - **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). The level limits of the others stay as they are (owner). Their ring fills towards the next level.
 - `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. The kindling wakes the Kiln again, and until it and Ash glaze are full, New bark and Nurse logs show only if one was made before.
-- Measured on 0.12.0, always open / 10-minute / 3-minute looks from 8:00: first level at 10.6 / 14.0 / 18.5 h; after 72 h 10+9 / 10+10 / 10+9 levels, 25 / 6 / 25% of the deadwood unused (was 100%), 78 / 78 / 77 K-7s (was 72 / 72 / 71), 9 h at most between two levels. Nothing before the lit tree changes.
-- **Why x2.5** (owner's pick after the cold review): at x1.5, K-7s at the breaches brought deadwood, that bought Nurse logs, and those brought more K-7s. Best life 72 h in, new K-7s sent to one post from the lit tree on, shared / sap lines / breaches: 0.11.0 4e109 / 2e118 / 5e101, at x1.5 2e120 / 8e123 / 2e149, at x2.5 6e113 / 5e121 / 2e122, at x3 3e113 / 2e120 / 5e119 with 39 to 48% unused. Measure each post, never only sharing, when a deadwood upgrade changes. After the lit tree a post chosen by hand beats sharing, as it already did in 0.11.0. Scripts: the project's shared folder, `bark-look/`.
 - Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.
 
 ## Roots
@@ -145,7 +140,6 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - `graftAuto` is what the switch may place: every open root, without the Ember root while the lit tree waits for the codes (`fireRests`).
 - The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. Without that, taking them back by hand at each opening was 0.3 h faster (cold review). 
 - **Like last life** (0.21.0, owner's pick "Same order as last life"): `S.follow` chooses it, `S.plan` is the order of the life before, kept at every return (`doReturn`), also while sharing evenly. `planNext` gives the first point of the plan this life does not have yet and skips full roots and the Ember root on the lit tree; without one, `graftNext` shares evenly. A life that ends without roots leaves the plan as it was. Choosing it (`followRoots`), or switching Roots on while they follow, lays the roots out anew (`layRoots`); when the tree is lit in the middle of a life, `followPlan` does so too, for the Ember root's points. A root new since the last life gets points only once the plan is through. The choice shows after the first return. Builds before 0.8.0 used `plan` for the same list, so their saves bring it along.
-- Measured, average hours to the lit tree, first life placed by hand (sap and growths first), afterwards sharing / same order / same proportions: always open 11.31 / 11.81 / 12.49, 10-minute looks 25.97 / 26.62 / 27.75, 3-minute looks 27.03 / 28.10 / 29.23. Sharing evenly from the start: 9.14 / 18.51 / 22.81. Scripts: the project's shared folder, `roots-follow/`.
 
 ## Returns (the Grafts page)
 - `retOpen`: `RET_AT` = 10 tended K-7s. They are never lost, so it never closes again. `needRings` starts at 60 and rises by 0.3 a return. `echoGain` multiplies by 10 for each tended K-7, waiting ones included.
@@ -153,7 +147,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - Growths and WARDEN are no longer bought with echoes: those memories have `open` and are never for sale.
 - Games from before 0.8.0 keep growths, memory, echoes and their Grafts page, where echoes can still be spent. Returns wait for ten K-7s, and the story tells of it again.
 
-**The pulse:** `pulseMs` is 5 s (`PULSE_MS`) divided by `pulseSpeed`, never under 0.1 s (`PULSE_MIN`). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open, on reaching each: 3.3 s at the Galleries, 1.1 s at the Bark, 0.44 s at the Heartwood, 0.19 s at the gardens, 0.1 s at the Ember Crown. Upgrades alone, without the milestones, made looks need 10.4 to 11.3 h to the Heartwood. At 0.1 s a week away takes about twice as long to work out as at 0.2 s. Scripts: the project's shared folder, `gardens-and-pulses/`.
+**The pulse:** `pulseMs` is 5 s (`PULSE_MS`) divided by `pulseSpeed`, never under 0.1 s (`PULSE_MIN`). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open, on reaching each: 3.3 s at the Galleries, 1.1 s at the Bark, 0.44 s at the Heartwood, 0.19 s at the gardens, 0.1 s at the Ember Crown. Scripts: the project's shared folder, `gardens-and-pulses/`.
 
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
 
@@ -179,7 +173,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Scripts and paintings: the project's shared folder, `act1-end/`.
 
 ## Act II (0.23.0)
-- Owner's pick "A: five sections with wintering" (2026-12-23). Still to come, each with its own options: what else each section does, its pictures, the arrival in orbit.
+- Owner's pick "A: five sections with wintering" (2026-12-23). Still to come, each with its own options: the star charts and the long brake (Turnover and Tessaly), pictures for Tessaly and the wintering panel.
 - Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade for the fire (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 twice 9 (`k7Twice`, `TWICE`; no post on purpose), Fire-keeping 10. This takes the place of "one upgrade for every menu" in Act II.
 - `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
 - Hours, always open / 10-minute / 3-minute looks, wintering on the hint: Long Current 14.9 / 20.0 / 25.1, Long Dark 19.9 / 20.9 / 26.4, Turnover 22.1 / 26.8 / 35.3, Contested Boughs 29.2 / 33.3 / 40.9, Tessaly 33.2 / 36.8 / 47.3, 1e160 sap 37.5 / 40.5 / 52.9. Without wintering Tessaly takes 66.5 / 49.8 / 53.9.
@@ -193,10 +187,21 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - `sapMult` stops at 1e300: steps and buds together could pass what a number holds, and 0 growths times that is no number.
 - Bots: `play(style, {winter:true})` follows the hint. Scripts: the project's shared folder, `wintering/`.
 
+## The watch (0.25.0)
+- Owner's pick "A. Whole fight and arrival" (2026-12-23). From the Contested Boughs on (`WATCH` 9, `watchOpen`), Thorns fight the boarders by themselves, on the Watch page. `S.fight`: `g` ground, `st` fight on it (0 to 19), `k` boarders beaten in it, `hp` and `eh` health of both, `rest` seconds left lying, `husk`, `all` husks ever, `xp`, `lv`, `falls`, `kills`, `up` levels, `s` the second counted up to. No return or wintering touches it.
+- Six `GROUNDS` of `WAVES` 20 fights with `PACK` 10 boarders; the last is `STRONG` x3. Three are aboard Selene, three in the hive ship (`hive:true`, from `HIVE` on). When she is clear the hive ship opens, when the hive's nerve is cut (`hiveLoose`) the fight is over.
+- `watchTick` plays one second, `watch` as many as have passed at a pulse, so time away gives the same. A fallen Thorn rests `REST` 30 s, and the ground starts over. Strength, strikes and husks per fight are in `FOES`, the Thorn in `THORN`.
+- `HUSKS`: hooks, plates and salve for the Thorns (x1.12 a level, 10 g and x1.2 each), and four for Selene: Husk plating (sap), Tinder gland (fire), Cold lantern (WARDEN), Long nerve (each pulse counts more), three of them found in the hive ship.
+- `autoHusk` comes with Tessaly (`autoHuskOpen`), cheapest first (`huskNext`). Off at the start like every switch.
+- **The last ground pays what is missing:** at `hiveLoose` the husks are lifted to what Selene's own open levels still cost (`huskLeft`). Without it a player who puts all husks into the Thorns ends with 3e9 of the 6e9 needed and nothing left to earn.
+- **Arrival:** `ORBIT` 1e160 sap in one life with the hive cut loose (`arrived`); the story ends Act II there. The game runs on.
+- A save from before is told of Tessaly again, because its last paragraph is new; `fight` missing is how it is known.
+- Hours to orbit, always open / 10-minute / 3-minute looks: 36.5 / 43.0 / 54.3. The plan said 36.5 / 41.9 / 52.8: there the husks were spent by themselves the moment Tessaly opened, here the switch waits for the next look. Selene is clear 2.2 h after the Boughs open and the hive loose after 7.2 h, always open.
+- Bots: `{orbit:true}`. Scripts and drawings: the project's shared folder, `act2-sections/`.
+
 ## WARDEN's studies
 - Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.
 - `S.move` is the move-on switch; it uses `studySort`. Resting a study also switches move-on off.
-- Prices follow worth, measured before 0.4.0 with four free levels each on the way to 1e45 sap: hours saved always open and with looks were 3.35 / 3.37 for sap, 2.25 / 2.20 growths, 2.38 / 1.33 echoes, 1.16 / 0.29 deadwood. A second way of measuring (levels given the moment the Heartwood opens, always open) gave 3.12, 2.09, 1.99 and 1.79, so deadwood may be somewhat cheap. If a study's effect changes, measure again. Scripts: the project's shared folder, `studies/`.
 - `S.done` still means the Heartwood's door. Bots: `play(style, {goal:4})` goes on to the gardens, `{goal:5}` to the Ember Crown, `{fire:10}` to the lit tree, `{fire:11}` to the first step after the kindling, `{desk:'flow'}` keeps every point on one study.
 - Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. An older build calls such a save damaged, keeps it in `seleneloop.damaged.N` and starts a new game in the slot; no button brings it back. See the warning in `restore-points.md`.
 

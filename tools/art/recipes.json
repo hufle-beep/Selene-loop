@@ -164,6 +164,72 @@
    "height": 880,
    "start": "guide-grafts.webp",
    "denoise": 0.7
+  },
+  "thorn": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, polished flowing surfaces, fine detail, tense and menacing mood. One ancient gaunt tree that walks and hunts, leaning forward, seen half from the front, whole body in the picture. Its body is one long narrow twisted tree trunk of dark cracked bark set with long pale thorns. Two crooked bare boughs grow out of the trunk as very long raised arms and spread into long sharp twig claws, reaching forward. It strides on a few long bent roots like the legs of a spider. High in the trunk a narrow angry face is split into the bark, a jagged crack for a mouth, a beard of thin hanging rootlets, two deep hollows with burning amber eyes. Above the face stands a jagged crown of bare pointed branches with one small green leaf. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 44,
+   "width": 1024,
+   "height": 1024
+  },
+  "boarder": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark shadows, polished flowing surfaces, fine detail, tense and menacing mood. One huge hunched hive warrior beast of chitin and muscle, seen half from the side, whole body in the picture, ready to spring. Its long head is a wedge of smooth ridged blue-grey chitin that sweeps back into a tall fan shaped crest, with small deep slanted glowing cyan eyes and wide open dark purple jaws full of long pale fangs. Two huge curved scythe claws of blue-grey chitin with pale edges grow straight out of its shoulders on bent insect limbs and arch high over its back. Two smaller clawed arms reach forward below. Overlapping ridged plates of blue-grey chitin cover its shoulders, back and legs over dark purple muscle, with tall spines, and ribbed vents on its back glow cold cyan. It stands on two thick backward bent legs with claws, and a long plated tail stretches behind. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
+  },
+  "watch": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, tense and menacing mood. Looking down a long dark tunnel grown from the living wood of a gigantic tree, its walls of twisted roots and rough bark, its rib-like arches of thick roots following each other into darkness. In the front three tall gaunt walking trees with twisted bark trunks for bodies, long crooked branch arms with claws and crowns of bare thorny twigs stride away from the viewer into the dark, each carrying one small warm amber lantern. Far down the tunnel a swarm of hunched beasts of blue-grey chitin with crested heads and raised scythe claws waits, with many small cold pale cyan eyes and cold cyan mist around them.",
+   "seed": 22,
+   "width": 1536,
+   "height": 1024
+  },
+  "hive": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark shadows, polished flowing surfaces, fine detail, tense and menacing mood. Looking down a winding tunnel inside a gigantic living alien insect hive, like the inside of a throat. The walls are wet dark purple-grey flesh held by huge ribs of pale blue-grey chitin, with thick veins, stretched skin membranes between the ribs and rows of spines along the floor. Clusters of round translucent egg sacs glow with cold pale cyan light in the hollows of the walls. In the front stand three tall gaunt guardians like thin walking trees, with twisted bark bodies, long branch arms, long wooden hooks and crowns of bare thorny twigs, seen from behind, and the warm amber lanterns in their hands light the walls.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "kernel": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark shadows, polished flowing surfaces, fine detail, tense and menacing mood. Close view into a small round chamber deep inside a living insect hive, its walls of wet dark purple-grey flesh closed tightly around it, held by curved ribs of blue-grey chitin with rows of sharp spines. In the centre a small pale swollen brain of soft grey-lilac flesh, half covered by thin blue-grey chitin plates with short spines, hangs from many thick cords of sinew and veins that spread to every wall, and cold pale cyan light glows from inside it. Small round translucent egg sacs lie in the hollows of the walls. In the front on both sides tall gaunt walking trees with crowns of bare thorny twigs look in, dark against the light, with warm amber lanterns.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "current": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. Looking down a long round hall grown from living wood, its smooth arches following each other into the distance like ribs. Long slender leaves, grass-like tendrils and thin threads of amber light all stream in the same direction along the walls, bent by a strong steady wind towards the far end. At the far end the hall opens into a round window full of small white stars stretched into short lines, with one bright pale star in the middle. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 22,
+   "width": 1536,
+   "height": 1024
+  },
+  "dark": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. A steep wall of old living bark rises along the left half of the picture, its deep flowing grain white with thin frost and hung with long clear icicles. One narrow crack in the bark glows warm amber from deep inside and lights the ice around it. The right half of the picture is empty, plain, black night without any light.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "winter": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. An enormous bare tree at rest in the dark, seen from below, its smooth black branches covered in small closed buds that glow faintly amber from within. Golden leaves fall slowly and lie in one large neat heap at its foot. Thin frost follows the grain of the bark. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 22,
+   "width": 1536,
+   "height": 1024
+  },
+  "turn": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. The bare crown of an enormous black tree against black space full of small white stars drawn into long curved trails around one point. The tips of the branches glow gold from within like embers, and from every tip a long thin stream of golden fire flows to the left, all of them parallel, like hair in a strong wind.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "boughs": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. A wide stairway grown from living roots climbs through a dark round hall. Across the stair stands a barricade of woven thorn branches with long polished thorns. The wall of bark on the left is torn open from outside by a jagged hole, and cold pale cyan light falls through it. Above the stair, behind the thorns, rows of oval pods glow softly amber. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 22,
+   "width": 1536,
+   "height": 1024
+  },
+  "orbit": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. Seen from the high crown of a great living tree: dark branches with small golden flames and fresh green leaves frame the picture on the left and right. Below them the wide curve of a blue and white planet fills the lower half, with oceans, clouds and a long brown coast, and the first sunlight breaks over its edge. Thin black space with small white stars above. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
   }
  }
 }

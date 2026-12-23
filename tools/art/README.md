@@ -10,9 +10,12 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 | `guide-*.webp` | the drawn guides those four start from |
 | `ship.py` | Selene herself: her shape and wounds (`js/ship-mesh.js`), and her skin from three paintings (`css/art/ship.webp`) |
 
+**Act II's pictures** (sections, grounds, Thorns, boarders): `python3 -I tools/art/build.py <folder> act2`, with the originals as `watch.png`, `thorn.png` and so on. They lie in the project's shared folder, `act2-sections/final/`.
+
 **A new picture:** start the prompt with the style sentence most recipes share ("Smooth painterly digital illustration, elegant Art Nouveau ornament ..."), draw two or three seeds, compare them with the set side by side, cut with `build.py`, add the file to `sw.js` and the recipe here.
 
 **Rules learnt**
+- "Scythe blade arms" draws tools held in hands; "scythe claws grow straight out of its shoulders on bent insect limbs" draws limbs. "Pale bone" near a head draws a skull, "heart chamber" a human heart.
 - The model takes words literally: "heartwood" draws hearts, "like a carrot" a carrot, "like a bone in its joint" a bone, "an eye of light" a human eye. Describe the shape itself.
 - Negatives are ignored. Say what fills the background.
 - "Plain dark wood" as a background draws planks; "black-brown darkness" stays empty.

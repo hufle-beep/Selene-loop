@@ -25,11 +25,12 @@ Each part gets its own page once it opens; the bar at the top shows what comes n
 - **The Canopy Gardens:** more K-7s grow up there one after another, and each works for good at the post you choose, until that post is 5 ahead of the emptiest. They can also share out by themselves, evenly or like the last return.
 - **Grafts:** with ten K-7s tended, a seedling can **return**. Its life starts over, and it leaves **echoes**, more with every ring and every K-7. They buy **grafted memory**, which stays from one return to the next.
 - **The Ember Crown:** the Hearth Tree's fire grows by itself, and each of its ten steps makes every pulse count once more. Then WARDEN's study points open its kindling codes, the tree kindles, and every further step makes all sap ten times as much.
-- **Act II, so far:** five sections along the current, from the Long Current to Tessaly, each with one more upgrade for the fire.
+- **Act II:** five sections along the current, from the Long Current to Tessaly, each with one more upgrade for the fire, and at the end the arrival in orbit.
 - **Wintering:** from the Long Dark on, Selene can drop her leaves and sleep. That starts over more than a return does, memory, the Bark and studies too, and leaves **buds** that make all sap and the fire stronger for good.
+- **The Watch:** from the Contested Boughs on, Thorns fight the boarders by themselves, first aboard Selene, then in their hive ship. The **husks** they win make the Thorns stronger, and Selene too.
 - Each new section up to the Ember Crown adds an upgrade to every page before it.
 - Pulses get shorter with every section, every new growth and the upgrades that say so.
-- Each section opens automation for the one before it: the Galleries for all growths, the Bark for Roots, the Heartwood for deadwood, the Ember Crown for grafted memory. The dearest affordable goes first, and Roots share evenly or follow the last life. Growths need no switch; the others have one each. Time away can be used at once, or stored for up to 72 hours and spent by playing at 2, 5 or 10 times the speed.
+- Each section opens automation for the one before it: the Galleries for all growths, the Bark for Roots, the Heartwood for deadwood, the Ember Crown for grafted memory, Tessaly for husks. The dearest affordable goes first (with husks the cheapest), and Roots share evenly or follow the last life. Growths need no switch; the others have one each. Time away can be used at once, or stored for up to 72 hours and spent by playing at 2, 5 or 10 times the speed.
 
 ## Working on it
 
