@@ -18,8 +18,13 @@ test('looks of 10 minutes: the tenth step 3 to 5 h after the Crown', () => { con
 // Changed with the owner's pick of 0.26.0: the lit tree is further along by then, so the Long Current opens together with the kindling
 test('always open: the kindling 3.0 h after the Crown, 0.5 h after the lit tree, and the Long Current with it', () => { const f = play('open', {state:R.fromSave(JSON.parse(R.toSave(o.state))), goal:6, maxH:12}), k = f.at.kindled; assert.ok(f.state.kindled && f.state.sec === 6 && f.state.blaze === 0, f.state.blaze); near(k, 2.98, 0.05, 'kindled'); near(k - f.at.fire10, 0.49, 0.05, 'after the lit tree'); near(f.hours, k, 0.01, 'the Long Current'); });
 test('looks of 10 minutes: the kindling 2.5 to 5 h after the Crown, the Long Dark within 2 h of it', () => { const f = play('check', {state:R.fromSave(JSON.parse(R.toSave(c.state))), start:8 + c.hours, goal:7, maxH:20}); assert.ok(f.state.kindled && f.hours - f.at.kindled < 2, f.hours); assert.ok(f.at.kindled >= 2.5 && f.at.kindled <= 5, f.at.kindled); });
-// Wintering (0.24.0), as measured for the owner's pick
-test('always open, wintering when the hint says so: Turnover after 15.6 h, the Contested Boughs after 17.8', () => { const f = play('open', {button:true, goal:9, maxH:40, winter:true}), k = f.at.kindled; near(f.at.dark, 11.03, 0.1, 'the Long Dark'); near(f.at.turn, 15.57, 0.2, 'Turnover'); near(f.hours, 17.75, 0.3, 'the Contested Boughs'); assert.deepEqual([f.state.sec, f.state.winters >= 2], [9, true]); assert.ok(k < 10.8); });
+// The Eddy (0.27.0), as measured for the owner's pick: 26 h from the kindling to orbit, always open, going through whenever the hint shows
+test('always open: orbit 26 h after the kindling, and every time she is back in the Long Dark sooner than the time before', () => {
+  const adv = R.advance, win = R.doWinter, dark = []; let t = 0, from = 0, seen = -1; R.advance = (S, ms, ...a) => { t += ms; const n = adv(S, ms, ...a); if (S.sec >= R.WINTER && seen < S.winters) { seen = S.winters; dark.push((t - from) / 3600e3); } return n; }; R.doWinter = S => { from = t; return win(S); };
+  let f; try { f = play('open', {button:true, orbit:true, maxH:60, winter:true}); } finally { R.advance = adv; R.doWinter = win; }
+  const a = f.at; near(a.dark === undefined ? 0 : dark[0], 11.03, 0.1, 'the Long Dark'); [4.14, 2.1, 1.47, 0.83].forEach((h, i) => near(dark[i + 1], h, 0.15, 'back there, time ' + (i + 1))); assert.equal(dark.length, 5); dark.reduce((x, y) => { assert.ok(y < x, dark.join(' ')); return y; });
+  assert.equal(f.state.winters, 4); near(a.tessaly, 30.15, 0.5, 'Tessaly'); near(a.ground3 - a.boughs, 2.23, 0.2, 'Selene clear'); near(a.ground6 - a.boughs, 7.21, 0.3, 'the hive loose'); near(a.orbit - a.kindled, 26.06, 0.6, 'orbit'); assert.ok(f.longestWaitMin <= 65, f.longestWaitMin); assert.ok(R.arrived(f.state) && R.HUSKS.every(x => x.thorn || f.state.fight.up[x.id] === x.max));
+});
 // The rings a return needs and the slower bonuses (0.26.0), as measured for the owner's pick
 test('returning whenever the button lights: 16 returns to the kindling, each one buys something, and the bonuses fill hours after the first', () => {
   const S = R.newGame(0), at = {}; let t = 0, idle = 0, first = 0; const lv = () => R.MEMORY.reduce((a, m) => a + (m.open ? 0 : S.mem[m.id]), 0);
@@ -30,5 +35,3 @@ test('returning whenever the button lights: 16 returns to the kindling, each one
   }
   assert.ok(S.kindled); assert.ok(S.returns >= 12 && S.returns <= 18, S.returns); assert.equal(idle, 0); assert.ok(at.study > 2.5 * 3600e3, at.study); assert.ok(!at.loud || at.loud > 3.5 * 3600e3, at.loud); assert.ok(S.mem.study < 30 && S.bark.resin < 60);
 });
-// The watch and the arrival (0.25.0), as measured for the owner's pick
-test('always open: Selene clear 2.2 h after the Contested Boughs open, the hive loose after 7.2, orbit at 25 h', () => { const f = play('open', {button:true, orbit:true, maxH:45, winter:true}), a = f.at; near(a.boughs, 17.75, 0.3, 'the Contested Boughs'); near(a.ground3 - a.boughs, 2.23, 0.15, 'Selene clear'); near(a.ground6 - a.boughs, 7.21, 0.3, 'the hive loose'); near(a.orbit, 24.96, 0.5, 'orbit'); assert.ok(R.arrived(f.state) && R.HUSKS.every(x => x.thorn || f.state.fight.up[x.id] === x.max)); });

@@ -207,12 +207,6 @@
    "width": 1536,
    "height": 1024
   },
-  "winter": {
-   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. An enormous bare tree at rest in the dark, seen from below, its smooth black branches covered in small closed buds that glow faintly amber from within. Golden leaves fall slowly and lie in one large neat heap at its foot. Thin frost follows the grain of the bark. Biomechanical organic wood growth, smooth and ornate.",
-   "seed": 22,
-   "width": 1536,
-   "height": 1024
-  },
   "turn": {
    "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. The bare crown of an enormous black tree against black space full of small white stars drawn into long curved trails around one point. The tips of the branches glow gold from within like embers, and from every tip a long thin stream of golden fire flows to the left, all of them parallel, like hair in a strong wind.",
    "seed": 44,
