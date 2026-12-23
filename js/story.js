@@ -46,7 +46,7 @@ const STORY = [
   {id:'ready', pop:1, t:'The tenth pair of hands', when:S => retOpen(S),
     x:'Ten of you now, and to WARDEN every one is K-7. Your own leaves have brown edges. Seedlings are grown short-lived on purpose, and WARDEN is quite open about it. The wood, though, has been listening the whole time.<br><br>Lie down against Selene, and what you learned is <b>grafted</b> into her for the next K-7. The more of you there are to remember it, the more of it holds. Open <b>Grafts</b> when you are ready.'},
   {id:'ret1', pop:1, t:'Sprouted, again', when:S => S.returns >= 1,
-    x:'Fluid drains from the pod. \u201cMaintenance seedling K-7, sprouted. Work cycle begins.\u201d You have never been here before, and your hands already know where the first root goes. That knowing is an <b>echo</b>. Spend echoes on grafted memory: it stays with the line for good.'},
+    x:'Fluid drains from the pod. \u201cMaintenance seedling K-7, sprouted. Work cycle begins.\u201d You have never been here before, and your hands already know where the first root goes. That knowing is an <b>echo</b>. Spend echoes on grafted memory: the next K-7 sprouts with it, and the one after.'},
   {id:'pods', t:'Forty-one pods', when:S => S.returns >= 2,
     x:'Forty-one pods in the vault. Most hold spare seedlings, half-grown, waiting for you to fail. The rest are split and dry. One of the split ones is yours.'},
   {id:'short', t:'Why you are brief', when:S => S.returns >= 3,
