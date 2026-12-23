@@ -1,4 +1,4 @@
-# Cuts the drawn originals to the game's size: python3 -I tools/art/build.py <folder with the originals>. Needs Pillow and numpy.
+# Cuts the drawn originals to the game's size: python3 -I tools/art/build.py <folder with the originals> [act2]. Needs Pillow and numpy.
 # The originals are named as in ORIGINALS below; recipes.json says how each is drawn.
 import sys
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageOps
@@ -7,6 +7,14 @@ from collections import deque
 S=sys.argv[1].rstrip('/')+'/';O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','css','art','')
 # ORIGINALS: roots mind gardens grafts ember vault grove, i_<growth>, u_plaque (button, wood), u_pearl, u_bead, u_slice, u_flame, all .webp
 def sv(i,n,q=76): i.save(O+n+'.webp',quality=q,method=6)
+# Act II: rooms of the sections and grounds, and the two fighters as round portraits. Their originals are .png, named as here
+ROOMS2=('current','dark','winter','turn','boughs','watch','hive','kernel','orbit')
+def act2():
+  for n in ROOMS2:sv(Image.open(S+n+'.png').convert('RGB').resize((780,520),Image.LANCZOS),n)
+  for n,box in(('thorn',(400,60,820,480)),('boarder',(460,30,1050,620))):
+    i=Image.open(S+n+'.png').convert('RGB');c=Image.new('RGB',(box[2]-box[0],box[3]-box[1]),i.getpixel((8,i.height-8)));c.paste(i,(-box[0],-box[1]));sv(ImageEnhance.Brightness(c.resize((168,168),Image.LANCZOS)).enhance(1.6 if n=='thorn' else 1.12),n,82)
+if len(sys.argv)>2 and sys.argv[2]=='act2':act2();sys.exit()   # only these
+act2()
 # one light for all: pull every picture's mean brightness towards the set's
 def grade(i,target):
   a=np.asarray(i.convert('L')).mean();f=max(.75,min(1.35,(target/a)**.6));return ImageEnhance.Brightness(i).enhance(f)

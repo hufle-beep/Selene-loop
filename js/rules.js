@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.24.0';
+const VERSION = 2, BUILD = '0.25.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
@@ -47,10 +47,10 @@ const SECTIONS = [
 const ACT1 = 5;   // the last section of Act I
 
 // What a level of an upgrade gives. end: what the last level gives, always a clean number (owner, 2026-12-23); the levels before it climb there
-// in equal ratios from from (1 if none is named), or in equal steps with add. per: each level multiplies by this much, for those without a last level to
+// in equal ratios from from (1 if none is named), or in equal steps from there with add. per: each level multiplies by this much, for those without a last level to
 // show and for Sap flow, which ends clean by itself. A new upgrade with a last level gets an end. Each value is worked out once and kept.
 const UPS = {}, ups = list => list.forEach(x => { UPS[x.id] = x; x.val = []; });
-const lvlOf = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.add ? 1 + (x.end - 1) * l / x.max : (x.from || 1) * Math.pow(x.end / (x.from || 1), l / x.max);
+const lvlOf = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.add ? (x.from ?? 1) + (x.end - (x.from ?? 1)) * l / x.max : (x.from || 1) * Math.pow(x.end / (x.from || 1), l / x.max);
 const lvl = (id, l) => { const v = UPS[id].val; return v[l] === undefined ? v[l] = lvlOf(UPS[id], l) : v[l]; };
 
 // Grafted memory: bought with echoes, kept for good. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
@@ -142,6 +142,37 @@ const CODES_P = 3e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9;   // BLAZE_MAX onl
 // so wintering again at once gives nothing (buds for every step each time ran away). Each bud: all sap BUD_SAP times, the fire BUD_FIRE times as fast.
 const WINTER = 7, BUD_SAP = 10, BUD_FIRE = 1.5, BUD_MIN = 4, BUD_SHARE = 0.5;   // the hint shows once a winter brings this many buds and this share of those there are
 
+// The watch (owner's pick for Act II, 2026-12-23): from the Contested Boughs on a line of security seedlings, the Thorns, fights the boarders by itself, once every second.
+// Ground after ground, WAVES fights each, ten boarders a fight; the last of each ground is a strong one. A ground that is won stays won. When the Thorns fall they rest, then begin
+// the ground they stand on again. No return, no wintering and no time away stops them or clears anything. With the last ground won the hive is cut loose, and the fighting is over.
+const WATCH = 9, WAVES = 20, PACK = 10, STRONG = 3, STRONG_ATK = 1.5, REST = 30;
+const GROUNDS = [
+  {id:'stair',    name:'The Grove Stair'},
+  {id:'outer',    name:'The Outer Boughs'},
+  {id:'cut',      name:'The Cut'},
+  {id:'seal',     name:'The Seal',          hive:true},
+  {id:'passages', name:'The Warm Passages', hive:true},
+  {id:'kernel',   name:'The Kernel',        hive:true},
+];
+const HIVE = GROUNDS.findIndex(x => x.hive);   // so many grounds lie in Selene
+// The boarders of each fight: strength, strike a second, husks and experience for each one beaten
+const FOES = Array.from({length:GROUNDS.length * WAVES}, (_, s) => { const big = (s + 1) % WAVES === 0;
+  return {hp:200 * Math.pow(1.13, s) * (big ? STRONG : 1), atk:1.5 * Math.pow(1.13, s) * (big ? STRONG_ATK : 1), husk:10 * Math.pow(1.155, s) * (big ? STRONG : 1), xp:Math.pow(1.1, s)}; });
+const THORN = {atk:10, hp:200, mend:1, lv:1.06, xp:20, xpG:1.3};   // what the Thorns begin with, what an own level multiplies all three by, and the experience the next one takes
+// Husks buy these, and they are kept for good. thorn: strength for the Thorns, without a last level (max only keeps the numbers finite). The others are for Selene; won: so many grounds must be won first.
+const HUSKS = [
+  {id:'hook',    name:'Thorn hooks',  base:10,  g:1.2, per:1.12, max:300, thorn:true, eff:l => `Strike \u00d7${fx(lvl('hook', l))}`,    txt:'A longer hook lands harder on anything that boards her.'},
+  {id:'plate',   name:'Bark plates',  base:10,  g:1.2, per:1.12, max:300, thorn:true, eff:l => `Strength \u00d7${fx(lvl('plate', l))}`, txt:'Thicker bark takes more claws before a Thorn goes down.'},
+  {id:'salve',   name:'Resin salve',  base:10,  g:1.2, per:1.12, max:300, thorn:true, eff:l => `Mending \u00d7${fx(lvl('salve', l))}`,  txt:'Resin worked into a wound closes it while the Thorn fights on.'},
+  {id:'husk',    name:'Husk plating', base:1e3, g:2.5, max:10, end:1000, won:0, eff:l => `All sap \u00d7${fx(lvl('husk', l))}`,         txt:'Channels lined with husk carry more sap.'},
+  {id:'gland',   name:'Tinder gland', base:2e5, g:2.2, max:10, end:3,    won:3, eff:l => `The fire grows \u00d7${fx(lvl('gland', l))} as fast`, txt:'It sweats a clear fuel, and the fire grows faster.'},
+  {id:'lantern', name:'Cold lantern', base:1e6, g:2.2, max:10, end:100,  won:4, eff:l => `Study points \u00d7${fx(lvl('lantern', l))}`,  txt:'WARDEN studies faster with a second reader beside it.'},
+  {id:'nerve',   name:'Long nerve',   base:1e7, g:4,   max:5,  end:5, from:0, add:true, won:5, eff:l => `Every pulse counts ${fx(lvl('nerve', l))} more`, txt:'Each beat reaches the far boughs whole, and every pulse counts more.'},
+];
+const HB = {}; HUSKS.forEach(x => HB[x.id] = x); ups(HUSKS);
+// The arrival in orbit, the end of Act II: by itself, once a life has made this much sap and the hive is cut loose
+const ORBIT = 1e160;
+
 // What an upgrade gives: a whole number shows no empty decimals (500 K, never 500.0 K)
 function fx(n){ return n >= 1000 ? fmt(n).replace(/\.0+(?=\u00a0|e|$)/, '') : (+n.toFixed(n < 10 ? 2 : 1)).toString(); }
 let NOTATION = 'names';
@@ -157,12 +188,15 @@ function fmt(n){
 }
 
 /* ----- state ----- */
+// The fight: g grounds won, st fights won on this ground, k boarders beaten in this fight, hp of the Thorns and eh of the boarder (0: whole, and the next one), rest seconds left to rest,
+// husk to spend, all husks ever, xp towards the next own level lv, s the last second of S.ms that was fought (-1: not begun)
+const newFight = () => ({g:0, st:0, k:0, hp:0, eh:0, rest:0, husk:0, all:0, xp:0, lv:0, falls:0, kills:0, s:-1, up:zero(HUSKS)});
 const zero = list => { const o = {}; list.forEach(x => o[x.id] = 0); return o; };
 const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -183,17 +217,18 @@ const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
 const studyV = (S, id) => lvl(id, S.study[id]);
 const graftPts = S => S.sec < 1 ? 0 : rings(S) - graftAll(S);
-const sapMult = S => Math.min(1e300, memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S) * budSap(S));   // steps and buds together could pass what a number holds
+const sapMult = S => Math.min(1e300, memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S) * budSap(S) * huskV(S, 'husk'));   // steps and buds together could pass what a number holds
 const crewV = (S, id) => Math.pow(PB[id].per, S.crew[id]);
 const tendSpeed = S => graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
 const tendReq = S => Math.round(TEND_P * Math.pow(TEND_G, crewAll(S)) / tendSpeed(S));                          // pulses for the next K-7
 const milestones = S => SECTIONS.reduce((a, x, i) => i <= S.sec && x.quick ? a * x.quick : a, 1) * GROWTHS.reduce((a, x) => x.quick && S.mem[x.mem] ? a * x.quick : a, 1);
 const pulseSpeed = S => milestones(S) * memV(S, 'pulse') * graftV(S, 'beat') * barkV(S, 'sinew') * studyV(S, 'tempo');
 const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
-const pulseN = S => 1 + S.fire;                               // how many times a pulse counts: one more for each step of the fire
+const pulseN = S => 1 + S.fire + huskV(S, 'nerve');             // how many times a pulse counts: one more for each step of the fire, and for each level of the Long nerve
+const huskV = (S, id) => lvl(id, S.fight.up[id]);
 const k7Twice = S => S.sec >= TWICE || S.early;               // early: a game kindled in 0.22.0, where the kindling itself brought all five upgrades of Act II, keeps them open
 const fireK7 = S => Math.pow(FIRE_K7, crewAll(S) * (k7Twice(S) ? 2 : 1));
-const fireGain = S => graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * fireK7(S) * graftV(S, 'draught') * barkV(S, 'ash') * studyV(S, 'steady') * memV(S, 'keep') * budFire(S);   // heat each time a pulse counts
+const fireGain = S => graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * fireK7(S) * graftV(S, 'draught') * barkV(S, 'ash') * studyV(S, 'steady') * memV(S, 'keep') * budFire(S) * huskV(S, 'gland');   // heat each time a pulse counts
 const fireReq = S => FIRE_P * Math.pow(FIRE_G, S.fire + S.blaze);      // heat for the next step
 const fireLit = S => S.fire >= FIRE_MAX;
 const fireRests = S => fireLit(S) && !S.kindled;              // lit and waiting for WARDEN's codes: nothing makes it grow then
@@ -234,9 +269,21 @@ const autoBarkOpen = S => S.sec >= 3;
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
 const studyFull = (S, id) => S.study[id] >= SB[id].max;
 const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(STUDY_G, S.study[id]));
-const studyGain = S => (1 + 0.1 * rings(S)) * memV(S, 'study') * graftV(S, 'listen') * crewV(S, 'desk') * barkV(S, 'ledger');   // points each time the bar fills
+const studyGain = S => (1 + 0.1 * rings(S)) * memV(S, 'study') * graftV(S, 'listen') * crewV(S, 'desk') * barkV(S, 'ledger') * huskV(S, 'lantern');   // points each time the bar fills
 const studyTakes = (S, id) => !!id && added(S, SB[id]) && !studyFull(S, id);        // can points go there now?
 const studySort = S => STUDIES.filter(x => studyTakes(S, x.id)).sort((a, b) => studyCost(S, a.id) - studyCost(S, b.id));   // those that can still rise, cheapest first
+// The watch
+const watchOpen = S => S.sec >= WATCH;
+const hiveLoose = S => S.fight.g >= GROUNDS.length;       // every ground won: the fighting is over
+const inHive = S => waveOf(S) > HIVE * WAVES;             // the first fight behind the Seal is won
+const waveOf = S => S.fight.g * WAVES + S.fight.st;
+const foeNow = S => FOES[waveOf(S)];
+const thornPow = powers(THORN.lv), thorn = (S, id) => THORN[id] * thornPow(S.fight.lv) * huskV(S, {atk:'hook', hp:'plate', mend:'salve'}[id]);
+const thornXp = l => THORN.xp * Math.pow(THORN.xpG, l);
+const huskOpen = (S, id) => watchOpen(S) && (HB[id].thorn ? !hiveLoose(S) : S.fight.g >= HB[id].won);   // once the hive is gone the Thorns need no more strength, so husks go to Selene
+const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost = (S, id) => huskAt(HB[id], S.fight.up[id]);
+const autoHuskOpen = S => S.sec > WATCH;                  // one section behind, like every switch
+const arrived = S => S.best >= ORBIT && hiveLoose(S);     // neither can be lost again, so the save needs no entry for it
 const hullOk = S => S.wounds >= HULL;
 // The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
 // Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The save has no entry for it.
@@ -279,6 +326,14 @@ function barkNext(S){   // this runs at every wound, so the quick questions come
   return a;
 }
 function spendDead(S){ for (let x; (x = barkNext(S)) && mendBuy(S, x.id);); }
+// Husks in the other order, the cheapest first: that keeps the three strengths of the Thorns level (measured so for the pick)
+const huskNext = S => HUSKS.reduce((a, x) => S.fight.up[x.id] < x.max && huskOpen(S, x.id) && (!a || huskCost(S, x.id) < huskCost(S, a.id)) ? x : a, null);
+function huskBuy(S, id){
+  if (!Object.hasOwn(HB, id) || !huskOpen(S, id) || S.fight.up[id] >= HB[id].max || S.fight.husk < huskCost(S, id)) return false;
+  S.fight.husk -= huskCost(S, id); S.fight.up[id]++; return true;
+}
+const huskLeft = S => HUSKS.reduce((a, x) => { if (!x.thorn) for (let l = S.fight.up[x.id]; l < x.max; l++) a += huskAt(x, l); return a; }, 0);   // what Selene's own levels still cost
+function spendHusks(S){ for (let x; (x = huskNext(S)) && huskBuy(S, x.id);); }
 function autoSpend(S){ if (S.autoMem && autoMemOpen(S)) spendEchoes(S); if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
 // Points go into the chosen study until they run out or it is full; the rest wait, and none are lost while this seedling lives.
 function studyFlow(S){
@@ -382,10 +437,34 @@ function shareRoots(S){
 // What a bar that has filled carries over: never more than this pulse brought, so nothing carries over while a pulse counts once,
 // also when an upgrade has just made the bar shorter.
 const over = (have, need, K) => Math.min(have - need, K - 1);
+// One second of the watch
+function watchTick(S, auto){
+  const W = S.fight; if (W.rest > 0) { W.rest--; return; }
+  const f = foeNow(S), hp = thorn(S, 'hp'), mend = thorn(S, 'mend'); if (W.eh <= 0 || W.eh > f.hp) W.eh = f.hp; if (W.hp <= 0 || W.hp > hp) W.hp = hp;
+  W.eh -= thorn(S, 'atk');
+  if (W.eh <= 0) {
+    W.eh = 0; W.husk += f.husk; W.all += f.husk; W.kills++; W.xp += f.xp;
+    while (W.xp >= thornXp(W.lv)) { W.xp -= thornXp(W.lv); W.lv++; }
+    if (++W.k >= PACK) { W.k = 0; if (++W.st >= WAVES) { W.st = 0; W.g++; } }
+    if (hiveLoose(S)) { W.hp = 0; W.husk = Math.max(W.husk, huskLeft(S)); }   // no more husks come after this, so nobody who spent them all on the Thorns is left unable to finish the rest
+    if (auto) spendHusks(S);
+    if (hiveLoose(S)) return;
+  }
+  W.hp = Math.min(hp, W.hp - f.atk + mend);
+  if (W.hp <= 0) { W.falls++; W.st = W.k = W.hp = W.eh = 0; W.rest = REST; }
+}
+// Every whole second of S.ms since the last pulse, so time cut into pieces of any size gives the same fight
+function watch(S, hold){
+  if (!watchOpen(S)) return; const W = S.fight, now = Math.floor(S.ms / 1000), auto = !hold && S.autoHusk && autoHuskOpen(S);
+  let n = W.s < 0 ? 0 : now - W.s; W.s = now;
+  if (auto && n > 0) spendHusks(S);   // also what was saved up before the switch, or while buying rested
+  for (; n > 0 && !hiveLoose(S); n--) watchTick(S, auto);
+}
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 // hold: nothing buys itself on this pulse; what is there waits for the next one that may
 function pulse(S, hold){
   const L = S.life, K = pulseN(S); let kin = false;
+  watch(S, hold);
   if (!hold) autoGrow(S);
   if (!hold && S.autoGraft && autoOpen(S)) shareRoots(S);
   const ring = ringMult(S), mult = growMult(S);   // the same for every growth, so worked out once
@@ -396,7 +475,7 @@ function pulse(S, hold){
   while (L.made >= sapReq(S, L.sr) && L.sr < 500) L.sr++;
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   if (L.made > S.best) S.best = L.made;
-  if (S.sec >= 2) {   // the shortest wound takes 10 pulses and a pulse counts up to 11 times, so on the lit tree one pulse can finish two
+  if (S.sec >= 2) {   // the shortest wound takes 10 pulses and a pulse counts up to 16 times, so from the lit tree on one pulse can finish two
     const need = woundPulses(S.bark.hands); S.wp += K;
     if (S.wp >= need) { const q = Math.min(Math.floor(S.wp / need), Math.ceil(K / need)), d = q * woundYield(S); S.wp = over(S.wp, q * need, K); S.wounds += q; S.dead += d; S.deadAll += d; if (!hold) autoSpend(S); }
   }
@@ -465,12 +544,14 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.early = S.kindled && (o.early === true || !Object.hasOwn(o, 'early'));
   if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= SECTIONS[S.sec + 1].at) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
   S.bank = int(o.bank, 0, BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 4 * AWAY_MAX);   // before 0.20.0 there was none: nothing stored, buying on
+  S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && autoHuskOpen(S);
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
   if (!o.crew) S.log = S.log.filter(k => k !== 'gardens');   // before 0.7.0 the gardens were only a closed door: their opening is told again
   if (!Object.hasOwn(o, 'fire')) S.log = S.log.filter(k => k !== 'ember');   // the same for the Ember Crown before 0.9.0
   if (!Object.hasOwn(o, 'codes')) S.log = S.log.filter(k => k !== 'lit');   // before 0.22.0 the lit tree was the end: it is told again, with WARDEN's codes
+  if (!Object.hasOwn(o, 'fight')) S.log = S.log.filter(k => k !== 'tessaly');   // before 0.25.0 there was no way on from there: it is told again, with the switch for husks and the way into orbit
   const old = !Object.hasOwn(o.bark || {}, 'ledger');   // from before 0.8.0
   if (old && !retOpen(S)) S.log = S.log.filter(k => k !== 'ready');   // returns came first then: that they open is told again
   S.log.forEach(k => S.told[k] = 1);
@@ -484,6 +565,16 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < L.sr + L.pr) { L.graft[id]++; L.order.push(id); } });
   growthsOpen(S);   // points placed in an older build count as well
   return S;
+}
+// The fight in a save: before 0.25.0 there was none, and a game already past the Contested Boughs begins it on its next pulse
+function fightFrom(S, o){
+  const W = newFight(); if (!watchOpen(S) || !o || typeof o !== 'object') return W;
+  HUSKS.forEach(x => W.up[x.id] = int((o.up || {})[x.id], 0, x.max));
+  W.g = int(o.g, 0, GROUNDS.length); W.lv = int(o.lv, 0, 500); ['husk', 'all'].forEach(k => W[k] = num(o[k])); ['falls', 'kills'].forEach(k => W[k] = int(o[k]));
+  W.xp = Math.min(num(o.xp), thornXp(W.lv) * (1 - 1e-9));
+  if (W.g < GROUNDS.length) { W.st = int(o.st, 0, WAVES - 1); W.k = int(o.k, 0, PACK - 1); W.hp = num(o.hp); W.eh = num(o.eh); W.rest = int(o.rest, 0, REST); }
+  const now = Math.floor(S.ms / 1000); W.s = num(o.s, -1) < 0 ? -1 : Math.max(now - 10, int(o.s, 0, now));   // never more than the seconds of one pulse
+  return W;
 }
 function toSave(S){ const o = Object.assign({}, S); delete o.told; return JSON.stringify(o); }
 // Beats that are due now and not told yet; marks them told

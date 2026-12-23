@@ -50,7 +50,8 @@ const ROOM = ['attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p
 `precision highp float;varying vec2 u;uniform sampler2D A;uniform vec4 C;uniform vec2 v,e;uniform float T,z,y;
 void main(){vec2 q=C.xy+u*C.zw;q=(q-v)*.93+v+(vec2(.5)-v)*.07;vec2 d=(q-v)*vec2(1.,y);float n=pow(min(length(d)/.62,1.),1.2);q+=e*(n-.35)-(q-v)*z*n;
  vec3 c=texture2D(A,q).rgb;float l=max(c.r-c.b*1.35-.12,0.),w=max(c.b-c.r*.95-.1,0.);c+=c*(l*.8*sin(T*1.5+q.x*9.-q.y*4.)+w*.9*sin(T*1.1+q.x*14.));gl_FragColor=vec4(c,1.);}`];
-const ROOMS = {roots:[.78, .5], mind:[.5, .46], gardens:[.5, .1], grafts:[.5, .55], vault:[.42, .54], grove:[.8, .62]};   // the far point of each picture
+const ROOMS = {roots:[.78, .5], mind:[.5, .46], gardens:[.5, .1], grafts:[.5, .55], vault:[.42, .54], grove:[.8, .62],
+  current:[.74, .5], dark:[.4, .5], winter:[.5, .5], turn:[.7, .35], boughs:[.45, .45], watch:[.7, .52], hive:[.46, .5], kernel:[.51, .57], orbit:[.4, .6]};   // the far point of each picture
 
 let gl = null, cv = null, dead = false, lost = 0, skin = null, todo = []; const P = {}, B = {}, tex = {}, AW = 1024, AH = 1600;
 // a phone may take the graphics away while the app rests: start afresh, and after the fourth time leave the pictures still

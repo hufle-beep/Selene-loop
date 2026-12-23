@@ -5,7 +5,7 @@ const all = S => JSON.parse(R.toSave(S));
 const ten = S => { S.sec = Math.max(S.sec, 4); S.crew.beds = 10; };   // ten K-7s tended: returns are open
 
 test('ids are unique, and every requirement and unlock exists', () => {
-  for (const l of [R.GROWTHS, R.MEMORY, R.GRAFTS, R.BARK, R.STUDIES, R.POSTS, R.SECTIONS, R.STORY]) assert.equal(new Set(l.map(x => x.id)).size, l.length);
+  for (const l of [R.GROWTHS, R.MEMORY, R.GRAFTS, R.BARK, R.STUDIES, R.POSTS, R.SECTIONS, R.STORY, R.GROUNDS, R.HUSKS]) assert.equal(new Set(l.map(x => x.id)).size, l.length);
   const m = new Set(R.MEMORY.map(x => x.id));
   R.MEMORY.forEach(x => x.req && assert.ok(m.has(x.req[0]), x.id)); R.GROWTHS.forEach(x => x.mem && assert.ok(m.has(x.mem), x.id));
 });
@@ -136,7 +136,8 @@ test('numbers read well', () => {
   R.setNotation('sci'); assert.equal(R.fmt(1e15), '1.00e15'); R.setNotation('names'); assert.equal(R.fmt(1e40), '1.00e40');
 });
 // a whole game's story: play to the first step after the kindling, then the sections of Act II one by one, each at its own amount of sap
-const voyage = (S, seen = () => {}) => { for (const x of R.SECTIONS.filter(x => x.act)) { S.life.made = Math.max(S.life.made, x.at); S.dead = S.echoes = 1e15; S.life.pts += 1e13; S.life.sr = Math.max(S.life.sr, 90); for (let i = 0; i < 3; i++) { R.pulse(S); seen(S); } if (x.id === 'dark') for (let i = 0; i < 3; i++) { S.blaze = S.buds + 5; R.doWinter(S); seen(S); R.pulse(S); seen(S); } } return S; };   // and three winters in the Long Dark
+const voyage = (S, seen = () => {}) => { for (const x of R.SECTIONS.filter(x => x.act)) { S.life.made = Math.max(S.life.made, x.at); S.dead = S.echoes = 1e15; S.life.pts += 1e13; S.life.sr = Math.max(S.life.sr, 90); for (let i = 0; i < 3; i++) { R.pulse(S); seen(S); } if (x.id === 'dark') for (let i = 0; i < 3; i++) { S.blaze = S.buds + 5; R.doWinter(S); seen(S); R.pulse(S); seen(S); } if (x.id === 'boughs') { const n = S.life.n; for (let i = 0; i < 9e4 && !R.hiveLoose(S); i++) { S.life.n = n.map(() => 0); S.life.b = n.map(() => 999); S.ms += 1000; R.pulse(S); R.spendHusks(S); seen(S); } S.life.n = n; } }   // the whole fight, while no sap is made
+  S.life.made = R.ORBIT; R.pulse(S); seen(S); return S; };   // and three winters in the Long Dark
 test('story: told once each, in reach of play, and the lore wording holds', () => {
   const r = require('../tools/bot.js'), S = voyage(r.play('open', {fire:11}).state); const told = R.tell(S).map(b => b.id); assert.deepEqual(R.tell(S), []);
   const miss = R.STORY.map(b => b.id).filter(i => !told.includes(i)); assert.deepEqual(miss, [], 'never told in a full run');
@@ -455,7 +456,7 @@ test('the voyage\u2019s year: 240 at the start, 5 more for each step forward, 32
 test('the Ship log\u2019s years: each moment at its step, never backwards, never past this year', () => {
   const r = require('../tools/bot.js'), S = r.play('open', {fire:11}).state; R.tell(S); assert.equal(R.year(S), 330); voyage(S, R.tell); const ys = R.logYears(S); assert.equal(R.year(S), 480);
   assert.equal(ys.length, S.log.length); assert.equal(ys[0], 240); assert.equal(ys[ys.length - 1], 480); assert.ok(ys.every((y, i) => !i || y >= ys[i - 1]));
-  const yr = id => ys[S.log.indexOf(id)]; assert.deepEqual(['galleries', 'bark', 'hull', 'door', 'gardens', 'ready', 'ember', 'fire1', 'fire5', 'lit', 'kindle', 'blaze1', 'current', 'draught', 'dark', 'winter', 'winter1', 'winter2', 'winter3', 'glaze', 'turn', 'steady', 'stair', 'tessaly', 'keeping'].map(yr), [245, 250, 255, 260, 265, 270, 275, 280, 300, 325, 330, 330, 360, 360, 390, 390, 390, 390, 390, 390, 420, 420, 450, 480, 480]);
+  const yr = id => ys[S.log.indexOf(id)]; assert.deepEqual(['galleries', 'bark', 'hull', 'door', 'gardens', 'ready', 'ember', 'fire1', 'fire5', 'lit', 'kindle', 'blaze1', 'current', 'draught', 'dark', 'winter', 'winter1', 'winter2', 'winter3', 'glaze', 'turn', 'steady', 'stair', 'watch', 'rake', 'clear', 'hive', 'gland', 'lantern', 'nerve', 'loose', 'tessaly', 'keeping', 'orbit'].map(yr), [245, 250, 255, 260, 265, 270, 275, 280, 300, 325, 330, 330, 360, 360, 390, 390, 390, 390, 390, 390, 420, 420, 450, 450, 450, 450, 450, 450, 450, 450, 450, 480, 480, 480]);
   for (const b of R.STORY) assert.ok((b.at || 0) >= 0 && (b.at || 0) <= 48, b.id);
   const T = G(S => { S.sec = 5; S.wounds = R.HULL; S.crew.beds = 10; S.log = ['wake', 'ember', 'pods', 'nothing', 'lit']; });   // a return told after the Crown keeps the Crown's year; an entry no build knows takes the one before; the lit tree can't lie past now
   assert.equal(R.year(T), 275); assert.deepEqual(R.logYears(T), [240, 275, 275, 275, 275]);
@@ -468,20 +469,20 @@ test('the Ship log\u2019s years: each moment at its step, never backwards, never
   assert.ok(O.log.includes('ret1') && O.log.indexOf('ret1') < O.log.indexOf('gardens')); assert.deepEqual(['wake', 'galleries', 'bark', 'hull', 'door', 'gardens'].map(at), [240, 245, 250, 255, 260, 265]); assert.equal(at('ret1'), oy[O.log.indexOf('ret1') - 1]);
 });
 // Clean final numbers (owner, 2026-12-23): what a full upgrade gives is a whole number, in the rules and on the page.
-const ENDS = {sap:4e20, pulse:2, ring:5, gain:500, store:3e7, study:1000, warm:9, sapwood:120, deep:5, beat:2, echo:2, mend:7, listen:10, tend:2, coal:3, resin:7e5, knife:200, hands:10, sinew:2, marrow:6, ledger:2, cradle:2, kiln:4, flow:1e10, form:15, recall:60, tempo:2, grain:110, nurse:2, hearth:7, keep:9, draught:3, ash:4, steady:7};
+const ENDS = {sap:4e20, pulse:2, ring:5, gain:500, store:3e7, study:1000, warm:9, sapwood:120, deep:5, beat:2, echo:2, mend:7, listen:10, tend:2, coal:3, resin:7e5, knife:200, hands:10, sinew:2, marrow:6, ledger:2, cradle:2, kiln:4, flow:1e10, form:15, recall:60, tempo:2, grain:110, nurse:2, hearth:7, keep:9, draught:3, ash:4, steady:7, husk:1000, gland:3, lantern:100, nerve:5};
 test('every upgrade with a last level ends on a clean number, says so, and climbs all the way', () => {
-  const lists = [R.MEMORY, R.GRAFTS, R.BARK, R.STUDIES], all = lists.flat().filter(x => !x.open && !x.last); assert.equal(new Set(lists.flat().map(x => x.id)).size, lists.flat().length); assert.deepEqual(all.map(x => x.id).sort(), Object.keys(ENDS).sort());
+  const lists = [R.MEMORY, R.GRAFTS, R.BARK, R.STUDIES, R.HUSKS], all = lists.flat().filter(x => !x.open && !x.last && !x.thorn); assert.equal(new Set(lists.flat().map(x => x.id)).size, lists.flat().length); assert.deepEqual(all.map(x => x.id).sort(), Object.keys(ENDS).sort());
   for (const x of all) {
-    assert.equal(R.lvl(x.id, x.max), ENDS[x.id], x.id); assert.equal(R.lvl(x.id, 0), {ring:8, store:10, hands:30}[x.id] || 1, x.id);
+    assert.equal(R.lvl(x.id, x.max), ENDS[x.id], x.id); assert.equal(R.lvl(x.id, 0), {ring:8, store:10, hands:30, nerve:0}[x.id] ?? 1, x.id);
     const up = ENDS[x.id] > R.lvl(x.id, 0); for (let l = 0; l < x.max; l++) assert.ok(up ? R.lvl(x.id, l + 1) > R.lvl(x.id, l) : R.lvl(x.id, l + 1) < R.lvl(x.id, l), x.id + ' ' + l);
-    if (x.eff) assert.ok(x.eff(x.max).replace(/\u00a0/g, ' ').includes(ENDS[x.id] < 1000 ? ENDS[x.id] + (x.id === 'hands' ? ' pulses' : '') : {sap:'400 Qi', store:'30 M', study:'1 K', resin:'700 K', flow:'10 B'}[x.id]), x.eff(x.max)); if (x.eff) assert.ok(!/\d\.\d/.test(x.eff(x.max)), x.eff(x.max)); else assert.equal(R.fx(R.lvl(x.id, x.max)), String(ENDS[x.id]));
+    if (x.eff) assert.ok(x.eff(x.max).replace(/\u00a0/g, ' ').includes(ENDS[x.id] < 1000 ? ENDS[x.id] + (x.id === 'hands' ? ' pulses' : '') : {sap:'400 Qi', store:'30 M', study:'1 K', resin:'700 K', flow:'10 B', husk:'1 K'}[x.id]), x.eff(x.max)); if (x.eff) assert.ok(!/\d\.\d/.test(x.eff(x.max)), x.eff(x.max)); else assert.equal(R.fx(R.lvl(x.id, x.max)), String(ENDS[x.id]));
   }
 });
 test('a full upgrade does in the game exactly what its last number says', () => {
   const base = f => G(S => { ten(S); S.sec = 5; S.life.sr = 60; S.life.n[1] = 1; f && f(S); });
-  const of = {sap:R.sapMult, resin:R.sapMult, sapwood:R.sapMult, flow:R.sapMult, pulse:R.pulseSpeed, beat:R.pulseSpeed, sinew:R.pulseSpeed, tempo:R.pulseSpeed, gain:R.echoGain, echo:R.echoGain, marrow:R.echoGain, recall:R.echoGain, study:R.studyGain, listen:R.studyGain, ledger:R.studyGain, knife:R.woundYield, mend:R.woundYield, grain:R.woundYield, tend:R.tendSpeed, cradle:R.tendSpeed, nurse:R.tendSpeed, warm:R.fireGain, coal:R.fireGain, kiln:R.fireGain, hearth:R.fireGain, keep:R.fireGain, draught:R.fireGain, ash:R.fireGain, steady:R.fireGain, deep:S => R.makes(S, 1), form:S => R.makes(S, 1)};
-  for (const id in of) { const v = of[id](base(S => { for (const [l, o] of [[R.MEMORY, S.mem], [R.BARK, S.bark], [R.STUDIES, S.study], [R.GRAFTS, S.life.graft]]) if (l.some(x => x.id === id)) o[id] = l.find(x => x.id === id).max; })) / of[id](base()); assert.ok(Math.abs(v / ENDS[id] - 1) < 1e-3, id + ' ' + v); }
-  assert.deepEqual(Object.keys(ENDS).filter(id => !of[id]).sort(), ['hands', 'ring', 'store']);   // these three have their own tests
+  const of = {sap:R.sapMult, resin:R.sapMult, sapwood:R.sapMult, flow:R.sapMult, pulse:R.pulseSpeed, beat:R.pulseSpeed, sinew:R.pulseSpeed, tempo:R.pulseSpeed, gain:R.echoGain, echo:R.echoGain, marrow:R.echoGain, recall:R.echoGain, study:R.studyGain, listen:R.studyGain, ledger:R.studyGain, knife:R.woundYield, mend:R.woundYield, grain:R.woundYield, tend:R.tendSpeed, cradle:R.tendSpeed, nurse:R.tendSpeed, warm:R.fireGain, coal:R.fireGain, kiln:R.fireGain, hearth:R.fireGain, keep:R.fireGain, draught:R.fireGain, ash:R.fireGain, steady:R.fireGain, husk:R.sapMult, gland:R.fireGain, lantern:R.studyGain, deep:S => R.makes(S, 1), form:S => R.makes(S, 1)};
+  for (const id in of) { const v = of[id](base(S => { for (const [l, o] of [[R.MEMORY, S.mem], [R.BARK, S.bark], [R.STUDIES, S.study], [R.GRAFTS, S.life.graft], [R.HUSKS, S.fight.up]]) if (l.some(x => x.id === id)) o[id] = l.find(x => x.id === id).max; })) / of[id](base()); assert.ok(Math.abs(v / ENDS[id] - 1) < 1e-3, id + ' ' + v); }
+  assert.deepEqual(Object.keys(ENDS).filter(id => !of[id]).sort(), ['hands', 'nerve', 'ring', 'store']);   // these four have their own tests
 });
 const {play} = require('../tools/bot.js');   // stored time, 0.20.0
 const same = (a, b) => assert.deepEqual(JSON.parse(R.toSave(a)), JSON.parse(R.toSave(b))), twin = S => R.fromSave(JSON.parse(R.toSave(S))), HOUR = 3600e3;
@@ -556,4 +557,58 @@ test('following through the kindling: the lit tree leaves the Ember root out, an
   const mid = S.life.order.slice(); for (let i = 0; i < 2; i++) { S.life.sr = 90; assert.ok(R.doReturn(S)); assert.equal(S.plan.indexOf('coal'), 2, 'return ' + i); assert.equal(S.plan.filter(x => x === 'coal').length, 1); assert.equal(place(S, 6), 'deep deep beat deep tend sapwood'); S.life.order = mid.slice(); S.life.graft = {...S.life.graft}; }
   S.kindled = true; R.pulse(S); S.life.sr = 90; assert.ok(R.doReturn(S)); assert.ok(R.fromSave(all(S))); S.plan = ['deep', 'coal', 'beat']; assert.equal(place(S, 3), 'deep coal beat');
   const N = lived(); N.fire = 10; N.life.sr = 90; N.autoGraft = false; R.clearGrafts(N); assert.ok(R.graft(N, 'coal') && R.graft(N, 'deep')); N.plan = ['coal', 'coal', 'coal']; assert.ok(R.doReturn(N)); assert.deepEqual(N.plan, ['coal', 'deep'], 'placed by hand, it stays as it was placed');
+});
+// The watch and the arrival in orbit, 0.25.0
+const W9 = f => far(S => { S.sec = 9; S.wounds = R.HULL; S.fight.s = 0; f && f(S.fight, S); }), fight = (S, n, auto) => { for (let i = 0; i < n; i++) R.watchTick(S, auto); return S.fight; };
+test('the watch opens with the Contested Boughs, begins at that moment, and fights once every whole second', () => {
+  const S = far(S => { S.sec = 8; S.ms = 5e6; }); R.pulse(S); assert.ok(!R.watchOpen(S)); assert.deepEqual([S.fight.s, S.fight.kills], [-1, 0]); S.sec = 9; R.pulse(S); assert.deepEqual([S.fight.s, S.fight.eh, S.fight.hp], [5000, 0, 0], 'nothing is fought for the time before');
+  S.ms += 999; R.pulse(S); assert.equal(S.fight.eh, 0); S.ms += 1; R.pulse(S); assert.deepEqual([S.fight.eh, S.fight.hp], [190, 199.5]); S.ms += 3000; R.pulse(S); assert.deepEqual([S.fight.eh, S.fight.hp, S.fight.s], [160, 198, 5004]);
+});
+test('the numbers of the pick: grounds, boarders, the Thorns and what they gain', () => {
+  assert.deepEqual([R.GROUNDS.length, R.HIVE, R.WAVES, R.PACK, R.REST, R.WATCH, R.ORBIT, R.FOES.length], [6, 3, 20, 10, 30, 9, 1e160, 120]); const near = (a, b) => assert.ok(Math.abs(a / b - 1) < 1e-9, a + ' ' + b), f = R.FOES;
+  assert.deepEqual(f[0], {hp:200, atk:1.5, husk:10, xp:1}); near(f[1].hp, 226); near(f[1].atk, 1.695); near(f[1].husk, 11.55); near(f[1].xp, 1.1); near(f[19].hp / f[18].hp, 1.13 * 3); near(f[19].atk / f[18].atk, 1.13 * 1.5); near(f[19].husk / f[18].husk, 1.155 * 3); near(f[20].hp / f[18].hp, 1.13 ** 2);
+  const S = W9(); assert.deepEqual(['atk', 'hp', 'mend'].map(k => R.thorn(S, k)), [10, 200, 1]); S.fight.lv = 2; near(R.thorn(S, 'atk'), 10 * 1.06 ** 2); S.fight.up.hook = 3; near(R.thorn(S, 'atk'), 10 * 1.06 ** 2 * 1.12 ** 3); near(R.thorn(S, 'hp'), 200 * 1.06 ** 2); S.fight.up.plate = 1; S.fight.up.salve = 2; near(R.thorn(S, 'hp'), 224 * 1.06 ** 2); near(R.thorn(S, 'mend'), 1.06 ** 2 * 1.12 ** 2); near(R.thornXp(0), 20); near(R.thornXp(3), 20 * 1.3 ** 3);
+  assert.deepEqual(R.HUSKS.map(x => R.huskCost(S, x.id)), [17, 12, 14, 1000, 2e5, 1e6, 1e7]); S.fight.up.nerve = 2; assert.equal(R.huskCost(S, 'nerve'), 1.6e8);
+});
+test('a boarder beaten brings husks and experience, ten win a fight, twenty fights a ground, and a won ground stays won', () => {
+  const S = W9(W => { W.up.hook = 60; W.up.plate = 60; W.up.salve = 60; }), W = S.fight; fight(S, 1); assert.deepEqual([W.kills, W.k, W.husk, W.all, W.xp, W.eh], [1, 1, 10, 10, 1, 0]); fight(S, 9); assert.deepEqual([W.k, W.st, W.g, W.husk], [0, 1, 0, 100]);
+  W.xp = 19.5; fight(S, 1); assert.deepEqual([W.lv, +W.xp.toFixed(9)], [1, .6]); W.st = 19; W.k = 9; W.eh = 1; fight(S, 1); assert.deepEqual([W.g, W.st, W.k], [1, 0, 0]);
+  W.st = 7; W.k = 3; W.hp = 1; W.up.plate = 0; W.up.salve = 0; W.up.hook = 0; W.eh = 1e9; const husk = W.husk, lv = W.lv; fight(S, 1); assert.deepEqual([W.g, W.st, W.k, W.hp, W.eh, W.rest, W.falls, W.husk, W.lv], [1, 0, 0, 0, 0, 30, 1, husk, lv], 'they fall, and only this ground begins again');
+  fight(S, 30); assert.deepEqual([W.rest, W.hp, W.eh], [0, 0, 0]); fight(S, 1); assert.ok(W.eh > 0 && W.eh < R.FOES[20].hp && W.hp < R.thorn(S, 'hp') && W.hp > 0);
+});
+test('a boarder strikes in the second it falls too, and one second can bring several levels', () => {
+  const S = W9(W => { W.up.hook = 60; W.up.plate = 60; }), W = S.fight; fight(S, 1); assert.ok(Math.abs(R.thorn(S, 'hp') - W.hp - R.FOES[0].atk + R.thorn(S, 'mend')) < 1e-6); assert.equal(W.kills, 1); assert.ok(R.FOES[0].atk > R.thorn(S, 'mend'));
+  W.lv = 0; W.xp = R.thornXp(0) - 1; fight(S, 1); assert.deepEqual([W.lv, W.xp], [1, 0], 'exactly enough is enough');
+  W.lv = 0; W.xp = R.thornXp(0) + R.thornXp(1); fight(S, 1); assert.deepEqual([W.lv, +W.xp.toFixed(9)], [2, 1]);
+});
+test('the hive begins with the first fight won behind the Seal, and a save keeps the second it stood at', () => {
+  const S = W9(W => { W.g = 3; W.st = 0; }); assert.ok(!R.inHive(S)); S.fight.st = 1; assert.ok(R.inHive(S));
+  S.ms = 5000; S.fight.s = 0; assert.equal(R.fromSave(JSON.parse(R.toSave(S))).fight.s, 0);
+});
+test('mending never lifts the Thorns over their strength', () => { const S = W9(W => { W.up.salve = 80; W.up.hook = 0; }); fight(S, 3); assert.equal(S.fight.hp, 200); });
+test('husks: each upgrade at its price, never below zero, never past its last level, and only once its ground is won', () => {
+  const S = W9(), W = S.fight, open = () => R.HUSKS.filter(x => R.huskOpen(S, x.id)).map(x => x.id).join(' '); assert.ok(!R.huskBuy(S, 'hook')); W.husk = 21; assert.ok(R.huskBuy(S, 'hook')); assert.deepEqual([W.husk, W.up.hook], [11, 1]); assert.ok(!R.huskBuy(S, 'hook') && !R.huskBuy(S, 'nothing') && !R.huskBuy(S, 'constructor')); assert.equal(W.husk, 11);
+  assert.equal(open(), 'hook plate salve husk'); for (const [g, x] of [[2, ''], [3, ' gland'], [4, ' gland lantern'], [5, ' gland lantern nerve']]) { W.g = g; assert.equal(open(), 'hook plate salve husk' + x); } W.g = 6; assert.equal(open(), 'husk gland lantern nerve', 'the Thorns need no more'); W.husk = 1e12; assert.ok(!R.huskBuy(S, 'hook'));
+  for (let i = 0; i < 9; i++) R.huskBuy(S, 'nerve'); assert.equal(W.up.nerve, 5); S.sec = 8; assert.equal(open(), ''); W.g = 0; assert.equal(open(), '');
+});
+test('spending goes to the cheapest first; the switch comes with Tessaly, and rests while buying rests', () => {
+  const S = W9(W => { W.husk = 34; }); R.spendHusks(S); assert.deepEqual([S.fight.up.hook, S.fight.up.plate, S.fight.up.salve, S.fight.husk], [1, 1, 1, 4]); S.fight.up.hook = S.fight.up.plate = S.fight.up.salve = 60; S.fight.husk = 1e3; R.spendHusks(S); assert.deepEqual([S.fight.up.husk, S.fight.husk], [1, 0]);
+  const go = (sec, on, hold) => { const S = W9((W, S) => { W.husk = 100; S.sec = sec; S.autoHusk = on; S.ms = 1000; }); R.pulse(S, hold); return S.fight.up.hook > 0; }; assert.deepEqual([go(9, true), go(10, true), go(10, false), go(10, true, true)], [false, true, false, false]); assert.deepEqual([9, 10].map(n => R.autoHuskOpen(W9((W, S) => { S.sec = n; }))), [false, true]);
+  const K = W9((W, S) => { S.sec = 10; W.up.hook = 60; }); fight(K, 1, true); assert.deepEqual([K.fight.up.plate, K.fight.husk], [1, 0], 'and spends what a boarder leaves at once');
+});
+test('the Long nerve: each level lets a pulse count once more, up to 16 times, and bars still carry over right', () => {
+  const S = W9((W, S) => { S.sec = 10; }), n = l => { S.fight.up.nerve = l; return R.pulseN(S); }; assert.deepEqual([0, 1, 2, 3, 4, 5].map(n), [11, 12, 13, 14, 15, 16]); S.bark.hands = 8; S.wp = 9; const w = S.wounds; R.pulse(S); assert.deepEqual([S.wounds - w, S.wp], [2, 5]); S.sp = 29; S.life.pts = 0; S.codes = R.CODES_P; for (const x of R.STUDIES) S.study[x.id] = x.max; const p = S.life.pulses; R.pulse(S); assert.equal(S.sp, 15); assert.ok(Math.abs(S.life.pts / R.studyGain(S) - 1) < .1); assert.equal(S.life.pulses - p, 16);
+});
+test('with the last ground won the hive is loose: no more fighting, and enough husks are left to finish what is Selene\u2019s', () => {
+  const end = husk => { const S = W9(W => { Object.assign(W, {g:5, st:19, k:9, eh:1, husk}); }); fight(S, 1); return S; }, S = end(0), left = R.HUSKS.filter(x => !x.thorn).reduce((a, x) => { for (let l = 0; l < x.max; l++) a += Math.floor(x.base * x.g ** l + 1e-9); return a; }, 0);
+  assert.ok(R.hiveLoose(S)); assert.equal(S.fight.husk, left); R.spendHusks(S); assert.ok(R.HUSKS.every(x => x.thorn || S.fight.up[x.id] === x.max)); assert.equal(S.fight.husk, 0); assert.ok(end(1e11).fight.husk > 1e11, 'who has more keeps it'); const was = JSON.stringify(S.fight); S.ms = 5e6; S.fight.s = 0; R.pulse(S); assert.equal(JSON.stringify({...S.fight, s:0}), was);
+});
+test('the arrival in orbit needs both, in either order, and has no entry in the save', () => {
+  const S = W9((W, S) => { W.g = 6; S.sec = 10; S.best = 9.9e159; }); assert.ok(!R.arrived(S)); S.best = 1e160; assert.ok(R.arrived(S)); S.fight.g = 5; assert.ok(!R.arrived(S)); assert.ok(!('orbit' in JSON.parse(R.toSave(S))));
+});
+test('neither a return nor a wintering touches the fight, and both leave what husks made at work', () => {
+  const S = W9((W, S) => { Object.assign(W, {g:3, st:4, k:2, husk:77, lv:30}); W.up.husk = 10; W.up.gland = 2; S.life.sr = 200; S.blaze = 12; S.crew.beds = 10; S.autoHusk = true; }), was = JSON.stringify(S.fight); assert.ok(R.doReturn(S)); assert.equal(JSON.stringify(S.fight), was); assert.ok(R.doWinter(S)); assert.equal(JSON.stringify(S.fight), was); assert.ok(S.autoHusk);
+});
+test('the fight: time away gives exactly what time played gives, spending or not', () => {
+  for (const auto of [true, false]) { const mk = () => W9((W, S) => { S.sec = 10; S.autoHusk = auto; W.up.hook = W.up.plate = W.up.salve = 25; S.life.n[0] = 5; }), a = mk(), b = mk(), c = mk(), T = 2 * HOUR + 777; R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(T - t, 100); R.advance(b, d); t += d; } for (let t = 0, i = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(c, d); t += d; } same(a, b); same(a, c); assert.ok(a.fight.kills > 200 && a.fight.s === 7200, a.fight.kills); }
 });

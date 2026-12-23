@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.25.0 (2026-12-23): the watch, and the arrival in orbit
+Owner's asks: "a fighting section, like the Hunters in Cifi", with "several sections" and "useful technology found in the invader ship to upgrade Selene". Pick: "A. Whole fight and arrival".
+- **The Watch, a new page from the Contested Boughs on.** Thorns, thorny guardians grown for it, fight the boarders all the time, also while you are away. Beaten boarders leave **husks**.
+- **Six grounds with 20 fights each:** three aboard Selene, then three in the hive ship. No return or wintering starts them over.
+- **Husks make** hooks, bark plates and resin for the Thorns, and four upgrades for Selene: Husk plating (sap), Tinder gland (fire), Cold lantern (WARDEN's studies) and Long nerve (every pulse counts more). Three of them are found in the hive ship. From Tessaly on a switch spends husks by itself.
+- **The last ground pays what is missing** for Selene's own four, so nobody can run out for good.
+- **Act II ends in orbit:** with the hive cut loose and 1e160 sap in one life.
+- **Nine new story moments** and a new ending for Tessaly, by Fable; pictures for four sections, the hive, the orbit, the Thorns and the boarders. The owner saw them first.
+- **Hours to orbit, always open / 10-minute / 3-minute looks:** 36.5 / 43.0 / 54.3. Nothing before the Contested Boughs changes, and no pinned bot time moved.
+- **Save:** two new entries, `fight` and `autoHusk`; still version 2. All 20 older test saves load and play six hours on with every number as in 0.24.0. The story tells of Tessaly once more.
+
 ## 0.24.0 (2026-12-23): wintering
 Owner's pick: "A: five sections with wintering", its second push.
 - **Wintering, the second kind of return,** on the Grafts page from the Long Dark on. Selene drops her leaves and sleeps while the K-7s keep watch.

@@ -42,6 +42,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.24.0:** 0.23.0 loads the save, but drops the buds and forgets that there was a wintering, so the fire and the sap grow more slowly. Copy the save first.
 
+**Going back past 0.25.0:** 0.24.0 loads the save, but drops the whole fight: grounds, husks and everything made of them. Sap, fire, studies and pulses grow more slowly there. Copy the save first.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -66,10 +68,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-kindling` | 0.21.0 (`2eebee7`), before the kindling and its three new entries in the save |
 | `fallback/2026-12-23-before-act2` | 0.22.0 (`8816916`), before Act II's sections and three new entries in the save |
 | `fallback/2026-12-23-before-wintering` | 0.23.0 (`abfc5e3`), before wintering and its two new entries in the save |
+| `fallback/2026-12-23-before-fight` | 0.24.0 (`2f7c056`), before the watch and its two new entries in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.24.0 (`2f7c056`) | wintering, the second kind of return | full `check.sh` |
 | 0.23.0 (`abfc5e3`) | Act II's five sections, K-7s like the last return | full `check.sh` |
 | 0.22.0 (`8816916`) | the kindling and the end of Act I | full `check.sh` |
 | 0.21.0 (`2eebee7`) | Roots that follow the last life | full `check.sh` |

@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.25.0 (cold review and the redraw): a picture redrawn after its text was approved can contradict it (broad Thorns, a mind no bigger than two fists); a pop-up that lists what stays and forgets the newest thing; a check that counts every tab and trips over a hidden one.
 - 0.24.0 (cold review): a new reset makes every older "for good" untrue, also in `README.md` and in story already told; a story line that boasts a number which fell; an open question whose numbers go stale while the game runs on behind it; a reset in the middle of a catch-up, whose report then counts backwards.
 - 0.23.0 (cold review): a rule that takes its own result as its next target drifts, and a test with one round misses it; a choice that looks taken while the switch it needs is off; story that announces what an older save has had for long.
 - 0.22.0 (cold review): something that rests for a while and wakes again is forgotten by what copies the last life; a text rewritten for a new rule never reaches players who were told the old one; a help entry tied to a state that can now end again.

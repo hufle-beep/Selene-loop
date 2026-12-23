@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-23 (0.24.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-23 (0.25.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -34,6 +34,7 @@ Last updated: 2026-12-23 (0.24.0). The order is Claude's proposal; the owner can
 - 0.22.0 the end of Act I: WARDEN's codes, the kindling, a fire that burns on, and five new upgrades.
 - 0.23.0 Act II's five sections with their story, one fire upgrade each, a limit for K-7s at one post, and K-7s that share out like the last return.
 - 0.24.0 wintering, the second kind of return, with buds that stay.
+- 0.25.0 the watch: Thorns against the boarders, the hive ship, four upgrades from it, and the arrival in orbit. Act II is complete.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -43,7 +44,7 @@ Last updated: 2026-12-23 (0.24.0). The order is Claude's proposal; the owner can
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
 - **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.24.0.
+- **Play feedback** on 0.25.0.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
@@ -60,9 +61,9 @@ Last updated: 2026-12-23 (0.24.0). The order is Claude's proposal; the owner can
 Owner's pick "A: five sections with wintering" (2026-12-23). One push after another:
 - **Done in 0.23.0:** the five sections, their story, the unlocks spread over them, the K-7 limit, "Like last return" for K-7s.
 - **Done in 0.24.0:** wintering, the second kind of return, from the Long Dark on.
-- **What else each section lets you do**, one by one, each with its own options.
-- **Pictures** for the five sections (the Log lists them plainly so far) and for wintering, whose panel has none. The owner sees drafts first.
-- **The arrival in orbit**, the end of Act II, at 1e160 sap in one life in the measured plan.
+- **Done in 0.25.0:** the watch and the hive ship, the arrival in orbit at 1e160 sap in one life, pictures for the Long Current, the Long Dark, Turnover and the Contested Boughs.
+- **The star charts and the long brake**, something to do at Turnover and Tessaly, with their own options.
+- **Pictures** for Tessaly and for the wintering panel. The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.
 
 ## 5. Finish
