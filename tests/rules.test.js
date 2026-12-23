@@ -386,6 +386,8 @@ test('sharing like the last return: new K-7s keep the shares of that moment, wit
   { const T = again(); assert.deepEqual(T.crewWas, {sapline:7, beds:7, hush:7, breach:4, desk:4}, 'the shares they follow stand through 40 returns'); assert.equal(at(T), '16 16 15 11 11'); }
   { const T = again(S => { for (const x of R.POSTS) S.crew[x.id] = S.crewWas[x.id] = 8; }); assert.equal(at(T), '16 16 16 16 16', 'even shares stay even'); }
   { const T = again(S => S.asLast = false); assert.deepEqual(T.crewWas, T.crew, 'sharing evenly, every return is kept'); } { const T = D(S => { S.asLast = true; S.crewWas.beds = 3; S.crew.desk = 12; S.life.sr = 90; }); assert.ok(R.doReturn(T)); assert.deepEqual(T.crewWas, T.crew, 'and so it is with sharing off'); }
+  { const T = D(S => { S.sec = 5; S.share = S.asLast = true; S.crewWas.sapline = 3; S.crewWas.beds = 1; S.crew.sapline = 2; S.free = 1; }); R.crewFlow(T); assert.equal(at(T), '2 1 0 0 0', 'level by their shares, the smaller post comes first'); }
+  { const T = D(S => { R.BARK.forEach(b => { if (!b.last && b.sec !== 5) S.bark[b.id] = b.max; }); }); assert.ok(T.sec < 5 && !R.barkFull(T), 'the Bark is not full while the Kiln is still to come'); }
   const W = D(S => { S.asLast = true; S.crewWas.beds = 3; S.free = 2; }); R.crewFlow(W); assert.equal(W.free, 2, 'without sharing or a post they still wait');
 });
 test('a return keeps the codes, the kindling and every step after it', () => { const S = kindled(S => { S.life.sr = 90; S.blaze = 7; S.burn = 1234; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.fire, S.kindled, S.codes, S.blaze, S.burn], [10, true, 3e10, 7, 1234]); const L = lit(S => { S.life.sr = 90; S.codes = 5e9; }); assert.ok(R.doReturn(L)); assert.equal(L.codes, 5e9); });
