@@ -13,7 +13,7 @@ test('the version is the same everywhere', () => {
   for (const f of ['changelog', 'handover', 'roadmap', 'restore-points']) assert.ok(read(`project/${f}.md`).includes(build), f);
 });
 test('ids and storage keys never change: new ones may be added, none may go', () => {
-  for (const l of read('tests/fixtures/ids.txt').trim().split('\n')) { const [k, ...ids] = l.split(' '), now = R[k].map(x => x.id); for (const i of ids) assert.ok(now.includes(i), k + ' ' + i); }
+  for (const l of read('tests/fixtures/ids.txt').trim().split('\n')) { const [k, ...ids] = l.split(' '), now = R[k].concat(k === 'HUSKS' ? R.OLD_HUSKS : []).map(x => x.id); for (const i of ids) assert.ok(now.includes(i), k + ' ' + i); }
   const app = read('js/app.js'); for (const k of ['seleneloop.slot.', 'seleneloop.bak.', 'seleneloop.damaged.', 'seleneloop.cur', 'seleneloop.set']) assert.ok(app.includes(`'${k}'`), k);
 });
 test('the app keeps its id and its key, or installed copies could never update', () => {

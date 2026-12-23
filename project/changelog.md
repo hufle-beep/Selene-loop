@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.29.0 (2026-12-23): the Eddy as a return with points, and a Selene who grows
+Owner's asks: the Eddy "should essentially be another return mechanic. With distributable points", "one category for each unlocked section. and an additional one that boosts everything"; the fire upgrades "should give an escalating bonus for everything else"; "after the Eddy the game should speed up significantly"; a page of its own "resembling a temporal anomaly"; and the higher sap goals told by "Selene growing bigger and more robust", with "a new animation". Pick: "A. Each upgrade up to x3". Page, pictures, the name Whorls and all texts (version A) approved before they went in.
+- **The Eddy gives core memories to place:** the first kindled step is worth 1, the second 2 more, the third 3 more. Eleven places: one for each section reached, and one for everything. A place's next level costs one core memory more than its last. "Share out evenly" does it with one tap.
+- **Its own page** in neon green and blue, with the places round the turning Eddy.
+- **Five upgrades strengthen everything,** each level more than the last, up to x3: Fire-keeping, Draught root, Ash glaze, Steady burning and the K-7s at the Contested Boughs. They used to feed only the fire. Fire-keeping opens with the kindling, from 10 billion echoes.
+- **Whorls,** a seventh growth above Crowns, for whoever the Eddy has touched (55 points in Roots). From the fourth time on they stay open.
+- **The Watch:** husks strengthen the Thorns only. What they gave Selene is in the core now.
+- **More sap for the sections ahead:** Turnover 1e140 (from 1e130), the Contested Boughs 1e160 (1e145), Tessaly 1e185 (1e158), orbit 1e205 (1e173). Without that, never using the Eddy would be the fastest way.
+- **Selene grows back bigger with every core memory placed,** until her root arms and blades meet behind the Hearth Tree at 110. From the Long Dark on she flies in the Eddy's light. Three new story moments by Fable.
+- **Always open, from the kindling to orbit:** 18.9 h, from 25.0 with the same player (26.1 was measured with a player that waited too long after the Eddy). Hours to the Long Dark, run by run: 10.65, 4.74, 2.71, 1.41, 0.96, 0.39, 0.19. Looks of 10 and of 3 minutes: about 25 and 29 h, from 35 and 42. Never using the Eddy: no orbit within 60 h. Nothing before the kindling changes. Pinned bot times of Act II changed with the pick.
+- **Save:** three new entries, `pts`, `core` and `coreSec`; still version 2. All 25 older test saves load. Core memories and husk upgrades for Selene become places in the core worth at least the same, and sections already open stay open. In games far into Act II the fire itself grows more slowly than before (the older test save at Tessaly: a 26th), while sap, study points and echoes come faster; an hour on, each of these games has made more sap than under 0.28.0. The way to orbit from there: 6.7 h, from 7.2.
+
 ## 0.28.0 (2026-12-23): K-7s that can be moved, and the log from oldest to newest
 Owner's asks: "a respec/redistribution option for the K-7's in the Garden" and the log entries "from oldest to newest order". Picks: "A: Any time, echoes wait" and "1: Turned, with a Newest button".
 - **Gardens, Move all:** lays every K-7 out anew by the choice that stands: a post first, evenly, or like the last return. As often as you like; the limit of 5 above the emptiest post stays. The line beside the button says where they would go.
@@ -104,17 +116,4 @@ Owner's ask: "something similar, though not analogous button and choice design f
 - **The drifting rooms are in the Log,** each behind its section, with the Seedling Vaults and the Grafts.
 - Choices in view on opening a page at 390 x 866, before / after: Roots 0 of 8 / 8, WARDEN 0 of 7 / 7, Gardens 0 of 5 / 5, Grafts 0 of 7 / 7, the Bark 7 of 8 as before. At 360 x 740 with large text now 4, 5, 5, 4 and 5.
 - About 75 KB more to download. Speed and battery on a phone are not measured.
-- Looks only: no rule, balance number or save changed.
-
-## 0.18.0 (2026-12-23): Selene in the header
-Owner's ask: "display the rotating image of Selene on the header, below the numbers on every screen. I want to see her visual state constantly". Pick: "Large, small while you scroll".
-- **She turns below the numbers on every page**, 215 px high at the top of a page. Scrolling down shrinks her to a strip of 104 px, and the page doesn't jump. Opening a page shows her large again.
-- **Beside the numbers** on wide screens and on a phone held sideways, where she takes no height.
-- **The Log page** no longer has a picture of its own at the top.
-- Room for the page at 390 x 866: 429 px while she is large, 540 while small (644 before). At 360 x 700 with large text: 220 and 331.
-- **Her bubble fits whole** at every height and turn; in a low, wide picture it was cut off below.
-- **On phones up to 360 px wide** the upgrade panels put their text below the name and the button: the longest was 406 px high and no longer fitted between the bars, now it is 233.
-- "Moving trunk" off leaves a still picture that follows her state.
-- On a slow machine she is drawn less often, so that taps never wait for her.
-- She is drawn all the time now, so more battery goes into her; speed and battery on a phone are not measured.
 - Looks only: no rule, balance number or save changed.
