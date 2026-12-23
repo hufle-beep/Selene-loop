@@ -1,14 +1,15 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.25.0';
+const VERSION = 2, BUILD = '0.26.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const RET_AT = 10;                      // returns, the last part of Act I's core, open with this many tended K-7s
-const NEED_BASE = 60, NEED_STEP = 0.3;  // rings needed to return: 60, then 0.3 more after each return
-const ECHO_K7 = 10;                     // each tended K-7 brings this many times the echoes of the rings
+const NEED_BASE = 60;                   // rings needed to return: 60, then more and more after each return: +1, +1, +2, +2, +3, +3 ... (owner, 2026-12-23)
+const needAt = n => NEED_BASE + Math.floor((n + 1) * (n + 1) / 4);   // after n returns; a wintering starts the count over
+const ECHO_K7 = 2;                      // each tended K-7 brings this many times the echoes of the rings
 const SLOW_MS = 600000;                 // a pulse ring that takes longer than this brings up the hint to return
 const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts; after them the same work is called pruning, cut by cut (texts only)
 
@@ -38,11 +39,11 @@ const SECTIONS = [
   {id:'ember',     name:'The Ember Crown',    sub:'Fire \u00b7 the Hearth Tree',          at:1e75},   // makes no pulse shorter: its fire makes each one count more often
   // Act II (owner's pick, 2026-12-23): five sections along the current, found after the kindling, each with one more upgrade for the fire in place of one for every menu.
   // They make no pulse shorter either: at 0.1 s it has been as short as it gets since the Crown.
-  {id:'current', name:'The Long Current',     sub:'Act II \u00b7 Selene gathers speed',        at:1e105, act:2},
-  {id:'dark',    name:'The Long Dark',        sub:'Act II \u00b7 no star is near',             at:1e110, act:2},
-  {id:'turn',    name:'Turnover',             sub:'Act II \u00b7 she turns and starts to brake', at:1e120, act:2},
-  {id:'boughs',  name:'The Contested Boughs', sub:'Act II \u00b7 boarders in the outer wood',  at:1e132, act:2},
-  {id:'tessaly', name:'Tessaly',              sub:'Act II \u00b7 the end of the current',      at:1e145, act:2},
+  {id:'current', name:'The Long Current',     sub:'Act II \u00b7 Selene gathers speed',        at:1e108, act:2},
+  {id:'dark',    name:'The Long Dark',        sub:'Act II \u00b7 no star is near',             at:1e116, act:2},
+  {id:'turn',    name:'Turnover',             sub:'Act II \u00b7 she turns and starts to brake', at:1e130, act:2},
+  {id:'boughs',  name:'The Contested Boughs', sub:'Act II \u00b7 boarders in the outer wood',  at:1e145, act:2},
+  {id:'tessaly', name:'Tessaly',              sub:'Act II \u00b7 the end of the current',      at:1e158, act:2},
 ];
 const ACT1 = 5;   // the last section of Act I
 
@@ -50,18 +51,20 @@ const ACT1 = 5;   // the last section of Act I
 // in equal ratios from from (1 if none is named), or in equal steps from there with add. per: each level multiplies by this much, for those without a last level to
 // show and for Sap flow, which ends clean by itself. A new upgrade with a last level gets an end. Each value is worked out once and kept.
 const UPS = {}, ups = list => list.forEach(x => { UPS[x.id] = x; x.val = []; });
-const lvlOf = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.add ? (x.from ?? 1) + (x.end - (x.from ?? 1)) * l / x.max : (x.from || 1) * Math.pow(x.end / (x.from || 1), l / x.max);
+// mid: [level, what it gives], where a last level once was (0.26.0): the levels up to it are worth what they always were, and those after it climb on to end from there.
+const lvlOf = (x, l) => x.mid && l > x.mid[0] ? (l >= x.max ? x.end : x.mid[1] * Math.pow(x.end / x.mid[1], (l - x.mid[0]) / (x.max - x.mid[0]))) : x.mid ? stretch({...x, max:x.mid[0], end:x.mid[1]}, l) : stretch(x, l);
+const stretch = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.add ? (x.from ?? 1) + (x.end - (x.from ?? 1)) * l / x.max : (x.from || 1) * Math.pow(x.end / (x.from || 1), l / x.max);
 const lvl = (id, l) => { const v = UPS[id].val; return v[l] === undefined ? v[l] = lvlOf(UPS[id], l) : v[l]; };
 
 // Grafted memory: bought with echoes, kept for good. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
 const MEMORY = [
   {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, end:4e20, eff:l => `All sap \u00d7${fx(lvl('sap', l))}`,            txt:'Every growth draws richer sap.'},
-  {id:'pulse', name:'Quicker Heartwood', base:4,   g:1.9,  max:20, end:2, eff:l => `Pulses \u00d7${fx(lvl('pulse', l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
-  {id:'ring',  name:'Softer grain',      base:8,   g:2.1,  max:12, end:5, from:8, eff:l => `Base step between sap rings \u00d7${fx(lvl('ring', l))}${l ? ', \u00d78 without it' : ''}`, txt:'Sap rings close sooner.', req:['pulse', 1]},
-  {id:'gain',  name:'Louder echoes',     base:10,  g:2.3,  max:20, end:500, eff:l => `Echoes \u00d7${fx(lvl('gain', l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
+  {id:'pulse', name:'Quicker Heartwood', base:4,   g:2.6,  max:20, end:2, eff:l => `Pulses \u00d7${fx(lvl('pulse', l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
+  {id:'ring',  name:'Softer grain',      base:8,   g:2.8,  max:18, end:4, mid:[12, 5], from:8, eff:l => `Base step between sap rings \u00d7${fx(lvl('ring', l))}${l ? ', \u00d78 without it' : ''}`, txt:'Sap rings close sooner.', req:['pulse', 1]},
+  {id:'gain',  name:'Louder echoes',     base:10,  g:2.6,  max:30, end:2000, mid:[20, 500], eff:l => `Echoes \u00d7${fx(lvl('gain', l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
   {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6, end:3e7, from:10,  eff:l => `Start each life with ${fx(startSap(l))} sap`,      txt:'The next pod is left with something to drink.', req:['sap', 1]},
   {id:'tier1', max:1, open:'roots'}, {id:'tier2', max:1, open:'roots'}, {id:'tier3', max:1, open:'roots'}, {id:'warden', max:1, open:'heartwood'},   // in saves since the first builds
-  {id:'study',  name:'Shared thought',    base:300, g:2.5, max:20, end:1000, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
+  {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
   {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
   {id:'keep',  name:'Fire-keeping',      base:1e13, g:3, max:12, end:9, eff:l => `The fire grows \u00d7${fx(lvl('keep', l))} as fast`, txt:'Each new seedling knows by the sound of a fire what it needs.', req:['sap', 1], sec:10},
 ];
@@ -85,13 +88,13 @@ const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
 // The Shattered Bark: deadwood buys these. They are kept for good.
 const WOUND_P = 30;   // pulses to mend one wound
 const BARK = [
-  {id:'resin',  name:'Resin seams',     base:6,  g:1.7, max:40, end:7e5, eff:l => `All sap \u00d7${fx(lvl('resin', l))}`,       txt:'Sealed bark loses less sap to the dark.'},
-  {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:20, end:200, eff:l => `Deadwood \u00d7${fx(lvl('knife', l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
-  {id:'hands',  name:'Practised hands', base:15, g:2.4, max:8, end:10, from:WOUND_P,  eff:l => `Work at the Bark takes ${woundPulses(l)} pulses`, txt:'Every wound and every cut goes quicker.'},
-  {id:'sinew',  name:'Taut sinews',     base:10, g:2,   max:15, end:2, eff:l => `Pulses \u00d7${fx(lvl('sinew', l))} as fast`, txt:'Living cord strung through the mended wood carries the beat sooner.'},
-  {id:'marrow', name:'Marrow lining',   base:20, g:2.2, max:15, end:6, eff:l => `Echoes \u00d7${fx(lvl('marrow', l))}`,       txt:'Mended wood carries echoes better.', ret:true},
-  {id:'ledger', name:'Sounding boards', base:40, g:2.2, max:15, end:2, eff:l => `Study points \u00d7${fx(lvl('ledger', l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
-  {id:'cradle', name:'Cradle beams',    base:200, g:2.2, max:15, end:2, eff:l => `K-7s grow \u00d7${fx(lvl('cradle', l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
+  {id:'resin',  name:'Resin seams',     base:6,  g:1.75, max:60, end:1e7, mid:[40, 7e5], eff:l => `All sap \u00d7${fx(lvl('resin', l))}`,       txt:'Sealed bark loses less sap to the dark.'},
+  {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:30, end:1000, mid:[20, 200], eff:l => `Deadwood \u00d7${fx(lvl('knife', l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
+  {id:'hands',  name:'Practised hands', base:15, g:2.6, max:8, end:10, from:WOUND_P,  eff:l => `Work at the Bark takes ${woundPulses(l)} pulses`, txt:'Every wound and every cut goes quicker.'},
+  {id:'sinew',  name:'Taut sinews',     base:10, g:2.1, max:15, end:2, eff:l => `Pulses \u00d7${fx(lvl('sinew', l))} as fast`, txt:'Living cord strung through the mended wood carries the beat sooner.'},
+  {id:'marrow', name:'Marrow lining',   base:2e4, g:2.8, max:25, end:20, mid:[15, 6], eff:l => `Echoes \u00d7${fx(lvl('marrow', l))}`,       txt:'Mended wood carries echoes better.', ret:true},
+  {id:'ledger', name:'Sounding boards', base:60, g:2.4, max:25, end:5, mid:[15, 2], eff:l => `Study points \u00d7${fx(lvl('ledger', l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
+  {id:'cradle', name:'Cradle beams',    base:1000, g:2.6, max:20, end:3, mid:[15, 2], eff:l => `K-7s grow \u00d7${fx(lvl('cradle', l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
   {id:'kiln',   name:'Kiln',            base:1e8, g:3, max:12, end:4, eff:l => `The fire grows \u00d7${fx(lvl('kiln', l))} as fast`, txt:'Dries deadwood until it burns slow and clean.', sec:5},
   {id:'ash',    name:'Ash glaze',       base:2e13, g:3, max:12, end:4, eff:l => `The fire grows \u00d7${fx(lvl('ash', l))} as fast`, txt:'Ash and resin, rubbed into the bark around the Crown, so that the heat stays with the fire.', sec:7},
 ];
@@ -104,16 +107,16 @@ const BB = {}; BARK.forEach(x => BB[x.id] = x);
 
 // WARDEN's studies: every STUDY_P pulses give points, and they go to the study the player chose. Levels are kept for good.
 // Prices follow what a level is worth: hours each study saves the test players on the way to the Canopy Gardens, against the sap study (before 0.8.0).
-const STUDY_P = 30, STUDY_G = 2.2;
+const STUDY_P = 30;
 const STUDIES = [
-  {id:'flow',  name:'Sap flow',       base:2000, per:10,  max:10, eff:l => `All sap \u00d7${fx(lvl('flow', l))}`,                 txt:'Where the sap goes, and where it is lost.'},
-  {id:'form',  name:'Growth forms',   base:1400, max:10, end:15, eff:l => `Growths made by growths \u00d7${fx(lvl('form', l))}`, txt:'Why a Bough knows how to make a Taproot.'},
-  {id:'recall', name:'Root recall',   base:1100, max:10, end:60, eff:l => `Echoes \u00d7${fx(lvl('recall', l))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
-  {id:'tempo', name:'The slow beat',  base:1200, max:10, end:2, eff:l => `Pulses \u00d7${fx(lvl('tempo', l))} as fast`,           txt:'What the Heartwood waits for between two beats.'},
-  {id:'grain', name:'Deadwood grain', base:500,  max:10, end:110, eff:l => `Deadwood \u00d7${fx(lvl('grain', l))}`,               txt:'Which wood still holds after the shower.'},
-  {id:'nurse', name:'Seedling care',  base:1200, max:10, end:2, eff:l => `K-7s grow \u00d7${fx(lvl('nurse', l))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
-  {id:'hearth', name:'Hearthfire',   base:200000, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('hearth', l))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
-  {id:'steady', name:'Steady burning',  base:3e9, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('steady', l))} as fast`, txt:'How to feed a fire that has no last step.', sec:8},
+  {id:'flow',  name:'Sap flow',       base:2000, g:2.6, per:10, max:15, end:1e12, mid:[10, 1e10], eff:l => `All sap \u00d7${fx(lvl('flow', l))}`,                 txt:'Where the sap goes, and where it is lost.'},
+  {id:'form',  name:'Growth forms',   base:1400, g:2.6, max:15, end:30, mid:[10, 15], eff:l => `Growths made by growths \u00d7${fx(lvl('form', l))}`, txt:'Why a Bough knows how to make a Taproot.'},
+  {id:'recall', name:'Root recall',   base:1100, g:2.6, max:15, end:200, mid:[10, 60], eff:l => `Echoes \u00d7${fx(lvl('recall', l))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
+  {id:'tempo', name:'The slow beat',  base:1200, g:2.6, max:10, end:2, eff:l => `Pulses \u00d7${fx(lvl('tempo', l))} as fast`,           txt:'What the Heartwood waits for between two beats.'},
+  {id:'grain', name:'Deadwood grain', base:500,  g:2.6, max:15, end:500, mid:[10, 110], eff:l => `Deadwood \u00d7${fx(lvl('grain', l))}`,               txt:'Which wood still holds after the shower.'},
+  {id:'nurse', name:'Seedling care',  base:1200, g:2.6, max:15, end:3, mid:[10, 2], eff:l => `K-7s grow \u00d7${fx(lvl('nurse', l))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
+  {id:'hearth', name:'Hearthfire',   base:200000, g:2.4, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('hearth', l))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
+  {id:'steady', name:'Steady burning',  base:3e9, g:2.2, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('steady', l))} as fast`, txt:'How to feed a fire that has no last step.', sec:8},
 ];
 const SB = {}; STUDIES.forEach(x => SB[x.id] = x);
 [MEMORY, GRAFTS, BARK, STUDIES].forEach(ups);   // no id is in two of these lists
@@ -136,7 +139,7 @@ const FIRE_MAX = 10, FIRE_P = 700000, FIRE_G = 1.8, FIRE_K7 = 1.05;
 // The kindling, the end of Act I (owner's pick, 2026-12-23): WARDEN releases its codes for study points that no study can take any more, and with them the lit tree
 // kindles by itself. From then on the fire burns on without a last step: each step costs FIRE_G times the one before, as the ten did, and gives all sap BLAZE times.
 // Act II's sections bring one more upgrade each for it; the one of the Contested Boughs has no post again: every K-7 warms the fire a second time (TWICE).
-const CODES_P = 3e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9;   // BLAZE_MAX only keeps the numbers finite; no game gets near it
+const CODES_P = 8e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9;   // BLAZE_MAX only keeps the numbers finite; no game gets near it
 // Wintering, the second kind of return (owner's pick for Act II, 2026-12-23), from the Long Dark on. It starts over what a return leaves: echoes, memory, deadwood, the Bark's
 // upgrades, studies and the fire's steps since the kindling. K-7s, the lit tree, open sections and opened growths stay. One bud for each kindled step beyond the best winter before,
 // so wintering again at once gives nothing (buds for every step each time ran away). Each bud: all sap BUD_SAP times, the fire BUD_FIRE times as fast.
@@ -171,7 +174,7 @@ const HUSKS = [
 ];
 const HB = {}; HUSKS.forEach(x => HB[x.id] = x); ups(HUSKS);
 // The arrival in orbit, the end of Act II: by itself, once a life has made this much sap and the hive is cut loose
-const ORBIT = 1e160;
+const ORBIT = 1e173;
 
 // What an upgrade gives: a whole number shows no empty decimals (500 K, never 500.0 K)
 function fx(n){ return n >= 1000 ? fmt(n).replace(/\.0+(?=\u00a0|e|$)/, '') : (+n.toFixed(n < 10 ? 2 : 1)).toString(); }
@@ -195,7 +198,7 @@ const zero = list => { const o = {}; list.forEach(x => o[x.id] = 0); return o; }
 const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
-  const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
+  const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
     mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
@@ -203,7 +206,7 @@ function newGame(now){
 
 /* ----- derived numbers ----- */
 const rings = S => S.life.sr + S.life.pr;
-const needRings = S => NEED_BASE + Math.floor(NEED_STEP * S.returns + 1e-9);
+const needRings = S => needAt(S.rise);
 const crewAll = S => { let n = S.free; for (const x of POSTS) n += S.crew[x.id]; return n; };
 const retOpen = S => crewAll(S) >= RET_AT;                                             // tended K-7s are never lost, so this stays open
 const added = (S, x) => (S.sec >= (x.sec || 0) || (S.early && x.sec > ACT1)) && (!x.ret || retOpen(S));             // is the section that brings this upgrade open?
@@ -268,7 +271,7 @@ const autoMemOpen = S => S.sec >= 5 || S.autoMem;         // the same: 0.5.0 to 
 const autoBarkOpen = S => S.sec >= 3;
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
 const studyFull = (S, id) => S.study[id] >= SB[id].max;
-const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(STUDY_G, S.study[id]));
+const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(SB[id].g, S.study[id]));
 const studyGain = S => (1 + 0.1 * rings(S)) * memV(S, 'study') * graftV(S, 'listen') * crewV(S, 'desk') * barkV(S, 'ledger') * huskV(S, 'lantern');   // points each time the bar fills
 const studyTakes = (S, id) => !!id && added(S, SB[id]) && !studyFull(S, id);        // can points go there now?
 const studySort = S => STUDIES.filter(x => studyTakes(S, x.id)).sort((a, b) => studyCost(S, a.id) - studyCost(S, b.id));   // those that can still rise, cheapest first
@@ -372,7 +375,7 @@ function mendBuy(S, id){
 function doReturn(S){
   if (!canReturn(S)) return 0;
   const e = echoGain(S), L = S.life;
-  S.echoes += e; S.echoesAll += e; S.returns++;
+  S.echoes += e; S.echoesAll += e; S.returns++; S.rise++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
   if (!(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return
@@ -386,7 +389,7 @@ function endLife(S){
 // Wintering ends the life as well, without echoes. Returns the buds it brought. The choices (switches, the study chosen, posts) stay as they are.
 function doWinter(S){
   const b = budGain(S); if (!b) return 0;
-  S.buds += b; S.winters++; S.blaze = 0; S.burn = 0; S.echoes = 0; S.dead = 0;
+  S.buds += b; S.winters++; S.rise = 0; S.blaze = 0; S.burn = 0; S.echoes = 0; S.dead = 0;
   for (const m of MEMORY) if (!m.open) S.mem[m.id] = 0;
   S.bark = zero(BARK); S.study = zero(STUDIES); S.put = zero(STUDIES);
   endLife(S); return b;
@@ -530,10 +533,13 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
   S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark;
+  // rise: returns since the last wintering, for the rings the next one needs. Before 0.26.0 there was none, and the need rose by 0.3 a return: such a game stands at the last step that asks no more than that
+  const old26 = !Object.hasOwn(o, 'rise'); if (old26 && S.best >= 1e160) S.best = Math.max(S.best, ORBIT);   // orbit took 1e160 before 0.26.0: who had made it keeps that half of the arrival
+  if (old26) while (needAt(S.rise + 1) <= NEED_BASE + Math.floor(0.3 * S.returns + 1e-9)) S.rise++; else S.rise = int(o.rise, 0, S.returns);
   if (S.returns > 0 && S.sec < 1) S.sec = 1;   // returned before 0.5.0, when a return did not open the Galleries yet
   pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark); pick(STUDIES, o.study, S.study);
   STUDIES.forEach(x => { const p = num((o.put || {})[x.id]); S.put[x.id] = studyFull(S, x.id) ? 0 : p < studyCost(S, x.id) ? p : studyCost(S, x.id) - 1; });
-  S.fire = S.sec >= 5 ? int(o.fire, 0, FIRE_MAX) : 0; S.kindled = fireLit(S) && o.kindled === true; S.codes = S.kindled ? CODES_P : S.sec >= 5 ? num(o.codes, 0, CODES_P) : 0; S.blaze = S.kindled ? int(o.blaze, 0, BLAZE_MAX) : 0;   // before 0.22.0 there was no kindling: the lit tree waits for the codes
+  S.fire = S.sec >= 5 ? int(o.fire, 0, FIRE_MAX) : 0; S.kindled = fireLit(S) && o.kindled === true; S.codes = S.kindled ? CODES_P : S.sec >= 5 ? Math.min(num(o.codes) * (old26 ? CODES_P / 3e10 : 1), CODES_P) : 0; S.blaze = S.kindled ? int(o.blaze, 0, BLAZE_MAX) : 0;   // before 0.22.0 there was no kindling: the lit tree waits for the codes
   S.buds = S.kindled ? int(o.buds, 0, BLAZE_MAX) : 0; S.winters = S.kindled ? int(o.winters) : 0;   // before 0.24.0 there was no wintering
   S.burn = !burning(S) ? 0 : Math.min(num(o.burn), fireReq(S) * (1 - 1e-9));
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);

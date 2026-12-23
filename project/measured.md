@@ -15,3 +15,6 @@ Older measurements that explain a number in the rules. Read them before changing
 
 ## WARDEN's studies
 - Prices follow worth, measured before 0.4.0 with four free levels each on the way to 1e45 sap: hours saved always open and with looks were 3.35 / 3.37 for sap, 2.25 / 2.20 growths, 2.38 / 1.33 echoes, 1.16 / 0.29 deadwood. A second way of measuring (levels given the moment the Heartwood opens, always open) gave 3.12, 2.09, 1.99 and 1.79, so deadwood may be somewhat cheap. If a study's effect changes, measure again. Scripts: the project's shared folder, `studies/`.
+
+## The Ember Crown
+- Hours to the tenth step without one of the upgrades, against 2.7 (measured on 0.9.0): Ember root 3.6, Kiln 4.4, Hearthfire 7.1, K-7s 7.3, Warm hands 4.6. Scripts: the project's shared folder, `ember-crown/`.

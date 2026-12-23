@@ -48,7 +48,7 @@ test('growths that were switched off in an older build buy themselves now, and a
 test('a first life of 0.9.0, whose Galleries opened at 300 sap, keeps them open under the new 5,000', () => { const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-first-life-090.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.sec === 1 && o.life.made < 5000 && !o.auto.runner); R.pulse(S); assert.equal(S.sec, 1); R.advance(S, 600e3); assert.ok(S.life.b[1] > o.life.b[1] && S.life.b[2] > 0); });
 test('tampered studies come back clean and play on', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {sec:3, study:{flow:99, form:-1, recall:1.5}, put:{flow:50, form:1e12, recall:'x', grain:499.5}, desk:'constructor', move:1, sp:5000}); o.mem.warden = 1; o.life.pts = -3;
-  const S = R.fromSave(o); assert.deepEqual(S.study, {flow:10, form:0, recall:1, tempo:0, grain:0, nurse:0, hearth:0, steady:0}); assert.deepEqual(S.put, {flow:0, form:1399, recall:0, tempo:0, grain:499.5, nurse:0, hearth:0, steady:0}); assert.deepEqual([S.desk, S.move, S.sp, S.life.pts], ['', true, 29, 0]); R.advance(S, 600e3); assert.ok(isFinite(S.life.pts) && S.study.grain >= 1);
+  const S = R.fromSave(o); assert.deepEqual(S.study, {flow:15, form:0, recall:1, tempo:0, grain:0, nurse:0, hearth:0, steady:0}); assert.deepEqual(S.put, {flow:0, form:1399, recall:0, tempo:0, grain:499.5, nurse:0, hearth:0, steady:0}); assert.deepEqual([S.desk, S.move, S.sp, S.life.pts], ['', true, 29, 0]); R.advance(S, 600e3); assert.ok(isFinite(S.life.pts) && S.study.grain >= 1);
   for (const x of [undefined, null, 5, []]) { o.study = o.put = x; assert.ok(R.fromSave(o)); }
 });
 test('a save from before the studies starts them empty, and is written as version 2', () => {
@@ -91,19 +91,20 @@ test('a tampered fire comes back clean: whole steps, never past ten, never an ov
 });
 test('a tree lit before the kindling was built waits for the codes, and the points that lay idle go into them', () => {
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-lit.json'), S = R.fromSave(o); assert.ok(!('codes' in o) && !('kindled' in o) && o.fire === 10 && o.life.pts > 1e9);
-  assert.deepEqual([S.fire, S.codes, S.kindled, S.blaze, S.burn, S.life.pts, S.mem.keep, S.bark.ash, S.study.steady, S.life.graft.draught], [10, 0, false, 0, 0, o.life.pts, 0, 0, 0, 0]); assert.deepEqual(R.tell(S).map(b => b.id), ['lit']); assert.deepEqual(R.tell(rt(S)), []); R.pulse(S); assert.ok(S.codes >= o.life.pts && S.life.pts === 0);
+  assert.deepEqual([S.fire, S.codes, S.kindled, S.blaze, S.burn, S.life.pts, S.mem.keep, S.bark.ash, S.study.steady, S.life.graft.draught], [10, 0, false, 0, 0, o.life.pts, 0, 0, 0, 0]); assert.deepEqual(R.tell(S).map(b => b.id), ['lit']); assert.deepEqual(R.tell(rt(S)), []); R.pulse(S); assert.ok(S.codes === 0 && S.life.pts === 0 && S.study.grain === 15 && S.study.flow > 10, 'the new levels of 0.26.0 come first');
+  { const T = R.fromSave(o); for (const x of R.STUDIES) if (!(x.sec > 5)) T.study[x.id] = x.max; R.pulse(T); assert.ok(T.codes >= o.life.pts && T.life.pts === 0); }
   R.advance(S, 3 * 3600e3); assert.ok(S.kindled && S.blaze > 0 && !S.early); assert.deepEqual(R.tell(S).map(b => b.id).slice(0, 2), ['kindle', 'blaze1']);
 });
 test('the kindling comes through a save: codes part-way, and the steps after it', () => {
-  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-kindled.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.kindled && o.blaze === 3); assert.deepEqual([S.kindled, S.codes, S.blaze, S.burn, S.fire], [true, 3e10, 3, o.burn, 10]); assert.ok(S.burn > 0); assert.deepEqual(R.tell(S), []);
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-kindled.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.kindled && o.blaze === 3); assert.deepEqual([S.kindled, S.codes, S.blaze, S.burn, S.fire], [true, 8e10, 3, o.burn, 10]); assert.ok(S.burn > 0); assert.deepEqual(R.tell(S), []);
   for (const [l, k] of [[R.MEMORY, 'mem'], [R.BARK, 'bark'], [R.STUDIES, 'study']]) assert.deepEqual(S[k], o[k]); assert.deepEqual(S.life.graft, o.life.graft); assert.ok(S.life.graft.draught > 0);
   const b = rt(S); R.advance(S, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  const T = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-lit.json'), 'utf8'))); R.pulse(T); assert.ok(T.codes > 0 && !T.kindled); assert.equal(rt(T).codes, T.codes);
+  const T = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-lit.json'), 'utf8'))); for (const x of R.STUDIES) if (!(x.sec > 5)) T.study[x.id] = x.max; R.pulse(T); assert.ok(T.codes > 0 && !T.kindled); assert.equal(rt(T).codes, T.codes);
 });
 test('a tampered kindling comes back clean: never before the lit tree, and the codes whole once it is kindled', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))), at = (sec, fire, kindled, codes, blaze, burn = 0) => { Object.assign(o, {sec, fire, kindled, codes, blaze, burn}); const S = R.fromSave(o); return [S.kindled, S.codes, S.blaze, S.burn]; };
   assert.deepEqual([at(5, 9, true, 5, 4), at(5, 10, true, 5, 4, 7), at(5, 10, 1, 5, 4, 7), at(4, 10, true, 5, 4), at(5, 10, false, 1e99, 4), at(5, 10, true, 0, 1e9, 7), at(5, 10, true, 0, 2.7), at(5, 10, false, 'x', -1)],
-    [[false, 5, 0, 0], [true, 3e10, 4, 7], [false, 5, 0, 0], [false, 0, 0, 0], [false, 3e10, 0, 0], [true, 3e10, R.BLAZE_MAX, 0], [true, 3e10, 2, 0], [false, 0, 0, 0]]);
+    [[false, 5, 0, 0], [true, 8e10, 4, 7], [false, 5, 0, 0], [false, 0, 0, 0], [false, 8e10, 0, 0], [true, 8e10, R.BLAZE_MAX, 0], [true, 8e10, 2, 0], [false, 0, 0, 0]]);
   const [k, , n, b] = at(5, 10, true, 0, 3, 1e300); assert.ok(k && n === 3 && b < 700000 * Math.pow(1.8, 13)); const S = R.fromSave(o); R.pulse(S); assert.equal(S.blaze, 4);
 });
 test('a very long life keeps its pulses through a save', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.life.pulses = 5e9; assert.equal(R.fromSave(o).life.pulses, 5e9); });
@@ -124,7 +125,7 @@ test('the last life\u2019s roots and the choice come through a save; older saves
 });
 test('Act II in a save: closed before the kindling, a game kindled in 0.22.0 keeps its five upgrades and finds the sections its best life has earned', () => {
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-kindled.json'), S = R.fromSave(o); assert.ok(!('early' in o) && S.early && S.sec === 5 && R.k7Twice(S)); assert.ok(rt(S).early && rt(S).sec === 5);
-  for (const [best, sec] of [[0.9e105, 5], [1e105, 6], [1e121, 8], [1e200, 10]]) { o.best = best; assert.equal(R.fromSave(o).sec, sec, String(best)); }
+  for (const [best, sec] of [[0.9e108, 5], [1e108, 6], [1e131, 8], [1e200, 10]]) { o.best = best; assert.equal(R.fromSave(o).sec, sec, String(best)); }
   const n = JSON.parse(R.toSave(R.fromSave(load('v2-kindled.json')))); n.early = false; n.best = 1e200; { const T = R.fromSave(n); assert.deepEqual([T.early, T.sec], [false, 5], 'a newer game opens them by playing'); } n.sec = 8; assert.equal(R.fromSave(n).sec, 8); n.kindled = false; n.early = true; { const T = R.fromSave(n); assert.deepEqual([T.sec, T.early], [5, false]); } n.kindled = true; n.sec = 99; assert.equal(R.fromSave(n).sec, 10);
 });
 test('the K-7s of the last return and the choice to share like it come through a save; older saves have neither, and tampered ones come back clean', () => {
@@ -147,4 +148,17 @@ test('a tampered fight comes back clean', () => {
   assert.deepEqual(at({g:99, st:99, k:99, rest:9, hp:5, husk:-4, lv:-1, xp:1e9, falls:'x', s:now}, ['g', 'st', 'k', 'rest', 'hp', 'husk', 'lv', 'falls', 's']), [6, 0, 0, 0, 0, 0, 0, 0, now]); assert.deepEqual(at({g:2.9, st:99, k:99, rest:1e9, s:5}, ['g', 'st', 'k', 'rest', 's']), [2, 19, 9, 30, now - 10]); assert.ok(at({xp:1e9, lv:3}, ['xp'])[0] < R.thornXp(3)); assert.deepEqual([at({s:now + 9}, ['s']), at({s:-7}, ['s']), at({s:'a'}, ['s']), at({}, ['s'])], [[now], [-1], [-1], [-1]]);
   o.fight = {up:{hook:-1, plate:1e9, nerve:99, constructor:5}, eh:1e300, hp:1e300}; const S = R.fromSave(o); assert.deepEqual([S.fight.up.hook, S.fight.up.plate, S.fight.up.nerve, Object.keys(S.fight.up).length], [0, 300, 5, 7]); R.advance(S, 60e3); assert.ok(isFinite(S.fight.hp) && S.fight.hp <= R.thorn(S, 'hp') && S.fight.eh <= R.foeNow(S).hp);
   for (const x of [null, 5, 'x', []]) { o.fight = x; const T = R.fromSave(o); assert.deepEqual([T.fight.g, T.fight.s, T.fight.up.hook], [0, -1, 0]); } o.sec = 8; o.fight = {g:4, up:{}}; assert.deepEqual([R.fromSave(o).fight.g, R.fromSave(o).autoHusk], [0, false]);
+});
+test('the rings a return needs, 0.26.0: the count comes through a save, and an older game stands at the last step that asks no more than it did', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(o.rise, 0); o.rise = o.returns = 7; assert.deepEqual([R.fromSave(o).rise, rt(R.fromSave(o)).rise], [7, 7]); for (const [x, n] of [[-3, 0], ['x', 0], [2.9, 2], [null, 0], [1e9, 7]]) { o.rise = x; assert.equal(R.fromSave(o).rise, n); }
+  delete o.rise; for (let n = 0; n <= 400; n++) { o.returns = n; const S = R.fromSave(o), was = 60 + Math.floor(0.3 * n + 1e-9); assert.ok(R.needRings(S) <= was && R.needAt(S.rise + 1) > was, String(n)); }
+  o.returns = 50; const S = R.fromSave(o); assert.deepEqual([S.rise, R.needRings(S), S.returns], [6, 72, 50]); assert.equal(rt(S).rise, 6);
+});
+test('WARDEN\u2019s codes cost more since 0.26.0: an older game keeps the share it had, and complete codes stay complete', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); Object.assign(o, {sec:5, fire:10, codes:1.5e10}); assert.equal(R.fromSave(o).codes, 1.5e10); o.fire = 9; delete o.rise; assert.equal(R.fromSave(o).codes, 4e10); o.codes = 3e10; assert.equal(R.fromSave(o).codes, R.CODES_P); assert.equal(rt(R.fromSave(o)).codes, R.CODES_P);
+});
+test('the sap for orbit rose from 1e160 to 1e173 in 0.26.0: an older game that had made it keeps that half of the arrival, hive loose or not yet', () => { const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-fight.json'), 'utf8')); o.best = 1e160; const S = R.fromSave(o); assert.equal(S.best, R.ORBIT); assert.ok(!R.arrived(S)); S.fight.g = 6; assert.ok(R.arrived(S) && R.arrived(rt(S))); o.fight.g = 6; assert.ok(R.arrived(R.fromSave(o))); o.best = 9e159; assert.ok(!R.arrived(R.fromSave(o))); o.best = 1e161; o.rise = 0; assert.equal(R.fromSave(o).best, 1e161, 'a newer game has to reach it'); });
+test('a game of 0.26.0, with levels past the old last ones, comes through a save and plays on', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-rise.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.rise === 11 && S.mem.gain > 20 && S.bark.knife > 20 && S.study.grain > 10); for (const k of ['mem', 'bark', 'study', 'rise', 'codes', 'put']) assert.deepEqual(S[k], o[k], k);
+  assert.equal(R.needRings(S), 96); const b = rt(S); R.advance(S, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
 });
