@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.24.0 (2026-12-23): wintering
+Owner's pick: "A: five sections with wintering", its second push.
+- **Wintering, the second kind of return,** on the Grafts page from the Long Dark on. Selene drops her leaves and sleeps while the K-7s keep watch.
+- **Starts over:** sap, growths, roots, rings, echoes, grafted memory, deadwood, everything made at the Bark, WARDEN's studies and the fire's steps since the kindling. **Stays:** K-7s, the kindled tree, open sections and growths, the closed hull, every switch.
+- **Buds:** one for each kindled step past the highest a winter has begun at. Each makes all sap x10 and the fire x1.5 as fast, for good. Ember lists them among what feeds the fire.
+- **A hint for when to winter:** at least 4 buds, and half as many as there are. The tab gets its dot then. The game asks before a wintering, as before a return.
+- **Four new story moments** by Fable, seen and picked by the owner first. That first look is a rule in `CLAUDE.md` now. "Sprouted, again" no longer says that grafted memory stays for good.
+- **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 33.2 / 36.8 / 47.3, from 66.5 / 49.8 / 53.9. Nothing before the Long Dark changes, and no pinned bot time moved.
+- **Save:** two new entries, `buds` and `winters`; still version 2. All 19 older test saves load and play six hours on exactly as in 0.23.0.
+
 ## 0.23.0 (2026-12-23): Act II, its five sections
 Owner's picks: "A: five sections with wintering" (this is its first push; wintering is the next), and "for the K-7's distribution once automated, there should also be an option to follow the last return".
 - **Five sections after the kindling:** The Long Current, The Long Dark, Turnover, The Contested Boughs and Tessaly, at 1e105, 1e110, 1e120, 1e132 and 1e145 sap in one life. The bar at the top names the next one, the Log lists those found, and each moves the voyage 30 years on, to 480 at Tessaly.
@@ -111,12 +121,3 @@ Owner's asks: "calling it mending wounds when there are no wounds left is incons
 - **Short texts:** Practised hands, Mender's root, the breaches, three section subtitles, "Quicker Heartwood", and the memory button says Graft. Help answers say "graft" and "upgrade" where they said "buy".
 - Texts only: no rule, number or save changed, no bot time moved. Story ids are the same, so a Ship log shows the new wording for moments already told.
 - Planted faults on `js/rules.js`: see the push report. No cold review: rules, balance and saves are untouched.
-
-## 0.13.0 (2026-12-23): painted heartwood
-Owner's asks: "smoother and more ornate, more biomechanical and organic/magical wood growth themed"; "B, you can also redraw buttons and animations in this style ... consistency is key". Picks: style B, then "Yes, all of it".
-- **Page pictures** for Roots, WARDEN, Gardens, Grafts and Ember, next to the Bark's trunk. **Six growth pictures** in place of the line drawings.
-- **Buttons** are carved frames of twined root: dim out of reach, lit when they can be pressed. Hexagons are wood, switches a bead that turns into a pearl, bars sap in a groove.
-- **Moving parts:** one flame on the Hearth Tree for each step of the fire, a slow glow on the page pictures, a shine along the bars. The trunk's rings lie on a painted slice of wood. "Moving trunk" off, or the device's own setting, stops all of it.
-- Size: 19 new files, about 205 KB, all offline. Load on the Ember page in the test browser: 11.4% with the movement, 9.7% without. Not measured on a phone.
-- The page pictures push the content down by 135 to 190 px on a phone. The small icons in the menu stay line drawings: painted ones would blur at 24 px.
-- Rules, balance and saves are unchanged. Fallback branch: `fallback/2026-12-23-before-painted-wood`.

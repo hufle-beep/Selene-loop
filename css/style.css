@@ -82,10 +82,10 @@ section.v{display:grid;gap:12px;align-content:start}
 .tog[aria-pressed=true]::before{background:var(--cyan);border-color:var(--cyan)}.tog[aria-pressed=true]::after{transform:translateX(26px);background:#10272b}
 /* roots */
 .con{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center;background:radial-gradient(circle at 50% 45%,#3a2a14,var(--panel) 72%);border-radius:8px;padding:12px}
-.con b{display:block;font:500 1.3rem/1.15 var(--mono)}.cr{text-align:right}.con #nxe{color:var(--cyan)}.con .prog,.con #rethint,.con #slow{grid-column:1/-1}.con #slow{color:var(--cyan)}
+.con b{display:block;font:500 1.3rem/1.15 var(--mono)}.cr{text-align:right}.con #nxe{color:var(--cyan)}.con .prog,.con #rethint,.con #slow,.con #wdue,.con #wnow{grid-column:1/-1}.con #slow,.con #wdue{color:var(--cyan)}
 #trunk{position:absolute;left:50%;top:10.5%;translate:-50% -50%;width:20.5%;aspect-ratio:1;filter:brightness(.7)}
 .prog{width:100%;display:grid;gap:4px;font-size:.9rem}.prog p{display:flex;justify-content:space-between;gap:10px}
-#ret{min-height:52px;padding:6px 8px}#ret:disabled{background:var(--panel2);border-color:var(--line2);color:var(--dim);opacity:1}
+#ret,#win{min-height:52px;padding:6px 8px}#ret:disabled,#win:disabled{background:var(--panel2);border-color:var(--line2);color:var(--dim);opacity:1}
 /* the menus as pictures: bowls that everything scales with. --g: how far the level is, 0 to 1, the glow of fungus on old wood */
 .stage{position:relative;width:calc(100% + 32px);max-width:520px;margin:-14px -16px 0;justify-self:center;container-type:inline-size;background:linear-gradient(#1a140c00 var(--dark,88%,var(--bg))),var(--pic) 50% 0/100% auto no-repeat}
 .s-roots{--pic:url(art/menu-roots.webp)}.s-mind{--pic:url(art/menu-mind.webp)}.s-grafts{--pic:url(art/menu-grafts.webp)}.s-gardens{--pic:url(art/gardens.webp);--dark:70%,var(--bg) 92%}

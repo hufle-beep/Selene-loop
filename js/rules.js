@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.23.0';
+const VERSION = 2, BUILD = '0.24.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
@@ -137,6 +137,10 @@ const FIRE_MAX = 10, FIRE_P = 700000, FIRE_G = 1.8, FIRE_K7 = 1.05;
 // kindles by itself. From then on the fire burns on without a last step: each step costs FIRE_G times the one before, as the ten did, and gives all sap BLAZE times.
 // Act II's sections bring one more upgrade each for it; the one of the Contested Boughs has no post again: every K-7 warms the fire a second time (TWICE).
 const CODES_P = 3e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9;   // BLAZE_MAX only keeps the numbers finite; no game gets near it
+// Wintering, the second kind of return (owner's pick for Act II, 2026-12-23), from the Long Dark on. It starts over what a return leaves: echoes, memory, deadwood, the Bark's
+// upgrades, studies and the fire's steps since the kindling. K-7s, the lit tree, open sections and opened growths stay. One bud for each kindled step beyond the best winter before,
+// so wintering again at once gives nothing (buds for every step each time ran away). Each bud: all sap BUD_SAP times, the fire BUD_FIRE times as fast.
+const WINTER = 7, BUD_SAP = 10, BUD_FIRE = 1.5, BUD_MIN = 4, BUD_SHARE = 0.5;   // the hint shows once a winter brings this many buds and this share of those there are
 
 // What an upgrade gives: a whole number shows no empty decimals (500 K, never 500.0 K)
 function fx(n){ return n >= 1000 ? fmt(n).replace(/\.0+(?=\u00a0|e|$)/, '') : (+n.toFixed(n < 10 ? 2 : 1)).toString(); }
@@ -158,7 +162,7 @@ const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -179,7 +183,7 @@ const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
 const studyV = (S, id) => lvl(id, S.study[id]);
 const graftPts = S => S.sec < 1 ? 0 : rings(S) - graftAll(S);
-const sapMult = S => memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S);
+const sapMult = S => Math.min(1e300, memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S) * budSap(S));   // steps and buds together could pass what a number holds
 const crewV = (S, id) => Math.pow(PB[id].per, S.crew[id]);
 const tendSpeed = S => graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
 const tendReq = S => Math.round(TEND_P * Math.pow(TEND_G, crewAll(S)) / tendSpeed(S));                          // pulses for the next K-7
@@ -189,12 +193,16 @@ const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
 const pulseN = S => 1 + S.fire;                               // how many times a pulse counts: one more for each step of the fire
 const k7Twice = S => S.sec >= TWICE || S.early;               // early: a game kindled in 0.22.0, where the kindling itself brought all five upgrades of Act II, keeps them open
 const fireK7 = S => Math.pow(FIRE_K7, crewAll(S) * (k7Twice(S) ? 2 : 1));
-const fireGain = S => graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * fireK7(S) * graftV(S, 'draught') * barkV(S, 'ash') * studyV(S, 'steady') * memV(S, 'keep');   // heat each time a pulse counts
+const fireGain = S => graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * fireK7(S) * graftV(S, 'draught') * barkV(S, 'ash') * studyV(S, 'steady') * memV(S, 'keep') * budFire(S);   // heat each time a pulse counts
 const fireReq = S => FIRE_P * Math.pow(FIRE_G, S.fire + S.blaze);      // heat for the next step
 const fireLit = S => S.fire >= FIRE_MAX;
 const fireRests = S => fireLit(S) && !S.kindled;              // lit and waiting for WARDEN's codes: nothing makes it grow then
 const burning = S => S.sec >= 5 && !fireRests(S) && S.blaze < BLAZE_MAX;
 const blazeV = S => Math.pow(BLAZE, S.blaze);
+const winterOpen = S => S.sec >= WINTER;
+const budSap = S => Math.pow(BUD_SAP, S.buds), budFire = S => Math.pow(BUD_FIRE, S.buds);
+const budGain = S => winterOpen(S) ? Math.max(0, S.blaze - S.buds) : 0;         // S.buds is also the highest step a winter has begun at
+const winterDue = S => budGain(S) >= Math.max(BUD_MIN, BUD_SHARE * S.buds);   // only a hint: nothing in the rules depends on it
 const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
 const growCost = (S, i, k = 0) => GROWTHS[i].base * GROWTHS[i].pow(S.life.b[i] + k);
@@ -313,8 +321,20 @@ function doReturn(S){
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
   if (!(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return
+  endLife(S); return e;
+}
+function endLife(S){
+  const L = S.life;
   if (L.order.length) S.plan = fireRests(S) ? keepCoal(S.plan, L.order) : L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
-  S.life = newLife(S); S.acc = 0; return e;
+  S.life = newLife(S); S.acc = 0;
+}
+// Wintering ends the life as well, without echoes. Returns the buds it brought. The choices (switches, the study chosen, posts) stay as they are.
+function doWinter(S){
+  const b = budGain(S); if (!b) return 0;
+  S.buds += b; S.winters++; S.blaze = 0; S.burn = 0; S.echoes = 0; S.dead = 0;
+  for (const m of MEMORY) if (!m.open) S.mem[m.id] = 0;
+  S.bark = zero(BARK); S.study = zero(STUDIES); S.put = zero(STUDIES);
+  endLife(S); return b;
 }
 
 /* ----- time ----- */
@@ -435,6 +455,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark); pick(STUDIES, o.study, S.study);
   STUDIES.forEach(x => { const p = num((o.put || {})[x.id]); S.put[x.id] = studyFull(S, x.id) ? 0 : p < studyCost(S, x.id) ? p : studyCost(S, x.id) - 1; });
   S.fire = S.sec >= 5 ? int(o.fire, 0, FIRE_MAX) : 0; S.kindled = fireLit(S) && o.kindled === true; S.codes = S.kindled ? CODES_P : S.sec >= 5 ? num(o.codes, 0, CODES_P) : 0; S.blaze = S.kindled ? int(o.blaze, 0, BLAZE_MAX) : 0;   // before 0.22.0 there was no kindling: the lit tree waits for the codes
+  S.buds = S.kindled ? int(o.buds, 0, BLAZE_MAX) : 0; S.winters = S.kindled ? int(o.winters) : 0;   // before 0.24.0 there was no wintering
   S.burn = !burning(S) ? 0 : Math.min(num(o.burn), fireReq(S) * (1 - 1e-9));
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
   POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, TEND_MAX);
