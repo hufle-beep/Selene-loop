@@ -52,6 +52,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.29.0:** 0.28.0 loads the save, but drops everything placed in the core and the Whorls, takes the highest step of the fire ever burnt for the number of core memories, and feeds only the fire with the five upgrades. Copy the save first.
 
+**Going back past 0.29.1:** nothing is lost, only the Eddy's hint comes earlier again.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -85,6 +87,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.29.0 (`cabe804`) | the Eddy as a return with points, a Selene who grows | full `check.sh` |
 | 0.28.0 (`800364c`) | K-7s that can be moved, the Ship log from oldest to newest | full `check.sh` |
 | 0.27.0 (`ddd884f`) | the Eddy: core memories, three gifts, a full reset of Act II | full `check.sh` |
 | 0.26.0 (`900efcf`) | rings that rise by more and more, slower bonuses | full `check.sh` |

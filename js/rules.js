@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.29.0';
+const VERSION = 2, BUILD = '0.29.1';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
@@ -150,7 +150,7 @@ const CODES_P = 8e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9, K7_ALL = 3;   // B
 // the core keeps for each time it held (KEEP_...). It is a return with points of its own: each time sets core memories, 1 for the first kindled step, 2 more for the second, and so on (winterGain).
 // They are placed in CORE (S.core, for good): one place for each section she has ever reached, and one for everything. The next level of a place costs one core memory more than the last,
 // so spreading them beats putting all into one place (measured). S.pts: those not placed yet. S.buds: the highest step taken, what older builds read as their number.
-const WINTER = 7, WIN_FROM = 4, WIN_MORE = 2;   // the hint shows from this many kindled steps on, and later by so many for each time through
+const WINTER = 7, WIN_FROM = 9, WIN_MORE = 3;   // the hint shows from this many kindled steps on, and so many past the highest step taken (owner's pick, 2026-12-23)
 const CORE_MAX = 99;   // only keeps the numbers finite
 const CORE = [
   {id:'sap',   name:'The Seedling Vaults',  sec:0, per:10,   what:'All sap', txt:'The first seam in the deck, and how the sap rose in it.'},
@@ -281,7 +281,8 @@ const blazeV = S => Math.pow(BLAZE, S.blaze);
 const winterOpen = S => S.sec >= WINTER && S.sec < TESSALY;
 const crossed = S => S.sec >= TESSALY;
 const winterGain = S => winterOpen(S) ? S.blaze * (S.blaze + 1) / 2 : 0;        // core memories one touch sets
-const winterDue = S => winterOpen(S) && S.blaze >= WIN_FROM + WIN_MORE * S.winters;   // only a hint: nothing in the rules depends on it
+const winterFrom = S => Math.max(WIN_FROM, S.buds + WIN_MORE);                // the kindled step from which the hint shows: past the furthest she has gone, however often that was
+const winterDue = S => winterOpen(S) && S.blaze >= winterFrom(S);   // only a hint: nothing in the rules depends on it
 const coreSeen = S => Math.max(S.coreSec, S.sec);            // a place opens with its section and stays open
 const coreOpen = (S, id) => coreSeen(S) >= CB[id].sec;
 const coreCost = (S, id) => S.core[id] + 1;

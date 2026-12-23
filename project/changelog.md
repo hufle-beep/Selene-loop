@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.29.1 (2026-12-23): the Eddy's hint waits for a higher fire
+Owner's pick: "A. Step 9, then 3 past her furthest".
+- **The hint** comes from kindled step 9 on, and after a time through the Eddy 3 steps past the furthest she has gone (from step 4, and 2 later each time). It is still only a hint: the Eddy can touch her from the first step on.
+- **Kindling to orbit, always open:** 11.7 h, from 18.9, with 4 times through in place of 7. Looks of 10 and of 3 minutes (averages of 4 start times): 20.5 and 20.7 h, from 22.4 and 26.2, often with only one time through. Pinned bot times of Act II changed with the pick.
+- **Save:** unchanged. No price and no rule changed.
+- **Three browser checks** wait for the page in place of a fixed time; on a slow machine they failed now and then, on 0.29.0 too.
+
 ## 0.29.0 (2026-12-23): the Eddy as a return with points, and a Selene who grows
 Owner's asks: the Eddy "should essentially be another return mechanic. With distributable points", "one category for each unlocked section. and an additional one that boosts everything"; the fire upgrades "should give an escalating bonus for everything else"; "after the Eddy the game should speed up significantly"; a page of its own "resembling a temporal anomaly"; and the higher sap goals told by "Selene growing bigger and more robust", with "a new animation". Pick: "A. Each upgrade up to x3". Page, pictures, the name Whorls and all texts (version A) approved before they went in.
 - **The Eddy gives core memories to place:** the first kindled step is worth 1, the second 2 more, the third 3 more. Eleven places: one for each section reached, and one for everything. A place's next level costs one core memory more than its last. "Share out evenly" does it with one tap.
