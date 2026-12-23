@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageOps
 import numpy as np,os
 from collections import deque
 S=sys.argv[1].rstrip('/')+'/';O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','css','art','')
-# ORIGINALS: roots mind gardens grafts ember vault grove, i_<growth>, u_plaque (button, wood), u_hex, u_pearl, u_bead, u_slice, u_flame, all .webp
+# ORIGINALS: roots mind gardens grafts ember vault grove, i_<growth>, u_plaque (button, wood), u_pearl, u_bead, u_slice, u_flame, all .webp
 def sv(i,n,q=76): i.save(O+n+'.webp',quality=q,method=6)
 # one light for all: pull every picture's mean brightness towards the set's
 def grade(i,target):
@@ -34,8 +34,6 @@ w=p.crop((190,170,830,370)).resize((512,160),Image.LANCZOS)
 g=ImageOps.grayscale(w.filter(ImageFilter.GaussianBlur(.6)));lo=ImageOps.grayscale(w.filter(ImageFilter.GaussianBlur(30)))
 v=(np.asarray(g).astype(float)-np.asarray(lo));t=np.concatenate([np.concatenate([v,v[:,::-1]],1),np.concatenate([v[::-1],v[::-1,::-1]],1)],0)
 base=np.array([36,27,16.]);rgb=np.clip(base+t[...,None]*np.array([.62,.45,.27]),0,255).astype('uint8');W=Image.fromarray(rgb).resize((512,160),Image.LANCZOS);sv(W,'wood',80)
-# hexagon: turned on its point
-h=Image.open(S+'u_hex.webp').convert('RGB').crop((75,106,565,541)).rotate(90,expand=True).resize((200,220),Image.LANCZOS);sv(ImageEnhance.Brightness(h).enhance(.85),'hex',78)
 # round things
 def disc(n,box,size,out,q=84):
   i=Image.open(S+n+'.webp').convert('RGB').crop(box).resize((size*2,size*2),Image.LANCZOS);m=Image.new('L',i.size,0);ImageDraw.Draw(m).ellipse((3,3,size*2-4,size*2-4),fill=255);i.putalpha(m);sv(i.resize((size,size),Image.LANCZOS),out,q)

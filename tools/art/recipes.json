@@ -105,12 +105,6 @@
    "width": 768,
    "height": 768
   },
-  "hex": {
-   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single object, centred, seen exactly from the front, on an even flat black-brown background. The object: a six-sided wooden tile, a regular hexagon standing on one point, with a slender even raised rim of polished root all along its edge and a wide, flat, plain, dark polished centre with quiet grain.",
-   "seed": 44,
-   "width": 1024,
-   "height": 1024
-  },
   "ship-top": {
    "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. One single living wooden vessel, seen exactly from above: a smooth seed pod of polished dark wood drawn out in front into a slender pointed leaf, wrapped in raised curving root veins with a few thin lines of glowing amber sap, two long arms of thick twined roots that sweep backward and close behind it in a hoop, and curved leaf-shaped fins with fine leaf veins. Lit softly and evenly from the front, without cast shadows. Rich flowing wood grain and fine carved root ornament all over it. Around it only empty black-brown darkness. Biomechanical organic wood growth, smooth and ornate.",
    "seed": 22,
@@ -146,6 +140,30 @@
    "seed": 44,
    "width": 1536,
    "height": 1024
+  },
+  "menu-roots": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. The underside of a great old tree seen straight on. From one large round cut end of wood at the top centre, thick polished roots hang down and spread in ornate curves. Eight smooth oval root tubers hang from them in two rows, each one an open hollow bowl with a thick rolled rim of polished wood and an empty, plain, almost black inside. Thin root tails with fine hairs curl down from the lower end of every tuber, and a thin line of amber sap glows along each root. Behind them there is only soft black-brown darkness. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 55,
+   "width": 832,
+   "height": 880,
+   "start": "guide-roots.webp",
+   "denoise": 0.7
+  },
+  "menu-mind": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. A great round knot of living roots in the exact centre of the picture, wound in concentric folds, and at its heart one smooth glowing pearl of plain pale cyan light, evenly lit like a small moon. From the knot seven thick polished root arms sweep outward in one graceful spiral, each ending in a round open bowl with a thin smooth rolled rim of polished wood and an empty, plain, almost black inside. The seven bowls stand in a wide even circle around the knot. A hair-thin cyan vein glows along every arm. Around them there is only soft black-brown darkness. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 44,
+   "width": 832,
+   "height": 848,
+   "start": "guide-mind.webp",
+   "denoise": 0.7
+  },
+  "menu-grafts": {
+   "prompt": "Smooth painterly digital illustration, elegant Art Nouveau ornament, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow and small touches of pale cyan light, polished flowing surfaces, fine detail, calm mood. A slender young tree of polished living wood grows straight up out of thick old roots at the bottom of the picture, its branches spread evenly to the left and right in ornate curves. Seven large smooth oval seed pods sit on its branch ends, three on the middle stem one above the other and two on each side, each one an open hollow pod with a thick rolled rim of polished wood and an empty, plain, almost black inside, with a small pointed tip and two slim curling leaves at its foot. A thin line of amber sap glows along each branch. Behind it there is only soft black-brown darkness. Biomechanical organic wood growth, smooth and ornate.",
+   "seed": 22,
+   "width": 832,
+   "height": 880,
+   "start": "guide-grafts.webp",
+   "denoise": 0.7
   }
  }
 }
