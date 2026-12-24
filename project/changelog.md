@@ -3,12 +3,13 @@
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
 ## 0.31.0 (2026-12-24): saves that can't be lost
-Pick: "A. Save safety", six parts.
+Picks: "A. Save safety", six parts, then "Yes to all, with S7 and S8" for the messages and two more parts.
 - **Loading from text** shows both games side by side first. The game that is replaced is kept, also when a slot is started over. Before, its only copy was overwritten at once.
 - **Safety copies**, a button under More: from the last minutes, about half an hour and about two hours ago, from the last opening, and the last three games that were replaced. Any of them can be looked at, loaded or copied as text, damaged saves too. About 7 KB each, at most 49 KB a slot.
 - **A save from a later version** is left untouched. Before, a new game was written over it and the text could not be opened in the game.
 - **Broken numbers** are never saved. The game stops, says which number broke, and goes on from the last good save. Before, they turned into 0 without a word (5 of 5 tested).
-- **When something goes wrong** a bar says so, with details to copy, and another when the device doesn't let the game save. Nothing is sent.
+- **When something goes wrong** a bar says so, with details to copy. Nothing is sent.
+- **A device that doesn't let the game save** is named at once by a bar (S7); before, only the More page said so. **A save the browser can't read for a moment** is left alone (S8); before, a new game was written over it. A browser that says "nothing there" in place of an error still looks like a first start.
 - **Save:** format 2 as before, no new entry. New storage names beside the old ones: `seleneloop.copy`, `.before`, `.damaged2`. No pinned bot time moved.
 
 ## 0.30.0 (2026-12-24): returns by themselves, and faster stored time

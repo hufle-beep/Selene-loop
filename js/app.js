@@ -5,8 +5,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad:i => 'seleneloop.damaged.' + i, cur:'seleneloop.cur', set:'seleneloop.set',
   copy:(i, n) => 'seleneloop.copy.' + i + '.' + n, before:(i, n) => 'seleneloop.before.' + i + '.' + n, bad2:i => 'seleneloop.damaged2.' + i};   // since 0.31.0
-let storeOk = true;
-const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; return null; } };
+let storeOk = true, unread = false;   // unread: the last read failed, which is something else than nothing being there
+const get = k => { unread = false; try { return localStorage.getItem(k); } catch (e) { storeOk = false; unread = true; return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, put = (k, v) => { const ok = write(k, v); if (!ok) storeOk = false; return ok; };
 const drop = k => { try { localStorage.removeItem(k); } catch (e) { storeOk = false; } };
 const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
@@ -18,7 +18,7 @@ const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'o
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
 
 /* ----- saves ----- */
-let slot = Math.min(3, Math.max(1, +get(K.cur) || 1)), S, last = Date.now(), halted = false, busy = false, kept = [], copyOk = true;
+let slot = Math.min(3, Math.max(1, +get(K.cur) || 1)), S, last = Date.now(), halted = false, busy = false, kept = [], copyOk = true, late = false;
 const BEFORE = [0, 1, 2];   // how many replaced games a slot keeps
 // Every text a slot has, besides the game itself, the newest first: {name, raw, s (the game in it, or null), bad (broken numbers), newer, at}
 function read(raw, name){ const o = parse(raw), s = fromSave(o); return {name, raw, s, bad:s ? holes(o) : [], newer:newerSave(o), v:o && o.v, at:s ? s.at : 0}; }
@@ -29,8 +29,8 @@ function copies(i){
 }
 const aside = i => [K.bad(i), K.bad2(i)].map(get).filter(Boolean).map(raw => read(raw, 'Damaged save, set aside'));
 function setAside(i, raw){ const was = get(K.bad(i)); if (was && was !== raw) put(K.bad2(i), was); return put(K.bad(i), raw); }   // the last two are kept
-function readSlot(i, anyway){   // {S, how}: how = ok, copy (the save was damaged or gone, a safety copy took its place), holes (no copy either, so broken numbers are 0), damaged (nothing usable), newer (from a later version), full (damaged, and no room to set it aside), empty
-  const raw = get(K.slot(i)), r = raw && read(raw); if (r && r.newer) return {S:null, how:'newer', v:r.v};
+function readSlot(i, anyway){   // {S, how}: how = ok, copy (the save was damaged or gone, a safety copy took its place), holes (no copy either, so broken numbers are 0), damaged (nothing usable), newer (from a later version), full (damaged, and no room to set it aside), unread (the browser didn't hand it over), empty
+  const raw = get(K.slot(i)); late = unread && !!anyway; if (unread && !anyway) return {S:null, how:'unread'}; const r = raw && read(raw); if (r && r.newer) return {S:null, how:'newer', v:r.v};
   if (r && r.s && !r.bad.length) return {S:r.s, how:'ok', raw};
   const c = copies(i).find(x => x.newer || x.s && !x.bad.length), bad = r ? r.bad : []; if (c && c.newer) return {S:null, how:'newer', v:c.v, raw:c.raw};
   const safe = raw ? setAside(i, raw) : false; if (raw && !safe && !anyway) return {S:null, how:'full', raw};   // a damaged save is kept aside, never thrown away
@@ -41,6 +41,7 @@ const names = bad => `${bad.slice(0, 3).join(', ')}${bad.length > 3 ? ` and ${ba
 function save(){
   if (halted || !S) return false;
   S.at = last; const bad = holes(S); if (bad.length) { stop(bad); return false; }
+  if (late) { const w = get(K.slot(slot)); if (unread || w && !keepBefore(w)) { noRoom(); return false; } late = false; }   // begun without the save: nothing is written until it can be read again, and kept
   const t = toSave(S); storeOk = true; if (!put(K.slot(slot), t)) { noRoom(); return false; }
   FAULT.hide('store'); put(K.cur, String(slot)); keepCopy(t); return true;
 }
@@ -67,14 +68,14 @@ function noSwap(){ say({h:'Nothing was changed', x:'<p>There is no room on this 
 let stopped = null;   // shows again why the game has stopped
 function open(i, fresh, anyway){   // false when the slot can't be opened by this version
   const r = fresh ? {S:null, how:'empty'} : readSlot(i, anyway);
-  if (r.how === 'newer' || r.how === 'full') { if (!S) { slot = i; S = newGame(Date.now()); halted = true; } wait(i, r); return false; }   // nothing is written: the save waits for the right version
+  if (r.how === 'newer' || r.how === 'full' || r.how === 'unread') { if (!S) { slot = i; S = newGame(Date.now()); halted = true; } wait(i, r); return false; }   // nothing is written: the save waits for the right version
   slot = FAULT.slot = i; halted = false; kept = COPY_AGE.map((x, n) => { const o = parse(get(K.copy(i, n))); return o ? o.at : NaN; });
   S = r.S || newGame(Date.now()); last = Date.now();
   const lost = r.safe ? ' The damaged one is set aside, under Safety copies.' : '', broke = r.bad && r.bad.length ? ` Broken: ${names(r.bad)}.` : '';
   const note = {copy:`This slot\u2019s save was damaged or missing. The newest good copy was loaded. It was made ${ago(r.at)}.${broke}${lost}`, holes:`Some numbers in this slot\u2019s save were broken, and there was no good copy, so they start from 0.${broke}${lost}`, damaged:`This slot\u2019s save was damaged and there was no copy, so a new game was started.${lost}`}[r.how];
   if (r.S) put(K.bak(i), r.raw || toSave(r.S));   // as it was read, before this build changes anything in it
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
-  if (!r.S) drop(K.bak(i));
+  if (!r.S && !late) drop(K.bak(i));
   key = {}; busy = false; dlgAct = null; dlgQ.length = 0; if ($('dlg').open) $('dlg').close();
   if (note) say({h:'About this save', x:`<p>${esc(note)}</p>`});
   if (away > 0 || S.due || S.run) gone(away); else { S.at = Date.now(); save(); }
@@ -94,6 +95,7 @@ function stop(bad){   // a broken number is never saved: the game stands still, 
 const others = i => [1, 2, 3].filter(n => n !== i).map(n => [`${get(K.slot(n)) ? 'Play' : 'New game in'} slot ${n}`, () => { if (open(n)) go('grow'); }]);
 function wait(i, r){   // at the start the game waits here; from the Saves page the slot that is being played goes on
   const rest = [['Copy the save', () => copied(r.raw || get(K.slot(i)), d)], ...(halted ? others(i) : [[`Stay in slot ${slot}`]])];
+  if (r.how === 'unread') return alone({col:true, h:'Your save can\u2019t be read right now', x:`<p>${APP ? 'The phone' : 'The browser'} didn\u2019t hand over the save in slot ${i}. Nothing was changed.</p>`, b:[['Try again', () => location.reload()], ...(halted ? [] : [[`Stay in slot ${slot}`]]), ['Play a new game for now', () => { if (open(i, false, true)) go('grow'); }, 'warn']]});
   const d = r.how === 'full' ? {col:true, h:'This save is damaged', x:`<p>The save in slot ${i} can\u2019t be read as it is, and there is no room on this device to set it aside. Nothing was changed. Copy it first if you want to keep it.</p>`, b:[...rest, ['Go on without it', () => { if (open(i, false, true)) go('grow'); }, 'warn']]}
     : {upd:true, col:true, h:'This save needs a newer version', get x(){ return `<p>The save in slot ${i} was written by a later version of the game (save format ${esc(r.v)}, this one reads up to ${VERSION}). It is whole, and nothing was changed.</p>${APP && updTxt ? `<p>${esc(updTxt)}</p>` : ''}`; },
     b:[...(APP ? [['Get the update', () => { ACT.updget(); say(d); }]] : [['Look for the newer version', () => location.reload()]]), ...rest]};
