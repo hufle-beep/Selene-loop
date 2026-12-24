@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.22.0 (2026-12-23): the kindling, and the end of Act I
+Owner's pick: "C: B plus five new upgrades": the story, WARDEN's codes, a fire that burns on, and one more upgrade for it on every page.
+- **WARDEN's kindling codes:** once every study is finished, study points go into them by themselves, 30 billion in all. Ember, WARDEN and the bar at the top show how far they are. A return keeps them.
+- **The tree kindles by itself** when it is lit and the codes are complete. Selene catches the current again, WARDEN begins the long waking, and the voyage reaches year 330. Two new story moments.
+- **The fire has no last step any more.** Each step after the kindling gives all sap ×10. The Ember root, Kiln, Hearthfire and Warm hands work again.
+- **Five new upgrades, all for the fire:** Draught root (Roots), Ash glaze (Bark), Steady burning (WARDEN), Fire-keeping (Grafts), and in the Gardens every K-7 warms the fire a second time.
+- **New paintings** for Roots, the Bark, WARDEN and Grafts, each with one more bowl. The echoes to spend stand in the middle at the top of Grafts.
+- **Hours, always open / 10-minute / 3-minute looks:** kindled at 10.7 / 19.9 / 25.0, the fifth step after it at 11.0 / 20.3 / 25.4. Nothing before the lit tree changes, and no pinned bot time moved.
+- **Save:** three new entries, `codes`, `kindled` and `blaze`, and the four new upgrades; still version 2. Every older save loads with all it had. Points that lay idle on a lit tree go into the codes, and the story tells of the lit tree once more.
+- **Roots that follow the last life** keep the Ember root's places while the lit tree waits, and use them again after the kindling.
+
 ## 0.21.0 (2026-12-23): Roots that follow the last life
 Owner's ask: "for the roots, the automation now only allows to equally distribute, there should also be an option to follow the setup of the previous return too". Pick: "1. Same order as last life".
 - **Under Roots, after the first return: "Share evenly" or "Like last life".** Following places the points in the same order as in the life before. Points that life had no place for go to the root with the lowest level.

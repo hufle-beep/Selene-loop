@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.30.0 (2026-12-24): returns by themselves, and faster stored time
+Picks: "A. Returns at once, plus 20× and 50×", version 1 of each new text, and for Roots "B. Keep the order, extra points wait".
+- **"Return by itself"**, a switch under Grafts from the Long Current on, off at first: she returns as soon as enough rings are closed, also while the player is away. The Eddy stays the player's choice. While automatic buying is off for time away or stored time, it waits too.
+- **Stored time** can be used at 20 times the speed from the Ember Crown on, and at 50 times after the first time through the Eddy. The store stays at 72 hours.
+- **Roots, Like last life:** while that switch is on, the order never shrinks. Lives that end early would have cut it from 103 points to 74 within hours. Extra points still wait for the player.
+- **Screen:** the report after an absence counts returns and echoes. What is folded open stays open and nothing jumps when a page is rebuilt.
+- **Hours from the kindling to orbit** with the switch on, always open / 10-minute / 3-minute looks: 7.6 / 12.2 / 16.4 (9.2 / 23.5 / 26.4 by hand).
+- **Save:** one new entry, `autoRet`; still version 2. All 26 older test saves play on for two hours exactly as in 0.29.4. No pinned bot time moved.
+
 ## 0.29.4 (2026-12-24): battery and heat
 The owner plays on an older phone: "Both battery drain and heat are issues". Pick: "A. Calmer, and resting when untouched".
 - **Calmer:** Selene, the trunk and the rooms are drawn about 12 times a second (30 and 20 before), 30 while a page scrolls. Selene is a little less sharp. Glows, flames and shines move in small steps, and the numbers follow 4 times a second. Pulses stay exact.
@@ -109,14 +118,3 @@ Owner's picks: "A: five sections with wintering" (this is its first push; winter
 - **Gardens, after the first return: "Share evenly" or "Like last return".** New K-7s then keep the shares the posts had at the last return, within the same limit and through later returns, until K-7s are sent by hand again.
 - **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 66.5 / 49.8 / 53.9. Nothing up to the kindling changes. One pinned bot time changed with the pick: after the kindling the fire climbs more slowly, and the Long Current opens 4.2 h later, always open.
 - **Save:** three new entries, `asLast`, `crewWas` and `early`; still version 2. Every older save loads with all it had.
-
-## 0.22.0 (2026-12-23): the kindling, and the end of Act I
-Owner's pick: "C: B plus five new upgrades": the story, WARDEN's codes, a fire that burns on, and one more upgrade for it on every page.
-- **WARDEN's kindling codes:** once every study is finished, study points go into them by themselves, 30 billion in all. Ember, WARDEN and the bar at the top show how far they are. A return keeps them.
-- **The tree kindles by itself** when it is lit and the codes are complete. Selene catches the current again, WARDEN begins the long waking, and the voyage reaches year 330. Two new story moments.
-- **The fire has no last step any more.** Each step after the kindling gives all sap ×10. The Ember root, Kiln, Hearthfire and Warm hands work again.
-- **Five new upgrades, all for the fire:** Draught root (Roots), Ash glaze (Bark), Steady burning (WARDEN), Fire-keeping (Grafts), and in the Gardens every K-7 warms the fire a second time.
-- **New paintings** for Roots, the Bark, WARDEN and Grafts, each with one more bowl. The echoes to spend stand in the middle at the top of Grafts.
-- **Hours, always open / 10-minute / 3-minute looks:** kindled at 10.7 / 19.9 / 25.0, the fifth step after it at 11.0 / 20.3 / 25.4. Nothing before the lit tree changes, and no pinned bot time moved.
-- **Save:** three new entries, `codes`, `kindled` and `blaze`, and the four new upgrades; still version 2. Every older save loads with all it had. Points that lay idle on a lit tree go into the codes, and the story tells of the lit tree once more.
-- **Roots that follow the last life** keep the Ember root's places while the lit tree waits, and use them again after the kindling.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.29.4). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.30.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -43,17 +43,15 @@ Last updated: 2026-12-24 (0.29.4). The order is Claude's proposal; the owner can
 - 0.29.2 Tessaly waits for three times through the Eddy, so short visits get its whole story.
 - 0.29.3 Roots that follow the last life alone and leave extra points for the player, and echoes that buy one of each memory per round.
 - 0.29.4 a calmer picture that rests after a minute without a touch, for battery and heat; clear rings on the small trunk, and the year beside them.
+- 0.30.0 returns by themselves from the Long Current on, and stored time at 20 and 50 times the speed.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
 **Standing rule (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, more with every step.
 
 ## 1. More automation
-- **Returns stay by hand for now** (owner, 2026-12-22).
-- **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
-- **Named root setups** to switch between.
-- **Upgrades for stored time:** a larger store or higher speeds.
-- **Play feedback** on 0.29.4: battery and heat above all.
+- Returns by themselves and faster stored time: done with 0.30.0.
+- **Play feedback** on 0.29.4 and 0.30.0: battery and heat above all.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
@@ -87,13 +85,17 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
 - **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
+- **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.
 
 ## Order of the open steps (Claude's proposal, 2026-12-24)
-Act III is tabled for now (owner, 2026-12-24). Before it, one push each: automation (setups, stored time, returns by themselves), the first hour (the wait before the Bark, milestones, ideas from other games), depth (memory tree, Roots), Act II (star charts, long brake, picture of Tessaly), finish (sound, painted heartwood).
+Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (the wait before the Bark, milestones, ideas from other games), depth (memory tree, Roots), Act II (star charts, long brake, picture of Tessaly), finish (sound, painted heartwood, Selene's loose tips).
 
 ## Open, options later
 Everything above except the finished steps. Nothing here has been analysed in full yet.
 
 ## Looked at and dropped (2026-12-24)
+- **Named root setups:** none of four beat sharing evenly. Always open, orbit came 0.9 to 10 h later; with visits the best only came out even.
+- **A larger store for time away:** with looks of 10 minutes or more at most 35 of the 72 hours were ever used.
+- **Returns by themselves from the first return on:** they throw lives away before memory can spend itself; the kindling came at 29.7 h in place of 10.2.
 - **Automation that leaves out pulse upgrades** once pulses are at 0.1 s: the kindling comes at the same time, orbit at 19.98 h in place of 19.45, always open. Visits: no difference.
 - **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.
