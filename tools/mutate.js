@@ -17,8 +17,8 @@ for (const [a, b] of OPS) for (const m of src.matchAll(a)) {
 all.sort((x, y) => x.at - y.at);
 const n = Math.min(want, all.length), pick = Array.from({length:n}, (_, i) => all[Math.floor((i + .5) * all.length / n)]);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'selene-mutate-'));
-// The week-long run is left out: it takes most of the time, and a run cut off by the timeout would count as a fault caught.
-const run = (dir, files) => new Promise(done => { const p = spawn('node', ['--test', '--test-skip-pattern=a week away', ...files], {cwd:dir, stdio:'ignore', timeout:400000}); p.on('close', c => done(c !== 0)); });   // true when a test fails
+// The run of two days away is left out: it takes most of the time, and a run cut off by the timeout would count as a fault caught.
+const run = (dir, files) => new Promise(done => { const p = spawn('node', ['--test', '--test-skip-pattern=two days away', ...files], {cwd:dir, stdio:'ignore', timeout:400000}); p.on('close', c => done(c !== 0)); });   // true when a test fails
 const test = async dir => await run(dir, ['tests/rules.test.js', 'tests/saves.test.js']) || run(dir, ['tests/pacing.test.js']);   // the bot runs take longest, so only for faults the quick tests let pass
 const copy = (name, text) => { const d = path.join(tmp, name); for (const f of ['js', 'tests', 'tools', 'index.html']) fs.cpSync(path.join(root, f), path.join(d, f), {recursive:true}); fs.writeFileSync(path.join(d, file), text); return d; };
 (async () => {

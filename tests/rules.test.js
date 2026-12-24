@@ -138,9 +138,9 @@ test('what is kept between pulses follows every change', () => {
   const speed = [R.pulseSpeed(T)]; for (const t of ['tier1', 'tier2', 'tier3', 'tier4']) { T.mem[t] = 1; speed.push(R.pulseSpeed(T)); } T.sec++; speed.push(R.pulseSpeed(T)); assert.deepEqual(speed, [...speed].sort((a, b) => a - b)); assert.ok(speed[1] > speed[0] && speed[2] > speed[1] && speed[3] > speed[2]);
   assert.equal(R.sapMult(R.newGame(0)), 1, 'another game does not get the last one\u2019s');
 });
-test('a week away stays finite and quick', () => {
+test('two days away, the most that counts, stay finite and quick', () => {
   const S = require('../tools/bot.js').play('open').state, t = Date.now(); R.advance(S, R.AWAY_MAX); const ms = Date.now() - t;
-  const bad = JSON.stringify(all(S), (k, v) => typeof v === 'number' && !isFinite(v) ? 'BAD' : v); assert.ok(!bad.includes('BAD') && !bad.includes('null')); assert.ok(ms < 20000, ms + ' ms'); console.log('week away: ' + ms + ' ms, made ' + S.life.made.toExponential(1));
+  const bad = JSON.stringify(all(S), (k, v) => typeof v === 'number' && !isFinite(v) ? 'BAD' : v); assert.ok(!bad.includes('BAD') && !bad.includes('null')); assert.ok(ms < 20000, ms + ' ms'); console.log('away: ' + ms + ' ms, made ' + S.life.made.toExponential(1));
 });
 test('numbers read well', () => {
   assert.deepEqual([0, 9.96, 12.5, 999.9, 1000, 1e6, 999999, 1.5e15].map(R.fmt).map(x => x.replace('\u00a0', ' ')), ['0', '9.9', '12.5', '999', '1.00 K', '1.00 M', '999 K', '1.50 Qa']);
@@ -598,8 +598,8 @@ test('a full upgrade does in the game exactly what its last number says', () => 
 });
 const {play} = require('../tools/bot.js');   // stored time, 0.20.0
 const same = (a, b) => assert.deepEqual(JSON.parse(R.toSave(a)), JSON.parse(R.toSave(b))), twin = S => R.fromSave(JSON.parse(R.toSave(S))), HOUR = 3600e3;
-test('stored time: at most 72 hours, the rest is handed back, and nothing below zero goes in', () => {
-  const S = R.newGame(0); assert.equal(R.BANK_MAX, 72 * HOUR); assert.equal(R.AWAY_MAX, 168 * HOUR); assert.deepEqual([S.bank, S.pace, S.buy], [0, 1, true]); assert.equal(R.storeTime(S, 50 * HOUR), 0); assert.equal(R.storeTime(S, 30 * HOUR + .4), 8 * HOUR); assert.equal(S.bank, 72 * HOUR); assert.equal(R.storeTime(S, -5), 0); assert.equal(S.bank, 72 * HOUR);
+test('stored time: at most 48 hours, the rest is handed back, and nothing below zero goes in', () => {
+  const S = R.newGame(0); assert.equal(R.BANK_MAX, 48 * HOUR); assert.equal(R.AWAY_MAX, 48 * HOUR); assert.deepEqual([S.bank, S.pace, S.buy], [0, 1, true]); assert.equal(R.storeTime(S, 30 * HOUR), 0); assert.equal(R.storeTime(S, 26 * HOUR + .4), 8 * HOUR); assert.equal(S.bank, 48 * HOUR); assert.equal(R.storeTime(S, -5), 0); assert.equal(S.bank, 48 * HOUR);
 });
 test('speeds: 1, 2, 5 and 10 from the start; none faster than 1 without stored time, and 1 can always be chosen', () => {
   const S = R.newGame(0); assert.deepEqual(R.PACES, [1, 2, 5, 10, 20, 50]); assert.ok(!R.setPace(S, 5) && S.pace === 1 && R.setPace(S, 1)); S.bank = 1; for (const p of [2, 5, 10, 1]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, 0, NaN, '5', 20, 50]) assert.ok(!R.setPace(S, p) && S.pace === 1);
@@ -640,9 +640,9 @@ test('automatic buying off: nothing buys itself while stored time runs, sap and 
 });
 test('a return leaves the stored time, the speed and the buying switch alone', () => { const S = play('open', {goal:5}).state; S.life.sr = 200; S.bank = 5 * HOUR; S.pace = 2; S.buy = false; assert.ok(R.doReturn(S)); assert.deepEqual([S.bank, S.pace, S.buy], [5 * HOUR, 2, false]); });
 test('time away waits in the save until it is used or stored: none is lost, none counts twice', () => {
-  const S = play('open', {maxH:1}).state; S.bank = 10 * HOUR; S.pace = 5; S.due = 70 * HOUR; const k = twin(S), u = twin(S); assert.equal(k.due, 70 * HOUR);
-  assert.equal(R.keepDue(k), 8 * HOUR); assert.deepEqual([k.bank, k.due, k.run, k.pace], [72 * HOUR, 0, 0, 1]); R.useDue(u); assert.deepEqual([u.bank, u.due, u.run, u.pace], [10 * HOUR, 0, 70 * HOUR, 5]);
-  R.useBank(u); assert.deepEqual([u.bank, u.run, u.pace], [0, 80 * HOUR, 1]); u.run = 0; R.useTime(u, 200 * HOUR); assert.equal(u.run, 168 * HOUR); R.useTime(u, HOUR); assert.equal(u.run, 169 * HOUR);
+  const S = play('open', {maxH:1}).state; S.bank = 10 * HOUR; S.pace = 5; S.due = 46 * HOUR; const k = twin(S), u = twin(S); assert.equal(k.due, 46 * HOUR);
+  assert.equal(R.keepDue(k), 8 * HOUR); assert.deepEqual([k.bank, k.due, k.run, k.pace], [48 * HOUR, 0, 0, 1]); R.useDue(u); assert.deepEqual([u.bank, u.due, u.run, u.pace], [10 * HOUR, 0, 46 * HOUR, 5]);
+  R.useBank(u); assert.deepEqual([u.bank, u.run, u.pace], [0, 56 * HOUR, 1]); u.run = 0; R.useTime(u, 200 * HOUR); assert.equal(u.run, 48 * HOUR); R.useTime(u, HOUR); assert.equal(u.run, 49 * HOUR);
   u.run = 1000000; let v = twin(u); const w = twin(u); while (v.run) { R.runTime(v, 300000); v = twin(v); } R.advance(w, 1000000); w.run = 0; same(v, w);   // closed and opened again after every slice
   const h = play('open', {maxH:2}).state, b = JSON.stringify(h.life.b); h.run = HOUR; R.runTime(h, HOUR, true); assert.equal(JSON.stringify(h.life.b), b); h.run = HOUR; R.runTime(h, HOUR, false); assert.notEqual(JSON.stringify(h.life.b), b);
 });
@@ -977,6 +977,15 @@ test('the rewards come in thirds: a thirtieth a level, 1 of 3 levels, 2 of 6 K-7
 test('each challenge and each reward is told once, at home only, and a page whose reward was whole tells no new one', () => {
   const S = begun('mind1', S => { S.log = ['wake']; }); S.lone = ['roots', 'bark', 'grafts', 'gardens']; S.log = []; assert.ok(!R.tell(S).some(b => /^(trials|dry|pile|unasked|looking|room)$/.test(b.id)), 'older rewards are told at home alone'); finish(S); assert.equal(S.tries.mind1.news, true, 'the screen has it to tell, also after a new start'); assert.equal(R.fromSave(all(S)).tries.mind1.news, true); const ids = R.tell(S).map(b => b.id); assert.ok(ids.includes('trials') && ids.includes('won_mind1') && !ids.includes('won_bark1')); assert.ok(!R.tell(S).some(b => /^(trials|won_)/.test(b.id)));
   const W = orbiter(S => { S.lone = ['mind']; S.tries.mind1 = won(); }); assert.ok(!R.tell(W).some(b => b.id === 'won_mind1')); assert.equal(R.TRIALS.length, 15); for (const x of R.TRIALS) assert.ok(R.STORY.some(b => b.id === 'won_' + x.id));
+});
+// Every round won makes everything 5% stronger (0.40.0)
+test('each round won makes everything 5% stronger, once: at home for all, in a challenge for those of the other pages, and never for a page won whole before', () => {
+  const at = (ids, f) => G(S => { S.sec = 9; for (const id of ids) S.tries[id] = won(); f && f(S); }), ids = R.TRIALS.map(x => x.id), v = S => R.allV(S), near = (a, b, t) => assert.ok(Math.abs(a / b - 1) < 1e-9, `${t}: ${a} ${b}`);
+  assert.equal(v(at([])), 1); for (const n of [1, 2, 5, 15]) near(v(at(ids.slice(0, n))) / 1.05 ** n, 1, n + ' rounds'); assert.equal(R.roundV(15).toFixed(2), '2.08'); assert.equal(v(at([], S => { S.lone = R.LONE.map(x => x.id); })), 1);
+  { const S = at(['bark1']); S.tries.bark1.n = 9; near(v(S), 1.05, 'a repeat'); S.tries.mind1 = won(); near(v(S), 1.05 ** 2, 'counted at once'); delete S.tries.mind1; near(v(S), 1.05, 'and no longer than it stands'); near(v(R.fromSave(all(S))), 1.05, 'after loading'); }
+  const S = begun('bark2', S => { S.tries = {roots1:won(), roots2:won(), mind1:won()}; }); near(v(S), 1.05 ** 3, 'inside'); const a = R.sapMult(S); S.tries = {}; near(a / R.sapMult(S), 1.05 ** 3, 'all sap'); S.tries = {roots1:won(), roots2:won(), mind1:won()}; finish(S); assert.equal(R.roundsWon(S), 5); near(R.roundV(R.roundsWon(S)), 1.05 ** 5, 'home');
+  for (const f of ['sapMult', 'tendSpeed', 'fireGain', 'studyGain', 'woundYield']) near(R[f](at(['gardens1'])) / R[f](at([])), 1.05, f);
+  { const m = ids => R.makes(at(ids, S => { S.life.n[1] = 10; }), 1), e = ids => R.echoGain(at(ids, S => { S.crew.beds = 90; S.life.sr = 200; S.returns = 50; })); near(m(['gardens1']) / m([]), 1.05, 'growths made by growths'); assert.ok(e([]) > 1e5 && Math.abs(e(['gardens1']) / e([]) - 1.05) < 1e-4, 'echoes'); }
 });
 // Rounds two and three (0.39.0)
 test('a round opens only once the one before it on the same page is won; a reward that was whole before opens none', () => {

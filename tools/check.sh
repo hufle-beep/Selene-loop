@@ -7,5 +7,5 @@ for f in js/*.js sw.js tools/*.js tests/*.js; do node --check "$f" || { echo "SY
 W=$(mktemp -d); s=$(date +%s); fail=0; b=
 node --test --test-concurrency=1 tests/*.test.js > "$W/tests" 2>&1 || fail=1
 [ "$1" = quick ] || { b=1; timeout 480 node tests/browser.js > "$W/browser" 2>&1 || fail=1; }
-grep -E '^\s*not ok|^# (pass|fail|week)|error:' "$W/tests"; [ -z "$b" ] || grep -E '^(FAIL|ERR|browser)' "$W/browser"
+grep -E '^\s*not ok|^# (pass|fail|away)|error:' "$W/tests"; [ -z "$b" ] || grep -E '^(FAIL|ERR|browser)' "$W/browser"
 echo "time: $(( $(date +%s) - s )) s, $([ $fail = 0 ] && echo ALL OK || echo FAILURES)"; rm -r "$W"; exit $fail
