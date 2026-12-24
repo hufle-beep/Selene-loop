@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.32.0 (2026-12-24): the game survives its own errors
+Pick: "F. The game survives its own errors".
+- **A mistake in the rules** no longer keeps the game from opening. It stops, the save stays as it was with all time away, and the update, the safety copies and the other slots are within reach. Before, an absence froze the first opening and left the next ones empty, each using up some of the time away.
+- **A game that can't start at all** shows a page with the saves to copy and, in the app, the update.
+- **An error while drawing** costs only that part of the screen; before, Selene stood still until the page was scrolled.
+- **An older page** that missed the browser's message no longer saves over a newer game.
+- **Pop-ups** take no answer in their first 0.4 seconds and none from a held Enter key. Before, a double tap could send her through the Eddy unread (6 of 6 tries).
+- **The app's update:** a file that is just being swapped is tried again three times, no second download starts while Android asks for its permission, and GitHub's limit, a missing version and an unknown build are named for what they are.
+- **"Return to Selene?"** follows the game's numbers. **New Bark plates** bring their strength with them. **The Eddy's hint** at the Contested Boughs no longer goes away after 20 lives. The credits no longer call the texts placeholders.
+- **For later repairs:** a save can be put right once by a named repair, and every entry of the save is marked as staying or starting over at the Eddy.
+- **Save:** two new entries, `held` and `fixed`, about 24 bytes; still version 2. Of the 27 older test saves 26 play on for two hours exactly as in 0.31.0; the one in the middle of the fight differs through the plates alone. No pinned bot time moved.
+
 ## 0.31.0 (2026-12-24): saves that can't be lost
 Picks: "A. Save safety", six parts, then "Yes to all, with S7 and S8" for the messages and two more parts.
 - **Loading from text** shows both games side by side first. The game that is replaced is kept, also when a slot is started over. Before, its only copy was overwritten at once.
@@ -108,13 +120,3 @@ Owner's asks: "a fighting section, like the Hunters in Cifi", with "several sect
 - **Nine new story moments** and a new ending for Tessaly, by Fable; pictures for four sections, the hive, the orbit, the Thorns and the boarders. The owner saw them first.
 - **Hours to orbit, always open / 10-minute / 3-minute looks:** 36.5 / 43.0 / 54.3. Nothing before the Contested Boughs changes, and no pinned bot time moved.
 - **Save:** two new entries, `fight` and `autoHusk`; still version 2. All 20 older test saves load and play six hours on with every number as in 0.24.0. The story tells of Tessaly once more.
-
-## 0.24.0 (2026-12-23): wintering
-Owner's pick: "A: five sections with wintering", its second push.
-- **Wintering, the second kind of return,** on the Grafts page from the Long Dark on. Selene drops her leaves and sleeps while the K-7s keep watch.
-- **Starts over:** sap, growths, roots, rings, echoes, grafted memory, deadwood, everything made at the Bark, WARDEN's studies and the fire's steps since the kindling. **Stays:** K-7s, the kindled tree, open sections and growths, the closed hull, every switch.
-- **Buds:** one for each kindled step past the highest a winter has begun at. Each makes all sap x10 and the fire x1.5 as fast, for good. Ember lists them among what feeds the fire.
-- **A hint for when to winter:** at least 4 buds, and half as many as there are. The tab gets its dot then. The game asks before a wintering, as before a return.
-- **Four new story moments** by Fable, seen and picked by the owner first. That first look is a rule in `CLAUDE.md` now. "Sprouted, again" no longer says that grafted memory stays for good.
-- **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 33.2 / 36.8 / 47.3, from 66.5 / 49.8 / 53.9. Nothing before the Long Dark changes, and no pinned bot time moved.
-- **Save:** two new entries, `buds` and `winters`; still version 2. All 19 older test saves load and play six hours on exactly as in 0.23.0.

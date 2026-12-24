@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.24.0 (2026-12-23): wintering
+Owner's pick: "A: five sections with wintering", its second push.
+- **Wintering, the second kind of return,** on the Grafts page from the Long Dark on. Selene drops her leaves and sleeps while the K-7s keep watch.
+- **Starts over:** sap, growths, roots, rings, echoes, grafted memory, deadwood, everything made at the Bark, WARDEN's studies and the fire's steps since the kindling. **Stays:** K-7s, the kindled tree, open sections and growths, the closed hull, every switch.
+- **Buds:** one for each kindled step past the highest a winter has begun at. Each makes all sap x10 and the fire x1.5 as fast, for good. Ember lists them among what feeds the fire.
+- **A hint for when to winter:** at least 4 buds, and half as many as there are. The tab gets its dot then. The game asks before a wintering, as before a return.
+- **Four new story moments** by Fable, seen and picked by the owner first. That first look is a rule in `CLAUDE.md` now. "Sprouted, again" no longer says that grafted memory stays for good.
+- **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 33.2 / 36.8 / 47.3, from 66.5 / 49.8 / 53.9. Nothing before the Long Dark changes, and no pinned bot time moved.
+- **Save:** two new entries, `buds` and `winters`; still version 2. All 19 older test saves load and play six hours on exactly as in 0.23.0.
+
 ## 0.23.0 (2026-12-23): Act II, its five sections
 Owner's picks: "A: five sections with wintering" (this is its first push; wintering is the next), and "for the K-7's distribution once automated, there should also be an option to follow the last return".
 - **Five sections after the kindling:** The Long Current, The Long Dark, Turnover, The Contested Boughs and Tessaly, at 1e105, 1e110, 1e120, 1e132 and 1e145 sap in one life. The bar at the top names the next one, the Log lists those found, and each moves the voyage 30 years on, to 480 at Tessaly.

@@ -4,7 +4,7 @@ An idle incremental game aboard *Selene*, a colony ship grown from living wood. 
 
 You are K-7, a seedling grown for a single task. Year 120 of 480: a meteor shower has torn the hull, the sap has stopped and 3,112 sleepers know nothing about it. Put down a root. When a life ends, what you learned is grafted into Selene for the next K-7.
 
-*Made with AI: programmed with the help of Claude by Anthropic. The texts are placeholders for now.*
+*Made with AI: programmed and written with the help of Claude by Anthropic, with pictures made by an image model on the maker's computer.*
 
 ## Play
 

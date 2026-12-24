@@ -90,3 +90,16 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 
 - Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
 - Scripts: the shared folder, `returns-last/`; older measurements: `changelog.md`.
+
+## WARDEN's studies
+- Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.
+- `S.move` is the move-on switch; it uses `studySort`. Resting a study also switches move-on off.
+- `S.done` still means the Heartwood's door. Bots: `play(style, {goal:4})` goes on to the gardens, `{goal:5}` to the Ember Crown, `{fire:10}` to the lit tree, `{fire:11}` to the first step after the kindling, `{desk:'flow'}` keeps every point on one study.
+- Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. Older builds: `restore-points.md`.
+
+## Clean final numbers (0.17.0)
+- **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end`; `rules.test.js` (`ENDS`) lists them all and checks the rule, the text and the effect.
+- `lvl(id, l)` gives what level l is worth, for every upgrade, kept once worked out. `end` is the last level, `from` the start (1 unless named), equal ratios between them, equal steps with `add` (Heartbeat, Echo). `per` is for those without a last level to show (New bark x2, Nurse logs x1.1) and for Sap flow (x10 a level, clean by itself). Ids must be unique across all four lists.
+- K-7 posts, Nurse logs and the K-7s' warmth have no final state and stay as they were.
+- `fx` shows what upgrades give, without empty decimals; `fmt` shows everything else.
+- Scripts: `clean-numbers/`. Folders named like this are in the project's shared folder.

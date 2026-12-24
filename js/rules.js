@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.31.0';
+const VERSION = 2, BUILD = '0.32.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
@@ -224,7 +224,7 @@ const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, high:0, life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, high:0, held:false, fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -283,7 +283,7 @@ const winterOpen = S => S.sec >= WINTER && S.sec < TESSALY;
 const crossed = S => S.sec >= TESSALY;
 const winterGain = S => winterOpen(S) ? S.blaze * (S.blaze + 1) / 2 : 0;        // core memories one touch sets
 const winterFrom = S => Math.max(WIN_FROM, S.buds + WIN_MORE);                // the kindled step from which the hint shows: past the furthest she has gone, however often that was
-const heldBack = S => S.sec === TESSALY - 1 && S.winters < TIMES && (S.life.made >= SECTIONS[TESSALY].at || S.hist.some(h => h.sap >= SECTIONS[TESSALY].at));   // a life since the last time through has made enough sap for Tessaly, and only the Eddy is missing; a return changes nothing about that
+const heldBack = S => S.sec === TESSALY - 1 && S.winters < TIMES && (S.held || S.life.made >= SECTIONS[TESSALY].at);   // a life since the last time through has made enough sap for Tessaly, and only the Eddy is missing; a return changes nothing about that (S.held)
 const winterDue = S => winterOpen(S) && S.blaze > 0 && (S.blaze >= winterFrom(S) || heldBack(S));   // only a hint: nothing in the rules depends on it
 const coreSeen = S => Math.max(S.coreSec, S.sec);            // a place opens with its section and stays open
 const coreOpen = (S, id) => coreSeen(S) >= CB[id].sec;
@@ -395,7 +395,7 @@ function spendDead(S){ for (let x; (x = barkNext(S)) && mendBuy(S, x.id);); }
 const huskNext = S => HUSKS.reduce((a, x) => S.fight.up[x.id] < x.max && huskOpen(S) && (!a || huskCost(S, x.id) < huskCost(S, a.id)) ? x : a, null);
 function huskBuy(S, id){
   if (!Object.hasOwn(HB, id) || !huskOpen(S) || S.fight.up[id] >= HB[id].max || S.fight.husk < huskCost(S, id)) return false;
-  S.fight.husk -= huskCost(S, id); S.fight.up[id]++; return true;
+  const W = S.fight, was = thorn(S, 'hp'); W.husk -= huskCost(S, id); W.up[id]++; if (W.hp > 0) W.hp += thorn(S, 'hp') - was; return true;   // new plates bring their strength with them (hp 0 is whole, or resting)
 }
 function spendHusks(S){ for (let x; (x = huskNext(S)) && huskBuy(S, x.id);); }
 function autoSpend(S){ if (S.autoMem && autoMemOpen(S)) spendEchoes(S); if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
@@ -446,6 +446,7 @@ function doReturn(S){
   const e = echoGain(S), L = S.life;
   S.echoes += e; S.echoesAll += e; S.returns++; S.rise++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
+  if (L.made >= SECTIONS[TESSALY].at) S.held = true;   // the list above forgets a life after twenty more
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
   if (!(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return
   S.late = 0; endLife(S); return e;
@@ -457,7 +458,9 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed'];
+// The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
+const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'autoHusk', 'held', 'life'];
 function doWinter(S){
   const b = winterGain(S); if (!b) return 0;
   S.high = Math.max(S.high, yearSteps(S)); S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
@@ -628,6 +631,16 @@ function runTime(S, ms, hold){ const x = Math.min(S.run, ms); S.run -= x; advanc
 /* ----- saves ----- */
 const num = (v, d = 0, max = 1e300) => typeof v === 'number' && isFinite(v) && v >= 0 ? Math.min(v, max) : d;
 const int = (v, d = 0, max = 1e9) => Math.floor(num(v, d, max));
+// Repairs for saves in which a fault left wrong amounts, the oldest first: {id, when:(S, o) => is it such a save?, fix:(S, o) => put it right}, o being the save as it was read.
+// Each save is asked once, and S.fixed keeps the ids, asked with a yes or a no: so nothing is put right twice, and a later game that happens to look the same is left alone.
+// A new game holds every id from the start. A safety copy or a text from before a repair doesn't, so it is asked when it comes back.
+// fix adds or takes away the difference the fault made and never sets an amount: the save may have grown since, or come from an older build. An id is never used again.
+const REPAIRS = [];
+function repair(S, o){
+  const had = Array.isArray(o.fixed) ? o.fixed.filter(x => typeof x === 'string').slice(0, 200) : [];
+  for (const x of REPAIRS) if (!had.includes(x.id)) { if (x.when(S, o)) x.fix(S, o); had.push(x.id); }
+  S.fixed = had;
+}
 function fromSave(o){   // takes any parsed JSON; returns a clean state, or null when it isn't a save
   if (!o || typeof o !== 'object' || !Number.isInteger(o.v) || o.v < 1 || o.v > VERSION || !o.life || typeof o.life !== 'object' || !o.mem) return null;
   const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, x.max || 1e6));
@@ -668,6 +681,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.log.forEach(k => S.told[k] = 1);
   if (old && !S.returns && !S.told.auto) S.autoGraft = false;   // 0.3.0 and 0.3.1 saved it on before anyone could see a switch
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
+  S.held = o.held === true || S.hist.some(h => h.sap >= SECTIONS[TESSALY].at);   // before 0.32.0 only the list knew
   const L = S.life = newLife(S), l = o.life;
   L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pts = num(l.pts); L.pulses = int(l.pulses, 0, 1e12); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
   L.pulses = Math.max(L.pulses, PULSE_SUM[L.pr]);   // rings closed under the amounts before 0.3.1 stay; pulses beyond them count towards the next ones
@@ -675,7 +689,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, 1500); });   // 1e300 sap buys 1,465 Rootlets
   L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < rootPts(S)) { L.graft[id]++; L.order.push(id); } });
   growthsOpen(S);   // points placed in an older build count as well
-  return S;
+  repair(S, o); return S;
 }
 // Before 0.29.0 each core memory gave the same four things and had no place, and four things made of husks helped Selene. Such a game gets every place it needs to have at least
 // what they gave: sap, the fire, pulses, study points and how often a pulse counts. It had reached the sections its highest year says.
