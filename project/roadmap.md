@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.30.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.31.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -44,6 +44,7 @@ Last updated: 2026-12-24 (0.30.0). The order is Claude's proposal; the owner can
 - 0.29.3 Roots that follow the last life alone and leave extra points for the player, and echoes that buy one of each memory per round.
 - 0.29.4 a calmer picture that rests after a minute without a touch, for battery and heat; clear rings on the small trunk, and the year beside them.
 - 0.30.0 returns by themselves from the Long Current on, and stored time at 20 and 50 times the speed.
+- 0.31.0 saves that can't be lost: copies to go back to, and nothing broken or newer written over.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 

@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.31.0 (2026-12-24): saves that can't be lost
+Picks: "A. Save safety", six parts, then "Yes to all, with S7 and S8" for the messages and two more parts.
+- **Loading from text** shows both games side by side first. The game that is replaced is kept, also when a slot is started over. Before, its only copy was overwritten at once.
+- **Safety copies**, a button under More: from the last minutes, about half an hour and about two hours ago, from the last opening, and the last three games that were replaced. Any of them can be looked at, loaded or copied as text, damaged saves too. About 7 KB each, at most 49 KB a slot.
+- **A save from a later version** is left untouched. Before, a new game was written over it and the text could not be opened in the game.
+- **Broken numbers** are never saved. The game stops, says which number broke, and goes on from the last good save. Before, they turned into 0 without a word (5 of 5 tested).
+- **When something goes wrong** a bar says so, with details to copy. Nothing is sent.
+- **A device that doesn't let the game save** is named at once by a bar (S7); before, only the More page said so. **A save the browser can't read for a moment** is left alone (S8); before, a new game was written over it. A browser that says "nothing there" in place of an error still looks like a first start.
+- **Save:** format 2 as before, no new entry. New storage names beside the old ones: `seleneloop.copy`, `.before`, `.damaged2`. No pinned bot time moved.
+
 ## 0.30.0 (2026-12-24): returns by themselves, and faster stored time
 Picks: "A. Returns at once, plus 20× and 50×", version 1 of each new text, and for Roots "B. Keep the order, extra points wait".
 - **"Return by itself"**, a switch under Grafts from the Long Current on, off at first: she returns as soon as enough rings are closed, also while the player is away. The Eddy stays the player's choice. While automatic buying is off for time away or stored time, it waits too.
@@ -108,13 +118,3 @@ Owner's pick: "A: five sections with wintering", its second push.
 - **Four new story moments** by Fable, seen and picked by the owner first. That first look is a rule in `CLAUDE.md` now. "Sprouted, again" no longer says that grafted memory stays for good.
 - **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 33.2 / 36.8 / 47.3, from 66.5 / 49.8 / 53.9. Nothing before the Long Dark changes, and no pinned bot time moved.
 - **Save:** two new entries, `buds` and `winters`; still version 2. All 19 older test saves load and play six hours on exactly as in 0.23.0.
-
-## 0.23.0 (2026-12-23): Act II, its five sections
-Owner's picks: "A: five sections with wintering" (this is its first push; wintering is the next), and "for the K-7's distribution once automated, there should also be an option to follow the last return".
-- **Five sections after the kindling:** The Long Current, The Long Dark, Turnover, The Contested Boughs and Tessaly, at 1e105, 1e110, 1e120, 1e132 and 1e145 sap in one life. The bar at the top names the next one, the Log lists those found, and each moves the voyage 30 years on, to 480 at Tessaly.
-- **The five fire upgrades of 0.22.0 come one by one**, one with each section: Draught root, Ash glaze, Steady burning, every K-7 warming the fire twice, Fire-keeping. A game kindled in 0.22.0 keeps all five.
-- **Nine new story moments**, and a new last paragraph for the kindling, written by Fable (owner's wish).
-- **K-7s: at most 5 more at one post than at the emptiest.** After that new ones go where the fewest are. What is already further ahead stays.
-- **Gardens, after the first return: "Share evenly" or "Like last return".** New K-7s then keep the shares the posts had at the last return, within the same limit and through later returns, until K-7s are sent by hand again.
-- **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 66.5 / 49.8 / 53.9. Nothing up to the kindling changes. One pinned bot time changed with the pick: after the kindling the fire climbs more slowly, and the Long Current opens 4.2 h later, always open.
-- **Save:** three new entries, `asLast`, `crewWas` and `early`; still version 2. Every older save loads with all it had.

@@ -3,10 +3,11 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad:i => 'seleneloop.damaged.' + i, cur:'seleneloop.cur', set:'seleneloop.set'};
-let storeOk = true;
-const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; return null; } };
-const put = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { storeOk = false; return false; } };
+const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad:i => 'seleneloop.damaged.' + i, cur:'seleneloop.cur', set:'seleneloop.set',
+  copy:(i, n) => 'seleneloop.copy.' + i + '.' + n, before:(i, n) => 'seleneloop.before.' + i + '.' + n, bad2:i => 'seleneloop.damaged2.' + i};   // since 0.31.0
+let storeOk = true, unread = false;   // unread: a read has failed since this was last set to false, which is something else than nothing being there
+const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; unread = true; return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, put = (k, v) => { const ok = write(k, v); if (!ok) storeOk = false; return ok; };
 const drop = k => { try { localStorage.removeItem(k); } catch (e) { storeOk = false; } };
 const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
@@ -17,28 +18,111 @@ const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'o
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
 
 /* ----- saves ----- */
-let slot = Math.min(3, Math.max(1, +get(K.cur) || 1)), S, last = Date.now(), halted = false, busy = false, note = '';
-function readSlot(i){   // {S, how}: how = ok, backup (the save was damaged), damaged (nothing usable), empty
-  const raw = get(K.slot(i)); let s = raw && fromSave(parse(raw));
-  if (s) return {S:s, how:'ok'};
-  s = fromSave(parse(get(K.bak(i)) || 'null'));
-  if (raw) put(K.bad(i), raw);   // a damaged save is kept aside, never thrown away
-  return s ? {S:s, how:raw ? 'backup' : 'ok'} : {S:null, how:raw ? 'damaged' : 'empty'};
+let slot = Math.min(3, Math.max(1, +get(K.cur) || 1)), S, last = Date.now(), halted = false, busy = false, kept = [], copyOk = true, late = false, blind = unread;   // blind: which slot was played last could not be read either
+const BEFORE = [0, 1, 2];   // how many replaced games a slot keeps
+// Every text a slot has, besides the game itself, the newest first: {name, raw, s (the game in it, or null), bad (broken numbers), newer, at}
+function read(raw, name){ const o = parse(raw), s = fromSave(o); return {name, raw, s, bad:s ? holes(o) : [], newer:newerSave(o), v:o && o.v, at:s ? s.at : 0}; }
+function copies(i){
+  const list = [...BEFORE.map(n => [K.before(i, n), 'Before a change of game']), ...COPY_AGE.map((x, n) => [K.copy(i, n), '']), [K.bak(i), 'When the slot was last opened']], seen = new Set(), out = [];
+  for (const [k, name] of list) { const raw = get(k); if (raw && !seen.has(raw)) { seen.add(raw); out.push(read(raw, name)); } }
+  return out.sort((a, b) => b.at - a.at);
 }
-function save(){ if (halted || !S) return;   // at is the moment played up to, also while the page is hidden; what a catch-up still has to play is in the save too (S.run)
-  S.at = last; if (put(K.slot(slot), toSave(S))) put(K.cur, String(slot)); }
-function open(i, fresh){
-  slot = i; const r = fresh ? {S:null, how:'empty'} : readSlot(i);
+const aside = i => [K.bad(i), K.bad2(i)].map(get).filter(Boolean).map(raw => read(raw, 'Damaged save, set aside'));
+function setAside(i, raw){ unread = false; const was = get(K.bad(i)); if (unread) return false; if (was && was !== raw) put(K.bad2(i), was); return put(K.bad(i), raw); }   // the last two are kept
+function readSlot(i, anyway){   // {S, how}: how = ok, copy (the save was damaged or gone, a safety copy took its place), holes (no copy either, so broken numbers are 0), damaged (nothing usable), newer (from a later version), full (damaged, and no room to set it aside), unread (the browser didn't hand it over), empty
+  unread = blind && !anyway; const raw = get(K.slot(i)), r = raw && read(raw); if (r && r.newer) return {S:null, how:'newer', v:r.v};
+  if (r && r.s && !r.bad.length) { late = blind = false; return {S:r.s, how:'ok', raw}; }
+  const all = unread ? [] : copies(i); late = unread && !!anyway; if (unread && !anyway) return {S:null, how:'unread'}; blind = false;   // also when only the copies can't be read: they may be all there is
+  const c = all.find(x => x.newer || x.s && !x.bad.length), bad = r ? r.bad : []; if (c && c.newer) return {S:null, how:'newer', v:c.v, raw:c.raw};
+  const safe = raw ? setAside(i, raw) : false; if (raw && !safe && !anyway) return {S:null, how:'full', raw};   // a damaged save is kept aside, never thrown away
+  return c ? {S:c.s, how:'copy', at:c.at, bad, safe} : r && r.s ? {S:r.s, how:'holes', bad, safe} : {S:null, how:raw ? 'damaged' : 'empty', safe};
+}
+const names = bad => `${bad.slice(0, 3).join(', ')}${bad.length > 3 ? ` and ${bad.length - 3} more` : ''}`;
+// at is the moment played up to, also while the page is hidden; what a catch-up still has to play is in the save too (S.run). Says whether the game is saved.
+function save(){
+  if (halted || !S) return false;
+  S.at = last; const bad = holes(S); if (bad.length) { stop(bad); return false; }
+  let found = null; if (late) { unread = false; const w = get(K.slot(slot)); copies(slot); if (unread || w && !keepBefore(w)) { noRoom(); return false; } late = false; found = w; }   // begun without the save: nothing is written until it can be read again, and kept
+  const t = toSave(S); storeOk = true; if (!put(K.slot(slot), t)) { noRoom(); return false; }
+  FAULT.hide('store'); put(K.cur, String(slot)); keepCopy(t); if (found) lookAt(read(found, 'Before a change of game'), null); return true;
+}
+function noRoom(){ FAULT.show('store', 'The game can\u2019t save on this device right now. Copy your save and keep the text before you close the game.', [['Copy the save', () => toSave(S)]]); }
+// The safety copies, one after the other from the oldest, so that a write that fails loses nothing.
+function keepCopy(t){
+  const n = copyShift(S.at, kept); if (n) copyOk = true;
+  unread = false; for (let j = n - 1; j >= 0; j--) { const x = j ? get(K.copy(slot, j - 1)) : t; if (unread) { copyOk = false; return; } if (!x) continue; if (!write(K.copy(slot, j), x)) { copyOk = false; return; } kept[j] = j ? kept[j - 1] : S.at; }
+}
+// Two states of one game share a return they both remember
+const sameGame = (a, b) => a.hist.some(x => b.hist.some(y => x.ms === y.ms && x.sap === y.sap && x.n === y.n));
+// A game that is about to be replaced. With every place taken, an earlier state of a game that is kept further on makes room, or else the one that has grown for the
+// least time, so neither a row of short games nor one long game again and again can push out another
+function keepBefore(t){
+  unread = false; const all = BEFORE.map(n => get(K.before(slot, n))); if (unread) return false; if (all.includes(t)) return true;
+  const g = all.map(x => x && read(x)), me = read(t).s, over = (s, j) => (me && s.ms <= me.ms && sameGame(s, me)) || g.some((o, i) => i !== j && o && o.s && (s.ms < o.s.ms || s.ms === o.s.ms && j < i) && sameGame(s, o.s));
+  const worth = g.map((r, j) => !r ? -2 : r.newer ? Infinity : !r.s || over(r.s, j) ? -1 : r.s.ms); return write(K.before(slot, worth.indexOf(Math.min(...worth))), t);
+}
+// Everything that puts another game into this slot goes through here: a text, a safety copy, or none for a new game. The game that was there is kept first, or nothing happens.
+function swap(text){
+  const was = halted; if (!was && !save()) { if (!halted) noSwap(); return false; }   // a broken number has stopped the game: its last good save is what stays
+  unread = false; const now = get(K.slot(slot)); if (unread || (now ? !keepBefore(now) : !was)) { noSwap(); return false; }
+  if (text == null) { open(slot, true); return true; }
+  if (!put(K.slot(slot), text)) { noSwap(); return false; }
+  S = null; return open(slot);   // from here on the old game must not be saved over the new one
+}
+function noSwap(){ say({h:'Nothing was changed', x:'<p>A copy of the game in this slot couldn\u2019t be kept on this device, so it was left as it is.</p>', b:halted ? [['Back', stopped]] : null}); }   // a game that has stopped still needs its way on
+let stopped = null;   // shows again why the game has stopped
+function open(i, fresh, anyway){   // false when the slot can't be opened by this version
+  const r = fresh ? {S:null, how:'empty'} : readSlot(i, anyway);
+  if (r.how === 'newer' || r.how === 'full' || r.how === 'unread') { if (!S) { slot = i; S = newGame(Date.now()); halted = true; } wait(i, r); return false; }   // nothing is written: the save waits for the right version
+  slot = FAULT.slot = i; halted = false; kept = COPY_AGE.map((x, n) => { const o = parse(get(K.copy(i, n))); return o ? o.at : NaN; });
   S = r.S || newGame(Date.now()); last = Date.now();
-  if (r.how === 'backup') note = 'This slot\u2019s save was damaged, so its last backup was loaded. The damaged copy is kept.';
-  if (r.how === 'damaged') note = 'This slot\u2019s save was damaged and had no backup, so a new game was started. The damaged copy is kept.';
-  if (r.S) put(K.bak(i), toSave(r.S));
+  const lost = r.safe ? ' The damaged one is set aside, under Safety copies.' : '', broke = r.bad && r.bad.length ? ` Broken: ${names(r.bad)}.` : '';
+  const note = {copy:`This slot\u2019s save was damaged or missing. The newest good copy was loaded. It was made ${ago(r.at)}.${broke}${lost}`, holes:`Some numbers in this slot\u2019s save were broken, and there was no good copy, so they start from 0.${broke}${lost}`, damaged:`This slot\u2019s save was damaged and there was no copy, so a new game was started.${lost}`}[r.how];
+  if (r.S) put(K.bak(i), r.raw || toSave(r.S));   // as it was read, before this build changes anything in it
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
-  if (!r.S) drop(K.bak(i));
+  if (!r.S && !late) drop(K.bak(i));
   key = {}; busy = false; dlgAct = null; dlgQ.length = 0; if ($('dlg').open) $('dlg').close();
-  if (note) { say({h:'About this save', x:esc(note)}); note = ''; }
+  if (note) say({h:'About this save', x:`<p>${esc(note)}</p>`});
   if (away > 0 || S.due || S.run) gone(away); else { S.at = Date.now(); save(); }
+  return true;
 }
+const ago = at => { const ms = Date.now() - at; return !(at > 0) ? 'at an unknown time' : ms < 60000 ? 'just now' : `${hrs(ms)} ago`; };
+
+/* ----- when the game stops to keep a save, and the safety copies ----- */
+function alone(d){ dlgQ.length = 0; dlgAct = null; if ($('dlg').open) $('dlg').close(); say(d); }   // this pop-up in place of any other
+const copied = (t, d) => FAULT.copy(t, ok => say(ok ? {...d, x:d.x + '<p class="dim" role="status">Copied.</p>'} : {h:'Copy this text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done', () => say(d)]]}));   // back to the pop-up d afterwards
+function stop(bad){   // a broken number is never saved: the game stands still, and the time counts as time away once it goes on
+  halted = true; const t = `Selene Loop ${BUILD}\n${new Date().toISOString()}\nBroken numbers: ${bad.join(', ')}\n${toSave(S)}`, r = (unread = false, get(K.slot(slot))), lost = unread, c = r && read(r);
+  const d = {col:true, h:'The game has stopped', x:`<p>A number in the game broke (${esc(names(bad))}). Nothing broken was saved.</p><p>${c && c.s ? `Your last good save was made ${ago(c.at)}.` : lost ? 'Your last save can\u2019t be read right now.' : 'There is no earlier save in this slot.'}</p>`,
+    b:[[c && c.s || lost ? 'Go on from the last good save' : 'Start again', () => { if (open(slot)) go('grow'); }], ['Choose a safety copy', () => listCopies(stopped)], ...(c ? [['Copy the last good save', () => copied(r, d)]] : []), ['Copy the details', () => copied(t, d)], ...others(slot)]};
+  stopped = () => say(d); alone(d);
+}
+const others = i => [1, 2, 3].filter(n => n !== i).map(n => [`${get(K.slot(n)) ? 'Play' : 'New game in'} slot ${n}`, () => { if (open(n)) go('grow'); }]);
+function wait(i, r){   // at the start the game waits here; from the Saves page the slot that is being played goes on
+  const rest = [['Copy the save', () => copied(r.raw || get(K.slot(i)), d)], ...(halted ? others(i) : [[`Stay in slot ${slot}`]])];
+  if (r.how === 'unread') return alone({col:true, h:'Your save can\u2019t be read right now', x:`<p>${APP ? 'The phone' : 'The browser'} didn\u2019t hand over the save in slot ${i}. Nothing was changed.</p>`, b:[['Try again', () => location.reload()], ...(halted ? [] : [[`Stay in slot ${slot}`]]), ['Play a new game for now', () => { if (open(i, false, true)) go('grow'); }, 'warn']]});
+  const d = r.how === 'full' ? {col:true, h:'This save is damaged', x:`<p>The save in slot ${i} can\u2019t be read as it is, and there is no room on this device to set it aside. Nothing was changed. Copy it first if you want to keep it.</p>`, b:[...rest, ['Go on without it', () => { if (open(i, false, true)) go('grow'); }, 'warn']]}
+    : {upd:true, col:true, h:'This save needs a newer version', get x(){ return `<p>The save in slot ${i} was written by a later version of the game (save format ${esc(r.v)}, this one reads up to ${VERSION}). It is whole, and nothing was changed.</p>${APP && updTxt ? `<p>${esc(updTxt)}</p>` : ''}`; },
+    b:[...(APP ? [['Get the update', () => { ACT.updget(); say(d); }]] : [['Look for the newer version', () => location.reload()]]), ...rest]};
+  alone(d);
+}
+const place = s => `seedling ${s.returns + 1}, ${SECTIONS[s.sec].name}`;
+function listCopies(back){
+  const list = [...copies(slot), ...aside(slot)], d = {col:true, h:`Safety copies of slot ${slot}`, x:list.length ? '<p>Choose one to see what is in it. Nothing is loaded yet.</p>' : '<p>There are none yet. The first one is made while you play.</p>',
+    b:[...list.map(c => [`${c.name ? c.name + (c.at ? `, ${ago(c.at)}` : '') + ': ' : ''}${c.s ? (c.name ? '' : ago(c.at) + ': ') + place(c.s) : c.newer ? 'from a newer version' : 'can\u2019t be read'}`, () => lookAt(c, () => say(d)), 'left']), ['Close', back]]};
+  if (!back) d.b[d.b.length - 1].length = 1; say(d);
+}
+function lookAt(c, back){
+  const again = {h:c.name || `Copy made ${ago(c.at)}`, x:c.s ? versus(c, 'The copy') : `<p>${c.newer ? 'This save was written by a later version of the game. This one can\u2019t open it.' : 'This text can\u2019t be read as a saved game.'} You can copy it and keep it.</p>`};
+  again.b = [...(c.s ? [['Load this copy', () => load(c)]] : []), ['Copy its text', () => copied(c.raw, again)], back ? ['Back', back] : ['Keep my game']]; say(again);
+}
+// The game in this slot beside the one that would take its place
+function versus(c, name){
+  const r = halted ? get(K.slot(slot)) : '', a = halted ? r && read(r).s : S, b = c.s, col = f => `<td class="num">${a ? f(a) : '\u2013'}</td><td class="num">${f(b)}</td>`, row = (t, f) => `<tr><td>${t}</td>${col(f)}</tr>`;
+  return `<table class="vs"><tr><th></th><th>Slot ${slot} now</th><th>${name}</th></tr>${row('Section', s => SECTIONS[s.sec].name)}${row('Seedling', s => s.returns + 1)}${a && a.winters || b.winters ? row('Through the Eddy', s => s.winters) : ''}${row('Most sap in a life', s => fmt(s.best))}${row('Echoes, all in all', s => fmt(s.echoesAll))}${row('Time grown', s => hrs(s.ms))}${row('Saved', s => s === S ? 'now' : ago(s.at))}</table>
+    ${c.bad.length ? `<p class="bad">Some numbers in it are broken and start from 0: ${esc(names(c.bad))}.</p>` : ''}${a && a.ms > b.ms ? `<p class="bad">The game in slot ${slot} has grown for longer.</p>` : ''}${a ? `<p>The game in slot ${slot} now is kept under Safety copies.</p>` : ''}`;
+}
+function load(c){ const s = c.s; s.at = s.at || Date.now(); if (swap(toSave(s))) { go('grow'); toast('Save loaded'); } }
 
 /* ----- pop-ups ----- */
 const dlgQ = []; let dlgAct = null;
@@ -70,7 +154,7 @@ function gone(ms){
   if (S.due || (SET.gone === 'ask' && ms >= ASK_MIN)) S.due += ms;   // away again with the question still open: it is about both now
   else if (SET.gone === 'keep' && ms > 5000) { const lost = storeTime(S, ms); if (ms >= ASK_MIN) toast(`${hrs(ms - lost)} stored${lost ? '. The store is full' : ''}`); }
   else { const lg = S.run > 0 || ms >= ASK_MIN; useTime(S, ms); return catchUp(lg, '', ms > AWAY_MAX); }   // a short absence counts as playing
-  save(); if (S.run) catchUp(true); else draw();   // S.run: the game was closed in the middle of a catch-up
+  if (!save() && halted) return; if (S.run) catchUp(true); else draw();   // S.run: the game was closed in the middle of a catch-up
   if (S.due) askDue();
 }
 function askDue(){
@@ -97,11 +181,11 @@ function catchUp(lg, title, over){   // plays S.run. last stays where it is, so 
   const g = S; let total = S.run, was = total; const b = {sap:S.sapAll, r:rings(S), w:S.wounds, d:S.deadAll, l:levels(S), c:crewAll(S), f:S.fire + S.blaze, k:S.codes, e:S.echoesAll, t:S.returns, h:S.fight.all, v:waveOf(S), n:S.fight.kills};
   busy = true; save();
   (function part(){   // in slices, so a long absence never freezes the page
-    if (S !== g) return;   // another game was opened
+    if (S !== g || halted) return;   // another game was opened, or this one has stopped
     const t0 = Date.now(); if (S.run > was) total += S.run - was;
     while (S.run > 0 && Date.now() - t0 < 40) runTime(S, 600000, long && !S.buy || resting(S));
     const left = was = S.run; if (left > 0) { $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; return void setTimeout(part, 0); }
-    busy = false; save();
+    busy = false; if (!save() && halted) return;
     if (SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000) {
       const rows = [['Sap made', fmt(S.sapAll - b.sap)]]; if (S.returns > b.t) rows.push(['Returns', S.returns - b.t], ['Echoes', fmt(S.echoesAll - b.e)]); else rows.push(['Rings closed', rings(S) - b.r]);   // after a return the rings have started over
       if (S.sec >= 2) rows.push([b.w >= HULL ? 'Cuts pruned' : 'Wounds mended', S.wounds - b.w], ['Deadwood', fmt(S.deadAll - b.d)]);
@@ -442,12 +526,13 @@ const FAQ = [
   ['How does the watch work?', () => `The Thorns fight the boarders by themselves, one blow a second, also while you are away. There are ${GROUNDS.length} grounds, ${HIVE} in Selene and ${GROUNDS.length - HIVE} in the hive. Each has ${WAVES} fights of ${PACK} boarders, and the last fight of a ground is against strong ones. A ground that is won stays won. When the Thorns fall, they rest for ${REST} seconds and begin the ground they stand on again, with everything they have gained. Every boarder beaten brings experience, for their own level, and husks. No return stops them or takes anything from them.${winterOpen(S) ? ' The Eddy starts the fight over, from the first ground.' : ''}`, () => watchOpen(S)],
   ['What are husks for?', () => `They are spent under Watch. Three things make the Thorns stronger, and they have no last level.${autoHuskOpen(S) && !hiveLoose(S) ? ' A switch there spends husks by itself, the cheapest first.' : ''}${hiveLoose(S) ? ' Since the hive is cut loose the Thorns need nothing more.' : ''}`, () => watchOpen(S)],
   ['What year is it?', () => `The Ship log says. Selene\u2019s voyage takes ${VOYAGE} years, and the year moves on by ${YEAR_STEP} with each step forward${S.kindled ? `, and by ${YEAR_STEP * LEG} with each section after the kindling` : ''}. It follows what is done, however long that takes.`],
+  ['What are safety copies?', () => `Older states of the game in a slot, kept by themselves beside the save: from the last few minutes, from about half an hour and about two hours ago, and from when the slot was last opened. The last three games that were replaced are kept too, by loading another one or starting over; when a fourth comes, the one that has grown for the least time makes room. They are under More, Safety copies. If a save is ever damaged, the newest good copy takes its place. They are kept ${APP ? 'in this app' : 'in this browser'} only, so a save copied as text is still the safest.`],
   ['Are there keyboard shortcuts?', () => `Keys 1 to ${GROWTHS.length} grow each growth${retOpen(S) ? ' and R returns to Selene' : ''}.`],
 ];
 /* ----- the Android app: its own updates and save files (the page itself is the same everywhere) ----- */
 const APP = window.AndroidBridge && AndroidBridge.versionCode ? AndroidBridge : null, REPO = 'hufle-beep/Selene-loop', APK = `https://github.com/${REPO}/releases/download/android-latest/SeleneLoop.apk`;
 const mine = APP ? APP.versionCode() : 0; let newest = 0, updTxt = '', updBusy = false;
-const upd = t => { updTxt = t; T('updtxt', t); };
+const upd = t => { updTxt = t; T('updtxt', t); if (dlgAct && dlgAct.upd) fillDlg(); };
 function checkUpdate(manual){
   if (!APP) return; if (manual) upd('Checking GitHub\u2026');
   fetch(`https://api.github.com/repos/${REPO}/releases/tags/android-latest`, {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
@@ -458,10 +543,10 @@ function checkUpdate(manual){
 window.onAppUpdate = (state, msg) => { if (state !== 'progress') updBusy = false; upd(state === 'progress' ? `Downloading, ${msg}%` : String(msg)); };
 window.onAndroidExport = (ok, msg) => toast(ok ? 'Save file written' : 'Not saved: ' + msg);
 function vMore(){
-  const info = [1, 2, 3].map(i => { const s = i === slot ? S : fromSave(parse(get(K.slot(i)) || 'null')); return s ? `Seedling ${s.returns + 1}, ${SECTIONS[s.sec].name}` : get(K.slot(i)) ? 'Damaged save' : 'Empty'; });
+  const info = [1, 2, 3].map(i => { const raw = i !== slot && get(K.slot(i)), r = raw && read(raw), s = r ? r.s : i === slot && S; return s ? `Seedling ${s.returns + 1}, ${SECTIONS[s.sec].name}` : r && r.newer ? 'From a newer version' : i !== slot && copies(i).some(c => c.s) ? 'Damaged save, a safety copy is ready' : r ? 'Damaged save' : 'Empty'; });
   const row = (k, t, x) => `<div class="tr"><p>${t}<small>${x}</small></p>${togg('flip" data-id="' + k, SET[k] === 'on', t)}</div>`;
   const fld = (k, t, x, o) => `<div class="fld"><p>${t}<small>${x}</small></p>${seg(k, o)}</div>`;
-  build('v-more', JSON.stringify(SET) + info.join() + storeOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g, () => `
+  build('v-more', JSON.stringify(SET) + info.join() + storeOk + copyOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g, () => `
     <h2>Options</h2><div class="panel">
     ${fld('story', 'Story moments', 'Pop-up: the important ones stop you for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
     ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and lets you change your mind.') : ''}
@@ -475,9 +560,9 @@ function vMore(){
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || `You have build ${mine}.`)}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without your yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy your save as text before you close the page.</p>'}
-      <small>The game saves by itself every 15 seconds, ${APP ? 'in this app' : 'in this browser'} only. Copy the save as text to move it or keep it safe.</small>
+      <small>The game saves by itself every 15 seconds, ${APP ? 'in this app' : 'in this browser'} only. Copy the save as text to move it or keep it safe.${copyOk ? '' : ' There was no room for the newest safety copy; the older ones are still there.'}</small>
       <div>${[1, 2, 3].map(i => `<div class="slot"><div><b>Slot ${i}${i === slot ? ', playing now' : ''}</b><small>${info[i - 1]}</small></div>${i === slot ? '' : `<button class="btn" data-act="slot" data-id="${i}">${info[i - 1] === 'Empty' ? 'New game' : 'Play'}</button>`}</div>`).join('')}</div>
-      <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button>${APP ? '<button class="btn" data-act="share">Share as a file</button>' : ''}<button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>
+      <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button><button class="btn" data-act="copies">Safety copies</button>${APP ? '<button class="btn" data-act="share">Share as a file</button>' : ''}<button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>
     <h2>Help</h2><div>${FAQ.filter(f => !f[2] || f[2]()).map(f => `<details><summary>${f[0]}</summary><p>${typeof f[1] === 'function' ? f[1]() : f[1]}</p></details>`).join('')}
       <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts are placeholders for now. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details></div>
     <small>Build ${BUILD}</small>`);
@@ -626,15 +711,16 @@ const ACT = {
       <p><b>Starts over:</b> sap, growths, roots and rings. Every section beyond the first, and every page: each has to be earned and opened again. ${w >= KEEP_HULL ? 'Deadwood' : 'The eighty wounds, deadwood'} and all it made on the Bark. WARDEN\u2019s studies. The gardens and every K-7. Echoes and grafted memory. The Hearth Tree\u2019s fire, its kindling and every step since.${watchOpen(S) ? ' The Thorns, the fight and their husks. The hive comes back whole, as if it had never met her.' : ''}</p>
       <p><b>Stays:</b> the Ship log, every core memory, stored time, and all that Selene has learned to do by herself: every switch you have earned. The core also keeps ${KEPT().filter(x => w >= x[1]).map(x => x[0].replace(/^The/, 'the')).join(', ')}.</p>`; }, b:() => winterGain(S) ? [['Let it touch her', winterNow], ['Hold off']] : [['Continue']]}); },
   set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
-  slot(i){ save(); open(+i); go('grow'); },
-  wipe(){ say({h:`Start slot ${slot} over?`, x:'<p>This erases the game in this slot for good. The other slots stay as they are. Copy the save first if you might want it back.</p>', b:[['Keep playing'], ['Erase and start over', () => { open(slot, true); go('grow'); }, 'warn']]}); },
+  slot(i){ if (save() && open(+i)) go('grow'); }, copies(){ listCopies(); },   // not saved: the bar or the pop-up says why, and the game stays
+  wipe(){ say({h:`Start slot ${slot} over?`, x:'<p>A new game begins in this slot. The one there now is kept under Safety copies. The other slots stay as they are.</p>', b:[['Keep playing'], ['Start over', () => { if (swap(null)) go('grow'); }, 'warn']]}); },
   updcheck(){ checkUpdate(true); }, updget(){ if (!APP || updBusy) return; if (newest && newest <= mine) return upd(`You have the latest build (${mine}).`); updBusy = true; save(); upd('Downloading\u2026'); APP.downloadUpdate(APK); },
-  share(){ save(); APP.shareFile(`selene-loop-slot${slot}-seedling${S.returns + 1}.json`, toSave(S)); },
-  copy(){ save(); const t = toSave(S), show = () => say({h:'Your save as text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done']]});
+  share(){ if (!save() && halted) return; APP.shareFile(`selene-loop-slot${slot}-seedling${S.returns + 1}.json`, toSave(S)); },
+  copy(){ if (!save() && halted) return; const t = toSave(S), show = () => say({h:'Your save as text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done']]});
     try { navigator.clipboard.writeText(t).then(() => toast('Save copied'), show); } catch (e) { show(); } },
-  paste(){ say({h:'Load from text', x:`<p>Paste a saved game. It replaces the game in slot ${slot}.</p><textarea id="in" aria-label="Saved game text"></textarea>`, b:[['Load it', () => {
-      const s = fromSave(parse($('in').value.trim())); if (!s) return say({h:'That isn\u2019t a save', x:'<p>The text couldn\u2019t be read as a saved game. Nothing was changed. Check that all of it was copied.</p>'});
-      put(K.bak(slot), toSave(S)); s.at = s.at || Date.now(); put(K.slot(slot), JSON.stringify(Object.assign(parse(toSave(s)), {at:s.at}))); open(slot); go('grow'); toast('Save loaded'); }], ['Cancel']]}); },
+  paste(){ say({h:'Load from text', x:`<p>Paste a saved game. You see both games side by side before anything is loaded into slot ${slot}.</p><textarea id="in" aria-label="Saved game text"></textarea>`, b:[['Look at it', () => {
+      const c = read($('in').value.trim(), ''); if (c.newer) return say({h:'This save needs a newer version', x:`<p>It was written by a later version of the game (save format ${esc(c.v)}, this one reads up to ${VERSION}). Nothing was changed. ${APP ? 'Get the update under More first.' : 'Load this page again to get the newest version.'}</p>`});
+      if (!c.s) return say({h:'That isn\u2019t a save', x:'<p>The text couldn\u2019t be read as a saved game. Nothing was changed. Check that all of it was copied.</p>'});
+      say({h:`Load it into slot ${slot}?`, x:versus(c, 'The text'), b:[['Load it', () => load(c)], ['Keep my game']]}); }], ['Cancel']]}); },
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -644,7 +730,7 @@ document.addEventListener('click', e => {
   if (b.dataset.act) { ACT[b.dataset.act](b.dataset.id, b.dataset.v); beats(); draw(); }
 });
 $('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; const d = dlgAct, l = d && btns(d), i = l ? l.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= BANK_MAX - S.bank) closeDlg(0); } else closeDlg(i >= 0 ? i : null); });   // Escape keeps time away stored, and does nothing when some of it would be lost
-$('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open && !halted) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
+$('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
 document.addEventListener('keydown', e => {
   if (busy || halted || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key >= '1' && e.key <= String(GROWTHS.length)) { ACT.grow(+e.key - 1); beats(); draw(); } else if (e.key === 'r' || e.key === 'R') ACT.ret();

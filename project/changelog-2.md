@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.23.0 (2026-12-23): Act II, its five sections
+Owner's picks: "A: five sections with wintering" (this is its first push; wintering is the next), and "for the K-7's distribution once automated, there should also be an option to follow the last return".
+- **Five sections after the kindling:** The Long Current, The Long Dark, Turnover, The Contested Boughs and Tessaly, at 1e105, 1e110, 1e120, 1e132 and 1e145 sap in one life. The bar at the top names the next one, the Log lists those found, and each moves the voyage 30 years on, to 480 at Tessaly.
+- **The five fire upgrades of 0.22.0 come one by one**, one with each section: Draught root, Ash glaze, Steady burning, every K-7 warming the fire twice, Fire-keeping. A game kindled in 0.22.0 keeps all five.
+- **Nine new story moments**, and a new last paragraph for the kindling, written by Fable (owner's wish).
+- **K-7s: at most 5 more at one post than at the emptiest.** After that new ones go where the fewest are. What is already further ahead stays.
+- **Gardens, after the first return: "Share evenly" or "Like last return".** New K-7s then keep the shares the posts had at the last return, within the same limit and through later returns, until K-7s are sent by hand again.
+- **Hours to Tessaly, always open / 10-minute / 3-minute looks:** 66.5 / 49.8 / 53.9. Nothing up to the kindling changes. One pinned bot time changed with the pick: after the kindling the fire climbs more slowly, and the Long Current opens 4.2 h later, always open.
+- **Save:** three new entries, `asLast`, `crewWas` and `early`; still version 2. Every older save loads with all it had.
+
 ## 0.22.0 (2026-12-23): the kindling, and the end of Act I
 Owner's pick: "C: B plus five new upgrades": the story, WARDEN's codes, a fire that burns on, and one more upgrade for it on every page.
 - **WARDEN's kindling codes:** once every study is finished, study points go into them by themselves, 30 billion in all. Ember, WARDEN and the bar at the top show how far they are. A return keeps them.

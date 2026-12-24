@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.31.0 (cold review): one safety copy that every change of game overwrites is gone after the second change; a pop-up that stops the game and closes without a way on; a test that moves the clock while the game's own tick puts it back; a read that fails taken for "nothing there", in every place that reads, and not only the first.
 - 0.29.3 (cold review): a rule that only copies the last life leaves out for good what that life could not have yet, or what was closed in it; points that used to be placed again at once and now wait: a tap that lays things out anew then loses the player's work, and a question asked at every pulse finds nothing for hours.
 - 0.29.2 (cold review): a gate put in front of a section lets what lies behind it be reached first, so look for every rule that took "past this number" to mean "past this section"; a state read from this life that a return wipes while its reason stands.
 - 0.29.1 (cold review): a help line that gives a rule and leaves out its lower limit.

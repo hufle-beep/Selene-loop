@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.30.0';
+const VERSION = 2, BUILD = '0.31.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
@@ -695,6 +695,16 @@ function fightFrom(S, o){
   const now = Math.floor(S.ms / 1000); W.s = num(o.s, -1) < 0 ? -1 : Math.max(now - 10, int(o.s, 0, now));   // never more than the seconds of one pulse
   return W;
 }
+// A number that broke (NaN, or past what a number can hold) is written into a save as null and would come back as 0 without a word.
+// holes names every place where that has happened, in a running game or in a save that was read; none is the rule.
+function holes(o){
+  const out = []; (function walk(v, at, deep){ if (v == null || (typeof v === 'number' && !isFinite(v))) out.push(at); else if (typeof v === 'object' && deep < 6) for (const i of Object.keys(v)) walk(v[i], at ? at + '.' + i : i, deep + 1); })(o, '', 0); return out;
+}
+const newerSave = o => !!o && typeof o === 'object' && Number.isInteger(o.v) && o.v > VERSION && !!o.life && typeof o.life === 'object';   // written by a later version of the game: whole, only not for this one
+// Safety copies: the newest is remade after 5 minutes, and hands what it held to the next one once that is half an hour old, and so on to 2 hours.
+// So they never all hold the same moment. at: when each was made (NaN: there is none yet). Gives how many of them move now, from the newest on.
+const COPY_AGE = [300000, 1800000, 7200000];
+function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= at[n] && now - at[n] < COPY_AGE[n])) n++; return n; }
 function toSave(S){ const o = Object.assign({}, S); delete o.told; return JSON.stringify(o); }
 // Beats that are due now and not told yet; marks them told
 // The year of each entry in the Ship log, in the log's order. at on a story moment is the number of steps it is told at; a moment told later

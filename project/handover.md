@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.30.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). The project safety rules are in force (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active, both checked on 2026-12-22.
+**Now:** build 0.31.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -10,6 +10,7 @@
 | Path | What |
 |---|---|
 | `index.html` | the page itself, no build step |
+| `js/fault.js` | loaded first: the bar for faults and failed saves |
 | `js/rules.js` | rules and balance tables, saves; no screen access, no randomness |
 | `js/story.js` | the story moments |
 | `js/ship.js`, `js/ship-mesh.js` | the turning ship and the drifting rooms (WebGL); her shape |
@@ -23,10 +24,17 @@
 | `project/` | this file, roadmap, changelog, restore points, options; `measured.md`: why x2.5 for New bark, study prices, stored time, Roots that follow |
 
 ## How it works
-- The scripts are plain ones, loaded in order: rules, story, ship-mesh, ship, app.
+- The scripts are plain ones, loaded in order: fault, rules, story, ship-mesh, ship, app.
 - Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives. `S.at` is the moment played up to.
-- Saves: `seleneloop.slot.1` to `.3`, a backup `seleneloop.bak.N` from the last good load, damaged ones kept in `seleneloop.damaged.N`. Options: `seleneloop.set`. `fromSave` cleans everything it reads.
+- Saves: `seleneloop.slot.1` to `.3`; the rest under "Saves that can't be lost". Options: `seleneloop.set`. `fromSave` cleans everything it reads.
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
+
+## Saves that can't be lost (0.31.0)
+- Owner's pick "A. Save safety" (2026-12-24). Tests: `safety` in `browser.js` (`ONLY=safety node tests/browser.js` runs one group).
+- **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. Damaged ones: `damaged.N`, the one before it `damaged2.N`.
+- **`swap(text)` is the only way to put another game into a slot**; it keeps the old one first, or changes nothing. `save()` says whether the game is saved: ask it before leaving a slot.
+- **Broken numbers:** `holes` finds NaN and null. `save` never writes one: `stop` halts the game, and its time counts as time away once it goes on. A slot with one gives way to the newest good copy; without a copy it loads with 0 and says so. So a save must never hold null on purpose.
+- **A later save version** (`newerSave`) is never written over; at the start the game waits (`wait`, `halted`). Builds before 0.31.0 still call it damaged. A read that fails (`unread`) waits the same way; `late`: a game begun without its save writes nothing until that can be read and kept.
 
 ## The texts (0.14.0)
 - The owner approved a full rewrite (2026-12-23). Read-through copy: the Claude Doc "Selene Loop 0.14.0: new texts to read".
@@ -102,23 +110,8 @@
 - The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
 
-## Bot numbers up to the kindling (Act II: its own section)
-Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 7.21 h instead of 7.20. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
-
-| | Always open | 10-minute looks | 3-minute looks |
-|---|---|---|---|
-| The Taproot Galleries (5,000 sap) | 0.15 h | 0.15 h | 0.17 h |
-| The Shattered Bark (1e13) | 1.00 h | 3.0 h | 3.3 h |
-| The Heartwood (1e28 and the hull) | 2.20 h | 5.7 h | 7.5 h |
-| The Canopy Gardens (1e45) | 4.49 h | 9.8 h | 14.0 h |
-| Returns (ten K-7s) | 5.75 h | 11.1 h | 15.2 h |
-| The Ember Crown's door (1e75) | 7.20 h | 16.4 h | 19.7 h |
-| The fire's first step | 7.78 h | 17.0 h | 20.4 h |
-| The tenth step, the tree is lit | 9.94 h | 19.7 h | 23.6 h |
-| The kindling | 10.23 h | 20.9 h | 25.9 h |
-
-- Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
-- Scripts: the shared folder, `returns-last/`; older measurements: `changelog.md`.
+## Bot numbers
+Hours to each step, always open and with looks of 10 and 3 minutes: `measured.md`.
 
 **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule.
 
@@ -208,7 +201,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Open with the Heartwood (`studyOpen`). `pulse` fills `S.sp` to `STUDY_P`, then `life.pts` grows by `studyGain`; `studyFlow` puts the points into `S.desk`. `S.put` holds the points inside unfinished levels and survives a return; `life.pts` does not.
 - `S.move` is the move-on switch; it uses `studySort`. Resting a study also switches move-on off.
 - `S.done` still means the Heartwood's door. Bots: `play(style, {goal:4})` goes on to the gardens, `{goal:5}` to the Ember Crown, `{fire:10}` to the lit tree, `{fire:11}` to the first step after the kindling, `{desk:'flow'}` keeps every point on one study.
-- Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. An older build calls such a save damaged, keeps it in `seleneloop.damaged.N` and starts a new game in the slot; no button brings it back. See the warning in `restore-points.md`.
+- Save format 2 since 0.4.0: `study`, `put`, `desk`, `move`, `sp`, `life.pts`. Older builds: `restore-points.md`.
 
 ## Automation (older rules: `measured.md`)
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner). `S.auto` is read by nothing; it stays in the save for older builds.
