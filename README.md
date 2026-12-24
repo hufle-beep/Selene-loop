@@ -30,7 +30,7 @@ Each part gets its own page once it opens; the bar at the top shows what comes n
 - **The Watch:** from the Contested Boughs on, Thorns fight the boarders by themselves, first aboard Selene, then in their hive ship. The **husks** they win make the Thorns stronger.
 - Each new section up to the Ember Crown adds an upgrade to every page before it.
 - Pulses get shorter with every section, every new growth and the upgrades that say so.
-- Each section opens automation for the one before it: the Galleries for all growths, the Bark for Roots, the Heartwood for deadwood, the Ember Crown for grafted memory, Tessaly for husks. The dearest affordable goes first (with husks the cheapest; echoes buy one of each memory in turn), and Roots share evenly or follow the last life. Growths need no switch; the others have one each. Time away can be used at once, or stored for up to 72 hours and spent by playing at 2, 5 or 10 times the speed.
+- Each section opens automation for the one before it: the Galleries for all growths, the Bark for Roots, the Heartwood for deadwood, the Ember Crown for grafted memory, the Long Current for returns, which then come as soon as enough rings are closed, Tessaly for husks. The Eddy is always your choice. The dearest affordable goes first (with husks the cheapest; echoes buy one of each memory in turn), and Roots share evenly or follow the last life. Growths need no switch; the others have one each. Time away can be used at once, or stored for up to 72 hours and spent by playing at 2, 5 or 10 times the speed, 20 from the Ember Crown on and 50 after the first time through the Eddy.
 
 ## Working on it
 

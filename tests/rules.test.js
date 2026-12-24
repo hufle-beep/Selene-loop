@@ -456,11 +456,11 @@ test('Whorls, the growth the Eddy brings: 55 root points open them after the fir
 });
 test('the Eddy starts everything over but for the memory core: a new game with core memories, the log, the counts and the choices', () => {
   const mk = n => winters(S => { for (const [l, k] of [[R.MEMORY, 'mem'], [R.BARK, 'bark'], [R.STUDIES, 'study']]) for (const x of l) S[k][x.id] = 1; S.put.flow = 50; S.echoes = 5e9; S.echoesAll = 6e9; S.sapAll = 1e112; S.dead = 7e9; S.deadAll = 8e9; S.burn = 1234; S.wounds = 900; S.wp = 5; S.sp = 3; S.returns = 12; S.rise = 9; S.best = 1e111; S.tp = 77; S.free = 2; S.crew.desk = 14; S.crew.hush = S.late = 2; S.crewWas.beds = 3; S.winters = n; S.sec = 9; S.at = 5e9; S.ms = 4e8; S.done = true;
-    S.autoMem = S.autoBark = S.autoGraft = S.share = S.asLast = S.follow = S.move = true; S.desk = 'form'; S.bank = 1e6; S.pace = 2; S.buy = false; S.due = 7; S.run = 9; S.plan = ['deep']; S.log = ['wake', 'dark']; S.told = {wake:1, dark:1}; Object.assign(S.fight, {g:2, st:3, husk:9, lv:4, s:400000}); S.fight.up.hook = 5; S.life.sr = 30; S.life.sap = S.life.made = 1e50; S.life.pts = 8; S.life.n = [5, 5, 5, 5, 5, 5, 5]; S.life.b = [5, 5, 5, 5, 5, 5, 5]; S.core.sap = 3; S.core.root = 1; S.pts = 2; S.life.graft.beat = 1; S.life.order = ['beat']; S.hist = [{n:12, e:1, r:1, ms:1, sap:1}]; S.acc = 40; });
+    S.autoMem = S.autoBark = S.autoGraft = S.share = S.asLast = S.autoRet = S.follow = S.move = true; S.desk = 'form'; S.bank = 1e6; S.pace = 2; S.buy = false; S.due = 7; S.run = 9; S.plan = ['deep']; S.log = ['wake', 'dark']; S.told = {wake:1, dark:1}; Object.assign(S.fight, {g:2, st:3, husk:9, lv:4, s:400000}); S.fight.up.hook = 5; S.life.sr = 30; S.life.sap = S.life.made = 1e50; S.life.pts = 8; S.life.n = [5, 5, 5, 5, 5, 5, 5]; S.life.b = [5, 5, 5, 5, 5, 5, 5]; S.core.sap = 3; S.core.root = 1; S.pts = 2; S.life.graft.beat = 1; S.life.order = ['beat']; S.hist = [{n:12, e:1, r:1, ms:1, sap:1}]; S.acc = 40; });
   for (const n of [0, 1, 2, 7]) {
     const S = mk(n), was = all(S), steps = R.yearSteps(S); assert.equal(R.doWinter(S), 45); const now = all(S), want = all(R.newGame(0));
-    for (const k of ['at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'log', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'auto', 'autoGraft', 'autoMem', 'autoBark', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'core']) want[k] = was[k];
-    Object.assign(want, {plan:['beat'], buds:9, pts:47, coreSec:9, winters:n + 1, high:steps, codes:R.CODES_P, wounds:n >= 1 ? R.HULL : 0}); if (n >= 2) want.mem.tier1 = want.mem.tier2 = want.mem.tier3 = 1; if (n >= 3) want.mem.tier4 = 1;
+    for (const k of ['at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'log', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'core']) want[k] = was[k];
+    Object.assign(want, {plan:['beat', 'deep'], buds:9, pts:47, coreSec:9, winters:n + 1, high:steps, codes:R.CODES_P, wounds:n >= 1 ? R.HULL : 0}); if (n >= 2) want.mem.tier1 = want.mem.tier2 = want.mem.tier3 = 1; if (n >= 3) want.mem.tier4 = 1;
     assert.deepEqual(now, want, String(n)); assert.deepEqual(S.told, {wake:1, dark:1}); assert.deepEqual([R.year(S), R.retOpen(S), R.needRings(S), R.watchOpen(S), R.studyOpen(S)], [240, false, 60, false, false]);
   }
   for (const [id, left] of [['flow', 'flow'], ['steady', ''], ['nurse', ''], ['recall', ''], ['', '']]) { const S = winters(S => S.desk = id); R.doWinter(S); assert.equal(S.desk, left, 'points never wait for a study that is hours away: ' + id); }
@@ -575,13 +575,30 @@ const same = (a, b) => assert.deepEqual(JSON.parse(R.toSave(a)), JSON.parse(R.to
 test('stored time: at most 72 hours, the rest is handed back, and nothing below zero goes in', () => {
   const S = R.newGame(0); assert.equal(R.BANK_MAX, 72 * HOUR); assert.equal(R.AWAY_MAX, 168 * HOUR); assert.deepEqual([S.bank, S.pace, S.buy], [0, 1, true]); assert.equal(R.storeTime(S, 50 * HOUR), 0); assert.equal(R.storeTime(S, 30 * HOUR + .4), 8 * HOUR); assert.equal(S.bank, 72 * HOUR); assert.equal(R.storeTime(S, -5), 0); assert.equal(S.bank, 72 * HOUR);
 });
-test('speeds: 1, 2, 5 and 10; none faster than 1 without stored time, and 1 can always be chosen', () => {
-  const S = R.newGame(0); assert.deepEqual(R.PACES, [1, 2, 5, 10]); assert.ok(!R.setPace(S, 5) && S.pace === 1 && R.setPace(S, 1)); S.bank = 1; for (const p of [2, 5, 10, 1]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, 0, NaN, '5']) assert.ok(!R.setPace(S, p) && S.pace === 1);
+test('speeds: 1, 2, 5 and 10 from the start; none faster than 1 without stored time, and 1 can always be chosen', () => {
+  const S = R.newGame(0); assert.deepEqual(R.PACES, [1, 2, 5, 10, 20, 50]); assert.ok(!R.setPace(S, 5) && S.pace === 1 && R.setPace(S, 1)); S.bank = 1; for (const p of [2, 5, 10, 1]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, 0, NaN, '5', 20, 50]) assert.ok(!R.setPace(S, p) && S.pace === 1);
 });
 test('playing faster gives exactly what the same time played gives, and takes only the extra part from the store', () => {
   for (const p of R.PACES) for (const h of [0, 1.4, 7.2]) {
-    const S = play('open', {maxH:h, goal:5}).state; S.bank = 20 * HOUR; S.pace = p; const a = twin(S), b = twin(S); for (let i = 0; i < 600; i++) R.flow(a, 100); R.advance(b, 60000 * p); b.bank -= 60000 * (p - 1); same(a, b);
+    const S = play('open', {maxH:h, goal:5}).state; S.bank = 20 * HOUR; if (p > 10) S.winters = 1; S.pace = p; const a = twin(S), b = twin(S); for (let i = 0; i < 600; i++) R.flow(a, 100); R.advance(b, 60000 * p); b.bank -= 60000 * (p - 1); same(a, b);
   }
+});
+test('20 times comes with the Ember Crown, 50 with the first time through the Eddy, and both stay after it; a save cannot ask for more', () => {
+  const at = (sec, winters) => { const S = R.newGame(0); Object.assign(S, {sec, winters, bank:HOUR}); return [20, 50].map(p => { const T = twin(S); const ok = R.setPace(T, p); T.pace = p; assert.equal(twin(T).pace, ok ? p : 1); return ok; }); };
+  assert.deepEqual([at(4, 0), at(5, 0), at(8, 0), at(0, 1), at(9, 2)], [[false, false], [true, false], [true, false], [true, true], [true, true]]);
+});
+test('returns by themselves: open from the Long Current on, off until chosen, and then as soon as the rings are there', () => {
+  assert.deepEqual([[4, 0], [5, 0], [6, 0], [0, 1]].map(([sec, w]) => { const S = R.newGame(0); S.sec = sec; S.winters = w; return R.autoRetOpen(S); }), [false, false, true, true]); assert.equal(R.newGame(0).autoRet, false);
+  const S = play('open', {goal:6, button:true, maxH:20}).state; S.life.sr = R.needRings(S) + 5; S.acc = 0; const off = twin(S), on = twin(S), low = twin(S), hand = twin(S); assert.ok(R.canReturn(S)); R.advance(off, 5000); assert.equal(off.returns, S.returns);
+  on.autoRet = low.autoRet = true; const one = R.pulseMs(on); R.advance(on, one); assert.equal(on.returns, S.returns + 1); assert.ok(on.echoesAll > S.echoesAll && !R.canReturn(on));
+  R.advance(hand, one); R.doReturn(hand); hand.autoRet = true; same(on, hand);   // exactly what a return by hand on that pulse gives
+  low.life.sr = low.life.pr = 0; low.life.b.fill(0); const n = low.returns; for (let i = 0; i < 600 && R.rings(low) < R.needRings(low); i++) { assert.equal(low.returns, n); R.pulse(low); }
+  const E = R.newGame(0); Object.assign(E, {sec:5, returns:2, autoRet:true}); E.crew.beds = 30; E.life.sr = 500; assert.ok(R.canReturn(E)); R.advance(E, 5000); assert.equal(E.returns, 2, 'not before the Long Current, whatever the save says');
+});
+test('returns by themselves wait while automatic buying is off, for time away and for stored time, and never set off the Eddy', () => {
+  const S = play('open', {goal:7, button:true, maxH:20}).state; S.autoRet = true; S.life.sr = 500; S.bank = 10 * HOUR; const a = twin(S), b = twin(S), c = twin(S);
+  R.advance(a, 60000, true); assert.equal(a.returns, S.returns); b.buy = false; R.setPace(b, 10); for (let i = 0; i < 50; i++) R.flow(b, 100); assert.equal(b.returns, S.returns); R.setPace(b, 1); for (let i = 0; i < 50; i++) R.flow(b, 100); assert.ok(b.returns > S.returns);
+  R.setPace(c, 10); for (let i = 0; i < 50; i++) R.flow(c, 100); assert.ok(c.returns > S.returns); R.advance(c, 4 * HOUR); assert.equal(c.winters, 0); assert.ok(c.returns > S.returns + 1);
 });
 test('when the store runs dry in the middle of a step, only what was there is played, and the speed is 1 again', () => {
   const S = play('open', {maxH:1}).state; S.bank = 250; S.pace = 10; const a = twin(S), b = twin(S); R.flow(a, 100); assert.deepEqual([a.bank, a.pace], [0, 1]); R.advance(b, 350); b.bank = 0; b.pace = 1; same(a, b); R.flow(a, 100); R.advance(b, 100); same(a, b);
@@ -622,6 +639,15 @@ test('following skips what is full, what does nothing any more and what this lif
   const S = lived({follow:true}); S.fire = 10; assert.equal(place(S, 6), 'deep deep beat deep tend sapwood'); assert.ok(!place(S, 40).includes('coal'));
   const T = lived({follow:true}); T.plan = Array(12).fill('beat').concat('deep'); assert.equal(place(T, 11), Array(10).fill('beat').join(' ') + ' deep');
   const U = lived({follow:true, autoGraft:false}); U.life.sr = 2; R.graft(U, 'tend'); R.graft(U, 'listen'); U.autoGraft = true; assert.equal(place(U, 4), 'tend listen deep deep'); assert.equal(place(U, 8), 'tend listen deep deep coal beat deep sapwood');
+});
+test('following with returns by themselves: the order never shrinks, extra points still wait, and a root not open yet keeps its places', () => {
+  const S = play('open', {goal:6, button:true, maxH:20}).state; Object.assign(S, {follow:true, autoRet:true, share:true, autoMem:true}); const n = l => l.reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {});
+  S.plan = Array(20).fill('deep').concat(Array(20).fill('sapwood'), Array(15).fill('mend'), Array(19).fill('tend'), Array(10).fill('echo')); const was = S.plan.join(), back = S.returns; R.clearGrafts(S);
+  for (let t = 0; t < 3 * HOUR; t += 1000) R.advance(S, 1000); assert.ok(S.returns >= back + 3); assert.equal(S.plan.join(), was, 'the same order after short lives'); assert.ok(R.graftPts(S) > 0); assert.equal(S.life.order.join(), S.plan.slice(0, S.life.order.length).join());
+  const mk = (o = {}) => { const L = lived({follow:true, autoRet:true}); L.sec = 6; L.mem.tier4 = 0; Object.assign(L, o); return L; }, end = L => { L.life.sr = 300; L.life.pr = 0; assert.ok(R.doReturn(L)); return L.plan.join(' '); };
+  { const L = mk(); place(L, 3); assert.equal(end(L), FIRST, 'a short life'); } { const L = mk({autoRet:false}); place(L, 3); assert.equal(end(L), 'deep deep coal', 'with the switch off as before'); }
+  { const L = mk(); place(L, 12); R.graft(L, 'mend'); assert.equal(end(L), FIRST + ' mend', 'what the player adds counts'); } { const L = mk(); L.life.sr = 1; L.life.pr = 0; R.graft(L, 'echo'); assert.equal(end(L), 'echo ' + FIRST, 'and what the player puts first comes first'); }
+  { const L = mk({winters:1, sec:4}); L.life.sr = 4; L.life.pr = 0; R.shareRoots(L); assert.ok(!L.life.order.includes('coal')); assert.equal(end(L), FIRST, 'the Ember root is not open yet'); }
 });
 test('following past the last life: extra points wait for the player, and the next life follows what the player placed', () => {
   const S = lived({follow:true}); assert.equal(place(S, 30), FIRST); assert.equal(R.graftPts(S), 23); R.pulse(S); assert.equal(S.life.order.join(' '), FIRST); S.life.pr = 0;

@@ -1,10 +1,10 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.29.4';
+const VERSION = 2, BUILD = '0.30.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
-const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it
+const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const RET_AT = 10;                      // returns, the last part of Act I's core, open with this many tended K-7s
 const NEED_BASE = 60;                   // rings needed to return: 60, then more and more after each return: +1, +1, +2, +2, +3, +3 ... (owner, 2026-12-23)
@@ -224,7 +224,7 @@ const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, high:0, life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, high:0, life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -319,6 +319,7 @@ const autoOpen = S => S.sec >= 1 || S.winters > 0 || !!S.told.auto;        // to
 const growsSelf = (S, i) => isOpen(S, i) && (autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
 const autoGraftOpen = S => S.sec >= 2 || S.winters > 0 || S.autoGraft;     // on since before 0.5.0: it stays until it is switched off
 const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem;         // the same: 0.5.0 to 0.7.0 opened it with the Bark
+const autoRetOpen = S => S.sec >= 6 || S.winters > 0;       // the Long Current: with the first returns it would throw lives away before memory can spend itself (measured: the kindling at 29.7 h in place of 10.2)
 const autoBarkOpen = S => S.sec >= 3 || S.winters > 0;
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
 const studyFull = (S, id) => S.study[id] >= SB[id].max;
@@ -451,12 +452,12 @@ function doReturn(S){
 }
 function endLife(S){
   const L = S.life;
-  if (L.order.length) S.plan = fireRests(S) ? keepCoal(S.plan, L.order) : L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
+  if (L.order.length) S.plan = S.follow && S.autoRet && autoRetOpen(S) ? keepPlan(S, L.order) : fireRests(S) ? keepCoal(S.plan, L.order) : L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
   S.life = newLife(S); S.acc = 0;
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk'];
 function doWinter(S){
   const b = winterGain(S); if (!b) return 0;
   S.high = Math.max(S.high, yearSteps(S)); S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
@@ -489,6 +490,13 @@ const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graf
 // While the lit tree waits for the codes the switch leaves the Ember root out. Its places in the plan stay, so that it finds them again after the kindling (cold review of 0.22.0).
 function keepCoal(plan, order){
   const o = order.slice(); if (!o.includes('coal')) plan.forEach((id, i) => { if (id === 'coal') o.splice(i, 0, id); });
+  return o.slice(0, 500);
+}
+// By herself she returns as early as she can, and a life that short would cut the order a little more each time. While that is on, the order only grows (owner's pick, 2026-12-24):
+// what this life had no points for stays behind what it placed, and a root it had not opened keeps its places.
+function keepPlan(S, order){
+  const n = {}; order.forEach(id => { n[id] = (n[id] || 0) + 1; }); const shut = id => !n[id] && !graftAuto(S, id), left = Object.assign({}, n);
+  const o = order.concat(S.plan.filter(id => !shut(id) && !(left[id]-- > 0))); S.plan.forEach((id, i) => { if (shut(id)) o.splice(i, 0, id); });
   return o.slice(0, 500);
 }
 function planNext(S){
@@ -592,12 +600,15 @@ function advance(S, ms, hold){
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
+    if (S.autoRet && !hold && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). The Eddy never touches her by itself
   }
   return n;
 }
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
 function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), BANK_MAX - S.bank); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
-function setPace(S, p){ if (!PACES.includes(p) || (p > 1 && !(S.bank > 0))) return false; S.pace = p; return true; }
+// 20 comes with the Ember Crown, 50 with the first time through the Eddy, which leaves both open (owner's pick, 2026-12-24)
+const paceOpen = (S, p) => p <= 10 || S.winters > 0 || (p <= 20 && S.sec >= 5);
+function setPace(S, p){ if (!PACES.includes(p) || !paceOpen(S, p) || (p > 1 && !(S.bank > 0))) return false; S.pace = p; return true; }
 // Play ms milliseconds of the open game. Only the extra speed takes from the stored time; when that is gone the speed is 1 again.
 // While stored time runs, the buying switch decides whether anything buys itself.
 // slow: a pop-up is open, so nothing comes from the store; the switch still holds, or what was saved up would be spent meanwhile
@@ -622,7 +633,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, x.max || 1e6));
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
-  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark;
+  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet;   // before 0.30.0 there was no autoRet: off
   // rise: returns since the Eddy (before 0.27.0, since the last wintering), for the rings the next one needs. Before 0.26.0 there was none, and the need rose by 0.3 a return: such a game stands at the last step that asks no more than that
   const old26 = !Object.hasOwn(o, 'rise'); const old29 = !Object.hasOwn(o, 'core'); if (S.best >= (old26 ? 1e160 : old29 ? 1e173 : ORBIT)) S.best = Math.max(S.best, ORBIT);   // orbit took less before 0.26.0 and before 0.29.0: who had made it keeps that half of the arrival
   if (old26) while (needAt(S.rise + 1) <= NEED_BASE + Math.floor(0.3 * S.returns + 1e-9)) S.rise++; else S.rise = int(o.rise, 0, S.returns);
@@ -642,7 +653,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.early = S.kindled && (o.early === true || !Object.hasOwn(o, 'early'));
   if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= (SECTIONS[S.sec + 1].was || SECTIONS[S.sec + 1].at)) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
   S.high = int(o.high, 0, (VOYAGE - YEAR_0) / YEAR_STEP);
-  S.bank = int(o.bank, 0, BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 4 * AWAY_MAX);   // before 0.20.0 there was none: nothing stored, buying on
+  S.bank = int(o.bank, 0, BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 4 * AWAY_MAX);   // before 0.20.0 there was none: nothing stored, buying on
   S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && autoHuskOpen(S);
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name

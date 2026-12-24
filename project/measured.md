@@ -68,3 +68,7 @@ Older measurements that explain a number in the rules. Read them before changing
 
 ## The Eddy since 0.29.0
 - Hours to the Long Dark, run by run: 10.93, 2.10, 0.40, 0.27, 0.09. Never using the Eddy: none within 60 h.
+
+## Automation, moved from the handover (2026-12-24)
+- The first prices (10, 100, 500) and the Galleries' door (5,000 sap or 110 pulses in one life) belong together: with the door before the first Runner the chain would never show. The pulses are for whoever plants little and leaves; `pulses` on a section is that second way.
+- Kept from older builds: a first life whose log has the `auto` moment has all growths buying themselves; Roots or memory that already ran by themselves go on doing so before their section. Once switched off, that switch comes back with its section, and the memory one says so.
