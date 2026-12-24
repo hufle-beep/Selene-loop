@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.34.0 (cold review): a way back opened where the log took the year to go only forwards; a text that promises to keep what isn't there yet; an open question that follows its numbers and misses a state that is reached behind it; a sentence that names step 0 to a game which skipped the start of the rule.
 - 0.33.0 (cold review): a short word on the screen that a second one replaces within a pulse, so the result of a return can't be read; a count of what is new that starts after the first pulses have been played.
 - 0.32.0 (cold review): an error on the way on from an error, which closes the only pop-up; a page that says nothing was changed when it can't know; a second clock (event times) trusted without a way out; a copy of an object with a getter, which freezes its text; a guard with no test that fails without it.
 - 0.31.0 (cold review): one safety copy that every change of game overwrites is gone after the second change; a pop-up that stops the game and closes without a way on; a test that moves the clock while the game's own tick puts it back; a read that fails taken for "nothing there", in every place that reads, and not only the first.

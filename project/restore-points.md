@@ -60,9 +60,9 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.32.0:** older builds load the save with everything in it, but forget which repairs it has had and that a life had sap enough for Tessaly; the hint may then go away after 20 lives.
 
-**Going back past 0.34.0:** older builds load the save, but a game that has gone back into the Eddy from Tessaly has to arrive in orbit again there, and its switch for husks starts off.
-
 **Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
+
+**Going back past 0.34.0:** older builds load the save, but a game that has gone back into the Eddy from Tessaly has to arrive in orbit again there, and its switch for husks starts off.
 
 **Going back past 0.29.4:** nothing is lost, only the pictures move and draw power as before.
 
