@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.37.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next: one plan for all challenges, as options for the owner (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.38.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Challenges: step 2 of 4 waits for the owner's go (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -179,15 +179,14 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
-## Things left alone (0.35.0, 0.36.0)
-- Owner's picks "J", "Small", "B. Story" (2026-12-24). Measurements and scripts: `voyages/` in the shared folder; tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`.
-- `LONE` holds the five goals, `S.lone` those met, `S.lock` the page under ward-lock. **Every way to spend asks `S.lock`**; a new one must too. `whole` says whether a page is unused since the Eddy, read from the levels; only Roots need `trip.rooted`.
-- `S.trip` is this time through (`open`: it began after orbit), `markTrip` looks at it after every pulse. Old saves get `from` -1: untimed, nothing can be met.
-- **Last levels differ by game:** ask `topLv(S, x)`, never `x.max`, for the Bark, studies and memory. `more` and `far` say how many levels and up to what. `graftV` counts a root level `DUG` times.
-- `S.won` is the most grounds ever won; `practised` fights those `PRACTISED` 5 times as fast.
-- An older build drops `lone`; `fromSave` finds it again in the Ship log.
-- **Empty posts** (`gardens`): `whole` asks that every K-7 waits (`S.free`). Under its lock `crewFlow` rests, and `sendTo` only lets go of a chosen post. **The limit is `crewMax(S)`** (99, or 105), never `TEND_MAX`; `k7All` still counts x3 at 99.
-- **Statistics:** `tripStats` goes into `S.trips[].s` when she goes back in; `trip.best` and `trip.left` are kept on the way. A new one needs `stats` in `tripFrom` and `TRIP_SAY` in `app.js`.
+## Challenges: stray turnings (0.38.0)
+- Owner's picks (2026-12-24): "A. The whole ladder", step 1, and "Replace them now" for the five goals of 0.35.0. Plan: `roadmap.md`; scripts: `fresh-challenges/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
+- **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. Stored time stays with its game; time still to play goes along.
+- `TRIALS`: `page`, `share`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home.
+- **Rewards count in thirds:** `thirds(S, page)` is 0 to 3; a goal of 0.35.0 (`S.lone`) counts as 3. `S.tries[id]`: `n`, `set` (most core memories), `ms` (best), `eddy`, `pay`, `last`, `news` (orbit reached, not told yet).
+- Saves: version 4 only with a challenge begun or done; others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
+- **For step 2:** with WARDEN shut, study points have to go straight to the codes. Rounds two and three raise `thirds` and give `share` .25 and 0.
+- **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
 
 ## The larger unit for sap (0.37.0)
 - Owner's pick "1. Your rule, three rounds, room first" (2026-12-24), its first push. Tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`. Script that compares two builds: `bigger-sap/` in the shared folder.

@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.38.0 (2026-12-24): stray turnings, the first challenges
+Picks: "A. The whole ladder", its first step, and "Replace them now" for the things left alone. The frame of the story is the owner's: Selenes the shower struck harder. Fable wrote the texts.
+- **Five challenges on the Eddy's page, once she has reached orbit.** Each is a whole new game from year 240 with nothing from the core, and one page at half: root points, Bark, studies, grafted memories, or 49 K-7s at posts. The Eddy opens and works as always inside.
+- **The normal game rests meanwhile,** whole. The player can go back and forth at any time or give a challenge up; one at a time, and only the open game moves on, also while away.
+- **Orbit ends it:** all core memories set inside come home, with those its last steps would set, and a third of the page's reward for good. Rewards count inside the other challenges. Done again, only core memories beyond the best are added; the best time is kept.
+- **Always open, hours to orbit** (one bot run each, in this order, each with the rewards before it): K-7s 18, Grafts 23, Roots 33, Bark 29, WARDEN 34.
+- **In sight on every page:** a strip with the challenge and its rule; a tap shows the goal, the rewards that count and the way home. The page at half says so, and its switch stops there by itself.
+- **The five things left alone** make room: rewards already won stay whole, and a goal under way can still be met in that time through the Eddy.
+- **Save:** version 4 once a challenge is begun, about 7 KB for the normal game beside it, with three new entries, `trial`, `beside`, `tries`. All 32 older test saves load and play on for 10 minutes exactly as in 0.37.0, and games without a challenge are written as before. No pinned bot time moved; three are new.
+
 ## 0.37.0 (2026-12-24): room above 1e300
 Pick: "1. Your rule, three rounds, room first", its first push.
 - **From orbit on sap is counted in a larger unit,** so it can reach 1.5e500 in place of 1e300. The numbers on the screen simply go on: 1.00e300, 1.00e301. Prices, rings and goals ask for the same as before.
@@ -97,18 +107,3 @@ Owner's asks: Like last life "should only use the last game, even if there are m
 - **When the tree is lit in mid-life,** roots placed by hand stay where they are; only the Ember root's points come free.
 - **Like last life rests on the player now:** placed at each look, about as fast as before; never placed, up to 124 points lie unused (`measured.md`).
 - **Save:** unchanged.
-
-## 0.29.2 (2026-12-23): Tessaly waits for three times through the Eddy
-Owner's pick: "A. Tessaly waits for 3 times through".
-- **The rule:** Tessaly needs its sap, as before, and three times through the Eddy. With sap enough and too few times Selene stays in the Contested Boughs and the fire goes on growing. The hint then shows at once, and the top bar counts the times. New lines by Fable on the Eddy page, in the help and in the bar.
-- **Why:** sections open while a player is away. Short visits were carried to Tessaly after one time through, and missed the story and the gifts of the second and third.
-- **Kindling to orbit:** always open 11.7 h, unchanged. Looks of 10 and of 3 minutes (averages of 7 start times): 26.8 and 26.2 h with three times through, from 21.2 and 20.3 h with 1.0 and 1.1. Two pinned bot times are new, none changed.
-- **Orbit** is told only once Tessaly is open: held long enough, a life can make more sap than orbit takes (found by the cold review).
-- **Save:** unchanged. A game already at Tessaly stays there; one before it with fewer than three times through is held.
-
-## 0.29.1 (2026-12-23): the Eddy's hint waits for a higher fire
-Owner's pick: "A. Step 9, then 3 past her furthest".
-- **The hint** comes from kindled step 9 on, and after a time through the Eddy 3 steps past the furthest she has gone (from step 4, and 2 later each time). It is still only a hint: the Eddy can touch her from the first step on.
-- **Kindling to orbit, always open:** 11.7 h, from 18.9, with 4 times through in place of 7. Looks of 10 and of 3 minutes (averages of 4 start times): 20.5 and 20.7 h, from 22.4 and 26.2, often with only one time through. Pinned bot times of Act II changed with the pick.
-- **Save:** unchanged. No price and no rule changed.
-- **Three browser checks** wait for the page in place of a fixed time; on a slow machine they failed now and then, on 0.29.0 too.

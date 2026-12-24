@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.37.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.38.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -51,6 +51,7 @@ Last updated: 2026-12-24 (0.37.0). The order is Claude's proposal; the owner can
 - 0.35.0 things left alone: four goals after orbit with lasting rewards, a ward-lock, faster won grounds and a tally of the times through the Eddy.
 - 0.36.0 a fifth thing left alone, Empty posts, with 105 K-7s at most as its reward, and full statistics for each time through the Eddy.
 - 0.37.0 room above 1e300: from orbit on sap counts in a larger unit, up to 1.5e500.
+- 0.38.0 challenges, step 1: five stray turnings, each a fresh game beside the normal one with one page at half.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -88,9 +89,11 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Short trips before Tessaly** (found for 0.34.0): 82 trips at step 9 or more take the core to 7,146 core memories and sap to 1e300. Open, options later.
 - **Done in 0.35.0 and 0.36.0:** things left alone, five goals, and the full tally.
 - **Done in 0.37.0: room above 1e300.** Pick "1. Your rule, three rounds, room first". With 5,000 more core memories sap stood at 1e381 after a week.
-- **One plan for all challenges comes next, as options** (owner, 2026-12-24): "for the challenges maybe I have misphrased, the Eddy should be reset, not sealed, to be unlocked and used as normal. autobuyers and everything to be earned like in a fresh new game, with only the other challenge bonuses active. also there could be some kind of combined challenges for more bonuses", "the bonuses should be added to the "normal" game again" and "combine the whole challenge part into one and build on the basics you outlined already". It replaces the pick in the next line as far as they differ, and needs a new pick.
-- **Before that, picked: the things left alone become real challenges.** The owner's rule: "Eddy bonuses to be locked until the Eddy is reached again, after that it's available and usable within the challenge, and the points gathered in the challenge are added to the normal count too". As laid out: a core of its own that starts empty, the Eddy used inside sets core memories from the first step on, all of them are added once it is done. Three rounds for each page: the Eddy freely, at most twice, at most once. Round one took 35 to 65 h, WARDEN over 120 h, or 99 h as the last one. Goals already met keep their reward, and the owner's rule (2026-12-24): "the bonuses of the finished challenges, should count in the other challenges", so only the core memories are sealed. Open: how Roots get harder, WARDEN's later rounds, a small step of the reward for repeats, names and texts. All numbers: https://claude.ai/artifact/JvhpMw7ZSJea9AFHwUSUK5, scripts in the shared folder, `challenges/`.
-- **Combined challenges, and an Eddy that is outgrown** (owner, 2026-12-24): "further returns through the Eddy should keep further menus open. you can frame them as challenges with multiple bonuses and multiple things wardlocked, look at challenges in Idling to rule the gods, as examples. and maybe the eddy reset numbers shouldn't only increase by one. so now one keeps codes, two the hull, three the generators, four the last generator, etc. there should be more rewards to eventually make the the Eddy return obsolete, giving replay value to the game." Not measured yet; options before the challenges are built, because they change their shape.
+- **Challenges, "A. The whole ladder"** (owner's pick, 2026-12-24; plan: https://claude.ai/artifact/2g58hMTF3RJqLY6bqpUTKE). The owner's rule: "the Eddy should be reset, not sealed, to be unlocked and used as normal. autobuyers and everything to be earned like in a fresh new game, with only the other challenge bonuses active", and "the bonuses should be added to the "normal" game again". Four steps, each with its own go:
+  1. **Done in 0.38.0:** the frame, and round one of the five pages at half, for a third of each reward.
+  2. **Next, waits for the go:** rounds two and three, with Grafts and WARDEN at a tenth in place of nothing. Study points go straight to the codes where WARDEN is shut.
+  3. Pairs of pages, and all five at once.
+  4. The outgrown Eddy: its number of times and its gifts grow. The owner: "there should be more rewards to eventually make the the Eddy return obsolete, giving replay value to the game."
 - **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
 - **A picture** for Tessaly. The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.

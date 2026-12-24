@@ -2,6 +2,21 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.29.2 (2026-12-23): Tessaly waits for three times through the Eddy
+Owner's pick: "A. Tessaly waits for 3 times through".
+- **The rule:** Tessaly needs its sap, as before, and three times through the Eddy. With sap enough and too few times Selene stays in the Contested Boughs and the fire goes on growing. The hint then shows at once, and the top bar counts the times. New lines by Fable on the Eddy page, in the help and in the bar.
+- **Why:** sections open while a player is away. Short visits were carried to Tessaly after one time through, and missed the story and the gifts of the second and third.
+- **Kindling to orbit:** always open 11.7 h, unchanged. Looks of 10 and of 3 minutes (averages of 7 start times): 26.8 and 26.2 h with three times through, from 21.2 and 20.3 h with 1.0 and 1.1. Two pinned bot times are new, none changed.
+- **Orbit** is told only once Tessaly is open: held long enough, a life can make more sap than orbit takes (found by the cold review).
+- **Save:** unchanged. A game already at Tessaly stays there; one before it with fewer than three times through is held.
+
+## 0.29.1 (2026-12-23): the Eddy's hint waits for a higher fire
+Owner's pick: "A. Step 9, then 3 past her furthest".
+- **The hint** comes from kindled step 9 on, and after a time through the Eddy 3 steps past the furthest she has gone (from step 4, and 2 later each time). It is still only a hint: the Eddy can touch her from the first step on.
+- **Kindling to orbit, always open:** 11.7 h, from 18.9, with 4 times through in place of 7. Looks of 10 and of 3 minutes (averages of 4 start times): 20.5 and 20.7 h, from 22.4 and 26.2, often with only one time through. Pinned bot times of Act II changed with the pick.
+- **Save:** unchanged. No price and no rule changed.
+- **Three browser checks** wait for the page in place of a fixed time; on a slow machine they failed now and then, on 0.29.0 too.
+
 ## 0.29.0 (2026-12-23): the Eddy as a return with points, and a Selene who grows
 Owner's asks: the Eddy "should essentially be another return mechanic. With distributable points", "one category for each unlocked section. and an additional one that boosts everything"; the fire upgrades "should give an escalating bonus for everything else"; "after the Eddy the game should speed up significantly"; a page of its own "resembling a temporal anomaly"; and the higher sap goals told by "Selene growing bigger and more robust", with "a new animation". Pick: "A. Each upgrade up to x3". Page, pictures, the name Whorls and all texts (version A) approved before they went in.
 - **The Eddy gives core memories to place:** the first kindled step is worth 1, the second 2 more, the third 3 more. Eleven places: one for each section reached, and one for everything. A place's next level costs one core memory more than its last. "Share out evenly" does it with one tap.

@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 3, BUILD = '0.37.0';     // 3: a save whose sap is counted in the larger unit (S.big). All others are still written as 2, so that older builds read them
+const VERSION = 4, BUILD = '0.38.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
@@ -70,7 +70,8 @@ const UPS = {}, ups = list => list.forEach(x => { UPS[x.id] = x; x.val = []; });
 // far, more: so many levels past the last one, up to that value, for whoever has left the page alone once (LONE). They climb on in equal ratios.
 const lvlOf = (x, l) => x.more && l > x.max ? (l >= x.max + x.more ? x.far : x.end * Math.pow(x.far / x.end, (l - x.max) / x.more)) : x.esc ? 1 + (x.end - 1) * l * (l + 1) / (x.max * (x.max + 1)) : x.mid && l > x.mid[0] ? (l >= x.max ? x.end : x.mid[1] * Math.pow(x.end / x.mid[1], (l - x.mid[0]) / (x.max - x.mid[0]))) : x.mid ? stretch({...x, max:x.mid[0], end:x.mid[1]}, l) : stretch(x, l);
 const stretch = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.add ? (x.from ?? 1) + (x.end - (x.from ?? 1)) * l / x.max : (x.from || 1) * Math.pow(x.end / (x.from || 1), l / x.max);
-const lvl = (id, l) => { const v = UPS[id].val; return v[l] === undefined ? v[l] = lvlOf(UPS[id], l) : v[l]; };
+// part: what the one extra level of a study is worth while only one or two thirds of its page's reward are won (t of 3)
+const lvl = (id, l, t) => { const x = UPS[id], v = x.val; if (t > 0 && t < 3 && l > x.max) return x.part[t - 1]; return v[l] === undefined ? v[l] = lvlOf(x, l) : v[l]; };
 
 // Grafted memory: bought with echoes, kept until the Eddy. kin: opens with the kindling. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
 const MEMORY = [
@@ -125,14 +126,14 @@ const BB = {}; BARK.forEach(x => BB[x.id] = x);
 // Prices follow what a level is worth: hours each study saves the test players on the way to the Canopy Gardens, against the sap study (before 0.8.0).
 const STUDY_P = 30;
 const STUDIES = [
-  {id:'flow',  name:'Sap flow',       base:2000, g:2.6, per:10, max:15, end:1e12, mid:[10, 1e10], more:1, far:2.5e12, eff:l => `All sap \u00d7${fx(lvl('flow', l))}`,                 txt:'Where the sap goes, and where it is lost.'},
-  {id:'form',  name:'Growth forms',   base:1400, g:2.6, max:15, end:30, mid:[10, 15], more:1, far:35, eff:l => `Growths made by growths \u00d7${fx(lvl('form', l))}`, txt:'Why a Bough knows how to make a Taproot.'},
-  {id:'recall', name:'Root recall',   base:1100, g:2.6, max:15, end:200, mid:[10, 60], more:1, far:250, eff:l => `Echoes \u00d7${fx(lvl('recall', l))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
-  {id:'tempo', name:'The slow beat',  base:1200, g:2.6, max:10, end:2, eff:l => `Pulses \u00d7${fx(lvl('tempo', l))} as fast`,           txt:'What the Heartwood waits for between two beats.'},
-  {id:'grain', name:'Deadwood grain', base:500,  g:2.6, max:15, end:500, mid:[10, 110], more:1, far:700, eff:l => `Deadwood \u00d7${fx(lvl('grain', l))}`,               txt:'Which wood still holds after the shower.'},
-  {id:'nurse', name:'Seedling care',  base:1200, g:2.6, max:15, end:3, mid:[10, 2], more:1, far:4, eff:l => `K-7s grow \u00d7${fx(lvl('nurse', l))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
-  {id:'hearth', name:'Hearthfire',   base:200000, g:2.4, max:10, end:7, more:1, far:9, eff:l => `The fire grows \u00d7${fx(lvl('hearth', l))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
-  {id:'steady', name:'Steady burning',  base:3e9, g:2.2, max:10, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('steady', l))}`, txt:'How an even fire keeps the whole of Selene at work.', sec:8},
+  {id:'flow',  name:'Sap flow',       base:2000, g:2.6, per:10, max:15, end:1e12, mid:[10, 1e10], more:1, part:[1.4e12, 1.8e12], far:2.5e12, eff:(l, t) => `All sap \u00d7${fx(lvl('flow', l, t))}`,                 txt:'Where the sap goes, and where it is lost.'},
+  {id:'form',  name:'Growth forms',   base:1400, g:2.6, max:15, end:30, mid:[10, 15], more:1, part:[32, 33], far:35, eff:(l, t) => `Growths made by growths \u00d7${fx(lvl('form', l, t))}`, txt:'Why a Bough knows how to make a Taproot.'},
+  {id:'recall', name:'Root recall',   base:1100, g:2.6, max:15, end:200, mid:[10, 60], more:1, part:[215, 230], far:250, eff:(l, t) => `Echoes \u00d7${fx(lvl('recall', l, t))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
+  {id:'tempo', name:'The slow beat',  base:1200, g:2.6, max:10, end:2, eff:(l, t) => `Pulses \u00d7${fx(lvl('tempo', l))} as fast`,           txt:'What the Heartwood waits for between two beats.'},
+  {id:'grain', name:'Deadwood grain', base:500,  g:2.6, max:15, end:500, mid:[10, 110], more:1, part:[560, 630], far:700, eff:(l, t) => `Deadwood \u00d7${fx(lvl('grain', l, t))}`,               txt:'Which wood still holds after the shower.'},
+  {id:'nurse', name:'Seedling care',  base:1200, g:2.6, max:15, end:3, mid:[10, 2], more:1, part:[3.3, 3.6], far:4, eff:(l, t) => `K-7s grow \u00d7${fx(lvl('nurse', l, t))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
+  {id:'hearth', name:'Hearthfire',   base:200000, g:2.4, max:10, end:7, more:1, part:[7.6, 8.3], far:9, eff:(l, t) => `The fire grows \u00d7${fx(lvl('hearth', l, t))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
+  {id:'steady', name:'Steady burning',  base:3e9, g:2.2, max:10, end:3, esc:true, eff:(l, t) => `Everything \u00d7${fx(lvl('steady', l))}`, txt:'How an even fire keeps the whole of Selene at work.', sec:8},
 ];
 const SB = {}; STUDIES.forEach(x => SB[x.id] = x);
 [MEMORY, GRAFTS, BARK, STUDIES].forEach(ups);   // no id is in two of these lists
@@ -150,13 +151,29 @@ const LONE = [
 ];
 const LI = {}; LONE.forEach(x => LI[x.id] = x);
 BARK.forEach(x => x.lone = 'bark'); STUDIES.forEach(x => x.lone = 'mind'); MEMORY.forEach(x => x.lone = 'grafts');
-const topLv = (S, x) => x.more && S.lone.includes(x.lone) ? x.max + x.more : x.max;      // the last level in this game
-const DUG = 1.1, PRACTISED = 5;      // PRACTISED: grounds of the Watch won once, in any time through the Eddy, are fought this many times as fast
+// Challenges (owner's picks "A. The whole ladder" and "Replace them now", 2026-12-24), in place of the goals above: a fresh game beside the normal one, with one page held to a share of
+// what it can do, until orbit. S.trial is the challenge this very game is ('' in the normal one), S.beside the other game, at rest, as it is saved ([] when there is none), and S.tries what has been
+// won: n times, set the most core memories one try has set, ms the quickest, eddy the times through the Eddy in all tries, pay and last what the last one paid and how long it took.
+// A page's reward comes in thirds, one for each of its rounds; so far there is the first round. Whoever won it whole as a thing left alone keeps it whole.
+const TRIALS = [
+  {id:'roots1', page:'roots', share:.5, name:'Sparse roots', cut:'half the root points', rule:'Only every second ring you close gives a root point, so there are half as many to place; later growths still open by the rings closed.', txt:'Here the shower came through the root deck. Every other channel is fused shut, black and smooth as glass. The rings close as always, and every second one finds no channel to open.', gift:'For good: the core has learned what one root can carry. Every level of a root counts a thirtieth more.', note:'Stray turning: only every second ring gives a root point. The switch places those that come.'},
+  {id:'bark1', page:'bark', share:.5, name:'Thin bark', cut:'the Bark at half', rule:'Everything made from deadwood stops at half its levels.', txt:'Here the shower split the trunk. Every bowl in it is cracked halfway down and holds what lies below the crack. You fill each one that far, and stack the rest of the deadwood beside the trunk.', gift:'For good: the core has learned how much half a bowl can do. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.', note:'Stray turning: everything made from deadwood stops at half its levels. The switch stops there by itself.'},
+  {id:'mind1', page:'mind', share:.5, name:'Short studies', cut:'studies at half', rule:'Each of WARDEN\u2019s studies stops at half its levels.', txt:'Here the shower went through the mind core. Her WARDEN begins each finding in full voice and loses the thread halfway. \u201cThe remainder was here,\u201d it says. \u201cIt has been looked for.\u201d', gift:'For good: WARDEN has taken up the findings where they broke off. One more level for the studies of sap, growths, echoes, deadwood, K-7s and the fire.', note:'Stray turning: every study stops at half its levels. Moving on by itself stops there too.'},
+  {id:'grafts1', page:'grafts', share:.5, name:'Faint memory', cut:'memories at half', rule:'Each grafted memory stops at half its levels.', txt:'Here the shower scorched the wood that remembers. It keeps half of what each K-7 lays down in it. The next one sprouts knowing how the work begins, and watches the others for how it ends.', gift:'For good: the core has learned to keep what it hears only once. 1 more level for the memories of sap, echoes, study points and the fire.', note:'Stray turning: every grafted memory stops at half its levels. The switch stops there by itself.'},
+  {id:'gardens1', page:'gardens', share:.5, name:'Few hands', cut:'49 K-7s at work', rule:'At most 49 of the 99 K-7s work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower came down through the canopy, and forty-nine places at the posts are left. The other K-7s stand up, shake the soil off, ask what needs doing, and are shown a warm spot along the beds.', gift:'For good: the core has learned where two more will fit. 2 more K-7s.', note:'Stray turning: at most 49 K-7s work at posts. Sharing out stops there by itself.'},
+], TI = {}; TRIALS.forEach(x => { TI[x.id] = x; LI[x.page].first = x.id; });
+// These are asked many times a pulse, so the usual game, with nothing won and no challenge, comes first and is quick
+const thirds = (S, page) => S.lone.length > 0 && S.lone.includes(page) ? 3 : S.tries[LI[page].first] === undefined ? 0 : 1;   // of the page's reward
+const shareOf = (S, page) => S.trial === '' || TI[S.trial].page !== page ? 1 : TI[S.trial].share;   // what this game may use of the page
+const fullLv = (S, x) => x.more ? x.max + Math.ceil(x.more * thirds(S, x.lone) / 3) : x.max;
+const topLv = (S, x) => S.trial === '' || !x.lone || x.open ? (x.more ? fullLv(S, x) : x.max) : Math.floor(fullLv(S, x) * shareOf(S, x.lone));      // the last level in this game
+const DUG = [1, 1 + .1 / 3, 1 + .2 / 3, 1.1], PRACTISED = 5;      // PRACTISED: grounds of the Watch won once, in any time through the Eddy, are fought this many times as fast
 const MARKS = 5, TRIPS = 20;         // what is timed in each time through: the Crown, the kindling, Tessaly, the hive, orbit; and how many past ones are kept
 
 // The Canopy Gardens: seedlings are tended one after another, each taking more pulses than the last. Each works at one post until the player has all of them laid out anew.
 const TEND_P = 4000, TEND_G = 1.12, TEND_MAX = 99, TEND_MORE = 6;   // TEND_MORE: so many more once the posts were left alone (LONE); ask crewMax
-const crewMax = S => S.lone.includes('gardens') ? TEND_MAX + TEND_MORE : TEND_MAX;
+const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_MORE * thirds(S, 'gardens') / 3;
+const crewWork = S => S.trial === '' ? crewMax(S) : Math.floor(crewMax(S) * shareOf(S, 'gardens'));   // so many may stand at posts
 const POSTS = [
   {id:'sapline', name:'The sap lines',    per:2.5,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
   {id:'beds',    name:'The root beds',    per:1.15, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck.'},
@@ -300,7 +317,7 @@ const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, root
 function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -316,21 +333,22 @@ const powers = g => { const t = []; return l => t[l] === undefined ? t[l] = Math
 GROWTHS.forEach(x => { x.pow = powers(x.g); x.powU = []; });
 // The same in the larger unit. Past what a number holds the power is worked out in two halves
 const powBig = (x, l) => x.powU[l] === undefined ? x.powU[l] = isFinite(Math.pow(x.g, l)) ? Math.pow(x.g, l) / SAP_BIG : Math.pow(x.g, l >> 1) / SAP_BIG * Math.pow(x.g, l - (l >> 1)) : x.powU[l];
-const dug = S => S.lone.includes('roots');
-GRAFTS.forEach(x => x.deep = []);
-const graftAt = (id, l, deep) => { if (!deep) return lvl(id, l); const x = GB[id], v = x.deep; return v[l] === undefined ? v[l] = x.add || x.esc ? 1 + (lvl(id, l) - 1) * DUG : Math.pow(lvl(id, l), DUG) : v[l]; };
+const dug = S => S.lone.length === 0 && S.tries.roots1 === undefined ? 0 : thirds(S, 'roots');   // here, in studyV and in crewMax a game with nothing won is told by name first: a pulse asks them dozens of times, and time away got slower without it
+GRAFTS.forEach(x => x.deep = DUG.map(() => []));
+const graftAt = (id, l, deep) => { if (!deep) return lvl(id, l); const x = GB[id], v = x.deep[deep], d = DUG[deep]; return v[l] === undefined ? v[l] = x.add || x.esc ? 1 + (lvl(id, l) - 1) * d : Math.pow(lvl(id, l), d) : v[l]; };
 const coreV = (S, id) => coreAt(id, S.core[id]);
 const memV = (S, id) => lvl(id, S.mem[id]), barkV = (S, id) => lvl(id, S.bark[id]);
 const graftV = (S, id) => graftAt(id, S.life.graft[id], dug(S));
 const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
-const studyV = (S, id) => lvl(id, S.study[id]);
+const studyV = (S, id) => { const l = S.study[id]; return S.lone.length === 0 && S.tries.mind1 === undefined ? lvl(id, l) : l > SB[id].max ? lvl(id, l, thirds(S, 'mind')) : lvl(id, l); };
 const rootPts = S => rings(S) + coreV(S, 'root');                                      // one for each ring, and those of the core
-const graftPts = S => S.sec < 1 || S.lock === 'roots' ? 0 : rootPts(S) - graftAll(S);
+const rootMay = S => S.trial === '' ? rootPts(S) : Math.floor(rootPts(S) * shareOf(S, 'roots'));                     // those that can be placed
+const graftPts = S => S.sec < 1 || S.lock === 'roots' ? 0 : rootMay(S) - graftAll(S);
 // What makes everything stronger: sap, growths made by growths, echoes, deadwood, study points, the speed at which K-7s grow, and the fire
 const k7All = S => k7Twice(S) ? 1 + (K7_ALL - 1) * crewAll(S) * (crewAll(S) + 1) / (TEND_MAX * (TEND_MAX + 1)) : 1;
 // Every pulse asks for it several times, so the last answer is kept with what it hangs on; without that a week away took a third longer.
-const allWas = {deep:false, core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
+const allWas = {deep:0, core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
 function allV(S){
   const w = allWas, core = S.core.all, keep = S.mem.keep, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S);
   if (w.deep !== deep || w.core !== core || w.keep !== keep || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
@@ -423,7 +441,7 @@ const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost 
 const autoHuskOpen = S => hasCrossed(S);                  // one section behind, like every switch: it comes with Tessaly, and the Eddy leaves it
 const arrived = S => !!S.told.orbit || (crossed(S) && S.best >= ORBIT / sapU(S) && hiveLoose(S));     // the Ship log keeps it, so it stays made when she goes back into the Eddy. Held before Tessaly, a life can make more than ORBIT
 // Things left alone
-const loneOpen = S => S.trip.open || S.lone.length > 0 || (crossed(S) && arrived(S));
+const loneOpen = S => S.trip.open && !madeIt(S);           // only a time through that began before 0.38.0 can still meet one: challenges took their place
 const madeIt = S => S.trip.t[MARKS - 1] > 0;                // she has come to orbit in this time through
 const whole = (S, id) => id === 'roots' ? !S.trip.rooted : id === 'bark' ? BARK.every(x => !S.bark[x.id]) : id === 'mind' ? STUDIES.every(x => !S.study[x.id] && !S.put[x.id]) : id === 'gardens' ? S.free === crewAll(S) : MEMORY.every(x => x.open || !S.mem[x.id]);   // has nothing been spent there since the Eddy? A K-7 that was sent to a post never comes back to wait, so where they stand says it
 const loneOn = (S, id) => S.trip.open && !madeIt(S) && !S.lone.includes(id);   // can it be done, or lost, in this time through?
@@ -451,7 +469,7 @@ function graft(S, id){
   const x = GB[id]; if (!x || !graftOpen(S, id) || graftPts(S) < 1 || S.life.graft[id] >= x.max) return false;
   S.life.graft[id]++; S.life.order.push(id); S.trip.rooted = true; growthsOpen(S); return true;
 }
-function growthsOpen(S){ const n = graftAll(S); GROWTHS.forEach(x => { if (x.roots && n >= x.roots && (!x.eddy || S.winters > 0)) S.mem[x.mem] = 1; }); }   // for good, also when the points are taken back
+function growthsOpen(S){ const n = shareOf(S, 'roots') < 1 ? rootPts(S) : graftAll(S); GROWTHS.forEach(x => { if (x.roots && n >= x.roots && (!x.eddy || S.winters > 0)) S.mem[x.mem] = 1; }); }   // for good, also when the points are taken back. With Roots held to a share the points she would have had count, or the later growths would never open
 function wardLock(S, id){   // one page at a time; '' lifts it
   if (id && (S.lock || !Object.hasOwn(LI, id) || S.lone.includes(id) || !loneOpen(S))) return false;
   S.lock = id; return true;
@@ -512,7 +530,7 @@ const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listenin
 const crewLast = S => POSTS.some(x => S.crewWas[x.id] > 0);      // has there been a return with K-7s at work?
 function crewFlow(S){
   if (S.lock === 'gardens') return;
-  while (S.free > 0) {
+  while (S.free > 0 && crewAll(S) - S.free < crewWork(S)) {
     if (!S.share && !(S.post && postOpen(S, S.post))) return;
     const open = POSTS.filter(x => postOpen(S, x.id)), few = open.reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id, room = id => S.crew[id] < S.crew[few] + AHEAD;
     const id = S.share ? S.asLast && crewLast(S) ? crewNext(S, open.filter(x => room(x.id))) : few : room(S.post) ? S.post : few;
@@ -525,11 +543,11 @@ function sendTo(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id) || (S.loc
 function shareOut(S){ if (S.sec < 4) return false; S.share = !S.share; S.post = ''; crewFlow(S); return true; }
 // All K-7s laid out anew by the choice that stands: the chosen post, evenly, or like the last return (owner's pick, 2026-12-23). null without a choice.
 // Moved to the listening roots just before a return and back after it they would bring more echoes for nothing but taps. So whoever is new there after a move counts from the return after next.
-function crewPlan(S){ if (S.sec < 4 || !(S.share || S.post)) return null; const T = Object.assign({}, S, {crew:zero(POSTS), free:crewAll(S)}); crewFlow(T); return T.free ? null : T.crew; }
+function crewPlan(S){ if (S.sec < 4 || !(S.share || S.post)) return null; const T = Object.assign({}, S, {crew:zero(POSTS), free:crewAll(S)}); crewFlow(T); return T.free > Math.max(0, crewAll(S) - crewWork(S)) ? null : T.crew; }
 const crewMoves = (S, to) => !!to && POSTS.some(x => to[x.id] !== S.crew[x.id]);      // would laying them out anew change anything?
 function moveCrew(S){
-  const to = crewPlan(S), was = crewHeard(S); if (!crewMoves(S, to)) return false;
-  S.crew = to; S.free = 0; S.late = Math.max(0, to.hush - was); return true;
+  const to = crewPlan(S), was = crewHeard(S), n = crewAll(S); if (!crewMoves(S, to)) return false;
+  S.crew = to; S.free = 0; S.free = n - crewAll(S); S.late = Math.max(0, to.hush - was); return true;
 }
 function mendBuy(S, id){
   if (!BB[id] || S.lock === 'bark' || !barkOpen(S, id) || barkDone(S, id) || S.dead < barkCost(S, id)) return false;
@@ -552,14 +570,14 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'lock', 'trips', 'fast'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
-const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip'];
+const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock'];
 // What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
 // Everything but best and left is counted from the Eddy on anyway. set: the core memories. In the larger unit three digits would not be the three that are shown
 const tripStats = (S, set = 0) => ({ms:S.ms - S.trip.from, ret:S.rise, step:S.blaze, set, best:+S.trip.best.toPrecision(S.big ? 6 : 3), k7:crewAll(S), falls:S.fight.falls, ...(S.trip.left ? {left:S.trip.left} : {})});
 function doWinter(S){
-  if (!winterCan(S)) return 0; const b = winterGain(S), trip = newTrip(S.ms, S.winters + 1, arrived(S));
+  if (!winterCan(S)) return 0; const b = winterGain(S), trip = newTrip(S.ms, S.winters + 1);
   if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t, s:tripStats(S, b)}); S.trips.length = Math.min(S.trips.length, TRIPS); }
   S.high = Math.max(S.high, yearSteps(S)); S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
   const was = Object.assign({}, S); Object.assign(S, newGame(S.at, S.big)); SHIELDED.forEach(k => S[k] = was[k]); S.trip = trip;
@@ -668,7 +686,7 @@ function markTrip(S){
   const p = S.trip; if (S.life.made >= ORBIT / sapU(S)) p.sap = true; if (S.life.made > p.best) p.best = S.life.made; if (p.from < 0 || madeIt(S)) return;
   const on = [S.sec >= ACT1, S.kindled, crossed(S), hiveLoose(S), crossed(S) && p.sap && hiveLoose(S)];
   on.forEach((x, i) => { if (x && !p.t[i]) { p.t[i] = Math.max(1, S.ms - p.from); if (!S.fast[i] || p.t[i] < S.fast[i]) S.fast[i] = p.t[i]; } });
-  if (madeIt(S) && p.open) { p.left = LONE.map(x => x.id).filter(id => whole(S, id)); p.left.forEach(id => { if (!S.lone.includes(id)) S.lone.push(id); }); if (S.lone.includes(S.lock)) S.lock = ''; }   // done: the lock has no more use
+  if (madeIt(S) && p.open) { p.left = LONE.map(x => x.id).filter(id => whole(S, id)); p.left.forEach(id => { if (!S.lone.includes(id)) S.lone.push(id); }); S.lock = ''; }   // done, or let go: the lock has no more use
 }
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 // hold: nothing buys itself on this pulse; what is there waits for the next one that may
@@ -703,6 +721,7 @@ function pulse(S, hold){
   if (fireRests(S) && S.codes >= CODES_P) { S.kindled = true; kin = true; }
   if ((S.sec > was || kin) && !hold) autoSpend(S);   // a new section can put something new up for sale
   if (S.sec >= 3) S.done = true;
+  if (S.trial !== '' && shareOf(S, 'roots') < 1) growthsOpen(S);   // there no placing opens them
   markTrip(S);
   if (!S.big && arrived(S)) bigSap(S);   // also a game that was in orbit before there was a larger unit
 }
@@ -713,9 +732,37 @@ function advance(S, ms, hold){
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
-    if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). The Eddy never touches her by itself. Under ward-lock echoes can't be spent, so a return would only throw a life away
+    if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game
+    else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). The Eddy never touches her by itself. Under ward-lock echoes can't be spent, so a return would only throw a life away
   }
   return n;
+}
+// The challenges. Both games are in one save, and only the open one runs; time passing is the open one's. Changing between them is as if one were saved and the other loaded.
+const trialOpen = S => S.trial === '' && (arrived(S) || S.lone.length > 0 || Object.keys(S.tries).length > 0);
+const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
+// g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
+function takeUp(S, g, rest){
+  const o = {at:S.at, run:S.run + g.run, due:S.due + g.due}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
+  Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was});
+}
+function beginTrial(S, id){
+  if (!Object.hasOwn(TI, id) || !trialOpen(S) || S.beside.length) return false;
+  const g = newGame(S.at), page = TI[id].page; g.trial = id;   // of all that has been won, the rewards of the other pages count in it, and nothing else
+  g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (TI[k].page !== page) g.tries[k] = Object.assign({}, S.tries[k]);
+  takeUp(S, g, true); return true;
+}
+function changeGame(S){ if (!S.beside.length) return false; takeUp(S, fromSave(S.beside[0], true), true); return true; }
+function goHome(S){ const bank = S.bank; takeUp(S, fromSave(S.beside[0], true), false); storeTime(S, bank); }   // the challenge ends here. Time she had stored in it goes home too
+function giveUp(S){   // from either game
+  if (!S.beside.length) return false;
+  if (S.trial !== '') goHome(S); else { storeTime(S, S.beside[0].bank); S.beside = []; }
+  return true;
+}
+// Orbit: all core memories set in it, with those one more time through the Eddy would set, go to the normal game, as far as they are more than in the best try so far
+function trialDone(S){
+  const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters; goHome(S);
+  const w = S.tries[id] || {n:0, set:0, ms:Infinity, eddy:0}, pay = Math.max(0, set - w.set);
+  S.pts += pay; S.tries[id] = {n:w.n + 1, set:Math.max(w.set, set), ms:Math.min(w.ms, ms), eddy:w.eddy + eddy, pay, last:ms, news:true};
 }
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
 function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), BANK_MAX - S.bank); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
@@ -752,10 +799,16 @@ function repair(S, o){
   for (const x of REPAIRS) if (!had.includes(x.id)) { if (x.when(S, o)) x.fix(S, o); had.push(x.id); }
   S.fixed = had;
 }
-function fromSave(o){   // takes any parsed JSON; returns a clean state, or null when it isn't a save
+function fromSave(o, inner){   // inner: it is the game at rest beside another. Takes any parsed JSON; returns a clean state, or null when it isn't a save
   if (!o || typeof o !== 'object' || !Number.isInteger(o.v) || o.v < 1 || o.v > VERSION || !o.life || typeof o.life !== 'object' || !o.mem) return null;
-  const S = newGame(0, o.big === true || o.v > 2), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, topLv(S, x) || 1e6));
+  const S = newGame(0, o.big === true || o.v === 3), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, topLv(S, x) || 1e6));
   S.lone = Array.isArray(o.lone) ? LONE.map(x => x.id).filter(id => o.lone.includes(id)) : Object.hasOwn(o, 'lone') || !Array.isArray(o.log) ? [] : LONE.map(x => x.id).filter(id => o.log.includes(LI[id].log)); if (Array.isArray(o.lone) && Array.isArray(o.log) && o.log.includes(LI.gardens.log) && !S.lone.includes('gardens')) S.lone.push('gardens');   // 0.35.0 writes the list without this one   // the last levels hang on it, so it comes first. An older build drops the list when it saves, and the Ship log still has it
+  // The other game comes first. A challenge without its normal game, or two games of a kind, is a damaged save: a safety copy takes its place. A normal game without a readable challenge goes on alone
+  const is = Object.hasOwn(TI, o.trial) && typeof o.trial === 'string', b = !inner && Array.isArray(o.beside) && o.beside.length ? fromSave(o.beside[0], true) : null;
+  if (!inner && (is ? !b || b.trial !== '' : b && b.trial === '')) return null;
+  S.trial = is ? o.trial : ''; if (b) S.beside = [plain(b)];
+  if (o.tries && typeof o.tries === 'object') for (const x of TRIALS) { const t = o.tries[x.id]; if (t && typeof t === 'object' && !(is && TI[S.trial].page === x.page)) S.tries[x.id] = {n:Math.max(1, int(t.n)), set:int(t.set), ms:int(t.ms, 0, 1e15), eddy:int(t.eddy), pay:int(t.pay), last:int(t.last, 0, 1e15), news:t.news === true}; }
+  if (is) S.lone = S.lone.filter(id => id !== TI[S.trial].page);
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
   S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet;   // before 0.30.0 there was no autoRet: off
@@ -801,7 +854,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   L.pulses = Math.max(L.pulses, PULSE_SUM[L.pr]);   // rings closed under the amounts before 0.3.1 stay; pulses beyond them count towards the next ones
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, S.big ? 2500 : 1500); });   // 1e300 sap buys 1,465 Rootlets, 1.5e500 buys 2,445
-  L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < rootPts(S)) { L.graft[id]++; L.order.push(id); } });
+  L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < rootMay(S)) { L.graft[id]++; L.order.push(id); } });
   tripFrom(S, o);
   growthsOpen(S);   // points placed in an older build count as well
   repair(S, o); return S;
@@ -844,7 +897,12 @@ const newerSave = o => !!o && typeof o === 'object' && Number.isInteger(o.v) && 
 // So they never all hold the same moment. at: when each was made (NaN: there is none yet). Gives how many of them move now, from the newest on.
 const COPY_AGE = [300000, 1800000, 7200000];
 function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= at[n] && now - at[n] < COPY_AGE[n])) n++; return n; }
-function toSave(S){ const o = Object.assign({}, S, {v:S.big ? VERSION : 2}); delete o.told; if (!S.big) delete o.big; return JSON.stringify(o); }
+// A game as it is saved. What only a few games have is left out of all the others, so that these stay byte for byte what older builds write
+function plain(S){
+  const known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:known ? 4 : S.big ? 3 : 2}); delete o.told; if (!S.big) delete o.big;
+  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; return JSON.parse(JSON.stringify(o));
+}
+function toSave(S){ return JSON.stringify(plain(S)); }
 // Beats that are due now and not told yet; marks them told
 // The year of each entry in the Ship log, in the log's order. at on a story moment is the number of steps it is told at; a moment told later
 // (a return after the fire has begun) takes the year of the entry before it, so the years never run backwards. One told before its step, as a return
