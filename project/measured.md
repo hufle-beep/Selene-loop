@@ -129,3 +129,13 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). Their ring fills towards the next level.
 - `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. Until the woken Kiln and Ash glaze are full, New bark and Nurse logs show only if one was made before.
 - Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.
+
+## Things left alone (0.35.0, 0.36.0)
+- Owner's picks "J", "Small", "B. Story" (2026-12-24). Measurements and scripts: `voyages/` in the shared folder; tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`.
+- `LONE` holds the five goals, `S.lone` those met, `S.lock` the page under ward-lock. **Every way to spend asks `S.lock`**; a new one must too. `whole` says whether a page is unused since the Eddy, read from the levels; only Roots need `trip.rooted`.
+- `S.trip` is this time through (`open`: it began after orbit), `markTrip` looks at it after every pulse. Old saves get `from` -1: untimed, nothing can be met.
+- **Last levels differ by game:** ask `topLv(S, x)`, never `x.max`, for the Bark, studies and memory. `more` and `far` say how many levels and up to what. `graftV` counts a root level `DUG` times.
+- `S.won` is the most grounds ever won; `practised` fights those `PRACTISED` 5 times as fast.
+- An older build drops `lone`; `fromSave` finds it again in the Ship log.
+- **Empty posts** (`gardens`): `whole` asks that every K-7 waits (`S.free`). Under its lock `crewFlow` rests, and `sendTo` only lets go of a chosen post. **The limit is `crewMax(S)`** (99, or 105), never `TEND_MAX`; `k7All` still counts x3 at 99.
+- **Statistics:** `tripStats` goes into `S.trips[].s` when she goes back in; `trip.best` and `trip.left` are kept on the way. A new one needs `stats` in `tripFrom` and `TRIP_SAY` in `app.js`.

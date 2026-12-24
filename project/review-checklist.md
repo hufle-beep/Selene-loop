@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.38.0 (cold review): two games in one object, so a guard that asks "is it still the same object" no longer notices a change; pop-up buttons that swap games while time away is worked out; an age taken from the game that rests; news kept only on the screen, lost with a page that closes; rewards carried into a fresh game set off the story of how they were won.
 - 0.37.0 (cold review): a formatter for larger numbers that forgets infinity, which only the rate at the very ceiling reaches; two amounts made comparable by a step that turns both into infinity; a save version that says one thing and its entry another.
 - 0.36.0 (cold review): a goal that makes a rare state normal play (every K-7 waiting) wipes what was only copied for the usual one; a guard tied to the lock when the goal can be met without it; a new story moment told to someone in the middle of what it invites to, and the year it then gets; a number rebuilt from a list that forgets, while another entry proves more.
 - 0.35.0 (cold review): a state shown first hides a worse one behind it (a lock set too late looked as if the goal still counted); what an older save proves in its log and not in its numbers; an older build that drops a reward its log still tells of; switches that describe normal work while they rest.
