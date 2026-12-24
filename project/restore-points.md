@@ -56,6 +56,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.30.0:** 0.29.4 loads the save with everything in it, but forgets the switch for returns and plays stored time at 1× until a speed is chosen.
 
+**Going back past 0.31.0:** nothing in the save is lost. Older builds don't know the safety copies and leave them alone, but loading from text there overwrites the only copy they keep. Copy the save first.
+
 **Going back past 0.29.4:** nothing is lost, only the pictures move and draw power as before.
 
 **Going back past 0.29.3:** nothing is lost, only the order of spending echoes and extra root points is the old one again.
@@ -91,11 +93,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-the-eddy` | 0.26.0 (`900efcf`), before the Eddy, its full reset and the new entry in the save |
 | `fallback/2026-12-23-before-moving-k7s` | 0.27.0 (`ddd884f`), before K-7s can be moved and the new entry in the save |
 | `fallback/2026-12-23-before-eddy-points` | 0.28.0 (`800364c`), before the Eddy's points and their three new entries in the save |
-| `fallback/2026-12-24-before-returns-by-themselves` | 0.29.4 (`e59bedd`), before returns by themselves and their new entry in the save |
+| `fallback/2026-12-24-before-returns-by-themselves` | 0.30.0 (`ff3e013`) | returns by themselves, faster stored time | full `check.sh` |
+| 0.29.4 (`e59bedd`), before returns by themselves and their new entry in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.30.0 (`ff3e013`) | returns by themselves, faster stored time | full `check.sh` |
 | 0.29.4 (`e59bedd`) | a calmer picture that rests, for battery and heat | full `check.sh` |
 | 0.29.3 (`06c8a1e`) | Roots follow the last life alone, echoes buy one of each | full `check.sh` |
 | 0.29.2 (`e18fd91`) | Tessaly waits for three times through the Eddy | full `check.sh` |

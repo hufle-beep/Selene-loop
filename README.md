@@ -11,7 +11,7 @@ You are K-7, a seedling grown for a single task. Year 120 of 480: a meteor showe
 - **In the browser:** https://hufle-beep.github.io/Selene-loop/ (on a phone or a PC; after the first visit it also works offline).
 - **Android app:** [SeleneLoop.apk](https://github.com/hufle-beep/Selene-loop/releases/download/android-latest/SeleneLoop.apk). Open the file on the phone to install it. The app finds its own updates under **More**.
 
-The game saves by itself, in the browser or the app you play in. The two don't share saves; **More → Copy this save** moves one or keeps it safe.
+The game saves by itself, in the browser or the app you play in. The two don't share saves; **More → Copy this save** moves one or keeps it safe. Older states are under **More → Safety copies**.
 
 ## How it works
 

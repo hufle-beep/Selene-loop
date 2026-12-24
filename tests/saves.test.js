@@ -199,3 +199,23 @@ test('a game of 0.30.0 with returns by themselves and 50 times the speed comes t
   const b = rt(S), n = S.returns; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.returns > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
   for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && x !== 'v2-self-return.json')) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
 });
+// Saves are safe from loss (0.31.0)
+test('no save there has been and no game that is played holds a broken number', () => {
+  const d = path.join(__dirname, 'fixtures'); for (const x of fs.readdirSync(d).filter(x => x.endsWith('.json'))) { const o = JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')), S = R.fromSave(o); assert.deepEqual([R.holes(o), R.holes(S)], [[], []], x); R.tell(S); R.advance(S, 600e3); assert.deepEqual(R.holes(S), [], x); }
+  assert.deepEqual(R.holes(R.newGame(0)), []); assert.deepEqual(R.holes(play('open', {maxH:12, fire:11}).state), []);
+});
+test('a broken number is found wherever it is, in the game and in the save it would write', () => {
+  const S = R.newGame(0); S.echoes = NaN; S.life.n[2] = Infinity; S.fight.hp = -Infinity; S.mem.sap = undefined; assert.deepEqual(R.holes(S).sort(), ['echoes', 'fight.hp', 'life.n.2', 'mem.sap']);
+  assert.deepEqual(R.holes(JSON.parse(R.toSave(S))).sort(), ['echoes', 'fight.hp', 'life.n.2']); let deep = {}; for (let i = 0; i < 1e4; i++) deep = {a:deep}; assert.deepEqual(R.holes(deep), []);
+  assert.deepEqual(R.holes({a:{b:{c:{d:{e:null}}}}}), ['a.b.c.d.e']); assert.deepEqual(R.holes({a:{b:{c:{d:{e:{f:null}}}}}}), ['a.b.c.d.e.f']); assert.deepEqual(R.holes({a:{b:{c:{d:{e:{f:{g:null}}}}}}}), []);   // no save goes as deep as that
+});
+test('a save from a later version is told apart from a damaged one', () => {
+  const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(R.newerSave(o), false); assert.equal(R.newerSave({...o, v:o.v + 1}), true); for (const x of [null, 5, 'x', [], {v:99}, {v:99, life:3}, {...o, v:2.5}, {...o, v:'99'}]) assert.equal(R.newerSave(x), false);
+});
+test('safety copies move on after 5 minutes, half an hour and 2 hours, and a clock set back stops none', () => {
+  const m = 60e3, now = 1e9, f = (...a) => R.copyShift(now, a.map(x => now - x * m)); assert.deepEqual(R.COPY_AGE, [5 * m, 30 * m, 120 * m]);
+  assert.equal(f(4.9, 200, 200), 0); assert.equal(f(5, 29.9, 200), 1); assert.equal(f(5, 30, 119.9), 2); assert.equal(f(5, 30, 120), 3); assert.equal(f(0, 0, 0), 0); assert.equal(f(-1, 0, 0), 1); assert.equal(R.copyShift(now, [NaN, NaN, NaN]), 3); assert.equal(R.copyShift(now, []), 3);
+  // a day of play, saved every 15 s: the ages the three copies have
+  let at = [NaN, NaN, NaN]; const lo = [1e9, 1e9, 1e9], hi = [0, 0, 0]; for (let t = 0; t < 1440 * m; t += 15e3) { for (let n = R.copyShift(t, at), j = n - 1; j >= 0; j--) at[j] = j ? at[j - 1] : t; if (t > 200 * m) at.forEach((x, i) => { lo[i] = Math.min(lo[i], (t - x) / m); hi[i] = Math.max(hi[i], (t - x) / m); }); }
+  assert.ok(lo[1] >= 5 && lo[2] >= 30 && hi[0] <= 5 && hi[1] <= 36 && hi[2] <= 156, `${lo} ${hi}`);
+});

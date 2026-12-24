@@ -72,3 +72,21 @@ Older measurements that explain a number in the rules. Read them before changing
 ## Automation, moved from the handover (2026-12-24)
 - The first prices (10, 100, 500) and the Galleries' door (5,000 sap or 110 pulses in one life) belong together: with the door before the first Runner the chain would never show. The pulses are for whoever plants little and leaves; `pulses` on a section is that second way.
 - Kept from older builds: a first life whose log has the `auto` moment has all growths buying themselves; Roots or memory that already ran by themselves go on doing so before their section. Once switched off, that switch comes back with its section, and the memory one says so.
+
+## Bot numbers up to the kindling (Act II: its own section)
+Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 7.21 h instead of 7.20. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
+
+| | Always open | 10-minute looks | 3-minute looks |
+|---|---|---|---|
+| The Taproot Galleries (5,000 sap) | 0.15 h | 0.15 h | 0.17 h |
+| The Shattered Bark (1e13) | 1.00 h | 3.0 h | 3.3 h |
+| The Heartwood (1e28 and the hull) | 2.20 h | 5.7 h | 7.5 h |
+| The Canopy Gardens (1e45) | 4.49 h | 9.8 h | 14.0 h |
+| Returns (ten K-7s) | 5.75 h | 11.1 h | 15.2 h |
+| The Ember Crown's door (1e75) | 7.20 h | 16.4 h | 19.7 h |
+| The fire's first step | 7.78 h | 17.0 h | 20.4 h |
+| The tenth step, the tree is lit | 9.94 h | 19.7 h | 23.6 h |
+| The kindling | 10.23 h | 20.9 h | 25.9 h |
+
+- Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
+- Scripts: the shared folder, `returns-last/`; older measurements: `changelog.md`.
