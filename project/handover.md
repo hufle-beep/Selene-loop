@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.33.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.34.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -164,9 +164,12 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Because of the limit any split ends near even.
 
 ## The Eddy (0.27.0; with points since 0.29.0)
-- Owner's pick "A. Each upgrade up to x3" (2026-12-23): a return with points of its own. **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is the time it can touch her, `crossed` from Tessaly (`TESSALY` 10) on.
+- Owner's pick "A. Each upgrade up to x3" (2026-12-23): a return with points of its own. **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is from the Long Dark on, `crossed` is being at Tessaly (`TESSALY` 10) now, `hasCrossed` having reached it once (`coreSec` keeps that).
 - `doWinter` makes a new game and puts back only `SHIELDED`: the log, the counts, stored time, the switches and choices, the core. Everything else starts over. The desk is cleared when its study is hours away.
 - **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level, `coreShare` spreads them. A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds` is now the highest step taken, for older builds only.
+- **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. Scripts: `eddy-open/`.
+- Known and left: who goes back from Tessaly before orbit gets no waking in the log, so moments first told on that way again stand at year 480. It would need a new entry in the save.
+- **Open, options later:** the same short trips before Tessaly (82 of them, at every ninth step) still take sap to 1e300.
 - Gifts by `S.winters`: `KEEP_CODES` 1, `KEEP_HULL` 2, `KEEP_GROWTHS` 3, `KEEP_LAST` 4 (Whorls).
 - **Whorls** (`eddy:true` in `GROWTHS`, `tier4`, 55 points in Roots) only once `S.winters` > 0.
 - **Sap goals** from Turnover on rose with it (`was` holds the old ones, for saves from 0.22.0), or skipping the Eddy would be the fastest way. The story's reason: Selene grows with each core memory placed and drinks more.
@@ -188,9 +191,9 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Six `GROUNDS` of `WAVES` 20 fights with `PACK` 10 boarders; the last is `STRONG` x3. Three are aboard Selene, three in the hive ship (`hive:true`, from `HIVE` on). When she is clear the hive ship opens, when the hive's nerve is cut (`hiveLoose`) the fight is over.
 - `watchTick` plays one second, `watch` as many as have passed at a pulse, so time away gives the same. A fallen Thorn rests `REST` 30 s, and the ground starts over. Strength, strikes and husks per fight are in `FOES`, the Thorn in `THORN`.
 - `HUSKS`: hooks, plates and salve, for the Thorns alone since 0.29.0 (x1.12 a level, 10 g and x1.2 each). The Contested Boughs in the core (`nerve`) also give the Thorns x1.25 a level and one more count for each pulse.
-- `autoHusk` comes with Tessaly (`autoHuskOpen`), cheapest first (`huskNext`). Off at the start like every switch.
+- `autoHusk` comes with Tessaly (`autoHuskOpen`) and stays through the Eddy, cheapest first (`huskNext`). Off at the start like every switch.
 - Once the hive is loose husks buy nothing more (`huskOpen`).
-- **Arrival:** `ORBIT` 1e205 sap in one life (1e173 before 0.29.0, 1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose (`arrived`); the story ends Act II there. The game runs on.
+- **Arrival:** `ORBIT` 1e205 sap in one life (1e173 before 0.29.0, 1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose (`arrived`); it stays made in the Eddy, and the story ends Act II there. The game runs on.
 - A save from before is told of Tessaly again, because its last paragraph is new; `fight` missing is how it is known.
 - Always open, Selene is clear 0.6 h after the Boughs open and the hive loose after 1.6 h. After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
 - Bots: `{orbit:true}`. Scripts: `act2-sections/`.

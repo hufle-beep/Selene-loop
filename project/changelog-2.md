@@ -2,6 +2,19 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.26.0 (2026-12-23): rings that rise by more and more, and slower bonuses
+Owner's asks: the rings a return needs "should rise by more and more, like in Cifi", and the bonuses of the Bark and WARDEN "don't get filled out so soon". Pick: "A. Everything, with new levels".
+- **Rings a return needs:** 60, then +1, +1, +2, +2, +3, +3 and so on. A wintering starts the count over. It was +0.3 a return.
+- **Grafts:** a K-7 brings a fifth of the echoes it did. Louder echoes and Shared thought go on to level 30 (x2,000), Softer grain to 18 (x4). They and Quicker Heartwood get dearer faster.
+- **Bark:** Resin seams go on to 60 (x10 M), Bark-knife kit to 30 (x1,000), Marrow lining to 25 (x20), Sounding boards to 25 (x5), Cradle beams to 20 (x3), and most levels cost more.
+- **WARDEN:** five studies go on to level 15 and all cost more: Sap flow (x1 T), Growth forms (x30), Root recall (x200), Deadwood grain (x500), Seedling care (x3). The kindling codes take 80 billion points, not 30.
+- **Act II opens at more sap:** 1e108, 1e116, 1e130, 1e145, 1e158, and orbit at 1e173.
+- **Nothing bought is worth less:** the levels there were give what they gave, and the new ones climb on from there.
+- **Returning whenever the button lights, always open:** 16 returns to the kindling, from 150; the early studies full 3.2 h after the first return, from 0.5 h. The kindling 10.1 h, from 11.3 h.
+- **Always open / 10-minute / 3-minute looks, averages:** the Crown 7.2 / 16.8 / 19.9 h (from 6.7 / 14.9 / 18.7), the kindling 10.3 / 21.5 / 25.9 (from 10.7 / 19.9 / 25.0), orbit 25.0 / 45.5 / 54.6 (from 36.5 / 43.0 / 54.3). Pinned bot times changed with the pick. Always open, the Long Current now opens together with the kindling.
+- **Save:** one new entry, `rise`; still version 2. All 22 older test saves load with everything they had; the rings they need stay or drop by up to 6. Codes already gathered keep their share, and who had made 1e160 sap or arrived in orbit keeps that. A game that wintered before 0.26.0 goes on from the rings it stood at, and starts at 60 with its next wintering.
+- **Seen in older games:** a full Bark has new levels, so New bark and Nurse logs step out of sight until those are made, and what they gave goes on. On the lit tree the codes wait until the new study levels are done, and the bar at the top says so.
+
 ## 0.25.0 (2026-12-23): the watch, and the arrival in orbit
 Owner's asks: "a fighting section, like the Hunters in Cifi", with "several sections" and "useful technology found in the invader ship to upgrade Selene". Pick: "A. Whole fight and arrival".
 - **The Watch, a new page from the Contested Boughs on.** Thorns, thorny guardians grown for it, fight the boarders all the time, also while you are away. Beaten boarders leave **husks**.

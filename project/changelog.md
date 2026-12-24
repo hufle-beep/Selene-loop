@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.34.0 (2026-12-24): the Eddy stays open after Tessaly
+Owner's ask: "Once Thessaly is reached, Selene can go back deliberately to reset herself still. so the Eddy mechanic stays open." Picks: "1. Open, paid for new steps" and "Version B" of the texts, which Fable wrote.
+- **From Tessaly on Selene can go back into the Eddy** whenever the player chooses, as often as they like. It is the full reset to year 240, the Watch and the hive too, and never comes by itself. The arrival in orbit stays made and the switch for husks stays.
+- **Core memories only for new steps:** once she has reached Tessaly, only fire steps past the furthest ever taken into the Eddy set core memories. Without a new step she can go all the same, and the core sets none.
+- **Why not in full:** in the test, following the hint took sap to 1e300 in 3.8 hours, and short trips in 5 minutes. With new steps only, a day always open after orbit ends at 4e259, against 3e246 without going back.
+- **The hint** waits for orbit at Tessaly, because the fight starts over: going back before it cost 7 minutes.
+- **Texts:** two new moments, "The way astern" in orbit, also for games that arrived long ago, and "The same pod" on the first waking after it; changed passages in "Tessaly" and "It asks if I know"; the Eddy's page, its question, the help and the README.
+- **A game that reached Tessaly before 0.29.2** with fewer than three times through gets back there without the missing times.
+- **Save:** no new entry, still version 2. The switch for husks now stays at the Eddy. No pinned bot time moved.
+- **Tests:** the browser groups run three to five at a time in place of 17. All at once, a slow machine failed one or more checks in every run, mostly different ones.
+
 ## 0.33.0 (2026-12-24): even steps and feats
 Picks: "A. Even steps + feats", then "Version 1, plain and warm" for the names and texts, which Fable wrote.
 - **Even steps:** Boughs cost 3 M sap (50 M before), Burls 10 B (10 T before) and open at 21 root points placed (26 before).
@@ -104,16 +115,3 @@ Owner's asks: wintering with its own tab that "resets everything" but "provides 
 - **Always open, from the kindling to orbit:** 26.1 h, from 14.7. Hours to the Long Dark run by run: 11.0, 4.1, 2.1, 1.5, 0.8. Looks of 10 and of 3 minutes, averages: orbit at 53.4 and 60.7 h, from 45.5 and 54.6. Nothing before the Long Dark changes. Pinned bot times of Act II changed with the pick.
 - **Without the Eddy** orbit takes 48.3 h always open, with it 36.3. A player who returns only when the slow-ring hint shows: 38.0 without, 37.2 with it.
 - **Save:** one new entry, `high`; still version 2. All older test saves load. Buds stay as core memories; winters from before don't count towards the gifts.
-
-## 0.26.0 (2026-12-23): rings that rise by more and more, and slower bonuses
-Owner's asks: the rings a return needs "should rise by more and more, like in Cifi", and the bonuses of the Bark and WARDEN "don't get filled out so soon". Pick: "A. Everything, with new levels".
-- **Rings a return needs:** 60, then +1, +1, +2, +2, +3, +3 and so on. A wintering starts the count over. It was +0.3 a return.
-- **Grafts:** a K-7 brings a fifth of the echoes it did. Louder echoes and Shared thought go on to level 30 (x2,000), Softer grain to 18 (x4). They and Quicker Heartwood get dearer faster.
-- **Bark:** Resin seams go on to 60 (x10 M), Bark-knife kit to 30 (x1,000), Marrow lining to 25 (x20), Sounding boards to 25 (x5), Cradle beams to 20 (x3), and most levels cost more.
-- **WARDEN:** five studies go on to level 15 and all cost more: Sap flow (x1 T), Growth forms (x30), Root recall (x200), Deadwood grain (x500), Seedling care (x3). The kindling codes take 80 billion points, not 30.
-- **Act II opens at more sap:** 1e108, 1e116, 1e130, 1e145, 1e158, and orbit at 1e173.
-- **Nothing bought is worth less:** the levels there were give what they gave, and the new ones climb on from there.
-- **Returning whenever the button lights, always open:** 16 returns to the kindling, from 150; the early studies full 3.2 h after the first return, from 0.5 h. The kindling 10.1 h, from 11.3 h.
-- **Always open / 10-minute / 3-minute looks, averages:** the Crown 7.2 / 16.8 / 19.9 h (from 6.7 / 14.9 / 18.7), the kindling 10.3 / 21.5 / 25.9 (from 10.7 / 19.9 / 25.0), orbit 25.0 / 45.5 / 54.6 (from 36.5 / 43.0 / 54.3). Pinned bot times changed with the pick. Always open, the Long Current now opens together with the kindling.
-- **Save:** one new entry, `rise`; still version 2. All 22 older test saves load with everything they had; the rings they need stay or drop by up to 6. Codes already gathered keep their share, and who had made 1e160 sap or arrived in orbit keeps that. A game that wintered before 0.26.0 goes on from the rings it stood at, and starts at 60 with its next wintering.
-- **Seen in older games:** a full Bark has new levels, so New bark and Nurse logs step out of sight until those are made, and what they gave goes on. On the lit tree the codes wait until the new study levels are done, and the bar at the top says so.
