@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.29.3';
+const VERSION = 2, BUILD = '0.29.4';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10];     // stored time: at most 72 hours, and the speeds that use it

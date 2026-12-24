@@ -2,6 +2,13 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.21.0 (2026-12-23): Roots that follow the last life
+Owner's ask: "for the roots, the automation now only allows to equally distribute, there should also be an option to follow the setup of the previous return too". Pick: "1. Same order as last life".
+- **Under Roots, after the first return: "Share evenly" or "Like last life".** Following places the points in the same order as in the life before. Points that life had no place for go to the root with the lowest level.
+- The page shows how the last life's points stood. Choosing lays the roots out anew at once.
+- Sharing evenly stays the start, and stays fastest in every way of playing that was measured.
+- **Save:** two new entries, `follow` and `plan`, about 600 characters; still version 2. No balance number changed, and no pinned bot time moved.
+
 ## 0.20.0 (2026-12-23): stored time
 Owner's ask: "I want away time. up to 72 hours max stored, and the option for the game to be sped up to speeds 2, 5 and 10 until it runs out. with a switch on the header ... it should be a choice. Like in Cifi", "it shouldnt be totally lost until 72 banked away hours are reached", "choosing normal speed is an option too". Pick: "1. Ask on return, with buying switch".
 - **Coming back after 5 minutes or more, the game asks:** keep the time stored, or let Selene grow for it now, as before and up to seven days. Under More one answer can be fixed for every time: Ask, Store or Grow. Shorter absences count as playing, except with Store.

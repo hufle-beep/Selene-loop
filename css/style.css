@@ -104,7 +104,7 @@ section.v{display:grid;gap:12px;align-content:start}
 .coals{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,76px);justify-content:center;gap:6px;padding:10px 0}.coals.two{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,76px))}.coal{position:relative;isolation:isolate;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;background:#120b06;box-shadow:inset 0 2px 6px #000,0 0 0 2px #6b4a2a;text-shadow:0 1px 2px #000,0 0 5px #000}
 .coal b{font:600 min(.88rem,3.7vw)/1.05 var(--disp);max-width:min(56px,13vw)}.coal span{font:500 min(.8rem,3.4vw) var(--mono);color:#ffe2ae}
 @media(min-width:900px){.stage{width:100%;margin:0 auto}}
-@media(prefers-reduced-motion:no-preference){html[data-motion=on] :is(.sp,.kn,.coal).full i,html[data-motion=on] .kn.full::after{animation:deep 5s ease-in-out infinite}}@keyframes deep{50%{opacity:.72}}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] :is(.sp,.kn,.coal).full i,html[data-motion=on] .kn.full::after{animation:deep 5s steps(12) infinite}}@keyframes deep{50%{opacity:.72}}
 .pick{background:#3a2c18;border:1px solid var(--line2);border-radius:8px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;scroll-margin:8px 0 80px}
 .pick .wide{grid-column:1/-1;margin-top:4px}.pick .num{display:block;font-size:.9rem}.pick .num:first-of-type{margin-top:3px}.pick .nx{color:var(--green)}
 .stat{display:flex;gap:10px 26px;flex-wrap:wrap}.head .stat{text-align:right}.head{align-items:center!important}.stat div b{display:block;line-height:1.1;font:500 1.35rem var(--mono);color:var(--amber)}.stat .c b{color:var(--cyan)}.stat .w b{color:#d8c49a}
@@ -144,6 +144,7 @@ header .wrap{grid-template-columns:auto 1fr auto}.tools{display:grid;gap:0;align
   .app nav{order:1}.app main{order:2}
 }
 @media(max-width:400px){.row{grid-template-columns:36px 1fr auto;padding:10px;gap:4px 9px}.row svg{width:36px;height:36px}.row .buy,.pick .buy{min-width:98px;padding:4px 6px}#disc{width:72px;height:72px}#sap{font-size:2rem}}
+@media(max-width:340px),(min-width:900px) and (max-width:1100px){#yn{display:none}}   /* no room beside the rings; the Ship log has the year */
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:900px),(min-width:640px) and (max-height:500px){html{scroll-padding-top:12rem}header{--up:0px}header>.wrap{position:static}
   #ship{position:absolute;top:2px;right:max(60px,calc(50vw - 500px));width:min(290px,calc(100vw - 180px - 27rem));height:118px}

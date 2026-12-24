@@ -468,7 +468,7 @@ function vMore(){
     ${fld('away', 'Report after time away', 'What grew in that time.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
-    ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. Off saves battery.')}</div>
+    ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}</div>
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || `You have build ${mine}.`)}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without your yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy your save as text before you close the page.</p>'}
@@ -492,12 +492,14 @@ function trunk(cv, now){
   const loop = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, d = q * wob(a); c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); };
   if (SLICE.naturalWidth) { const q = r * 1.06; c.drawImage(SLICE, -q, -q, q * 2, q * 2); c.globalAlpha = .5; loop(r * .97); c.fillStyle = '#1f1208'; c.fill(); c.globalAlpha = 1; }
   else { loop(r); c.fillStyle = '#4b3417'; c.fill(); }   // the picture is not here yet
-  const fast = busy || $('dlg').open ? 1 : S.pace, every = pulseMs(S) / fast, f = every < PULSE_MIN ? now % PULSE_MIN / PULSE_MIN : Math.min(1, (S.acc / fast + (busy ? 0 : now - last)) / every), beat = SET.motion === 'on' && !still.matches && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
-  let s = 0, p = 0;
+  const fast = busy || $('dlg').open ? 1 : S.pace, every = pulseMs(S) / fast, f = every < PULSE_MIN ? now % PULSE_MIN / PULSE_MIN : (S.acc / fast + (busy ? 0 : Math.max(0, now - last))) / every % 1, beat = SET.motion === 'on' && !still.matches && !asleep && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
+    // The lines keep 2 px each, or many rings run together into one brown disc: then each line stands for several, and the newest ring is always one
+  const each = Math.max(1, total * 2 / (r * span)); let s = 0, p = 0;
   for (let i = 0; i < n; i++) {
     const sapNext = p >= L.pr || (s < L.sr && s / Math.max(1, L.sr) <= p / Math.max(1, L.pr)), at = .12 + span * (i + 1) / total; if (sapNext) s++; else p++;
+    if (i < n - 1 && Math.floor((i + 1) / each) === Math.floor(i / each)) continue;
     const lit = beat >= 0 ? Math.max(0, 1 - Math.abs(at - beat) * 9) : 0;
-    loop(r * at); c.globalAlpha = .72 + .28 * lit; c.lineWidth = Math.min(big ? 3.4 : 1.8, r * span / total * .5) * (1 + lit * .6); c.strokeStyle = sapNext ? '#f0a03c' : '#63c6d4'; c.stroke();
+    loop(r * at); c.globalAlpha = .72 + .28 * lit; c.lineWidth = Math.min(big ? 3.4 : 1.8, r * span / total * each * .5) * (1 + lit * .6); c.strokeStyle = sapNext ? '#f0a03c' : '#63c6d4'; c.stroke();
   }
   c.globalAlpha = 1;
   if (n < need) { loop(r * (.12 + span * need / total)); c.setLineDash(big ? [3, 7] : [2, 4]); c.lineWidth = 1; c.strokeStyle = '#f2e6c999'; c.stroke(); c.setLineDash([]); }
@@ -527,10 +529,10 @@ function draw(){
   if (!S || busy) return;
   T('sapn', fmt(S.life.sap)); T('rate', `+${fmt(pulseN(S) * makes(S, 0))} a pulse`); T('beat', `${pulseMs(S) === PULSE_MIN ? 'shortest pulse,' : 'a pulse every'} ${(pulseMs(S) / 1000).toFixed(2)} s${S.fire ? `, \u00d7${pulseN(S)}` : ''}`);
   T('rn', retOpen(S) ? `${rings(S)} of ${needRings(S)} rings` : `${rings(S)} ring${rings(S) === 1 ? '' : 's'}`);
+  T('yn', `\u00b7 year ${year(S)}`);
   const g = goal(); T('goalname', g ? g.t : 'The Hearth Tree is kindled. More of Selene comes in a later build.'); T('goalpct', g ? g.pct : ''); X('goalbar', g ? g.f : 1);
   if (wide.matches) vGrow(); V[tab](); dots(); drawAw();
 }
-let frameT = 0;
 /* ----- the moving pictures (js/ship.js): the ship in the header, and a slow drift through the rooms ----- */
 const ROOM_OF = {wake:'vault', w50:'grove', current:'current', dark:'dark', winter:'dark', turn:'turn', stair:'boughs', watch:'watch', hive:'hive', loose:'kernel', orbit:'orbit'}, AT = {current:[.5, .5], dark:[.5, .4], turn:[.5, .4], boughs:[.5, .45], watch:[.5, .5], hive:[.5, .5], kernel:[.5, .65], orbit:[.5, .5], roots:[.5, .45], mind:[.5, .45], gardens:[.5, .4], grafts:[.5, .08], vault:[.5, .6], grove:[.5, .55]};   // which story moment shows a room, and the part of each picture that shows
 const roomPic = id => ROOM_OF[id] ? `<div class="pic room p-${ROOM_OF[id]}"></div>` : '';
@@ -541,13 +543,13 @@ function shipState(S){   // read from the game, never saved: wounds, sap from th
 }
 const shipText = S => ['Selene from outside, in her bubble of warm air', S.sec >= 2 ? hullOk(S) ? 'all her wounds closed' : `${S.wounds} of ${HULL} wounds closed` : '', S.sec >= 5 ? S.kindled ? 'the Hearth Tree kindled' : fireLit(S) ? 'the Hearth Tree lit' : `the Hearth Tree at step ${S.fire} of ${FIRE_MAX}` : ''].filter(Boolean).join(', ');
 const seen = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
-let roomT = 0, shipT = 0, shipUp = 0, shipNext = 0, shipKey = '';
+let shipT = 0, shipUp = 0, shipNext = 0, shipKey = '';
 function pictures(now){
   const moves = SET.motion === 'on' && !still.matches, box = $('dlg').open ? $('dlg') : document;
   const e = document.querySelector('canvas[data-ship]'), h = e.closest('header');
   if (SHIP.dead) h.classList.add('flat');   // no WebGL: the numbers alone
   else {
-    const s = shipState(S), up = Math.max(0, Math.min(scrollY, -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && box === document;   // up: how far the header has slid. She stands still behind a pop-up
+    const s = shipState(S), up = Math.max(0, Math.min(scrollY, -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && !asleep && box === document;   // up: how far the header has slid. She stands still behind a pop-up
     if (up !== shipUp) { shipUp = up; shipNext = 0; h.style.setProperty('--s', up + 'px'); e.style.height = up ? `calc(100% - ${up}px)` : ''; }
     const key = () => [Object.values(s).join(), e.clientWidth, e.clientHeight, e.width].join('|');   // standing still she is drawn again only when something changed
     if (turns) shipT += Math.min(100, now - pictT) / 1000;
@@ -557,7 +559,7 @@ function pictures(now){
     }
     const t = shipText(S); if (e.getAttribute('aria-label') !== t) e.setAttribute('aria-label', t);
   }
-  pictT = now; if (now - roomT < 48) return; roomT = now;   // the rooms drift slowly, so 20 pictures a second are enough
+  pictT = now; if (asleep) return;
   for (const d of box.querySelectorAll('.pic')) {
     const n = (d.className.match(/p-(\w+)/) || [])[1]; if (!SHIP.ROOMS[n]) continue; let c = d.querySelector('canvas');
     if (!moves || SHIP.dead) { if (c) { c.remove(); d.classList.remove('live'); } continue; }
@@ -566,7 +568,22 @@ function pictures(now){
   }
 }
 let pictT = 0;
-function frame(now){ requestAnimationFrame(frame); if (document.hidden || !S || now - frameT < 33) return; frameT = now; const t = Date.now(); trunk($('disc'), t); if (tab === 'roots') trunk($('trunk'), t); if (!busy) pictures(now); }
+// To spare the battery (owner's pick, 2026-12-24) everything moves in about 12 pictures a second, 30 while a page scrolls, because the header follows it.
+// After REST_AT without a touch she rests: nothing moves, and once a second the numbers follow. The game itself runs on as it does otherwise. Any touch wakes her.
+const REST_AT = 60000, CALM = 67, TICK = 250;
+let frameW = 0, scrolled = -1e9, asleep = false, woke = Date.now();
+const next = ms => { clearTimeout(frameW); frameW = setTimeout(() => requestAnimationFrame(frame), ms); };   // one frame waits at a time, however often this is asked
+const look = now => { const t = Date.now(); trunk($('disc'), t); if (tab === 'roots') trunk($('trunk'), t); if (!busy) pictures(now); };
+function frame(now){ if (asleep || document.hidden) return; if (S) look(now); next(now - scrolled < 300 ? 17 : CALM); }
+function rest(on){ asleep = on; document.documentElement.dataset.rest = on ? 'on' : 'off'; if (on) look(performance.now()); else next(0); }
+function wake(){ woke = Date.now(); if (asleep) { rest(false); tick(); } }
+function step(){   // every TICK
+  if (document.hidden) return; const now = Date.now();
+  if (now < woke) woke = now;   // the device's clock was set back
+  if (!asleep && !busy && now - woke >= REST_AT) rest(true);
+  if (asleep && now - last < 1000 && now >= last) return;
+  tick(); if (asleep) look(performance.now());
+}
 function go(t){
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left
@@ -629,7 +646,7 @@ document.addEventListener('keydown', e => {
   if (busy || halted || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key >= '1' && e.key <= String(GROWTHS.length)) { ACT.grow(+e.key - 1); beats(); draw(); } else if (e.key === 'r' || e.key === 'R') ACT.ret();
 });
-addEventListener('visibilitychange', () => { tick(); if (document.hidden) save(); });   // a hidden page rests: when it shows again, that was time away
+addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); next(0); } tick(); if (document.hidden) save(); });   // a hidden page rests: when it shows again, that was time away
 addEventListener('pagehide', save);
 addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) { halted = true; dlgQ.length = 0; if ($('dlg').open) $('dlg').close(); say({h:'Open somewhere else', x:'<p>This slot is being played in another tab, so this one has stopped to keep your save safe.</p>', b:[['Play here instead', () => location.reload()]]}); } });
 wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab : tab));
@@ -637,6 +654,8 @@ wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab :
 applySet(); open(slot); go('grow');
 if (SET.upd === 'on') checkUpdate(false);
 if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});   // offline play on the web
-setInterval(() => { if (!document.hidden) tick(); }, 100); setInterval(() => { if (!busy) save(); }, 15000); requestAnimationFrame(frame);
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; }, tick, save, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, set halted(v){ halted = v; }};   // for the browser checks
+for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
+addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
+setInterval(step, TICK); setInterval(() => { if (!busy) save(); }, 15000); next(0);
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; }, tick, save, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, get asleep(){ return asleep; }, set halted(v){ halted = v; }};   // for the browser checks
 }
