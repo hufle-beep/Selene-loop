@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.38.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.39.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -52,6 +52,7 @@ Last updated: 2026-12-24 (0.38.0). The order is Claude's proposal; the owner can
 - 0.36.0 a fifth thing left alone, Empty posts, with 105 K-7s at most as its reward, and full statistics for each time through the Eddy.
 - 0.37.0 room above 1e300: from orbit on sap counts in a larger unit, up to 1.5e500.
 - 0.38.0 challenges, step 1: five stray turnings, each a fresh game beside the normal one with one page at half.
+- 0.39.0 challenges, step 2: ten harder turnings, a quarter of a page and then nothing, or a tenth of WARDEN and Grafts.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -91,8 +92,8 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Done in 0.37.0: room above 1e300.** Pick "1. Your rule, three rounds, room first". With 5,000 more core memories sap stood at 1e381 after a week.
 - **Challenges, "A. The whole ladder"** (owner's pick, 2026-12-24; plan: https://claude.ai/artifact/2g58hMTF3RJqLY6bqpUTKE). The owner's rule: "the Eddy should be reset, not sealed, to be unlocked and used as normal. autobuyers and everything to be earned like in a fresh new game, with only the other challenge bonuses active", and "the bonuses should be added to the "normal" game again". Four steps, each with its own go:
   1. **Done in 0.38.0:** the frame, and round one of the five pages at half, for a third of each reward.
-  2. **Next, waits for the go:** rounds two and three, with Grafts and WARDEN at a tenth in place of nothing. Study points go straight to the codes where WARDEN is shut.
-  3. Pairs of pages, and all five at once.
+  2. **Done in 0.39.0:** rounds two and three of each page, with WARDEN and Grafts at a tenth in place of nothing.
+  3. **Next, waits for the go:** pairs of pages, and all five at once.
   4. The outgrown Eddy: its number of times and its gifts grow. The owner: "there should be more rewards to eventually make the the Eddy return obsolete, giving replay value to the game."
 - **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
 - **A picture** for Tessaly. The owner sees drafts first.
