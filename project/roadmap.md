@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.40.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.41.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -54,6 +54,7 @@ Last updated: 2026-12-24 (0.40.0). The order is Claude's proposal; the owner can
 - 0.38.0 challenges, step 1: five stray turnings, each a fresh game beside the normal one with one page at half.
 - 0.39.0 challenges, step 2: ten harder turnings, a quarter of a page and then nothing, or a tenth of WARDEN and Grafts.
 - 0.40.0 every round won makes everything 5% stronger; time away counts up to 48 hours, stored or used at once.
+- 0.41.0 challenges, step 3: five turnings with two parts at a third, then three with all five parts at 70, 60 and 50%.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -95,8 +96,8 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
   1. **Done in 0.38.0:** the frame, and round one of the five pages at half, for a third of each reward.
   2. **Done in 0.39.0:** rounds two and three of each page, with WARDEN and Grafts at a tenth in place of nothing.
      - **Done in 0.40.0:** every round won makes everything 5% stronger. An automation reward for all three rounds of a page: open, options later.
-  3. **Next, waits for the go:** pairs of pages, and all five at once.
-  4. The outgrown Eddy: its number of times and its gifts grow. The owner: "there should be more rewards to eventually make the the Eddy return obsolete, giving replay value to the game."
+  3. **Done in 0.41.0:** five pairs at a third, then all five parts at 70, 60 and 50%. Options and numbers: https://claude.ai/artifact/QpyZERHVnk5R3u1qL2SeVW. At 45% orbit stayed out of reach for 200 h.
+  4. **Next, waits for the go:** the outgrown Eddy: its number of times and its gifts grow. The owner: "there should be more rewards to eventually make the the Eddy return obsolete, giving replay value to the game."
 - **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
 - **A picture** for Tessaly. The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.
@@ -106,7 +107,8 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
-- **Two full stores when a stray turning ends** (found for 0.40.0, there since 0.38.0): time stored in it and at home joins up to the limit, and what does not fit is lost without a word, 32 of 80 hours with 40 in each. Open, options later.
+- **Two full stores when a stray turning ends:** settled (owner, 2026-12-24): "no growth or any stored time past 48 hours. everything above that is lost." It stays as it is.
+- **Four stories of the last single rounds** (Roots, WARDEN, Grafts, Gardens) let WARDEN say that the part has nothing left to teach; since 0.41.0 the pairs follow. New wording needs the owner's look.
 - **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.
 - **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.

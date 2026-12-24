@@ -919,16 +919,16 @@ test('sap ends at 1.5e500 in the larger unit, and nothing breaks there', () => {
 });
 // Challenges played as a fresh game beside the normal one (0.38.0)
 const won = (n = 1, set = 10) => ({n, set, ms:5000, eddy:1, pay:set, last:5000, news:false});
-const before = (S, id) => { const x = R.TRIALS.find(y => y.id === id); for (let i = 1; i < x.round; i++) S.tries[x.page + i] = S.tries[x.page + i] || won(); };   // a later round needs the ones before it
+const before = (S, id) => { const x = R.TRIALS.find(y => y.id === id); for (const k of x.needs) { before(S, k); S.tries[k] = S.tries[k] || won(); } };   // what has to be won before it, and before that
 const begun = (id, f) => { const S = orbiter(S => { S.told.orbit = 1; S.pts = 7; S.core.sap = 9; f && f(S); before(S, id); }); assert.ok(R.beginTrial(S, id)); return S; };
 const lateIn = S => Object.assign(S, {sec:9, fire:10, kindled:true, codes:R.CODES_P, wounds:R.HULL, returns:3});
 const finish = S => { lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; R.advance(S, 5000); return S; };
 test('a challenge is a new game to the last field, and the normal game rests beside it whole', () => {
   for (const x of R.TRIALS) {
     const N = orbiter(S => { S.told.orbit = 1; S.core.sap = 9; S.bank = 5000; S.at = 77; before(S, x.id); }), was = all(R.fromSave(all(N))), same = N; assert.ok(R.beginTrial(N, x.id)); assert.equal(N, same);
-    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.round > 1 ? 5 : 4]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; assert.deepEqual(now, fresh, x.id);
+    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.page ? x.round > 1 ? 5 : 4 : 6]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; assert.deepEqual(now, fresh, x.id);
     { const rest = JSON.stringify(N.beside[0]); assert.deepEqual(R.fromSave(N.beside[0], true), R.fromSave(was)); R.advance(N, 3600e3); assert.equal(JSON.stringify(N.beside[0]), rest, 'nothing moves on in it'); }
-    assert.equal(R.mainOf(N), N.beside[0]); assert.ok(R.changeGame(N)); assert.equal(N.trial, ''); assert.equal(R.mainOf(N), N, 'the normal game, also with a challenge beside it'); const back = all(N), c = back.beside[0]; delete back.beside; if (x.round === 1) delete back.tries; assert.deepEqual({...back, v:was.v}, was, 'and it goes on as it was'); assert.deepEqual([c.trial, c.ms], [x.id, 3600e3]);
+    assert.equal(R.mainOf(N), N.beside[0]); assert.ok(R.changeGame(N)); assert.equal(N.trial, ''); assert.equal(R.mainOf(N), N, 'the normal game, also with a challenge beside it'); const back = all(N), c = back.beside[0]; delete back.beside; if (!x.needs.length) delete back.tries; assert.deepEqual({...back, v:was.v}, was, 'and it goes on as it was'); assert.deepEqual([c.trial, c.ms], [x.id, 3600e3]);
     assert.ok(R.changeGame(N)); assert.deepEqual([N.trial, N.ms, N.beside.length], [x.id, 3600e3, 1]);
   }
 });
@@ -942,7 +942,7 @@ test('of what has been won, only the rewards of the other pages count in a chall
 });
 test('a page at half: every second ring, half the levels, 49 at posts, and only on the page it is about', () => {
   const T = p => begun(p + '1'), N = orbiter(), tops = S => [...R.BARK, ...R.STUDIES, ...R.MEMORY].map(x => R.topLv(S, x)), full = tops(N);
-  for (const x of R.TRIALS) { const S = begun(x.id), part = x.round < 3 ? 1 / 2 ** x.round : /mind|grafts/.test(x.page) ? .1 : 0; assert.deepEqual(R.LONE.map(l => R.shareOf(S, l.id)), R.LONE.map(l => l.id === x.page ? part : 1)); tops(S).forEach((m, i) => { const it = [...R.BARK, ...R.STUDIES, ...R.MEMORY][i]; assert.equal(m, it.lone === x.page && !it.open ? Math.floor(full[i] * part) : full[i], x.id + ' ' + it.id); }); }
+  for (const x of R.TRIALS.filter(x => x.page)) { const S = begun(x.id), part = x.round < 3 ? 1 / 2 ** x.round : /mind|grafts/.test(x.page) ? .1 : 0; assert.deepEqual(R.LONE.map(l => R.shareOf(S, l.id)), R.LONE.map(l => l.id === x.page ? part : 1)); tops(S).forEach((m, i) => { const it = [...R.BARK, ...R.STUDIES, ...R.MEMORY][i]; assert.equal(m, it.lone === x.page && !it.open ? Math.floor(full[i] * part) : full[i], x.id + ' ' + it.id); }); }
   const S = T('roots'); S.sec = 2; for (const [r, p] of [[0, 0], [1, 0], [2, 1], [41, 20], [42, 21]]) { S.life.sr = r; S.life.pr = 0; S.life.order = []; for (const k in S.life.graft) S.life.graft[k] = 0; assert.equal(R.graftPts(S), p, r + ' rings'); }
   S.life.pulses = 0; S.life.sr = 10; R.pulse(S); assert.equal(S.mem.tier1, 0); S.life.sr = 11; R.pulse(S); assert.equal(S.mem.tier1, 1, 'Boughs by eleven rings, five points of them'); const O = G(S => { S.sec = 2; S.life.sr = 11; }); R.pulse(O); assert.equal(O.mem.tier1, 0, 'elsewhere by the points placed');
 });
@@ -967,7 +967,7 @@ test('given up, from inside or from outside: nothing is added, the rest stays, a
   for (const inside of [true, false]) { const S = begun('roots1', S => { S.tries.roots1 = won(); }); S.pts = 90; S.bank = 400; if (!inside) R.changeGame(S); assert.ok(R.giveUp(S)); assert.deepEqual([S.trial, S.beside, S.pts, S.bank, S.tries], ['', [], 7, 400, {roots1:won()}]); assert.ok(!R.giveUp(S)); assert.ok(R.beginTrial(S, 'roots1')); assert.equal(S.ms, 0); }
 });
 test('the rewards come in thirds: a thirtieth a level, 1 of 3 levels, 2 of 6 K-7s, and a study level by its part', () => {
-  const at = t => G(S => { S.sec = 9; for (const x of R.TRIALS) if (t !== 4 && x.round <= t) S.tries[x.id] = won(); if (t === 4) S.lone = R.LONE.map(x => x.id); }), [a, b, m, c, w] = [0, 1, 2, 3, 4].map(at);
+  const at = t => G(S => { S.sec = 9; for (const x of R.TRIALS) if (t !== 4 && x.page && x.round <= t) S.tries[x.id] = won(); if (t === 4) S.lone = R.LONE.map(x => x.id); }), [a, b, m, c, w] = [0, 1, 2, 3, 4].map(at);
   for (const l of R.LONE) assert.deepEqual([a, b, m, c, w].map(S => R.thirds(S, l.id)), [0, 1, 2, 3, 3], l.id); assert.equal(R.crewMax(m), 103); for (const x of [...R.BARK, ...R.MEMORY].filter(x => x.more)) assert.equal(R.topLv(m, x) - x.max, 2, x.id);
   for (const x of R.STUDIES.filter(x => x.more)) { const v = [b, m, c, w].map(S => { S.study[x.id] = R.topLv(S, x); return R.studyV(S, x.id); }); assert.ok(v[0] < v[1] && v[1] < v[2] && v[2] === v[3], x.id + ' ' + v); }
   assert.deepEqual([a, b, c].map(R.crewMax), [99, 101, 105]); for (const x of [...R.BARK, ...R.MEMORY].filter(x => x.more)) assert.deepEqual([a, b, c].map(S => R.topLv(S, x) - x.max), [0, 1, 3], x.id);
@@ -976,7 +976,7 @@ test('the rewards come in thirds: a thirtieth a level, 1 of 3 levels, 2 of 6 K-7
 });
 test('each challenge and each reward is told once, at home only, and a page whose reward was whole tells no new one', () => {
   const S = begun('mind1', S => { S.log = ['wake']; }); S.lone = ['roots', 'bark', 'grafts', 'gardens']; S.log = []; assert.ok(!R.tell(S).some(b => /^(trials|dry|pile|unasked|looking|room)$/.test(b.id)), 'older rewards are told at home alone'); finish(S); assert.equal(S.tries.mind1.news, true, 'the screen has it to tell, also after a new start'); assert.equal(R.fromSave(all(S)).tries.mind1.news, true); const ids = R.tell(S).map(b => b.id); assert.ok(ids.includes('trials') && ids.includes('won_mind1') && !ids.includes('won_bark1')); assert.ok(!R.tell(S).some(b => /^(trials|won_)/.test(b.id)));
-  const W = orbiter(S => { S.lone = ['mind']; S.tries.mind1 = won(); }); assert.ok(!R.tell(W).some(b => b.id === 'won_mind1')); assert.equal(R.TRIALS.length, 15); for (const x of R.TRIALS) assert.ok(R.STORY.some(b => b.id === 'won_' + x.id));
+  const W = orbiter(S => { S.lone = ['mind']; S.tries.mind1 = won(); }); assert.ok(!R.tell(W).some(b => b.id === 'won_mind1')); assert.equal(R.TRIALS.length, 23); for (const x of R.TRIALS) assert.ok(R.STORY.some(b => b.id === 'won_' + x.id));
 });
 // Every round won makes everything 5% stronger (0.40.0)
 test('each round won makes everything 5% stronger, once: at home for all, in a challenge for those of the other pages, and never for a page won whole before', () => {
@@ -986,6 +986,37 @@ test('each round won makes everything 5% stronger, once: at home for all, in a c
   const S = begun('bark2', S => { S.tries = {roots1:won(), roots2:won(), mind1:won()}; }); near(v(S), 1.05 ** 3, 'inside'); const a = R.sapMult(S); S.tries = {}; near(a / R.sapMult(S), 1.05 ** 3, 'all sap'); S.tries = {roots1:won(), roots2:won(), mind1:won()}; finish(S); assert.equal(R.roundsWon(S), 5); near(R.roundV(R.roundsWon(S)), 1.05 ** 5, 'home');
   for (const f of ['sapMult', 'tendSpeed', 'fireGain', 'studyGain', 'woundYield']) near(R[f](at(['gardens1'])) / R[f](at([])), 1.05, f);
   { const m = ids => R.makes(at(ids, S => { S.life.n[1] = 10; }), 1), e = ids => R.echoGain(at(ids, S => { S.crew.beds = 90; S.life.sr = 200; S.returns = 50; })); near(m(['gardens1']) / m([]), 1.05, 'growths made by growths'); assert.ok(e([]) > 1e5 && Math.abs(e(['gardens1']) / e([]) - 1.05) < 1e-4, 'echoes'); }
+});
+// Several parts struck at once (0.41.0, owner's pick "A. Five pairs at a third")
+const PAIRS = R.TRIALS.filter(x => !x.page && !x.round), ALLS = R.TRIALS.filter(x => !x.page && x.round), PAGES = R.LONE.map(x => x.id), all15 = () => Object.fromEntries(R.TRIALS.filter(x => x.page).map(x => [x.id, won()]));
+test('five pairs, each part in two of them, open by the last rounds of both parts; those with all five parts by every pair and then by each other', () => {
+  assert.deepEqual([PAIRS.length, ALLS.length], [5, 3]); for (const p of PAGES) assert.equal(PAIRS.filter(x => x.pages.includes(p)).length, 2, p); for (const x of ALLS) assert.deepEqual(x.pages, PAGES);
+  const S = orbiter(S => { S.told.orbit = 1; S.lone = PAGES; }), can = () => R.TRIALS.filter(x => !x.page && R.roundOpen(S, x.id)).map(x => x.id).join(); assert.equal(can(), '', 'a reward that was whole before opens none');
+  Object.assign(S.tries, {grafts1:won(), grafts2:won(), grafts3:won(), gardens1:won(), gardens2:won()}); assert.equal(can(), ''); assert.ok(!R.beginTrial(S, 'graftsgardens')); S.tries.gardens3 = won(); assert.equal(can(), 'graftsgardens'); S.tries = all15(); assert.equal(can(), PAIRS.map(x => x.id).join());
+  for (const x of PAIRS) { assert.ok(!R.roundOpen(S, 'all1')); S.tries[x.id] = won(); } assert.ok(can().endsWith(',all1')); assert.ok(!R.beginTrial(S, 'all2')); S.tries.all1 = won(); assert.ok(R.roundOpen(S, 'all2') && !R.roundOpen(S, 'all3')); S.tries.all2 = won(); assert.ok(R.beginTrial(S, 'all3'));
+});
+test('a third of two parts, and 70, 60 and 50% of all five, to the last level', () => {
+  const lists = S => [...R.BARK, ...R.STUDIES, ...R.MEMORY].filter(x => !x.open && !x.last).map(x => [x, R.topLv(S, x)]);
+  for (const x of [...PAIRS, ...ALLS]) { const S = begun(x.id), [a, b] = x.round ? [[7, 10], [6, 10], [5, 10]][x.round - 1] : [1, 3], N = S.beside[0], cut = (n, p) => x.pages.includes(p) ? Math.floor(n * a / b) : n;   // in whole numbers, so nothing is lost to rounding
+    const home = new Map(lists(R.fromSave(N)).map(([y, m]) => [y.id, m])); for (const [y, m] of lists(S)) assert.equal(m, cut(home.get(y.id), y.lone), x.id + ' ' + y.id); assert.equal(R.crewWork(S), cut(R.crewMax(S), 'gardens'), x.id);
+    for (let r = 0; r <= 120; r++) { S.life.sr = r; assert.equal(R.rootMay(S), cut(r, 'roots'), x.id + ' ' + r); } }
+  assert.deepEqual([[110, .7], [30, .7], [99, 1 / 3], [105, .6], [0, .5]].map(x => R.partOf(...x)), [77, 21, 33, 63, 0]);
+  const S = begun('rootsbark'); S.sec = 2; S.life.sr = 11; R.pulse(S); assert.equal(S.mem.tier1, 1, 'Boughs by the rings'); const C = begun('all3'); lateIn(C); C.free = 80; C.share = true; R.pulse(C); assert.equal(R.crewAll(C) - C.free, Math.floor(R.crewMax(C) / 2)); assert.ok(R.crewAll(C) >= 80, 'the others wait');
+});
+test('a pair brings half of both page rewards once more, and two make it whole once more; all five parts bring the 5% alone', () => {
+  const at = ids => G(S => { S.sec = 9; Object.assign(S.tries, all15()); for (const id of ids) S.tries[id] = won(); }), top = {sap:4e22, gain:4500, study:3100, warm:28, resin:2.2e7, knife:2500, marrow:40, ledger:10, cradle:5, kiln:9, flow:6e12, form:41, recall:310, grain:1000, nurse:5, hearth:11.5};
+  const none = at([]), full = at(PAIRS.map(x => x.id)), over = at(R.TRIALS.map(x => x.id)); assert.deepEqual(PAGES.map(p => R.gift(none, p)), [3, 3, 3, 3, 3]); assert.deepEqual(PAGES.map(p => R.gift(full, p)), [5, 5, 5, 5, 5]); assert.deepEqual(PAGES.map(p => R.gift(over, p)), [5, 5, 5, 5, 5]);
+  for (const x of PAIRS) assert.deepEqual(PAGES.map(p => R.gift(at([x.id]), p)), PAGES.map(p => x.pages.includes(p) ? 4 : 3), x.id); const one = p => at([PAIRS.find(x => x.pages.includes(p)).id]); assert.deepEqual([none, one('gardens'), full].map(R.crewMax), [105, 108, 111]);
+  const ups = [...R.BARK, ...R.MEMORY, ...R.STUDIES].filter(x => x.more), val = (S, x) => { const o = x.lone === 'bark' ? S.bark : x.lone === 'mind' ? S.study : S.mem; o[x.id] = R.topLv(S, x); return x.lone === 'mind' ? R.studyV(S, x.id) : R.lvl(x.id, o[x.id]); }; assert.deepEqual(ups.map(x => x.id).sort(), Object.keys(top).sort());
+  for (const x of ups) { const v = [none, one(x.lone), full].map(S => val(S, x)); assert.ok(v[0] < v[1] && v[1] < v[2], x.id + ' ' + v); assert.deepEqual([v[0], v[2]], [FARS[x.id], top[x.id]], x.id); assert.deepEqual([none, one(x.lone), full].map(S => R.topLv(S, x) - x.max), x.more === 1 ? [1, 1, 1] : [3, 5, 6], x.id); }
+  for (const x of R.BARK.filter(x => x.more)) { const S = at(PAIRS.map(x => x.id)); S.bark[x.id] = x.max + 5; assert.ok(R.barkCost(S, x.id) > 0, 'the last level has a price: ' + x.id); }
+  const deep = S => { S.life.graft.deep = 10; return R.graftV(S, 'deep'); }, d = [none, one('roots'), full].map(deep), b = R.lvl('deep', 10); [1.1, 1.15, 1.2].forEach((e, i) => assert.ok(Math.abs(d[i] / b ** e - 1) < 1e-9)); assert.ok(Math.abs(R.roundV(R.roundsWon(over)) / 1.05 ** 23 - 1) < 1e-9); assert.equal(R.roundV(23).toFixed(2), '3.07');
+});
+test('inside, everything won before counts, also on the struck parts, but for what this very turning brought; a single round leaves its own page\u2019s pairs without weight', () => {
+  const S = begun('graftsgardens', S => { S.lone = ['bark']; Object.assign(S.tries, all15(), {rootsgrafts:won(), graftsgardens:won()}); }); assert.deepEqual(S.lone, ['bark']); assert.equal(R.roundsWon(S), 16); assert.ok(!S.tries.graftsgardens && S.tries.rootsgrafts); assert.deepEqual(PAGES.map(p => R.gift(S, p)), [4, 3, 3, 4, 3]);
+  { const T = R.fromSave({...all(S), tries:{...all(S).tries, graftsgardens:won()}}); assert.deepEqual(Object.keys(T.tries).sort(), Object.keys(S.tries).sort(), 'nor after loading'); const L = R.fromSave(all(S)); assert.deepEqual(all(R.fromSave(all(L))), all(L)); assert.deepEqual(all(L).tries, all(S).tries); }
+  finish(S); assert.deepEqual([S.trial, S.tries.graftsgardens.n, R.roundsWon(S)], ['', 2, 17]); const T = begun('gardens2', S => { S.tries = {...all15(), graftsgardens:won()}; }); assert.deepEqual([R.gift(T, 'gardens'), R.gift(T, 'grafts'), R.crewMax(T), R.roundsWon(T)], [0, 4, 99, 13]);
+  const A = begun('all1'); const set = R.coreSum(A) + A.pts + R.winterGain(lateIn(A)), p = A.beside[0].pts; finish(A); assert.ok(A.tries.all1 && A.pts >= p + set); assert.deepEqual(PAGES.map(g => R.gift(A, g)), [5, 5, 5, 5, 5]); assert.ok(R.tell(A).some(b => b.id === 'won_all1'));
 });
 // Rounds two and three (0.39.0)
 test('a round opens only once the one before it on the same page is won; a reward that was whole before opens none', () => {
