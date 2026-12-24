@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.37.0 (2026-12-24): room above 1e300
+Pick: "1. Your rule, three rounds, room first", its first push.
+- **From orbit on sap is counted in a larger unit,** so it can reach 1.5e500 in place of 1e300. The numbers on the screen simply go on: 1.00e300, 1.00e301. Prices, rings and goals ask for the same as before.
+- **Nothing else changes.** The unit is a power of two, so it never rounds: all 31 older test saves play 10 minutes, and two late saves a day with trips through the Eddy, to the same last digit as in 0.36.0. No pinned bot time moved.
+- **What the room is for:** with 5,000 more core memories and all five rewards sap stood at 2.9e387 after a week (one bot run).
+- **Save:** version 3 for games that have been in orbit, with one new entry, `big`, about 11 bytes. They turn over on their first pulse. All other games are still written as version 2, byte for byte as before. Older builds leave a version 3 save untouched and say that it needs a newer version.
+- **At the ceiling** a rate past every number shows as ∞ (cold review).
+
 ## 0.36.0 (2026-12-24): K-7s left alone, and the full tally
 Owner's asks: "one bonus could also be a limit break on K-7's" and "statistics for eddy resets like for graft returns". Picks: "1. K-7s left alone, full tally" and "A. Empty posts" for the texts, which Fable wrote.
 - **A fifth goal, Empty posts:** go back into the Eddy and reach orbit with no K-7 ever sent to a post. They still grow in the beds, wait, and count for the fire and for returns. Always open it took 2.1 h in a younger save, 1.2 h in an older one and 0.6 h with the other four rewards (one bot run each). With no K-7s at all Tessaly stayed out of reach for 100 h.

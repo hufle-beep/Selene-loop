@@ -33,7 +33,7 @@ Older measurements that explain a number in the rules. Read them before changing
 - `winterDue` is only the hint: `BUD_MIN` 4 and `BUD_SHARE` half of those there are. The question before it always shows, also with "Ask before a return" off.
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there. The hull counts for the year only from the Bark on.
 - Saves from before 0.27.0 (no `high`): buds stay as core memories, winters don't count towards the gifts, their log entries go and the Eddy is told of.
-- `sapMult` stops at 1e300, what a number holds.
+- `sapMult` stops at 1e300, what a number holds; from orbit on that is 1e300 of a larger unit (0.37.0).
 - Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
 - Bots: `play(style, {winter:true})` follows the hint. Scripts and texts: the project's shared folder, `act2-longer/`.
 - **The boarders (owner, 2026-12-23):** the Eddy is their home and turns them back too. They are powerful, cannot leave it and know nothing of the wider universe. Should its source be neutralised, or should they learn from Selene to use the resets, they would be a massive threat. Kept for Act III or a later story, undecided; the texts only hint at it.
@@ -122,3 +122,10 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - After it `S.fire` stays 10 and `S.blaze` counts the steps: `fireReq` goes on from the ten (x1.8 each), each gives all sap x`BLAZE` (10). `BLAZE_MAX` 200 only keeps numbers finite.
 - `keepCoal`: while the lit tree waits, a return keeps the Ember root's places in the last life's plan, or a player who follows it would find the root gone after the kindling.
 - A save without `codes` is told of the lit tree again, because that text now explains the codes.
+
+## The Bark
+- **The page is a living trunk** (owner's picks, 2026-12-23): `css/art/trunk.webp`, 936 x 1200, painted on the owner's computer, with eleven dark bowls round a wound (new in 0.22.0). The buttons lie on the bowls by `KNOT` in `app.js` (centres in 390 x 500 units), so a new picture keeps those places and keeps the bowls dark; the browser test measures it. A bowl whose upgrade is not there yet stays empty. Every bowl is taken now: the next section's upgrade needs a picture with one more.
+- Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
+- **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). Their ring fills towards the next level.
+- `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. Until the woken Kiln and Ash glaze are full, New bark and Nurse logs show only if one was made before.
+- Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.

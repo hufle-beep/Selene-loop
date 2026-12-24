@@ -22,7 +22,7 @@ test('a tampered save comes back clean', () => {
 });
 test('broken counts are rounded down, never up', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.returns = 2.7; o.mem.sap = 1.9; const S = R.fromSave(o); assert.equal(S.returns, 2); assert.equal(S.mem.sap, 1); });
 test('every save version there has been has a fixture', () => {
-  const d = path.join(__dirname, 'fixtures'), v = new Set(fs.readdirSync(d).filter(x => x.endsWith('.json')).map(x => JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')).v)); for (let i = 1; i <= JSON.parse(R.toSave(R.newGame(0))).v; i++) assert.ok(v.has(i), 'version ' + i);
+  const d = path.join(__dirname, 'fixtures'), v = new Set(fs.readdirSync(d).filter(x => x.endsWith('.json')).map(x => JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')).v)); for (let i = 1; i <= R.VERSION; i++) assert.ok(v.has(i), 'version ' + i);
 });
 test('each game keeps its own automation choice through a save, whatever the log says', () => {
   for (const log of [[], ['auto']]) for (const v of [true, false]) {
@@ -199,7 +199,7 @@ test('K-7s moved to the listening roots in this life (0.28.0) come through a sav
 test('a game of 0.30.0 with returns by themselves and 50 times the speed comes through a save whole; in every older game the switch is off', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-self-return.json'), S = R.fromSave(o); assert.ok(o.autoRet === true && o.pace === 50 && o.winters === 1); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o), held:false, fixed:[], feats:ALL});
   const b = rt(S), n = S.returns; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.returns > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/self-return|held|feats|lone|posts/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/self-return|held|feats|lone|posts|big/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
 });
 // Saves are safe from loss (0.31.0)
 test('no save there has been and no game that is played holds a broken number', () => {
@@ -212,7 +212,7 @@ test('a broken number is found wherever it is, in the game and in the save it wo
   assert.deepEqual(R.holes({a:{b:{c:{d:{e:null}}}}}), ['a.b.c.d.e']); assert.deepEqual(R.holes({a:{b:{c:{d:{e:{f:null}}}}}}), ['a.b.c.d.e.f']); assert.deepEqual(R.holes({a:{b:{c:{d:{e:{f:{g:null}}}}}}}), []);   // no save goes as deep as that
 });
 test('a save from a later version is told apart from a damaged one', () => {
-  const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(R.newerSave(o), false); assert.equal(R.newerSave({...o, v:o.v + 1}), true); for (const x of [null, 5, 'x', [], {v:99}, {v:99, life:3}, {...o, v:2.5}, {...o, v:'99'}]) assert.equal(R.newerSave(x), false);
+  const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(R.newerSave(o), false); assert.equal(R.newerSave({...o, v:R.VERSION + 1}), true); for (const x of [null, 5, 'x', [], {v:99}, {v:99, life:3}, {...o, v:2.5}, {...o, v:'99'}]) assert.equal(R.newerSave(x), false);
 });
 test('safety copies move on after 5 minutes, half an hour and 2 hours, and a clock set back stops none', () => {
   const m = 60e3, now = 1e9, f = (...a) => R.copyShift(now, a.map(x => now - x * m)); assert.deepEqual(R.COPY_AGE, [5 * m, 30 * m, 120 * m]);
@@ -240,7 +240,7 @@ test('sap enough for Tessaly in a life since the Eddy is remembered: older saves
 
 test('feats come through a save; an older game has those its sections prove, the rest shows on the next pulse, and tampered ones come back clean', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-feats.json'), S = R.fromSave(o); assert.ok(o.feats.length > 5 && o.feats.length < 20); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o)}); const b = rt(S), n = S.feats.length; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.feats.length > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/feats|lone|posts/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/feats|lone|posts|big/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
   const h = play('open', {maxH:4, goal:3}).state; assert.deepEqual([...h.feats].sort().join(), ALL.slice(0, 20).sort().join(), 'the Heartwood does prove the first twenty');
   const at = feats => R.fromSave({...o, feats}).feats; assert.deepEqual([at(['ring5', 'ring5', 'x', 'constructor', 3, null, 'runner']), at([]), at('ring5'), at({length:3})], [['ring5', 'runner'], [], [], []]);
 });
@@ -269,4 +269,20 @@ test('a time through with the posts under ward-lock and the statistics of the on
   assert.deepEqual(at({lone:['bark'], log:[...o.log, 'room']}).lone, ['bark', 'gardens'], '0.35.0 drops it from the list, and the log brings it back'); assert.deepEqual(at({lone:['bark'], log:'room'}).lone, ['bark']); assert.equal(at({lone:['gardens']}).lock, '');
   const t = s => at({trips:[{n:1, t:[], s}]}).trips[0]; for (const s of [null, 5, 'x', []]) assert.ok(!('s' in t(s))); assert.deepEqual(t({}).s, {ms:0, ret:0, step:0, set:0, best:0, k7:0, falls:0}); assert.deepEqual(t({ms:-1, ret:'x', step:1e9, best:null, left:['bark', 'constructor', 7]}).s, {ms:0, ret:0, step:200, set:0, best:0, k7:0, falls:0, left:['bark']});
   const T = at({trip:{...o.trip, best:'x', left:['mind', 'x']}}).trip; assert.ok(T.best >= o.life.made && T.left.join() === 'mind'); { const low = {life:{...o.life, made:1e120}, hist:[]}, b = sap => at({...low, trip:{...o.trip, best:0, sap}}).trip.best; assert.deepEqual([b(true), b(false)], [R.ORBIT, 1e120], 'sap enough for orbit is proof of a better life than the list still knows'); } assert.deepEqual(R.holes(at({trip:{...o.trip, best:null, left:null}})), []);
+});
+// Sap in a larger unit from orbit on (0.37.0)
+test('a game past 1e308 sap comes through a save whole and plays on; older builds leave it alone, and a game before orbit is written as before', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v3-big.json'), S = R.fromSave(o); assert.ok(o.v === 3 && o.big === true && o.best > 1e180 && o.trips.some(x => x.s && x.s.best > 1e150)); assert.deepEqual(JSON.parse(R.toSave(S)), o); assert.match(R.fmtSap(S, S.best), /^\d\.\d\de38\d$/);
+  const b = rt(S); R.advance(S, 300e3); R.advance(b, 300e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S))); assert.deepEqual(R.holes(S), []);
+  assert.ok(!R.newerSave(o) && R.newerSave({...o, v:4})); assert.equal(JSON.parse(R.toSave(R.newGame(0))).v, 2); const c = R.fromSave(load('v2-core.json')); assert.ok(!c.big && JSON.parse(R.toSave(c)).v === 2);
+  for (const x of ['x', 1, null]) assert.equal(R.fromSave({...load('v2-core.json'), big:x}).big, false); { const n = {...o}; delete n.big; assert.ok(R.fromSave(n).big, 'version 3 is the larger unit, also where a save has lost the word for it'); }
+});
+test('a save made in orbit by an older build takes the larger unit on its first pulse and loses nothing', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-posts.json'), 'utf8')), S = R.fromSave(o); assert.ok(!S.big && S.told.orbit && !('big' in o)); assert.equal(S.best, o.best); R.pulse(S); assert.ok(S.big);
+  assert.equal(S.best * R.SAP_BIG, o.best); assert.equal(S.trips[0].s.best * R.SAP_BIG, o.trips[0].s.best); if (o.hist.length) assert.equal(S.hist[0].sap * R.SAP_BIG, o.hist[0].sap); assert.equal(R.fmtSap(S, S.best), R.fmt(o.best));
+});
+test('in the larger unit a save still proves what it proved: sap enough for Tessaly and orbit, more than 1,500 Rootlets', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v3-big.json'), 'utf8')), u = x => x / R.SAP_BIG, at = h => R.fromSave({...o, held:undefined, hist:[], ...h}), life = sap => [{n:1, e:1, r:1, ms:1, sap:u(sap)}];
+  assert.deepEqual([at({hist:life(1.01e185)}).held, at({hist:life(9e184)}).held], [true, false]); const t = sap => at({life:{...o.life, made:u(1e120)}, trip:{...o.trip, best:0, sap}}).trip.best; assert.deepEqual([t(true), t(false)], [u(R.ORBIT), u(1e120)]);
+  assert.equal(at({best:u(1e200)}).best, u(1e200), 'best is not raised to orbit'); assert.deepEqual([2445, 9999].map(n => at({life:{...o.life, b:[n]}}).life.b[0]), [2445, 2500]);
 });

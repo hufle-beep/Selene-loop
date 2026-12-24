@@ -37,6 +37,8 @@
 - in `barkNext`, `<` against `<=` at the last level a won goal adds: there is no price past it;
 - in `markTrip`, `<` against `<=` for the quickest time: an equal time is the same time, and `>` against `>=` for the best sap: equal sap is the same sap;
 - in `pulse`, `>` against `>=` at 0 waiting K-7s before `crewFlow`: it then finds nobody to send;
+- in `heldBack`, the unit of sap: a game in the larger unit has been to Tessaly, and the question ends there;
+- in `sapReq`, 180 or 181 as the ring from which the power goes in halves, and in `fmtSap` and `logSap`, `<=` against `<` or `>` against `>=` at exactly one unit: both ways work out the same number;
 - on loading, 0 as the start of a time through the Eddy, read as known or unknown: no time through starts at 0.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.
