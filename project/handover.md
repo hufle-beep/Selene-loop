@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.38.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Challenges: step 2 of 4 waits for the owner's go (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.39.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Challenges: step 3 of 4 waits for the owner's go (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -101,7 +101,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - The amber bubble is the owner's wish: the Hearth Tree can't burn in open space, so the ship carries her air. It must enclose fins and flames (`S` in `ship`). The zoom (1.85) and the shift in `ship` keep it whole at every turn and height; both were worked out from its size, so a larger bubble needs them anew.
 - Rooms: in the Log behind their sections (`SEC_ROOM`, owner, 0.19.0) and in the story (`ROOM_OF`): the Seedling Vaults, Roots, WARDEN, the gardens, the Grafts, and the stasis groves with "The sleepers" only there. The menus, the Bark and Ember stay still, because their buttons and flames sit on fixed places.
 - Without WebGL the still pictures stay and the header is as low as its numbers (`flat`). When the phone takes the graphics away, everything is set up again, up to three times.
-- Without a graphics chip a picture of her takes 19 to 40 ms by height (`measured.md`); over 11 ms she rests three times as long before the next (`shipNext`). The browser checks keep her still unless they are about motion; `K7.ship` gives them her state. **Not measured: battery on a phone.** The owner plays on an older one: no stutter, but drain and heat before 0.29.4.
+- Without a graphics chip she rests longer between pictures (`shipNext`, `measured.md`). The browser checks keep her still unless they are about motion; `K7.ship` gives them her state. **Not measured: battery on a phone.**
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
@@ -179,13 +179,12 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
-## Challenges: stray turnings (0.38.0)
-- Owner's picks (2026-12-24): "A. The whole ladder", step 1, and "Replace them now" for the five goals of 0.35.0. Plan: `roadmap.md`; scripts: `fresh-challenges/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
+## Challenges: stray turnings (0.38.0, 0.39.0)
+- Owner's picks (2026-12-24): "A. The whole ladder", steps 1 and 2, and "Replace them now" for the five goals of 0.35.0. Plan: `roadmap.md`; scripts: `fresh-challenges/`, `harder-rounds/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
 - **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. Stored time stays with its game; time still to play goes along.
-- `TRIALS`: `page`, `share`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home.
-- **Rewards count in thirds:** `thirds(S, page)` is 0 to 3; a goal of 0.35.0 (`S.lone`) counts as 3. `S.tries[id]`: `n`, `set` (most core memories), `ms` (best), `eddy`, `pay`, `last`, `news` (orbit reached, not told yet).
-- Saves: version 4 only with a challenge begun or done; others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
-- **For step 2:** with WARDEN shut, study points have to go straight to the codes. Rounds two and three raise `thirds` and give `share` .25 and 0.
+- `TRIALS`: `page`, `round` (1 to 3), `share` (.5, .25, then 0, or .1 for WARDEN and Grafts). `roundOpen`: a round opens once the one before it on its page is won. A last level can be 0: divide by it only through `part1` in `app.js`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home.
+- **Rewards count in thirds:** `thirds(S, page)` is 0 to 3, the rounds won; a goal of 0.35.0 (`S.lone`) counts as 3. `S.tries[id]`: `n`, `set` (most core memories), `ms` (best), `eddy`, `pay`, `last`, `news` (orbit reached, not told yet).
+- Saves: version 4 only with a challenge begun or done, 5 only with a later round (`laterRound`); others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
 - **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
 
 ## The larger unit for sap (0.37.0)

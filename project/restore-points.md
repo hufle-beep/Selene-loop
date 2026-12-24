@@ -62,6 +62,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
 
+**Going back past 0.39.0:** a game that has never begun a second or third round loads as ever. One that has is saved in a new format: 0.38.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that round there, or stay on 0.39.0.
+
 **Going back past 0.38.0:** a game that has never begun a challenge loads as ever. One that has is saved in a new format: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the first challenge there, or stay on 0.38.0.
 
 **Going back past 0.37.0:** a game that has not been in orbit loads as ever. One that has been there is saved in a new format: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.37.0 there, or stay on 0.37.0.
@@ -115,10 +117,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-24-before-k7s-left-alone` | 0.35.0 (`bf68784`), before the K-7s left alone and the statistics in the tally |
 | `fallback/2026-12-24-before-bigger-sap` | 0.36.0 (`6ff8ca4`), before sap in a larger unit and save format 3 |
 | `fallback/2026-12-24-before-fresh-challenges` | 0.37.0 (`864d3a4`), before the challenges and save format 4 |
+| `fallback/2026-12-24-before-harder-rounds` | 0.38.0 (`5c6a541`), before rounds two and three and save format 5 |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.38.0 (`5c6a541`) | the stray turnings, a fresh game beside the normal one | full `check.sh` |
 | 0.37.0 (`864d3a4`) | sap in a larger unit from orbit on | full `check.sh` |
 | 0.36.0 (`6ff8ca4`) | K-7s left alone, and the full tally | full `check.sh` |
 | 0.35.0 (`bf68784`) | things left alone, a tally of the times through the Eddy | full `check.sh` |

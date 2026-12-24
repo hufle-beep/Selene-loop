@@ -139,3 +139,6 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - An older build drops `lone`; `fromSave` finds it again in the Ship log.
 - **Empty posts** (`gardens`): `whole` asks that every K-7 waits (`S.free`). Under its lock `crewFlow` rests, and `sendTo` only lets go of a chosen post. **The limit is `crewMax(S)`** (99, or 105), never `TEND_MAX`; `k7All` still counts x3 at 99.
 - **Statistics:** `tripStats` goes into `S.trips[].s` when she goes back in; `trip.best` and `trip.left` are kept on the way. A new one needs `stats` in `tripFrom` and `TRIP_SAY` in `app.js`.
+
+## Drawing her without a graphics chip (moved from the handover, 0.39.0)
+- Without a graphics chip a picture of her takes 19 to 40 ms by height; over 11 ms she rests three times as long before the next (`shipNext`). The browser checks keep her still unless they are about motion; `K7.ship` gives them her state. **Not measured: battery on a phone.** The owner plays on an older one: no stutter, but drain and heat before 0.29.4.
