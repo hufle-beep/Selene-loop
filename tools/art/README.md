@@ -25,3 +25,9 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 - One object on an even dark background, "large, clearly lit from the upper left", still reads at 60 px.
 - Fixed places (the eleven bowls of the trunk): start from a drawn guide with wood-like shading at denoise 0.72. At 0.6 it stays a diagram, at 0.82 the shapes wander. Measure the true places afterwards. The menu pictures: denoise 0.7, best of six seeds each; the buttons' places are in `SPOT` in `js/app.js`.
 - The sampler dpmpp_sde / ddim_uniform, praised online, came out flatter than res_multistep / simple here.
+
+## The painted look (0.13.0), moved here word for word from the handover
+- `css/art.css` lies over `style.css`; without it the game shows its plain look. Pictures: `css/art/`, recipes and rules learnt: `tools/art/README.md`.
+- `.pic` on a page's head puts the picture behind it (`p-roots` and so on; `--p` picture, `--g` place of the glow). `.buy` and `.btn` get their frame from `::before`, so the button's size stays its own; `.ok` lights it.
+- The Hearth Tree is the picture `ember.webp` with a flame per step at `TIPS` (percent of the picture). A new tree picture needs new `TIPS`.
+- Movement runs only with `data-motion=on` on the page, set from the "Moving trunk" option.
