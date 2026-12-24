@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.33.0 (2026-12-24): even steps and feats
+Picks: "A. Even steps + feats", then "Version 1, plain and warm" for the names and texts, which Fable wrote.
+- **Even steps:** Boughs cost 3 M sap (50 M before), Burls 10 B (10 T before) and open at 21 root points placed (26 before).
+- **Feats:** 24 goals that are met once, under Growths. Each makes all sap ×1.1 for good, all of them ×10. No return and no Eddy takes one back. The page shows the next three and those met.
+- **The first hour, always open:** the Bark after 44 minutes in place of 60, and the longest early wait for something new 7 minutes in place of 22.5.
+- **Hours to the kindling,** always open / 10-minute / 3-minute looks: 9.2 / 20.6 / 22.7 (10.2 / 20.9 / 25.9 before). **To orbit** with returns by themselves: 16.5 / 32.7 / 37.7 (17.9 / 33.1 / 42.3 before); by hand 18.3 / 43.6 / 49.2 (19.5 / 44.4 / 52.1 before). Always open by hand now goes three times through the Eddy, four before. The pinned bot times changed with the pick.
+- **Save:** one new entry, `feats`; still version 2. All 28 older test saves load with everything they held. One gets Burls at once, because it has 21 points placed. A game that has reached the Heartwood starts with 20 feats, one that has been through the Eddy with all 24.
+
 ## 0.32.0 (2026-12-24): the game survives its own errors
 Pick: "F. The game survives its own errors".
 - **A mistake in the rules** no longer keeps the game from opening. It stops, the save stays as it was with all time away, and the update, the safety copies and the other slots are within reach. Before, an absence froze the first opening and left the next ones empty, each using up some of the time away.
@@ -109,14 +117,3 @@ Owner's asks: the rings a return needs "should rise by more and more, like in Ci
 - **Always open / 10-minute / 3-minute looks, averages:** the Crown 7.2 / 16.8 / 19.9 h (from 6.7 / 14.9 / 18.7), the kindling 10.3 / 21.5 / 25.9 (from 10.7 / 19.9 / 25.0), orbit 25.0 / 45.5 / 54.6 (from 36.5 / 43.0 / 54.3). Pinned bot times changed with the pick. Always open, the Long Current now opens together with the kindling.
 - **Save:** one new entry, `rise`; still version 2. All 22 older test saves load with everything they had; the rings they need stay or drop by up to 6. Codes already gathered keep their share, and who had made 1e160 sap or arrived in orbit keeps that. A game that wintered before 0.26.0 goes on from the rings it stood at, and starts at 60 with its next wintering.
 - **Seen in older games:** a full Bark has new levels, so New bark and Nurse logs step out of sight until those are made, and what they gave goes on. On the lit tree the codes wait until the new study levels are done, and the bar at the top says so.
-
-## 0.25.0 (2026-12-23): the watch, and the arrival in orbit
-Owner's asks: "a fighting section, like the Hunters in Cifi", with "several sections" and "useful technology found in the invader ship to upgrade Selene". Pick: "A. Whole fight and arrival".
-- **The Watch, a new page from the Contested Boughs on.** Thorns, thorny guardians grown for it, fight the boarders all the time, also while you are away. Beaten boarders leave **husks**.
-- **Six grounds with 20 fights each:** three aboard Selene, then three in the hive ship. No return or wintering starts them over.
-- **Husks make** hooks, bark plates and resin for the Thorns, and four upgrades for Selene: Husk plating (sap), Tinder gland (fire), Cold lantern (WARDEN's studies) and Long nerve (every pulse counts more). Three of them are found in the hive ship. From Tessaly on a switch spends husks by itself.
-- **The last ground pays what is missing** for Selene's own four, so nobody can run out for good.
-- **Act II ends in orbit:** with the hive cut loose and 1e160 sap in one life.
-- **Nine new story moments** and a new ending for Tessaly, by Fable; pictures for four sections, the hive, the orbit, the Thorns and the boarders. The owner saw them first.
-- **Hours to orbit, always open / 10-minute / 3-minute looks:** 36.5 / 43.0 / 54.3. Nothing before the Contested Boughs changes, and no pinned bot time moved.
-- **Save:** two new entries, `fight` and `autoHusk`; still version 2. All 20 older test saves load and play six hours on with every number as in 0.24.0. The story tells of Tessaly once more.

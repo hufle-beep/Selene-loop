@@ -58,7 +58,7 @@ Older measurements that explain a number in the rules. Read them before changing
 - Room for the page at 390 x 866: 429 px large, 540 small (644 before); at 360 x 700 with large text 220 and 331.
 
 ## A player who returns only on the hint (to the Ember Crown)
-- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 7.66 h.
+- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 6.93 h.
 
 ## The fifth fire upgrade
 - The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).
@@ -67,28 +67,28 @@ Older measurements that explain a number in the rules. Read them before changing
 - **The bonuses fill over hours** (0.26.0, owner's pick): `mid` on an upgrade is its old last level and what that gives; the levels after it climb on to `end`, so nothing bought lost worth. Measure a new price with a player who returns whenever the button lights, too. Scripts: `return-pacing/options-2.md`.
 
 ## The Eddy since 0.29.0
-- Hours to the Long Dark, run by run: 10.93, 2.10, 0.40, 0.27, 0.09. Never using the Eddy: none within 60 h.
+- Hours to the Long Dark, run by run: 9.38, 2.02, 0.30, 0.19 (before 0.33.0: 10.93, 2.10, 0.40, 0.27, 0.09). Never using the Eddy: none within 60 h.
 
 ## Automation, moved from the handover (2026-12-24)
 - The first prices (10, 100, 500) and the Galleries' door (5,000 sap or 110 pulses in one life) belong together: with the door before the first Runner the chain would never show. The pulses are for whoever plants little and leaves; `pulses` on a section is that second way.
 - Kept from older builds: a first life whose log has the `auto` moment has all growths buying themselves; Roots or memory that already ran by themselves go on doing so before their section. Once switched off, that switch comes back with its section, and the memory one says so.
 
 ## Bot numbers up to the kindling (Act II: its own section)
-Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 7.21 h instead of 7.20. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
+Every switch on as soon as it appears, the Spend echoes button in between (`play(style, {button:true})`); buying memory by hand, cheapest first, always open takes 6.61 h to the Crown instead of 6.52. Looks are averages of 7 start times (8, 10, 12, 14, 16, 19 and 22:00; looks every 3 h between 8:00 and 23:00).
 
 | | Always open | 10-minute looks | 3-minute looks |
 |---|---|---|---|
-| The Taproot Galleries (5,000 sap) | 0.15 h | 0.15 h | 0.17 h |
-| The Shattered Bark (1e13) | 1.00 h | 3.0 h | 3.3 h |
-| The Heartwood (1e28 and the hull) | 2.20 h | 5.7 h | 7.5 h |
-| The Canopy Gardens (1e45) | 4.49 h | 9.8 h | 14.0 h |
-| Returns (ten K-7s) | 5.75 h | 11.1 h | 15.2 h |
-| The Ember Crown's door (1e75) | 7.20 h | 16.4 h | 19.7 h |
-| The fire's first step | 7.78 h | 17.0 h | 20.4 h |
-| The tenth step, the tree is lit | 9.94 h | 19.7 h | 23.6 h |
-| The kindling | 10.23 h | 20.9 h | 25.9 h |
+| The Taproot Galleries (5,000 sap) | 0.14 h | 0.14 h | 0.15 h |
+| The Shattered Bark (1e13) | 0.74 h | 2.4 h | 3.1 h |
+| The Heartwood (1e28 and the hull) | 1.80 h | 5.2 h | 5.9 h |
+| The Canopy Gardens (1e45) | 3.82 h | 9.4 h | 9.7 h |
+| Returns (ten K-7s) | 5.08 h | 10.7 h | 11.1 h |
+| The Ember Crown's door (1e75) | 6.52 h | 15.7 h | 16.6 h |
+| The fire's first step | 7.03 h | 16.4 h | 17.3 h |
+| The tenth step, the tree is lit | 8.73 h | 19.2 h | 20.3 h |
+| The kindling | 9.16 h | 20.6 h | 22.7 h |
 
-- Boughs, Burls and Crowns open after 0.2, 0.9 and 1.7 h. The longest wait for something new is 39 min, before the Bark (9 min in 0.7.0); root points come every few minutes there.
+- As of 0.33.0. Until then the Bark came at 1.00 h and the kindling at 10.23, 20.9 and 25.9 h; `changelog.md` has the reasons.
 - Scripts: the shared folder, `returns-last/`; older measurements: `changelog.md`.
 
 ## WARDEN's studies
@@ -103,3 +103,16 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - K-7 posts, Nurse logs and the K-7s' warmth have no final state and stay as they were.
 - `fx` shows what upgrades give, without empty decimals; `fmt` shows everything else.
 - Scripts: `clean-numbers/`. Folders named like this are in the project's shared folder.
+
+## The Ember Crown, moved from the handover (2026-12-24)
+- `S.fire` holds the steps (0 to `FIRE_MAX`), `S.burn` the heat towards the next, `fireReq` its price, `fireGain` the heat each time a pulse counts: the product of `coal`, `kiln`, `hearth`, `warm` and `fireK7` (every tended K-7, waiting ones too). A return keeps the fire.
+- `pulseN` = 1 + `S.fire` is how many times a pulse counts. `pulse` does it as one step of arithmetic, times K. It does not run K pulses one after another, so by-itself buying still happens once a pulse. Numbers shown "a pulse" carry the K; `makes` alone does not.
+- Bars (wounds, K-7s, studies) carry over at most K - 1 (`over`), so with K = 1 they start from 0 exactly as before the Crown. On the lit tree (K = 11) a pulse can finish two cuts, because the shortest takes 10.
+- At ten steps `fireLit` holds, `S.burn` stays 0 and the four upgrades say that the fire waits for WARDEN's codes (`fireRests`), until the kindling.
+- All top-level names of the three scripts share one space with each other; a rules function must not have the name of one inside `app.js` (`beats` did while this was built).
+
+## The voyage's year (0.15.0), moved from the handover (2026-12-24)
+- `year(S)` = 240 + 5 x `yearSteps(S)`, never past `VOYAGE` (480). Steps: `S.sec`, the hull (`hullOk`, from the Bark on), returns (`retOpen`), `S.fire`, the kindling. Act I has 18, so the lit tree is year 325 and the kindling 330. It hangs on progress alone, like the pulse: nothing reads it (owner's picks, 2026-12-23).
+- **A new section must add its steps.** Act II's five sections add `LEG` = 6 steps each, so they stand at 360, 390, 420, 450 and Tessaly at 480: the voyage's years are used up. If steps are added before the lit tree, earlier years shift for everyone; say so in the options.
+- The log runs from oldest to newest, with a Newest button (0.28.0). `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. After the Eddy: see there. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
+- Shown on the Log page only (`#yr`, and `small` in each entry's heading).

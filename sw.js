@@ -1,6 +1,6 @@
 // Offline play for the web version. The Android app carries the files itself and runs no service worker.
 // VERSION goes up with every push that changes the game, together with BUILD in js/rules.js (tests/project.test.js checks both).
-const VERSION = 'selene-loop-0.32.0';
+const VERSION = 'selene-loop-0.33.0';
 const FILES = [
   'index.html', 'manifest.webmanifest',
   'css/style.css', 'css/art.css',

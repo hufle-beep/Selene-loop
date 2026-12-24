@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.25.0 (2026-12-23): the watch, and the arrival in orbit
+Owner's asks: "a fighting section, like the Hunters in Cifi", with "several sections" and "useful technology found in the invader ship to upgrade Selene". Pick: "A. Whole fight and arrival".
+- **The Watch, a new page from the Contested Boughs on.** Thorns, thorny guardians grown for it, fight the boarders all the time, also while you are away. Beaten boarders leave **husks**.
+- **Six grounds with 20 fights each:** three aboard Selene, then three in the hive ship. No return or wintering starts them over.
+- **Husks make** hooks, bark plates and resin for the Thorns, and four upgrades for Selene: Husk plating (sap), Tinder gland (fire), Cold lantern (WARDEN's studies) and Long nerve (every pulse counts more). Three of them are found in the hive ship. From Tessaly on a switch spends husks by itself.
+- **The last ground pays what is missing** for Selene's own four, so nobody can run out for good.
+- **Act II ends in orbit:** with the hive cut loose and 1e160 sap in one life.
+- **Nine new story moments** and a new ending for Tessaly, by Fable; pictures for four sections, the hive, the orbit, the Thorns and the boarders. The owner saw them first.
+- **Hours to orbit, always open / 10-minute / 3-minute looks:** 36.5 / 43.0 / 54.3. Nothing before the Contested Boughs changes, and no pinned bot time moved.
+- **Save:** two new entries, `fight` and `autoHusk`; still version 2. All 20 older test saves load and play six hours on with every number as in 0.24.0. The story tells of Tessaly once more.
+
 ## 0.24.0 (2026-12-23): wintering
 Owner's pick: "A: five sections with wintering", its second push.
 - **Wintering, the second kind of return,** on the Grafts page from the Long Dark on. Selene drops her leaves and sleeps while the K-7s keep watch.
@@ -167,15 +178,3 @@ Owner's ask: "each generator (growth type) unlocked not only increases, but auto
 - Leaving out cheap growths by hand gains 2 min at most, so nothing is lost by letting them buy themselves.
 - Running games: open Galleries stay open, growths that were switched off buy themselves now. Of the ten save fixtures from before the Crown's door, 0.8.0 and older, nine reach the Crown as soon as before or sooner; `v1-galleries` takes 4.92 h instead of 4.86.
 - Save format stays 2 and no entry is new or gone. `auto` stays in the save, always on, for older builds. Fallback branch: `fallback/2026-12-22-before-growth-chain`.
-
-## 0.9.0 (2026-12-22): the Ember Crown
-Owner's asks: "go ember crown"; each new section adds one upgrade to every menu before it. Pick A, "the fire grows with every pulse".
-- **The Ember Crown** opens at its door (1e75 sap, unchanged) and has its own page, Ember. The Hearth Tree's fire grows on every pulse, with nothing to press. It has ten steps: the first needs 380,000 heat, each next one 1.8 times as much.
-- **Each step makes every pulse count once more**, up to 11 times: growths, sap, pulse rings, wounds, studies, K-7s and the fire itself.
-- **Five upgrades that feed it:** Ember root (x1.05, 20 levels), Kiln in the Bark (x1.1, from 100 M deadwood, 12), Hearthfire under WARDEN (x1.2, from 200,000 points, 10), every tended K-7 wherever it works (x1.05), Warm hands in the Grafts (x1.2, from 10 B echoes, 12).
-- After the tenth step the tree is lit and the game waits there; the kindling is a later step. Three new story moments, and the Crown's own text is rewritten.
-- Bots, Spend echoes button, hours from the Crown's door to the tenth step: always open 2.71 (first step 0.35), 10-minute looks 3.6, 3-minute looks 4.2 (averages of 7 start times). All K-7s placed by hand from the door on: breaches 2.42, sap lines 2.92, root beds 2.93.
-- **Nothing before the Crown changed:** all ten older save fixtures reach its door in the same time as in 0.8.0, to the hundredth of an hour, with the same pulse length on loading.
-- Games that stood at the door in 0.8.0 are told that it is open. They light the tree in 2.72 h, or in 1.91 and 1.35 h after waiting there for 3 and 8 h.
-- Working out a week away takes about 14 s in the test, was 19 s on the same machine: a pulse works out what all growths share only once.
-- Save format stays 2: new entries `fire`, `burn`, `life.graft` points in `coal`, `bark.kiln`, `study.hearth`, `mem.warm`, 67 more characters on every save. Saves without them load with the fire cold. Fallback branch: `fallback/2026-12-22-before-ember-crown`.

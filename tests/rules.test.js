@@ -1,7 +1,7 @@
 const test = require('node:test'), assert = require('node:assert');
 const {R} = require('../tools/bot.js');
 const G = f => { const S = R.newGame(0); f && f(S); return S; };
-const all = S => JSON.parse(R.toSave(S));
+const all = S => JSON.parse(R.toSave(S)), ALL = R.FEATS.map(x => x.id);
 const ten = S => { S.sec = Math.max(S.sec, 4); S.crew.beds = 10; };   // ten K-7s tended: returns are open
 
 test('ids are unique, and every requirement and unlock exists', () => {
@@ -49,9 +49,9 @@ test('Roots: one point a ring, closed before the Galleries open, all taken back'
   assert.ok(R.graft(S, 'sapwood') && R.graft(S, 'sapwood') && !R.graft(S, 'sapwood')); assert.ok(Math.abs(R.graftV(S, 'sapwood') - Math.pow(120, 2 / 50)) < 1e-9);
   R.clearGrafts(S); assert.equal(R.graftPts(S), 2); assert.equal(R.graftV(S, 'sapwood'), 1);
 });
-test('Roots open Boughs, Burls and Crowns at 11, 26 and 40 points placed in one life, for good', () => {
+test('Roots open Boughs, Burls and Crowns at 11, 21 and 40 points placed in one life, for good', () => {
   const S = G(S => { S.sec = 1; S.life.sr = 60; }), open = () => [3, 4, 5].map(i => { S.life.sap = 1e30; return +(R.growPlan(S, i, 1).k > 0); }).join(''), got = [];
-  for (let n = 1; n <= 42; n++) { assert.ok(R.graft(S, n % 2 ? 'sapwood' : 'deep')); if (open() !== (got.length ? got[got.length - 1][1] : '000')) got.push([n, open()]); } assert.deepEqual(got, [[11, '100'], [26, '110'], [40, '111']]);
+  for (let n = 1; n <= 42; n++) { assert.ok(R.graft(S, n % 2 ? 'sapwood' : 'deep')); if (open() !== (got.length ? got[got.length - 1][1] : '000')) got.push([n, open()]); } assert.deepEqual(got, [[11, '100'], [21, '110'], [40, '111']]);
   R.clearGrafts(S); assert.equal(open(), '111');
 });
 test('each section adds one upgrade to every menu before it: 1, 2, 3, then 4 with returns and 5 with the Ember Crown', () => {
@@ -301,7 +301,7 @@ test('the fire grows on every pulse from the Crown on; a step needs 700,000 heat
 });
 test('each step makes a pulse count once more, for everything it does: 1 time, then up to 11', () => {
   assert.deepEqual([0, 1, 10].map(n => R.pulseN(C(S => S.fire = n))), [1, 2, 11]);
-  const mk = n => C(S => { S.fire = n; S.life.n = [100, 100, 100, 0, 0, 0]; S.crew.beds = 3; }), a = mk(0), b = mk(4), s0 = R.makes(a, 0);
+  const mk = n => C(S => { S.fire = n; S.life.n = [100, 100, 100, 0, 0, 0]; S.crew.beds = 3; S.feats = ALL.slice(); }), a = mk(0), b = mk(4), s0 = R.makes(a, 0);
   const was = R.makes(a, 2); R.pulse(a); R.pulse(b); assert.deepEqual([a.life.pulses, b.life.pulses, a.wp, b.wp, a.sp, b.sp, a.tp, b.tp], [1, 5, 1, 5, 1, 5, 1, 5]);
   assert.ok(Math.abs(a.life.n[1] - 100 - was) < 1e-9 && Math.abs(b.life.n[1] - 100 - 5 * was) < 1e-9); assert.ok(Math.abs(b.life.made - 5 * s0 * b.life.n[0] / 100) < 1e-6 && Math.abs(b.sapAll - b.life.made) < 1e-9); assert.ok(Math.abs(b.burn / a.burn - 5) < 1e-9);
   const R1 = C(S => { S.life.pr = 20; }), one = R.pulseRingMs(R1); R1.fire = 4; assert.equal(R.pulseRingMs(R1), Math.ceil(R.pulseReq(20) / 5) * R.pulseMs(R1)); assert.ok(R.pulseRingMs(R1) < one / 4.9);
@@ -353,7 +353,7 @@ test('the tree kindles by itself: lit and with the codes complete, in either ord
   assert.ok(R.fireRests(lit()) && !R.burning(lit()) && !R.fireRests(kindled()) && R.burning(kindled())); assert.ok(!R.fireRests(C()) && R.burning(C()) && !R.burning(G(S => S.sec = 4)));
 });
 test('after the kindling every step costs 1.8 times the one before, gives all sap \u00d710, and leaves the pulse as it is', () => {
-  const S = kindled(), need = 700000 * Math.pow(1.8, 10); assert.ok(Math.abs(R.fireReq(S) / need - 1) < 1e-12); S.burn = R.fireReq(S) * 2.8 + 5; const sap = R.sapMult(S); R.pulse(S); assert.deepEqual([S.fire, S.blaze, R.pulseN(S)], [10, 2, 11]); assert.ok(S.burn >= 5 && S.burn < 20 + 11 * R.fireGain(S));
+  const S = kindled(S => S.feats = ALL.slice()), need = 700000 * Math.pow(1.8, 10); assert.ok(Math.abs(R.fireReq(S) / need - 1) < 1e-12); S.burn = R.fireReq(S) * 2.8 + 5; const sap = R.sapMult(S); R.pulse(S); assert.deepEqual([S.fire, S.blaze, R.pulseN(S)], [10, 2, 11]); assert.ok(S.burn >= 5 && S.burn < 20 + 11 * R.fireGain(S));
   assert.ok(Math.abs(R.sapMult(S) / sap / 100 - 1) < 1e-9); assert.equal(R.blazeV(S), 100); for (const f of [R.echoGain, R.studyGain, R.woundYield, R.tendSpeed, R.pulseSpeed, S => R.makes(S, 1)]) assert.equal(f(kindled(S => S.blaze = 5)), f(kindled()));
   const Z = kindled(S => { S.blaze = R.BLAZE_MAX - 1; S.burn = R.fireReq(S) * 9; S.life.n[0] = 1e200; }); R.pulse(Z); assert.deepEqual([Z.blaze, Z.burn, R.burning(Z)], [R.BLAZE_MAX, 0, false]); R.pulse(Z); assert.ok(isFinite(Z.life.sap) && isFinite(Z.life.made) && Z.burn === 0);
 });
@@ -647,7 +647,7 @@ test('following skips what is full, what does nothing any more and what this lif
 test('following with returns by themselves: the order never shrinks, extra points still wait, and a root not open yet keeps its places', () => {
   const S = play('open', {goal:6, button:true, maxH:20}).state; Object.assign(S, {follow:true, autoRet:true, share:true, autoMem:true}); const n = l => l.reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {});
   S.plan = Array(20).fill('deep').concat(Array(20).fill('sapwood'), Array(15).fill('mend'), Array(19).fill('tend'), Array(10).fill('echo')); const was = S.plan.join(), back = S.returns; R.clearGrafts(S);
-  for (let t = 0; t < 3 * HOUR; t += 1000) R.advance(S, 1000); assert.ok(S.returns >= back + 3); assert.equal(S.plan.join(), was, 'the same order after short lives'); assert.ok(R.graftPts(S) > 0); assert.equal(S.life.order.join(), S.plan.slice(0, S.life.order.length).join());
+  for (let t = 0; t < 5 * HOUR; t += 1000) R.advance(S, 1000); assert.ok(S.returns >= back + 3); assert.equal(S.plan.join(), was, 'the same order after short lives'); assert.ok(R.graftPts(S) > 0); assert.equal(S.life.order.join(), S.plan.slice(0, S.life.order.length).join());
   const mk = (o = {}) => { const L = lived({follow:true, autoRet:true}); L.sec = 6; L.mem.tier4 = 0; Object.assign(L, o); return L; }, end = L => { L.life.sr = 300; L.life.pr = 0; assert.ok(R.doReturn(L)); return L.plan.join(' '); };
   { const L = mk(); place(L, 3); assert.equal(end(L), FIRST, 'a short life'); } { const L = mk({autoRet:false}); place(L, 3); assert.equal(end(L), 'deep deep coal', 'with the switch off as before'); }
   { const L = mk(); place(L, 12); R.graft(L, 'mend'); assert.equal(end(L), FIRST + ' mend', 'what the player adds counts'); } { const L = mk(); L.life.sr = 1; L.life.pr = 0; R.graft(L, 'echo'); assert.equal(end(L), 'echo ' + FIRST, 'and what the player puts first comes first'); }
@@ -753,4 +753,35 @@ test('a return leaves the fight and what husks made alone; the Eddy starts both 
 });
 test('the fight: time away gives exactly what time played gives, spending or not', () => {
   for (const auto of [true, false]) { const mk = () => W9((W, S) => { S.sec = 10; S.autoHusk = auto; W.up.hook = W.up.plate = W.up.salve = 25; S.life.n[0] = 5; }), a = mk(), b = mk(), c = mk(), T = 2 * HOUR + 777; R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(T - t, 100); R.advance(b, d); t += d; } for (let t = 0, i = 0; t < T; i++) { const d = Math.min(T - t, 37 + i * 7919 % 4000); R.advance(c, d); t += d; } same(a, b); same(a, c); assert.ok(a.fight.kills > 200 && a.fight.s === 7200, a.fight.kills); }
+});
+
+// Feats and the even steps (0.33.0)
+test('the first hour: Boughs cost 3 million and Burls 10 billion; always open, no more than 8 minutes before the Bark without a section, a growth, a feat or something made', () => {
+  assert.deepEqual([3, 4, 5].map(i => R.growCost(G(), i)), [3e6, 1e10, 1e19]); const S = G(), seen = () => [S.sec, S.feats.length, S.mem.tier1 + S.mem.tier2, S.life.b.filter(x => x).length].join(); let was = seen(), last = 0, gap = 0, t = 0;
+  for (; S.sec < 2 && t < 7200; t++) { R.advance(S, 1000); if (!R.autoOpen(S)) for (let i = 5; i >= 0; i--) while (!R.growsSelf(S, i) && R.grow(S, i, 1)); if (S.sec) R.shareRoots(S); if (seen() !== was) { gap = Math.max(gap, t - last); last = t; was = seen(); } }
+  assert.equal(S.sec, 2); assert.ok(t < 46 * 60 && gap < 8 * 60, `${t} ${gap}`); assert.ok(S.feats.length >= 13, S.feats.join());
+});
+const LIVES = {b:(i, n) => S => { S.life.b[i] = n; }, rings:n => S => { S.life.sr = n; }, made:n => S => { S.life.made = n; }, on:(k, n) => S => { S[k] = n; }};
+const MEET = {runner:LIVES.b(1, 1), root10:LIVES.b(0, 10), ring5:LIVES.rings(5), ring10:LIVES.rings(10), root25:LIVES.b(0, 25), sap6:LIVES.made(1e6), bough:LIVES.b(3, 1), ring20:LIVES.rings(20), sap9:LIVES.made(1e9), run25:LIVES.b(1, 25), ring25:LIVES.rings(25), root50:LIVES.b(0, 50), sap12:LIVES.made(1e12), burl:LIVES.b(4, 1), wound10:LIVES.on('wounds', 10), wound40:LIVES.on('wounds', 40), wound80:LIVES.on('wounds', 80), ring40:LIVES.rings(40), crown:LIVES.b(5, 1), root100:LIVES.b(0, 100), flow:S => { S.study.flow = 1; }, crew10:S => { S.crew.beds = 9; S.free = 1; }, return:LIVES.on('returns', 1), fire:LIVES.on('fire', 1)};
+test('each feat is met at what its goal says, and at no less', () => {
+  assert.deepEqual(ALL, Object.keys(MEET)); const of = (id, less) => { const S = G(MEET[id]); if (less) for (const o of [S, S.life]) for (const k of ['wounds', 'returns', 'fire', 'free', 'sr', 'made']) if (o[k]) o[k]--; if (less) { S.life.b = S.life.b.map(x => Math.max(0, x - 1)); S.study.flow = 0; } R.meetFeats(S); return S.feats; };
+  for (const x of R.FEATS) { assert.ok(of(x.id).includes(x.id), x.id); assert.ok(!of(x.id, true).includes(x.id), x.id + ' too soon'); const n = /\d+/.exec(x.goal); if (n && !/^(sap)/.test(x.id)) assert.equal(+n[0], x.at, x.goal); }
+  for (const [id, t] of [['sap6', '1\u00a0M'], ['sap9', '1\u00a0B'], ['sap12', '1\u00a0T']]) { const x = R.FEATS.find(x => x.id === id); assert.ok(x.goal.includes(t + ' sap')); assert.equal(R.fx(x.at), t); }
+  const S = G(MEET.root100); R.meetFeats(S); R.meetFeats(S); assert.deepEqual(S.feats, ['root10', 'root25', 'root50', 'root100'], 'once each, all that are due at once');
+});
+test('feats: each makes all sap the same bit stronger and nothing else, all of them \u00d710, and a pulse meets them', () => {
+  const at = n => G(S => { S.sec = 4; S.feats = ALL.slice(0, n); S.life.sr = 30; S.life.n[1] = 5; S.wounds = 80; }); assert.equal(R.featV(at(0)), 1); assert.equal(R.featV(at(24)), 10); assert.equal(R.fx(R.featV(at(1))), '1.1');
+  for (let n = 1; n <= 24; n++) assert.ok(Math.abs(R.featV(at(n)) / R.featV(at(n - 1)) - Math.pow(10, 1 / 24)) < 1e-12, n); assert.ok(Math.abs(R.sapMult(at(24)) / R.sapMult(at(0)) - 10) < 1e-9);
+  for (const f of [R.echoGain, R.studyGain, R.woundYield, R.tendSpeed, R.pulseSpeed, S => R.makes(S, 1)]) assert.equal(f(at(24)), f(at(0)));
+  const S = G(S => S.life.b[1] = 1); R.pulse(S); assert.deepEqual(S.feats, ['runner']); const H = G(S => S.life.b[1] = 1); R.pulse(H, true); assert.deepEqual(H.feats, ['runner'], 'also while buying rests');
+});
+test('no return and no Eddy takes a feat back', () => { const S = winters(S => { S.feats = ALL.slice(3); S.life.sr = 300; }); assert.ok(R.doReturn(S)); assert.deepEqual(S.feats, ALL.slice(3)); R.doWinter(S); assert.deepEqual(S.feats, ALL.slice(3)); });
+test('feats still to come: only those whose growth, section or return is open', () => {
+  const next = f => R.featNext(G(f)).map(x => x.id); assert.deepEqual(next(), ['root10', 'ring5', 'ring10', 'root25', 'sap6', 'ring20', 'sap9', 'ring25', 'root50', 'sap12', 'ring40', 'root100']);
+  const adds = (f, was = () => {}) => { const a = next(was); return next(f).filter(x => !a.includes(x)); }; assert.deepEqual(adds(S => S.life.b[0] = 1), ['runner', 'run25']); const sec = n => S => { S.sec = n; };
+  assert.deepEqual([adds(sec(2), sec(1)), adds(sec(3), sec(2)), adds(sec(4), sec(3)), adds(sec(5), sec(4)), adds(ten, sec(4)), adds(S => S.mem.tier1 = 1), adds(S => S.mem.tier2 = 1), adds(S => S.mem.tier3 = 1)], [['wound10', 'wound40', 'wound80'], ['flow'], ['crew10'], ['fire'], ['return'], ['bough'], ['burl'], ['crown']]);
+  assert.deepEqual(next(S => { S.sec = 5; ten(S); S.mem.tier1 = S.mem.tier2 = S.mem.tier3 = 1; S.feats = ALL.filter(x => x !== 'fire'); }), ['fire']);
+});
+test('the words of the feats: names that differ, one short line each, and the lore wording', () => {
+  assert.equal(new Set(R.FEATS.map(x => x.name)).size, 24); const used = R.STORY.map(b => b.t).concat(R.SECTIONS.map(x => x.name)); for (const x of R.FEATS) { assert.ok(x.name.length <= 24 && x.txt.length <= 85 && /\.$/.test(x.txt) && !/\.$/.test(x.goal), x.id); assert.ok(!used.includes(x.name), x.name); assert.ok(!/the Selene|\bdays?\b|\u2014|, not |'/i.test(x.name + x.txt + x.goal), x.id); }
 });

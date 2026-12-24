@@ -18,6 +18,7 @@ The game saves by itself, in the browser or the app you play in. The two don't s
 Each part gets its own page once it opens; the bar at the top shows what comes next.
 
 - **Growths** make sap and each other, once every **pulse** of the Heartwood. Each new one also buys the ones before it.
+- **Feats** are goals met once, such as ten rings in one life. Each makes all sap stronger, and nothing takes them back.
 - **Rings** close as a seedling makes sap and lives through pulses, and make every growth stronger.
 - **Taproot Galleries:** every ring gives a point for **Roots**. Enough of them placed open new growths.
 - **The Shattered Bark:** mended wounds give **deadwood** for upgrades that every return keeps.
