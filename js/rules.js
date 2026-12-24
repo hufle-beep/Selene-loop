@@ -166,13 +166,13 @@ const TRIALS = [
 const thirds = (S, page) => S.lone.length > 0 && S.lone.includes(page) ? 3 : S.tries[LI[page].first] === undefined ? 0 : 1;   // of the page's reward
 const shareOf = (S, page) => S.trial === '' || TI[S.trial].page !== page ? 1 : TI[S.trial].share;   // what this game may use of the page
 const fullLv = (S, x) => x.more ? x.max + Math.ceil(x.more * thirds(S, x.lone) / 3) : x.max;
-const topLv = (S, x) => S.trial === '' || !x.lone || x.open ? fullLv(S, x) : Math.floor(fullLv(S, x) * shareOf(S, x.lone));      // the last level in this game
+const topLv = (S, x) => S.trial === '' || !x.lone || x.open ? (x.more ? fullLv(S, x) : x.max) : Math.floor(fullLv(S, x) * shareOf(S, x.lone));      // the last level in this game
 const DUG = [1, 1 + .1 / 3, 1 + .2 / 3, 1.1], PRACTISED = 5;      // PRACTISED: grounds of the Watch won once, in any time through the Eddy, are fought this many times as fast
 const MARKS = 5, TRIPS = 20;         // what is timed in each time through: the Crown, the kindling, Tessaly, the hive, orbit; and how many past ones are kept
 
 // The Canopy Gardens: seedlings are tended one after another, each taking more pulses than the last. Each works at one post until the player has all of them laid out anew.
 const TEND_P = 4000, TEND_G = 1.12, TEND_MAX = 99, TEND_MORE = 6;   // TEND_MORE: so many more once the posts were left alone (LONE); ask crewMax
-const crewMax = S => TEND_MAX + TEND_MORE * thirds(S, 'gardens') / 3;
+const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_MORE * thirds(S, 'gardens') / 3;
 const crewWork = S => S.trial === '' ? crewMax(S) : Math.floor(crewMax(S) * shareOf(S, 'gardens'));   // so many may stand at posts
 const POSTS = [
   {id:'sapline', name:'The sap lines',    per:2.5,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
@@ -333,7 +333,7 @@ const powers = g => { const t = []; return l => t[l] === undefined ? t[l] = Math
 GROWTHS.forEach(x => { x.pow = powers(x.g); x.powU = []; });
 // The same in the larger unit. Past what a number holds the power is worked out in two halves
 const powBig = (x, l) => x.powU[l] === undefined ? x.powU[l] = isFinite(Math.pow(x.g, l)) ? Math.pow(x.g, l) / SAP_BIG : Math.pow(x.g, l >> 1) / SAP_BIG * Math.pow(x.g, l - (l >> 1)) : x.powU[l];
-const dug = S => thirds(S, 'roots');
+const dug = S => S.lone.length === 0 && S.tries.roots1 === undefined ? 0 : thirds(S, 'roots');   // here, in studyV and in crewMax a game with nothing won is told by name first: a pulse asks them dozens of times, and time away got slower without it
 GRAFTS.forEach(x => x.deep = DUG.map(() => []));
 const graftAt = (id, l, deep) => { if (!deep) return lvl(id, l); const x = GB[id], v = x.deep[deep], d = DUG[deep]; return v[l] === undefined ? v[l] = x.add || x.esc ? 1 + (lvl(id, l) - 1) * d : Math.pow(lvl(id, l), d) : v[l]; };
 const coreV = (S, id) => coreAt(id, S.core[id]);
@@ -341,7 +341,7 @@ const memV = (S, id) => lvl(id, S.mem[id]), barkV = (S, id) => lvl(id, S.bark[id
 const graftV = (S, id) => graftAt(id, S.life.graft[id], dug(S));
 const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
-const studyV = (S, id) => { const l = S.study[id]; return l > SB[id].max ? lvl(id, l, thirds(S, 'mind')) : lvl(id, l); };
+const studyV = (S, id) => { const l = S.study[id]; return S.lone.length === 0 && S.tries.mind1 === undefined ? lvl(id, l) : l > SB[id].max ? lvl(id, l, thirds(S, 'mind')) : lvl(id, l); };
 const rootPts = S => rings(S) + coreV(S, 'root');                                      // one for each ring, and those of the core
 const rootMay = S => S.trial === '' ? rootPts(S) : Math.floor(rootPts(S) * shareOf(S, 'roots'));                     // those that can be placed
 const graftPts = S => S.sec < 1 || S.lock === 'roots' ? 0 : rootMay(S) - graftAll(S);
