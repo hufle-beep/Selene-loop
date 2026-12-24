@@ -58,7 +58,7 @@ Older measurements that explain a number in the rules. Read them before changing
 - Room for the page at 390 x 866: 429 px large, 540 small (644 before); at 360 x 700 with large text 220 and 331.
 
 ## A player who returns only on the hint (to the Ember Crown)
-- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 7.66 h.
+- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 6.93 h.
 
 ## The fifth fire upgrade
 - The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).

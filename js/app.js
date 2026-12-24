@@ -77,6 +77,7 @@ function open(i, fresh, anyway){   // false when the slot can't be opened by thi
   if (r.how === 'newer' || r.how === 'full' || r.how === 'unread' || r.how === 'fault') { if (!S) { slot = i; S = newGame(Date.now()); halted = true; } wait(i, r); return false; }   // nothing is written: the save waits for the right version
   slot = FAULT.slot = i; halted = false; known = r.raw && r.how === 'ok' ? r.raw : get(K.slot(i)); kept = COPY_AGE.map((x, n) => { const o = parse(get(K.copy(i, n))); return o ? o.at : NaN; });
   S = r.S || newGame(Date.now()); last = Date.now();
+  featSeen.S = S; featSeen.n = r.S && Object.hasOwn(parse(r.raw) || r.S, 'feats') ? S.feats.length : 0;   // before anything is played, so what a short absence met is told too; a game from before feats is told of all it has
   const lost = r.safe ? ' The damaged one is set aside, under Safety copies.' : '', broke = r.bad && r.bad.length ? ` Broken: ${names(r.bad)}.` : '';
   const note = {copy:`This slot\u2019s save was damaged or missing. The newest good copy was loaded. It was made ${ago(r.at)}.${broke}${lost}`, holes:`Some numbers in this slot\u2019s save were broken, and there was no good copy, so they start from 0.${broke}${lost}`, damaged:`This slot\u2019s save was damaged and there was no copy, so a new game was started.${lost}`}[r.how];
   if (r.S) put(K.bak(i), r.raw || toSave(r.S));   // as it was read, before this build changes anything in it
@@ -220,12 +221,13 @@ function catchUp(lg, title, over){   // plays S.run. last stays where it is, so 
 }
 // A game kindled in 0.22.0 has had these sections' upgrades since then, so their story moments say so.
 const had = b => S.early && ['current', 'dark', 'turn', 'stair', 'tessaly'].includes(b.id) ? '<p><small>In your game this has been open since the kindling.</small></p>' : '';
-// Feats met since the last look. Another game, or one just opened, starts the count anew
+// Feats met since the last look. They wait while a pop-up is open or another word is still showing, so none hides what a return or a tap has said
 const featSeen = {S:null, n:0};
 function feats(quiet){
-  const n = featSeen.S === S ? featSeen.n : S.feats.length, now = S.feats.slice(n); featSeen.S = S; featSeen.n = S.feats.length;
+  if (featSeen.S !== S) { featSeen.S = S; featSeen.n = S.feats.length; }
+  const now = S.feats.slice(featSeen.n); if (!quiet && now.length && ($('dlg').open || !$('toast').hidden)) return;
+  featSeen.n = S.feats.length;
   if (now.length && !quiet) toast(now.length === 1 ? `Feat: ${FEATS.find(x => x.id === now[0]).name}. All sap \u00d7${fx(FEAT_V[1])}` : `${now.length} feats met`);
-  return now.length;
 }
 function beats(){
   feats();

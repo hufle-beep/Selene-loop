@@ -52,7 +52,7 @@
 - **Even steps:** Boughs cost 3e6, Burls 1e10 and open at 21 root points.
 - **Feats:** `FEATS` in `rules.js`, 24 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV` hangs on how many there are: `FEAT_END` 10 for all. **More feats:** at the end of the list, and raise `FEAT_END` by the same ratio, or whoever has all 24 loses sap.
 - `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and all 24 once through the Eddy (`fromSave`).
-- The Growths page shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones.
+- The Growths page shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones once no pop-up and no other word is showing.
 
 ## The voyage's year and the Ember Crown
 How both work: `measured.md`. **A new section must add its steps to the year** (`LEG`), and a new story moment needs its `at`. The names in the scripts share one space: a rules function must not have the name of one in `app.js`.
@@ -192,7 +192,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Once the hive is loose husks buy nothing more (`huskOpen`).
 - **Arrival:** `ORBIT` 1e205 sap in one life (1e173 before 0.29.0, 1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose (`arrived`); the story ends Act II there. The game runs on.
 - A save from before is told of Tessaly again, because its last paragraph is new; `fight` missing is how it is known.
-- Always open, Selene is clear 0.4 h after the Boughs open and the hive loose after 1.1 h. After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
+- Always open, Selene is clear 0.6 h after the Boughs open and the hive loose after 1.6 h. After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
 - Bots: `{orbit:true}`. Scripts: `act2-sections/`.
 
 ## Automation (older rules: `measured.md`)
@@ -202,5 +202,5 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - All switches start off, and each game keeps its own (owner, 2026-12-22). A first life from 0.3.0 or 0.3.1, whose player never saw the Roots switch, loads with it off.
 - The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 - Taking root points back switches automatic Roots off, or they would be placed again on the next pulse.
-- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, from the Long Current on (`autoRetOpen`). `advance` returns after the first pulse with enough rings, never while `hold`. The Eddy is always the player's. Kindling to orbit 7.6 h always open, 12.2 and 16.4 h with looks of 10 and 3 minutes. Bots: `{ret:true}`. Scripts: `automation/`.
+- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, from the Long Current on (`autoRetOpen`). `advance` returns after the first pulse with enough rings, never while `hold`. The Eddy is always the player's. Kindling to orbit 7.4 h always open, 12.1 and 15.0 h with looks of 10 and 3 minutes. Bots: `{ret:true}`. Scripts: `automation/`.
 - **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.

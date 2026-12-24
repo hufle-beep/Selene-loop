@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.33.0 (cold review): a short word on the screen that a second one replaces within a pulse, so the result of a return can't be read; a count of what is new that starts after the first pulses have been played.
 - 0.32.0 (cold review): an error on the way on from an error, which closes the only pop-up; a page that says nothing was changed when it can't know; a second clock (event times) trusted without a way out; a copy of an object with a getter, which freezes its text; a guard with no test that fails without it.
 - 0.31.0 (cold review): one safety copy that every change of game overwrites is gone after the second change; a pop-up that stops the game and closes without a way on; a test that moves the clock while the game's own tick puts it back; a read that fails taken for "nothing there", in every place that reads, and not only the first.
 - 0.29.3 (cold review): a rule that only copies the last life leaves out for good what that life could not have yet, or what was closed in it; points that used to be placed again at once and now wait: a tap that lays things out anew then loses the player's work, and a question asked at every pulse finds nothing for hours.
