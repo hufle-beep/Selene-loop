@@ -635,6 +635,7 @@ const int = (v, d = 0, max = 1e9) => Math.floor(num(v, d, max));
 // Each save is asked once, and S.fixed keeps the ids, asked with a yes or a no: so nothing is put right twice, and a later game that happens to look the same is left alone.
 // A new game holds every id from the start. A safety copy or a text from before a repair doesn't, so it is asked when it comes back.
 // fix adds or takes away the difference the fault made and never sets an amount: the save may have grown since, or come from an older build. An id is never used again.
+// A build before 0.32.0 drops S.fixed when it saves, so when has to say no to a game that was put right already.
 const REPAIRS = [];
 function repair(S, o){
   const had = Array.isArray(o.fixed) ? o.fixed.filter(x => typeof x === 'string').slice(0, 200) : [];
