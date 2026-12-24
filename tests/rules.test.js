@@ -886,3 +886,33 @@ test('what a time through has come to: how long, returns, the fire, core memorie
 test('the fifth line is told in orbit alone, so to nobody who has already gone back in', () => {
   const f = R.STORY.find(x => x.id === 'fifth'), S = back(); assert.ok(!f.when(S), 'on the way'); arrive(S); S.told.lone = 0; assert.ok(!f.when(S), 'before the other four'); S.told.lone = 1; assert.ok(f.when(S));
 });
+// Sap in a larger unit from orbit on (0.37.0)
+const real = S => { const o = all(S), u = R.sapU(S); for (const [x, k] of [[o, 'best'], [o, 'sapAll'], [o.life, 'sap'], [o.life, 'made'], [o.trip, 'best'], ...o.hist.map(h => [h, 'sap'])]) x[k] *= u; delete o.big; delete o.v; delete o.trips; return o; };
+const orbit = f => G(S => { S.sec = 10; S.fire = 10; S.kindled = true; S.winters = 3; S.blaze = 12; S.wounds = 80; S.codes = R.CODES_P; S.won = S.fight.g = R.GROUNDS.length; S.life.made = S.best = S.sapAll = 1e205; S.life.sap = 1e204; S.life.n[0] = 1e90; S.life.sr = 90; S.trip.best = 1e205; S.told.tessaly = 1; f && f(S); });
+test('in orbit, and only then, a game counts its sap in the larger unit, on the pulse that brings her there', () => {
+  assert.ok(Math.log2(R.SAP_BIG) % 1 === 0 && R.SAP_BIG >= 1e200, 'a power of two, with room up to 1e500');
+  for (const f of [S => S.fight.g--, S => { S.best = S.life.made = 1e204; S.life.n[0] = 0; }, S => { S.sec = 9; S.winters = 0; }]) { const S = orbit(f); R.pulse(S); assert.ok(!S.big && R.sapU(S) === 1 && all(S).v === 2); }
+  const S = orbit(), sap = S.life.sap; S.hist = [{n:1, e:1, r:1, ms:1, sap:3e190}]; S.trips = [{n:2, t:[], s:{best:4e180}}, {n:1, t:[]}]; S.life.n[0] = 0; R.pulse(S); assert.ok(S.big && all(S).v === R.VERSION);
+  const is = (x, y) => assert.ok(Math.abs(x * R.SAP_BIG / y - 1) < 1e-12, x + ' ' + y); is(S.best, 1e205); is(S.sapAll, 1e205); is(S.life.made, 1e205); is(S.trip.best, 1e205); is(S.hist[0].sap, 3e190); is(S.trips[0].s.best, 4e180); assert.ok(S.life.sap > 0 && S.life.sap * R.SAP_BIG <= sap); const best = S.best; R.bigSap(S); assert.equal(S.best, best, 'only once');
+});
+test('to the last digit the game plays the same in either unit, a new time through the Eddy too', () => {
+  for (const back of [false, true]) {   // the fight has only begun, so neither game changes its unit by itself
+    const mk = () => orbit(S => { S.fight.g = 0; S.autoGraft = S.autoBark = S.autoMem = S.autoRet = S.share = true; S.lone = ['bark', 'gardens']; S.life.sr = 120; S.crew.beds = 12; }), a = mk(), b = mk();
+    R.bigSap(b); if (back) for (const S of [a, b]) { S.blaze = 30; R.doWinter(S); R.coreShare(S); } assert.ok(b.big && !a.big, 'the Eddy leaves it'); if (back) assert.equal(b.life.sap * R.SAP_BIG, 10);
+    for (let i = 0; i < 3000; i++) { R.pulse(a); R.pulse(b); if (i === 1500) for (const S of [a, b]) R.doReturn(S); if (i % 100 === 0) assert.deepEqual(real(b), real(a), 'pulse ' + i); }
+    assert.ok(!a.big && b.life.made > 0 && (back ? a.sec >= 4 : a.returns > 0), 'it got somewhere: ' + a.sec + ' ' + a.returns); assert.equal(R.makes(b, 0) * R.SAP_BIG, R.makes(a, 0)); assert.equal(R.makes(b, 1), R.makes(a, 1));
+  }
+});
+test('prices, rings and the numbers on the screen go on past what a number holds', () => {
+  const B = G(S => { S.big = true; }), near = (x, y, w) => assert.ok(Math.abs(x - y) < 1e-7, w + ' ' + x + ' ' + y), L = x => Math.log10(x) + Math.log10(R.SAP_BIG);
+  R.GROWTHS.forEach((g, i) => { for (const l of [0, 5, 400, 720]) { B.life.b[i] = l; near(L(R.growCost(B, i)), Math.log10(g.base) + l * Math.log10(g.g), g.id + ' ' + l); } }); B.life.b[0] = 2445; near(L(R.growCost(B, 0)), 1 + 2445 * Math.log10(1.6), 'the last Rootlet there is room for'); B.life.b[0] = 0;
+  for (const k of [0, 1, 100, 179, 180, 181, 182, 190]) near(L(R.sapReq(B, k)), Math.log10(50) + k * Math.log10(8) + k * k * Math.log10(1.02), 'sap ring ' + k);
+  const S = G(), at = (G, x) => R.fmtSap(G, x), u = x => x / R.SAP_BIG; for (const x of [0, 7, 10, 999, 12345, 5e8, 1e13, 1e36, 1.23e150, 1e200, 9.99e204, 1e205, 1.32e231, 9.996e299]) assert.equal(at(B, u(x)), at(S, x), 'reads the same: ' + x);
+  assert.deepEqual([at(B, 1e200), at(B, 1e300)], ['1.53e400', '1.53e500']); assert.equal(at(B, Infinity), '\u221e', 'what one pulse would bring at the very end'); const p = 1e200 / (R.SAP_BIG / 1e200); assert.deepEqual([at(B, p * 1.000001), at(B, p * 9.99), at(B, p * 10.00001)], ['1.00e400', '9.99e400', '1.00e401']);
+  for (const x of [0, 10, 1e150, 1e250]) near(R.logSap(B, u(x)), Math.log10(1 + x), 'bar'); near(R.logSap(B, 1e200), 200 + Math.log10(R.SAP_BIG), 'bar');
+});
+test('sap ends at 1.5e500 in the larger unit, and nothing breaks there', () => {
+  const S = orbit(S => { S.told.orbit = 1; S.core.sap = S.core.all = 99; S.core.grow = 99; S.blaze = R.BLAZE_MAX; S.life.n = S.life.n.map(() => 1e290); S.life.b[0] = 2440; S.autoGraft = true; }); R.advance(S, 60000);
+  assert.ok(S.big && S.best === 1e300 && S.life.made === 1e300 && S.sapAll === 1e300 && S.life.b[0] > 2440 && S.life.b[0] < 2450); assert.deepEqual(R.holes(S), []); assert.ok(R.rings(S) > 200); assert.deepEqual(all(R.fromSave(all(S))), all(S), 'a save of it comes back whole'); assert.match(R.fmtSap(S, R.pulseN(S) * R.makes(S, 0)), /^(\u221e|\d\.\d\de\d+)$/);
+  { const T = orbit(S => { S.told.orbit = 1; S.trip.from = 0; S.trip.best = 1.239999e210; S.life.n[0] = 0; }); R.pulse(T); const want = R.fmtSap(T, T.trip.best); R.doWinter(T); assert.equal(want, '1.23e210'); assert.equal(R.fmtSap(T, T.trips[0].s.best), want, 'the tally says what the trip said'); }
+});

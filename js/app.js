@@ -54,7 +54,7 @@ function keepCopy(t){
   unread = false; for (let j = n - 1; j >= 0; j--) { const x = j ? get(K.copy(slot, j - 1)) : t; if (unread) { copyOk = false; return; } if (!x) continue; if (!write(K.copy(slot, j), x)) { copyOk = false; return; } kept[j] = j ? kept[j - 1] : S.at; }
 }
 // Two states of one game share a return they both remember
-const sameGame = (a, b) => a.hist.some(x => b.hist.some(y => x.ms === y.ms && x.sap === y.sap && x.n === y.n));
+const sameGame = (a, b) => a.hist.some(x => b.hist.some(y => x.ms === y.ms && x.sap * (sapU(a) / SAP_BIG) === y.sap * (sapU(b) / SAP_BIG) && x.n === y.n));
 // A game that is about to be replaced. With every place taken, an earlier state of a game that is kept further on makes room, or else the one that has grown for the
 // least time, so neither a row of short games nor one long game again and again can push out another
 function keepBefore(t){
@@ -131,7 +131,7 @@ function lookAt(c, back){
 // The game in this slot beside the one that would take its place
 function versus(c, name){
   const r = halted ? get(K.slot(slot)) : '', a = halted ? r && read(r).s : S, b = c.s, col = f => `<td class="num">${a ? f(a) : '\u2013'}</td><td class="num">${f(b)}</td>`, row = (t, f) => `<tr><td>${t}</td>${col(f)}</tr>`;
-  return `<table class="vs"><tr><th></th><th>Slot ${slot} now</th><th>${name}</th></tr>${row('Section', s => SECTIONS[s.sec].name)}${row('Seedling', s => s.returns + 1)}${a && a.winters || b.winters ? row('Through the Eddy', s => s.winters) : ''}${row('Most sap in a life', s => fmt(s.best))}${row('Echoes, all in all', s => fmt(s.echoesAll))}${row('Time grown', s => hrs(s.ms))}${row('Saved', s => s === S ? 'now' : ago(s.at))}</table>
+  return `<table class="vs"><tr><th></th><th>Slot ${slot} now</th><th>${name}</th></tr>${row('Section', s => SECTIONS[s.sec].name)}${row('Seedling', s => s.returns + 1)}${a && a.winters || b.winters ? row('Through the Eddy', s => s.winters) : ''}${row('Most sap in a life', s => fmtSap(s, s.best))}${row('Echoes, all in all', s => fmt(s.echoesAll))}${row('Time grown', s => hrs(s.ms))}${row('Saved', s => s === S ? 'now' : ago(s.at))}</table>
     ${c.bad.length ? `<p class="bad">Some numbers in it are broken and start from 0: ${esc(names(c.bad))}.</p>` : ''}${a && a.ms > b.ms ? `<p class="bad">The game in slot ${slot} has grown for longer.</p>` : ''}${a ? `<p>The game in slot ${slot} now is kept under Safety copies.</p>` : ''}`;
 }
 function load(c){ const s = c.s; s.at = s.at || Date.now(); if (swap(toSave(s))) { go('grow'); toast('Save loaded'); } }
@@ -196,7 +196,7 @@ const beside = matchMedia('(min-width:900px),(min-width:640px) and (max-height:5
 let long = false;   // the buying switch counts for long absences and stored time; a short absence is played as if the game had been open
 function catchUp(lg, title, over){   // plays S.run. last stays where it is, so what passes meanwhile counts afterwards
   long = lg || (busy && long); if (busy) return;   // one is running already: it takes the added time with it
-  const g = S; let total = S.run, was = total; const b = {sap:S.sapAll, r:rings(S), w:S.wounds, d:S.deadAll, l:levels(S), c:crewAll(S), f:S.fire + S.blaze, k:S.codes, e:S.echoesAll, t:S.returns, h:S.fight.all, v:waveOf(S), n:S.fight.kills, m:S.feats.length};
+  const g = S; let total = S.run, was = total; const b = {sap:S.sapAll, u:sapU(S), r:rings(S), w:S.wounds, d:S.deadAll, l:levels(S), c:crewAll(S), f:S.fire + S.blaze, k:S.codes, e:S.echoesAll, t:S.returns, h:S.fight.all, v:waveOf(S), n:S.fight.kills, m:S.feats.length};
   busy = true; save();
   (function slice(){ guard(() => {   // in slices, so a long absence never freezes the page
     if (S !== g || halted) return;   // another game was opened, or this one has stopped
@@ -205,7 +205,7 @@ function catchUp(lg, title, over){   // plays S.run. last stays where it is, so 
     const left = was = S.run; if (left > 0) { $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; return void setTimeout(slice, 0); }
     busy = false; if (!save() && halted) return;
     if (SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000) {
-      const rows = [['Sap made', fmt(S.sapAll - b.sap)]]; if (S.returns > b.t) rows.push(['Returns', S.returns - b.t], ['Echoes', fmt(S.echoesAll - b.e)]); else rows.push(['Rings closed', rings(S) - b.r]);   // after a return the rings have started over
+      const rows = [['Sap made', fmtSap(S, S.sapAll - b.sap * (b.u / sapU(S)))]]; if (S.returns > b.t) rows.push(['Returns', S.returns - b.t], ['Echoes', fmt(S.echoesAll - b.e)]); else rows.push(['Rings closed', rings(S) - b.r]);   // after a return the rings have started over
       if (S.sec >= 2) rows.push([b.w >= HULL ? 'Cuts pruned' : 'Wounds mended', S.wounds - b.w], ['Deadwood', fmt(S.deadAll - b.d)]);
       if (studyOpen(S)) rows.push(['Study levels', levels(S) - b.l]);
       if (S.sec >= 4) rows.push(['K-7s tended', crewAll(S) - b.c]);
@@ -281,8 +281,8 @@ function vGrow(){
   next.forEach(x => { const h = Math.min(x.have(S), x.at); T('fe-n-' + x.id, `${fmt(h)} of ${fmt(x.at)}`); X('fe-b-' + x.id, x.at >= 1e6 ? Math.log10(1 + h) / Math.log10(x.at) : h / x.at); });
   vis.forEach(i => {
     const p = growPlan(S, i, amtN()), c = growCost(S, i);
-    T('gn-' + i, fmt(S.life.n[i])); T('gm-' + i, S.life.n[i] ? `${fmt(pulseN(S) * makes(S, i))} ${GROWTHS[i].makes} a pulse` : `Makes ${GROWTHS[i].makes}`);
-    setG($('grow-' + i), S.life.b[i] / GLOW_GROW); btnState('grow', i, p.k > 0, false, S.life.sap / c, p.k > 1 ? `Grow ${p.k}` : 'Grow', `${fmt(p.k ? p.cost : c)} sap`);
+    T('gn-' + i, fmt(S.life.n[i])); T('gm-' + i, S.life.n[i] ? `${i ? fmt(pulseN(S) * makes(S, i)) : fmtSap(S, pulseN(S) * makes(S, i))} ${GROWTHS[i].makes} a pulse` : `Makes ${GROWTHS[i].makes}`);
+    setG($('grow-' + i), S.life.b[i] / GLOW_GROW); btnState('grow', i, p.k > 0, false, S.life.sap / c, p.k > 1 ? `Grow ${p.k}` : 'Grow', `${fmtSap(S, p.k ? p.cost : c)} sap`);
   });
 }
 /* The menus as pictures: a bowl for each upgrade in a painting of its own, as on the Bark. Tap one, then buy it in the panel.
@@ -338,7 +338,7 @@ function vRoots(){
     ${autoGraftOpen(S) && lived(S) ? `<div class="fld"><p>How they place themselves<small>${S.plan.length ? (S.autoRet && autoRetOpen(S) ? 'The order they follow: ' : 'Your last life: ') + GRAFTS.filter(x => graftOpen(S, x.id)).map(x => [x.name.replace(' root', ''), S.plan.filter(y => y === x.id).length]).filter(x => x[1]).map(x => x.join(' ')).join(', ') : S.follow ? 'Evenly until your next return, then as in the life before.' : 'The first life to follow is the one you return from next.'}</small></p><div class="seg" role="group" aria-label="How roots place themselves">${[['', 'Share evenly'], ['1', 'Like last life']].map(([v, t]) => `<button data-act="follow" data-id="${v}" aria-pressed="${S.follow === !!v}">${t}</button>`).join('')}</div></div>` : ''}`; });
   const r = rings(S), q = pulseReq(L.pr), sq = sapReq(S, L.sr), pn = L.pulses - PULSE_SUM[L.pr], next = GROWTHS.find((g, i) => g.roots && !isOpen(S, i) && (!g.eddy || S.winters > 0));
   T('ks', `Sap ring ${L.sr + 1}`); T('kp', `Pulse ring ${L.pr + 1}`); T('rf', r); T('lt', dur(L.ms));
-  T('rs', `${fmt(L.made)} of ${fmt(sq)} sap`); X('rsf', Math.log(1 + L.made) / Math.log(1 + sq)); T('rp', `${fmt(pn)} of ${fmt(q)} pulses`); X('rpf', pn / q);
+  T('rs', `${fmtSap(S, L.made)} of ${fmtSap(S, sq)} sap`); X('rsf', logSap(S, L.made) / logSap(S, sq)); T('rp', `${fmt(pn)} of ${fmt(q)} pulses`); X('rpf', pn / q);
   T('gnx', next ? `A new growth opens at ${next.roots} points placed: ${graftAll(S)} so far.` : '');
   const p = graftPts(S), l = L.graft[selG], mx = l >= GB[selG].max; T('gp', p);
   GRAFTS.forEach(g => { if (!graftOpen(S, g.id)) return; const n = L.graft[g.id], full = n >= g.max, can = !full && p > 0; spotSet('comb', g, n / g.max, `${n}/${g.max}`, full, can, full ? 'complete' : S.lock === 'roots' ? 'under ward-lock' : can ? 'a point can go here' : 'close a ring for a point'); });
@@ -394,7 +394,7 @@ const took = ms => { if (!ms) return '\u2013'; const m = Math.max(1, Math.round(
 let selT = -1;
 const tripRows = () => (S.trip.from >= 0 ? [{n:S.trip.n, t:S.trip.t, now:true}] : []).concat(S.trips);
 const TRIP_SAY = [['ms', 'Lasted'], ['ret', 'Returns'], ['step', 'Furthest fire step'], ['set', 'Core memories set'], ['best', 'Best sap'], ['k7', 'K-7s'], ['falls', 'Falls of the Thorns'], ['left', 'Left alone']];
-const tripVal = (s, k) => k === 'ms' ? took(s.ms) : k === 'left' ? (s.left ? s.left.map(id => LI[id].page).join(', ') || 'nothing' : '\u2013') : fmt(s[k]);
+const tripVal = (s, k) => k === 'ms' ? took(s.ms) : k === 'left' ? (s.left ? s.left.map(id => LI[id].page).join(', ') || 'nothing' : '\u2013') : k === 'best' ? fmtSap(S, s.best) : fmt(s[k]);
 const tallyRow = (n, t, x) => `<tr${x ? ' class="tap"' : ''}><td>${x ? `<button data-act="trip" data-id="${x.n}" id="tr-${x.n}" aria-expanded="${selT === x.n}" aria-label="Time through ${x.n}">${n}</button>` : n}</td>${t.map(x => `<td class="num">${took(x)}</td>`).join('')}</tr>`;
 const tallyMore = x => selT !== x.n ? '' : `<tr class="more"><td colspan="6">${x.now || x.s ? `${x.now ? '<small>under way</small>' : ''}<dl>${TRIP_SAY.map(([k, t]) => `<div><dt>${t}</dt><dd class="num" id="tw-${k}">${x.now ? '' : tripVal(x.s, k)}</dd></div>`).join('')}</dl>` : '<small>The core wrote down only the times then. Nothing more is known of this one.</small>'}</td></tr>`;
 const tripNow = () => { if (S.trip.from < 0 || selT !== S.trip.n || !$('tw-ms')) return; const s = tripStats(S); TRIP_SAY.forEach(([k]) => T('tw-' + k, k === 'set' ? '\u2013' : tripVal(s, k))); };
@@ -547,14 +547,14 @@ function goal(){
   if (S.sec >= 4 && !retOpen(S)) return {t:`Grafts: tend ${RET_AT} K-7s`, f:crewAll(S) / RET_AT, pct:`${crewAll(S)} of ${RET_AT}`};
   if (S.sec >= 5 && !fireLit(S)) return {t:`The Hearth Tree: step ${S.fire + 1} of ${FIRE_MAX}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
   if (fireRests(S)) return {t:codesOpen(S) ? 'The kindling: WARDEN\u2019s codes' : 'The kindling: finish every study', f:S.codes / CODES_P, pct:`${Math.floor(S.codes / CODES_P * 100)}%`};
-  if (S.sec === SECTIONS.length - 1 && !arrived(S)) return S.best < ORBIT ? {t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:Math.log10(1 + L.made) / Math.log10(ORBIT), pct:fmt(L.made)} : {t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`};
-  if (crossed(S) && LONE.some(x => loneOn(S, x.id) && whole(S, x.id))) return S.trip.sap ? {t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`} : {t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:Math.log10(1 + L.made) / Math.log10(ORBIT), pct:fmt(L.made)};   // something is left alone: the way to orbit counts again
+  if (S.sec === SECTIONS.length - 1 && !arrived(S)) return S.best < ORBIT / sapU(S) ? {t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:logSap(S, L.made) / Math.log10(ORBIT), pct:fmtSap(S, L.made)} : {t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`};
+  if (crossed(S) && LONE.some(x => loneOn(S, x.id) && whole(S, x.id))) return S.trip.sap ? {t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`} : {t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:logSap(S, L.made) / Math.log10(ORBIT), pct:fmtSap(S, L.made)};   // something is left alone: the way to orbit counts again
   if (S.sec === SECTIONS.length - 1 && burning(S)) return {t:`The kindled fire: step ${S.blaze + 1}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
   if (heldBack(S)) return {t:'Tessaly: times through the Eddy', f:S.winters / TIMES, pct:`${S.winters} of ${TIMES}`};
   const n = SECTIONS[S.sec + 1]; if (!n) return null;
-  const sapF = Math.log10(1 + L.made) / Math.log10(1 + n.at), hull = n.hull && !hullOk(S);
+  const sapF = logSap(S, L.made) / Math.log10(1 + n.at), hull = n.hull && !hullOk(S);
   if (n.pulses) return {t:`${n.name}: ${fmt(n.at)} sap or ${n.pulses} pulses`, f:Math.max(sapF, L.pulses / n.pulses), pct:`${Math.floor(Math.max(sapF, L.pulses / n.pulses) * 100)}%`};   // how near the nearer of the two is: both numbers would not fit a phone
-  return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:`${fmt(L.made)}`};
+  return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:fmtSap(S, L.made)};
 }
 function vLog(){
   build('v-log', S.log.join() + S.sec + '|' + year(S), () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3>${roomPic(b.id)}<p>${b.x}</p>${had(b)}</article>`).join('')}`; });
@@ -689,7 +689,7 @@ function draw(){
   part(numbers); if (wide.matches && tab !== 'grow') part(vGrow); part(V[tab]); part(dots); part(drawAw);
 }
 function numbers(){
-  T('sapn', fmt(S.life.sap)); T('rate', `+${fmt(pulseN(S) * makes(S, 0))} a pulse`); T('beat', `${pulseMs(S) === PULSE_MIN ? 'shortest pulse,' : 'a pulse every'} ${(pulseMs(S) / 1000).toFixed(2)} s${S.fire ? `, \u00d7${pulseN(S)}` : ''}`);
+  T('sapn', fmtSap(S, S.life.sap)); T('rate', `+${fmtSap(S, pulseN(S) * makes(S, 0))} a pulse`); T('beat', `${pulseMs(S) === PULSE_MIN ? 'shortest pulse,' : 'a pulse every'} ${(pulseMs(S) / 1000).toFixed(2)} s${S.fire ? `, \u00d7${pulseN(S)}` : ''}`);
   T('rn', retOpen(S) ? `${rings(S)} of ${needRings(S)} rings` : `${rings(S)} ring${rings(S) === 1 ? '' : 's'}`);
   T('yn', `\u00b7 year ${year(S)}`);
   const g = goal(); T('goalname', g ? g.t : 'The Hearth Tree is kindled. More of Selene comes in a later build.'); T('goalpct', g ? g.pct : ''); X('goalbar', g ? g.f : 1);

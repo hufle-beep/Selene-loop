@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.36.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next: room above 1e300, then real challenges, both picked (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.37.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next: one plan for all challenges, as options for the owner (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -121,11 +121,7 @@ Hours to each step, always open and with looks of 10 and 3 minutes: `measured.md
 **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule.
 
 ## The Bark
-- **The page is a living trunk** (owner's picks, 2026-12-23): `css/art/trunk.webp`, 936 x 1200, painted on the owner's computer, with eleven dark bowls round a wound (new in 0.22.0). The buttons lie on the bowls by `KNOT` in `app.js` (centres in 390 x 500 units), so a new picture keeps those places and keeps the bowls dark; the browser test measures it. A bowl whose upgrade is not there yet stays empty. Every bowl is taken now: the next section's upgrade needs a picture with one more.
-- Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
-- **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). Their ring fills towards the next level.
-- `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. Until the woken Kiln and Ash glaze are full, New bark and Nurse logs show only if one was made before.
-- Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.
+How the trunk page, New bark, Nurse logs and the prices work: `measured.md`. Every bowl of its picture is taken.
 
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
@@ -175,7 +171,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Automation stays open once `S.winters` > 0 (`autoOpen` and the others), husks only with Tessaly.
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
 - **Saves from before 0.29.0** (no `core`): `oldCore` turns core memories and the four husk upgrades for Selene into places worth at least the same. Those husk ids stay in the save as `OLD_HUSKS`. Before 0.27.0 (no `high`): winters don't count towards the gifts, their log entries go.
-- `sapMult` stops at 1e300, what a number holds.
+- `sapMult` stops at 1e300 (of its unit, see the larger unit below), what a number holds.
 - `allV`, `milestones` and `crewAll` run many times a pulse: a loop there slows long absences.
 - **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
 - Look: `css/art.css`; pictures from `tools/art/eddy/`.
@@ -192,6 +188,12 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - An older build drops `lone`; `fromSave` finds it again in the Ship log.
 - **Empty posts** (`gardens`): `whole` asks that every K-7 waits (`S.free`). Under its lock `crewFlow` rests, and `sendTo` only lets go of a chosen post. **The limit is `crewMax(S)`** (99, or 105), never `TEND_MAX`; `k7All` still counts x3 at 99.
 - **Statistics:** `tripStats` goes into `S.trips[].s` when she goes back in; `trip.best` and `trip.left` are kept on the way. A new one needs `stats` in `tripFrom` and `TRIP_SAY` in `app.js`.
+
+## The larger unit for sap (0.37.0)
+- Owner's pick "1. Your rule, three rounds, room first" (2026-12-24), its first push. Tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`. Script that compares two builds: `bigger-sap/` in the shared folder.
+- **`S.big`:** from orbit on, for good, `life.sap`, `life.made`, `best`, `sapAll`, `hist[].sap`, `trip.best` and `trips[].s.best` count in units of `SAP_BIG` (2^665, about 1.53e200). `bigSap` turns them over once, at the end of the pulse in which `arrived` is true. The ceiling is 1.53e500. A power of two never rounds, so play stays the same to the last digit.
+- **Every price or goal in sap is divided by `sapU(S)`, and sap is shown by `fmtSap(S, x)`, never `fmt`.** Bars use `logSap`. A new entry that holds sap goes into `bigSap`, and one kept across the change (as in `catchUp`) needs its unit beside it.
+- Saves: version 3 with `big` for those games only; all others are still written as version 2. Builds up to 0.36.0 call a version 3 save newer and leave it alone.
 
 ## The watch (0.25.0)
 - Owner's pick "A. Whole fight and arrival" (2026-12-23). From the Contested Boughs on (`WATCH` 9, `watchOpen`), Thorns fight the boarders by themselves, on the Watch page. `S.fight`: `g` ground, `st` fight on it (0 to 19), `k` boarders beaten in it, `hp` and `eh` health of both, `rest` seconds left lying, `husk`, `all` husks ever, `xp`, `lv`, `falls`, `kills`, `up` levels, `s` the second counted up to. A return leaves it alone; the Eddy starts it over.
