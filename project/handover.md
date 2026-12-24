@@ -62,7 +62,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23).
-- WARDEN's log is an entry of year 120, the shower. The present year: next section.
+- WARDEN's log is an entry of year 120, the shower. The present year: below, and `measured.md`.
 - Button words: Grow (growths), Place (Roots), Make (Bark), Graft (memory). `rules.test.js` holds the wording checks.
 
 ## Clean final numbers (0.17.0)
