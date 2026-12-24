@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.35.0';
+const VERSION = 2, BUILD = '0.36.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
@@ -134,6 +134,8 @@ const LONE = [
   {id:'bark',   name:'Bare bark', log:'pile', page:'Bark', what:'Leave the deadwood alone. Make nothing from it on the way to orbit. Wounds may be mended and old bark pruned.', txt:'You stack what you cut beside the trunk and walk past it. Thimble asks what the pile is for. You say it is for later.', gift:'For good: the trunk makes room. 3 more levels for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.'},
   {id:'mind',   name:'Nothing asked', log:'unasked', page:'WARDEN', what:'Leave WARDEN alone. Spend no study point on the way to orbit.', txt:'WARDEN has its findings ready, footnotes included. Nobody asks. It mentions this at every pulse, then at every other.', gift:'For good: WARDEN has had time to think. One more level for the studies of sap, growths, echoes, deadwood, K-7s and the fire.'},
   {id:'grafts', name:'Empty hands', log:'looking', page:'Grafts', what:'Leave the echoes alone. Graft none into memory on the way to orbit. K-7s may still lie down and return.', txt:'Each K-7 sprouts with hands that wait at the seam in the deck. The echoes gather in the wood, and the work gets done by looking.', gift:'For good: the wood has learned to hold more. 3 more levels for the memories of sap, echoes, study points and the fire.'},
+  // K-7s still grow, and those that wait count for returns, the fire and k7All as ever: without any at all Tessaly stayed out of reach for 100 h (owner's pick, 2026-12-24)
+  {id:'gardens', name:'Empty posts', log:'room', page:'Gardens', what:'Leave the posts alone. Send no K-7 to any of the five posts on the way to orbit. K-7s may still grow in the beds and stand up. They wait.', txt:'Each one shakes the soil off and asks what needs doing. You say: wait. They sit down along the beds, and the fire is warmer for every one of them.', gift:'For good: the beds make room. 6 more K-7s, 105 at most in place of 99. That is 21 for each of the five posts.'},
 ];
 const LI = {}; LONE.forEach(x => LI[x.id] = x);
 BARK.forEach(x => x.lone = 'bark'); STUDIES.forEach(x => x.lone = 'mind'); MEMORY.forEach(x => x.lone = 'grafts');
@@ -142,7 +144,8 @@ const DUG = 1.1, PRACTISED = 5;      // PRACTISED: grounds of the Watch won once
 const MARKS = 5, TRIPS = 20;         // what is timed in each time through: the Crown, the kindling, Tessaly, the hive, orbit; and how many past ones are kept
 
 // The Canopy Gardens: seedlings are tended one after another, each taking more pulses than the last. Each works at one post until the player has all of them laid out anew.
-const TEND_P = 4000, TEND_G = 1.12, TEND_MAX = 99;
+const TEND_P = 4000, TEND_G = 1.12, TEND_MAX = 99, TEND_MORE = 6;   // TEND_MORE: so many more once the posts were left alone (LONE); ask crewMax
+const crewMax = S => S.lone.includes('gardens') ? TEND_MAX + TEND_MORE : TEND_MAX;
 const POSTS = [
   {id:'sapline', name:'The sap lines',    per:2.5,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
   {id:'beds',    name:'The root beds',    per:1.15, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck.'},
@@ -276,7 +279,8 @@ const zero = list => { const o = {}; list.forEach(x => o[x.id] = 0); return o; }
 const startSap = l => lvl('store', l);
 // This time through the Eddy: from is S.ms at its start (-1: it was not timed, as before the first time), n how many there have been, open whether she had reached orbit before it (only then
 // can something be left alone), rooted whether a root point was placed, sap whether a life has made enough for orbit, t when each mark was reached, in ms from the start (0: not yet)
-const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, rooted, sap:false, t:Array(MARKS).fill(0)});
+// best the most sap one of its lives has made, left what was left alone when she came to orbit (not there before, nor where a game from 0.35.0 can't say)
+const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, rooted, sap:false, t:Array(MARKS).fill(0), best:0});
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
@@ -371,7 +375,7 @@ const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && added(
 BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + (x.more || 0); l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
 const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 // Nothing more to make: at its last level, or it would do nothing any more. The lit tree needs no Kiln until it is kindled, and after the last K-7 no logs.
-const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= TEND_MAX);
+const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= crewMax(S));
 const barkFull = S => BARK.every(x => x.last || (x.sec > ACT1 && !added(S, x)) || barkDone(S, x.id));
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
 // One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
@@ -403,7 +407,7 @@ const arrived = S => !!S.told.orbit || (crossed(S) && S.best >= ORBIT && hiveLoo
 // Things left alone
 const loneOpen = S => S.trip.open || S.lone.length > 0 || (crossed(S) && arrived(S));
 const madeIt = S => S.trip.t[MARKS - 1] > 0;                // she has come to orbit in this time through
-const whole = (S, id) => id === 'roots' ? !S.trip.rooted : id === 'bark' ? BARK.every(x => !S.bark[x.id]) : id === 'mind' ? STUDIES.every(x => !S.study[x.id] && !S.put[x.id]) : MEMORY.every(x => x.open || !S.mem[x.id]);   // has nothing been spent there since the Eddy?
+const whole = (S, id) => id === 'roots' ? !S.trip.rooted : id === 'bark' ? BARK.every(x => !S.bark[x.id]) : id === 'mind' ? STUDIES.every(x => !S.study[x.id] && !S.put[x.id]) : id === 'gardens' ? S.free === crewAll(S) : MEMORY.every(x => x.open || !S.mem[x.id]);   // has nothing been spent there since the Eddy? A K-7 that was sent to a post never comes back to wait, so where they stand says it
 const loneOn = (S, id) => S.trip.open && !madeIt(S) && !S.lone.includes(id);   // can it be done, or lost, in this time through?
 const practised = S => watchOpen(S) && S.fight.g < S.won;
 const hullOk = S => S.wounds >= HULL;
@@ -489,6 +493,7 @@ const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listenin
 // The chosen post takes them until it is AHEAD of the emptiest one, sharing by the last return likewise; then they go where the fewest are.
 const crewLast = S => POSTS.some(x => S.crewWas[x.id] > 0);      // has there been a return with K-7s at work?
 function crewFlow(S){
+  if (S.lock === 'gardens') return;
   while (S.free > 0) {
     if (!S.share && !(S.post && postOpen(S, S.post))) return;
     const open = POSTS.filter(x => postOpen(S, x.id)), few = open.reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id, room = id => S.crew[id] < S.crew[few] + AHEAD;
@@ -498,7 +503,7 @@ function crewFlow(S){
 }
 // Like the last return: the next K-7 goes to the post that is furthest behind its share of then. Without a share a post gets one only when no other has room.
 function crewNext(S, list){ const want = x => S.crewWas[x.id] / (S.crew[x.id] + 1); return list.reduce((a, x) => want(x) > want(a) || (want(x) === want(a) && S.crew[x.id] < S.crew[a.id]) ? x : a).id; }
-function sendTo(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id)) return false; S.post = S.post === id ? '' : id; S.share = false; crewFlow(S); return true; }   // a second tap: new ones wait
+function sendTo(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id) || (S.lock === 'gardens' && S.post !== id)) return false; S.post = S.post === id ? '' : id; S.share = false; crewFlow(S); return true; }   // a second tap: new ones wait, also under ward-lock
 function shareOut(S){ if (S.sec < 4) return false; S.share = !S.share; S.post = ''; crewFlow(S); return true; }
 // All K-7s laid out anew by the choice that stands: the chosen post, evenly, or like the last return (owner's pick, 2026-12-23). null without a choice.
 // Moved to the listening roots just before a return and back after it they would bring more echoes for nothing but taps. So whoever is new there after a move counts from the return after next.
@@ -519,7 +524,7 @@ function doReturn(S){
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (L.made >= SECTIONS[TESSALY].at) S.held = true;   // the list above forgets a life after twenty more
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
-  if (!(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return
+  if (S.free < crewAll(S) && !(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return. Where nobody stood at a post, as when the posts are left alone, there are no shares to keep, and those from before stand
   S.late = 0; endLife(S); return e;
 }
 function endLife(S){
@@ -532,9 +537,12 @@ const SHIELDED = ['at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 
   'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'lock', 'trips', 'fast'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip'];
+// What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
+// Everything but best and left is counted from the Eddy on anyway. set: the core memories
+const tripStats = (S, set = 0) => ({ms:S.ms - S.trip.from, ret:S.rise, step:S.blaze, set, best:+S.trip.best.toPrecision(3), k7:crewAll(S), falls:S.fight.falls, ...(S.trip.left ? {left:S.trip.left} : {})});
 function doWinter(S){
   if (!winterCan(S)) return 0; const b = winterGain(S), trip = newTrip(S.ms, S.winters + 1, arrived(S));
-  if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t}); S.trips.length = Math.min(S.trips.length, TRIPS); }
+  if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t, s:tripStats(S, b)}); S.trips.length = Math.min(S.trips.length, TRIPS); }
   S.high = Math.max(S.high, yearSteps(S)); S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
   const was = Object.assign({}, S); Object.assign(S, newGame(S.at)); SHIELDED.forEach(k => S[k] = was[k]); S.trip = trip;
   if (S.post && PB[S.post].ret) { S.post = ''; S.share = true; }   // its post is closed until the tenth K-7, and nine would wait: they share out
@@ -639,10 +647,10 @@ function watch(S, hold){
 }
 // The marks of this time through, looked at after every pulse, and what was left alone on the way
 function markTrip(S){
-  const p = S.trip; if (S.life.made >= ORBIT) p.sap = true; if (p.from < 0 || madeIt(S)) return;
+  const p = S.trip; if (S.life.made >= ORBIT) p.sap = true; if (S.life.made > p.best) p.best = S.life.made; if (p.from < 0 || madeIt(S)) return;
   const on = [S.sec >= ACT1, S.kindled, crossed(S), hiveLoose(S), crossed(S) && p.sap && hiveLoose(S)];
   on.forEach((x, i) => { if (x && !p.t[i]) { p.t[i] = Math.max(1, S.ms - p.from); if (!S.fast[i] || p.t[i] < S.fast[i]) S.fast[i] = p.t[i]; } });
-  if (madeIt(S) && p.open) { LONE.forEach(x => { if (!S.lone.includes(x.id) && whole(S, x.id)) S.lone.push(x.id); }); if (S.lone.includes(S.lock)) S.lock = ''; }   // done: the lock has no more use
+  if (madeIt(S) && p.open) { p.left = LONE.map(x => x.id).filter(id => whole(S, id)); p.left.forEach(id => { if (!S.lone.includes(id)) S.lone.push(id); }); if (S.lone.includes(S.lock)) S.lock = ''; }   // done: the lock has no more use
 }
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 // hold: nothing buys itself on this pulse; what is there waits for the next one that may
@@ -664,7 +672,8 @@ function pulse(S, hold){
     const need = woundPulses(S.bark.hands); S.wp += K;
     if (S.wp >= need) { const q = Math.min(Math.floor(S.wp / need), Math.ceil(K / need)), d = q * woundYield(S); S.wp = over(S.wp, q * need, K); S.wounds += q; S.dead += d; S.deadAll += d; if (!hold) autoSpend(S); }
   }
-  if (S.sec >= 4 && crewAll(S) < TEND_MAX) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; crewFlow(S); } }
+  if (S.sec >= 4 && crewAll(S) < crewMax(S)) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; } }
+  if (S.free > 0) crewFlow(S);   // at every pulse: once the ward-lock is lifted those who waited go to work, also when no more can grow
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S); }   // with many levels of the core one pulse can fill it more than once, as at the Bark
   const was = S.sec;
   while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && S.winters < TIMES && !hasCrossed(S))) break; S.sec++; }
@@ -727,7 +736,7 @@ function repair(S, o){
 function fromSave(o){   // takes any parsed JSON; returns a clean state, or null when it isn't a save
   if (!o || typeof o !== 'object' || !Number.isInteger(o.v) || o.v < 1 || o.v > VERSION || !o.life || typeof o.life !== 'object' || !o.mem) return null;
   const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, topLv(S, x) || 1e6));
-  S.lone = Array.isArray(o.lone) ? LONE.map(x => x.id).filter(id => o.lone.includes(id)) : Object.hasOwn(o, 'lone') || !Array.isArray(o.log) ? [] : LONE.map(x => x.id).filter(id => o.log.includes(LI[id].log));   // the last levels hang on it, so it comes first. An older build drops the list when it saves, and the Ship log still has it
+  S.lone = Array.isArray(o.lone) ? LONE.map(x => x.id).filter(id => o.lone.includes(id)) : Object.hasOwn(o, 'lone') || !Array.isArray(o.log) ? [] : LONE.map(x => x.id).filter(id => o.log.includes(LI[id].log)); if (Array.isArray(o.lone) && Array.isArray(o.log) && o.log.includes(LI.gardens.log) && !S.lone.includes('gardens')) S.lone.push('gardens');   // 0.35.0 writes the list without this one   // the last levels hang on it, so it comes first. An older build drops the list when it saves, and the Ship log still has it
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
   S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet;   // before 0.30.0 there was no autoRet: off
@@ -743,7 +752,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   S.fire = S.sec >= 5 ? int(o.fire, 0, FIRE_MAX) : 0; S.kindled = fireLit(S) && o.kindled === true; S.codes = S.kindled || (S.winters >= KEEP_CODES) ? CODES_P : S.sec >= 5 ? Math.min(num(o.codes) * (old26 ? CODES_P / 3e10 : 1), CODES_P) : 0; S.blaze = S.kindled ? int(o.blaze, 0, BLAZE_MAX) : 0;   // before 0.22.0 there was no kindling: the lit tree waits for the codes
   S.burn = !burning(S) ? 0 : Math.min(num(o.burn), fireReq(S) * (1 - 1e-9));
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
-  POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, TEND_MAX); S.late = int(o.late, 0, S.crew.hush);   // before 0.28.0 none was ever moved
+  POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, crewMax(S)); S.late = int(o.late, 0, S.crew.hush);   // before 0.28.0 none was ever moved
   S.tp = int(o.tp, 0, 1e9); S.post = typeof o.post === 'string' && Object.hasOwn(PB, o.post) ? o.post : ''; S.share = !!o.share; if (S.share) S.post = '';
   S.asLast = !!o.asLast; POSTS.forEach(x => S.crewWas[x.id] = int((o.crewWas || {})[x.id], 0, TEND_MAX));   // before 0.23.0 no return kept them
   if (!S.kindled) S.sec = Math.min(S.sec, ACT1);
@@ -788,11 +797,12 @@ function oldCore(S, o){
 }
 // Before 0.35.0 no time through the Eddy was timed: the one a save stands in goes by untimed, and nothing can be left alone in it
 function tripFrom(S, o){
-  const times = a => Array.from({length:MARKS}, (_, i) => int(Array.isArray(a) ? a[i] : 0, 0, 1e15)), p = o.trip;
+  const lefts = a => Array.isArray(a) ? {left:LONE.map(x => x.id).filter(id => a.includes(id))} : {}, stats = s => ({ms:int(s.ms, 0, 1e15), ret:int(s.ret), step:int(s.step, 0, BLAZE_MAX), set:int(s.set), best:num(s.best), k7:int(s.k7), falls:int(s.falls), ...lefts(s.left)});
+  const times = a => Array.from({length:MARKS}, (_, i) => int(Array.isArray(a) ? a[i] : 0, 0, 1e15)), p = o.trip, best = Math.max(S.life.made, ...S.hist.map(h => h.sap));   // no best was kept before 0.36.0: the lives in the list know, and sap that a life made enough for orbit
   S.won = Math.max(S.fight.g, S.told.orbit || S.told.loose ? GROUNDS.length : S.told.clear ? HIVE : 0, int(o.won, 0, GROUNDS.length));   // before 0.35.0 the Ship log knows how far the Thorns have ever come
-  if (p && typeof p === 'object' && !Array.isArray(p)) { const at = num(p.from, -1); S.trip = {from:at < 0 ? -1 : Math.min(at, S.ms), n:int(p.n), open:p.open === true && at >= 0, rooted:p.rooted !== false || S.life.order.length > 0, sap:p.sap === true, t:times(p.t)}; }
-  else S.trip = newTrip(-1, S.winters, false, true);
-  S.trips = Array.isArray(o.trips) ? o.trips.slice(0, TRIPS).filter(x => x && typeof x === 'object').map(x => ({n:int(x.n), t:times(x.t)})) : []; S.fast = times(o.fast);
+  if (p && typeof p === 'object' && !Array.isArray(p)) { const at = num(p.from, -1); S.trip = {from:at < 0 ? -1 : Math.min(at, S.ms), n:int(p.n), open:p.open === true && at >= 0, rooted:p.rooted !== false || S.life.order.length > 0, sap:p.sap === true, t:times(p.t), best:Math.max(num(p.best), best, p.sap === true ? ORBIT : 0), ...lefts(p.left)}; }
+  else S.trip = Object.assign(newTrip(-1, S.winters, false, true), {best});
+  S.trips = Array.isArray(o.trips) ? o.trips.slice(0, TRIPS).filter(x => x && typeof x === 'object').map(x => Object.assign({n:int(x.n), t:times(x.t)}, x.s && typeof x.s === 'object' && !Array.isArray(x.s) ? {s:stats(x.s)} : {})) : []; S.fast = times(o.fast);
   S.lock = typeof o.lock === 'string' && Object.hasOwn(LI, o.lock) && !S.lone.includes(o.lock) && loneOpen(S) ? o.lock : '';
 }
 // The fight in a save: before 0.25.0 there was none, and a game already past the Contested Boughs begins it on its next pulse

@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.35.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.36.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next: room above 1e300, then real challenges, both picked (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -183,13 +183,15 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
-## Things left alone (0.35.0)
+## Things left alone (0.35.0, 0.36.0)
 - Owner's picks "J", "Small", "B. Story" (2026-12-24). Measurements and scripts: `voyages/` in the shared folder; tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`.
-- `LONE` holds the four goals, `S.lone` those met, `S.lock` the page under ward-lock. **Every way to spend asks `S.lock`**; a new one must too. `whole` says whether a page is unused since the Eddy, read from the levels; only Roots need `trip.rooted`.
+- `LONE` holds the five goals, `S.lone` those met, `S.lock` the page under ward-lock. **Every way to spend asks `S.lock`**; a new one must too. `whole` says whether a page is unused since the Eddy, read from the levels; only Roots need `trip.rooted`.
 - `S.trip` is this time through (`open`: it began after orbit), `markTrip` looks at it after every pulse. Old saves get `from` -1: untimed, nothing can be met.
 - **Last levels differ by game:** ask `topLv(S, x)`, never `x.max`, for the Bark, studies and memory. `more` and `far` say how many levels and up to what. `graftV` counts a root level `DUG` times.
 - `S.won` is the most grounds ever won; `practised` fights those `PRACTISED` 5 times as fast.
 - An older build drops `lone`; `fromSave` finds it again in the Ship log.
+- **Empty posts** (`gardens`): `whole` asks that every K-7 waits (`S.free`). Under its lock `crewFlow` rests, and `sendTo` only lets go of a chosen post. **The limit is `crewMax(S)`** (99, or 105), never `TEND_MAX`; `k7All` still counts x3 at 99.
+- **Statistics:** `tripStats` goes into `S.trips[].s` when she goes back in; `trip.best` and `trip.left` are kept on the way. A new one needs `stats` in `tripFrom` and `TRIP_SAY` in `app.js`.
 
 ## The watch (0.25.0)
 - Owner's pick "A. Whole fight and arrival" (2026-12-23). From the Contested Boughs on (`WATCH` 9, `watchOpen`), Thorns fight the boarders by themselves, on the Watch page. `S.fight`: `g` ground, `st` fight on it (0 to 19), `k` boarders beaten in it, `hp` and `eh` health of both, `rest` seconds left lying, `husk`, `all` husks ever, `xp`, `lv`, `falls`, `kills`, `up` levels, `s` the second counted up to. A return leaves it alone; the Eddy starts it over.
