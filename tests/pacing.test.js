@@ -45,3 +45,9 @@ test('returning whenever the button lights: 16 returns to the kindling, each one
   assert.ok(S.kindled); assert.ok(S.returns >= 12 && S.returns <= 18, S.returns); assert.equal(idle, 0); assert.ok(at.study > 2.5 * 3600e3, at.study); assert.ok(!at.loud || at.loud > 3.5 * 3600e3, at.loud); assert.ok(S.mem.study < 30 && S.bark.resin < 60);
 });
 test('skipping the Eddy never pays: without it orbit is still out of reach when a player who uses it has long arrived', () => { const f = play('open', {button:true, orbit:true, maxH:36}); assert.ok(!R.arrived(f.state) && f.state.winters === 0 && f.state.sec < R.TESSALY, f.state.sec); });
+// The Eddy after Tessaly (0.34.0): paid in full, trips at every chance took sap to 1e300 within 5 minutes of orbit. Only new steps count now, so they gain nothing over waiting for one
+test('after orbit, going back at every chance for 3 hours fills no core and reaches no limit, and Tessaly is there again within minutes', () => {
+  const S = play('open', {button:true, orbit:true, winter:true, ret:true, maxH:40}).state, was = [R.coreSum(S) + S.pts, S.buds, S.winters], paid = b => b * (b + 1) / 2; let at = S.ms, back = 0;
+  play('open', {state:S, button:true, ret:true, goal:99, maxH:3, winter:T => { if (T.sec < 10) return false; if (T.winters > was[2]) back = Math.max(back, T.ms - at); at = T.ms; return true; }});
+  assert.ok(S.winters > was[2] + 5, S.winters); assert.equal(R.coreSum(S) + S.pts, was[0] + paid(S.buds) - paid(was[1])); assert.ok(S.buds < 32 && S.best < 1e260, S.buds + ' ' + S.best); assert.ok(back < 20 * 60e3, back);
+});
