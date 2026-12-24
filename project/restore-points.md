@@ -93,8 +93,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-the-eddy` | 0.26.0 (`900efcf`), before the Eddy, its full reset and the new entry in the save |
 | `fallback/2026-12-23-before-moving-k7s` | 0.27.0 (`ddd884f`), before K-7s can be moved and the new entry in the save |
 | `fallback/2026-12-23-before-eddy-points` | 0.28.0 (`800364c`), before the Eddy's points and their three new entries in the save |
-| `fallback/2026-12-24-before-returns-by-themselves` | 0.30.0 (`ff3e013`) | returns by themselves, faster stored time | full `check.sh` |
-| 0.29.4 (`e59bedd`), before returns by themselves and their new entry in the save |
+| `fallback/2026-12-24-before-returns-by-themselves` | 0.29.4 (`e59bedd`), before returns by themselves and their new entry in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
