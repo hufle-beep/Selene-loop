@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.29.4 (2026-12-24): battery and heat
+The owner plays on an older phone: "Both battery drain and heat are issues". Pick: "A. Calmer, and resting when untouched".
+- **Calmer:** Selene, the trunk and the rooms are drawn about 12 times a second (30 and 20 before), 30 while a page scrolls. Selene is a little less sharp. Glows, flames and shines move in small steps, and the numbers follow 4 times a second. Pulses stay exact.
+- **Resting:** after a minute without a touch nothing moves, and the numbers follow once a second. The game runs on; any touch wakes her.
+- **The small trunk** keeps clear lines with many rings: each stands for several. Before, 147 rings ran together into a brown disc.
+- **The voyage's year** stands beside the rings at the top.
+- **Measured** without a graphics chip, work of the processor on the Growths page: about 2,400 ms a second before, about 650 now, 63 at rest. A phone has a graphics chip, so its saving will differ.
+- **Rules, balance and save:** unchanged.
+
 ## 0.29.3 (2026-12-23): Roots follow the last life alone, and echoes buy one of each
 Owner's asks: Like last life "should only use the last game, even if there are more points to spend", and grafted memory should be bought as "one of each affordable starting from most expensive to least expensive, then repeat until nothing can be bought anymore". First pick: "1. Repeat the last life's pattern"; once the cold review showed that it left out every root that opens later, the owner decided: "points accumulate, they do not get assigned, only player assigns them if one gets more after the previous life, then the next follows that".
 - **Roots, Like last life:** points the last life had no place for wait until the player places them, also those for a root it did not have. Before, they were shared evenly. The next life follows what stood at the return, with everything placed by hand; a shorter life leaves less to follow. The dot on the Roots tab shows that points wait.
@@ -111,10 +120,3 @@ Owner's pick: "C: B plus five new upgrades": the story, WARDEN's codes, a fire t
 - **Hours, always open / 10-minute / 3-minute looks:** kindled at 10.7 / 19.9 / 25.0, the fifth step after it at 11.0 / 20.3 / 25.4. Nothing before the lit tree changes, and no pinned bot time moved.
 - **Save:** three new entries, `codes`, `kindled` and `blaze`, and the four new upgrades; still version 2. Every older save loads with all it had. Points that lay idle on a lit tree go into the codes, and the story tells of the lit tree once more.
 - **Roots that follow the last life** keep the Ember root's places while the lit tree waits, and use them again after the kindling.
-
-## 0.21.0 (2026-12-23): Roots that follow the last life
-Owner's ask: "for the roots, the automation now only allows to equally distribute, there should also be an option to follow the setup of the previous return too". Pick: "1. Same order as last life".
-- **Under Roots, after the first return: "Share evenly" or "Like last life".** Following places the points in the same order as in the life before. Points that life had no place for go to the root with the lowest level.
-- The page shows how the last life's points stood. Choosing lays the roots out anew at once.
-- Sharing evenly stays the start, and stays fastest in every way of playing that was measured.
-- **Save:** two new entries, `follow` and `plan`, about 600 characters; still version 2. No balance number changed, and no pinned bot time moved.

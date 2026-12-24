@@ -53,10 +53,12 @@ header{box-shadow:0 2px 10px #0009;background-position:0 var(--s,0)}nav{box-shad
 @media(max-width:400px){.row .buy,.pick .buy{min-width:98px;min-height:54px;padding:7px 12px}.pick{padding:10px 12px}}
 /* moving parts: only what is seen moves, and all of it stops with "Moving trunk" off */
 @media(prefers-reduced-motion:no-preference){
-html[data-motion=on] .pic::after{animation:breathe 5s ease-in-out infinite}
-html[data-motion=on] .hearth i{animation:flicker 1.7s ease-in-out infinite;animation-delay:calc(var(--n)*-.37s)}
-html[data-motion=on] .bar i::after{animation:shine 6s linear infinite}
+html[data-motion=on] .pic::after{animation:breathe 5s steps(15) infinite}
+html[data-motion=on] .hearth i{animation:flicker 1.7s steps(5) infinite;animation-delay:calc(var(--n)*-.37s)}
+html[data-motion=on] .bar i::after{animation:shine 6s steps(40) infinite}
 .tog::after{transition:transform .25s ease-out}}
+/* the steps keep to about 12 pictures a second or fewer. After a minute without a touch all of it stands still: rest() in app.js */
+html[data-rest=on] :is(*,::before,::after){animation-play-state:paused!important}
 @keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes flicker{0%,100%{transform:scale(1) rotate(-1.5deg)}30%{transform:scale(.94,1.06) rotate(1.5deg)}60%{transform:scale(1.04,.95) rotate(-.5deg)}80%{transform:scale(.97,1.03) rotate(1deg)}}
 @keyframes shine{0%{translate:-60% 0}60%,100%{translate:60% 0}}
@@ -67,7 +69,7 @@ html[data-motion=on] .bar i::after{animation:shine 6s linear infinite}
 .edw{position:relative;margin:44px -16px 0}.edw .stage{background:none;margin:0 auto;width:100%}
 .ed1,.ed2{position:absolute;left:50%;top:51%;z-index:-1;translate:-50% -50%;pointer-events:none;aspect-ratio:1}.ed1{width:min(165%,820px);background:url(art/eddy.webp) 50%/100% no-repeat;opacity:.9}.ed2{width:min(100%,520px);background:url(art/eddy-rings.webp) 50%/100% no-repeat}
 .edw{overflow-x:clip;overflow-y:visible;padding:0}@supports not (overflow:clip){.edw{overflow:hidden}}
-@media(prefers-reduced-motion:no-preference){html[data-motion=on] .ed1{animation:turn 90s linear infinite reverse}html[data-motion=on] .ed2{animation:turn 150s linear infinite}}@keyframes turn{to{rotate:360deg}}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] .ed1{animation:turn 90s steps(1080) infinite reverse}html[data-motion=on] .ed2{animation:turn 150s steps(1800) infinite}}@keyframes turn{to{rotate:360deg}}
 .s-eddy .sp{background:#02101ae0;box-shadow:0 0 0 1.5px #3b7c8c}.s-eddy .sp b{font-size:3.35cqw;color:#e9ffff}.s-eddy .sp span{color:#7dffd0;font-size:3.5cqw}
 .s-eddy .sp i{inset:-4%;background:radial-gradient(closest-side,#02131ed0 74%,#0d6f7ac0 88%,#8dffe6 96%,#0000);box-shadow:-2px 1px 10px 1px #20d8ffb0,2px -1px 12px 2px #4dffb0a0,0 0 30px 6px #20d8ff40}.s-eddy .sp[aria-pressed=true]{outline-color:#fff}
 .s-eddy .sp.can::after{background:radial-gradient(circle at 38% 32%,#fff,#7dffd0 40%,#10c890 85%);box-shadow:0 0 9px 2px #4dffb0cc}

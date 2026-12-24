@@ -130,7 +130,7 @@ let grown = null, last = 0;
 function ship(to, s, t){   // t: seconds. false until there is something to show. s.grow, 0-1, is how far her arms and blades have closed; she takes a while to get there, and standing still she is there at once
   if (!start() || !texture('ship')) return false; if (!B.v) mesh();
   s = {grow:0, eddy:0, ...s}; dress(s); if (todo.length && !todo[0][1]) return false;
-  const q = size(to, Math.min(2, devicePixelRatio || 1)); if (!q) return false; const [w, h] = q;
+  const q = size(to, Math.min(1.5, devicePixelRatio || 1)); if (!q) return false; const [w, h] = q;   // 1.5: half the work of 2, a little less sharp (owner's pick, 2026-12-24)
   const dt = t - last; last = t; grown = grown === null || dt <= 0 ? s.grow : grown + Math.max(-dt * .4, Math.min(dt * .04, s.grow - grown));
   const e = s.eddy, big = 1 + .08 * grown, a = -.6 + t * .16 + e * .35 * Math.sin(t * .37), i = .30 + .05 * Math.sin(t * .23) + e * .16 * Math.sin(t * .29), l = .05 * Math.sin(t * .31) + e * .2 * Math.sin(t * .21), A = Math.cos(a), D = Math.sin(a), E = Math.cos(i), F = Math.sin(i), G = Math.cos(l), H = Math.sin(l);
   const R = [A, F * D, -E * D, D * H, E * G - F * A * H, F * G + E * A * H, D * G, -E * H - F * A * G, E * A * G - F * H], z = Math.min(1, 1.85 / (w / h)) * 2.8, V = [z, z * w / h];   // in a low, wide picture the height decides

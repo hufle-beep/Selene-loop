@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-23 (0.29.3). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.29.4). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -42,6 +42,7 @@ Last updated: 2026-12-23 (0.29.3). The order is Claude's proposal; the owner can
 - 0.29.1 the Eddy's hint waits for a higher fire; 12 h from the kindling to orbit.
 - 0.29.2 Tessaly waits for three times through the Eddy, so short visits get its whole story.
 - 0.29.3 Roots that follow the last life alone and leave extra points for the player, and echoes that buy one of each memory per round.
+- 0.29.4 a calmer picture that rests after a minute without a touch, for battery and heat; clear rings on the small trunk, and the year beside them.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -50,8 +51,9 @@ Last updated: 2026-12-23 (0.29.3). The order is Claude's proposal; the owner can
 ## 1. More automation
 - **Returns stay by hand for now** (owner, 2026-12-22).
 - **Later, when the owner wants it: returns by themselves.** Measured on 0.2.0 with root memory included, from the 5th return on: it saved taps and hardly any hours.
-- **Automation keeps buying pulse upgrades** after pulses reach 0.1 s. Capping The slow beat at 5 levels brought the Ember Crown from 6.97 to 6.73 h, always open.
-- **Play feedback** on 0.29.3.
+- **Named root setups** to switch between.
+- **Upgrades for stored time:** a larger store or higher speeds.
+- **Play feedback** on 0.29.4: battery and heat above all.
 - **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
 
 ## 2. Act I, the rest of CIFI's core
@@ -69,10 +71,9 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Done in 0.23.0:** the five sections, their story, the unlocks spread over them, the K-7 limit, "Like last return" for K-7s.
 - **Done in 0.24.0:** wintering, the second kind of return, from the Long Dark on.
 - **Done in 0.27.0:** the Eddy in place of wintering, with a page of its own and a full reset.
-- **Older story moments** that don't fit a second time after the Eddy.
 - **Done in 0.25.0:** the watch and the hive ship, the arrival in orbit (1e173 sap in one life since 0.26.0), pictures for the Long Current, the Long Dark, Turnover and the Contested Boughs.
 - **Done in 0.28.0:** redistributing the K-7s in the Gardens, and the Ship log from oldest to newest.
-- **Next: husks for all of Selene** (owner's ask, 2026-12-23, options first): a category for each tab and resource, with several levels each. Since 0.29.0 husks strengthen the Thorns alone until Tessaly, and the core holds what they gave Selene; upgrades for all of her would come after Tessaly.
+- **Waits for Act III: husks for all of Selene** (owner's pick, 2026-12-24; measurements in the shared folder, `husks-selene/`): a category for each tab and resource, with several levels each. Since 0.29.0 husks strengthen the Thorns alone until Tessaly, and the core holds what they gave Selene; upgrades for all of her would come after Tessaly.
 - **The star charts and the long brake**, something to do at Turnover and Tessaly, with their own options.
 - **Done in 0.29.0:** the Eddy with points, its page and pictures, Fire-keeping from the kindling on.
 - **Done in 0.29.1:** when the Eddy's hint shows, from step 9 on and then 3 past her furthest.
@@ -84,12 +85,15 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
-- **The year in more places:** it shows in the Ship log only. The top bar or the story pop-ups could carry it.
 - **Sound.**
-- **A pass on a real phone:** battery and speed of the moving pictures, size, back button, updating the app.
+- **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
+
+## Order of the open steps (Claude's proposal, 2026-12-24)
+Act III is tabled for now (owner, 2026-12-24). Before it, one push each: automation (setups, stored time, returns by themselves), the first hour (the wait before the Bark, milestones, ideas from other games), depth (memory tree, Roots), Act II (star charts, long brake, picture of Tessaly), finish (sound, painted heartwood).
 
 ## Open, options later
 Everything above except the finished steps. Nothing here has been analysed in full yet.
-- **Named root setups** to switch between.
-- **Upgrades for stored time:** a larger store or higher speeds.
-- **The small trunk with many rings:** with 64 rings its lines run together into a shimmering pattern (seen in the owner's screenshot of 0.16.0).
+
+## Looked at and dropped (2026-12-24)
+- **Automation that leaves out pulse upgrades** once pulses are at 0.1 s: the kindling comes at the same time, orbit at 19.98 h in place of 19.45, always open. Visits: no difference.
+- **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.

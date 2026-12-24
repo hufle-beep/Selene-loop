@@ -54,6 +54,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.29.1:** nothing is lost, only the Eddy's hint comes earlier again.
 
+**Going back past 0.29.4:** nothing is lost, only the pictures move and draw power as before.
+
 **Going back past 0.29.3:** nothing is lost, only the order of spending echoes and extra root points is the old one again.
 
 **Going back past 0.29.2:** nothing is lost, only Tessaly no longer waits for three times through the Eddy.
@@ -91,6 +93,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.29.3 (`06c8a1e`) | Roots follow the last life alone, echoes buy one of each | full `check.sh` |
 | 0.29.2 (`e18fd91`) | Tessaly waits for three times through the Eddy | full `check.sh` |
 | 0.29.1 (`7d24ef1`) | the Eddy's hint waits for a higher fire | full `check.sh` |
 | 0.29.0 (`cabe804`) | the Eddy as a return with points, a Selene who grows | full `check.sh` |

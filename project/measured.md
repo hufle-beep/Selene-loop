@@ -62,3 +62,9 @@ Older measurements that explain a number in the rules. Read them before changing
 
 ## The fifth fire upgrade
 - The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).
+
+## How fast bonuses fill
+- **The bonuses fill over hours** (0.26.0, owner's pick): `mid` on an upgrade is its old last level and what that gives; the levels after it climb on to `end`, so nothing bought lost worth. Measure a new price with a player who returns whenever the button lights, too. Scripts: `return-pacing/options-2.md`.
+
+## The Eddy since 0.29.0
+- Hours to the Long Dark, run by run: 10.93, 2.10, 0.40, 0.27, 0.09. Never using the Eddy: none within 60 h.
