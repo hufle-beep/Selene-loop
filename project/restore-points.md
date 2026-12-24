@@ -60,6 +60,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.32.0:** older builds load the save with everything in it, but forget which repairs it has had and that a life had sap enough for Tessaly; the hint may then go away after 20 lives.
 
+**Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
+
 **Going back past 0.29.4:** nothing is lost, only the pictures move and draw power as before.
 
 **Going back past 0.29.3:** nothing is lost, only the order of spending echoes and extra root points is the old one again.
@@ -96,7 +98,9 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-23-before-moving-k7s` | 0.27.0 (`ddd884f`), before K-7s can be moved and the new entry in the save |
 | `fallback/2026-12-23-before-eddy-points` | 0.28.0 (`800364c`), before the Eddy's points and their three new entries in the save |
 | `fallback/2026-12-24-before-returns-by-themselves` | 0.29.4 (`e59bedd`), before returns by themselves and their new entry in the save |
-| `fallback/2026-12-24-before-surviving-errors` | 0.31.0 (`822007a`), before the game survives its own errors and two new entries in the save |
+| `fallback/2026-12-24-before-surviving-errors` | 0.32.0 (`027a8a0`) | the game survives its own errors | full `check.sh` |
+| 0.31.0 (`822007a`), before the game survives its own errors and two new entries in the save |
+| `fallback/2026-12-24-before-feats` | 0.32.0 (`027a8a0`), before even steps, feats and their new entry in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |

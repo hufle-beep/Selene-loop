@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog-2.md`. Newest first.
 
+## 0.9.0 (2026-12-22): the Ember Crown
+Owner's asks: "go ember crown"; each new section adds one upgrade to every menu before it. Pick A, "the fire grows with every pulse".
+- **The Ember Crown** opens at its door (1e75 sap, unchanged) and has its own page, Ember. The Hearth Tree's fire grows on every pulse, with nothing to press. It has ten steps: the first needs 380,000 heat, each next one 1.8 times as much.
+- **Each step makes every pulse count once more**, up to 11 times: growths, sap, pulse rings, wounds, studies, K-7s and the fire itself.
+- **Five upgrades that feed it:** Ember root (x1.05, 20 levels), Kiln in the Bark (x1.1, from 100 M deadwood, 12), Hearthfire under WARDEN (x1.2, from 200,000 points, 10), every tended K-7 wherever it works (x1.05), Warm hands in the Grafts (x1.2, from 10 B echoes, 12).
+- After the tenth step the tree is lit and the game waits there; the kindling is a later step. Three new story moments, and the Crown's own text is rewritten.
+- Bots, Spend echoes button, hours from the Crown's door to the tenth step: always open 2.71 (first step 0.35), 10-minute looks 3.6, 3-minute looks 4.2 (averages of 7 start times). All K-7s placed by hand from the door on: breaches 2.42, sap lines 2.92, root beds 2.93.
+- **Nothing before the Crown changed:** all ten older save fixtures reach its door in the same time as in 0.8.0, to the hundredth of an hour, with the same pulse length on loading.
+- Games that stood at the door in 0.8.0 are told that it is open. They light the tree in 2.72 h, or in 1.91 and 1.35 h after waiting there for 3 and 8 h.
+- Working out a week away takes about 14 s in the test, was 19 s on the same machine: a pulse works out what all growths share only once.
+- Save format stays 2: new entries `fire`, `burn`, `life.graft` points in `coal`, `bark.kiln`, `study.hearth`, `mem.warm`, 67 more characters on every save. Saves without them load with the fire cold. Fallback branch: `fallback/2026-12-22-before-ember-crown`.
+
 ## 0.8.0 (2026-12-22): returns come last, and every section adds to the ones before
 Owner's asks: "switch grafts and roots. follow the Cifi logic more closely"; "push the returns even further back, after the Warden ... available after the crew is awakened ... the number of K-7's able to be used per return"; "with the number of unlocked modules escalating and growing retroactively after each new unlocked section". Pick A.
 - **Roots** are now the points for rings (before: grafts), with the ring progress on the same page. They open with the Galleries, which now open at 300 sap (before: the first return, or 1M). Levels of sap, growths, deadwood and study points multiply (x1.1, 1.03, 1.1, 1.12) instead of adding.

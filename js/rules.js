@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.32.0';
+const VERSION = 2, BUILD = '0.33.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
@@ -19,8 +19,8 @@ const GROWTHS = [
   {id:'rootlet', name:'Rootlets', makes:'sap',      base:10,   g:1.6, rate:2,     txt:'Fine roots that draw sap up from the old wood.'},
   {id:'runner',  name:'Runners',  makes:'Rootlets', base:100,  g:2.0, rate:0.04,  txt:'Long roots that creep along the deck and put out Rootlets.'},
   {id:'taproot', name:'Taproots', makes:'Runners',  base:500,  g:2.5, rate:0.02,  txt:'Thick roots that send Runners into the next gallery.'},
-  {id:'bough',   name:'Boughs',   makes:'Taproots', base:5e7,  g:3.0, rate:0.012, txt:'Living beams. Each one drops Taproots of its own.', mem:'tier1', roots:11, quick:1.2},
-  {id:'burl',    name:'Burls',    makes:'Boughs',   base:1e13, g:3.5, rate:0.008, txt:'Knots of stored growth that burst into Boughs.', mem:'tier2', roots:26, quick:1.2},
+  {id:'bough',   name:'Boughs',   makes:'Taproots', base:3e6,  g:3.0, rate:0.012, txt:'Living beams. Each one drops Taproots of its own.', mem:'tier1', roots:11, quick:1.2},
+  {id:'burl',    name:'Burls',    makes:'Boughs',   base:1e10, g:3.5, rate:0.008, txt:'Knots of stored growth that burst into Boughs.', mem:'tier2', roots:21, quick:1.2},
   {id:'crown',   name:'Crowns',   makes:'Burls',    base:1e19, g:4.0, rate:0.006, txt:'Whole crowns of leaf, heavy with Burls.', mem:'tier3', roots:40, quick:1.2},
   // eddy: only for whom the Eddy has touched (owner, 2026-12-23)
   {id:'whorl', name:'Whorls', makes:'Crowns', base:1e25, g:4.5, rate:0.005, txt:'Rings of bough that turn like the Eddy and set Crowns.', mem:'tier4', roots:55, eddy:true},
@@ -215,6 +215,42 @@ function fmt(n){
   return m.toFixed(2) + 'e' + e;
 }
 
+// Feats: goals met once, each making all sap stronger for good; neither a return nor the Eddy takes one back (owner's pick, 2026-12-24). S.feats holds the ids of those met.
+// have reaches at: met. see: shown before that once what it speaks of is open; without it always. All of them together make FEAT_END, a clean number, so each gives \u00d71.1.
+// A new feat goes to the end, and is worth its own step: FEAT_END rises with it, or everyone who has all of them would lose sap.
+const FEAT_END = 10;
+const metGrowth = (S, i) => i < 3 ? i === 0 || S.life.b[i - 1] > 0 || S.sec > 0 : isOpen(S, i);   // the growths the player has met
+const FEATS = [
+  {id:'runner', name:'A Runner sets out', goal:'Grow a Runner', have:S => S.life.b[1], at:1, see:S => metGrowth(S, 1), txt:'Once Selene has seen one Runner go, she remembers the way.'},
+  {id:'root10', name:'Ten small roots', goal:'Grow 10 Rootlets in one life', have:S => S.life.b[0], at:10, see:S => metGrowth(S, 0), txt:'The old deck knows the hold of ten Rootlets now.'},
+  {id:'ring5', name:'Five pale lines', goal:'Close 5 rings in one life', have:S => rings(S), at:5, txt:'Five rings closed by one seedling: Selene keeps count of you.'},
+  {id:'ring10', name:'Ten rings round', goal:'Close 10 rings in one life', have:S => rings(S), at:10, txt:'You have closed ten rings, and the wood grows easier under your hands.'},
+  {id:'root25', name:'Root in every seam', goal:'Grow 25 Rootlets in one life', have:S => S.life.b[0], at:25, see:S => metGrowth(S, 0), txt:'Rootlets have held in every seam of this deck, and it remembers them.'},
+  {id:'sap6', name:'The first million', goal:'Make 1\u00a0M sap in one life', have:S => S.life.made, at:1e6, txt:'Selene has made a million sap with you, and the old wood feels less dry.'},
+  {id:'bough', name:'A Bough holds', goal:'Grow a Bough', have:S => S.life.b[3], at:1, see:S => metGrowth(S, 3), txt:'You know the weight of a Bough now, and Selene knows she can carry one.'},
+  {id:'ring20', name:'Twenty rings deep', goal:'Close 20 rings in one life', have:S => rings(S), at:20, txt:'Selene has read twenty rings of yours, and she knows your hand by now.'},
+  {id:'sap9', name:'A billion strong', goal:'Make 1\u00a0B sap in one life', have:S => S.life.made, at:1e9, txt:'A billion sap has run through Selene, and her far decks have felt it.'},
+  {id:'run25', name:'Runners everywhere', goal:'Grow 25 Runners in one life', have:S => S.life.b[1], at:25, see:S => metGrowth(S, 1), txt:'Runners have crossed every bulkhead here, and the wood knows their paths.'},
+  {id:'ring25', name:'Twenty-five rings', goal:'Close 25 rings in one life', have:S => rings(S), at:25, txt:'Selene has felt twenty-five rings close, each one a little surer.'},
+  {id:'root50', name:'Fifty drinking', goal:'Grow 50 Rootlets in one life', have:S => S.life.b[0], at:50, see:S => metGrowth(S, 0), txt:'Fifty Rootlets have drunk at once, and Selene remembers the taste.'},
+  {id:'sap12', name:'Sap by the trillion', goal:'Make 1\u00a0T sap in one life', have:S => S.life.made, at:1e12, txt:'A trillion sap has passed the Heartwood, and its beat sounds fuller.'},
+  {id:'burl', name:'An old knot opens', goal:'Grow a Burl', have:S => S.life.b[4], at:1, see:S => metGrowth(S, 4), txt:'A Burl holds growth Selene never used, and now you know how to free it.'},
+  {id:'wound10', name:'Ten mended', goal:'Mend 10 wounds', have:S => S.wounds, at:10, see:S => S.sec >= 2, txt:'You have mended ten wounds, and your hands know resin now.'},
+  {id:'wound40', name:'Half the hull', goal:'Mend 40 wounds', have:S => S.wounds, at:40, see:S => S.sec >= 2, txt:'Half of Selene\u2019s wounds have closed under your hands.'},
+  {id:'wound80', name:'Whole again', goal:'Mend 80 wounds', have:S => S.wounds, at:80, see:S => S.sec >= 2, txt:'You have closed all eighty wounds, and Selene knows she can be whole.'},
+  {id:'ring40', name:'Forty rings wide', goal:'Close 40 rings in one life', have:S => rings(S), at:40, txt:'Selene has counted forty rings of yours, and she counts them gladly.'},
+  {id:'crown', name:'A crown of leaf', goal:'Grow a Crown', have:S => S.life.b[5], at:1, see:S => metGrowth(S, 5), txt:'You have grown a whole crown of leaf, and Selene remembers being green.'},
+  {id:'root100', name:'A hundred Rootlets', goal:'Grow 100 Rootlets in one life', have:S => S.life.b[0], at:100, see:S => metGrowth(S, 0), txt:'Selene has felt a hundred Rootlets drink at once, and she wants it again.'},
+  {id:'flow', name:'A finding on sap', goal:'Finish the first level of Sap flow', have:S => S.study.flow, at:1, see:S => S.sec >= 3, txt:'WARDEN has learned how the sap flows, and it is glad you asked.'},
+  {id:'crew10', name:'Ten stand up', goal:'Tend 10 K-7s', have:S => crewAll(S), at:10, see:S => S.sec >= 4, txt:'Ten seedlings have stood up from the beds, and each one asked for work.'},
+  {id:'return', name:'Into the wood', goal:'Return to Selene', have:S => S.returns, at:1, see:S => retOpen(S), txt:'A seedling has lain down against Selene, and she keeps what it knew.'},
+  {id:'fire', name:'Glow in the trunk', goal:'Reach the first step of the fire', have:S => S.fire, at:1, see:S => S.sec >= 5, txt:'The Hearth Tree has taken its first fire, and Selene feels the warmth.'},
+];
+const FI = {}; FEATS.forEach(x => FI[x.id] = x);
+const FEAT_V = FEATS.map((_, i) => Math.pow(FEAT_END, i / FEATS.length)).concat(FEAT_END), featV = S => FEAT_V[S.feats.length];
+const featNext = S => FEATS.filter(x => !S.feats.includes(x.id) && (!x.see || x.see(S)));
+function meetFeats(S){ if (S.feats.length < FEATS.length) for (const x of FEATS) if (x.have(S) >= x.at && !S.feats.includes(x.id)) S.feats.push(x.id); }   // once a pulse, so time away finds the same ones as time played
+
 /* ----- state ----- */
 // The fight: g grounds won, st fights won on this ground, k boarders beaten in this fight, hp of the Thorns and eh of the boarder (0: whole, and the next one), rest seconds left to rest,
 // husk to spend, all husks ever, xp towards the next own level lv, s the last second of S.ms that was fought (-1: not begun)
@@ -224,7 +260,7 @@ const startSap = l => lvl('store', l);
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, high:0, held:false, fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -259,7 +295,7 @@ function allV(S){
   }
   return w.v;
 }
-const sapMult = S => Math.min(1e300, allV(S) * coreV(S, 'sap') * memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S));   // steps and the core together could pass what a number holds
+const sapMult = S => Math.min(1e300, featV(S) * allV(S) * coreV(S, 'sap') * memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S));   // steps and the core together could pass what a number holds
 const crewHeard = S => S.crew.hush - S.late;                       // late: K-7s moved to the listening roots in this life, which bring echoes only once it has ended
 const crewV = (S, id) => Math.pow(PB[id].per, id === 'hush' ? crewHeard(S) : S.crew[id]);
 const tendSpeed = S => allV(S) * coreV(S, 'tend') * graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
@@ -458,7 +494,7 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'autoHusk', 'held', 'life'];
 function doWinter(S){
@@ -570,6 +606,7 @@ function pulse(S, hold){
   const L = S.life, K = pulseN(S); let kin = false;
   watch(S, hold);
   if (!hold) autoGrow(S);
+  meetFeats(S);   // after the growths that buy themselves, so buying by hand meets none sooner
   if (!hold && S.autoGraft && autoOpen(S)) shareRoots(S);
   const ring = ringMult(S), mult = growMult(S);   // the same for every growth, so worked out once
   for (let i = GROWTHS.length - 1; i > 0; i--) if (L.n[i]) L.n[i - 1] = Math.min(1e300, L.n[i - 1] + K * (L.n[i] * GROWTHS[i].rate * ring * mult));   // as in makes
@@ -683,6 +720,8 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   if (old && !S.returns && !S.told.auto) S.autoGraft = false;   // 0.3.0 and 0.3.1 saved it on before anyone could see a switch
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
   S.held = o.held === true || S.hist.some(h => h.sap >= SECTIONS[TESSALY].at);   // before 0.32.0 only the list knew
+  // Before 0.33.0 there were none. Whoever has reached the Heartwood has met all of the first twenty on the way, whoever has been through the Eddy every one; the rest shows on the next pulse
+  S.feats = (Array.isArray(o.feats) ? o.feats.filter((x, i, a) => typeof x === 'string' && Object.hasOwn(FI, x) && a.indexOf(x) === i) : S.winters > 0 ? FEATS.slice(0, 24) : S.sec >= 3 ? FEATS.slice(0, 20) : []).map(x => x.id || x);
   const L = S.life = newLife(S), l = o.life;
   L.sap = num(l.sap); L.made = num(l.made); L.ms = num(l.ms); L.pts = num(l.pts); L.pulses = int(l.pulses, 0, 1e12); L.sr = int(l.sr, 0, 500); L.pr = int(l.pr, 0, 100);
   L.pulses = Math.max(L.pulses, PULSE_SUM[L.pr]);   // rings closed under the amounts before 0.3.1 stay; pulses beyond them count towards the next ones

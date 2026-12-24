@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.32.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.33.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -47,6 +47,16 @@
 - **The Eddy** (S13): every entry of the save stands in `SHIELDED` or `CLEARED`, or a test fails.
 - `S.held`: a life since the Eddy had sap enough for Tessaly (`heldBack`); the list of 20 lives forgot it.
 
+## Feats and the first hour (0.33.0)
+- Owner's pick "A. Even steps + feats" (2026-12-24), texts version 1. Measurements and scripts: `first-hour/` in the shared folder. Tests: the end of `rules.test.js` and `saves.test.js`, `feats` in `browser.js`.
+- **Even steps:** Boughs cost 3e6, Burls 1e10 and open at 21 root points.
+- **Feats:** `FEATS` in `rules.js`, 24 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV` hangs on how many there are: `FEAT_END` 10 for all. **More feats:** at the end of the list, and raise `FEAT_END` by the same ratio, or whoever has all 24 loses sap.
+- `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and all 24 once through the Eddy (`fromSave`).
+- The Growths page shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones.
+
+## The voyage's year and the Ember Crown
+How both work: `measured.md`. **A new section must add its steps to the year** (`LEG`), and a new story moment needs its `at`. The names in the scripts share one space: a rules function must not have the name of one in `app.js`.
+
 ## The texts (0.14.0)
 - The owner approved a full rewrite (2026-12-23). Read-through copy: the Claude Doc "Selene Loop 0.14.0: new texts to read".
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
@@ -54,12 +64,6 @@
 - The model Fable writes new story texts (owner, 2026-12-23).
 - WARDEN's log is an entry of year 120, the shower. The present year: next section.
 - Button words: Grow (growths), Place (Roots), Make (Bark), Graft (memory). `rules.test.js` holds the wording checks.
-
-## The voyage's year (0.15.0)
-- `year(S)` = 240 + 5 x `yearSteps(S)`, never past `VOYAGE` (480). Steps: `S.sec`, the hull (`hullOk`, from the Bark on), returns (`retOpen`), `S.fire`, the kindling. Act I has 18, so the lit tree is year 325 and the kindling 330. It hangs on progress alone, like the pulse: nothing reads it (owner's picks, 2026-12-23).
-- **A new section must add its steps.** Act II's five sections add `LEG` = 6 steps each, so they stand at 360, 390, 420, 450 and Tessaly at 480: the voyage's years are used up. If steps are added before the lit tree, earlier years shift for everyone; say so in the options.
-- The log runs from oldest to newest, with a Newest button (0.28.0). `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. After the Eddy: see there. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
-- Shown on the Log page only (`#yr`, and `small` in each entry's heading).
 
 ## Clean final numbers (0.17.0)
 - **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end` and a line in `ENDS` (`rules.test.js`). How `lvl`, `end`, `per` and `fx` work: `measured.md`. Folders named in these notes, such as `clean-numbers/`, are in the project's shared folder.
@@ -125,7 +129,7 @@ Hours to each step, always open and with looks of 10 and 3 minutes: `measured.md
 
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
-- `growthsOpen` (at each placing, and on loading): once 11, 26 or 40 points are placed in one life, Boughs, Burls or Crowns open for good, and at 55 Whorls (`mem.tier1` to `tier4`, as in older saves). Taking points back closes nothing.
+- `growthsOpen` (at each placing, and on loading): once 11, 21 or 40 points are placed in one life, Boughs, Burls or Crowns open for good, and at 55 Whorls (`mem.tier1` to `tier4`, as in older saves). Taking points back closes nothing.
 - `graftAuto` is what the switch may place: every open root, without the Ember root while the lit tree waits for the codes (`fireRests`).
 - The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. 
 - **Like last life** (0.21.0, owner's pick "Same order as last life"): `S.follow` chooses it, `S.plan` is the order of the life before, kept at every return (`doReturn`), also while sharing evenly. `planNext` gives the first point of the plan this life does not have yet and skips full roots and the Ember root on the lit tree. Points the plan has no place for wait for the player (0.29.3, owner), and what the player places is in the next plan. A shorter life leaves a shorter plan, but while returns come by themselves the order never shrinks (`keepPlan`; 0.30.0, owner's pick B; extra points still wait). A life that ends without roots leaves the plan as it was. Choosing it (`followRoots`) lays the roots out anew (`layRoots`); switching Roots on while they follow does too, but keeps what was placed by hand past the plan. `planDone` spares asking the plan at every pulse while points wait; when the tree is lit in the middle of a life, `freeCoal` frees the Ember root's points and leaves the others. The choice shows after the first return.
@@ -146,13 +150,6 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **Move all** (0.28.0, owner's pick "Any time, echoes wait"): `moveCrew` lays every K-7 out anew by the choice that stands (`crewPlan`: post, evenly or like the last return, within `AHEAD`), as often as the player likes. Whoever is new at the listening roots after a move is counted in `S.late` and brings no echoes until a return has set it to 0 (`crewHeard`); without that, moving everyone there and back around each return reached the kindling in 8.86 h in place of 9.28. With it, that gains nothing. Scripts: the shared folder, `k7-redistribute/`.
 - A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place).
 
-## The Ember Crown
-- `S.fire` holds the steps (0 to `FIRE_MAX`), `S.burn` the heat towards the next, `fireReq` its price, `fireGain` the heat each time a pulse counts: the product of `coal`, `kiln`, `hearth`, `warm` and `fireK7` (every tended K-7, waiting ones too). A return keeps the fire.
-- `pulseN` = 1 + `S.fire` is how many times a pulse counts. `pulse` does it as one step of arithmetic, times K. It does not run K pulses one after another, so by-itself buying still happens once a pulse. Numbers shown "a pulse" carry the K; `makes` alone does not.
-- Bars (wounds, K-7s, studies) carry over at most K - 1 (`over`), so with K = 1 they start from 0 exactly as before the Crown. On the lit tree (K = 11) a pulse can finish two cuts, because the shortest takes 10.
-- At ten steps `fireLit` holds, `S.burn` stays 0 and the four upgrades say that the fire waits for WARDEN's codes (`fireRests`), until the kindling.
-- All top-level names of the three scripts share one space with each other; a rules function must not have the name of one inside `app.js` (`beats` did while this was built).
-
 ## The kindling (0.22.0)
 - Owner's pick "C: B plus five new upgrades". **Act I ends here.** `S.codes` holds the points in WARDEN's kindling codes, up to `CODES_P` (8e10 since 0.26.0; an older save keeps its share). `studyFlow` sends points there once no open study can take any (`codesOpen`), chosen study or none, from the Crown on. `pulse` sets `S.kindled` when the tree is lit and the codes are full; nothing has to be pressed.
 - After it `S.fire` stays 10 and `S.blaze` counts the steps: `fireReq` goes on from the ten (x1.8 each), each gives all sap x`BLAZE` (10). `BLAZE_MAX` 200 only keeps numbers finite.
@@ -162,7 +159,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 ## Act II (0.23.0)
 - Owner's pick "A: five sections with wintering" (2026-12-23); what is still to come is in `roadmap.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
 - `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
-- Hours, always open, through the Eddy whenever the hint shows: kindling 10.23, orbit 9.22 h later, 4 times through, Tessaly at 18.6, longest wait 39 min. Looks of 10 and of 3 minutes: 23.5 and 26.2 h, three times through (21.2 and 20.3 h and mostly once before 0.29.2; averages of 7 start times).
+- Hours, always open, through the Eddy whenever the hint shows: kindling 9.16, orbit 9.1 h later, 3 times through, Tessaly at 16.8, longest wait 30 min. Looks of 10 and of 3 minutes: 23.0 and 26.6 h, three times through (averages of 7 start times).
 - **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are.  A save further ahead keeps it.
 - **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Because of the limit any split ends near even.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.32.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.33.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -46,6 +46,7 @@ Last updated: 2026-12-24 (0.32.0). The order is Claude's proposal; the owner can
 - 0.30.0 returns by themselves from the Long Current on, and stored time at 20 and 50 times the speed.
 - 0.31.0 saves that can't be lost: copies to go back to, and nothing broken or newer written over.
 - 0.32.0 the game survives its own errors: a mistake in the rules, in a drawing or at the start no longer locks anyone out.
+- 0.33.0 a fuller first hour: Boughs and Burls sooner, and 24 feats that make all sap stronger for good.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -61,9 +62,10 @@ Last updated: 2026-12-24 (0.32.0). The order is Claude's proposal; the owner can
 
 ## 3. Depth
 - **The Roots page** refills in every life.
-- **The wait before the Bark:** up to 39 minutes without anything new, always open.
 - **A larger memory tree:** 6 memories for sale now, CIFI has about 217 loop mods. Changes the balance.
-- **Milestones or feats** that give small lasting bonuses.
+- **More feats** for the later sections: the 24 of 0.33.0 end with the first step of the fire.
+- **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
+- **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
 
 ## 4. Act II
@@ -90,7 +92,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.
 
 ## Order of the open steps (Claude's proposal, 2026-12-24)
-Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (the wait before the Bark, milestones, ideas from other games), depth (memory tree, Roots), Act II (star charts, long brake, picture of Tessaly), finish (sound, painted heartwood, Selene's loose tips).
+Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (star charts, long brake, picture of Tessaly), finish (sound, painted heartwood, Selene's loose tips).
 
 ## Open, options later
 Everything above except the finished steps. Nothing here has been analysed in full yet.

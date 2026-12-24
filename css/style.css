@@ -161,3 +161,5 @@ header .wrap{grid-template-columns:auto 1fr auto}.tools{display:grid;gap:0;align
 nav button span{white-space:nowrap}nav.many button{font-size:min(.92rem,3.55vw)}nav.nine button{font-size:min(.92rem,3.2vw)}
 /* small phones: the text of a panel runs below its name and button, so the whole panel fits between the header with Selene and the menu */
 @media(max-width:360px){.pick>div{display:contents}.pick>div>*{grid-column:1/-1}.pick>div>h3{grid-area:1/1}.pick>.buy{grid-area:1/2}}
+/* Feats, under the growths */
+.head #fe-v{color:var(--cyan);font-size:1rem}#fe-next .prog b{font-weight:500}.feat{display:grid;gap:2px;padding:0 0 12px}.feat small{color:var(--dim)}
