@@ -11,6 +11,7 @@ Owner's ask: "Once Thessaly is reached, Selene can go back deliberately to reset
 - **Texts:** two new moments, "The way astern" in orbit, also for games that arrived long ago, and "The same pod" on the first waking after it; changed passages in "Tessaly" and "It asks if I know"; the Eddy's page, its question, the help and the README.
 - **A game that reached Tessaly before 0.29.2** with fewer than three times through gets back there without the missing times.
 - **Save:** no new entry, still version 2. The switch for husks now stays at the Eddy. No pinned bot time moved.
+- **Tests:** the browser groups run three to five at a time in place of 17. All at once, a slow machine failed one or more checks in every run, mostly different ones.
 
 ## 0.33.0 (2026-12-24): even steps and feats
 Picks: "A. Even steps + feats", then "Version 1, plain and warm" for the names and texts, which Fable wrote.
