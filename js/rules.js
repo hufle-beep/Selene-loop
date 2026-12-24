@@ -1,10 +1,10 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 5, BUILD = '0.39.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. All others are still written as 2, so that older builds read them
+const VERSION = 5, BUILD = '0.40.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
-const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
-const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
+const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
+const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
 const RET_AT = 10;                      // returns, the last part of Act I's core, open with this many tended K-7s
 const NEED_BASE = 60;                   // rings needed to return: 60, then more and more after each return: +1, +1, +2, +2, +3, +3 ... (owner, 2026-12-23)
@@ -359,12 +359,17 @@ const graftPts = S => S.sec < 1 || S.lock === 'roots' ? 0 : rootMay(S) - graftAl
 // What makes everything stronger: sap, growths made by growths, echoes, deadwood, study points, the speed at which K-7s grow, and the fire
 const k7All = S => k7Twice(S) ? 1 + (K7_ALL - 1) * crewAll(S) * (crewAll(S) + 1) / (TEND_MAX * (TEND_MAX + 1)) : 1;
 // Every pulse asks for it several times, so the last answer is kept with what it hangs on; without that a week away took a third longer.
-const allWas = {deep:0, core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
+// Every round of the challenges won makes everything 5% stronger, here and in later challenges (owner's pick "A. Everything +5% per round", 2026-12-24). A page's reward won whole as a
+// thing left alone brings none of it, and doing a round again adds nothing.
+const ROUND_V = 1.05;
+const roundsWon = S => { let n = 0; for (const k in S.tries) n++; return n; };
+const roundV = n => Math.pow(ROUND_V, n);
+const allWas = {won:0, deep:0, core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
 function allV(S){
-  const w = allWas, core = S.core.all, keep = S.mem.keep, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S);
-  if (w.deep !== deep || w.core !== core || w.keep !== keep || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
-    w.deep = deep; w.core = core; w.keep = keep; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
-    w.v = coreAt('all', core) * lvl('keep', keep) * graftAt('draught', draught, deep) * lvl('ash', ash) * lvl('steady', steady) * k7;
+  const w = allWas, core = S.core.all, keep = S.mem.keep, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S), won = roundsWon(S);
+  if (w.won !== won || w.deep !== deep || w.core !== core || w.keep !== keep || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
+    w.won = won; w.deep = deep; w.core = core; w.keep = keep; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
+    w.v = coreAt('all', core) * lvl('keep', keep) * graftAt('draught', draught, deep) * lvl('ash', ash) * lvl('steady', steady) * k7 * roundV(won);
   }
   return w.v;
 }
@@ -764,10 +769,10 @@ function beginTrial(S, id){
   takeUp(S, g, true); return true;
 }
 function changeGame(S){ if (!S.beside.length) return false; takeUp(S, fromSave(S.beside[0], true), true); return true; }
-function goHome(S){ const bank = S.bank; takeUp(S, fromSave(S.beside[0], true), false); storeTime(S, bank); }   // the challenge ends here. Time she had stored in it goes home too
+function goHome(S){ const bank = S.bank; takeUp(S, fromSave(S.beside[0], true), false); joinBank(S, bank); }   // the challenge ends here. Time she had stored in it goes home too
 function giveUp(S){   // from either game
   if (!S.beside.length) return false;
-  if (S.trial !== '') goHome(S); else { storeTime(S, S.beside[0].bank); S.beside = []; }
+  if (S.trial !== '') goHome(S); else { joinBank(S, S.beside[0].bank); S.beside = []; }
   return true;
 }
 // Orbit: all core memories set in it, with those one more time through the Eddy would set, go to the normal game, as far as they are more than in the best try so far
@@ -777,9 +782,11 @@ function trialDone(S){
   S.pts += pay; S.tries[id] = {n:w.n + 1, set:Math.max(w.set, set), ms:Math.min(w.ms, ms), eddy:w.eddy + eddy, pay, last:ms, news:true};
 }
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
-function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), BANK_MAX - S.bank); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
+function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), Math.max(0, BANK_MAX - S.bank)); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
 // 20 comes with the Ember Crown, 50 with the first time through the Eddy, which leaves both open (owner's pick, 2026-12-24)
 const paceOpen = (S, p) => p <= 10 || S.winters > 0 || (p <= 20 && S.sec >= 5);
+// Time stored in a challenge goes home with the core. The larger of the two stores is never cut, so what an older game had past the limit stays
+function joinBank(S, ms){ const x = Math.min(S.bank, ms); S.bank = Math.max(S.bank, ms); storeTime(S, x); }
 function setPace(S, p){ if (!PACES.includes(p) || !paceOpen(S, p) || (p > 1 && !(S.bank > 0))) return false; S.pace = p; return true; }
 // Play ms milliseconds of the open game. Only the extra speed takes from the stored time; when that is gone the speed is 1 again.
 // While stored time runs, the buying switch decides whether anything buys itself.
@@ -843,7 +850,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   S.early = S.kindled && (o.early === true || !Object.hasOwn(o, 'early'));
   if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= (SECTIONS[S.sec + 1].was || SECTIONS[S.sec + 1].at)) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
   S.high = int(o.high, 0, (VOYAGE - YEAR_0) / YEAR_STEP);
-  S.bank = int(o.bank, 0, BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 4 * AWAY_MAX);   // before 0.20.0 there was none: nothing stored, buying on
+  S.bank = int(o.bank, 0, BANK_WAS); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
   S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && autoHuskOpen(S);
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name

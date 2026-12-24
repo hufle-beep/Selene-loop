@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.39.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.40.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -53,6 +53,7 @@ Last updated: 2026-12-24 (0.39.0). The order is Claude's proposal; the owner can
 - 0.37.0 room above 1e300: from orbit on sap counts in a larger unit, up to 1.5e500.
 - 0.38.0 challenges, step 1: five stray turnings, each a fresh game beside the normal one with one page at half.
 - 0.39.0 challenges, step 2: ten harder turnings, a quarter of a page and then nothing, or a tenth of WARDEN and Grafts.
+- 0.40.0 every round won makes everything 5% stronger; time away counts up to 48 hours, stored or used at once.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -93,6 +94,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Challenges, "A. The whole ladder"** (owner's pick, 2026-12-24; plan: https://claude.ai/artifact/2g58hMTF3RJqLY6bqpUTKE). The owner's rule: "the Eddy should be reset, not sealed, to be unlocked and used as normal. autobuyers and everything to be earned like in a fresh new game, with only the other challenge bonuses active", and "the bonuses should be added to the "normal" game again". Four steps, each with its own go:
   1. **Done in 0.38.0:** the frame, and round one of the five pages at half, for a third of each reward.
   2. **Done in 0.39.0:** rounds two and three of each page, with WARDEN and Grafts at a tenth in place of nothing.
+     - **Done in 0.40.0:** every round won makes everything 5% stronger. An automation reward for all three rounds of a page: open, options later.
   3. **Next, waits for the go:** pairs of pages, and all five at once.
   4. The outgrown Eddy: its number of times and its gifts grow. The owner: "there should be more rewards to eventually make the the Eddy return obsolete, giving replay value to the game."
 - **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
@@ -104,6 +106,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
+- **Two full stores when a stray turning ends** (found for 0.40.0, there since 0.38.0): time stored in it and at home joins up to the limit, and what does not fit is lost without a word, 32 of 80 hours with 40 in each. Open, options later.
 - **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.
 - **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.
@@ -116,7 +119,7 @@ Everything above except the finished steps. Nothing here has been analysed in fu
 
 ## Looked at and dropped (2026-12-24)
 - **Named root setups:** none of four beat sharing evenly. Always open, orbit came 0.9 to 10 h later; with visits the best only came out even.
-- **A larger store for time away:** with looks of 10 minutes or more at most 35 of the 72 hours were ever used.
+- **A larger store for time away:** with looks of 10 minutes or more at most 35 of the 72 hours were ever used. Since 0.40.0 it holds 48 (owner).
 - **Returns by themselves from the first return on:** they throw lives away before memory can spend itself; the kindling came at 29.7 h in place of 10.2.
 - **Automation that leaves out pulse upgrades** once pulses are at 0.1 s: the kindling comes at the same time, orbit at 19.98 h in place of 19.45, always open. Visits: no difference.
 - **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.

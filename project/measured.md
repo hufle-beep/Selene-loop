@@ -142,3 +142,11 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 
 ## Drawing her without a graphics chip (moved from the handover, 0.39.0)
 - Without a graphics chip a picture of her takes 19 to 40 ms by height; over 11 ms she rests three times as long before the next (`shipNext`). The browser checks keep her still unless they are about motion; `K7.ship` gives them her state. **Not measured: battery on a phone.** The owner plays on an older one: no stutter, but drain and heat before 0.29.4.
+
+## The ship's picture (moved from the handover, 0.40.0)
+- The skin (painting, wounds, scars, moss) is kept as a picture of its own. A closed wound redraws only its patch; anything larger redraws one of three sides a frame.
+- The amber bubble is the owner's wish: the Hearth Tree can't burn in open space, so the ship carries her air. It must enclose fins and flames (`S` in `ship`). The zoom (1.85) and the shift in `ship` keep it whole at every turn and height; both were worked out from its size, so a larger bubble needs them anew.
+- Without WebGL the still pictures stay and the header is as low as its numbers (`flat`). When the phone takes the graphics away, everything is set up again, up to three times.
+
+## Act II, hours (0.23.0 to 0.29.4; moved from the handover, 0.40.0)
+- Hours, always open, through the Eddy whenever the hint shows: kindling 9.16, orbit 9.1 h later, 3 times through, Tessaly at 16.8, longest wait 30 min. Looks of 10 and of 3 minutes: 23.0 and 26.6 h, three times through (averages of 7 start times).

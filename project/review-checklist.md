@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.40.0 (cold review): a new factor inside a shared number, whose page then credits the wrong source and glows as if full; a test of "everything" that leaves two of its seven parts out; two stores that become one at a lower limit.
 - 0.39.0 (cold review): a rule told on a page and again in the help, where only the page learned the new steps; "full" is true of a list in which nothing is allowed; a text that says "as always" of a rule that waits for a later section.
 - 0.38.0 (cold review): two games in one object, so a guard that asks "is it still the same object" no longer notices a change; pop-up buttons that swap games while time away is worked out; an age taken from the game that rests; news kept only on the screen, lost with a page that closes; rewards carried into a fresh game set off the story of how they were won.
 - 0.37.0 (cold review): a formatter for larger numbers that forgets infinity, which only the rate at the very ceiling reaches; two amounts made comparable by a step that turns both into infinity; a save version that says one thing and its entry another.
