@@ -35,7 +35,8 @@
 - in `pulse`, `GROWTHS.length + 1` as the start of the loop over the growths: there is nothing past the last one, so nothing is made.
 - in `memNext`, which of two at exactly the same price goes first: it is only asked whether there is one;
 - in `barkNext`, `<` against `<=` at the last level a won goal adds: there is no price past it;
-- in `markTrip`, `<` against `<=` for the quickest time: an equal time is the same time;
+- in `markTrip`, `<` against `<=` for the quickest time: an equal time is the same time, and `>` against `>=` for the best sap: equal sap is the same sap;
+- in `pulse`, `>` against `>=` at 0 waiting K-7s before `crewFlow`: it then finds nobody to send;
 - on loading, 0 as the start of a time through the Eddy, read as known or unknown: no time through starts at 0.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.

@@ -168,3 +168,5 @@ nav button span{white-space:nowrap}nav.many button{font-size:min(.92rem,3.55vw)}
 .lone{gap:8px}.lone .gift{color:var(--amber)}.lone .now{font-weight:600}.lone.done{opacity:.8}.lone .btn{justify-self:start}
 .tally{font-size:.78rem}.tally td,.tally th{padding-left:4px;white-space:nowrap}.tally td:first-child,.tally th:first-child{padding-left:0}
 @media(max-width:360px){.tally td,.tally th{white-space:normal}}
+.tally .tap{position:relative}.tally button::after{content:'';position:absolute;inset:0}.tally button{cursor:pointer;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--amber);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.tally .more td{padding:4px 0 10px;white-space:normal}.tally dl{margin:0;display:grid;gap:4px}.tally dl div{display:flex;justify-content:space-between;gap:12px}.tally dd{margin:0;text-align:right}

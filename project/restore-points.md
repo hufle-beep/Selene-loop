@@ -62,6 +62,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
 
+**Going back past 0.36.0:** 0.35.0 loads the save, but drops the statistics in the tally, the lock on the Gardens and waiting K-7s past 99. The goal is found again in the Ship log back in 0.36.0. Copy the save first.
+
 **Going back past 0.35.0:** older builds load the save, but drop the extra levels, the ward-lock and the tally. Back in 0.35.0 the goals met are found again in the Ship log; the extra levels have to be made anew. Copy the save first.
 
 **Going back past 0.34.0:** older builds load the save, but a game that has gone back into the Eddy from Tessaly has to arrive in orbit again there, and its switch for husks starts off.
@@ -106,10 +108,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-24-before-feats` | 0.32.0 (`027a8a0`), before even steps, feats and their new entry in the save |
 | `fallback/2026-12-24-before-open-eddy` | 0.33.0 (`78305d3`), before the Eddy stays open after Tessaly |
 | `fallback/2026-12-24-before-things-left-alone` | 0.34.0 (`f0fbc44`), before things left alone and six new entries in the save |
+| `fallback/2026-12-24-before-k7s-left-alone` | 0.35.0 (`bf68784`), before the K-7s left alone and the statistics in the tally |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.35.0 (`bf68784`) | things left alone, a tally of the times through the Eddy | full `check.sh` |
 | 0.34.0 (`f0fbc44`) | the Eddy stays open after Tessaly | full `check.sh` |
 | 0.33.0 (`78305d3`) | even steps and feats | full `check.sh` |
 | 0.32.0 (`027a8a0`) | the game survives its own errors | full `check.sh` |

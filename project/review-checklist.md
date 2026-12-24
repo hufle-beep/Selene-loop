@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.36.0 (cold review): a goal that makes a rare state normal play (every K-7 waiting) wipes what was only copied for the usual one; a guard tied to the lock when the goal can be met without it; a new story moment told to someone in the middle of what it invites to, and the year it then gets; a number rebuilt from a list that forgets, while another entry proves more.
 - 0.35.0 (cold review): a state shown first hides a worse one behind it (a lock set too late looked as if the goal still counted); what an older save proves in its log and not in its numbers; an older build that drops a reward its log still tells of; switches that describe normal work while they rest.
 - 0.34.0 (cold review): a way back opened where the log took the year to go only forwards; a text that promises to keep what isn't there yet; an open question that follows its numbers and misses a state that is reached behind it; a sentence that names step 0 to a game which skipped the start of the rule.
 - 0.33.0 (cold review): a short word on the screen that a second one replaces within a pulse, so the result of a return can't be read; a count of what is new that starts after the first pulses have been played.

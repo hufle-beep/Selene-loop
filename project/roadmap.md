@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.35.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.36.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -49,6 +49,7 @@ Last updated: 2026-12-24 (0.35.0). The order is Claude's proposal; the owner can
 - 0.33.0 a fuller first hour: Boughs and Burls sooner, and 24 feats that make all sap stronger for good.
 - 0.34.0 the Eddy stays open after Tessaly: she can go back whenever the player chooses, and new steps of the fire set core memories.
 - 0.35.0 things left alone: four goals after orbit with lasting rewards, a ward-lock, faster won grounds and a tally of the times through the Eddy.
+- 0.36.0 a fifth thing left alone, Empty posts, with 105 K-7s at most as its reward, and full statistics for each time through the Eddy.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -84,10 +85,11 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Done in 0.29.2:** Tessaly opens only after three times through the Eddy.
 - **Done in 0.34.0:** the Eddy stays open after Tessaly, paid for new steps alone.
 - **Short trips before Tessaly** (found for 0.34.0): 82 trips at step 9 or more take the core to 7,146 core memories and sap to 1e300. Open, options later.
-- **Done in 0.35.0:** things left alone. A goal without K-7s is open: the hive came loose after 13 h, but Tessaly was out of reach after 100 h, so it needs an easier goal of its own. **Its reward could be a limit break for K-7s** (owner, 2026-12-24): best sap a day after orbit x900 with 104 at most in place of 99, x71,000 with 110, x2e12 with 125 (one bot run each). Open, options later.
-- **Statistics for each time through the Eddy** (owner, 2026-12-24), like the list of past seedlings under Grafts. The tally of 0.35.0 has the times; still to come, for instance: how long it lasted, returns, the furthest step of the fire, core memories set, best sap, and what was left alone. Open, options later.
-- **Room above 1e300** (owner, 2026-12-24): compress sap from the moment she settles into orbit around Tessaly, with the same bonuses and new thresholds. To be worked out with Act III; ways and costs not measured yet. With all four rewards of 0.35.0 sap is at 6.3e298 after ten days of visits, so 1e300 is close. Open, options later.
-- **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, next with their own options.
+- **Done in 0.35.0 and 0.36.0:** things left alone, five goals, and the full tally.
+- **Next push, picked (owner, 2026-12-24): room above 1e300.** Pick "1. Your rule, three rounds, room first". From orbit on sap is counted in a larger unit (1e200), so the ceiling moves to 1e500; every measured result stayed the same. The save format changes: fallback branch, numbers before and after. With 5,000 more core memories sap stood at 1e381 after a week.
+- **The push after it, picked: the things left alone become real challenges.** The owner's rule: "Eddy bonuses to be locked until the Eddy is reached again, after that it's available and usable within the challenge, and the points gathered in the challenge are added to the normal count too". As laid out: a core of its own that starts empty, the Eddy used inside sets core memories from the first step on, all of them are added once it is done. Three rounds for each page: the Eddy freely, at most twice, at most once. Round one took 35 to 65 h, WARDEN over 120 h, or 99 h as the last one. Goals already met keep their reward, and the owner's rule (2026-12-24): "the bonuses of the finished challenges, should count in the other challenges", so only the core memories are sealed. Open: how Roots get harder, WARDEN's later rounds, a small step of the reward for repeats, names and texts. All numbers: https://claude.ai/artifact/JvhpMw7ZSJea9AFHwUSUK5, scripts in the shared folder, `challenges/`.
+- **Combined challenges, and an Eddy that is outgrown** (owner, 2026-12-24): "further returns through the Eddy should keep further menus open. you can frame them as challenges with multiple bonuses and multiple things wardlocked, look at challenges in Idling to rule the gods, as examples. and maybe the eddy reset numbers shouldn't only increase by one. so now one keeps codes, two the hull, three the generators, four the last generator, etc. there should be more rewards to eventually make the the Eddy return obsolete, giving replay value to the game." Not measured yet; options before the challenges are built, because they change their shape.
+- **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
 - **A picture** for Tessaly. The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.
 - **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
@@ -96,6 +98,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
+- **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.
 - **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.
 
