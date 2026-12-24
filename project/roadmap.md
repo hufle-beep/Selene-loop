@@ -108,6 +108,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
 - **Two full stores when a stray turning ends:** settled (owner, 2026-12-24): "no growth or any stored time past 48 hours. everything above that is lost." It stays as it is.
+- **Four stories of the last single rounds** (Roots, WARDEN, Grafts, Gardens) let WARDEN say that the part has nothing left to teach; since 0.41.0 the pairs follow. New wording needs the owner's look.
 - **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.
 - **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.

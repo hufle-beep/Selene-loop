@@ -28,7 +28,8 @@
 - where a section is set to 1 when it is under 1 on loading, `<=`: it is then set to the 1 it already is;
 - in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;
 - in `logYears`, `>` against `>=` where an entry's year is compared with the one before: an equal year is set to what it already is;
-- in `lvlOf` and `stretch`, `>=` against `>` and `&&` against `||` at the last level, also the last one a won goal adds, and `>` against `>=` at the old last level (`mid`): the other line works out the same clean number;
+- in `lvl`, `t < 3` against `t <= 3`: 3 never comes that far, the condition before it leaves it out;
+- in `lvlOf` and `stretch`, `>=` against `>` and `&&` against `||` at the last level, also the last one a won goal adds, and `>` against `>=` at the old last level (`mid`), and the same at the last levels the pairs add (`top`): the other line works out the same clean number;
 - in `added`, `>` against `>=` at `ACT1` for a game kindled in 0.22.0: a kindled game is always at the Ember Crown or further, so the upgrades of section 5 are open either way;
 - `>` against `>=` where a number is cut to 1e300, where a tenth is shown (0.004), or `<` against `<=` at exactly 10 in `fx`: the result is the same;
 - in `meetFeats`, `<` against `<=` once every feat is met: it then looks for more and finds none;
