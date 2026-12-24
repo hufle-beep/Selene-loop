@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.35.0 (2026-12-24): things left alone
+Picks: "J. A reason to go back", then "Small" for the size of the rewards and "B. Story: Things left alone" for the names and texts, which Fable wrote.
+- **Four goals on the Eddy's page, once she has reached orbit:** go back in and reach orbit again with one page never used. Always open they took 0.34 h without Roots, 1.91 without the Bark, 5.43 without Grafts and 7.48 without WARDEN's studies; with nothing left alone 0.24 h.
+- **A ward-lock** keeps one page shut, its automation too. Under the one on Grafts returns by themselves rest as well: without echoes they only throw lives away (10.05 h in place of 5.43). It lifts itself once the goal is met. Without a lock the first thing spent lets the goal go for this time through, and the Eddy's page says so.
+- **One lasting reward each:** every level of a root counts a tenth more; 3 more levels for six makings on the Bark; 1 more for six studies; 3 more for four memories. More points, echoes or kept levels were measured too and gained nothing, because those pages fill within minutes.
+- **All four rewards together** after a week of visits: sap at 1.4e295, against 2.7e288 without them, and at 6.3e298 after ten days. A number holds 1e300. One at a time, a day always open after the Eddy: ×320 for Roots, ×113 for the Bark, ×490 for the studies, ×600 for Grafts (one bot run each).
+- **Grounds won once are fought 5 times as fast:** after orbit the hive is loose after 14 minutes in place of 66.
+- **The core's tally:** how long each time through the Eddy took to the Crown, the kindling, Tessaly, the hive and orbit, with the quickest above. The last 20 are kept.
+- **The help** and the bar at the top know of it: while something is left alone the bar names the way to orbit again.
+- **Save:** six new entries, `won`, `lone`, `lock`, `trip`, `trips`, `fast`; still version 2. All 29 older test saves load and play on for 10 minutes exactly as in 0.34.0. A time through that was under way before the update can meet no goal. No pinned bot time moved.
+
 ## 0.34.0 (2026-12-24): the Eddy stays open after Tessaly
 Owner's ask: "Once Thessaly is reached, Selene can go back deliberately to reset herself still. so the Eddy mechanic stays open." Picks: "1. Open, paid for new steps" and "Version B" of the texts, which Fable wrote.
 - **From Tessaly on Selene can go back into the Eddy** whenever the player chooses, as often as they like. It is the full reset to year 240, the Watch and the hive too, and never comes by itself. The arrival in orbit stays made and the switch for husks stays.
@@ -104,14 +115,3 @@ Owner's asks: "a respec/redistribution option for the K-7's in the Garden" and t
 - **The Ship log** runs from oldest to newest, and Newest jumps to the last entry.
 - **Measured, always open, kindling / orbit:** evenly 10.27 / 36.3 h, unchanged; moving to what is needed 9.28 / 34.8 (without moving, the best single post 9.44 / 35.7). Moving everyone to the listening roots before each return as well: the same 9.28 / 34.8; without the wait for echoes it would be 8.86 / 33.6. No pinned bot time changed.
 - **Save:** one new entry, `late`; still version 2. All 24 older test saves load as before and stand exactly the same after another hour.
-
-## 0.27.0 (2026-12-23): the Eddy
-Owner's asks: wintering with its own tab that "resets everything" but "provides bonuses so getting there gets faster each time", 26 h to planetfall, told as "a temporal anomaly" with a shielded memory core, crossed at Tessaly. Pick: "1. New bonuses and three gifts".
-- **The Eddy, a new page from the Long Dark on,** takes the place of wintering. It throws Selene back to year 240: every section and page is earned again, with the hull, K-7s, echoes, memory, studies, the fire and the Watch. The Ship log, stored time and every switch for automation stay.
-- **Core memories** take the place of buds: all sap x10, the fire x1.5, pulses x1.2, study points x1.4 each. The last two are new.
-- **Three gifts:** WARDEN's codes from the first time on, the closed hull from the second, Boughs, Burls and Crowns from the third.
-- **Crossed at Tessaly:** nothing starts over after that.
-- **New story by Fable:** four moments for the Eddy, and new texts for the stair, the hive, Tessaly and orbit. The boarders live in the Eddy.
-- **Always open, from the kindling to orbit:** 26.1 h, from 14.7. Hours to the Long Dark run by run: 11.0, 4.1, 2.1, 1.5, 0.8. Looks of 10 and of 3 minutes, averages: orbit at 53.4 and 60.7 h, from 45.5 and 54.6. Nothing before the Long Dark changes. Pinned bot times of Act II changed with the pick.
-- **Without the Eddy** orbit takes 48.3 h always open, with it 36.3. A player who returns only when the slow-ring hint shows: 38.0 without, 37.2 with it.
-- **Save:** one new entry, `high`; still version 2. All older test saves load. Buds stay as core memories; winters from before don't count towards the gifts.

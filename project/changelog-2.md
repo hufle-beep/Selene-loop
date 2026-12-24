@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.27.0 (2026-12-23): the Eddy
+Owner's asks: wintering with its own tab that "resets everything" but "provides bonuses so getting there gets faster each time", 26 h to planetfall, told as "a temporal anomaly" with a shielded memory core, crossed at Tessaly. Pick: "1. New bonuses and three gifts".
+- **The Eddy, a new page from the Long Dark on,** takes the place of wintering. It throws Selene back to year 240: every section and page is earned again, with the hull, K-7s, echoes, memory, studies, the fire and the Watch. The Ship log, stored time and every switch for automation stay.
+- **Core memories** take the place of buds: all sap x10, the fire x1.5, pulses x1.2, study points x1.4 each. The last two are new.
+- **Three gifts:** WARDEN's codes from the first time on, the closed hull from the second, Boughs, Burls and Crowns from the third.
+- **Crossed at Tessaly:** nothing starts over after that.
+- **New story by Fable:** four moments for the Eddy, and new texts for the stair, the hive, Tessaly and orbit. The boarders live in the Eddy.
+- **Always open, from the kindling to orbit:** 26.1 h, from 14.7. Hours to the Long Dark run by run: 11.0, 4.1, 2.1, 1.5, 0.8. Looks of 10 and of 3 minutes, averages: orbit at 53.4 and 60.7 h, from 45.5 and 54.6. Nothing before the Long Dark changes. Pinned bot times of Act II changed with the pick.
+- **Without the Eddy** orbit takes 48.3 h always open, with it 36.3. A player who returns only when the slow-ring hint shows: 38.0 without, 37.2 with it.
+- **Save:** one new entry, `high`; still version 2. All older test saves load. Buds stay as core memories; winters from before don't count towards the gifts.
+
 ## 0.26.0 (2026-12-23): rings that rise by more and more, and slower bonuses
 Owner's asks: the rings a return needs "should rise by more and more, like in Cifi", and the bonuses of the Bark and WARDEN "don't get filled out so soon". Pick: "A. Everything, with new levels".
 - **Rings a return needs:** 60, then +1, +1, +2, +2, +3, +3 and so on. A wintering starts the count over. It was +0.3 a return.

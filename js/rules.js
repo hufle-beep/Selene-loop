@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 2, BUILD = '0.34.0';
+const VERSION = 2, BUILD = '0.35.0';
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 7 * 86400000;          // time away counts for up to seven days when it is used at once
 const BANK_MAX = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 72 hours, and the speeds that use it: see paceOpen
@@ -56,20 +56,21 @@ const ACT1 = 5;   // the last section of Act I
 const UPS = {}, ups = list => list.forEach(x => { UPS[x.id] = x; x.val = []; });
 // mid: [level, what it gives], where a last level once was (0.26.0): the levels up to it are worth what they always were, and those after it climb on to end from there.
 // esc: every level adds more than the one before it, 1, 2, 3 ... parts of the way to end. Such an upgrade makes everything stronger: see allV (owner, 2026-12-23).
-const lvlOf = (x, l) => x.esc ? 1 + (x.end - 1) * l * (l + 1) / (x.max * (x.max + 1)) : x.mid && l > x.mid[0] ? (l >= x.max ? x.end : x.mid[1] * Math.pow(x.end / x.mid[1], (l - x.mid[0]) / (x.max - x.mid[0]))) : x.mid ? stretch({...x, max:x.mid[0], end:x.mid[1]}, l) : stretch(x, l);
+// far, more: so many levels past the last one, up to that value, for whoever has left the page alone once (LONE). They climb on in equal ratios.
+const lvlOf = (x, l) => x.more && l > x.max ? (l >= x.max + x.more ? x.far : x.end * Math.pow(x.far / x.end, (l - x.max) / x.more)) : x.esc ? 1 + (x.end - 1) * l * (l + 1) / (x.max * (x.max + 1)) : x.mid && l > x.mid[0] ? (l >= x.max ? x.end : x.mid[1] * Math.pow(x.end / x.mid[1], (l - x.mid[0]) / (x.max - x.mid[0]))) : x.mid ? stretch({...x, max:x.mid[0], end:x.mid[1]}, l) : stretch(x, l);
 const stretch = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.add ? (x.from ?? 1) + (x.end - (x.from ?? 1)) * l / x.max : (x.from || 1) * Math.pow(x.end / (x.from || 1), l / x.max);
 const lvl = (id, l) => { const v = UPS[id].val; return v[l] === undefined ? v[l] = lvlOf(UPS[id], l) : v[l]; };
 
 // Grafted memory: bought with echoes, kept until the Eddy. kin: opens with the kindling. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
 const MEMORY = [
-  {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, end:4e20, eff:l => `All sap \u00d7${fx(lvl('sap', l))}`,            txt:'Every growth draws richer sap.'},
+  {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, end:4e20, more:3, far:4e21, eff:l => `All sap \u00d7${fx(lvl('sap', l))}`,            txt:'Every growth draws richer sap.'},
   {id:'pulse', name:'Quicker Heartwood', base:4,   g:2.6,  max:20, end:2, eff:l => `Pulses \u00d7${fx(lvl('pulse', l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
   {id:'ring',  name:'Softer grain',      base:8,   g:2.8,  max:18, end:4, mid:[12, 5], from:8, eff:l => `Base step between sap rings \u00d7${fx(lvl('ring', l))}${l ? ', \u00d78 without it' : ''}`, txt:'Sap rings close sooner.', req:['pulse', 1]},
-  {id:'gain',  name:'Louder echoes',     base:10,  g:2.6,  max:30, end:2000, mid:[20, 500], eff:l => `Echoes \u00d7${fx(lvl('gain', l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
+  {id:'gain',  name:'Louder echoes',     base:10,  g:2.6,  max:30, end:2000, mid:[20, 500], more:3, far:3000, eff:l => `Echoes \u00d7${fx(lvl('gain', l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
   {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6, end:3e7, from:10,  eff:l => `Start each life with ${fx(startSap(l))} sap`,      txt:'The next pod is left with something to drink.', req:['sap', 1]},
   {id:'tier1', max:1, open:'roots'}, {id:'tier2', max:1, open:'roots'}, {id:'tier3', max:1, open:'roots'}, {id:'tier4', max:1, open:'roots'}, {id:'warden', max:1, open:'heartwood'},   // in saves since the first builds
-  {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
-  {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
+  {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], more:3, far:2500, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
+  {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, more:3, far:16, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
   {id:'keep',  name:'Fire-keeping',      base:1e10, g:5, max:12, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('keep', l))}`, txt:'Each new seedling knows by the sound of the fire what all of Selene needs.', req:['sap', 1], kin:true},
 ];
 const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
@@ -92,14 +93,14 @@ const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
 // The Shattered Bark: deadwood buys these. They are kept until the Eddy.
 const WOUND_P = 30;   // pulses to mend one wound
 const BARK = [
-  {id:'resin',  name:'Resin seams',     base:6,  g:1.75, max:60, end:1e7, mid:[40, 7e5], eff:l => `All sap \u00d7${fx(lvl('resin', l))}`,       txt:'Sealed bark loses less sap to the dark.'},
-  {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:30, end:1000, mid:[20, 200], eff:l => `Deadwood \u00d7${fx(lvl('knife', l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
+  {id:'resin',  name:'Resin seams',     base:6,  g:1.75, max:60, end:1e7, mid:[40, 7e5], more:3, far:1.5e7, eff:l => `All sap \u00d7${fx(lvl('resin', l))}`,       txt:'Sealed bark loses less sap to the dark.'},
+  {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:30, end:1000, mid:[20, 200], more:3, far:1600, eff:l => `Deadwood \u00d7${fx(lvl('knife', l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
   {id:'hands',  name:'Practised hands', base:15, g:2.6, max:8, end:10, from:WOUND_P,  eff:l => `Work at the Bark takes ${woundPulses(l)} pulses`, txt:'Every wound and every cut goes quicker.'},
   {id:'sinew',  name:'Taut sinews',     base:10, g:2.1, max:15, end:2, eff:l => `Pulses \u00d7${fx(lvl('sinew', l))} as fast`, txt:'Living cord strung through the mended wood carries the beat sooner.'},
-  {id:'marrow', name:'Marrow lining',   base:2e4, g:2.8, max:25, end:20, mid:[15, 6], eff:l => `Echoes \u00d7${fx(lvl('marrow', l))}`,       txt:'Mended wood carries echoes better.', ret:true},
-  {id:'ledger', name:'Sounding boards', base:60, g:2.4, max:25, end:5, mid:[15, 2], eff:l => `Study points \u00d7${fx(lvl('ledger', l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
-  {id:'cradle', name:'Cradle beams',    base:1000, g:2.6, max:20, end:3, mid:[15, 2], eff:l => `K-7s grow \u00d7${fx(lvl('cradle', l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
-  {id:'kiln',   name:'Kiln',            base:1e8, g:3, max:12, end:4, eff:l => `The fire grows \u00d7${fx(lvl('kiln', l))} as fast`, txt:'Dries deadwood until it burns slow and clean.', sec:5},
+  {id:'marrow', name:'Marrow lining',   base:2e4, g:2.8, max:25, end:20, mid:[15, 6], more:3, far:28, eff:l => `Echoes \u00d7${fx(lvl('marrow', l))}`,       txt:'Mended wood carries echoes better.', ret:true},
+  {id:'ledger', name:'Sounding boards', base:60, g:2.4, max:25, end:5, mid:[15, 2], more:3, far:7, eff:l => `Study points \u00d7${fx(lvl('ledger', l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
+  {id:'cradle', name:'Cradle beams',    base:1000, g:2.6, max:20, end:3, mid:[15, 2], more:3, far:4, eff:l => `K-7s grow \u00d7${fx(lvl('cradle', l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
+  {id:'kiln',   name:'Kiln',            base:1e8, g:3, max:12, end:4, more:3, far:6, eff:l => `The fire grows \u00d7${fx(lvl('kiln', l))} as fast`, txt:'Dries deadwood until it burns slow and clean.', sec:5},
   {id:'ash',    name:'Ash glaze',       base:2e13, g:3, max:12, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('ash', l))}`, txt:'Ash and resin, rubbed into the bark, so that the fire\u2019s heat stays in all of Selene.', sec:7},
 ];
 // Without a real end (max only keeps the numbers finite; no game gets near it): they come once everything above is full, so that deadwood always has a use (owner, 2026-12-23).
@@ -113,17 +114,32 @@ const BB = {}; BARK.forEach(x => BB[x.id] = x);
 // Prices follow what a level is worth: hours each study saves the test players on the way to the Canopy Gardens, against the sap study (before 0.8.0).
 const STUDY_P = 30;
 const STUDIES = [
-  {id:'flow',  name:'Sap flow',       base:2000, g:2.6, per:10, max:15, end:1e12, mid:[10, 1e10], eff:l => `All sap \u00d7${fx(lvl('flow', l))}`,                 txt:'Where the sap goes, and where it is lost.'},
-  {id:'form',  name:'Growth forms',   base:1400, g:2.6, max:15, end:30, mid:[10, 15], eff:l => `Growths made by growths \u00d7${fx(lvl('form', l))}`, txt:'Why a Bough knows how to make a Taproot.'},
-  {id:'recall', name:'Root recall',   base:1100, g:2.6, max:15, end:200, mid:[10, 60], eff:l => `Echoes \u00d7${fx(lvl('recall', l))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
+  {id:'flow',  name:'Sap flow',       base:2000, g:2.6, per:10, max:15, end:1e12, mid:[10, 1e10], more:1, far:2.5e12, eff:l => `All sap \u00d7${fx(lvl('flow', l))}`,                 txt:'Where the sap goes, and where it is lost.'},
+  {id:'form',  name:'Growth forms',   base:1400, g:2.6, max:15, end:30, mid:[10, 15], more:1, far:35, eff:l => `Growths made by growths \u00d7${fx(lvl('form', l))}`, txt:'Why a Bough knows how to make a Taproot.'},
+  {id:'recall', name:'Root recall',   base:1100, g:2.6, max:15, end:200, mid:[10, 60], more:1, far:250, eff:l => `Echoes \u00d7${fx(lvl('recall', l))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
   {id:'tempo', name:'The slow beat',  base:1200, g:2.6, max:10, end:2, eff:l => `Pulses \u00d7${fx(lvl('tempo', l))} as fast`,           txt:'What the Heartwood waits for between two beats.'},
-  {id:'grain', name:'Deadwood grain', base:500,  g:2.6, max:15, end:500, mid:[10, 110], eff:l => `Deadwood \u00d7${fx(lvl('grain', l))}`,               txt:'Which wood still holds after the shower.'},
-  {id:'nurse', name:'Seedling care',  base:1200, g:2.6, max:15, end:3, mid:[10, 2], eff:l => `K-7s grow \u00d7${fx(lvl('nurse', l))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
-  {id:'hearth', name:'Hearthfire',   base:200000, g:2.4, max:10, end:7, eff:l => `The fire grows \u00d7${fx(lvl('hearth', l))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
+  {id:'grain', name:'Deadwood grain', base:500,  g:2.6, max:15, end:500, mid:[10, 110], more:1, far:700, eff:l => `Deadwood \u00d7${fx(lvl('grain', l))}`,               txt:'Which wood still holds after the shower.'},
+  {id:'nurse', name:'Seedling care',  base:1200, g:2.6, max:15, end:3, mid:[10, 2], more:1, far:4, eff:l => `K-7s grow \u00d7${fx(lvl('nurse', l))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
+  {id:'hearth', name:'Hearthfire',   base:200000, g:2.4, max:10, end:7, more:1, far:9, eff:l => `The fire grows \u00d7${fx(lvl('hearth', l))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
   {id:'steady', name:'Steady burning',  base:3e9, g:2.2, max:10, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('steady', l))}`, txt:'How an even fire keeps the whole of Selene at work.', sec:8},
 ];
 const SB = {}; STUDIES.forEach(x => SB[x.id] = x);
 [MEMORY, GRAFTS, BARK, STUDIES].forEach(ups);   // no id is in two of these lists
+
+// Things left alone (owner's pick, 2026-12-24): once she has reached orbit, going back through the Eddy to orbit with one page never used brings one lasting reward, once.
+// S.lone holds the ids of those done, S.lock the page under ward-lock: nothing is spent there, by hand or by itself, so its goal can't be lost by mistake.
+// The reward fits the page: more levels (more, far), and every level of a root counts DUG times. More points, echoes or kept levels gained nothing: those pages fill within minutes (measured).
+const LONE = [
+  {id:'roots',  name:'Dry channels', log:'dry', page:'Roots', what:'Leave the Roots alone. Place no root point from year 240 to orbit.', txt:'The old channels lie cut and dry, as you found them the first time. The rings close anyway, and Selene counts them without comment.', gift:'For good: a root that is laid draws deeper. Every level of a root counts a tenth more.'},
+  {id:'bark',   name:'Bare bark', log:'pile', page:'Bark', what:'Leave the deadwood alone. Make nothing from it on the way to orbit. Wounds may be mended and old bark pruned.', txt:'You stack what you cut beside the trunk and walk past it. Thimble asks what the pile is for. You say it is for later.', gift:'For good: the trunk makes room. 3 more levels for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.'},
+  {id:'mind',   name:'Nothing asked', log:'unasked', page:'WARDEN', what:'Leave WARDEN alone. Spend no study point on the way to orbit.', txt:'WARDEN has its findings ready, footnotes included. Nobody asks. It mentions this at every pulse, then at every other.', gift:'For good: WARDEN has had time to think. One more level for the studies of sap, growths, echoes, deadwood, K-7s and the fire.'},
+  {id:'grafts', name:'Empty hands', log:'looking', page:'Grafts', what:'Leave the echoes alone. Graft none into memory on the way to orbit. K-7s may still lie down and return.', txt:'Each K-7 sprouts with hands that wait at the seam in the deck. The echoes gather in the wood, and the work gets done by looking.', gift:'For good: the wood has learned to hold more. 3 more levels for the memories of sap, echoes, study points and the fire.'},
+];
+const LI = {}; LONE.forEach(x => LI[x.id] = x);
+BARK.forEach(x => x.lone = 'bark'); STUDIES.forEach(x => x.lone = 'mind'); MEMORY.forEach(x => x.lone = 'grafts');
+const topLv = (S, x) => x.more && S.lone.includes(x.lone) ? x.max + x.more : x.max;      // the last level in this game
+const DUG = 1.1, PRACTISED = 5;      // PRACTISED: grounds of the Watch won once, in any time through the Eddy, are fought this many times as fast
+const MARKS = 5, TRIPS = 20;         // what is timed in each time through: the Crown, the kindling, Tessaly, the hive, orbit; and how many past ones are kept
 
 // The Canopy Gardens: seedlings are tended one after another, each taking more pulses than the last. Each works at one post until the player has all of them laid out anew.
 const TEND_P = 4000, TEND_G = 1.12, TEND_MAX = 99;
@@ -258,10 +274,13 @@ function meetFeats(S){ if (S.feats.length < FEATS.length) for (const x of FEATS)
 const newFight = () => ({g:0, st:0, k:0, hp:0, eh:0, rest:0, husk:0, all:0, xp:0, lv:0, falls:0, kills:0, s:-1, up:zero(HUSKS.concat(OLD_HUSKS))});
 const zero = list => { const o = {}; list.forEach(x => o[x.id] = 0); return o; };
 const startSap = l => lvl('store', l);
+// This time through the Eddy: from is S.ms at its start (-1: it was not timed, as before the first time), n how many there have been, open whether she had reached orbit before it (only then
+// can something be left alone), rooted whether a root point was placed, sap whether a life has made enough for orbit, t when each mark was reached, in ms from the start (0: not yet)
+const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, rooted, sap:false, t:Array(MARKS).fill(0)});
 function newLife(S){ return {sap:startSap(S ? S.mem.store : 0), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now){
   const S = {v:VERSION, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -275,24 +294,26 @@ const added = (S, x) => (x.kin ? S.kindled : S.sec >= (x.sec || 0) || (S.early &
 // Powers of the same few numbers are asked for on every pulse, so each is worked out once and kept. The values are exactly those of Math.pow.
 const powers = g => { const t = []; return l => t[l] === undefined ? t[l] = Math.pow(g, l) : t[l]; };
 GROWTHS.forEach(x => x.pow = powers(x.g));
-const graftAt = lvl;
+const dug = S => S.lone.includes('roots');
+GRAFTS.forEach(x => x.deep = []);
+const graftAt = (id, l, deep) => { if (!deep) return lvl(id, l); const x = GB[id], v = x.deep; return v[l] === undefined ? v[l] = x.add || x.esc ? 1 + (lvl(id, l) - 1) * DUG : Math.pow(lvl(id, l), DUG) : v[l]; };
 const coreV = (S, id) => coreAt(id, S.core[id]);
 const memV = (S, id) => lvl(id, S.mem[id]), barkV = (S, id) => lvl(id, S.bark[id]);
-const graftV = (S, id) => graftAt(id, S.life.graft[id]);
+const graftV = (S, id) => graftAt(id, S.life.graft[id], dug(S));
 const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
 const studyV = (S, id) => lvl(id, S.study[id]);
 const rootPts = S => rings(S) + coreV(S, 'root');                                      // one for each ring, and those of the core
-const graftPts = S => S.sec < 1 ? 0 : rootPts(S) - graftAll(S);
+const graftPts = S => S.sec < 1 || S.lock === 'roots' ? 0 : rootPts(S) - graftAll(S);
 // What makes everything stronger: sap, growths made by growths, echoes, deadwood, study points, the speed at which K-7s grow, and the fire
 const k7All = S => k7Twice(S) ? 1 + (K7_ALL - 1) * crewAll(S) * (crewAll(S) + 1) / (TEND_MAX * (TEND_MAX + 1)) : 1;
-// Every pulse asks for it several times, so the last answer is kept with the six levels it hangs on; without that a week away took a third longer.
-const allWas = {core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
+// Every pulse asks for it several times, so the last answer is kept with what it hangs on; without that a week away took a third longer.
+const allWas = {deep:false, core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
 function allV(S){
-  const w = allWas, core = S.core.all, keep = S.mem.keep, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S);
-  if (w.core !== core || w.keep !== keep || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
-    w.core = core; w.keep = keep; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
-    w.v = coreAt('all', core) * lvl('keep', keep) * graftAt('draught', draught) * lvl('ash', ash) * lvl('steady', steady) * k7;
+  const w = allWas, core = S.core.all, keep = S.mem.keep, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S);
+  if (w.deep !== deep || w.core !== core || w.keep !== keep || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
+    w.deep = deep; w.core = core; w.keep = keep; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
+    w.v = coreAt('all', core) * lvl('keep', keep) * graftAt('draught', draught, deep) * lvl('ash', ash) * lvl('steady', steady) * k7;
   }
   return w.v;
 }
@@ -347,10 +368,10 @@ const pulseRingMs = S => Math.ceil(pulseReq(S.life.pr) / pulseN(S)) * pulseMs(S)
 const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a hint: nothing in the rules depends on it
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && added(S, MB[id]) && (!r || S.mem[r[0]] >= r[1]); };
-BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max; l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
+BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + (x.more || 0); l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
 const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 // Nothing more to make: at its last level, or it would do nothing any more. The lit tree needs no Kiln until it is kindled, and after the last K-7 no logs.
-const barkDone = (S, id) => S.bark[id] >= BB[id].max || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= TEND_MAX);
+const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= TEND_MAX);
 const barkFull = S => BARK.every(x => x.last || (x.sec > ACT1 && !added(S, x)) || barkDone(S, x.id));
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
 // One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
@@ -362,7 +383,7 @@ const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem;         // th
 const autoRetOpen = S => S.sec >= 6 || S.winters > 0;       // the Long Current: with the first returns it would throw lives away before memory can spend itself (measured: the kindling at 29.7 h in place of 10.2)
 const autoBarkOpen = S => S.sec >= 3 || S.winters > 0;
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
-const studyFull = (S, id) => S.study[id] >= SB[id].max;
+const studyFull = (S, id) => S.study[id] >= topLv(S, SB[id]);
 const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(SB[id].g, S.study[id]));
 const studyGain = S => allV(S) * coreV(S, 'study') * (1 + 0.1 * rings(S)) * memV(S, 'study') * graftV(S, 'listen') * crewV(S, 'desk') * barkV(S, 'ledger');   // points each time the bar fills
 const studyTakes = (S, id) => !!id && added(S, SB[id]) && !studyFull(S, id);        // can points go there now?
@@ -379,6 +400,12 @@ const huskOpen = S => watchOpen(S) && !hiveLoose(S);      // once the hive is go
 const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost = (S, id) => huskAt(HB[id], S.fight.up[id]);
 const autoHuskOpen = S => hasCrossed(S);                  // one section behind, like every switch: it comes with Tessaly, and the Eddy leaves it
 const arrived = S => !!S.told.orbit || (crossed(S) && S.best >= ORBIT && hiveLoose(S));     // the Ship log keeps it, so it stays made when she goes back into the Eddy. Held before Tessaly, a life can make more than ORBIT
+// Things left alone
+const loneOpen = S => S.trip.open || S.lone.length > 0 || (crossed(S) && arrived(S));
+const madeIt = S => S.trip.t[MARKS - 1] > 0;                // she has come to orbit in this time through
+const whole = (S, id) => id === 'roots' ? !S.trip.rooted : id === 'bark' ? BARK.every(x => !S.bark[x.id]) : id === 'mind' ? STUDIES.every(x => !S.study[x.id] && !S.put[x.id]) : MEMORY.every(x => x.open || !S.mem[x.id]);   // has nothing been spent there since the Eddy?
+const loneOn = (S, id) => S.trip.open && !madeIt(S) && !S.lone.includes(id);   // can it be done, or lost, in this time through?
+const practised = S => watchOpen(S) && S.fight.g < S.won;
 const hullOk = S => S.wounds >= HULL;
 // The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
 // Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The Eddy throws her back to 240; S.high keeps the most steps there ever were, for the years in the Ship log.
@@ -400,33 +427,37 @@ function grow(S, i, max = 1){
 }
 function graft(S, id){
   const x = GB[id]; if (!x || !graftOpen(S, id) || graftPts(S) < 1 || S.life.graft[id] >= x.max) return false;
-  S.life.graft[id]++; S.life.order.push(id); growthsOpen(S); return true;
+  S.life.graft[id]++; S.life.order.push(id); S.trip.rooted = true; growthsOpen(S); return true;
 }
 function growthsOpen(S){ const n = graftAll(S); GROWTHS.forEach(x => { if (x.roots && n >= x.roots && (!x.eddy || S.winters > 0)) S.mem[x.mem] = 1; }); }   // for good, also when the points are taken back
-function clearGrafts(S){ if (!S.life.order.length) return false; S.life.graft = zero(GRAFTS); S.life.order = []; return true; }
+function wardLock(S, id){   // one page at a time; '' lifts it
+  if (id && (S.lock || !Object.hasOwn(LI, id) || S.lone.includes(id) || !loneOpen(S))) return false;
+  S.lock = id; return true;
+}
+function clearGrafts(S){ if (S.lock === 'roots' || !S.life.order.length) return false; S.life.graft = zero(GRAFTS); S.life.order = []; return true; }
 function corePlace(S, id){
   if (!Object.hasOwn(CB, id) || !coreOpen(S, id) || S.core[id] >= CORE_MAX || S.pts < coreCost(S, id)) return false;
   S.pts -= coreCost(S, id); S.core[id]++; return true;
 }
 function coreShare(S){ let n = 0; for (let x; (x = coreNext(S)) && corePlace(S, x.id);) n++; return n; }   // evenly: the lowest place next, until nothing more can be placed
 function remember(S, id){
-  if (!MB[id] || !memOpen(S, id) || S.mem[id] >= MB[id].max || S.echoes < memCost(S, id)) return false;
+  if (!MB[id] || !memOpen(S, id) || S.lock === 'grafts' || S.mem[id] >= topLv(S, MB[id]) || S.echoes < memCost(S, id)) return false;
   S.echoes -= memCost(S, id); S.mem[id]++; return true;
 }
 // The dearest memory that can be bought now; the first in the list when prices are equal
-const memNext = S => MEMORY.reduce((a, m) => memOpen(S, m.id) && S.mem[m.id] < m.max && memCost(S, m.id) <= S.echoes && (!a || memCost(S, m.id) > memCost(S, a.id)) ? m : a, null);
+const memNext = S => S.lock === 'grafts' ? null : MEMORY.reduce((a, m) => memOpen(S, m.id) && S.mem[m.id] < topLv(S, m) && memCost(S, m.id) <= S.echoes && (!a || memCost(S, m.id) > memCost(S, a.id)) ? m : a, null);
 // Spends echoes in rounds (owner's pick, 2026-12-23): one level of each memory there are echoes for, from the dearest to the cheapest, and again until nothing can be bought.
 // A round goes by the prices at its start; a memory opened on the way joins the next one. Returns the ids bought, in order.
 function spendEchoes(S){
   const got = [];
-  while (memNext(S)) MEMORY.filter(m => memOpen(S, m.id) && S.mem[m.id] < m.max).map(m => [m.id, memCost(S, m.id)]).sort((a, b) => b[1] - a[1]).forEach(([id]) => { if (remember(S, id)) got.push(id); });
+  while (memNext(S)) MEMORY.filter(m => memOpen(S, m.id) && S.mem[m.id] < topLv(S, m)).map(m => [m.id, memCost(S, m.id)]).sort((a, b) => b[1] - a[1]).forEach(([id]) => { if (remember(S, id)) got.push(id); });
   return got;
 }
 // Deadwood: the dearest that can be made now, looking again after each
 function barkNext(S){   // this runs at every wound, so the quick questions come first
-  let a = null, top = 0;
+  let a = null, top = 0; if (S.lock === 'bark') return a;
   for (const x of BARK) {
-    const l = S.bark[x.id], c = x.cost[l]; if (l < x.max && c <= S.dead && c > top && barkOpen(S, x.id) && !barkDone(S, x.id)) { a = x; top = c; }
+    const l = S.bark[x.id], c = x.cost[l]; if (l < topLv(S, x) && c <= S.dead && c > top && barkOpen(S, x.id) && !barkDone(S, x.id)) { a = x; top = c; }
   }
   return a;
 }
@@ -441,7 +472,7 @@ function spendHusks(S){ for (let x; (x = huskNext(S)) && huskBuy(S, x.id);); }
 function autoSpend(S){ if (S.autoMem && autoMemOpen(S)) spendEchoes(S); if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
 // Points go into the chosen study until they run out or it is full; the rest wait, and none are lost while this seedling lives.
 function studyFlow(S){
-  const L = S.life;
+  const L = S.life; if (S.lock === 'mind') return;
   if (S.move && !studyTakes(S, S.desk)) studyNext(S);
   while (L.pts > 0 && studyTakes(S, S.desk)) {
     const id = S.desk, need = studyCost(S, id) - S.put[id];
@@ -452,7 +483,7 @@ function studyFlow(S){
 }
 const codesOpen = S => S.sec >= 5 && S.codes < CODES_P && !studySort(S).length;   // every study there is is full: the points go to WARDEN's kindling codes, chosen study or none
 function studyNext(S){ const x = studySort(S)[0]; if (x) S.desk = x.id; }                       // the move-on switch: the cheapest level next
-function choose(S, id){ if (!Object.hasOwn(SB, id) || !studyOpen(S) || !added(S, SB[id])) return false; if (S.desk === id) { S.desk = ''; S.move = false; } else S.desk = id; studyFlow(S); return true; }   // a second tap rests it, and moving on by itself with it
+function choose(S, id){ if (!Object.hasOwn(SB, id) || S.lock === 'mind' || !studyOpen(S) || !added(S, SB[id])) return false; if (S.desk === id) { S.desk = ''; S.move = false; } else S.desk = id; studyFlow(S); return true; }   // a second tap rests it, and moving on by itself with it
 const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listening roots come with returns
 // Seedlings that are grown go to the chosen post, or evenly to all when sharing is on; without either they wait, and none is lost.
 // The chosen post takes them until it is AHEAD of the emptiest one, sharing by the last return likewise; then they go where the fewest are.
@@ -478,7 +509,7 @@ function moveCrew(S){
   S.crew = to; S.free = 0; S.late = Math.max(0, to.hush - was); return true;
 }
 function mendBuy(S, id){
-  if (!BB[id] || !barkOpen(S, id) || barkDone(S, id) || S.dead < barkCost(S, id)) return false;
+  if (!BB[id] || S.lock === 'bark' || !barkOpen(S, id) || barkDone(S, id) || S.dead < barkCost(S, id)) return false;
   S.dead -= barkCost(S, id); S.bark[id]++; return true;
 }
 function doReturn(S){
@@ -498,13 +529,14 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'lock', 'trips', 'fast'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
-const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life'];
+const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip'];
 function doWinter(S){
-  if (!winterCan(S)) return 0; const b = winterGain(S);
+  if (!winterCan(S)) return 0; const b = winterGain(S), trip = newTrip(S.ms, S.winters + 1, arrived(S));
+  if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t}); S.trips.length = Math.min(S.trips.length, TRIPS); }
   S.high = Math.max(S.high, yearSteps(S)); S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
-  const was = Object.assign({}, S); Object.assign(S, newGame(S.at)); SHIELDED.forEach(k => S[k] = was[k]);
+  const was = Object.assign({}, S); Object.assign(S, newGame(S.at)); SHIELDED.forEach(k => S[k] = was[k]); S.trip = trip;
   if (S.post && PB[S.post].ret) { S.post = ''; S.share = true; }   // its post is closed until the tenth K-7, and nine would wait: they share out
   if (S.desk && !studyFirst(S.desk)) S.desk = '';   // points would wait for a study that is hours away
   if (S.winters >= KEEP_CODES) S.codes = CODES_P;
@@ -549,7 +581,7 @@ function planNext(S){
 }
 // Choosing to follow lays the roots out anew, as if it had been so from the start of this life. Switched on while they follow (keep), what was placed past the last life's order stays as far as there are points.
 function layRoots(S, keep){
-  if (!S.autoGraft) return; const n = resting(S) ? graftAll(S) : Infinity;   // while automatic buying rests, only the points already placed move
+  if (!S.autoGraft || S.lock === 'roots') return; const n = resting(S) ? graftAll(S) : Infinity;   // while automatic buying rests, only the points already placed move
   if (!(S.follow && S.plan.length)) { if (n === Infinity) shareRoots(S); return; }
   if (keep && n < Infinity) return;   // the pulse after the rest lays what the order still lacks
   freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n);
@@ -571,6 +603,7 @@ function followPlan(S, n){
   for (; n > 0 && graftPts(S) >= 1; n--) { const x = planNext(S); if (!x) { Object.assign(planDone, {order:L.order, n:L.order.length, plan:S.plan, open}); return; } graft(S, x.id); }
 }
 function shareRoots(S){
+  if (S.lock === 'roots') return;
   if (S.follow && S.plan.length) return followPlan(S, Infinity);
   let low = Infinity, top = 0, stray = false;   // one round over the list: this runs on every pulse
   for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (l > top) top = l; if (!graftAuto(S, y.id)) { if (l) stray = true; } else if (l < y.max && l < low) low = l; }
@@ -589,7 +622,7 @@ function watchTick(S, auto){
   if (W.eh <= 0) {
     W.eh = 0; W.husk += f.husk; W.all += f.husk; W.kills++; W.xp += f.xp;
     while (W.xp >= thornXp(W.lv)) { W.xp -= thornXp(W.lv); W.lv++; }
-    if (++W.k >= PACK) { W.k = 0; if (++W.st >= WAVES) { W.st = 0; W.g++; } }
+    if (++W.k >= PACK) { W.k = 0; if (++W.st >= WAVES) { W.st = 0; W.g++; S.won = Math.max(S.won, W.g); } }
     if (hiveLoose(S)) { W.hp = 0; }
     if (auto) spendHusks(S);
     if (hiveLoose(S)) return;
@@ -602,7 +635,14 @@ function watch(S, hold){
   if (!watchOpen(S)) return; const W = S.fight, now = Math.floor(S.ms / 1000), auto = !hold && S.autoHusk && autoHuskOpen(S);
   let n = W.s < 0 ? 0 : now - W.s; W.s = now;
   if (auto && n > 0) spendHusks(S);   // also what was saved up before the switch, or while buying rested
-  for (; n > 0 && !hiveLoose(S); n--) watchTick(S, auto);
+  for (; n > 0 && !hiveLoose(S); n--) for (let q = practised(S) ? PRACTISED : 1; q > 0 && !hiveLoose(S); q--) { watchTick(S, auto); if (!practised(S)) break; }   // on a ground never won before a second is one blow again, also in the second it begins
+}
+// The marks of this time through, looked at after every pulse, and what was left alone on the way
+function markTrip(S){
+  const p = S.trip; if (S.life.made >= ORBIT) p.sap = true; if (p.from < 0 || madeIt(S)) return;
+  const on = [S.sec >= ACT1, S.kindled, crossed(S), hiveLoose(S), crossed(S) && p.sap && hiveLoose(S)];
+  on.forEach((x, i) => { if (x && !p.t[i]) { p.t[i] = Math.max(1, S.ms - p.from); if (!S.fast[i] || p.t[i] < S.fast[i]) S.fast[i] = p.t[i]; } });
+  if (madeIt(S) && p.open) { LONE.forEach(x => { if (!S.lone.includes(x.id) && whole(S, x.id)) S.lone.push(x.id); }); if (S.lone.includes(S.lock)) S.lock = ''; }   // done: the lock has no more use
 }
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 // hold: nothing buys itself on this pulse; what is there waits for the next one that may
@@ -636,6 +676,7 @@ function pulse(S, hold){
   if (fireRests(S) && S.codes >= CODES_P) { S.kindled = true; kin = true; }
   if ((S.sec > was || kin) && !hold) autoSpend(S);   // a new section can put something new up for sale
   if (S.sec >= 3) S.done = true;
+  markTrip(S);
 }
 // Play ms milliseconds. Whole pulses only; the rest waits in S.acc.
 function advance(S, ms, hold){
@@ -644,7 +685,7 @@ function advance(S, ms, hold){
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
-    if (S.autoRet && !hold && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). The Eddy never touches her by itself
+    if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). The Eddy never touches her by itself. Under ward-lock echoes can't be spent, so a return would only throw a life away
   }
   return n;
 }
@@ -685,7 +726,8 @@ function repair(S, o){
 }
 function fromSave(o){   // takes any parsed JSON; returns a clean state, or null when it isn't a save
   if (!o || typeof o !== 'object' || !Number.isInteger(o.v) || o.v < 1 || o.v > VERSION || !o.life || typeof o.life !== 'object' || !o.mem) return null;
-  const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, x.max || 1e6));
+  const S = newGame(0), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, topLv(S, x) || 1e6));
+  S.lone = Array.isArray(o.lone) ? LONE.map(x => x.id).filter(id => o.lone.includes(id)) : Object.hasOwn(o, 'lone') || !Array.isArray(o.log) ? [] : LONE.map(x => x.id).filter(id => o.log.includes(LI[id].log));   // the last levels hang on it, so it comes first. An older build drops the list when it saves, and the Ship log still has it
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
   S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet;   // before 0.30.0 there was no autoRet: off
@@ -732,6 +774,7 @@ function fromSave(o){   // takes any parsed JSON; returns a clean state, or null
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   GROWTHS.forEach((x, i) => { L.n[i] = num((l.n || [])[i]); L.b[i] = int((l.b || [])[i], 0, 1500); });   // 1e300 sap buys 1,465 Rootlets
   L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < rootPts(S)) { L.graft[id]++; L.order.push(id); } });
+  tripFrom(S, o);
   growthsOpen(S);   // points placed in an older build count as well
   repair(S, o); return S;
 }
@@ -742,6 +785,15 @@ function oldCore(S, o){
   put('sap', n * Math.log(10) + l('husk', 10) / 10 * Math.log(1000)); put('fire', n * Math.log(1.5) + l('gland', 10) / 10 * Math.log(3));
   put('pulse', n * Math.log(1.2)); put('study', n * Math.log(1.4) + l('lantern', 10) / 10 * Math.log(100)); S.core.nerve = l('nerve', 5);
   S.coreSec = n || S.winters ? Math.min(SECTIONS.length - 1, Math.max(WINTER, ACT1 + Math.floor((high - 18) / LEG))) : 0;
+}
+// Before 0.35.0 no time through the Eddy was timed: the one a save stands in goes by untimed, and nothing can be left alone in it
+function tripFrom(S, o){
+  const times = a => Array.from({length:MARKS}, (_, i) => int(Array.isArray(a) ? a[i] : 0, 0, 1e15)), p = o.trip;
+  S.won = Math.max(S.fight.g, S.told.orbit || S.told.loose ? GROUNDS.length : S.told.clear ? HIVE : 0, int(o.won, 0, GROUNDS.length));   // before 0.35.0 the Ship log knows how far the Thorns have ever come
+  if (p && typeof p === 'object' && !Array.isArray(p)) { const at = num(p.from, -1); S.trip = {from:at < 0 ? -1 : Math.min(at, S.ms), n:int(p.n), open:p.open === true && at >= 0, rooted:p.rooted !== false || S.life.order.length > 0, sap:p.sap === true, t:times(p.t)}; }
+  else S.trip = newTrip(-1, S.winters, false, true);
+  S.trips = Array.isArray(o.trips) ? o.trips.slice(0, TRIPS).filter(x => x && typeof x === 'object').map(x => ({n:int(x.n), t:times(x.t)})) : []; S.fast = times(o.fast);
+  S.lock = typeof o.lock === 'string' && Object.hasOwn(LI, o.lock) && !S.lone.includes(o.lock) && loneOpen(S) ? o.lock : '';
 }
 // The fight in a save: before 0.25.0 there was none, and a game already past the Contested Boughs begins it on its next pulse
 function fightFrom(S, o){

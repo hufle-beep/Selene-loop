@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-24 (0.34.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-24 (0.35.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -48,6 +48,7 @@ Last updated: 2026-12-24 (0.34.0). The order is Claude's proposal; the owner can
 - 0.32.0 the game survives its own errors: a mistake in the rules, in a drawing or at the start no longer locks anyone out.
 - 0.33.0 a fuller first hour: Boughs and Burls sooner, and 24 feats that make all sap stronger for good.
 - 0.34.0 the Eddy stays open after Tessaly: she can go back whenever the player chooses, and new steps of the fire set core memories.
+- 0.35.0 things left alone: four goals after orbit with lasting rewards, a ward-lock, faster won grounds and a tally of the times through the Eddy.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -83,6 +84,10 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Done in 0.29.2:** Tessaly opens only after three times through the Eddy.
 - **Done in 0.34.0:** the Eddy stays open after Tessaly, paid for new steps alone.
 - **Short trips before Tessaly** (found for 0.34.0): 82 trips at step 9 or more take the core to 7,146 core memories and sap to 1e300. Open, options later.
+- **Done in 0.35.0:** things left alone. A goal without K-7s is open: the hive came loose after 13 h, but Tessaly was out of reach after 100 h, so it needs an easier goal of its own. **Its reward could be a limit break for K-7s** (owner, 2026-12-24): best sap a day after orbit x900 with 104 at most in place of 99, x71,000 with 110, x2e12 with 125 (one bot run each). Open, options later.
+- **Statistics for each time through the Eddy** (owner, 2026-12-24), like the list of past seedlings under Grafts. The tally of 0.35.0 has the times; still to come, for instance: how long it lasted, returns, the furthest step of the fire, core memories set, best sap, and what was left alone. Open, options later.
+- **Room above 1e300** (owner, 2026-12-24): compress sap from the moment she settles into orbit around Tessaly, with the same bonuses and new thresholds. To be worked out with Act III; ways and costs not measured yet. With all four rewards of 0.35.0 sap is at 6.3e298 after ten days of visits, so 1e300 is close. Open, options later.
+- **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, next with their own options.
 - **A picture** for Tessaly. The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.
 - **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.

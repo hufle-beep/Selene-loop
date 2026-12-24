@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.34.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.35.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Next steps: `roadmap.md`, each with its own options. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -151,10 +151,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place).
 
 ## The kindling (0.22.0)
-- Owner's pick "C: B plus five new upgrades". **Act I ends here.** `S.codes` holds the points in WARDEN's kindling codes, up to `CODES_P` (8e10 since 0.26.0; an older save keeps its share). `studyFlow` sends points there once no open study can take any (`codesOpen`), chosen study or none, from the Crown on. `pulse` sets `S.kindled` when the tree is lit and the codes are full; nothing has to be pressed.
-- After it `S.fire` stays 10 and `S.blaze` counts the steps: `fireReq` goes on from the ten (x1.8 each), each gives all sap x`BLAZE` (10). `BLAZE_MAX` 200 only keeps numbers finite.
-- `keepCoal`: while the lit tree waits, a return keeps the Ember root's places in the last life's plan, or a player who follows it would find the root gone after the kindling.
-- A save without `codes` is told of the lit tree again, because that text now explains the codes.
+Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## Act II (0.23.0)
 - Owner's pick "A: five sections with wintering" (2026-12-23); what is still to come is in `roadmap.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
@@ -185,6 +182,14 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
+
+## Things left alone (0.35.0)
+- Owner's picks "J", "Small", "B. Story" (2026-12-24). Measurements and scripts: `voyages/` in the shared folder; tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`.
+- `LONE` holds the four goals, `S.lone` those met, `S.lock` the page under ward-lock. **Every way to spend asks `S.lock`**; a new one must too. `whole` says whether a page is unused since the Eddy, read from the levels; only Roots need `trip.rooted`.
+- `S.trip` is this time through (`open`: it began after orbit), `markTrip` looks at it after every pulse. Old saves get `from` -1: untimed, nothing can be met.
+- **Last levels differ by game:** ask `topLv(S, x)`, never `x.max`, for the Bark, studies and memory. `more` and `far` say how many levels and up to what. `graftV` counts a root level `DUG` times.
+- `S.won` is the most grounds ever won; `practised` fights those `PRACTISED` 5 times as fast.
+- An older build drops `lone`; `fromSave` finds it again in the Ship log.
 
 ## The watch (0.25.0)
 - Owner's pick "A. Whole fight and arrival" (2026-12-23). From the Contested Boughs on (`WATCH` 9, `watchOpen`), Thorns fight the boarders by themselves, on the Watch page. `S.fight`: `g` ground, `st` fight on it (0 to 19), `k` boarders beaten in it, `hp` and `eh` health of both, `rest` seconds left lying, `husk`, `all` husks ever, `xp`, `lv`, `falls`, `kills`, `up` levels, `s` the second counted up to. A return leaves it alone; the Eddy starts it over.
