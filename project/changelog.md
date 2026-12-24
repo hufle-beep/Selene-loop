@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.41.0 (2026-12-24): several parts struck at once
+Pick: "A. Five pairs at a third", step 3 of the whole ladder. Fable wrote the names and texts.
+- **Five stray turnings with two parts at a third:** Grafts and Gardens, WARDEN and Gardens, Roots and Grafts, Roots and Bark, Bark and WARDEN. Each opens once the last rounds of both its parts are won.
+- **Then three with all five parts,** at 70, 60 and 50%, one after another, once all five pairs are won.
+- **A pair brings half of both page rewards once more:** a twentieth more on every level of a root, 2 and then 1 more level for makings and memories, a stronger last level of six studies, 3 more K-7s (111 at most). The last three bring core memories and the 5% alone. All 23 won make everything x3.07 as strong.
+- **Everything won before counts inside,** also for the struck parts.
+- **Always open, hours to orbit** (one bot run each, in this order): 26, 39, 31, 36, 65, then 15, 40, 108.
+- **A finished part** no longer says that it has nothing left to teach, because its pairs follow.
+- **Save:** version 6 once one of the eight is begun or won, no new entries. All 35 older test saves load, play on for 10 minutes and are written exactly as in 0.40.0. No pinned bot time moved; two are new.
+
 ## 0.40.0 (2026-12-24): every round makes her stronger, and 48 hours for time away
 Picks: "A. Everything +5% per round" and "48 hours for both, now". Fable wrote the texts, version 1.
 - **Each stray turning round won makes everything 5% stronger, for good,** on top of its page's reward: sap, growths made by growths, echoes, deadwood, study points, K-7s and the fire. They multiply, up to x2.08 with all 15. Rounds won before count; doing one again adds nothing more. Inside a turning the rounds of the other four parts count.
@@ -105,21 +115,3 @@ Picks: "A. Returns at once, plus 20× and 50×", version 1 of each new text, and
 - **Screen:** the report after an absence counts returns and echoes. What is folded open stays open and nothing jumps when a page is rebuilt.
 - **Hours from the kindling to orbit** with the switch on, always open / 10-minute / 3-minute looks: 7.6 / 12.2 / 16.4 (9.2 / 23.5 / 26.4 by hand).
 - **Save:** one new entry, `autoRet`; still version 2. All 26 older test saves play on for two hours exactly as in 0.29.4. No pinned bot time moved.
-
-## 0.29.4 (2026-12-24): battery and heat
-The owner plays on an older phone: "Both battery drain and heat are issues". Pick: "A. Calmer, and resting when untouched".
-- **Calmer:** Selene, the trunk and the rooms are drawn about 12 times a second (30 and 20 before), 30 while a page scrolls. Selene is a little less sharp. Glows, flames and shines move in small steps, and the numbers follow 4 times a second. Pulses stay exact.
-- **Resting:** after a minute without a touch nothing moves, and the numbers follow once a second. The game runs on; any touch wakes her.
-- **The small trunk** keeps clear lines with many rings: each stands for several. Before, 147 rings ran together into a brown disc.
-- **The voyage's year** stands beside the rings at the top.
-- **Measured** without a graphics chip, work of the processor on the Growths page: about 2,400 ms a second before, about 650 now, 63 at rest. A phone has a graphics chip, so its saving will differ.
-- **Rules, balance and save:** unchanged.
-
-## 0.29.3 (2026-12-23): Roots follow the last life alone, and echoes buy one of each
-Owner's asks: Like last life "should only use the last game, even if there are more points to spend", and grafted memory should be bought as "one of each affordable starting from most expensive to least expensive, then repeat until nothing can be bought anymore". First pick: "1. Repeat the last life's pattern"; once the cold review showed that it left out every root that opens later, the owner decided: "points accumulate, they do not get assigned, only player assigns them if one gets more after the previous life, then the next follows that".
-- **Roots, Like last life:** points the last life had no place for wait until the player places them, also those for a root it did not have. Before, they were shared evenly. The next life follows what stood at the return, with everything placed by hand; a shorter life leaves less to follow. The dot on the Roots tab shows that points wait.
-- **Grafted memory,** by the switch and by the Spend echoes button: rounds of one level of each memory there are echoes for, dearest first. Before, the dearest was bought again and again.
-- **Kindling to orbit, Roots shared evenly:** always open 9.2 h, from 11.7. Looks of 10 and of 3 minutes (averages of 7 start times): 23.5 and 26.2 h, from 26.8 and 26.2. The kindling comes at 10.2, 20.9 and 25.9 h, from 10.3, 21.5 and 25.9. A player who buys memory by hand, cheapest first, until the switch comes: kindling 3.2 h after the Crown, from 3.0. Four pinned bot tests changed with the pick.
-- **When the tree is lit in mid-life,** roots placed by hand stay where they are; only the Ember root's points come free.
-- **Like last life rests on the player now:** placed at each look, about as fast as before; never placed, up to 124 points lie unused (`measured.md`).
-- **Save:** unchanged.

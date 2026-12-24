@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.40.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Challenges: step 3 of 4 waits for the owner's go (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.41.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. Challenges: step 4 of 4, the outgrown Eddy, waits for the owner's go (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -48,7 +48,7 @@
 - `S.held`: a life since the Eddy had sap enough for Tessaly (`heldBack`); the list of 20 lives forgot it.
 
 ## Feats and the first hour (0.33.0)
-- Owner's pick "A. Even steps + feats" (2026-12-24), texts version 1. Measurements and scripts: `first-hour/` in the shared folder. Tests: the end of `rules.test.js` and `saves.test.js`, `feats` in `browser.js`.
+- Owner's pick "A. Even steps + feats" (2026-12-24), texts version 1. Scripts: `first-hour/`. Tests: `feats` in `browser.js`.
 - **Even steps:** Boughs cost 3e6, Burls 1e10 and open at 21 root points.
 - **Feats:** `FEATS` in `rules.js`, 24 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV` hangs on how many there are: `FEAT_END` 10 for all. **More feats:** at the end of the list, and raise `FEAT_END` by the same ratio, or whoever has all 24 loses sap.
 - `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and all 24 once through the Eddy (`fromSave`).
@@ -58,7 +58,6 @@
 How both work: `measured.md`. **A new section must add its steps to the year** (`LEG`), and a new story moment needs its `at`. The names in the scripts share one space: a rules function must not have the name of one in `app.js`.
 
 ## The texts (0.14.0)
-- The owner approved a full rewrite (2026-12-23). Read-through copy: the Claude Doc "Selene Loop 0.14.0: new texts to read".
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23).
@@ -96,7 +95,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - `scroll-padding-top` holds the small header's height, for panels that scroll into view. Up to 360 px wide a panel (`.pick`) puts its text below its name and button; otherwise the longest one (406 px) no longer fits between the bars.
 - `js/ship.js` draws on one hidden WebGL canvas and copies to the page: `SHIP.ship(canvas, state, seconds)` and `SHIP.room(canvas, name, part, seconds)`. `pictures` in `app.js` calls them for what is in sight, about 12 times a second, and 30 while a page scrolls (`frame`). With "Moving trunk" off the rooms are the still pictures and the ship is one still picture, drawn again when her state or her height changes. Behind a pop-up she stands still too.
 - **Her state is read from the game, never saved** (`shipState`): wounds closed (in thirds for the one being mended), sap from the Galleries on, WARDEN's lights with the Heartwood, green with the gardens and their K-7s, a flame for each step of the fire, better wood with the hull, the Heartwood and New bark. **A new section or act can add its own look there.**
-- **To spare the battery** (0.29.4, owner's pick): she is drawn at 1.5 times the screen's points in place of 2, the numbers follow every `TICK` 250 ms, and the CSS movement goes in `steps`. After `REST_AT` (a minute) without a touch `rest` stops the frames and every CSS animation, and `step` plays and shows the game once a second. Any touch, scroll or key wakes her (`wake`). A new CSS animation needs steps. Tests: `K7.idle(ms)`.
+- **To spare the battery** (0.29.4): she is drawn at 1.5 times the screen's points, the numbers follow every `TICK` 250 ms, and the CSS movement goes in `steps`. After `REST_AT` (a minute) without a touch `rest` stops the frames and every CSS animation, and `step` plays and shows the game once a second. Any touch, scroll or key wakes her (`wake`). A new CSS animation needs steps. Tests: `K7.idle(ms)`.
 - Rooms: in the Log behind their sections (`SEC_ROOM`, owner, 0.19.0) and in the story (`ROOM_OF`): the Seedling Vaults, Roots, WARDEN, the gardens, the Grafts, and the stasis groves with "The sleepers" only there. The menus, the Bark and Ember stay still, because their buttons and flames sit on fixed places.
 - Her skin, the amber bubble and what happens without WebGL: `measured.md`.
 - Without a graphics chip she rests longer between pictures (`shipNext`, `measured.md`). The browser checks keep her still unless they are about motion; `K7.ship` gives them her state. **Not measured: battery on a phone.**
@@ -141,7 +140,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
 - `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest (or like the last return; both within `AHEAD`, see Act II). `S.crew` holds how many work at each of `POSTS`; no return takes one away.
-- **Move all** (0.28.0, owner's pick "Any time, echoes wait"): `moveCrew` lays every K-7 out anew by the choice that stands (`crewPlan`: post, evenly or like the last return, within `AHEAD`), as often as the player likes. Whoever is new at the listening roots after a move is counted in `S.late` and brings no echoes until a return has set it to 0 (`crewHeard`); without that, moving everyone there and back around each return reached the kindling in 8.86 h in place of 9.28. With it, that gains nothing. Scripts: the shared folder, `k7-redistribute/`.
+- **Move all** (0.28.0, owner's pick "Any time, echoes wait"): `moveCrew` lays every K-7 out anew by the choice that stands (`crewPlan`: post, evenly or like the last return, within `AHEAD`), as often as the player likes. Whoever is new at the listening roots after a move is counted in `S.late` and brings no echoes until a return has set it to 0 (`crewHeard`); without that, moving everyone there and back around each return reached the kindling in 8.86 h in place of 9.28. With it, that gains nothing.
 - A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place).
 
 ## The kindling (0.22.0)
@@ -158,7 +157,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - `doWinter` makes a new game and puts back only `SHIELDED`: the log, the counts, stored time, the switches and choices, the core. Everything else starts over. The desk is cleared when its study is hours away.
 - **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level, `coreShare` spreads them. A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds` is now the highest step taken, for older builds only.
 - **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. Scripts: `eddy-open/`.
-- Known and left: who goes back from Tessaly before orbit gets no waking in the log, so moments first told on that way again stand at year 480. It would need a new entry in the save.
+- Known and left: who goes back from Tessaly before orbit gets no waking in the log, so moments first told then stand at year 480.
 - **Open, options later:** the same short trips before Tessaly (82 of them, at every ninth step) still take sap to 1e300.
 - Gifts by `S.winters`: `KEEP_CODES` 1, `KEEP_HULL` 2, `KEEP_GROWTHS` 3, `KEEP_LAST` 4 (Whorls).
 - **Whorls** (`eddy:true` in `GROWTHS`, `tier4`, 55 points in Roots) only once `S.winters` > 0.
@@ -176,17 +175,18 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
-## Challenges: stray turnings (0.38.0 to 0.40.0)
-- Owner's picks (2026-12-24): "A. The whole ladder", steps 1 and 2, and "Replace them now" for the five goals of 0.35.0. Plan: `roadmap.md`; scripts: `fresh-challenges/`, `harder-rounds/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
+## Challenges: stray turnings (0.38.0 to 0.41.0)
+- Owner's picks (2026-12-24): "A. The whole ladder", "Replace them now" for the five goals of 0.35.0, and "A. Five pairs at a third" for step 3. Plan: `roadmap.md`; scripts: `fresh-challenges/`, `harder-rounds/`, `several-parts/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
 - **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. Stored time stays with its game; time still to play goes along.
 - `TRIALS`: `page`, `round` (1 to 3), `share` (.5, .25, then 0, or .1 for WARDEN and Grafts). `roundOpen`: a round opens once the one before it on its page is won. A last level can be 0: divide by it only through `part1` in `app.js`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home.
+- **Several parts struck (0.41.0):** five pairs (`pages`, no `round`) and three with all five (`pages` and `round`); neither has a `page`. Ask `struck`, `gives` and `kindOf` in place of `page`, and `partOf` for a share of whole things. `needs` lists what opens one. Inside, everything won counts but what this very turning brought (`counts`). `gift` is `thirds`, then 4 and 5 with one and two pairs of a page won: `DUG`, `MORE_LV`, `TEND_BY`, `part` and `top` go by it.
 - **Rewards count in thirds:** `thirds(S, page)` is 0 to 3, the rounds won; a goal of 0.35.0 (`S.lone`) counts as 3. `S.tries[id]`: `n`, `set` (most core memories), `ms` (best), `eddy`, `pay`, `last`, `news` (orbit reached, not told yet).
 - **Every round won makes everything 5% stronger** (0.40.0, owner's pick "A. Everything +5% per round"): `roundsWon` counts `S.tries`, `allV` takes `roundV` of it. Repeats and pages won whole as `S.lone` add nothing. Inside a challenge its own page's rounds don't count, because `beginTrial` leaves them at home. Numbers: `changelog.md`; scripts: `harder-rounds/`; texts: `round-strength/`.
-- Saves: version 4 only with a challenge begun or done, 5 only with a later round (`laterRound`); others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
+- Saves: version 4 only with a challenge begun or done, 5 only with a later round, 6 only with several parts struck (`trialV`); others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
 - **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
 
 ## The larger unit for sap (0.37.0)
-- Owner's pick "1. Your rule, three rounds, room first" (2026-12-24), its first push. Tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`. Script that compares two builds: `bigger-sap/` in the shared folder.
+- Owner's pick "1. Your rule, three rounds, room first" (2026-12-24), its first push. Tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`. Script: `bigger-sap/`.
 - **`S.big`:** from orbit on, for good, `life.sap`, `life.made`, `best`, `sapAll`, `hist[].sap`, `trip.best` and `trips[].s.best` count in units of `SAP_BIG` (2^665, about 1.53e200). `bigSap` turns them over once, at the end of the pulse in which `arrived` is true. The ceiling is 1.53e500. A power of two never rounds, so play stays the same to the last digit.
 - **Every price or goal in sap is divided by `sapU(S)`, and sap is shown by `fmtSap(S, x)`, never `fmt`.** Bars use `logSap`. A new entry that holds sap goes into `bigSap`, and one kept across the change (as in `catchUp`) needs its unit beside it.
 - Saves: version 3 with `big` for those games only; all others are still written as version 2. Builds up to 0.36.0 call a version 3 save newer and leave it alone.
@@ -201,7 +201,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Arrival:** `ORBIT` 1e205 sap in one life (1e173 before 0.29.0, 1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose (`arrived`); it stays made in the Eddy, and the story ends Act II there. The game runs on.
 - A save from before is told of Tessaly again, because its last paragraph is new; `fight` missing is how it is known.
 - Always open, Selene is clear 0.6 h after the Boughs open and the hive loose after 1.6 h. After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
-- Bots: `{orbit:true}`. Scripts: `act2-sections/`.
+- Bots: `{orbit:true}`.
 
 ## Automation (older rules: `measured.md`)
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner). `S.auto` is read by nothing; it stays in the save for older builds.

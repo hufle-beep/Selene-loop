@@ -204,7 +204,7 @@ test('K-7s moved to the listening roots in this life (0.28.0) come through a sav
 test('a game of 0.30.0 with returns by themselves and 50 times the speed comes through a save whole; in every older game the switch is off', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-self-return.json'), S = R.fromSave(o); assert.ok(o.autoRet === true && o.pace === 50 && o.winters === 1); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o), held:false, fixed:[], feats:ALL});
   const b = rt(S), n = S.returns; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.returns > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/self-return|held|feats|lone|posts|big|v4|v5/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/self-return|held|feats|lone|posts|big|v4|v5|v6/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
 });
 // Saves are safe from loss (0.31.0)
 test('no save there has been and no game that is played holds a broken number', () => {
@@ -245,7 +245,7 @@ test('sap enough for Tessaly in a life since the Eddy is remembered: older saves
 
 test('feats come through a save; an older game has those its sections prove, the rest shows on the next pulse, and tampered ones come back clean', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-feats.json'), S = R.fromSave(o); assert.ok(o.feats.length > 5 && o.feats.length < 20); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o)}); const b = rt(S), n = S.feats.length; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.feats.length > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/feats|lone|posts|big|v4|v5/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/feats|lone|posts|big|v4|v5|v6/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
   const h = play('open', {maxH:4, goal:3}).state; assert.deepEqual([...h.feats].sort().join(), ALL.slice(0, 20).sort().join(), 'the Heartwood does prove the first twenty');
   const at = feats => R.fromSave({...o, feats}).feats; assert.deepEqual([at(['ring5', 'ring5', 'x', 'constructor', 3, null, 'runner']), at([]), at('ring5'), at({length:3})], [['ring5', 'runner'], [], [], []]);
 });
@@ -313,3 +313,10 @@ test('a save in a later round, beside one or after one is version 5 and comes ba
   for (const f of ['v4-turning.json', 'v4-back.json']) assert.equal(wr(R.fromSave(two(f))).v, 4, f);
 });
 test('levels a turning does not allow are cut on loading, also down to none', () => { const S = R.fromSave({...two('v5-round2.json'), trial:'bark3', bark:{resin:7, knife:1e9}, study:{flow:99}}); assert.ok(R.BARK.every(x => S.bark[x.id] === 0)); assert.equal(S.study.flow, 15); });
+// Several parts struck (0.41.0): only a save that knows one of these turnings is written as version 6
+test('a save in a pair, beside one or after one is version 6 and comes back whole; without one it stays as it was', () => {
+  const o = two('v6-pair.json'), wr = S => JSON.parse(R.toSave(S)); assert.deepEqual([o.v, o.trial, o.beside.length, Object.keys(o.tries).length], [6, 'mindgardens', 1, 16]); const S = R.fromSave(o); assert.deepEqual(wr(S), o); assert.deepEqual(R.holes(S), []); const T = rt(S); R.advance(S, 600e3); R.advance(T, 600e3); assert.deepEqual(wr(T), wr(S));
+  assert.ok(R.changeGame(S)); assert.deepEqual([wr(S).v, wr(rt(S)).beside[0].trial], [6, 'mindgardens'], 'beside'); assert.ok(R.giveUp(S)); assert.equal(wr(S).v, 6, 'one is won'); delete S.tries.graftsgardens; assert.equal(wr(S).v, 5); assert.ok(R.beginTrial(S, 'mindgardens')); assert.equal(wr(S).v, 6, 'begun'); assert.equal(R.crewMax(S), 105);
+  for (const [f, v] of [['v4-turning.json', 4], ['v5-round2.json', 5]]) assert.equal(wr(R.fromSave(two(f))).v, v, f);
+  const L = R.fromSave({...o, study:{flow:99, tempo:99}, crew:{beds:99}}); assert.deepEqual([L.study.flow, L.study.tempo], [5, 3], 'levels past a third are cut');
+});

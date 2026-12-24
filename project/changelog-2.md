@@ -2,6 +2,24 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.29.4 (2026-12-24): battery and heat
+The owner plays on an older phone: "Both battery drain and heat are issues". Pick: "A. Calmer, and resting when untouched".
+- **Calmer:** Selene, the trunk and the rooms are drawn about 12 times a second (30 and 20 before), 30 while a page scrolls. Selene is a little less sharp. Glows, flames and shines move in small steps, and the numbers follow 4 times a second. Pulses stay exact.
+- **Resting:** after a minute without a touch nothing moves, and the numbers follow once a second. The game runs on; any touch wakes her.
+- **The small trunk** keeps clear lines with many rings: each stands for several. Before, 147 rings ran together into a brown disc.
+- **The voyage's year** stands beside the rings at the top.
+- **Measured** without a graphics chip, work of the processor on the Growths page: about 2,400 ms a second before, about 650 now, 63 at rest. A phone has a graphics chip, so its saving will differ.
+- **Rules, balance and save:** unchanged.
+
+## 0.29.3 (2026-12-23): Roots follow the last life alone, and echoes buy one of each
+Owner's asks: Like last life "should only use the last game, even if there are more points to spend", and grafted memory should be bought as "one of each affordable starting from most expensive to least expensive, then repeat until nothing can be bought anymore". First pick: "1. Repeat the last life's pattern"; once the cold review showed that it left out every root that opens later, the owner decided: "points accumulate, they do not get assigned, only player assigns them if one gets more after the previous life, then the next follows that".
+- **Roots, Like last life:** points the last life had no place for wait until the player places them, also those for a root it did not have. Before, they were shared evenly. The next life follows what stood at the return, with everything placed by hand; a shorter life leaves less to follow. The dot on the Roots tab shows that points wait.
+- **Grafted memory,** by the switch and by the Spend echoes button: rounds of one level of each memory there are echoes for, dearest first. Before, the dearest was bought again and again.
+- **Kindling to orbit, Roots shared evenly:** always open 9.2 h, from 11.7. Looks of 10 and of 3 minutes (averages of 7 start times): 23.5 and 26.2 h, from 26.8 and 26.2. The kindling comes at 10.2, 20.9 and 25.9 h, from 10.3, 21.5 and 25.9. A player who buys memory by hand, cheapest first, until the switch comes: kindling 3.2 h after the Crown, from 3.0. Four pinned bot tests changed with the pick.
+- **When the tree is lit in mid-life,** roots placed by hand stay where they are; only the Ember root's points come free.
+- **Like last life rests on the player now:** placed at each look, about as fast as before; never placed, up to 124 points lie unused (`measured.md`).
+- **Save:** unchanged.
+
 ## 0.29.2 (2026-12-23): Tessaly waits for three times through the Eddy
 Owner's pick: "A. Tessaly waits for 3 times through".
 - **The rule:** Tessaly needs its sap, as before, and three times through the Eddy. With sap enough and too few times Selene stays in the Contested Boughs and the fire goes on growing. The hint then shows at once, and the top bar counts the times. New lines by Fable on the Eddy page, in the help and in the bar.

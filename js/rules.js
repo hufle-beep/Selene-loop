@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 5, BUILD = '0.40.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.41.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -68,21 +68,22 @@ const UPS = {}, ups = list => list.forEach(x => { UPS[x.id] = x; x.val = []; });
 // mid: [level, what it gives], where a last level once was (0.26.0): the levels up to it are worth what they always were, and those after it climb on to end from there.
 // esc: every level adds more than the one before it, 1, 2, 3 ... parts of the way to end. Such an upgrade makes everything stronger: see allV (owner, 2026-12-23).
 // far, more: so many levels past the last one, up to that value, for whoever has left the page alone once (LONE). They climb on in equal ratios.
-const lvlOf = (x, l) => x.more && l > x.max ? (l >= x.max + x.more ? x.far : x.end * Math.pow(x.far / x.end, (l - x.max) / x.more)) : x.esc ? 1 + (x.end - 1) * l * (l + 1) / (x.max * (x.max + 1)) : x.mid && l > x.mid[0] ? (l >= x.max ? x.end : x.mid[1] * Math.pow(x.end / x.mid[1], (l - x.mid[0]) / (x.max - x.mid[0]))) : x.mid ? stretch({...x, max:x.mid[0], end:x.mid[1]}, l) : stretch(x, l);
+// top: as many levels again, up to that value, once both pairs with the page are won (0.41.0).
+const lvlOf = (x, l) => x.more && l > x.max ? (l === x.max + x.more ? x.far : l > x.max + x.more ? l >= x.max + 2 * x.more ? x.top : x.far * Math.pow(x.top / x.far, (l - x.max - x.more) / x.more) : x.end * Math.pow(x.far / x.end, (l - x.max) / x.more)) : x.esc ? 1 + (x.end - 1) * l * (l + 1) / (x.max * (x.max + 1)) : x.mid && l > x.mid[0] ? (l >= x.max ? x.end : x.mid[1] * Math.pow(x.end / x.mid[1], (l - x.mid[0]) / (x.max - x.mid[0]))) : x.mid ? stretch({...x, max:x.mid[0], end:x.mid[1]}, l) : stretch(x, l);
 const stretch = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.add ? (x.from ?? 1) + (x.end - (x.from ?? 1)) * l / x.max : (x.from || 1) * Math.pow(x.end / (x.from || 1), l / x.max);
-// part: what the one extra level of a study is worth while only one or two thirds of its page's reward are won (t of 3)
-const lvl = (id, l, t) => { const x = UPS[id], v = x.val; if (t > 0 && t < 3 && l > x.max) return x.part[t - 1]; return v[l] === undefined ? v[l] = lvlOf(x, l) : v[l]; };
+// part: what the one extra level of a study is worth by t, its page's gift: one or two thirds of the reward won, then one pair and two on top of the whole (3 is far)
+const lvl = (id, l, t) => { const x = UPS[id], v = x.val; if (t > 0 && t !== 3 && l > x.max) return x.part[t < 3 ? t - 1 : t - 2]; return v[l] === undefined ? v[l] = lvlOf(x, l) : v[l]; };
 
 // Grafted memory: bought with echoes, kept until the Eddy. kin: opens with the kindling. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
 const MEMORY = [
-  {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, end:4e20, more:3, far:4e21, eff:l => `All sap \u00d7${fx(lvl('sap', l))}`,            txt:'Every growth draws richer sap.'},
+  {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, end:4e20, more:3, far:4e21, top:4e22, eff:l => `All sap \u00d7${fx(lvl('sap', l))}`,            txt:'Every growth draws richer sap.'},
   {id:'pulse', name:'Quicker Heartwood', base:4,   g:2.6,  max:20, end:2, eff:l => `Pulses \u00d7${fx(lvl('pulse', l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
   {id:'ring',  name:'Softer grain',      base:8,   g:2.8,  max:18, end:4, mid:[12, 5], from:8, eff:l => `Base step between sap rings \u00d7${fx(lvl('ring', l))}${l ? ', \u00d78 without it' : ''}`, txt:'Sap rings close sooner.', req:['pulse', 1]},
-  {id:'gain',  name:'Louder echoes',     base:10,  g:2.6,  max:30, end:2000, mid:[20, 500], more:3, far:3000, eff:l => `Echoes \u00d7${fx(lvl('gain', l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
+  {id:'gain',  name:'Louder echoes',     base:10,  g:2.6,  max:30, end:2000, mid:[20, 500], more:3, far:3000, top:4500, eff:l => `Echoes \u00d7${fx(lvl('gain', l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
   {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6, end:3e7, from:10,  eff:l => `Start each life with ${fx(startSap(l))} sap`,      txt:'The next pod is left with something to drink.', req:['sap', 1]},
   {id:'tier1', max:1, open:'roots'}, {id:'tier2', max:1, open:'roots'}, {id:'tier3', max:1, open:'roots'}, {id:'tier4', max:1, open:'roots'}, {id:'warden', max:1, open:'heartwood'},   // in saves since the first builds
-  {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], more:3, far:2500, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
-  {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, more:3, far:16, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
+  {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], more:3, far:2500, top:3100, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
+  {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, more:3, far:16, top:28, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
   {id:'keep',  name:'Fire-keeping',      base:1e10, g:5, max:12, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('keep', l))}`, txt:'Each new seedling knows by the sound of the fire what all of Selene needs.', req:['sap', 1], kin:true},
 ];
 const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
@@ -105,14 +106,14 @@ const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
 // The Shattered Bark: deadwood buys these. They are kept until the Eddy.
 const WOUND_P = 30;   // pulses to mend one wound
 const BARK = [
-  {id:'resin',  name:'Resin seams',     base:6,  g:1.75, max:60, end:1e7, mid:[40, 7e5], more:3, far:1.5e7, eff:l => `All sap \u00d7${fx(lvl('resin', l))}`,       txt:'Sealed bark loses less sap to the dark.'},
-  {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:30, end:1000, mid:[20, 200], more:3, far:1600, eff:l => `Deadwood \u00d7${fx(lvl('knife', l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
+  {id:'resin',  name:'Resin seams',     base:6,  g:1.75, max:60, end:1e7, mid:[40, 7e5], more:3, far:1.5e7, top:2.2e7, eff:l => `All sap \u00d7${fx(lvl('resin', l))}`,       txt:'Sealed bark loses less sap to the dark.'},
+  {id:'knife',  name:'Bark-knife kit',  base:8,  g:1.9, max:30, end:1000, mid:[20, 200], more:3, far:1600, top:2500, eff:l => `Deadwood \u00d7${fx(lvl('knife', l))}`,      txt:'Cleaner cuts, more wood worth keeping.'},
   {id:'hands',  name:'Practised hands', base:15, g:2.6, max:8, end:10, from:WOUND_P,  eff:l => `Work at the Bark takes ${woundPulses(l)} pulses`, txt:'Every wound and every cut goes quicker.'},
   {id:'sinew',  name:'Taut sinews',     base:10, g:2.1, max:15, end:2, eff:l => `Pulses \u00d7${fx(lvl('sinew', l))} as fast`, txt:'Living cord strung through the mended wood carries the beat sooner.'},
-  {id:'marrow', name:'Marrow lining',   base:2e4, g:2.8, max:25, end:20, mid:[15, 6], more:3, far:28, eff:l => `Echoes \u00d7${fx(lvl('marrow', l))}`,       txt:'Mended wood carries echoes better.', ret:true},
-  {id:'ledger', name:'Sounding boards', base:60, g:2.4, max:25, end:5, mid:[15, 2], more:3, far:7, eff:l => `Study points \u00d7${fx(lvl('ledger', l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
-  {id:'cradle', name:'Cradle beams',    base:1000, g:2.6, max:20, end:3, mid:[15, 2], more:3, far:4, eff:l => `K-7s grow \u00d7${fx(lvl('cradle', l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
-  {id:'kiln',   name:'Kiln',            base:1e8, g:3, max:12, end:4, more:3, far:6, eff:l => `The fire grows \u00d7${fx(lvl('kiln', l))} as fast`, txt:'Dries deadwood until it burns slow and clean.', sec:5},
+  {id:'marrow', name:'Marrow lining',   base:2e4, g:2.8, max:25, end:20, mid:[15, 6], more:3, far:28, top:40, eff:l => `Echoes \u00d7${fx(lvl('marrow', l))}`,       txt:'Mended wood carries echoes better.', ret:true},
+  {id:'ledger', name:'Sounding boards', base:60, g:2.4, max:25, end:5, mid:[15, 2], more:3, far:7, top:10, eff:l => `Study points \u00d7${fx(lvl('ledger', l))}`, txt:'Thin sound wood, hung where WARDEN can hear the hull work.', sec:3},
+  {id:'cradle', name:'Cradle beams',    base:1000, g:2.6, max:20, end:3, mid:[15, 2], more:3, far:4, top:5, eff:l => `K-7s grow \u00d7${fx(lvl('cradle', l))} as fast`, txt:'Old beams, planed smooth, to hold the garden beds.', sec:4},
+  {id:'kiln',   name:'Kiln',            base:1e8, g:3, max:12, end:4, more:3, far:6, top:9, eff:l => `The fire grows \u00d7${fx(lvl('kiln', l))} as fast`, txt:'Dries deadwood until it burns slow and clean.', sec:5},
   {id:'ash',    name:'Ash glaze',       base:2e13, g:3, max:12, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('ash', l))}`, txt:'Ash and resin, rubbed into the bark, so that the fire\u2019s heat stays in all of Selene.', sec:7},
 ];
 // Without a real end (max only keeps the numbers finite; no game gets near it): they come once everything above is full, so that deadwood always has a use (owner, 2026-12-23).
@@ -126,13 +127,13 @@ const BB = {}; BARK.forEach(x => BB[x.id] = x);
 // Prices follow what a level is worth: hours each study saves the test players on the way to the Canopy Gardens, against the sap study (before 0.8.0).
 const STUDY_P = 30;
 const STUDIES = [
-  {id:'flow',  name:'Sap flow',       base:2000, g:2.6, per:10, max:15, end:1e12, mid:[10, 1e10], more:1, part:[1.4e12, 1.8e12], far:2.5e12, eff:(l, t) => `All sap \u00d7${fx(lvl('flow', l, t))}`,                 txt:'Where the sap goes, and where it is lost.'},
-  {id:'form',  name:'Growth forms',   base:1400, g:2.6, max:15, end:30, mid:[10, 15], more:1, part:[32, 33], far:35, eff:(l, t) => `Growths made by growths \u00d7${fx(lvl('form', l, t))}`, txt:'Why a Bough knows how to make a Taproot.'},
-  {id:'recall', name:'Root recall',   base:1100, g:2.6, max:15, end:200, mid:[10, 60], more:1, part:[215, 230], far:250, eff:(l, t) => `Echoes \u00d7${fx(lvl('recall', l, t))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
+  {id:'flow',  name:'Sap flow',       base:2000, g:2.6, per:10, max:15, end:1e12, mid:[10, 1e10], more:1, part:[1.4e12, 1.8e12, 4e12, 6e12], far:2.5e12, eff:(l, t) => `All sap \u00d7${fx(lvl('flow', l, t))}`,                 txt:'Where the sap goes, and where it is lost.'},
+  {id:'form',  name:'Growth forms',   base:1400, g:2.6, max:15, end:30, mid:[10, 15], more:1, part:[32, 33, 38, 41], far:35, eff:(l, t) => `Growths made by growths \u00d7${fx(lvl('form', l, t))}`, txt:'Why a Bough knows how to make a Taproot.'},
+  {id:'recall', name:'Root recall',   base:1100, g:2.6, max:15, end:200, mid:[10, 60], more:1, part:[215, 230, 280, 310], far:250, eff:(l, t) => `Echoes \u00d7${fx(lvl('recall', l, t))}`,                 txt:'How the wood keeps what a seedling knew.', ret:true},
   {id:'tempo', name:'The slow beat',  base:1200, g:2.6, max:10, end:2, eff:(l, t) => `Pulses \u00d7${fx(lvl('tempo', l))} as fast`,           txt:'What the Heartwood waits for between two beats.'},
-  {id:'grain', name:'Deadwood grain', base:500,  g:2.6, max:15, end:500, mid:[10, 110], more:1, part:[560, 630], far:700, eff:(l, t) => `Deadwood \u00d7${fx(lvl('grain', l, t))}`,               txt:'Which wood still holds after the shower.'},
-  {id:'nurse', name:'Seedling care',  base:1200, g:2.6, max:15, end:3, mid:[10, 2], more:1, part:[3.3, 3.6], far:4, eff:(l, t) => `K-7s grow \u00d7${fx(lvl('nurse', l, t))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
-  {id:'hearth', name:'Hearthfire',   base:200000, g:2.4, max:10, end:7, more:1, part:[7.6, 8.3], far:9, eff:(l, t) => `The fire grows \u00d7${fx(lvl('hearth', l, t))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
+  {id:'grain', name:'Deadwood grain', base:500,  g:2.6, max:15, end:500, mid:[10, 110], more:1, part:[560, 630, 830, 1000], far:700, eff:(l, t) => `Deadwood \u00d7${fx(lvl('grain', l, t))}`,               txt:'Which wood still holds after the shower.'},
+  {id:'nurse', name:'Seedling care',  base:1200, g:2.6, max:15, end:3, mid:[10, 2], more:1, part:[3.3, 3.6, 4.5, 5], far:4, eff:(l, t) => `K-7s grow \u00d7${fx(lvl('nurse', l, t))} as fast`,           txt:'What a seedling needs that nobody wrote down.', sec:4},
+  {id:'hearth', name:'Hearthfire',   base:200000, g:2.4, max:10, end:7, more:1, part:[7.6, 8.3, 10, 11.5], far:9, eff:(l, t) => `The fire grows \u00d7${fx(lvl('hearth', l, t))} as fast`,     txt:'How a tree can carry a fire and stay whole.', sec:5},
   {id:'steady', name:'Steady burning',  base:3e9, g:2.2, max:10, end:3, esc:true, eff:(l, t) => `Everything \u00d7${fx(lvl('steady', l))}`, txt:'How an even fire keeps the whole of Selene at work.', sec:8},
 ];
 const SB = {}; STUDIES.forEach(x => SB[x.id] = x);
@@ -155,6 +156,7 @@ BARK.forEach(x => x.lone = 'bark'); STUDIES.forEach(x => x.lone = 'mind'); MEMOR
 // what it can do, until orbit. S.trial is the challenge this very game is ('' in the normal one), S.beside the other game, at rest, as it is saved ([] when there is none), and S.tries what has been
 // won: n times, set the most core memories one try has set, ms the quickest, eddy the times through the Eddy in all tries, pay and last what the last one paid and how long it took.
 // A page's reward comes in thirds, one for each of its three rounds. Whoever won it whole as a thing left alone keeps it whole.
+const ALL5 = LONE.map(x => x.id);
 const TRIALS = [
   {id:'roots1', page:'roots', round:1, share:.5, name:'Sparse roots', cut:'half the root points', rule:'Only every second ring you close gives a root point, so there are half as many to place; later growths still open by the rings closed.', txt:'Here the shower came through the root deck. Every other channel is fused shut, black and smooth as glass. The rings close as always, and every second one finds no channel to open.', gift:'For good: the core has learned what one root can carry. Every level of a root counts a thirtieth more.', note:'Stray turning: only every second ring gives a root point. The switch places those that come.'},
   {id:'bark1', page:'bark', round:1, share:.5, name:'Thin bark', cut:'the Bark at half', rule:'Everything made from deadwood stops at half its levels.', txt:'Here the shower split the trunk. Every bowl in it is cracked halfway down and holds what lies below the crack. You fill each one that far, and stack the rest of the deadwood beside the trunk.', gift:'For good: the core has learned how much half a bowl can do. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.', note:'Stray turning: everything made from deadwood stops at half its levels. The switch stops there by itself.'},
@@ -172,19 +174,38 @@ const TRIALS = [
   {id:'mind3', page:'mind', round:3, share:.1, name:'Shortest studies', cut:'one level a study', rule:'Each of WARDEN\u2019s studies stops at its first level; from the Ember Crown on, the study points left over go to its codes.', txt:'Here the shower left the mind core one clear thought on each subject. Her WARDEN gives every study its first finding and then says, \u201cThat is all I have.\u201d What it is asked after that goes to its codes, once the Ember Crown is open.', gift:'For good: WARDEN has learned which finding all the others stand on. The last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more again.', note:'Stray turning: every study stops at its first level. Moving on by itself stops there too, and from the Ember Crown on the study points left over go to the codes.'},
   {id:'grafts3', page:'grafts', round:3, share:.1, name:'Faintest memory', cut:'memories at a tenth', rule:'Each grafted memory stops at a tenth of its levels, and Pod reserve takes none.', txt:'Here the shower burned the wood that remembers down to one living seam. It holds a tenth of what a K-7 lays down, and it has nothing to leave in the next pod. Each one sprouts dry, knowing that there is work and little else.', gift:'For good: the core has learned how much will go into one seam. 1 more level for the memories of sap, echoes, study points and the fire, 3 in all.', note:'Stray turning: every grafted memory stops at a tenth of its levels, and Pod reserve takes none. The switch stops there by itself.'},
   {id:'gardens3', page:'gardens', round:3, share:0, name:'No hands', cut:'no K-7 at a post', rule:'No K-7 works at a post; all wait along the beds, and they still count for returns and the fire.', txt:'Here the shower took the posts themselves. The beds are whole, the K-7s sprout as always, and there is nowhere to send a single one. At each pulse they walk to where the posts stood, look, and walk back.', gift:'For good: the core has learned what a K-7 is worth before it lifts a hand. 2 more K-7s, 6 in all, so the Gardens hold 105.', note:'Stray turning: no K-7 works at a post, so sharing out sends none. All wait along the beds and still count for returns and the fire.'},
-], TI = {}; LONE.forEach(x => x.rounds = []); TRIALS.forEach(x => { TI[x.id] = x; LI[x.page].rounds.push(x.id); });
+  // several parts struck at once (0.41.0, owner's pick "A. Five pairs at a third"): each part is in two of the pairs. Without a page of their own: ask struck, or pages
+  {id:'graftsgardens', pages:['grafts', 'gardens'], share:1 / 3, name:'Faint hands', cut:'Grafts, Gardens: a third', rule:'Each grafted memory stops at a third of its levels. A third of the K-7s work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower came in two bursts. The first went through the gardens and left one place in three at the posts. The second went through the wood that remembers, which now keeps a third of what each K-7 lays down. So few of them work, and each of those sprouts knowing a third of its task.', gift:'For good: the core has learned how several part memories make one pair of sure hands. The memories of sap, echoes, study points and the fire take more levels, and the Gardens hold 3 more K-7s.'},
+  {id:'mindgardens', pages:['mind', 'gardens'], share:1 / 3, name:'Few answers', cut:'WARDEN, Gardens: a third', rule:'Each of WARDEN\u2019s studies stops at a third of its levels. A third of the K-7s work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower broke up small and stayed inside her as dust. It lies thick on the gardens, where one place in three at the posts is clear. It has got into the mind core as well, and her WARDEN finds a third of each study under it. The K-7s along the beds have a great many questions, and it has few answers.', gift:'For good: the core has learned what can be found out by trying. The last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more, and the Gardens hold 3 more K-7s.'},
+  {id:'rootsgrafts', pages:['roots', 'grafts'], share:1 / 3, name:'Faint roots', cut:'Roots, Grafts: a third', rule:'Only every third ring you close gives a root point, and later growths still open by the rings closed. Each grafted memory stops at a third of its levels.', txt:'Here the worst of the shower was the blow itself. It rang her like a bell, and things shook loose below: two channels in three closed up, and the wood that remembers let go of most of what it held. Every third ring gives you a root to lay, and you sprout knowing a third of how to lay it.', gift:'For good: the core has learned that a root can hold a memory as well as sap. Every level of a root counts a twentieth more, and the memories of sap, echoes, study points and the fire take more levels.'},
+  {id:'rootsbark', pages:['roots', 'bark'], share:1 / 3, name:'Sparse wood', cut:'Roots, Bark: a third', rule:'Only every third ring you close gives a root point, and later growths still open by the rings closed. Everything made from deadwood stops at a third of its levels.', txt:'Here the shower knocked her off her line, and she has flown with a lean ever since. Sap gathers on the low side. Two channels in three lie too high to feed a root, and every bowl on the trunk holds what a tilted bowl will hold, which is a third.', gift:'For good: the core has learned which way sap wants to go. Every level of a root counts a twentieth more, and the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire take more levels.'},
+  {id:'barkmind', pages:['bark', 'mind'], share:1 / 3, name:'Thin findings', cut:'Bark, WARDEN: a third', rule:'Everything made from deadwood stops at a third of its levels, and so does each of WARDEN\u2019s studies.', txt:'Here the shower opened her resin lines, and the resin ran a long way before it set. Each bowl on the trunk is two thirds full of it, hard as stone. It reached the mind core too, and her WARDEN can see the rest of every study through it. \u201cLegible,\u201d it says. \u201cOut of reach.\u201d', gift:'For good: WARDEN has learned how its findings end, from a WARDEN that had years to look at them. The makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire take more levels, and the last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more.'},
+  {id:'all1', pages:ALL5, round:1, share:.7, name:'Struck all over', cut:'all five parts at 70%', rule:'The shower struck all five parts, and 70% of each is left: of the root points, of the levels of everything made from deadwood, of each study and of each grafted memory, and of the K-7s at posts. The other K-7s wait along the beds, and they still count for returns and the fire.', txt:'Here the shower was fine as sand and went through the whole of her. No part was spared and no part was ruined. In every turning before this one the whole parts carried the struck ones. Here nothing is whole.', gift:'For good: the core has learned to bring her in with no whole part to lean on. Everything is 5% stronger, and the core memories set there come home.'},
+  {id:'all2', pages:ALL5, round:2, share:.6, name:'Struck deeper', cut:'all five parts at 60%', rule:'The shower struck all five parts, and 60% of each is left: of the root points, of the levels of everything made from deadwood, of each study and of each grafted memory, and of the K-7s at posts. The other K-7s wait along the beds, and they still count for returns and the fire.', txt:'Here the shower came back. The second pass found what the first had left standing, in every part of her. Her WARDEN has stopped listing what is damaged and keeps a shorter list of what works.', gift:'For good: the core has learned how her parts hold one another up. Everything is 5% stronger, and the core memories set there come home.'},
+  {id:'all3', pages:ALL5, round:3, share:.5, name:'Half of everything', cut:'all five parts at 50%', rule:'The shower struck all five parts, and 50% of each is left: of the root points, of the levels of everything made from deadwood, of each study and of each grafted memory, and of the K-7s at posts. The other K-7s wait along the beds, and they still count for returns and the fire.', txt:'Here the shower took half of everything she has. Her WARDEN has done the sum and gives it unasked: half a ship, and the whole distance still to go. It has found no Selene struck harder than this one that still flies.', gift:'For good: the core has learned that half of her will carry all of them. Everything is 5% stronger, and the core memories set there come home.'},
+], TI = {}; LONE.forEach(x => { x.rounds = []; x.pairs = []; }); TRIALS.forEach(x => { TI[x.id] = x; if (x.page) LI[x.page].rounds.push(x.id); });
+TRIALS.forEach(x => { if (!x.page && !x.round) x.pages.forEach(p => LI[p].pairs.push(x.id)); });
+// needs: what has to be won before one opens. A round the one before it, a pair the last rounds of both parts, the first with all five every pair
+TRIALS.forEach((x, i) => { x.needs = x.round > 1 ? [x.page ? LI[x.page].rounds[x.round - 2] : TRIALS[i - 1].id] : x.page ? [] : x.round ? TRIALS.filter(y => !y.page && !y.round).map(y => y.id) : x.pages.map(p => LI[p].rounds[2]); });
+const SEVERAL = {roots:'Stray turning: the rings you close give {share} of the root points, and the switch places those that come.', bark:'Stray turning: everything made from deadwood stops at {share} of its levels, and the switch stops there by itself.', mind:'Stray turning: every study stops at {share} of its levels, and moving on by itself stops there too.', grafts:'Stray turning: every grafted memory stops at {share} of its levels, and the switch stops there by itself.', gardens:'Stray turning: {share} of the K-7s work at posts, and sharing out stops there by itself.'};   // what a page says in a turning with several parts struck
+const struck = (x, page) => x.page ? x.page === page : x.pages.includes(page);
+const partOf = (n, share) => Math.floor(n * share + 1e-9);   // a share of n whole things: .7 of 110 is 77, though the number falls just short of it
 // These are asked many times a pulse, so the usual game, with nothing won and no challenge, comes first and is quick
 const thirds = (S, page) => { if (S.lone.length > 0 && S.lone.includes(page)) return 3; const r = LI[page].rounds, t = S.tries; return t[r[0]] === undefined ? 0 : t[r[1]] === undefined ? 1 : t[r[2]] === undefined ? 2 : 3; };   // of the page's reward: the rounds won, one after another
-const shareOf = (S, page) => S.trial === '' || TI[S.trial].page !== page ? 1 : TI[S.trial].share;   // what this game may use of the page
-const fullLv = (S, x) => x.more ? x.max + Math.ceil(x.more * thirds(S, x.lone) / 3) : x.max;
-const topLv = (S, x) => S.trial === '' || !x.lone || x.open ? (x.more ? fullLv(S, x) : x.max) : Math.floor(fullLv(S, x) * shareOf(S, x.lone));      // the last level in this game
-const DUG = [1, 1 + .1 / 3, 1 + .2 / 3, 1.1], PRACTISED = 5;      // PRACTISED: grounds of the Watch won once, in any time through the Eddy, are fought this many times as fast
+// The pairs bring half of both page rewards once more (0.41.0). gift: 0 to 3 for the thirds, 4 and 5 with one pair and two. In a challenge about that page alone thirds is 0, so the pairs rest there too
+const gift = (S, page) => { const t = thirds(S, page); if (t < 3) return t; const p = LI[page].pairs, w = S.tries; return 3 + (w[p[0]] !== undefined) + (w[p[1]] !== undefined); };
+const shareOf = (S, page) => S.trial === '' || !struck(TI[S.trial], page) ? 1 : TI[S.trial].share;   // what this game may use of the page
+const MORE_LV = [0, 1, 2, 3, 5, 6];   // levels past the last one, by gift. A study has one, worth more each time
+const fullLv = (S, x) => x.more ? x.max + (x.more === 1 ? +(thirds(S, x.lone) > 0) : MORE_LV[gift(S, x.lone)]) : x.max;
+const topLv = (S, x) => S.trial === '' || !x.lone || x.open ? (x.more ? fullLv(S, x) : x.max) : partOf(fullLv(S, x), shareOf(S, x.lone));      // the last level in this game
+const DUG = [1, 1 + .1 / 3, 1 + .2 / 3, 1.1, 1.15, 1.2], PRACTISED = 5;      // PRACTISED: grounds of the Watch won once, in any time through the Eddy, are fought this many times as fast
 const MARKS = 5, TRIPS = 20;         // what is timed in each time through: the Crown, the kindling, Tessaly, the hive, orbit; and how many past ones are kept
 
 // The Canopy Gardens: seedlings are tended one after another, each taking more pulses than the last. Each works at one post until the player has all of them laid out anew.
 const TEND_P = 4000, TEND_G = 1.12, TEND_MAX = 99, TEND_MORE = 6;   // TEND_MORE: so many more once the posts were left alone (LONE); ask crewMax
-const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_MORE * thirds(S, 'gardens') / 3;
-const crewWork = S => S.trial === '' ? crewMax(S) : Math.floor(crewMax(S) * shareOf(S, 'gardens'));   // so many may stand at posts
+const TEND_BY = [0, 2, 4, TEND_MORE, 9, 12];   // by gift
+const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_BY[gift(S, 'gardens')];
+const crewWork = S => S.trial === '' ? crewMax(S) : partOf(crewMax(S), shareOf(S, 'gardens'));   // so many may stand at posts
 const POSTS = [
   {id:'sapline', name:'The sap lines',    per:2.5,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
   {id:'beds',    name:'The root beds',    per:1.15, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck.'},
@@ -344,7 +365,7 @@ const powers = g => { const t = []; return l => t[l] === undefined ? t[l] = Math
 GROWTHS.forEach(x => { x.pow = powers(x.g); x.powU = []; });
 // The same in the larger unit. Past what a number holds the power is worked out in two halves
 const powBig = (x, l) => x.powU[l] === undefined ? x.powU[l] = isFinite(Math.pow(x.g, l)) ? Math.pow(x.g, l) / SAP_BIG : Math.pow(x.g, l >> 1) / SAP_BIG * Math.pow(x.g, l - (l >> 1)) : x.powU[l];
-const dug = S => S.lone.length === 0 && S.tries.roots1 === undefined ? 0 : thirds(S, 'roots');   // here, in studyV and in crewMax a game with nothing won is told by name first: a pulse asks them dozens of times, and time away got slower without it
+const dug = S => S.lone.length === 0 && S.tries.roots1 === undefined ? 0 : gift(S, 'roots');   // here, in studyV and in crewMax a game with nothing won is told by name first: a pulse asks them dozens of times, and time away got slower without it
 GRAFTS.forEach(x => x.deep = DUG.map(() => []));
 const graftAt = (id, l, deep) => { if (!deep) return lvl(id, l); const x = GB[id], v = x.deep[deep], d = DUG[deep]; return v[l] === undefined ? v[l] = x.add || x.esc ? 1 + (lvl(id, l) - 1) * d : Math.pow(lvl(id, l), d) : v[l]; };
 const coreV = (S, id) => coreAt(id, S.core[id]);
@@ -352,9 +373,9 @@ const memV = (S, id) => lvl(id, S.mem[id]), barkV = (S, id) => lvl(id, S.bark[id
 const graftV = (S, id) => graftAt(id, S.life.graft[id], dug(S));
 const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
-const studyV = (S, id) => { const l = S.study[id]; return S.lone.length === 0 && S.tries.mind1 === undefined ? lvl(id, l) : l > SB[id].max ? lvl(id, l, thirds(S, 'mind')) : lvl(id, l); };
+const studyV = (S, id) => { const l = S.study[id]; return S.lone.length === 0 && S.tries.mind1 === undefined ? lvl(id, l) : l > SB[id].max ? lvl(id, l, gift(S, 'mind')) : lvl(id, l); };
 const rootPts = S => rings(S) + coreV(S, 'root');                                      // one for each ring, and those of the core
-const rootMay = S => S.trial === '' ? rootPts(S) : Math.floor(rootPts(S) * shareOf(S, 'roots'));                     // those that can be placed
+const rootMay = S => S.trial === '' ? rootPts(S) : partOf(rootPts(S), shareOf(S, 'roots'));                     // those that can be placed
 const graftPts = S => S.sec < 1 || S.lock === 'roots' ? 0 : rootMay(S) - graftAll(S);
 // What makes everything stronger: sap, growths made by growths, echoes, deadwood, study points, the speed at which K-7s grow, and the fire
 const k7All = S => k7Twice(S) ? 1 + (K7_ALL - 1) * crewAll(S) * (crewAll(S) + 1) / (TEND_MAX * (TEND_MAX + 1)) : 1;
@@ -424,7 +445,7 @@ const pulseRingMs = S => Math.ceil(pulseReq(S.life.pr) / pulseN(S)) * pulseMs(S)
 const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a hint: nothing in the rules depends on it
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && added(S, MB[id]) && (!r || S.mem[r[0]] >= r[1]); };
-BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + (x.more || 0); l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
+BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + 2 * (x.more || 0); l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
 const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 // Nothing more to make: at its last level, or it would do nothing any more. The lit tree needs no Kiln until it is kindled, and after the last K-7 no logs.
 const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= crewMax(S));
@@ -761,11 +782,12 @@ function takeUp(S, g, rest){
   const o = {at:S.at, run:S.run + g.run, due:S.due + g.due}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
   Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was});
 }
-const roundOpen = (S, id) => TI[id].round === 1 || S.tries[LI[TI[id].page].rounds[TI[id].round - 2]] !== undefined;   // a round opens once the one before it has been won
+const roundOpen = (S, id) => TI[id].needs.every(k => S.tries[k] !== undefined);
+const counts = (id, k) => id !== k && !(TI[id].page && TI[k].page === TI[id].page);   // does k, once won, count inside the challenge id?
 function beginTrial(S, id){
   if (!Object.hasOwn(TI, id) || !trialOpen(S) || !roundOpen(S, id) || S.beside.length) return false;
-  const g = newGame(S.at), page = TI[id].page; g.trial = id;   // of all that has been won, the rewards of the other pages count in it, and nothing else
-  g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (TI[k].page !== page) g.tries[k] = Object.assign({}, S.tries[k]);
+  const g = newGame(S.at), page = TI[id].page; g.trial = id;   // of all that has been won, the rewards of the other pages count in it, and nothing else. With several parts struck all of it does, but for what this very challenge brought
+  g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k]);
   takeUp(S, g, true); return true;
 }
 function changeGame(S){ if (!S.beside.length) return false; takeUp(S, fromSave(S.beside[0], true), true); return true; }
@@ -826,7 +848,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   const is = Object.hasOwn(TI, o.trial) && typeof o.trial === 'string', b = !inner && Array.isArray(o.beside) && o.beside.length ? fromSave(o.beside[0], true) : null;
   if (!inner && (is ? !b || b.trial !== '' : b && b.trial === '')) return null;
   S.trial = is ? o.trial : ''; if (b) S.beside = [plain(b)];
-  if (o.tries && typeof o.tries === 'object') for (const x of TRIALS) { const t = o.tries[x.id]; if (t && typeof t === 'object' && !(is && TI[S.trial].page === x.page)) S.tries[x.id] = {n:Math.max(1, int(t.n)), set:int(t.set), ms:int(t.ms, 0, 1e15), eddy:int(t.eddy), pay:int(t.pay), last:int(t.last, 0, 1e15), news:t.news === true}; }
+  if (o.tries && typeof o.tries === 'object') for (const x of TRIALS) { const t = o.tries[x.id]; if (t && typeof t === 'object' && !(is && !counts(S.trial, x.id))) S.tries[x.id] = {n:Math.max(1, int(t.n)), set:int(t.set), ms:int(t.ms, 0, 1e15), eddy:int(t.eddy), pay:int(t.pay), last:int(t.last, 0, 1e15), news:t.news === true}; }
   if (is) S.lone = S.lone.filter(id => id !== TI[S.trial].page);
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
@@ -917,9 +939,9 @@ const newerSave = o => !!o && typeof o === 'object' && Number.isInteger(o.v) && 
 const COPY_AGE = [300000, 1800000, 7200000];
 function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= at[n] && now - at[n] < COPY_AGE[n])) n++; return n; }
 // A game as it is saved. What only a few games have is left out of all the others, so that these stay byte for byte what older builds write
-const laterRound = S => [S.trial, ...Object.keys(S.tries || {})].some(id => id && TI[id].round > 1);   // builds before 0.39.0 don't know these
+const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
 function plain(S){
-  const known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:known ? laterRound(S) || S.beside.some(laterRound) ? 5 : 4 : S.big ? 3 : 2}); delete o.told; if (!S.big) delete o.big;
+  const known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:known ? Math.max(trialV(S), ...S.beside.map(trialV)) : S.big ? 3 : 2}); delete o.told; if (!S.big) delete o.big;
   if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
