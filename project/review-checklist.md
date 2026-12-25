@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.52.0 (cold review): a choice another switch undoes at once, so a tap does nothing and loses what was chosen before; a damaged save whose unit hangs on a word nobody checks. Found by the full check: an entry the save leaves out at 0 is missing in the game laid away, so whatever adds it up there needs `|| 0`.
 - 0.51.0 (cold review): a new entry without an end in a list that is shared evenly takes from the others before they are full; a rule that lets the rest wait, harmless while nothing could use the rest; a clause of a help text set behind the "or" that ends its list.
 - 0.50.0 (cold review): a notice tied to a section number that the Eddy sets back, so it reaches those who have long had what it announces; a help line that lists everything without a last level and misses the newest.
 - 0.49.0 (cold review): a count put together from a list that leaves out the first entry, with a test that sets that entry by hand; an announcement moved to an earlier moment, which games already past it never hear.

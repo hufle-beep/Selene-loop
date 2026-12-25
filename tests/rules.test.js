@@ -246,14 +246,14 @@ test('the move-on switch takes the cheapest level next; the sorted list leaves o
   S.study.grain = 15; assert.deepEqual(R.studySort(S).map(x => x.id), ['recall', 'tempo', 'nurse', 'form', 'flow']); S.study.grain = 0;
   S.life.pts = 500 + 1100; S.move = true; R.studyFlow(S); assert.deepEqual([S.study.grain, S.study.recall, S.desk, S.life.pts], [1, 1, 'tempo', 0]);
   S.desk = 'flow'; S.life.pts = 10; R.studyFlow(S); assert.deepEqual([S.desk, S.put.flow], ['flow', 10]);   // a hand-picked study is finished first
-  S.life.pts = 1e12; R.studyFlow(S); for (const x of R.STUDIES) assert.equal(S.study[x.id], x.id === 'hearth' || x.sec > 5 ? 0 : x.max); assert.ok(S.life.pts > 0); R.studyFlow(S);
+  S.life.pts = 1e12; R.studyFlow(S); for (const x of R.STUDIES) assert.equal(S.study[x.id], x.id === 'hearth' || x.sec > 5 || x.orbit ? 0 : x.max, x.id); assert.ok(S.life.pts > 0); R.studyFlow(S);
 });
 test('each study does what its text says', () => {
   const val = {flow:S => R.sapMult(S), form:S => R.makes(S, 1), recall:S => R.echoGain(S), grain:S => R.woundYield(S), tempo:S => R.pulseSpeed(S), nurse:S => R.tendSpeed(S), hearth:S => R.fireGain(S), steady:S => R.allV(S)};
-  for (const x of R.STUDIES) { const S = H(S => { S.life.n[1] = 100; S.life.sr = 400; }), a = val[x.id](S); S.study[x.id] = 2; const r = val[x.id](S) / a, said = +x.eff(2).match(/\u00d7([\d.]+)/)[1]; assert.ok(Math.abs(r / said - 1) < 0.005, x.id + ' ' + r + ' ' + said); if (x.id !== 'steady') for (const y of R.STUDIES) if (val[y.id].toString() !== val[x.id].toString()) assert.equal(val[y.id](S), val[y.id](H(S => { S.life.n[1] = 100; S.life.sr = 400; })), x.id + ' leaves ' + y.id); }
+  for (const x of R.STUDIES.filter(x => !x.orbit)) { const S = H(S => { S.life.n[1] = 100; S.life.sr = 400; }), a = val[x.id](S); S.study[x.id] = 2; const r = val[x.id](S) / a, said = +x.eff(2).match(/\u00d7([\d.]+)/)[1]; assert.ok(Math.abs(r / said - 1) < 0.005, x.id + ' ' + r + ' ' + said); if (x.id !== 'steady') for (const y of R.STUDIES.filter(y => !y.orbit)) if (val[y.id].toString() !== val[x.id].toString()) assert.equal(val[y.id](S), val[y.id](H(S => { S.life.n[1] = 100; S.life.sr = 400; })), x.id + ' leaves ' + y.id); }
   for (const l of [1, 3]) assert.ok(Math.abs(+R.MEMORY.find(m => m.id === 'study').eff(l).match(/\u00d7([\d.]+)/)[1] - R.studyGain(W(S => S.mem.study = l))) < 0.01);
 });
-test('the first study prices follow what a level was measured to be worth: 100, 70, 55 and 25 of sap flow; the slow beat costs 60; each level costs 2.6 times the one before', () => { assert.deepEqual(['flow', 'form', 'recall', 'grain', 'tempo'].map(i => R.studyCost(W(), i)), [2000, 1400, 1100, 500, 1200]); assert.equal(R.studyCost(W(S => S.study.grain = 3), 'grain'), Math.floor(500 * Math.pow(2.6, 3))); assert.deepEqual(R.STUDIES.map(x => x.g), [2.6, 2.6, 2.6, 2.6, 2.6, 2.6, 2.4, 2.2]); });
+test('the first study prices follow what a level was measured to be worth: 100, 70, 55 and 25 of sap flow; the slow beat costs 60; each level costs 2.6 times the one before', () => { assert.deepEqual(['flow', 'form', 'recall', 'grain', 'tempo'].map(i => R.studyCost(W(), i)), [2000, 1400, 1100, 500, 1200]); assert.equal(R.studyCost(W(S => S.study.grain = 3), 'grain'), Math.floor(500 * Math.pow(2.6, 3))); assert.deepEqual(R.STUDIES.map(x => x.g), [2.6, 2.6, 2.6, 2.6, 2.6, 2.6, 2.4, 2.2, 10]); });
 test('studies: time away gives exactly what time played gives', () => {
   const mk = () => W(S => { S.returns = 5; S.move = true; S.autoBark = true; S.life.sr = 20; S.life.n[0] = 50; S.mem.study = 5; }), a = mk(), b = mk(); R.advance(a, 6 * 3600e3); for (let i = 0; i < 6 * 360; i++) R.advance(b, 10e3); assert.deepEqual(all(a), all(b)); assert.ok(R.STUDIES.some(x => a.study[x.id] > 0) && a.bark.resin > 0);
 });
@@ -351,10 +351,10 @@ test('while a pulse counts once, a bar starts again from 0, also when an upgrade
   const S = G(S => { S.sec = 4; S.wp = 29; S.tp = 1e6; S.bark.hands = 8; }); R.pulse(S); assert.deepEqual([S.wounds, S.wp, S.free, S.tp], [1, 0, 1, 0]);
 });
 // The kindling (0.22.0): WARDEN's codes, the fire that burns on, and one more upgrade for it on every page
-const lit = f => C(S => { ten(S); S.sec = 5; S.fire = 10; for (const x of R.STUDIES) S.study[x.id] = x.sec > 5 ? 0 : x.max; f && f(S); }), kindled = f => lit(S => { S.kindled = true; S.codes = R.CODES_P; f && f(S); }), far = f => kindled(S => { S.sec = 10; f && f(S); });   // far: all of Act II is open
+const lit = f => C(S => { ten(S); S.sec = 5; S.fire = 10; for (const x of R.STUDIES) S.study[x.id] = x.sec > 5 || x.orbit ? 0 : x.max; f && f(S); }), kindled = f => lit(S => { S.kindled = true; S.codes = R.CODES_P; f && f(S); }), far = f => kindled(S => { S.sec = 10; f && f(S); });   // far: all of Act II is open
 test('points no study can take go to the kindling codes, with a study chosen or none, and to nothing while one can still rise', () => {
   assert.equal(R.CODES_P, 8e10); for (const o of [{}, {desk:'flow'}, {move:true}]) { const S = lit(S => { Object.assign(S, o); S.life.pts = 1e9; }); assert.ok(R.codesOpen(S)); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts], [1e9, 0]); }
-  for (const x of R.STUDIES.filter(x => !(x.sec > 5))) { const S = lit(S => { S.study[x.id]--; S.life.pts = 1e3; }); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts, R.codesOpen(S)], [0, 1e3, false], x.id); }   // the last study only has to be chosen
+  for (const x of R.STUDIES.filter(x => !(x.sec > 5) && !x.orbit)) { const S = lit(S => { S.study[x.id]--; S.life.pts = 1e3; }); R.studyFlow(S); assert.deepEqual([S.codes, S.life.pts, R.codesOpen(S)], [0, 1e3, false], x.id); }   // the last study only has to be chosen
   const T = lit(S => { S.study.flow = 14; S.move = true; S.life.pts = 2e12; }); R.studyFlow(T); assert.deepEqual([T.study.flow, T.codes], [15, 8e10]); assert.ok(Math.abs(T.life.pts - (2e12 - 8e10 - Math.floor(2000 * Math.pow(2.6, 14)))) < 1, 'what is left after the codes stays'); assert.ok(!R.codesOpen(T), 'full codes take no more');
   const N = G(S => { S.sec = 4; S.life.pts = 1e9; for (const x of R.STUDIES) S.study[x.id] = x.max; }); R.studyFlow(N); assert.equal(N.codes, 0, 'not before the Crown');
   const E = lit(S => { S.fire = 3; S.life.pts = 5; }); R.studyFlow(E); assert.equal(E.codes, 5, 'also before the tree is lit');
@@ -601,7 +601,7 @@ test('the prices of the pick: what the first level costs and how much dearer eac
   const p = l => l.filter(x => !x.open && x.base).map(x => `${x.id} ${x.base} ${x.g} ${x.max}`);
   assert.deepEqual(p(R.MEMORY), ['sap 3 2.1 60', 'pulse 4 2.6 20', 'ring 8 2.8 18', 'gain 10 2.6 30', 'store 6 4 6', 'study 300 2.6 30', 'warm 10000000000 3 12', 'keep 10000000000 5 12', 'lasting 100000000000000000000 10 280']);
   assert.deepEqual(p(R.BARK.filter(x => !x.last)), ['resin 6 1.75 60', 'knife 8 1.9 30', 'hands 15 2.6 8', 'sinew 10 2.1 15', 'marrow 20000 2.8 25', 'ledger 60 2.4 25', 'cradle 1000 2.6 20', 'kiln 100000000 3 12', 'ash 20000000000000 3 12']);
-  assert.deepEqual(R.STUDIES.map(x => x.max), [15, 15, 15, 10, 15, 15, 10, 10]);
+  assert.deepEqual(R.STUDIES.map(x => x.max), [15, 15, 15, 10, 15, 15, 10, 10, 280]);
 });
 test('a full upgrade does in the game exactly what its last number says', () => {
   const base = f => G(S => { ten(S); S.sec = 5; S.life.sr = 60; S.life.n[1] = 1; f && f(S); });
@@ -939,32 +939,32 @@ test('the list of things left alone and its fifth line are told to nobody any mo
 const real = S => { const o = all(S), u = R.sapU(S); for (const [x, k] of [[o, 'best'], [o, 'sapAll'], [o.life, 'sap'], [o.life, 'made'], [o.trip, 'best'], ...o.hist.map(h => [h, 'sap'])]) x[k] *= u; delete o.big; delete o.v; delete o.trips; return o; };
 const orbit = f => G(S => { S.sec = 10; S.fire = 10; S.kindled = true; S.winters = 3; S.blaze = 12; S.wounds = 80; S.codes = R.CODES_P; S.won = S.fight.g = R.GROUNDS.length; S.life.made = S.best = S.sapAll = 1e205; S.life.sap = 1e204; S.life.n[0] = 1e90; S.life.sr = 90; S.trip.best = 1e205; S.told.tessaly = 1; f && f(S); });
 test('in orbit, and only then, a game counts its sap in the larger unit, on the pulse that brings her there', () => {
-  assert.ok(Math.log2(R.SAP_BIG) % 1 === 0 && R.SAP_BIG >= 1e200, 'a power of two, with room up to 1e500');
+  assert.ok(Math.log2(R.SAP_BIG) % 1 === 0 && R.SAP_BIG >= 1e300, 'a power of two, with room up to 1e600');
   for (const f of [S => S.fight.g--, S => { S.best = S.life.made = 1e204; S.life.n[0] = 0; }, S => { S.sec = 9; S.winters = 0; }]) { const S = orbit(f); R.pulse(S); assert.ok(!S.big && R.sapU(S) === 1 && all(S).v === 2); }
-  const S = orbit(), sap = S.life.sap; S.hist = [{n:1, e:1, r:1, ms:1, sap:3e190}]; S.trips = [{n:2, t:[], s:{best:4e180}}, {n:1, t:[]}]; S.life.n[0] = 0; R.pulse(S); assert.ok(S.big && all(S).v === 3);
+  const S = orbit(), sap = S.life.sap; S.hist = [{n:1, e:1, r:1, ms:1, sap:3e190}]; S.trips = [{n:2, t:[], s:{best:4e180}}, {n:1, t:[]}]; S.life.n[0] = 0; R.pulse(S); assert.ok(S.big && all(S).v === 7);
   const is = (x, y) => assert.ok(Math.abs(x * R.SAP_BIG / y - 1) < 1e-12, x + ' ' + y); is(S.best, 1e205); is(S.sapAll, 1e205); is(S.life.made, 1e205); is(S.trip.best, 1e205); is(S.hist[0].sap, 3e190); is(S.trips[0].s.best, 4e180); assert.ok(S.life.sap > 0 && S.life.sap * R.SAP_BIG <= sap); const best = S.best; R.bigSap(S); assert.equal(S.best, best, 'only once');
 });
 test('to the last digit the game plays the same in either unit, a new time through the Eddy too', () => {
-  const plumb = R.GRAFTS.find(x => x.id === 'below'); plumb.sec = 99; try {   // the Plumb root grows in the larger unit alone, so it stays shut here
+  const plumb = R.GRAFTS.find(x => x.id === 'below'), sum = R.STUDIES.find(x => x.id === 'sum'); plumb.sec = sum.sec = 99; try {   // the Plumb root and The remainder are there in the larger unit alone, so they stay shut here
   for (const back of [false, true]) {   // the fight has only begun, so neither game changes its unit by itself. All feats are met, because those after orbit wait for the larger unit
     const mk = () => orbit(S => { S.feats = ALL.slice(); S.fight.g = 0; S.autoGraft = S.autoBark = S.autoMem = S.autoRet = S.share = true; S.lone = ['bark', 'gardens']; S.life.sr = 120; S.crew.beds = 12; }), a = mk(), b = mk();
     R.bigSap(b); if (back) for (const S of [a, b]) { S.blaze = 30; R.doWinter(S); R.coreShare(S); } assert.ok(b.big && !a.big, 'the Eddy leaves it'); if (back) assert.equal(b.life.sap * R.SAP_BIG, 10);
     for (let i = 0; i < 3000; i++) { R.pulse(a); R.pulse(b); if (i === 1500) for (const S of [a, b]) R.doReturn(S); if (i % 100 === 0) assert.deepEqual(real(b), real(a), 'pulse ' + i); }
     assert.ok(!a.big && b.life.made > 0 && (back ? a.sec >= 4 : a.returns > 0), 'it got somewhere: ' + a.sec + ' ' + a.returns); assert.equal(R.makes(b, 0) * R.SAP_BIG, R.makes(a, 0)); assert.equal(R.makes(b, 1), R.makes(a, 1));
   }
-  } finally { delete plumb.sec; }
+  } finally { delete plumb.sec; delete sum.sec; }
 });
 test('prices, rings and the numbers on the screen go on past what a number holds', () => {
   const B = G(S => { S.big = true; }), near = (x, y, w) => assert.ok(Math.abs(x - y) < 1e-7, w + ' ' + x + ' ' + y), L = x => Math.log10(x) + Math.log10(R.SAP_BIG);
-  R.GROWTHS.forEach((g, i) => { for (const l of [0, 5, 400, 720]) { B.life.b[i] = l; near(L(R.growCost(B, i)), Math.log10(g.base) + l * Math.log10(g.g), g.id + ' ' + l); } }); B.life.b[0] = 2445; near(L(R.growCost(B, 0)), 1 + 2445 * Math.log10(1.6), 'the last Rootlet there is room for'); B.life.b[0] = 0;
-  for (const k of [0, 1, 100, 179, 180, 181, 182, 190]) near(L(R.sapReq(B, k)), Math.log10(50) + k * Math.log10(8) + k * k * Math.log10(1.02), 'sap ring ' + k);
+  R.GROWTHS.forEach((g, i) => { for (const l of [0, 5, 400, 720]) { B.life.b[i] = l; near(L(R.growCost(B, i)), Math.log10(g.base) + l * Math.log10(g.g), g.id + ' ' + l); } }); B.life.b[0] = 2935; near(L(R.growCost(B, 0)), 1 + 2935 * Math.log10(1.6), 'the last Rootlet there is room for'); B.life.b[0] = 0;
+  for (const k of [0, 1, 100, 179, 180, 181, 182, 190, 215]) near(L(R.sapReq(B, k)), Math.log10(50) + k * Math.log10(8) + k * k * Math.log10(1.02), 'sap ring ' + k);
   const S = G(), at = (G, x) => R.fmtSap(G, x), u = x => x / R.SAP_BIG; for (const x of [0, 7, 10, 999, 12345, 5e8, 1e13, 1e36, 1.23e150, 1e200, 9.99e204, 1e205, 1.32e231, 9.996e299]) assert.equal(at(B, u(x)), at(S, x), 'reads the same: ' + x);
-  assert.deepEqual([at(B, 1e200), at(B, 1e300)], ['1.53e400', '1.53e500']); assert.equal(at(B, Infinity), '\u221e', 'what one pulse would bring at the very end'); const p = 1e200 / (R.SAP_BIG / 1e200); assert.deepEqual([at(B, p * 1.000001), at(B, p * 9.99), at(B, p * 10.00001)], ['1.00e400', '9.99e400', '1.00e401']);
+  assert.deepEqual([at(B, 1e200), at(B, 1e300)], ['1.33e500', '1.33e600']); assert.equal(at(B, Infinity), '\u221e', 'what one pulse would bring at the very end'); const p = 1e200 / (R.SAP_BIG / 1e300); assert.deepEqual([at(B, p * 1.000001), at(B, p * 9.99), at(B, p * 10.00001)], ['1.00e500', '9.99e500', '1.00e501']);
   for (const x of [0, 10, 1e150, 1e250]) near(R.logSap(B, u(x)), Math.log10(1 + x), 'bar'); near(R.logSap(B, 1e200), 200 + Math.log10(R.SAP_BIG), 'bar');
 });
-test('sap ends at 1.5e500 in the larger unit, and nothing breaks there', () => {
-  const S = orbit(S => { S.told.orbit = 1; S.core.sap = S.core.all = 99; S.core.grow = 99; S.blaze = R.BLAZE_MAX; S.life.n = S.life.n.map(() => 1e290); S.life.b[0] = 2440; S.autoGraft = true; }); R.advance(S, 60000);
-  assert.ok(S.big && S.best === 1e300 && S.life.made === 1e300 && S.sapAll === 1e300 && S.life.b[0] > 2440 && S.life.b[0] < 2450); assert.deepEqual(R.holes(S), []); assert.ok(R.rings(S) > 200); assert.deepEqual(all(R.fromSave(all(S))), all(S), 'a save of it comes back whole'); assert.match(R.fmtSap(S, R.pulseN(S) * R.makes(S, 0)), /^(\u221e|\d\.\d\de\d+)$/);
+test('sap ends at 1.3e600 in the larger unit, and nothing breaks there', () => {
+  const S = orbit(S => { S.told.orbit = 1; S.core.sap = S.core.all = 99; S.core.grow = 99; S.blaze = R.BLAZE_MAX; S.life.n = S.life.n.map(() => 1e290); S.life.b[0] = 2930; S.autoGraft = true; }); R.advance(S, 60000);
+  assert.ok(S.big && S.best === 1e300 && S.life.made === 1e300 && S.sapAll === 1e300 && S.life.b[0] > 2930 && S.life.b[0] < 2940); assert.deepEqual(R.holes(S), []); assert.ok(R.rings(S) > 200); assert.deepEqual(all(R.fromSave(all(S))), all(S), 'a save of it comes back whole'); assert.match(R.fmtSap(S, R.pulseN(S) * R.makes(S, 0)), /^(\u221e|\d\.\d\de\d+)$/);
   { const T = orbit(S => { S.told.orbit = 1; S.trip.from = 0; S.trip.best = 1.239999e210; S.life.n[0] = 0; }); R.pulse(T); const want = R.fmtSap(T, T.trip.best); R.doWinter(T); assert.equal(want, '1.23e210'); assert.equal(R.fmtSap(T, T.trips[0].s.best), want, 'the tally says what the trip said'); }
 });
 // Challenges played as a fresh game beside the normal one (0.38.0)
@@ -1150,13 +1150,13 @@ test('a quarter and nothing: root points, posts, and a trunk that takes no deadw
   const B = begun('bark3'); lateIn(B); B.dead = 1e60; assert.ok(R.BARK.every(x => R.barkDone(B, x.id) && !R.mendBuy(B, x.id))); assert.ok(!R.barkOpen(B, 'newbark') && !R.barkOpen(B, 'log'), 'New bark and Nurse logs too'); const w = B.wounds; R.advance(B, 36e5); assert.ok(B.wounds > w && Object.values(B.bark).every(l => l === 0));
 });
 test('in the last round of WARDEN and of Grafts a tenth stays: one level a study, then the codes; no Pod reserve', () => {
-  const S = begun('mind3'); lateIn(S); S.sec = 5; S.free = 20; S.codes = 0; S.kindled = false; S.move = true; for (let i = 0; i < 40; i++) { S.life.pts += 1e6; R.pulse(S); } for (const x of R.STUDIES) assert.equal(S.study[x.id], x.sec > 5 ? 0 : 1, x.id); assert.ok(S.codes > 0 && R.studyV(S, 'flow') > 1);
+  const S = begun('mind3'); lateIn(S); S.sec = 5; S.free = 20; S.codes = 0; S.kindled = false; S.move = true; for (let i = 0; i < 40; i++) { S.life.pts += 1e6; R.pulse(S); } for (const x of R.STUDIES) assert.equal(S.study[x.id], x.sec > 5 || x.orbit ? 0 : 1, x.id); assert.ok(S.codes > 0 && R.studyV(S, 'flow') > 1);
   const M = begun('grafts3'); assert.deepEqual(R.MEMORY.filter(x => !x.open && !x.orbit).map(x => [x.id, R.topLv(M, x)].join(' ')), ['sap 6', 'pulse 2', 'ring 1', 'gain 3', 'store 0', 'study 3', 'warm 1', 'keep 1']); lateIn(M); M.echoes = 1e40; R.spendEchoes(M); assert.deepEqual([M.mem.sap, M.mem.pulse, M.mem.gain, M.mem.store], [6, 2, 3, 0]); assert.ok(!R.remember(M, 'store'));
 });
 // 0.42.0: seven more gifts, with which she outgrows the Eddy. A game about to go through for the time that makes n of them count
-const nearly = (n, f) => orbiter(S => { S.told.orbit = 1; S.won = R.GROUNDS.length; S.winters = n - 1; S.buds = 3 * n; S.blaze = 3 * n + 1; for (const x of R.MEMORY) if (!x.open && !x.orbit) S.mem[x.id] = 2; for (const x of R.BARK) S.bark[x.id] = 2; for (const x of R.STUDIES) S.study[x.id] = 2; S.crew.beds = 30; S.crew.hush = 12; S.free = 3; S.echoes = 77; S.dead = 88; f && f(S); });
+const nearly = (n, f) => orbiter(S => { S.told.orbit = 1; S.won = R.GROUNDS.length; S.winters = n - 1; S.buds = 3 * n; S.blaze = 3 * n + 1; for (const x of R.MEMORY) if (!x.open && !x.orbit) S.mem[x.id] = 2; for (const x of R.BARK) S.bark[x.id] = 2; for (const x of R.STUDIES) if (!x.orbit) S.study[x.id] = 2; S.crew.beds = 30; S.crew.hush = 12; S.free = 3; S.echoes = 77; S.dead = 88; f && f(S); });
 const GIFT_AT = {mem:R.KEEP_MEM, bark:R.KEEP_BARK, study:R.KEEP_STUDY, crew:R.KEEP_CREW, fire:R.KEEP_FIRE};
-const stays = S => ({mem:R.MEMORY.filter(x => !x.open && !x.orbit).every(x => S.mem[x.id] === 2), bark:R.BARK.every(x => S.bark[x.id] === 2), study:R.STUDIES.every(x => S.study[x.id] === 2), crew:S.crew.beds === 30 && S.crew.hush === 12 && S.free === 3, fire:S.fire === R.FIRE_MAX && S.kindled && S.sec === 10 && R.hiveLoose(S)});
+const stays = S => ({mem:R.MEMORY.filter(x => !x.open && !x.orbit).every(x => S.mem[x.id] === 2), bark:R.BARK.every(x => S.bark[x.id] === 2), study:R.STUDIES.every(x => x.orbit || S.study[x.id] === 2), crew:S.crew.beds === 30 && S.crew.hush === 12 && S.free === 3, fire:S.fire === R.FIRE_MAX && S.kindled && S.sec === 10 && R.hiveLoose(S)});
 const gone = S => ({mem:R.MEMORY.filter(x => !x.open).every(x => !S.mem[x.id]), bark:R.BARK.every(x => !S.bark[x.id]), study:R.STUDIES.every(x => !S.study[x.id]), crew:R.crewAll(S) === 0 && S.free === 0, fire:S.fire === 0 && !S.kindled && S.sec === 0 && S.fight.g === 0});
 test('the seven gifts: each stays from its count on and none before; what is loose still goes', () => {
   assert.deepEqual([R.KEEP_HIVE, R.KEEP_MEM, R.KEEP_BARK, R.KEEP_STUDY, R.KEEP_CREW, R.KEEP_FIRE, R.FREE], [8, 14, 20, 28, 36, 45, 60]);
@@ -1282,4 +1282,35 @@ test('the plumb root is told of once the nine are full and a point is left over,
   const says = (n, f) => R.tell(rooted(n, S => { for (const x of NINE) for (let i = 0; i < x.max; i++) R.graft(S, x.id); f && f(S); })).some(b => b.id === 'plumb');
   assert.deepEqual([says(FULL), says(FULL + 1), says(FULL + 1, S => R.graft(S, 'below')), says(FULL + 1, S => R.ungraft(S, 'echo')), says(FULL + 1, S => { S.big = false; })], [false, true, true, false, false]);
   const S = rooted(FULL + 5, S => { S.autoGraft = true; R.shareRoots(S); }); assert.ok(R.tell(S).some(b => b.id === 'plumb')); assert.ok(!R.tell(S).length && R.fromSave(all(S)).told.plumb, 'once');
+});
+// 0.52.0: the study after orbit. The same game, with every other study finished
+const read9 = f => settled(S => { for (const x of R.STUDIES) S.study[x.id] = x.orbit ? 0 : R.topLv(S, x); S.put.sum = 0; S.life.pts = 0; S.desk = ''; S.move = false; S.lock = ''; f && f(S); }), takes = S => R.studySort(S).map(x => x.id);
+test('the study after orbit is there at home from orbit on alone: never before, never in a turning', () => {
+  const A = read9(); assert.ok(A.big && A.trial === ''); assert.deepEqual(takes(A), ['sum']); assert.ok(R.choose(A, 'sum') && A.desk === 'sum'); A.big = false; assert.deepEqual(takes(A), []); assert.ok(!R.choose(A, 'sum'));
+  const B = read9(S => { S.big = false; S.move = true; S.life.pts = 1e30; }); R.studyFlow(B); assert.deepEqual([B.study.sum, B.life.pts], [0, 1e30]);
+  const T = read9(S => { S.study.sum = 9; S.desk = 'sum'; before(S, 'bark1'); delete S.tries.bark1; }); assert.ok(R.beginTrial(T, 'bark1')); T.sec = 10; T.kindled = true; for (const x of R.STUDIES) if (!x.orbit) T.study[x.id] = R.topLv(T, x); T.move = true; T.life.pts = 1e40; assert.deepEqual(takes(T), []); R.studyFlow(T); assert.equal(T.study.sum, 0); assert.equal(R.mainOf(T).study.sum, 9, 'at home it rests as it was');
+});
+test('the study after orbit: 1e20 points first, each level ten times dearer and everything 10% stronger, without a last one in reach', () => {
+  const S = read9(S => { S.desk = 'sum'; S.life.pts = 1e20 - 1e5; }); R.studyFlow(S); assert.deepEqual([S.study.sum, S.life.pts], [0, 0]); S.life.pts = 1e5; R.studyFlow(S); assert.deepEqual([S.study.sum, R.studyCost(S, 'sum')], [1, 1e21]); assert.ok(S.put.sum + S.life.pts < 2e4, 'paid in full, but for the last digits');
+  S.life.pts = 1.5e24; R.studyFlow(S); assert.equal(S.study.sum, 5); assert.equal(S.life.pts, 0); assert.ok(Math.abs(S.put.sum / 3.89e23 - 1) < 1e-9, 'the rest is in the next level: ' + S.put.sum);
+  const a = read9(), b = read9(S => { S.study.sum = 7; }), near = (x, y) => assert.ok(Math.abs(x / y - 1) < 1e-6, x + ' ' + y), w = Math.pow(1.1, 7); near(R.allV(b) / R.allV(a), w); for (const f of [S => R.makes(S, 2), R.woundYield, R.studyGain, R.tendSpeed, R.fireGain, R.echoGain, R.sapMult]) near(f(b) / f(a), w); assert.equal(R.pulseSpeed(a), R.pulseSpeed(b));
+  const x = R.STUDIES.at(-1); assert.deepEqual([x.id, x.eff(7)], ['sum', 'Everything \u00d7' + R.fx(w)]); const E = read9(S => { S.study.sum = 279; }); assert.ok(Number.isFinite(R.studyCost(E, 'sum')) && Number.isFinite(R.allV(E)));
+});
+test('the study after orbit comes behind every other one: with the move-on switch a study that can rise again goes first, chosen by hand it holds', () => {
+  for (const move of [true, false]) { const S = read9(S => { S.desk = 'sum'; S.move = move; S.study.flow--; S.study.tempo--; S.life.pts = 1e15; }); R.studyFlow(S); assert.deepEqual([S.study.flow === R.topLv(S, R.STUDIES[0]), S.study.tempo === 10, S.desk, S.life.pts], [move, move, 'sum', 0]); assert.ok(S.put.sum > (move ? 9e14 : 9.99e14) && (move ? S.put.sum < 1e15 : S.put.sum === 1e15)); }
+  const M = read9(S => { S.desk = 'flow'; S.move = true; S.study.flow--; S.life.pts = 5; }); R.studyFlow(M); assert.deepEqual([M.desk, M.put.flow], ['flow', 5], 'another one chosen by hand is still finished first');
+  assert.ok(R.studyLast(M, 'sum') && !R.studyLast(M, 'flow') && !R.choose(M, 'sum')); assert.deepEqual([M.desk, M.move], ['flow', true], 'chosen too early it leaves the desk alone'); M.move = false; assert.ok(!R.studyLast(M, 'sum') && R.choose(M, 'sum') && M.desk === 'sum'); const F = read9(S => { S.move = true; }); assert.ok(R.choose(F, 'sum') && F.desk === 'sum' && F.move, 'nothing else can rise');
+});
+test('the study after orbit goes with the others: a return keeps it, the Eddy takes it until the core keeps studies, and points don\u2019t wait for it then', () => {
+  const go = (n, move) => { const S = read9(S => { S.tries = {}; S.winters = n - 1; S.buds = 3 * n; S.blaze = 3 * n + 1; S.study.sum = 5; S.put.sum = 7; S.desk = 'sum'; S.move = move; }); assert.ok(R.doWinter(S) > 0); return [S.study.sum, S.put.sum, S.desk]; };
+  for (const move of [true, false]) assert.deepEqual([go(R.KEEP_STUDY - 1, move), go(R.KEEP_STUDY, move)], [[0, 0, ''], [5, 0, 'sum']]);
+  const S = read9(S => { S.study.sum = 5; S.put.sum = 7; S.life.sr = 900; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.study.sum, S.put.sum], [5, 7]);
+});
+test('the study after orbit is told of once the other eight are finished', () => {
+  const says = f => R.tell(read9(f)).some(b => b.id === 'sum'); assert.deepEqual([says(), says(S => { S.study.steady--; }), says(S => { S.big = false; }), says(S => { S.sec = 2; })], [true, false, false, false]);
+  const S = read9(); R.tell(S); assert.ok(!R.tell(S).length && R.fromSave(all(S)).told.sum, 'once');
+});
+test('with the ceiling at 1.3e600 a game goes on past the old one of 1.5e500: more sap, more sap rings', () => {
+  const S = settled(S => { S.autoMem = S.autoRet = S.autoGraft = S.share = S.move = true; for (const x of R.TRIALS) S.tries[x.id] = {n:1, set:600, ms:36e6, eddy:4, pay:600, last:36e6, news:false}; S.pts += 14000; }); R.advance(S, 2 * 36e5);
+  assert.match(R.fmtSap(S, S.best), /^\d\.\d\de5[3-7]\d$/); assert.ok(S.life.sr > 209 && S.life.b[0] > 2445, S.life.sr + ' ' + S.life.b[0]); assert.deepEqual(R.holes(S), []); assert.deepEqual(all(R.fromSave(all(S))), all(S));
 });

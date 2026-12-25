@@ -43,7 +43,7 @@ test('returning whenever the button lights: 16 returns to the kindling, each one
   for (; !S.kindled && t < 14 * 3600e3; t += 1000) {
     R.advance(S, 1000); if (!R.autoOpen(S)) for (let i = 5; i >= 0; i--) while (!R.growsSelf(S, i) && R.grow(S, i, 1)); if (R.autoGraftOpen(S)) S.autoGraft = true; else R.shareRoots(S); if (S.sec >= 3) S.move = S.autoBark = true; if (S.sec >= 4 && !S.share) R.shareOut(S);
     if (S.sec === 2) while (R.barkNext(S) && R.mendBuy(S, R.barkNext(S).id)); if (R.canReturn(S)) { first = first || t; const a = lv(); assert.ok(R.doReturn(S)); R.spendEchoes(S); if (lv() === a) idle++; }
-    if (first && !at.study && R.STUDIES.every(x => x.sec > 4 || S.study[x.id] === x.max)) at.study = t - first; if (first && !at.loud && S.mem.gain === 30) at.loud = t - first;
+    if (first && !at.study && R.STUDIES.every(x => x.sec > 4 || x.orbit || S.study[x.id] === x.max)) at.study = t - first; if (first && !at.loud && S.mem.gain === 30) at.loud = t - first;
   }
   assert.ok(S.kindled); assert.ok(S.returns >= 12 && S.returns <= 18, S.returns); assert.equal(idle, 0); assert.ok(at.study > 2.5 * 3600e3, at.study); assert.ok(!at.loud || at.loud > 3.5 * 3600e3, at.loud); assert.ok(S.mem.study < 30 && S.bark.resin < 60);
 });
