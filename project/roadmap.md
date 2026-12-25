@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.42.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.43.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -56,6 +56,7 @@ Last updated: 2026-12-25 (0.42.0). The order is Claude's proposal; the owner can
 - 0.40.0 every round won makes everything 5% stronger; time away counts up to 48 hours, stored or used at once.
 - 0.41.0 challenges, step 3: five turnings with two parts at a third, then three with all five parts at 70, 60 and 50%.
 - 0.42.0 challenges, step 4: seven more gifts with which she outgrows the Eddy. The whole ladder is done.
+- 0.43.0 every finished group of stray turnings makes each pulse count once more, 12 times with all eleven.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -99,7 +100,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
      - **Done in 0.40.0:** every round won makes everything 5% stronger. An automation reward for all three rounds of a page: open, options later.
   3. **Done in 0.41.0:** five pairs at a third, then all five parts at 70, 60 and 50%. Options and numbers: https://claude.ai/artifact/QpyZERHVnk5R3u1qL2SeVW. At 45% orbit stayed out of reach for 200 h.
   4. **Done in 0.42.0:** seven more gifts by the times through that count, the last at 60: she never has to go back. Options and numbers: https://claude.ai/artifact/2rjSg3SMQBLiicQ5fu717u.
-- **Next, picked: a shorter ladder** (owner, 2026-12-25: "almost 40 days to max out everything are a bit too much"). Each finished group of turnings (five parts, five pairs, all five together) adds 1 to how often a pulse counts, so 1 becomes 12, and the lit fire multiplies it. Pick "1. Your idea, everywhere": all 23 turnings take 440 h in place of 867. At home sap then reaches its ceiling within a week, so Act III needs a larger one. Numbers: https://claude.ai/artifact/7LZwECcXPZZsR3UXTWggma; scripts: `shorter-ladder/`.
+- **Done in 0.43.0: a shorter ladder** (owner, 2026-12-25: "almost 40 days to max out everything are a bit too much"). Each finished group of turnings adds 1 to how often a pulse counts, from 1 to 12, and the lit fire multiplies it. All 23 turnings take 440 h in place of 867. At home sap then stands at its ceiling within hours, so Act III needs a larger one. Numbers: https://claude.ai/artifact/7LZwECcXPZZsR3UXTWggma; scripts: `shorter-ladder/`.
 - **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
 - **A picture** for Tessaly. The owner sees drafts first.
 - The voyage's 480 years are used up at Tessaly, so an Act III would play there.
@@ -109,6 +110,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
+- **The number of cuts at the Bark** falls back to 1e9 on loading (found for 0.43.0): only the number shown, after about 490 h with all 23 turnings won. Open, options later.
 - **Two full stores when a stray turning ends:** settled (owner, 2026-12-24): "no growth or any stored time past 48 hours. everything above that is lost." It stays as it is.
 - **Five stories of the last single rounds:** new wording in 0.42.0 (Fable, the owner's pick).
 - **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.

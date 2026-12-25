@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.42.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.43.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -187,6 +187,8 @@ const TRIALS = [
 TRIALS.forEach(x => { if (!x.page && !x.round) x.pages.forEach(p => LI[p].pairs.push(x.id)); });
 // needs: what has to be won before one opens. A round the one before it, a pair the last rounds of both parts, the first with all five every pair
 TRIALS.forEach((x, i) => { x.needs = x.round > 1 ? [x.page ? LI[x.page].rounds[x.round - 2] : TRIALS[i - 1].id] : x.page ? [] : x.round ? TRIALS.filter(y => !y.page && !y.round).map(y => y.id) : x.pages.map(p => LI[p].rounds[2]); });
+// The eleven groups of challenges: the three rounds of a part, five times; each pair; and the three with all five parts. One finished makes every pulse count more (groupsWon)
+const GROUPS = LONE.map(x => x.rounds).concat(TRIALS.filter(x => !x.page && !x.round).map(x => [x.id]), [TRIALS.filter(x => !x.page && x.round).map(x => x.id)]);
 const SEVERAL = {roots:'Stray turning: the rings you close give {share} of the root points, and the switch places those that come.', bark:'Stray turning: everything made from deadwood stops at {share} of its levels, and the switch stops there by itself.', mind:'Stray turning: every study stops at {share} of its levels, and moving on by itself stops there too.', grafts:'Stray turning: every grafted memory stops at {share} of its levels, and the switch stops there by itself.', gardens:'Stray turning: at most {share} of the K-7s she can hold work at posts, and sharing out stops there by itself.'};   // what a page says in a turning with several parts struck
 const struck = (x, page) => x.page ? x.page === page : x.pages.includes(page);
 const partOf = (n, share) => Math.floor(n * share + 1e-9);   // a share of n whole things: .7 of 110 is 77, though the number falls just short of it
@@ -408,7 +410,10 @@ const milesWas = [];   // asked for before every pulse, and it hangs on the sect
 const milestones = S => { const m = S.mem, k = S.sec * 16 + (m.tier1 ? 1 : 0) + (m.tier2 ? 2 : 0) + (m.tier3 ? 4 : 0) + (m.tier4 ? 8 : 0); return milesWas[k] === undefined ? milesWas[k] = milesOf(S) : milesWas[k]; };
 const pulseSpeed = S => coreV(S, 'pulse') * milestones(S) * memV(S, 'pulse') * graftV(S, 'beat') * barkV(S, 'sinew') * studyV(S, 'tempo');
 const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
-const pulseN = S => 1 + S.fire + coreV(S, 'nerve');             // how many times a pulse counts: one more for each step of the fire, and for each level of the Contested Boughs in the core
+// Every group of challenges finished makes a pulse count once more before anything else does, from 1 up to 12, at home and inside the challenges (owner's pick "Your idea, everywhere", 2026-12-25).
+// A page's reward won whole as a thing left alone finishes no group, and what does not count inside a challenge finishes none there.
+const groupsWon = S => { const t = S.tries; let n = 0; for (const g of GROUPS) { let k = 0; while (k < g.length && t[g[k]] !== undefined) k++; if (k === g.length) n++; } return n; };
+const pulseN = S => (1 + S.fire + coreV(S, 'nerve')) * (1 + groupsWon(S));             // how many times a pulse counts: one more for each step of the fire, and for each level of the Contested Boughs in the core; all of it as often as the finished groups say
 const huskV = (S, id) => lvl(id, S.fight.up[id]);
 const k7Twice = S => S.sec >= TWICE || S.early;               // early: a game kindled in 0.22.0, where the kindling itself brought all five upgrades of Act II, keeps them open
 const fireK7 = S => Math.pow(FIRE_K7, crewAll(S));
@@ -760,13 +765,13 @@ function pulse(S, hold){
   while (L.made >= sapReq(S, L.sr) && L.sr < 500) L.sr++;
   while (L.pulses >= PULSE_SUM[L.pr + 1]) L.pr++;
   if (L.made > S.best) S.best = L.made;
-  if (S.sec >= 2) {   // the shortest wound takes 10 pulses and a pulse counts up to 16 times, so from the lit tree on one pulse can finish two
+  if (S.sec >= 2) {   // the shortest wound takes 10 pulses and a pulse can count hundreds of times, so one pulse can finish many
     const need = woundPulses(S.bark.hands); S.wp += K;
     if (S.wp >= need) { const q = Math.min(Math.floor(S.wp / need), Math.ceil(K / need)), d = q * woundYield(S); S.wp = over(S.wp, q * need, K); S.wounds += q; S.dead += d; S.deadAll += d; if (!hold) autoSpend(S); }
   }
   if (S.sec >= 4 && crewAll(S) < crewMax(S)) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; } }
   if (S.free > 0) crewFlow(S);   // at every pulse: once the ward-lock is lifted those who waited go to work, also when no more can grow
-  if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S); }   // with many levels of the core one pulse can fill it more than once, as at the Bark
+  if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S); }   // with many levels of the core, or groups finished, one pulse can fill it more than once, as at the Bark
   const was = S.sec;
   while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at / sapU(S) && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && S.winters < TIMES && !hasCrossed(S))) break; S.sec++; }
   if (S.sec > was && was < WATCH) hiveGone(S);
