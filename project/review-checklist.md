@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.51.0 (cold review): a new entry without an end in a list that is shared evenly takes from the others before they are full; a rule that lets the rest wait, harmless while nothing could use the rest; a clause of a help text set behind the "or" that ends its list.
 - 0.50.0 (cold review): a notice tied to a section number that the Eddy sets back, so it reaches those who have long had what it announces; a help line that lists everything without a last level and misses the newest.
 - 0.49.0 (cold review): a count put together from a list that leaves out the first entry, with a test that sets that entry by hand; an announcement moved to an earlier moment, which games already past it never hear.
 - 0.48.0 (cold review): advice that compares equal steps at unequal prices, with a test that repeats the same measure; a report that starts counting where the page opened, though what it tells of began before; advice drawn from a state the player has already left behind.

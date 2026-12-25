@@ -18,13 +18,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.12.0:** older builds load the save, but drop the levels of New bark and Nurse logs; the deadwood in them is gone. Copy the save first.
 
-**Going back past 0.13.0:** nothing is lost, only the look changes.
-
-**Going back past 0.14.0:** nothing is lost, only the texts change.
-
-**Going back past 0.15.0:** nothing is lost. Older builds show no year.
-
-**Going back past 0.16.0:** nothing is lost, only the look changes.
+**Going back past 0.13.0, 0.14.0, 0.15.0 or 0.16.0:** nothing is lost, only the look or the texts change; before 0.15.0 there is no year.
 
 **Going back past 0.17.0:** nothing is lost. Older builds give the old numbers for the same levels.
 
@@ -65,6 +59,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.44.0:** older builds load the save, but drop the 24 newer feats, so all sap is up to ten times less, and show at most 1 billion cuts at the Bark. Back in 0.44.0 the feats are met again as their goals are reached.
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
+
+**Going back past 0.51.0:** older builds load the save without the points in the Plumb root; they are free again.
 
 **Going back past 0.50.0:** older builds load the save, but drop the levels of All hands; the echoes in them are gone. Copy the save first.
 
@@ -152,10 +148,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-earlier-switches` | 0.48.0 (`7e11932`), before both switches of the Grafts page with the first return |
 | `fallback/2026-12-25-before-turning-returns` | 0.47.0 (`96e3c58`), before returns by themselves in the turnings |
 | `fallback/2026-12-25-before-lasting-memory` | 0.49.0 (`7ff5180`), before the memory after orbit and its new entry in the save |
+| `fallback/2026-12-25-before-lasting-root` | 0.50.0 (`c42e0f9`), before the root after orbit and its new entry in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.50.0 (`c42e0f9`) | All hands, a memory after orbit | full `check.sh` |
 | 0.49.0 (`7ff5180`) | both switches of the Grafts page with the first return | full `check.sh` |
 | 0.48.0 (`7e11932`) | returns by themselves in the turnings, a fuller away report | full `check.sh` |
 | 0.47.0 (`96e3c58`) | switches that come along, the next turning by itself | full `check.sh` |

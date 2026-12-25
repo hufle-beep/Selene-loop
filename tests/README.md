@@ -50,5 +50,7 @@
 - in `eddyGoes`, `> 0` against `>= 0` for the core memories set: whenever the hint shows there is a kindled step beyond the furthest, so at least one is set. The comparison is a second guard against an endless loop.
 - in `groupsWon`, `<` against `<=` at the end of a group: no turning stands there, so the count stops at the same place.
 - in `huskBest`, `<` against `<=` for a full upgrade: it can't be bought, so it is passed over all the same, and the 300 states tried name the same one; `n < TRY_MAX` or one second more; `+ 1` against `+ 2`: all three count one more alike; `>` against `>=`: which of two that carry equally far is named.
+- in `freeCoal`, `more > 0` against `>= 0`: with 0 the plan is copied and nothing added;
+- in `shareRoots`, `low < Infinity` against `<=` for the root without a last level (the line below asks again), `l > top` against `>=` and `l < low` against `<=`: the highest and the lowest stay the same.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.
