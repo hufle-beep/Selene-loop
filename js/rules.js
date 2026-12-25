@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.46.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.47.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -415,7 +415,7 @@ const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, root
 function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -525,12 +525,12 @@ const barkFull = S => BARK.every(x => x.last || x.sec > ACT1 || barkDone(S, x.id
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
 // One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
 // What she has learned to do by herself lies in the memory core: once the Eddy has touched her (S.winters) these stay open.
-const autoOpen = S => S.sec >= 1 || S.winters > 0 || !!S.told.auto;        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
+const autoOpen = S => S.sec >= 1 || S.winters > 0 || !!S.told.auto || brings(S, 'roots');        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
 const growsSelf = (S, i) => isOpen(S, i) && (autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
-const autoGraftOpen = S => S.sec >= 2 || S.winters > 0 || S.autoGraft;     // on since before 0.5.0: it stays until it is switched off
-const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem;         // the same: 0.5.0 to 0.7.0 opened it with the Bark
+const autoGraftOpen = S => S.sec >= 2 || S.winters > 0 || S.autoGraft || brings(S, 'roots');     // on since before 0.5.0: it stays until it is switched off
+const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem || brings(S, 'grafts');         // the same: 0.5.0 to 0.7.0 opened it with the Bark
 const autoRetOpen = S => S.sec >= 6 || S.winters > 0;       // the Long Current: with the first returns it would throw lives away before memory can spend itself (measured: the kindling at 29.7 h in place of 10.2)
-const autoBarkOpen = S => S.sec >= 3 || S.winters > 0;
+const autoBarkOpen = S => S.sec >= 3 || S.winters > 0 || brings(S, 'bark');
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
 const studyFull = (S, id) => S.study[id] >= topLv(S, SB[id]);
 const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(SB[id].g, S.study[id]));
@@ -683,7 +683,7 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock'];
 // What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
@@ -860,7 +860,7 @@ function advance(S, ms, hold){
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
-    if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game
+    if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game, or to the next turning
     else if (!hold && eddyGoes(S)) { doWinter(S); coreShare(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
     else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). In the normal game the Eddy never touches her by itself. Under ward-lock echoes can't be spent, so a return would only throw a life away
   }
@@ -871,6 +871,10 @@ const trialOpen = S => S.trial === '' && (arrived(S) || S.lone.length > 0 || Obj
 // What the first turning won brings (owner's pick, 2026-12-25): inside every later one the Eddy (S.autoEddy) and husks (S.autoHusk) can go by themselves. In the normal game the Eddy stays the player's choice.
 // The normal game is asked, because a round doesn't count the others of its own part (counts). The two switches are one choice for both games, so whoever is laid away gets it too
 const turnWon = S => Object.keys(mainOf(S).tries || {}).length > 0, turnSelf = S => S.trial !== '' && turnWon(S);
+// A part's first round won brings its switch along into every later turning, on or off as it stands at home (owner's pick, 2026-12-25). With the one for Roots all growths buy themselves from the first Rootlet on
+const BRINGS = {roots:'autoGraft', bark:'autoBark', mind:'move', grafts:'autoMem', gardens:'share'};
+const brings = (S, page) => S.trial !== '' && !!(mainOf(S).tries || {})[page + '1'];
+const nextTurn = S => TRIALS.find(x => !S.tries[x.id] && roundOpen(S, x.id));   // the first in the list that is open and not won yet: where the core goes on to by itself (S.autoNext)
 const eddyGoes = S => S.autoEddy && turnSelf(S) && winterDue(S) && winterGain(S) > 0;
 function turnSwitch(S, k, on){ S[k] = on; if (S.beside.length && turnWon(S)) S.beside[0][k] = on; }
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
@@ -884,8 +888,9 @@ const counts = (id, k) => id !== k && !(TI[id].page && TI[k].page === TI[id].pag
 function beginTrial(S, id){
   if (!Object.hasOwn(TI, id) || !trialOpen(S) || !roundOpen(S, id) || S.beside.length) return false;
   const g = newGame(S.at), page = TI[id].page; g.trial = id;   // of all that has been won, the rewards of the other pages count in it, and nothing else. With several parts struck all of it does, but for what this very challenge brought
-  g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k]);
-  if (turnWon(S)) { g.autoEddy = S.autoEddy; g.autoHusk = S.autoHusk; }
+  g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k], {news:false});
+  if (turnWon(S)) { g.autoEddy = S.autoEddy; g.autoHusk = S.autoHusk; g.autoNext = S.autoNext; }
+  for (const p in BRINGS) if (S.tries[p + '1']) g[BRINGS[p]] = S[BRINGS[p]];
   takeUp(S, g, true); return true;
 }
 function changeGame(S){
@@ -901,10 +906,10 @@ function giveUp(S){   // from either game
 }
 // Orbit: all core memories set in it, with those one more time through the Eddy would set, go to the normal game, as far as they are more than in the best try so far
 function trialDone(S){
-  const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters; goHome(S);
+  const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters, buy = S.buy; goHome(S);
   const w = S.tries[id] || {n:0, set:0, ms:Infinity, eddy:0}, pay = Math.max(0, set - w.set);
   S.pts += pay; S.tries[id] = {n:w.n + 1, set:Math.max(w.set, set), ms:Math.min(w.ms, ms), eddy:w.eddy + eddy, pay, last:ms, news:true};
-  setFree(S);
+  setFree(S); const x = S.autoNext && nextTurn(S); if (x && beginTrial(S, x.id)) S.buy = buy;   // the switch for automatic buying holds on, because nobody may be there to set it. The win is told of from the normal game's list, also while the next one runs
 }
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
 function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), Math.max(0, BANK_MAX - S.bank)); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
@@ -955,7 +960,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   if (is) S.lone = S.lone.filter(id => id !== TI[S.trial].page);
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k], 0, k === 'wounds' ? 1e15 : 1e9));   // wounds: with every turning won a game passes a billion cuts after about 490 h
-  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet; S.autoEddy = o.autoEddy === true;   // before 0.46.0 there was no autoEddy, before 0.30.0 no autoRet: off
+  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet; S.autoEddy = o.autoEddy === true; S.autoNext = o.autoNext === true;   // before 0.47.0 there was no autoNext, before 0.46.0 no autoEddy, before 0.30.0 no autoRet: off
   // rise: returns since the Eddy (before 0.27.0, since the last wintering), for the rings the next one needs. Before 0.26.0 there was none, and the need rose by 0.3 a return: such a game stands at the last step that asks no more than that
   const old26 = !Object.hasOwn(o, 'rise'); const old29 = !Object.hasOwn(o, 'core'); if (!S.big && S.best >= (old26 ? 1e160 : old29 ? 1e173 : ORBIT)) S.best = Math.max(S.best, ORBIT);   // orbit took less before 0.26.0 and before 0.29.0: who had made it keeps that half of the arrival
   if (old26) while (needAt(S.rise + 1) <= NEED_BASE + Math.floor(0.3 * S.returns + 1e-9)) S.rise++; else S.rise = int(o.rise, 0, S.returns);
@@ -1045,7 +1050,7 @@ function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= a
 const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
 function plain(S){
   const known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:known ? Math.max(trialV(S), ...S.beside.map(trialV)) : S.big ? 3 : 2}); delete o.told; if (!S.big) delete o.big;
-  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; return JSON.parse(JSON.stringify(o));
+  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 // Beats that are due now and not told yet; marks them told

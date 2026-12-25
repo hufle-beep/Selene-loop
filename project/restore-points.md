@@ -66,6 +66,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
+**Going back past 0.47.0:** older builds load the save, but forget the switch for the next turning. A turning under way keeps the switches it began with that are on.
+
 **Going back past 0.45.1:** nothing is lost. Older builds take root points back all at once only.
 
 **Going back past 0.45.0:** older builds load the save, but drop the 24 feats after orbit, so all sap at home is up to ten times less. Back in 0.45.0 they are met again as their goals are reached.
@@ -140,6 +142,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-more-feats` | 0.43.0 (`ea6aa7f`), before the feats from the fire to the hive ship |
 | `fallback/2026-12-25-before-feats-after-orbit` | 0.44.0 (`6a2d97f`), before the feats after orbit and the New bark rule |
 | `fallback/2026-12-25-before-eddy-by-itself` | 0.45.1 (`1dbcb0c`), before the Eddy by itself and its new entry in the save |
+| `fallback/2026-12-25-before-earned-switches` | 0.46.0 (`054d1e8`), before switches that come along and the next turning by itself |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |

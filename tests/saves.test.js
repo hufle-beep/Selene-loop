@@ -329,7 +329,12 @@ test('an outgrown game loads as it was, and nothing about the seven gifts is kep
   const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S)));
 });
 test('the switch of the Eddy is in the save only while it is on, and older games load with it off', () => {
-  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S && f !== 'v6-self.json') { assert.equal(S.autoEddy, false, f); assert.ok(!R.toSave(S).includes('autoEddy'), f); } }
+  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S && !['v6-self.json', 'v4-next.json'].includes(f)) { assert.equal(S.autoEddy, false, f); assert.ok(!R.toSave(S).includes('autoEddy'), f); } }
   const o = two('v6-self.json'), S = R.fromSave(o); assert.deepEqual([o.v, S.trial, S.autoEddy, S.autoHusk, S.beside[0].autoEddy, S.sec], [6, 'mind1', true, true, true, 2]); assert.deepEqual(JSON.parse(R.toSave(S)), o); R.changeGame(S); assert.ok(S.autoEddy && S.beside[0].autoHusk);
   for (const x of [1, 'yes', {}, null]) assert.equal(R.fromSave({...o, autoEddy:x}).autoEddy, false, 'only a true switch is on');
+});
+test('the switch for the next turning is in the save only while it is on, and a win not told of yet stays with the game at home', () => {
+  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json') && f !== 'v4-next.json')) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S) { assert.equal(S.autoNext, false, f); assert.ok(!R.toSave(S).includes('autoNext'), f); } }
+  const o = two('v4-next.json'), S = R.fromSave(o); assert.deepEqual([o.v, S.trial, S.autoNext, S.beside[0].autoNext, S.beside[0].tries.roots1.news, S.tries.roots1.news, S.autoGraft, S.autoBark, R.autoOpen(S), R.autoBarkOpen(S)], [4, 'mind1', true, true, true, false, true, true, true, true]); assert.deepEqual(JSON.parse(R.toSave(S)), o); assert.equal(R.toSave(S).length - R.toSave(Object.assign(R.fromSave(o), {autoNext:false})).length, '"autoNext":true,'.length);
+  for (const x of [1, 'yes', {}, null]) assert.equal(R.fromSave({...o, autoNext:x}).autoNext, false, 'only a true switch is on');
 });

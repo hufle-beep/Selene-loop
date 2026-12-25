@@ -2,6 +2,33 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.38.0 (2026-12-24): stray turnings, the first challenges
+Picks: "A. The whole ladder", its first step, and "Replace them now" for the things left alone. The frame of the story is the owner's: Selenes the shower struck harder. Fable wrote the texts.
+- **Five challenges on the Eddy's page, once she has reached orbit.** Each is a whole new game from year 240 with nothing from the core, and one page at half: root points, Bark, studies, grafted memories, or 49 K-7s at posts. The Eddy opens and works as always inside.
+- **The normal game rests meanwhile,** whole. The player can go back and forth at any time or give a challenge up; one at a time, and only the open game moves on, also while away.
+- **Orbit ends it:** all core memories set inside come home, with those its last steps would set, and a third of the page's reward for good. Rewards count inside the other challenges. Done again, only core memories beyond the best are added; the best time is kept.
+- **Always open, hours to orbit** (one bot run each, in this order, each with the rewards before it): K-7s 18, Grafts 23, Roots 33, Bark 29, WARDEN 34.
+- **In sight on every page:** a strip with the challenge and its rule; a tap shows the goal, the rewards that count and the way home. The page at half says so, and its switch stops there by itself.
+- **The five things left alone** make room: rewards already won stay whole, and a goal under way can still be met in that time through the Eddy.
+- **Save:** version 4 once a challenge is begun, about 7 KB for the normal game beside it, with three new entries, `trial`, `beside`, `tries`. All 32 older test saves load and play on for 10 minutes exactly as in 0.37.0, and games without a challenge are written as before. No pinned bot time moved; three are new.
+
+## 0.37.0 (2026-12-24): room above 1e300
+Pick: "1. Your rule, three rounds, room first", its first push.
+- **From orbit on sap is counted in a larger unit,** so it can reach 1.5e500 in place of 1e300. The numbers on the screen simply go on: 1.00e300, 1.00e301. Prices, rings and goals ask for the same as before.
+- **Nothing else changes.** The unit is a power of two, so it never rounds: all 31 older test saves play 10 minutes, and two late saves a day with trips through the Eddy, to the same last digit as in 0.36.0. No pinned bot time moved.
+- **What the room is for:** with 5,000 more core memories and all five rewards sap stood at 2.9e387 after a week (one bot run).
+- **Save:** version 3 for games that have been in orbit, with one new entry, `big`, about 11 bytes. They turn over on their first pulse. All other games are still written as version 2, byte for byte as before. Older builds leave a version 3 save untouched and say that it needs a newer version.
+- **At the ceiling** a rate past every number shows as ∞ (cold review).
+
+## 0.36.0 (2026-12-24): K-7s left alone, and the full tally
+Owner's asks: "one bonus could also be a limit break on K-7's" and "statistics for eddy resets like for graft returns". Picks: "1. K-7s left alone, full tally" and "A. Empty posts" for the texts, which Fable wrote.
+- **A fifth goal, Empty posts:** go back into the Eddy and reach orbit with no K-7 ever sent to a post. They still grow in the beds, wait, and count for the fire and for returns. Always open it took 2.1 h in a younger save, 1.2 h in an older one and 0.6 h with the other four rewards (one bot run each). With no K-7s at all Tessaly stayed out of reach for 100 h.
+- **Its reward:** 105 K-7s at most in place of 99, 21 for each post. A day always open after orbit: sap x1,000 to x1,300 without the other rewards, about x250 with all four.
+- **The ward-lock** can keep the posts shut: nobody is sent, by hand or by themselves, and lifting it warns when they would go at once.
+- **The core's tally opens:** a tap on a time through shows how long it lasted, returns, the furthest step of the fire, core memories set, best sap, K-7s, falls of the Thorns and what was left alone. The one under way follows live. Those from before 0.36.0 have only their times.
+- **"Like last return"** keeps its shares through a return at which no K-7 stood at a post (cold review).
+- **Save:** still version 2; each past time through may hold its statistics, about 75 bytes each. All 30 older test saves load and play on for 10 minutes exactly as in 0.35.0. No pinned bot time moved.
+
 ## 0.35.0 (2026-12-24): things left alone
 Picks: "J. A reason to go back", then "Small" for the size of the rewards and "B. Story: Things left alone" for the names and texts, which Fable wrote.
 - **Four goals on the Eddy's page, once she has reached orbit:** go back in and reach orbit again with one page never used. Always open they took 0.34 h without Roots, 1.91 without the Bark, 5.43 without Grafts and 7.48 without WARDEN's studies; with nothing left alone 0.24 h.

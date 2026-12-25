@@ -162,3 +162,9 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 
 ## Her growing (moved from the handover with 0.46.0)
 - **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
+
+## Older saves and one gap in the log (moved from the handover with 0.47.0)
+- Games from before 0.8.0 keep growths, memory, echoes and their Grafts page, where echoes can still be spent. Returns wait for ten K-7s, and the story tells of it again.
+- Known and left: who goes back from Tessaly before orbit gets no waking in the log, so moments first told then stand at year 480.
+- Growths and WARDEN are no longer bought with echoes: those memories have `open` and are never for sale.
+- **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule.
