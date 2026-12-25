@@ -1,6 +1,6 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
 const {R, play} = require('../tools/bot.js');
-const ALL = R.FEATS.map(x => x.id).slice(0, 24);   // what an older save past the Eddy proves: the feats of 0.33.0. Those of 0.44.0 are met on the next pulse
+const ALL = R.FEATS.map(x => x.id).slice(0, 24);   // what an older save past the Eddy proves: the feats of 0.33.0. Those of 0.44.0 and 0.45.0 are met on the next pulse
 const none = (S, o) => ({won:o.fight ? o.fight.g : 0, lone:[], lock:'', trip:{...R.newTrip(-1, S.winters, false, true), best:Math.max(S.life.made, ...S.hist.map(x => x.sap))}, trips:[], fast:[0, 0, 0, 0, 0]});   // what a save from before 0.35.0 gets: nothing timed, nothing left alone
 const rt = S => R.fromSave(JSON.parse(R.toSave(S)));
 test('a save loads back exactly, at every stage', () => {
@@ -249,8 +249,8 @@ test('feats come through a save; an older game has those its sections prove, the
   const h = play('open', {maxH:4, goal:3}).state; assert.deepEqual([...h.feats].sort().join(), ALL.slice(0, 20).sort().join(), 'the Heartwood does prove the first twenty');
   const at = feats => R.fromSave({...o, feats}).feats; assert.deepEqual([at(['ring5', 'ring5', 'x', 'constructor', 3, null, 'runner']), at([]), at('ring5'), at({length:3})], [['ring5', 'runner'], [], [], []]);
 });
-test('0.44.0: a game with the 24 older feats keeps them and their worth, meets the new ones it has earned, and all 48 come through a save', () => {
-  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v6-outgrown.json'), 'utf8')); assert.equal(o.feats.length, 24); const S = R.fromSave(o); assert.deepEqual([S.feats, R.featV(S)], [o.feats, 10]); R.advance(S, 1000); assert.ok(S.feats.length > 40, S.feats.length); assert.deepEqual(S.feats.slice(0, 24), o.feats); R.advance(S, 3600e3); assert.deepEqual([S.feats.length, R.featV(S)], [48, 100], R.FEATS.filter(x => !S.feats.includes(x.id)).map(x => x.id).join()); assert.deepEqual(rt(S).feats, S.feats);
+test('0.44.0: a game with the 24 older feats keeps them and their worth, meets the new ones it has earned, also those after orbit (0.45.0), and they come through a save', () => {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v6-outgrown.json'), 'utf8')); assert.equal(o.feats.length, 24); const S = R.fromSave(o); assert.deepEqual([S.feats, R.featV(S)], [o.feats, 10]); R.advance(S, 1000); assert.ok(S.feats.length > 40, S.feats.length); assert.deepEqual(S.feats.slice(0, 24), o.feats); R.advance(S, 3600e3); assert.equal(R.FEATS.filter(x => !S.feats.includes(x.id)).map(x => x.id).join(), 'sap400,root2000,blaze75,cut10m,turn20,sap450,turn23'); assert.deepEqual(rt(S).feats, S.feats); assert.equal(R.featV(rt(S)), R.featV(S));
 });
 test('the number of cuts at the Bark stays past a billion', () => { const S = R.newGame(0); for (const n of [80, 1e9, 5e9 + 7, 1e15]) { S.wounds = n; assert.equal(rt(S).wounds, n); } S.wounds = 1e16; assert.equal(rt(S).wounds, 1e15); });
 // Things left alone (0.35.0)

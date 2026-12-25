@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.34.0 (2026-12-24): the Eddy stays open after Tessaly
+Owner's ask: "Once Thessaly is reached, Selene can go back deliberately to reset herself still. so the Eddy mechanic stays open." Picks: "1. Open, paid for new steps" and "Version B" of the texts, which Fable wrote.
+- **From Tessaly on Selene can go back into the Eddy** whenever the player chooses, as often as they like. It is the full reset to year 240, the Watch and the hive too, and never comes by itself. The arrival in orbit stays made and the switch for husks stays.
+- **Core memories only for new steps:** once she has reached Tessaly, only fire steps past the furthest ever taken into the Eddy set core memories. Without a new step she can go all the same, and the core sets none.
+- **Why not in full:** in the test, following the hint took sap to 1e300 in 3.8 hours, and short trips in 5 minutes. With new steps only, a day always open after orbit ends at 4e259, against 3e246 without going back.
+- **The hint** waits for orbit at Tessaly, because the fight starts over: going back before it cost 7 minutes.
+- **Texts:** two new moments, "The way astern" in orbit, also for games that arrived long ago, and "The same pod" on the first waking after it; changed passages in "Tessaly" and "It asks if I know"; the Eddy's page, its question, the help and the README.
+- **A game that reached Tessaly before 0.29.2** with fewer than three times through gets back there without the missing times.
+- **Save:** no new entry, still version 2. The switch for husks now stays at the Eddy. No pinned bot time moved.
+- **Tests:** the browser groups run three to five at a time in place of 17. All at once, a slow machine failed one or more checks in every run, mostly different ones.
+
 ## 0.33.0 (2026-12-24): even steps and feats
 Picks: "A. Even steps + feats", then "Version 1, plain and warm" for the names and texts, which Fable wrote.
 - **Even steps:** Boughs cost 3 M sap (50 M before), Burls 10 B (10 T before) and open at 21 root points placed (26 before).

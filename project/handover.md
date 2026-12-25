@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.44.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The whole ladder of challenges is done. Each finished group of turnings makes every pulse count more. 48 feats. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.45.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -47,12 +47,12 @@
 - **The Eddy** (S13): every entry of the save stands in `SHIELDED` or `CLEARED`, or a test fails.
 - `S.held`: a life since the Eddy had sap enough for Tessaly (`heldBack`); the list of 20 lives forgot it.
 
-## Feats and the first hour (0.33.0, 0.44.0)
-- Owner's picks (2026-12-24, 2026-12-25). Scripts: `first-hour/`, `more-feats/`. Tests: `feats` in `browser.js`.
+## Feats and the first hour (0.33.0, 0.44.0, 0.45.0)
+- Owner's picks (2026-12-24, 2026-12-25). Scripts: `first-hour/`, `more-feats/`, `feats-after-orbit/`. Tests: `feats` in `browser.js`.
 - **Even steps:** Boughs cost 3e6, Burls 1e10 and open at 21 root points.
-- **Feats:** `FEATS` in `rules.js`, 48 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV` hangs on how many there are: `FEAT_END` 100 for all. **More feats:** at the end of the list, and raise `FEAT_END` by the same ratio, or whoever has them all loses sap.
+- **Feats:** `FEATS` in `rules.js`, 72 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV`: ×10 for every `FEAT_TEN` 24. **More feats:** at the end of the list. `far`: met in the normal game from orbit on (`farOpen`); `unit`: counted in `SAP_BIG`.
 - `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and the 24 of 0.33.0 once through the Eddy (`fromSave`).
-- The Growths page shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones once no pop-up and no other word is showing.
+- Growths shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones once no pop-up or other word shows.
 
 ## The voyage's year and the Ember Crown
 How both work: `measured.md`. **A new section must add its steps to the year** (`LEG`), and a new story moment needs its `at`. The names in the scripts share one space: a rules function must not have the name of one in `app.js`.
