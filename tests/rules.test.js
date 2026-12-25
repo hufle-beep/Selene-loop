@@ -1024,7 +1024,7 @@ test('the husk upgrade the report names carries the Thorns furthest, and asking 
   const seen = new Set(); for (const o of [{lv:0}, {lv:8, up:{hook:3, plate:3, salve:3}}, {lv:8, st:9, k:4, hp:3, eh:2, rest:0, up:{salve:30}}, {lv:8, rest:12, up:{plate:30, salve:30}}, {lv:15, g:1, up:{hook:25, salve:25}}, {lv:2, husk:1000, up:{hook:8, plate:20}}, {lv:2, husk:50, up:{hook:8, plate:20}}, {lv:2, husk:12, up:{hook:8, plate:20}}]) {
     const S = at(o), was = JSON.stringify(S), b = R.huskBest(S), k = R.HUSKS.map(h => far(S, h.id)); assert.equal(JSON.stringify(S), was); assert.equal(far(S, b.id), Math.max(...k), JSON.stringify(o) + k); if (k.filter(x => x === Math.max(...k)).length === 1) seen.add(b.id);
   }
-  { const S = at({lv:2, husk:1000, up:{hook:8, plate:20}}); assert.equal(R.huskBest(S).id, 'salve', 'the husks are spent, so the cheap one wins'); } assert.ok(seen.size >= 2, 'more than one answer: ' + [...seen]);
+  { const S = at({lv:2, husk:1000, up:{hook:8, plate:20}}); assert.equal(R.huskBest(S).id, 'salve', 'the husks are spent, so the cheap one wins'); } assert.deepEqual([0, 5].map(lv => R.huskBest(at({g:1, lv, up:{hook:3, plate:3, salve:3}})).id), ['hook', 'plate'], 'where no boarder falls, whoever hurts the first one most'); assert.ok(seen.size >= 2, 'more than one answer: ' + [...seen]);
   assert.equal(R.huskBest(at({g:6})), null, 'nothing once the hive is loose'); { const S = at({}); S.sec = 8; assert.equal(R.huskBest(S), null, 'nor before the Contested Boughs'); }
   { const S = at({lv:8, up:{salve:300}}); assert.notEqual(R.huskBest(S).id, 'salve', 'a full one is not named'); } assert.equal(R.huskBest(at({up:{hook:300, plate:300, salve:300}})), null);
 });
