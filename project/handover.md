@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.52.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.53.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -61,7 +61,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
-- WARDEN's log is an entry of year 120, the shower. The present year: below, and `measured.md`.
+- WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
+- **The long brake** (0.53.0) is story alone (owner): from Turnover to the edge of the Tessaly system, never pausing, also under the fight (`downhill`).
 
 ## Clean final numbers (0.17.0)
 - **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end` and a line in `ENDS` (`rules.test.js`). How `lvl`, `end`, `per` and `fx` work: `measured.md`. Folders named in these notes, such as `clean-numbers/`, are in the project's shared folder.

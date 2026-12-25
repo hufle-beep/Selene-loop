@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.53.0 (2026-12-25): the long brake, told
+Pick: "The long brake", option 1 of the options after 0.52.0, which the owner then made a story beat alone: "It's a story beat, no additional mechanics required for it." First look: "Version B, Downhill" (Fable).
+- **Turnover** says that Selene has been running close to the speed of light, and that the fire needs until the edge of the Tessaly system to slow her.
+- **"Downhill",** a new story moment, once, after the first ten boarders in the Contested Boughs: the fire has slowed her at every pulse since Turnover, and the Thorns fight braced against the lean. At ten boarders every bot run reached it before Tessaly; a ground won there would have been too late, none was.
+- **Tessaly** says that the long brake is over at the edge of the system. Before, she was still braking further in.
+- **Rules, balance, pace and saves:** no change. The Ship log can hold one new entry, `downhill`. A game already at Tessaly sees it only after going back through the Eddy.
+
 ## 0.52.0 (2026-12-25): a study after orbit, and sap past 1e500
 Pick: "Higher ceiling and new study together", option 2 of the options after 0.51.0. First look: "Cradled picture, texts B (The remainder)" (Fable).
 - **The remainder**, a ninth study with WARDEN, at home from orbit on: every level makes everything 10% stronger. The first takes 1e20 study points, each next one ten times as many, and there is no last level in reach. With "Move on by itself" it comes after all the others: until they are full its button says "Others first".
