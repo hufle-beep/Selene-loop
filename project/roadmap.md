@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.46.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.47.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -61,6 +61,7 @@ Last updated: 2026-12-25 (0.46.0). The order is Claude's proposal; the owner can
 - 0.45.0 24 feats after orbit, and New bark no longer waits for Ash glaze.
 - 0.45.1 one root point taken back at a time.
 - 0.46.0 the Eddy and husks by themselves inside the turnings, once one has been won.
+- 0.47.0 each part's first round brings its switch into later turnings, and the core can go on into the next one by itself.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -80,6 +81,7 @@ Last updated: 2026-12-25 (0.46.0). The order is Claude's proposal; the owner can
 - **More feats:** done with 0.44.0, up to the hive ship, and 0.45.0, up to the last of the stray turnings.
 - **New bark waited for Ash glaze:** done with 0.45.0. Options and numbers for what comes next, measured on 0.44.0: https://claude.ai/artifact/AZMz9yZjiDdaScTWwUhVfR; scripts: `after-044/`.
 - **What comes after 0.45.0:** option 1 is done with 0.46.0. The others, with numbers, are still open: https://claude.ai/artifact/3W3Xy2wRokzpdEf5BjWSoy; scripts: `after-045/`.
+- **What comes after 0.46.0:** option 1 is done with 0.47.0. The others, with numbers, are still open: https://claude.ai/artifact/7A1QmMk67sWq61Wxy7PZHp; scripts: `after-046/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -103,7 +105,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Challenges, "A. The whole ladder"** (owner's pick, 2026-12-24; plan: https://claude.ai/artifact/2g58hMTF3RJqLY6bqpUTKE). The owner's rule: "the Eddy should be reset, not sealed, to be unlocked and used as normal. autobuyers and everything to be earned like in a fresh new game, with only the other challenge bonuses active", and "the bonuses should be added to the "normal" game again". Four steps, each with its own go:
   1. **Done in 0.38.0:** the frame, and round one of the five pages at half, for a third of each reward.
   2. **Done in 0.39.0:** rounds two and three of each page, with WARDEN and Grafts at a tenth in place of nothing.
-     - **Done in 0.40.0:** every round won makes everything 5% stronger. An automation reward for all three rounds of a page: open, options later.
+     - **Done in 0.40.0:** every round won makes everything 5% stronger. An automation reward: done with 0.47.0, for the first round of each part.
   3. **Done in 0.41.0:** five pairs at a third, then all five parts at 70, 60 and 50%. Options and numbers: https://claude.ai/artifact/QpyZERHVnk5R3u1qL2SeVW. At 45% orbit stayed out of reach for 200 h.
   4. **Done in 0.42.0:** seven more gifts by the times through that count, the last at 60: she never has to go back. Options and numbers: https://claude.ai/artifact/2rjSg3SMQBLiicQ5fu717u.
 - **Done in 0.43.0: a shorter ladder** (owner, 2026-12-25: "almost 40 days to max out everything are a bit too much"). Each finished group of turnings adds 1 to how often a pulse counts, from 1 to 12, and the lit fire multiplies it. All 23 turnings take 440 h in place of 867. At home sap then stands at its ceiling within hours, so Act III needs a larger one. Numbers: https://claude.ai/artifact/7LZwECcXPZZsR3UXTWggma; scripts: `shorter-ladder/`.
