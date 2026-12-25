@@ -62,6 +62,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
 
+**Going back past 0.42.0:** nothing is lost. 0.41.0 loads the save with everything in it, the Eddy takes all it took before, and core memories have to be placed by hand again.
+
 **Going back past 0.41.0:** a game that has never begun one of the eight new turnings loads as ever. One that has is saved in a new format: 0.40.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that turning there, or stay on 0.41.0.
 
 **Going back past 0.40.0:** nothing is lost. Older builds load the save, rounds won give only their page's reward there, and time away counts up to seven days again.
@@ -123,10 +125,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-24-before-fresh-challenges` | 0.37.0 (`864d3a4`), before the challenges and save format 4 |
 | `fallback/2026-12-24-before-harder-rounds` | 0.38.0 (`5c6a541`), before rounds two and three and save format 5 |
 | `fallback/2026-12-24-before-pairs` | 0.40.0 (`5062813`), before several parts struck at once and save format 6 |
+| `fallback/2026-12-25-before-outgrown-eddy` | 0.41.0 (`6b987f8`), before the seven gifts of the Eddy |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.41.0 (`6b987f8`) | several parts struck at once | full `check.sh` |
 | 0.40.0 (`5062813`) | every round won 5% for everything, 48 hours for time away | full `check.sh` |
 | 0.39.0 (`52f6aac`) | rounds two and three of the stray turnings | `check.sh`: all but the speed of a week away, 22 s on a slow machine where 20 are allowed, merged on the owner's pick |
 | 0.38.0 (`5c6a541`) | the stray turnings, a fresh game beside the normal one | full `check.sh` |

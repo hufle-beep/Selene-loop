@@ -320,3 +320,7 @@ test('a save in a pair, beside one or after one is version 6 and comes back whol
   for (const [f, v] of [['v4-turning.json', 4], ['v5-round2.json', 5]]) assert.equal(wr(R.fromSave(two(f))).v, v, f);
   const L = R.fromSave({...o, study:{flow:99, tempo:99}, crew:{beds:99}}); assert.deepEqual([L.study.flow, L.study.tempo], [5, 3], 'levels past a third are cut');
 });
+test('an outgrown game loads as it was, and nothing about the seven gifts is kept in the save', () => {
+  const o = two('v6-outgrown.json'), S = R.fromSave(o); assert.deepEqual(JSON.parse(R.toSave(S)), o); assert.deepEqual([o.v, S.sec, S.kindled, S.winters, S.fight.g], [6, 10, true, 10, R.GROUNDS.length]); assert.ok(R.keeps(S, R.FREE)); assert.deepEqual(Object.keys(o).sort(), Object.keys(JSON.parse(R.toSave(R.newGame(0)))).concat('big', 'tries').sort());
+  const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S)));
+});
