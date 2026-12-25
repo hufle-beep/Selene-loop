@@ -2,6 +2,28 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.44.0 (2026-12-25): 24 more feats
+Pick: "24 more feats and two small repairs". Names and texts by Fable, "Version B, a little freer".
+- **24 more feats,** from the fire to the hive ship: rings, K-7s, steps of the fire before and after the kindling, sap from 1e100 to 1e200, Rootlets, times through the Eddy, a Whorl, boarders and grounds. Before, the last one came with the fire's first step, 9.5 h before orbit always open and 15.9 h with looks of 10 minutes.
+- **Each makes all sap ×1.1 for good,** as before: ×100 with all 48 in place of ×10. The 24 there were keep their worth, and the next three are shown as before. Nothing of a closed section is named.
+- **The number of cuts at the Bark** no longer falls back to 1 billion on loading; it is kept up to 1e15.
+- **The Ember Crown's story** no longer says that each step of the fire makes a pulse count just once more, which finished groups of turnings make untrue.
+- **Hours to orbit, one bot run each, returns by themselves, before and after:** new game always open 16.52 and 16.82, looks of 10 minutes 28.22 both, of 3 minutes 30.95 and 30.93. Turnings: Roots round 2 34.5 and 33.8, WARDEN round 3 21.5 and 20.9, K-7s round 3 4.7 and 4.8, Bark and WARDEN 7.6 and 8.1, all five parts round 3 9.8 and 9.6.
+- **Why some are later:** with more sap the Long Dark can open before the Bark is full. Its Ash glaze then has to be full before New bark shows up. That rule is older and stays; options later (`roadmap.md`).
+- **Save:** no change, still version 6; feats a game has earned are met on its next pulse, also what was done before the Eddy where the save still knows it: the furthest step of the fire, the best sap, the most grounds won. Rings, Rootlets and K-7s of then are not known. Pinned bot times moved with the pick: the fire's tenth step 2.28 to 2.33 h, the Long Dark 9.38 to 9.63 and the first way back there 2.02 to 2.15, Tessaly 16.79 to 17.52, orbit with looks of 10 minutes 20.45 to 20.87, No hands 41.37 to 41.02.
+- **Planted faults:** 17, of which 16 were caught; the last is harmless (`tests/README.md`). **Cold review:** feats already earned before the Eddy were asked for again; fixed. Asking about 48 feats at every pulse made long absences a third slower; only those still to come are asked about now, and they take as long as before.
+
+## 0.43.0 (2026-12-25): every finished group makes each pulse count more
+Pick: "1. Your idea, everywhere", with the ten steps of the fire still multiplied. Texts by Fable, "Version A, plain".
+- **Eleven groups of stray turnings:** the three rounds of each of the five parts, each of the five pairs, and the three with all five parts. Each group finished makes every pulse count once more, for good: from 1 to 12. The fire and the Contested Boughs multiply it, so the lit tree's 11 become 132. Pulses stay as long as they are.
+- **At home and inside the turnings,** from the first pulse. Inside, a part's own group rests in that part's rounds, and a turning done again leaves its own group out. A page won whole as an old thing left alone finishes no group.
+- **All 23 turnings, always open, one bot run each:** 440 h in place of 867 in the order of the plan (single rounds 393 and 506, pairs 30 and 198, all five parts 17 and 163), 311 h when one part is finished after the other. With a 10-minute look every 3 h: No hands 25 in place of 37, Shortest studies 31 and 79, Thin findings 25 and 76, Half of everything 28 and 179.
+- **At home with all 23 won** a game far along reaches the most sap there can be, 1.5e500, after 6 hours in place of 24.
+- **Screen:** the groups in the text above the turnings, a line that counts them, a sentence on the card that finishes one, the pop-ups, two help entries. The top bar shows how often a pulse counts before the fire too, and the Contested Boughs in the core name the multiplied number.
+- **Save:** no change, still version 6; groups finished before count at once. Two pinned bot times moved with the pick: Faint hands 26.5 to 5.5 h, Struck all over 15.3 to 2.5 h. 48 h away take as long to work out as before.
+- **Cold review:** the Ember page's "once more" for each step names the right number now, and a repeat promises no group that rests in it.
+- **Planted faults:** 10, of which 9 were caught; the last is harmless (`tests/README.md`).
+
 ## 0.42.0 (2026-12-25): she outgrows the Eddy
 Picks: "A. Seven gifts, then free", step 4 of the whole ladder; "Version 2, freer" for five WARDEN sentences; "Yes, as they are" for the texts, all by Fable.
 - **Seven more gifts of the Eddy,** by how many times through count: at 8 the hive stays cut loose, at 14 grafted memory stays, at 20 what was made at the Bark, at 28 WARDEN's studies, at 36 the K-7s, at 45 the kindled fire with every section open. At 60 new steps of the fire set their core memories at once and all core memories place themselves, also while away: she never has to go back.

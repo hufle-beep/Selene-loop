@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.51.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.52.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -66,6 +66,7 @@ Last updated: 2026-12-25 (0.51.0). The order is Claude's proposal; the owner can
 - 0.49.0 the switches for returns and echoes with the first return of a new game, 31.2 h to orbit with visits.
 - 0.50.0 All hands, a memory after orbit without a last level: everything 10% stronger with each one.
 - 0.51.0 the Plumb root, a root after orbit without a last level: everything 1% stronger with each point.
+- 0.52.0 The remainder, a study after orbit without a last level: everything 10% stronger with each one; sap up to 1.3e600.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -86,10 +87,12 @@ Last updated: 2026-12-25 (0.51.0). The order is Claude's proposal; the owner can
 - **New bark waited for Ash glaze:** done with 0.45.0. Options and numbers for what comes next, measured on 0.44.0: https://claude.ai/artifact/AZMz9yZjiDdaScTWwUhVfR; scripts: `after-044/`.
 - **What comes after 0.45.0:** option 1 is done with 0.46.0. The others, with numbers, are still open: https://claude.ai/artifact/3W3Xy2wRokzpdEf5BjWSoy; scripts: `after-045/`.
 - **What comes after 0.46.0:** option 1 is done with 0.47.0. The others, with numbers, are still open: https://claude.ai/artifact/7A1QmMk67sWq61Wxy7PZHp; scripts: `after-046/`.
-- **What comes after 0.47.0:** option 2 is done with 0.48.0. A higher sap ceiling, a new memory and the Eddy's timing in the turnings are still open, with numbers: https://claude.ai/artifact/Pm999zpt4XoQr3bB68xZP5; scripts: `after-047/`.
-- **What comes after 0.48.0:** option 1 is done with 0.49.0. A new memory after orbit: done with 0.50.0. A higher sap ceiling is still open, with numbers: https://claude.ai/artifact/28Q1Nqh4YCkNg6eJ9joQZP; scripts: `after-048/`.
+- **What comes after 0.47.0:** option 2 is done with 0.48.0. A new memory: done with 0.50.0, a higher sap ceiling: with 0.52.0. The Eddy's timing in the turnings is still open, with numbers: https://claude.ai/artifact/Pm999zpt4XoQr3bB68xZP5; scripts: `after-047/`.
+- **What comes after 0.48.0:** option 1 is done with 0.49.0. A new memory after orbit: done with 0.50.0. A higher sap ceiling: done with 0.52.0. Numbers: https://claude.ai/artifact/28Q1Nqh4YCkNg6eJ9joQZP; scripts: `after-048/`.
 - **What comes after 0.49.0:** option 1 is done with 0.50.0. The others, with numbers, are still open: https://claude.ai/artifact/CsxNBEystRYqMMSGorH8Fq; scripts: `after-049/`.
-- **What comes after 0.50.0:** option 1 is done with 0.51.0. A study without a last level, a higher sap ceiling and the Eddy by itself in a new game are still open, with numbers: https://claude.ai/artifact/NgNdSxV3XNRW2gyA9GWSC4; scripts: `after-050/`.
+- **What comes after 0.50.0:** option 1 is done with 0.51.0, two more with 0.52.0. Numbers: https://claude.ai/artifact/NgNdSxV3XNRW2gyA9GWSC4; scripts: `after-050/`.
+- **What comes after 0.51.0:** option 2 is done with 0.52.0. The Eddy by itself in a new game is still open (29.2 h to orbit in place of 31.2), with numbers: https://claude.ai/artifact/3ZZ5HTUk1zm9MXWP9ArvVE; scripts: `after-051/`.
+- **Sap past 1.3e600:** open, options later. With all 23 turnings won a week at home reaches 1e597.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.

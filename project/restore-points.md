@@ -22,9 +22,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.17.0:** nothing is lost. Older builds give the old numbers for the same levels.
 
-**Going back past 0.18.0:** nothing is lost, only the look changes.
-
-**Going back past 0.19.0:** nothing is lost, only the look changes.
+**Going back past 0.18.0 or 0.19.0:** nothing is lost, only the look changes.
 
 **Going back past 0.20.0:** older builds load the save, but drop the stored time and use all time away at once. Use the stored time first and answer the question about time away, or copy the save.
 
@@ -60,13 +58,13 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
+**Going back past 0.52.0:** a game that has not been in orbit loads as ever. One that has is saved in version 7: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.52.0 there, or stay on 0.52.0.
+
 **Going back past 0.51.0:** older builds load the save without the points in the Plumb root; they are free again.
 
 **Going back past 0.50.0:** older builds load the save, but drop the levels of All hands; the echoes in them are gone. Copy the save first.
 
-**Going back past 0.49.0:** nothing is lost. In the normal game the switch for returns rests until the Long Current again.
-
-**Going back past 0.48.0:** nothing is lost. In a turning the switch for returns rests until the Long Current again.
+**Going back past 0.49.0 or 0.48.0:** nothing is lost. The switch for returns rests until the Long Current again, in the normal game or in a turning.
 
 **Going back past 0.47.0:** older builds load the save, but forget the switch for the next turning. A turning under way keeps the switches it began with that are on.
 
@@ -94,11 +92,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.34.0:** older builds load the save, but a game that has gone back into the Eddy from Tessaly has to arrive in orbit again there, and its switch for husks starts off.
 
-**Going back past 0.29.4:** nothing is lost, only the pictures move and draw power as before.
-
-**Going back past 0.29.3:** nothing is lost, only the order of spending echoes and extra root points is the old one again.
-
-**Going back past 0.29.2:** nothing is lost, only Tessaly no longer waits for three times through the Eddy.
+**Going back past 0.29.4, 0.29.3 or 0.29.2:** nothing is lost: pictures draw power as before, echoes and extra root points are spent in the old order, Tessaly no longer waits.
 
 ## Fallback branches
 | Branch | What it holds |
@@ -149,10 +143,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-turning-returns` | 0.47.0 (`96e3c58`), before returns by themselves in the turnings |
 | `fallback/2026-12-25-before-lasting-memory` | 0.49.0 (`7ff5180`), before the memory after orbit and its new entry in the save |
 | `fallback/2026-12-25-before-lasting-root` | 0.50.0 (`c42e0f9`), before the root after orbit and its new entry in the save |
+| `fallback/2026-12-25-before-higher-ceiling` | 0.51.0 (`9202fb3`), before the raised unit for sap, save format 7 and the study after orbit |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.51.0 (`9202fb3`) | the Plumb root, a root after orbit | full `check.sh` |
 | 0.50.0 (`c42e0f9`) | All hands, a memory after orbit | full `check.sh` |
 | 0.49.0 (`7ff5180`) | both switches of the Grafts page with the first return | full `check.sh` |
 | 0.48.0 (`7e11932`) | returns by themselves in the turnings, a fuller away report | full `check.sh` |
