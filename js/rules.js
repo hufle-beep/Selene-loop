@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.41.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.42.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -252,6 +252,10 @@ const coreAt = (id, l) => CB[id].val[l];
 const TESSALY = 10;                                     // reaching it crosses the Eddy: from then on going back sets core memories for new steps alone
 const TIMES = 3;                                         // so many times through the Eddy before Tessaly opens, or a night away would carry her past the story and the gifts of the second and third (owner's pick, 2026-12-23)
 const KEEP_CODES = 1, KEEP_HULL = 2, KEEP_GROWTHS = 3, KEEP_LAST = 4;  // from this many times on, WARDEN's codes, the closed hull, the later growths and the one the Eddy brought stay as well
+// Seven more gifts, so that she outgrows the Eddy (owner's pick "A. Seven gifts, then free", 2026-12-25). They go by the times that count (passes) and work in the normal game alone, once she has been to Tessaly and the hive
+// has been cut loose: the hive stays loose, then grafted memory, the makings of the Bark, the studies, the K-7s, and the kindled fire with every section stay. With the last one core memories set and place themselves.
+const KEEP_HIVE = 8, KEEP_MEM = 14, KEEP_BARK = 20, KEEP_STUDY = 28, KEEP_CREW = 36, KEEP_FIRE = 45, FREE = 60;
+const PASS_STEPS = 3, PASS_TRY = 6;   // at home one time counts for every so many steps of the furthest fire taken into the Eddy, and in a stray turning at most so many for each try, or short trips could be tapped together: 57 within one game (measured)
 
 // The watch (owner's pick for Act II, 2026-12-23): from the Contested Boughs on a line of security seedlings, the Thorns, fights the boarders by itself, once every second.
 // Ground after ground, WAVES fights each, ten boarders a fight; the last of each ground is a strong one. A ground that is won stays won. When the Thorns fall they rest, then begin
@@ -423,6 +427,9 @@ const winterGain = S => !winterCan(S) ? 0 : hasCrossed(S) ? Math.max(0, stepSum(
 const winterFrom = S => Math.max(WIN_FROM, S.buds + WIN_MORE);                // the kindled step from which the hint shows: past the furthest she has gone, however often that was
 const heldBack = S => S.sec === TESSALY - 1 && S.winters < TIMES && !hasCrossed(S) && (S.held || S.life.made >= SECTIONS[TESSALY].at / sapU(S));   // a life since the last time through has made enough sap for Tessaly, and only the Eddy is missing; a return changes nothing about that (S.held)
 const winterDue = S => winterCan(S) && (S.blaze >= winterFrom(S) && (!hasCrossed(S) || arrived(S)) || heldBack(S));   // only a hint: nothing in the rules depends on it. Between Tessaly and orbit it waits, because the fight would start over
+const outgrows = S => S.trial === '' && hasCrossed(S) && S.won >= GROUNDS.length;
+const passes = S => { let n = Math.min(S.winters, Math.floor(S.buds / PASS_STEPS)); for (const k in S.tries) n += Math.min(S.tries[k].eddy, PASS_TRY * S.tries[k].n); return n; };   // the times through the Eddy that count, in the normal game and in the turnings won
+const keeps = (S, n) => outgrows(S) && passes(S) >= n;        // never asked at every pulse: it goes through all that has been won
 const coreSeen = S => Math.max(S.coreSec, S.sec);            // a place opens with its section and stays open
 const coreOpen = (S, id) => coreSeen(S) >= CB[id].sec;
 const coreCost = (S, id) => S.core[id] + 1;
@@ -487,7 +494,7 @@ const hullOk = S => S.wounds >= HULL;
 // The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
 // Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The Eddy throws her back to 240; S.high keeps the most steps there ever were, for the years in the Ship log.
 const YEAR_0 = 240, YEAR_STEP = 5, VOYAGE = 480, LEG = 6;
-const yearSteps = S => Math.min(S.sec, ACT1) + LEG * Math.max(0, S.sec - ACT1) + (S.sec >= 2 && hullOk(S) ? 1 : 0) + (retOpen(S) ? 1 : 0) + S.fire + (S.kindled ? 1 : 0);
+const yearSteps = S => Math.min(S.sec, ACT1) + LEG * Math.max(0, S.sec - ACT1) + (S.sec >= 2 && hullOk(S) ? 1 : 0) + (S.sec >= 4 && retOpen(S) ? 1 : 0) + S.fire + (S.kindled ? 1 : 0);
 const year = S => Math.min(VOYAGE, YEAR_0 + YEAR_STEP * yearSteps(S));
 
 /* ----- actions: each returns true when it did something ----- */
@@ -566,7 +573,7 @@ const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listenin
 // The chosen post takes them until it is AHEAD of the emptiest one, sharing by the last return likewise; then they go where the fewest are.
 const crewLast = S => POSTS.some(x => S.crewWas[x.id] > 0);      // has there been a return with K-7s at work?
 function crewFlow(S){
-  if (S.lock === 'gardens') return;
+  if (S.lock === 'gardens' || S.sec < 4) return;   // K-7s that stayed through the Eddy may wait before the Gardens are open again
   while (S.free > 0 && crewAll(S) - S.free < crewWork(S)) {
     if (!S.share && !(S.post && postOpen(S, S.post))) return;
     const open = POSTS.filter(x => postOpen(S, x.id)), few = open.reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id, room = id => S.crew[id] < S.crew[few] + AHEAD;
@@ -618,12 +625,24 @@ function doWinter(S){
   if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t, s:tripStats(S, b)}); S.trips.length = Math.min(S.trips.length, TRIPS); }
   S.high = Math.max(S.high, yearSteps(S)); S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
   const was = Object.assign({}, S); Object.assign(S, newGame(S.at, S.big)); SHIELDED.forEach(k => S[k] = was[k]); S.trip = trip;
-  if (S.post && PB[S.post].ret) { S.post = ''; S.share = true; }   // its post is closed until the tenth K-7, and nine would wait: they share out
-  if (S.desk && !studyFirst(S.desk)) S.desk = '';   // points would wait for a study that is hours away
   if (S.winters >= KEEP_CODES) S.codes = CODES_P;
   if (S.winters >= KEEP_HULL) S.wounds = HULL;
+  if (keeps(S, KEEP_CREW)) { S.crew = was.crew; S.free = was.free; }
+  if (S.post && PB[S.post].ret && !retOpen(S)) { S.post = ''; S.share = true; }   // its post is closed until the tenth K-7, and nine would wait: they share out
+  if (keeps(S, KEEP_MEM)) MEMORY.forEach(x => { if (!x.open) S.mem[x.id] = was.mem[x.id]; });
+  if (keeps(S, KEEP_BARK)) S.bark = was.bark;
+  if (keeps(S, KEEP_STUDY)) S.study = was.study;
+  if (keeps(S, KEEP_FIRE)) { S.fire = FIRE_MAX; S.kindled = true; S.sec = was.sec; hiveGone(S); }
+  if (S.desk && !studyFirst(S.desk) && !added(S, SB[S.desk])) S.desk = '';   // points would wait for a study that is hours away
   if (S.winters >= KEEP_GROWTHS) GROWTHS.forEach(x => { if (x.mem && (!x.eddy || S.winters >= KEEP_LAST)) S.mem[x.mem] = 1; });
-  return b;
+  S.life = newLife(S);   // Pod reserve may have stayed
+  setFree(S); return b;
+}
+const hiveGone = S => { if (S.sec >= WATCH && keeps(S, KEEP_HIVE)) S.fight.g = GROUNDS.length; };   // asked when the Contested Boughs open: nothing has to be kept in the save for it
+// Outgrown: what a time through would set for new steps of the fire is set at once, and everything there is to place is placed evenly
+function setFree(S){
+  if (!keeps(S, FREE)) return; if (S.blaze > S.buds) { S.pts += stepSum(S.blaze) - stepSum(S.buds); S.buds = S.blaze; }
+  coreShare(S);
 }
 const studyFirst = id => !(SB[id].sec > 3) && !SB[id].ret;   // there as soon as WARDEN is
 
@@ -750,10 +769,12 @@ function pulse(S, hold){
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S); }   // with many levels of the core one pulse can fill it more than once, as at the Bark
   const was = S.sec;
   while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at / sapU(S) && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && S.winters < TIMES && !hasCrossed(S))) break; S.sec++; }
+  if (S.sec > was && was < WATCH) hiveGone(S);
   if (burning(S)) {
-    S.burn += K * fireGain(S);
+    const lit = S.blaze; S.burn += K * fireGain(S);
     while (burning(S) && S.burn >= fireReq(S)) { S.burn -= fireReq(S); if (fireLit(S)) S.blaze++; else S.fire++; }
     if (!burning(S)) S.burn = 0;
+    if (S.blaze > lit) setFree(S);
   }
   if (fireRests(S) && S.codes >= CODES_P) { S.kindled = true; kin = true; }
   if ((S.sec > was || kin) && !hold) autoSpend(S);   // a new section can put something new up for sale
@@ -765,6 +786,7 @@ function pulse(S, hold){
 // Play ms milliseconds. Whole pulses only; the rest waits in S.acc.
 function advance(S, ms, hold){
   ms = Math.max(0, Math.round(ms)); let left = ms, n = 0;
+  if (S.pts > 0 || S.blaze > S.buds) setFree(S);   // a game that had been through often enough before 0.42.0
   for (;;) {
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
@@ -802,6 +824,7 @@ function trialDone(S){
   const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters; goHome(S);
   const w = S.tries[id] || {n:0, set:0, ms:Infinity, eddy:0}, pay = Math.max(0, set - w.set);
   S.pts += pay; S.tries[id] = {n:w.n + 1, set:Math.max(w.set, set), ms:Math.min(w.ms, ms), eddy:w.eddy + eddy, pay, last:ms, news:true};
+  setFree(S);
 }
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
 function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), Math.max(0, BANK_MAX - S.bank)); S.bank += x; return Math.max(0, Math.round(ms)) - x; }

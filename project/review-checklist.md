@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.42.0 (cold review): something a reset now keeps meets a state it never met before (K-7s waiting where no post is open); lines elsewhere on the page and in the help that still tell the old reset; a record written after the thing it counts has moved to another moment; a new story line in the year of the entry before it, which its own words contradict.
 - 0.41.0 (cold review): a new step after what was the last one, while texts still call the old one the end; a share "of the K-7s" that is a share of the most there can be; a sentence on what counts inside, true the first time and false on a repeat.
 - 0.40.0 (cold review): a new factor inside a shared number, whose page then credits the wrong source and glows as if full; a test of "everything" that leaves two of its seven parts out; two stores that become one at a lower limit.
 - 0.39.0 (cold review): a rule told on a page and again in the help, where only the page learned the new steps; "full" is true of a list in which nothing is allowed; a text that says "as always" of a rule that waits for a later section.

@@ -2,6 +2,15 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.30.0 (2026-12-24): returns by themselves, and faster stored time
+Picks: "A. Returns at once, plus 20× and 50×", version 1 of each new text, and for Roots "B. Keep the order, extra points wait".
+- **"Return by itself"**, a switch under Grafts from the Long Current on, off at first: she returns as soon as enough rings are closed, also while the player is away. The Eddy stays the player's choice. While automatic buying is off for time away or stored time, it waits too.
+- **Stored time** can be used at 20 times the speed from the Ember Crown on, and at 50 times after the first time through the Eddy. The store stays at 72 hours.
+- **Roots, Like last life:** while that switch is on, the order never shrinks. Lives that end early would have cut it from 103 points to 74 within hours. Extra points still wait for the player.
+- **Screen:** the report after an absence counts returns and echoes. What is folded open stays open and nothing jumps when a page is rebuilt.
+- **Hours from the kindling to orbit** with the switch on, always open / 10-minute / 3-minute looks: 7.6 / 12.2 / 16.4 (9.2 / 23.5 / 26.4 by hand).
+- **Save:** one new entry, `autoRet`; still version 2. All 26 older test saves play on for two hours exactly as in 0.29.4. No pinned bot time moved.
+
 ## 0.29.4 (2026-12-24): battery and heat
 The owner plays on an older phone: "Both battery drain and heat are issues". Pick: "A. Calmer, and resting when untouched".
 - **Calmer:** Selene, the trunk and the rooms are drawn about 12 times a second (30 and 20 before), 30 while a page scrolls. Selene is a little less sharp. Glows, flames and shines move in small steps, and the numbers follow 4 times a second. Pulses stay exact.

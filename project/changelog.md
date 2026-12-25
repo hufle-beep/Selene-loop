@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.42.0 (2026-12-25): she outgrows the Eddy
+Picks: "A. Seven gifts, then free", step 4 of the whole ladder; "Version 2, freer" for five WARDEN sentences; "Yes, as they are" for the texts, all by Fable.
+- **Seven more gifts of the Eddy,** by how many times through count: at 8 the hive stays cut loose, at 14 grafted memory stays, at 20 what was made at the Bark, at 28 WARDEN's studies, at 36 the K-7s, at 45 the kindled fire with every section open. At 60 new steps of the fire set their core memories at once and all core memories place themselves, also while away: she never has to go back.
+- **What counts:** at home one time for every three steps of the furthest fire; in the turnings that reached orbit at most six for each try, also from those already won. Without that limit 57 short trips could be tapped together within one game.
+- **Only at home,** once she has been in orbit. A stray turning stays a fresh game.
+- **Measured, always open, from the Eddy back to orbit,** with 0, 1, 5, 9 and 23 turnings won: 9.6, 4.8, 4.0, 4.0 and 4.0 minutes before; 9.6, 0.27, 0.01, 0.05 and 0.04 now. After a day with all 23 won the best sap is 1e470 in place of 1e460.
+- **Screen:** the list of gifts and the count in the memory core on the Eddy's page, a new help entry, and the question before going in names only what still goes.
+- **Save:** no change, still version 6, and nothing new is stored. All 36 older test saves load, play on for 10 minutes and are written exactly as in 0.41.0. No pinned bot time moved.
+- **Planted faults:** 28, of which 21 were caught; one got a test, six are harmless (`tests/README.md`). **Cold review:** a standstill with K-7s waiting under an old ward-lock, lines on the page that forgot the gifts, a 0 in the tally and two log years, all fixed.
+
 ## 0.41.0 (2026-12-24): several parts struck at once
 Pick: "A. Five pairs at a third", step 3 of the whole ladder. Fable wrote the names and texts.
 - **Five stray turnings with two parts at a third:** Grafts and Gardens, WARDEN and Gardens, Roots and Grafts, Roots and Bark, Bark and WARDEN. Each opens once the last rounds of both its parts are won.
@@ -106,12 +116,3 @@ Picks: "A. Save safety", six parts, then "Yes to all, with S7 and S8" for the me
 - **When something goes wrong** a bar says so, with details to copy. Nothing is sent.
 - **A device that doesn't let the game save** is named at once by a bar (S7); before, only the More page said so. **A save the browser can't read for a moment** is left alone (S8); before, a new game was written over it. A browser that says "nothing there" in place of an error still looks like a first start.
 - **Save:** format 2 as before, no new entry. New storage names beside the old ones: `seleneloop.copy`, `.before`, `.damaged2`. No pinned bot time moved.
-
-## 0.30.0 (2026-12-24): returns by themselves, and faster stored time
-Picks: "A. Returns at once, plus 20× and 50×", version 1 of each new text, and for Roots "B. Keep the order, extra points wait".
-- **"Return by itself"**, a switch under Grafts from the Long Current on, off at first: she returns as soon as enough rings are closed, also while the player is away. The Eddy stays the player's choice. While automatic buying is off for time away or stored time, it waits too.
-- **Stored time** can be used at 20 times the speed from the Ember Crown on, and at 50 times after the first time through the Eddy. The store stays at 72 hours.
-- **Roots, Like last life:** while that switch is on, the order never shrinks. Lives that end early would have cut it from 103 points to 74 within hours. Extra points still wait for the player.
-- **Screen:** the report after an absence counts returns and echoes. What is folded open stays open and nothing jumps when a page is rebuilt.
-- **Hours from the kindling to orbit** with the switch on, always open / 10-minute / 3-minute looks: 7.6 / 12.2 / 16.4 (9.2 / 23.5 / 26.4 by hand).
-- **Save:** one new entry, `autoRet`; still version 2. All 26 older test saves play on for two hours exactly as in 0.29.4. No pinned bot time moved.

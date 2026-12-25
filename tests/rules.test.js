@@ -150,7 +150,7 @@ test('numbers read well', () => {
 const voyage = (S, seen = () => {}) => { for (const x of R.SECTIONS.filter(x => x.act)) { S.life.made = Math.max(S.life.made, x.at); S.dead = S.echoes = 1e15; S.life.pts += 1e13; S.life.sr = Math.max(S.life.sr, 90); for (let i = 0; i < 3; i++) { R.pulse(S); seen(S); } if (x.id === 'dark') for (let i = 0; i < 3; i++) { S.blaze = S.buds + 5; assert.ok(R.doWinter(S)); R.coreShare(S); seen(S); R.pulse(S); seen(S); Object.assign(S, {sec:7, wounds:R.HULL, fire:10, kindled:true, codes:R.CODES_P, dead:1e15, echoes:1e15}); S.crew.beds = 20; S.life.pts = 1e13; S.life.sr = 90; seen(S); } if (x.id === 'boughs') { const n = S.life.n; for (let i = 0; i < 9e4 && !R.hiveLoose(S); i++) { S.life.n = n.map(() => 0); S.life.b = n.map(() => 999); S.ms += 1000; R.pulse(S); R.spendHusks(S); seen(S); } S.life.n = n; } }   // the whole fight, while no sap is made
   S.life.made = R.ORBIT; R.pulse(S); seen(S); return S; };   // and three times through the Eddy in the Long Dark, each rebuilt at once
 test('story: told once each, in reach of play, and the lore wording holds', () => {
-  const r = require('../tools/bot.js'), S = r.play('open', {fire:11}).state, told = [], hear = S => R.tell(S).forEach(b => told.push(b.id)); hear(S); voyage(S, hear); S.blaze = 1; assert.equal(R.doWinter(S), 0); hear(S); for (const x of R.TRIALS) S.tries[x.id] = {n:1, set:1, ms:1, eddy:0, pay:1, last:1}; hear(S); S.lone = R.LONE.map(x => x.id); hear(S); assert.deepEqual(R.tell(S), []); assert.equal(new Set(told).size, told.length);
+  const r = require('../tools/bot.js'), S = r.play('open', {fire:11}).state, told = [], hear = S => R.tell(S).forEach(b => told.push(b.id)); hear(S); voyage(S, hear); S.blaze = 1; assert.equal(R.doWinter(S), 0); hear(S); for (const x of R.TRIALS) S.tries[x.id] = {n:1, set:1, ms:1, eddy:0, pay:1, last:1}; hear(S); S.lone = R.LONE.map(x => x.id); hear(S); assert.ok(!told.some(i => /^gift/.test(i))); S.sec = 10; S.fight.g = R.GROUNDS.length; S.winters = R.FREE; S.buds = 3 * R.FREE; hear(S); assert.deepEqual(told.filter(i => /^gift/.test(i)), [8, 14, 20, 28, 36, 45, 60].map(n => 'gift' + n)); { const Y = R.logYears(S), y = i => Y[S.log.indexOf(i)]; assert.deepEqual([y('gift45'), y('gift60')], [480, 480]); } assert.deepEqual(R.tell(S), []); assert.equal(new Set(told).size, told.length);
   const miss = R.STORY.filter(b => !b.rest).map(b => b.id).filter(i => !told.includes(i)); assert.deepEqual(miss, [], 'never told in a full run');
   const txt = ['index.html', 'js/rules.js', 'js/story.js', 'js/app.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8')).join('\n'); assert.ok(txt.length > 50000);
   for (const w of [/the Selene\b(?!:)/i, /ship days?/i, /Babylon|White Star/i, /\bclones?\b/i, /salvage/i]) assert.ok(!w.test(txt), String(w));
@@ -563,7 +563,7 @@ test('the Ship log\u2019s years: each moment at its step, never backwards, never
   { const H = G(S => { S.wounds = R.HULL; }); assert.equal(R.year(H), 240, 'a hull that came through closed moves no year before the Bark is reached'); }
   // told as play goes, every entry keeps the year it was told in (cold review of 0.15.0: Burls come before the Bark)
   const adv = R.advance, seen = {}; R.advance = (S, ms) => { for (const n = S.fire < 10 ? 1 : 10, i = {n}; i.n > 0; i.n--) { adv(S, ms / n); for (const b of R.tell(S)) seen[b.id] = R.year(S); } };   // pulse by pulse from the lit tree on: the Long Current can open on the pulse after the kindling
-  let P; try { P = r.play('open', {fire:11}).state; } finally { R.advance = adv; } voyage(P, S => { for (const b of R.tell(S)) seen[b.id] = R.year(S); }); assert.equal(P.log.length, R.STORY.filter(b => !b.rest && !/^(again|dry|pile|unasked|looking|room|won_\w+)$/.test(b.id)).length); R.logYears(P).forEach((y, i, ys) => /^(whorl|bigger|bud)$/.test(P.log[i]) ? assert.ok(y === ys[i - 1] && y <= seen[P.log[i]], P.log[i]) : assert.equal(y, seen[P.log[i]], P.log[i]));   // those three come in whichever year the core and the roots allow, and take the year of the entry before
+  let P; try { P = r.play('open', {fire:11}).state; } finally { R.advance = adv; } voyage(P, S => { for (const b of R.tell(S)) seen[b.id] = R.year(S); }); assert.equal(P.log.length, R.STORY.filter(b => !b.rest && !/^(again|dry|pile|unasked|looking|room|won_\w+|gift\d+)$/.test(b.id)).length); R.logYears(P).forEach((y, i, ys) => /^(whorl|bigger|bud)$/.test(P.log[i]) ? assert.ok(y === ys[i - 1] && y <= seen[P.log[i]], P.log[i]) : assert.equal(y, seen[P.log[i]], P.log[i]));   // those three come in whichever year the core and the roots allow, and take the year of the entry before
   // a game from before 0.8.0 that returned early: its return moments take the year before them and drag nothing along
   const O = R.fromSave(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures/v2-gardens.json'), 'utf8'))), oy = R.logYears(O), at = id => oy[O.log.indexOf(id)];
   assert.ok(O.log.includes('ret1') && O.log.indexOf('ret1') < O.log.indexOf('gardens')); assert.deepEqual(['wake', 'galleries', 'bark', 'hull', 'door', 'gardens'].map(at), [240, 245, 250, 255, 260, 265]); assert.equal(at('ret1'), oy[O.log.indexOf('ret1') - 1]);
@@ -1032,4 +1032,51 @@ test('a quarter and nothing: root points, posts, and a trunk that takes no deadw
 test('in the last round of WARDEN and of Grafts a tenth stays: one level a study, then the codes; no Pod reserve', () => {
   const S = begun('mind3'); lateIn(S); S.sec = 5; S.free = 20; S.codes = 0; S.kindled = false; S.move = true; for (let i = 0; i < 40; i++) { S.life.pts += 1e6; R.pulse(S); } for (const x of R.STUDIES) assert.equal(S.study[x.id], x.sec > 5 ? 0 : 1, x.id); assert.ok(S.codes > 0 && R.studyV(S, 'flow') > 1);
   const M = begun('grafts3'); assert.deepEqual(R.MEMORY.filter(x => !x.open).map(x => [x.id, R.topLv(M, x)].join(' ')), ['sap 6', 'pulse 2', 'ring 1', 'gain 3', 'store 0', 'study 3', 'warm 1', 'keep 1']); lateIn(M); M.echoes = 1e40; R.spendEchoes(M); assert.deepEqual([M.mem.sap, M.mem.pulse, M.mem.gain, M.mem.store], [6, 2, 3, 0]); assert.ok(!R.remember(M, 'store'));
+});
+// 0.42.0: seven more gifts, with which she outgrows the Eddy. A game about to go through for the time that makes n of them count
+const nearly = (n, f) => orbiter(S => { S.told.orbit = 1; S.won = R.GROUNDS.length; S.winters = n - 1; S.buds = 3 * n; S.blaze = 3 * n + 1; for (const x of R.MEMORY) if (!x.open) S.mem[x.id] = 2; for (const x of R.BARK) S.bark[x.id] = 2; for (const x of R.STUDIES) S.study[x.id] = 2; S.crew.beds = 30; S.crew.hush = 12; S.free = 3; S.echoes = 77; S.dead = 88; f && f(S); });
+const GIFT_AT = {mem:R.KEEP_MEM, bark:R.KEEP_BARK, study:R.KEEP_STUDY, crew:R.KEEP_CREW, fire:R.KEEP_FIRE};
+const stays = S => ({mem:R.MEMORY.filter(x => !x.open).every(x => S.mem[x.id] === 2), bark:R.BARK.every(x => S.bark[x.id] === 2), study:R.STUDIES.every(x => S.study[x.id] === 2), crew:S.crew.beds === 30 && S.crew.hush === 12 && S.free === 3, fire:S.fire === R.FIRE_MAX && S.kindled && S.sec === 10 && R.hiveLoose(S)});
+const gone = S => ({mem:R.MEMORY.filter(x => !x.open).every(x => !S.mem[x.id]), bark:R.BARK.every(x => !S.bark[x.id]), study:R.STUDIES.every(x => !S.study[x.id]), crew:R.crewAll(S) === 0 && S.free === 0, fire:S.fire === 0 && !S.kindled && S.sec === 0 && S.fight.g === 0});
+test('the seven gifts: each stays from its count on and none before; what is loose still goes', () => {
+  assert.deepEqual([R.KEEP_HIVE, R.KEEP_MEM, R.KEEP_BARK, R.KEEP_STUDY, R.KEEP_CREW, R.KEEP_FIRE, R.FREE], [8, 14, 20, 28, 36, 45, 60]);
+  for (const n of [4, 13, 14, 19, 20, 27, 28, 35, 36, 44, 45, 60]) { const S = nearly(n); assert.ok(R.doWinter(S) > 0); assert.equal(R.passes(S), n); const a = stays(S), b = gone(S);
+    for (const k in GIFT_AT) assert.deepEqual([a[k], b[k]], [n >= GIFT_AT[k], n < GIFT_AT[k]], `${k} after ${n}`);
+    assert.deepEqual([S.echoes, S.dead, S.sp, S.codes, S.wounds, S.blaze, S.returns], [0, 0, 0, R.CODES_P, R.HULL, 0, 0], 'loose things after ' + n); assert.equal(R.year(S), n >= R.KEEP_FIRE ? 480 : 240, 'year after ' + n); assert.deepEqual(all(R.fromSave(all(S))), all(S)); }
+  // a game not yet at Tessaly, one whose hive still holds and one inside a turning keep nothing of it
+  for (const f of [S => { S.sec = S.coreSec = 9; S.best = 1e190; S.told = {}; S.log = []; }, S => { S.won = 0; S.fight.g = 0; }]) { const S = nearly(60, f); assert.ok(!R.keeps(S, 1)); R.doWinter(S); assert.ok(Object.values(gone(S)).every(Boolean), JSON.stringify(gone(S))); }
+  const T = begun('gardens1', S => { S.won = R.GROUNDS.length; S.winters = 70; S.buds = 210; }); assert.ok(!R.outgrows(T) && R.passes(T.beside[0]) >= 60); lateIn(T); T.blaze = 5; T.mem.sap = 3; assert.ok(R.doWinter(T)); assert.deepEqual([T.mem.sap, T.fire, T.sec, T.fight.g], [0, 0, 0, 0]);
+});
+test('which times through count: one for every three steps of the furthest fire, six for each try of a turning', () => {
+  const c = (w, b, tries = {}) => R.passes(orbiter(S => { S.winters = w; S.buds = b; S.tries = tries; }));
+  assert.deepEqual([c(5, 9), c(3, 9), c(2, 9), c(50, 11), c(50, 12), c(0, 90)], [3, 3, 2, 3, 4, 0]);
+  const t = (n, eddy) => ({...won(n), eddy}); assert.deepEqual([c(0, 0, {roots1:t(1, 6)}), c(0, 0, {roots1:t(1, 7)}), c(0, 0, {roots1:t(2, 13)}), c(4, 12, {roots1:t(1, 2), bark1:t(1, 9)})], [6, 6, 12, 12]);
+  // short trips tapped together bring nothing more
+  const S = orbiter(S => { S.winters = 3; S.buds = 9; S.blaze = 1; }); for (let i = 0; i < 40; i++) { assert.equal(R.doWinter(S), 0); Object.assign(S, {sec:10, kindled:true, fire:10, blaze:1}); } assert.deepEqual([S.winters, R.passes(S)], [43, 3]);
+});
+test('with the hive kept loose, the fighting is over as soon as the Contested Boughs open, and not one count sooner', () => {
+  for (const n of [7, 8]) { const S = nearly(n); R.doWinter(S); Object.assign(S, {sec:R.WATCH - 1, fire:10, kindled:true, returns:9}); S.life.made = R.SECTIONS[R.WATCH].at / R.sapU(S); assert.equal(S.fight.g, 0); R.pulse(S); assert.equal(S.sec, R.WATCH); assert.equal(R.hiveLoose(S), n === 8, 'after ' + n); }
+  // a fight that is going on when the count is reached goes on; the gift comes with the next opening
+  const F = orbiter(S => { S.won = R.GROUNDS.length; S.winters = 8; S.buds = 24; S.fight.g = 1; S.sec = 9; }); R.pulse(F); assert.ok(F.fight.g < R.GROUNDS.length);
+  // ... also when she reaches Tessaly meanwhile
+  F.life.made = Math.max(F.life.made, R.SECTIONS[10].at / R.sapU(F)); R.pulse(F); assert.deepEqual([F.sec, F.fight.g < R.GROUNDS.length, R.keeps(F, R.KEEP_HIVE)], [10, true, true]);
+});
+test('outgrown: new steps set their core memories at once, and what there is to place is placed evenly', () => {
+  const at = (n, f) => orbiter(S => { S.told.orbit = 1; S.won = R.GROUNDS.length; S.winters = n; S.buds = S.blaze = 180; f && f(S); }), step = S => { S.burn = R.fireReq(S); R.pulse(S); };
+  const sum = S => R.coreSum(S) + S.pts;
+  for (const n of [59, 60]) { const S = at(n), was = sum(S); step(S); assert.equal(S.blaze, 181); assert.deepEqual([S.buds, sum(S) - was], n === 60 ? [181, 181] : [180, 0], 'a step after ' + n); if (n === 60) { assert.equal(R.winterGain(S), 0); assert.ok(R.CORE.every(x => R.coreCost(S, x.id) > S.pts)); const b = sum(S); assert.equal(R.doWinter(S), 0); assert.equal(sum(S), b, 'going back sets nothing twice'); assert.equal(S.sec, 10); } }
+  // a game that was there before 0.42.0: at its first moment played, away or watched
+  for (const n of [59, 60]) { const S = at(n, S => { S.pts = 50; S.blaze = 183; }), was = sum(S), L = R.fromSave(all(S)); assert.equal(L.pts, 50, 'loading alone changes nothing'); R.advance(L, 1); assert.equal(sum(L) - was, n === 60 ? 181 + 182 + 183 : 0); assert.equal(L.pts === 50, n === 59); }
+  // the core memories of a turning place themselves too, and the times through in it can be the last ones missing
+  const T = begun('gardens1', S => { S.won = R.GROUNDS.length; S.winters = 58; S.buds = S.blaze = 180; S.pts = 0; }); T.winters = 3; T.blaze = 20; finish(T); assert.equal(T.trial, ''); assert.ok(R.keeps(T, R.FREE)); assert.ok(R.CORE.every(x => R.coreCost(T, x.id) > T.pts) && R.coreSum(T) > 0);
+  // two days away give what two days played give
+  const A = at(60, S => { S.buds = S.blaze = 12; S.burn = R.fireReq(S) * (1 - 1e-6); for (const x of R.TRIALS) S.tries[x.id] = {...won(), eddy:6}; }), B = R.fromSave(all(A)); R.advance(A, 4 * 36e5); for (let i = 0; i < 48; i++) R.advance(B, 3e5); assert.deepEqual(all(A), all(B)); assert.ok(A.buds > 12 && A.buds === A.blaze);
+});
+test('kept K-7s and studies take their posts and their desk along', () => {
+  const go = (n, f) => { const S = nearly(n, f); R.doWinter(S); return S; }, ret = R.POSTS.find(x => x.ret).id;
+  assert.deepEqual([go(35, S => { S.post = ret; }).post, go(36, S => { S.post = ret; }).post], ['', ret]);
+  const late = R.STUDIES.find(x => x.sec > 5).id; assert.deepEqual([go(27, S => { S.desk = late; }).desk, go(45, S => { S.desk = late; }).desk], ['', late]);
+  // cold review: K-7s waiting under an old ward-lock stay waiting; before the Gardens are open again there is no post to go to
+  const W = go(36, S => { S.crew = {sapline:0, beds:0, hush:0, breach:0, desk:0}; S.free = 40; S.lock = 'gardens'; S.share = true; }); assert.deepEqual([W.sec, W.lock, W.free], [0, '', 40]); R.advance(W, 6e4); assert.ok(W.free >= 40); W.sec = 4; R.pulse(W); assert.equal(W.free, 0); assert.ok(R.crewAll(W) >= 40);
+  const S = go(36); assert.ok(R.retOpen(S)); assert.equal(R.year(S), 240, 'K-7s that stayed move no year before the Gardens are reached'); S.sec = 4; assert.equal(R.year(S), 240 + 5 * 6);
 });
