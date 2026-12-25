@@ -64,6 +64,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.44.0:** older builds load the save, but drop the 24 newer feats, so all sap is up to ten times less, and show at most 1 billion cuts at the Bark. Back in 0.44.0 the feats are met again as their goals are reached.
 
+**Going back past 0.45.1:** nothing is lost. Older builds take root points back all at once only.
+
 **Going back past 0.45.0:** older builds load the save, but drop the 24 feats after orbit, so all sap at home is up to ten times less. Back in 0.45.0 they are met again as their goals are reached.
 
 **Going back past 0.43.0:** nothing is lost. 0.42.0 loads the save with everything in it, and a pulse counts as often as before again.
@@ -139,6 +141,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.45.0 (`e3306ba`) | 24 feats after orbit, New bark no longer waits for Ash glaze | full `check.sh` |
 | 0.44.0 (`6a2d97f`) | 24 more feats, up to the hive ship | full `check.sh` |
 | 0.43.0 (`ea6aa7f`) | finished groups make each pulse count more | full `check.sh` |
 | 0.42.0 (`32ee6d6`) | she outgrows the Eddy | full `check.sh` |

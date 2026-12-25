@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.45.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.45.1';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -582,6 +582,10 @@ function growthsOpen(S){ const n = shareOf(S, 'roots') < 1 ? rootPts(S) : graftA
 function wardLock(S, id){   // one page at a time; '' lifts it
   if (id && (S.lock || !Object.hasOwn(LI, id) || S.lone.includes(id) || !loneOpen(S))) return false;
   S.lock = id; return true;
+}
+function ungraft(S, id){   // one point back, the last placed in this root. A new list, because planDone knows a state by its list and how long it is
+  if (S.lock === 'roots' || !(S.life.graft[id] > 0)) return false;
+  const o = S.life.order.slice(); o.splice(o.lastIndexOf(id), 1); S.life.order = o; S.life.graft[id]--; return true;
 }
 function clearGrafts(S){ if (S.lock === 'roots' || !S.life.order.length) return false; S.life.graft = zero(GRAFTS); S.life.order = []; return true; }
 function corePlace(S, id){

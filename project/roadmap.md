@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.45.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.45.1). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -59,6 +59,7 @@ Last updated: 2026-12-25 (0.45.0). The order is Claude's proposal; the owner can
 - 0.43.0 every finished group of stray turnings makes each pulse count once more, 12 times with all eleven.
 - 0.44.0 24 more feats, from the fire to the hive ship, and two small repairs.
 - 0.45.0 24 feats after orbit, and New bark no longer waits for Ash glaze.
+- 0.45.1 one root point taken back at a time.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -77,6 +78,7 @@ Last updated: 2026-12-25 (0.45.0). The order is Claude's proposal; the owner can
 - **A larger memory tree:** 6 memories for sale now, CIFI has about 217 loop mods. Changes the balance.
 - **More feats:** done with 0.44.0, up to the hive ship, and 0.45.0, up to the last of the stray turnings.
 - **New bark waited for Ash glaze:** done with 0.45.0. Options and numbers for what comes next, measured on 0.44.0: https://claude.ai/artifact/AZMz9yZjiDdaScTWwUhVfR; scripts: `after-044/`.
+- **What comes after 0.45.0:** options with numbers, waiting for the owner's pick: https://claude.ai/artifact/3W3Xy2wRokzpdEf5BjWSoy; scripts: `after-045/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.

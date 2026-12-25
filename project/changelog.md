@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.45.1 (2026-12-25): one root point back at a time
+Owner's ask: "there should be a button to remove placed points in growths too 1 by 1". Pick: "A. Under Place".
+- **"Take 1 back"** stands under Place in the panel of each root and frees the point placed last there. Before, one point in the wrong place meant taking all back: 58 taps in a test save with 57 placed, 2 now.
+- **As with "Take all back":** what the points opened stays open, it costs nothing, and roots that place themselves stop doing so. Under ward-lock it rests.
+- **Save and pace:** no change. All points could be taken back for free before. Picture and script: `take-one-back/` in the shared folder.
+- **Planted faults:** 1, caught. **Cold review:** no fault in the game; a check that failed now and then and the button's spoken name fixed.
+
 ## 0.45.0 (2026-12-25): feats after orbit, and New bark without waiting
 Pick: "24 feats after orbit + New bark rule". Names and texts by Fable, "Version B, a little freer".
 - **24 feats after orbit:** stray turnings won (1 to all 23), a finished group, steps 30 to 75 of the kindled fire, sap from 1e250 to 1e450, rings, Rootlets, 105 K-7s, 10 million cuts and the 60 times with which she outgrows the Eddy. Before, nothing of this kind came in the 425 h of the turnings.
