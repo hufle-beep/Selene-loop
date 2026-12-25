@@ -174,3 +174,9 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 - From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side. Tab widths: above, under Tabs.
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
+
+## Older saves (moved from the handover, 0.49.0)
+- A save from before is told of Tessaly again, because its last paragraph is new; `fight` missing is how it is known.
+- A first life from 0.3.0 or 0.3.1, whose player never saw the Roots switch, loads with it off.
+- A game kindled in 0.22.0 (`S.early`) opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
+- Always open, Selene is clear 0.6 h after the Boughs open and the hive loose after 1.6 h.

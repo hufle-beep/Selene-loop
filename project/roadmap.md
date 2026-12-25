@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.48.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.49.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -63,6 +63,7 @@ Last updated: 2026-12-25 (0.48.0). The order is Claude's proposal; the owner can
 - 0.46.0 the Eddy and husks by themselves inside the turnings, once one has been won.
 - 0.47.0 each part's first round brings its switch into later turnings, and the core can go on into the next one by itself.
 - 0.48.0 returns by themselves in the turnings once Faint memory is won, and an away report that says more.
+- 0.49.0 the switches for returns and echoes with the first return of a new game, 31.2 h to orbit with visits.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -84,6 +85,7 @@ Last updated: 2026-12-25 (0.48.0). The order is Claude's proposal; the owner can
 - **What comes after 0.45.0:** option 1 is done with 0.46.0. The others, with numbers, are still open: https://claude.ai/artifact/3W3Xy2wRokzpdEf5BjWSoy; scripts: `after-045/`.
 - **What comes after 0.46.0:** option 1 is done with 0.47.0. The others, with numbers, are still open: https://claude.ai/artifact/7A1QmMk67sWq61Wxy7PZHp; scripts: `after-046/`.
 - **What comes after 0.47.0:** option 2 is done with 0.48.0. A higher sap ceiling, a new memory and the Eddy's timing in the turnings are still open, with numbers: https://claude.ai/artifact/Pm999zpt4XoQr3bB68xZP5; scripts: `after-047/`.
+- **What comes after 0.48.0:** option 1 is done with 0.49.0. A new memory after orbit and a higher sap ceiling are still open, with numbers: https://claude.ai/artifact/28Q1Nqh4YCkNg6eJ9joQZP; scripts: `after-048/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -136,6 +138,6 @@ Everything above except the finished steps. Nothing here has been analysed in fu
 ## Looked at and dropped (2026-12-24)
 - **Named root setups:** none of four beat sharing evenly. Always open, orbit came 0.9 to 10 h later; with visits the best only came out even.
 - **A larger store for time away:** with looks of 10 minutes or more at most 35 of the 72 hours were ever used. Since 0.40.0 it holds 48 (owner).
-- **Returns by themselves from the first return on:** they throw lives away before memory can spend itself; the kindling came at 29.7 h in place of 10.2.
+- **Returns by themselves from the first return on:** they throw lives away before memory can spend itself; the kindling came at 29.7 h in place of 10.2. With the switch for echoes beside it, it pays: done with 0.49.0.
 - **Automation that leaves out pulse upgrades** once pulses are at 0.1 s: the kindling comes at the same time, orbit at 19.98 h in place of 19.45, always open. Visits: no difference.
 - **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.

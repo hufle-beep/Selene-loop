@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.48.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.49.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -523,13 +523,14 @@ const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= crewMax(S));
 const barkFull = S => BARK.every(x => x.last || x.sec > ACT1 || barkDone(S, x.id));   // what Act I brings; Ash glaze holds New bark and Nurse logs up no more, or more sap could slow her by opening the Long Dark sooner (owner's pick, 0.45.0)
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
-// One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
+// One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood. In the normal game the two of the Grafts page, for memory and for returns, come together with the first possible return (owner's pick, 0.49.0). Never returns alone: they would throw lives away before memory can spend itself (measured: 51.0 h to orbit with visits, 31.2 with both, 35.2 before). In a turning they come with the Ember Crown and the Long Current, or with Faint memory won from the start.
 // What she has learned to do by herself lies in the memory core: once the Eddy has touched her (S.winters) these stay open.
 const autoOpen = S => S.sec >= 1 || S.winters > 0 || !!S.told.auto || brings(S, 'roots');        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
 const growsSelf = (S, i) => isOpen(S, i) && (autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
 const autoGraftOpen = S => S.sec >= 2 || S.winters > 0 || S.autoGraft || brings(S, 'roots');     // on since before 0.5.0: it stays until it is switched off
-const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem || brings(S, 'grafts');         // the same: 0.5.0 to 0.7.0 opened it with the Bark
-const autoRetOpen = S => S.sec >= 6 || S.winters > 0 || brings(S, 'grafts');   // with Faint memory won, a later turning has them from its first possible return (owner's pick, 2026-12-25): echoes spend themselves there too, so each return brings something at once (all 23 turnings with visits: 22.0 days in place of 26.3). At home: the Long Current: with the first returns it would throw lives away before memory can spend itself (measured: the kindling at 29.7 h in place of 10.2)
+const graftSelf = S => S.trial === '' && retOpen(S);
+const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem || brings(S, 'grafts') || graftSelf(S);         // the same: 0.5.0 to 0.7.0 opened it with the Bark
+const autoRetOpen = S => S.sec >= 6 || S.winters > 0 || brings(S, 'grafts') || graftSelf(S);   // with Faint memory won, a later turning has them from its first possible return (owner's pick, 2026-12-25): echoes spend themselves there too, so each return brings something at once (all 23 turnings with visits: 22.0 days in place of 26.3).
 const autoBarkOpen = S => S.sec >= 3 || S.winters > 0 || brings(S, 'bark');
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
 const studyFull = (S, id) => S.study[id] >= topLv(S, SB[id]);
