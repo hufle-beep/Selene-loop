@@ -127,7 +127,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 - **The page is a living trunk** (owner's picks, 2026-12-23): `css/art/trunk.webp`, 936 x 1200, painted on the owner's computer, with eleven dark bowls round a wound (new in 0.22.0). The buttons lie on the bowls by `KNOT` in `app.js` (centres in 390 x 500 units), so a new picture keeps those places and keeps the bowls dark; the browser test measures it. A bowl whose upgrade is not there yet stays empty. Every bowl is taken now: the next section's upgrade needs a picture with one more.
 - Tap a knot, then Make in the panel, as with Roots. The ring shows the level against its limit.
 - **New bark** (all sap x2) and **Nurse logs** (K-7s grow x1.1 as fast) have `last:true`: they come once `barkFull`, from 2e13 deadwood, x2.5 a level, without a limit to show (300 keeps numbers finite). Their ring fills towards the next level.
-- `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. Until the woken Kiln and Ash glaze are full, New bark and Nurse logs show only if one was made before.
+- `barkDone` is what takes no more deadwood: a full level, the Kiln on the lit tree, Nurse logs after the 99th K-7. Until the woken Kiln is full, New bark and Nurse logs show only if one was made before. Ash glaze no longer holds them up (0.45.0, owner's pick).
 - Prices are worked out once (`cost`), because spending by itself asks at every wound. `lvl` keeps what each level gives and `powers` the growths' prices in the same way.
 
 ## Things left alone (0.35.0, 0.36.0)

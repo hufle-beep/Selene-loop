@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.44.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.45.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -307,9 +307,11 @@ function fmt(n){
 }
 
 // Feats: goals met once, each making all sap stronger for good; neither a return nor the Eddy takes one back (owner's pick, 2026-12-24). S.feats holds the ids of those met.
-// have reaches at: met. see: shown before that once what it speaks of is open; without it always. All of them together make FEAT_END, a clean number, so each gives \u00d71.1.
-// A new feat goes to the end, and is worth its own step: FEAT_END rises with it, or everyone who has all of them would lose sap.
-const FEAT_END = 100;   // 10 for the 24 of 0.33.0
+// have reaches at: met. see: shown before that once what it speaks of is open; without it always. Every FEAT_TEN of them make ten times the sap, a clean number, so each gives \u00d71.1.
+// A new feat goes to the end, so none that is met changes its worth.
+const FEAT_TEN = 24;
+const farOpen = S => S.big && S.trial === '';   // S.big: she has been in orbit
+const bigAt = e => Math.pow(10, e - 200) / (SAP_BIG / 1e200);   // 1e200 and more sap in the larger unit
 const beaten = S => Math.max(S.fight.kills, Math.max(S.fight.g, S.won) * WAVES * PACK);   // boarders: a ground won holds that many, also where the core keeps the hive cut loose and nobody fights
 const metGrowth = (S, i) => i < 3 ? i === 0 || S.life.b[i - 1] > 0 || S.sec > 0 : isOpen(S, i);   // the growths the player has met
 const FEATS = [
@@ -362,15 +364,41 @@ const FEATS = [
   {id:'ground1', name:'The top of the stair', goal:'Win the Grove Stair', have:S => Math.max(S.fight.g, S.won), at:1, see:S => watchOpen(S), txt:'The Grove Stair is won, and a Thorn stands at the top of it when nothing comes.'},
   {id:'ground3', name:'Her own wood again', goal:'Win all 3 grounds aboard Selene', have:S => Math.max(S.fight.g, S.won), at:3, see:S => S.fight.g > 0, txt:'Three grounds won, and there is no boarder left anywhere in Selene\u2019s wood.'},
   {id:'ground6', name:'It lets go', goal:'Cut the hive ship loose', have:S => Math.max(S.fight.g, S.won), at:6, see:S => S.fight.g >= HIVE, txt:'The ring is cut, and the hive lets go of Selene and grows small astern.'},
+  // 0.45.0 (owner's pick "24 feats after orbit + New bark rule", 2026-12-25): far, met in the normal game alone and from orbit on (farOpen), so they change no turning and no way to orbit. unit: have and at count in SAP_BIG, as sap does there
+  {id:'turn1', name:'Across and back', goal:'Win a stray turning', far:true, have:S => roundsWon(S), at:1, txt:'The core went across shut, made the whole voyage again, and came home wiser.'},
+  {id:'blaze30', name:'Light down the stair', goal:'Reach step 30 of the kindled fire', far:true, have:S => Math.max(S.blaze, S.buds), at:30, txt:'Thirty steps up, the kindled fire throws your shadow the whole length of the deck.'},
+  {id:'sap250', name:'Where to keep them', goal:'Make 1e250 sap in one life', far:true, have:S => S.best, at:bigAt(250), unit:true, txt:'Two hundred and fifty noughts, and WARDEN asks where you would like them kept.'},
+  {id:'turn3', name:'Three times across', goal:'Win 3 stray turnings', far:true, have:S => roundsWon(S), at:3, txt:'Three turnings won, and WARDEN now checks the way home only once.'},
+  {id:'blaze40', name:'Nobody sits close', goal:'Reach step 40 of the kindled fire', far:true, have:S => Math.max(S.blaze, S.buds), at:40, txt:'Forty steps of kindled fire, and the K-7s have stopped sitting close to it.'},
+  {id:'turn5', name:'Harder to surprise', goal:'Win 5 stray turnings', far:true, have:S => roundsWon(S), at:5, txt:'Five turnings won, and the core comes home each time a little harder to surprise.'},
+  {id:'sap300', name:'In a level voice', goal:'Make 1e300 sap in one life', far:true, have:S => S.best, at:bigAt(300), unit:true, txt:'Three hundred noughts behind the sap, and WARDEN reports them in a level voice.'},
+  {id:'ring200', name:'Two hundred, by touch', goal:'Close 200 rings in one life', far:true, have:S => rings(S), at:200, txt:'Two hundred rings in one life, and you could close the next with your eyes shut.'},
+  {id:'root1500', name:'Nowhere left to step', goal:'Grow 1,500 Rootlets in one life', far:true, have:S => S.life.b[0], at:1500, txt:'Fifteen hundred Rootlets, and the deck has run out of places you can step.'},
+  {id:'blaze50', name:'Fifty and no landing', goal:'Reach step 50 of the kindled fire', far:true, have:S => Math.max(S.blaze, S.buds), at:50, txt:'Fifty steps of kindled fire, and nobody has yet found a landing to rest on.'},
+  {id:'turn10', name:'Entered as routine', goal:'Win 10 stray turnings', far:true, have:S => roundsWon(S), at:10, txt:'Ten turnings won, and WARDEN enters the core\u2019s leaving as routine.'},
+  {id:'group1', name:'Counted once more', goal:'Finish a group of stray turnings', far:true, have:S => groupsWon(S), at:1, txt:'One whole group of turnings is won, and Selene makes every pulse count once more.'},
+  {id:'sap350', name:'Noughts to spare', goal:'Make 1e350 sap in one life', far:true, have:S => S.best, at:bigAt(350), unit:true, txt:'Three hundred and fifty noughts, and WARDEN offers to round them if it helps.'},
+  {id:'blaze60', name:'As warm as the first', goal:'Reach step 60 of the kindled fire', far:true, have:S => Math.max(S.blaze, S.buds), at:60, txt:'Sixty steps of kindled fire, and the top one is as warm as the first was.'},
+  {id:'pass60', name:'Only if you ask', goal:'Have 60 times through the Eddy count', far:true, have:S => outgrows(S) ? passes(S) : 0, at:FREE, txt:'Sixty times through have counted, and Selene goes back only if you ask her to.'},
+  {id:'turn15', name:'Struck fifteen ways', goal:'Win 15 stray turnings', far:true, have:S => roundsWon(S), at:15, txt:'Fifteen turnings won: the core has seen her struck fifteen ways and arrive each time.'},
+  {id:'crew105', name:'Six more places', goal:'Tend 105 K-7s', far:true, have:S => crewAll(S), at:105, see:S => crewMax(S) >= 105, txt:'A hundred and five K-7s, and the six newest ask the same thing as the first.'},
+  {id:'sap400', name:'WARDEN looks up no more', goal:'Make 1e400 sap in one life', far:true, have:S => S.best, at:bigAt(400), unit:true, txt:'Four hundred noughts behind the sap, and WARDEN no longer looks up when one is added.'},
+  {id:'root2000', name:'Louder than the K-7s', goal:'Grow 2,000 Rootlets in one life', far:true, have:S => S.life.b[0], at:2000, txt:'Two thousand Rootlets, and Selene drinks so loudly that the K-7s raise their voices.'},
+  {id:'blaze75', name:'Out of how many', goal:'Reach step 75 of the kindled fire', far:true, have:S => Math.max(S.blaze, S.buds), at:75, txt:'Seventy-five steps of kindled fire, and WARDEN declines to say out of how many.'},
+  {id:'cut10m', name:'She grew meanwhile', goal:'Make 10\u00a0M cuts at the Bark', far:true, have:S => S.wounds, at:1e7, txt:'Ten million cuts of old bark, and Selene has grown some more while you counted.'},
+  {id:'turn20', name:'A place kept ready', goal:'Win 20 stray turnings', far:true, have:S => roundsWon(S), at:20, txt:'Twenty turnings won, and WARDEN has the core\u2019s place ready before it is home.'},
+  {id:'sap450', name:'The figure is correct', goal:'Make 1e450 sap in one life', far:true, have:S => S.best, at:bigAt(450), unit:true, txt:'Four hundred and fifty noughts, and WARDEN says only that the figure is correct.'},
+  {id:'turn23', name:'None left to cross', goal:'Win all 23 stray turnings', far:true, have:S => roundsWon(S), at:23, txt:'All twenty-three turnings are won, and nowhere the shower struck kept her from orbit.'},
 ];
 const FI = {}; FEATS.forEach(x => FI[x.id] = x);
-const FEAT_V = FEATS.map((_, i) => Math.pow(FEAT_END, i / FEATS.length)).concat(FEAT_END), featV = S => FEAT_V[S.feats.length];
-const featNext = S => FEATS.filter(x => !S.feats.includes(x.id) && (!x.see || x.see(S)));
-// Asked once a pulse, so time away finds the same ones as time played. Those still to come are kept beside the list they were worked out from: asking about all 48 every time made long absences a third slower.
-let unmetOf = null, unmetN = -1, unmet = [];
+const FEAT_V = [...FEATS, 0].map((_, i) => Math.pow(10, i / FEAT_TEN)), featV = S => FEAT_V[S.feats.length];
+const featNext = S => FEATS.filter(x => !S.feats.includes(x.id) && (!x.far || farOpen(S)) && (!x.see || x.see(S)));
+const featsDone = S => FEATS.every(x => S.feats.includes(x.id) || (x.far && !farOpen(S)));   // all that can be met here and now
+// Asked once a pulse, so time away finds the same ones as time played. Those still to come are kept beside the list they were worked out from: asking about all of them every time made long absences a third slower.
+let unmetOf = null, unmetN = -1, unmetFar = false, unmet = [];
 function meetFeats(S){
   const f = S.feats; if (f.length >= FEATS.length) return;
-  if (unmetOf !== f || unmetN !== f.length) { unmet = FEATS.filter(x => !f.includes(x.id)); unmetOf = f; unmetN = f.length; }
+  const far = farOpen(S); if (unmetOf !== f || unmetN !== f.length || unmetFar !== far) { unmet = FEATS.filter(x => (far || !x.far) && !f.includes(x.id)); unmetOf = f; unmetN = f.length; unmetFar = far; }
   for (let i = 0; i < unmet.length; i++) if (unmet[i].have(S) >= unmet[i].at) f.push(unmet[i].id);
 }
 
@@ -493,7 +521,7 @@ BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + 2 * (x.more || 0);
 const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 // Nothing more to make: at its last level, or it would do nothing any more. The lit tree needs no Kiln until it is kindled, and after the last K-7 no logs.
 const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= crewMax(S));
-const barkFull = S => BARK.every(x => x.last || (x.sec > ACT1 && !added(S, x)) || barkDone(S, x.id));
+const barkFull = S => BARK.every(x => x.last || x.sec > ACT1 || barkDone(S, x.id));   // what Act I brings; Ash glaze holds New bark and Nurse logs up no more, or more sap could slow her by opening the Long Dark sooner (owner's pick, 0.45.0)
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
 // One section behind: the Galleries let all growths buy themselves, without a switch. The Bark opens the switch for Roots, the Heartwood for deadwood, the Ember Crown for memory.
 // What she has learned to do by herself lies in the memory core: once the Eddy has touched her (S.winters) these stay open.

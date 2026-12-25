@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.45.0 (cold review): a count kept only while the page looks, so a page that opens and at once plays an absence starts from 0; a rule that changes what "everything else" means, while the help still says it; a check that accepts any number in a word.
 - 0.44.0 (cold review): new goals that ask only for what is there now, though the save knows what was done before a reset; a text about everyone that one kind of challenge makes untrue; a stronger bonus that opens a later section before an older one is full, and so slows the game.
 - 0.43.0 (cold review): a multiplier over a count makes every older "one more" on other pages untrue; a line that promises what counts inside while nothing does; a limit in the save that a faster game reaches sooner.
 - 0.42.0 (cold review): something a reset now keeps meets a state it never met before (K-7s waiting where no post is open); lines elsewhere on the page and in the help that still tell the old reset; a record written after the thing it counts has moved to another moment; a new story line in the year of the entry before it, which its own words contradict.
