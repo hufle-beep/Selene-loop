@@ -168,3 +168,9 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 - Known and left: who goes back from Tessaly before orbit gets no waking in the log, so moments first told then stand at year 480.
 - Growths and WARDEN are no longer bought with echoes: those memories have `open` and are never for sale.
 - **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule.
+
+## Moved from the handover with 0.48.0
+- **Even steps:** Boughs cost 3e6, Burls 1e10 and open at 21 root points.
+- From 900 px on, the growths stay on the left and have no tab; before Roots are open the Log fills the right side. Tab widths: above, under Tabs.
+- Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
+- Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).

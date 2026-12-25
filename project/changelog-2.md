@@ -2,6 +2,14 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.39.0 (2026-12-24): ten harder stray turnings
+Pick: "A. The whole ladder", its second step. Fable wrote the names and texts.
+- **Two more rounds for each of the five parts:** a quarter of it, then nothing. WARDEN and Grafts keep a tenth in the last round, because without them two stretches took 82 and 90 h. A round opens when the one before it on the same page has reached orbit; until then it stays out of sight, and the news of an orbit names the next.
+- **Each brings the next third of its page's reward,** so all three together give what the things left alone gave, and its core memories. A reward already whole stays as it is.
+- **Always open, hours to orbit** (one bot run each, with the rewards of the rounds before it), second and last round: K-7s 24 and 38, Grafts 47 and 75, Roots 42 and 56, Bark 43 and 78, WARDEN 66 and 93. Looks of 10 minutes, last round: 61, 97, 76, 100, 124.
+- **What a turning leaves no level of is shut:** bowls of the bare trunk and Pod reserve stay dark and say so.
+- **Save:** version 5 once a later round is begun or won, no new entries. All 34 older test saves load and play on for 10 minutes exactly as in 0.38.0 and are written as before. No pinned bot time moved; two are new.
+
 ## 0.38.0 (2026-12-24): stray turnings, the first challenges
 Picks: "A. The whole ladder", its first step, and "Replace them now" for the things left alone. The frame of the story is the owner's: Selenes the shower struck harder. Fable wrote the texts.
 - **Five challenges on the Eddy's page, once she has reached orbit.** Each is a whole new game from year 240 with nothing from the core, and one page at half: root points, Bark, studies, grafted memories, or 49 K-7s at posts. The Eddy opens and works as always inside.

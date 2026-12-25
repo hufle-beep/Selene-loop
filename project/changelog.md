@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.48.0 (2026-12-25): returns by themselves in the turnings, and a fuller away report
+Pick: "Returns + fuller away report", option 2 of the options after 0.47.0. Texts by Fable, "Version B, a little freer".
+- **Faint memory won brings the switch for returns along too:** in every later turning she returns by herself from the first return on, on or off as at home. Before, it came with the Long Current, and a return stood ready and waited for a visit in 322 of the 631 hours of the ladder. At home nothing changes. A turning begun in 0.47.0 has the switch too, but off.
+- **Pace:** all 23 turnings with visits of 10 minutes take 22.0 days in place of 26.3, with visits of 3 minutes 22.0 in place of 27.4 (built rules, one bot run each). Pinned bot times that moved with the pick, always open: fewer hands 23.05 to 22.37 h, no hands 40.03 to 39.91, sparse roots 26.48 to 26.62, the first pair 5.33 to 4.90, the first with all five parts 2.50 to 2.36.
+- **The report after a won turning** also says how many core memories came home, and what has grown since, in the next turning or at home.
+- **Falls of the Thorns** are counted in the report. While husks don't spend themselves it also says where they begin again, whether husks lie unspent and which upgrade would carry them furthest. In eight test games to orbit they fell 10 to 37 times.
+- **Save:** version as before, no new entry.
+- **Cold review:** 1 middling and 8 small findings. Fixed: the advice on husks took a dear level for as good as a cheap one, and now spends the husks at hand on a copy of the fight; a page closed in the middle of an absence counted too little of the next turning; advice for a ground the Thorns never fell on; a help line. Left: after a time through the Eddy the report counts no falls; the Ship log's Long Current still calls the switch new inside a turning; with "Spend by itself" off, returns by themselves slow a turning down (8e93 sap after 48 h, 3e104 without them, 1e164 with both on).
+- **Planted faults:** 9, 4 caught at once, 1 by a new test, 4 harmless (`tests/README.md`).
+
 ## 0.47.0 (2026-12-25): switches that come along, and the next turning by itself
 Pick: "Earned switches + next turning alone", option 1 of the options after 0.46.0. Texts by Fable, "Version B, a little freer".
 - **Each part's first round won brings its switch into every later turning,** from its start, on or off as it stands at home: Roots, deadwood, WARDEN's studies, echoes, K-7s. With Roots all growths buy themselves from the first Rootlet on. Pages still open with their sections.
@@ -87,12 +97,3 @@ Picks: "A. Everything +5% per round" and "48 hours for both, now". Fable wrote t
 - **On the Eddy's page** a line counts the rounds won and what they add up to; the cards, the news of an orbit, both pop-ups and the help say the rule.
 - **Time away:** the store and the time Selene grows for at once both end at 48 hours (72 hours and seven days before). More than that already stored stays until it is used.
 - **Save:** unchanged. All 35 older test saves load the same; 34 play on for 10 minutes exactly as in 0.39.0, and the one with a round won is stronger, as picked. Four pinned bot times of the challenges moved with the pick: 22.9 to 22.05 h, 32.55 to 28.85, 25.18 to 22.64 and 45.05 to 41.37.
-
-## 0.39.0 (2026-12-24): ten harder stray turnings
-Pick: "A. The whole ladder", its second step. Fable wrote the names and texts.
-- **Two more rounds for each of the five parts:** a quarter of it, then nothing. WARDEN and Grafts keep a tenth in the last round, because without them two stretches took 82 and 90 h. A round opens when the one before it on the same page has reached orbit; until then it stays out of sight, and the news of an orbit names the next.
-- **Each brings the next third of its page's reward,** so all three together give what the things left alone gave, and its core memories. A reward already whole stays as it is.
-- **Always open, hours to orbit** (one bot run each, with the rewards of the rounds before it), second and last round: K-7s 24 and 38, Grafts 47 and 75, Roots 42 and 56, Bark 43 and 78, WARDEN 66 and 93. Looks of 10 minutes, last round: 61, 97, 76, 100, 124.
-- **What a turning leaves no level of is shut:** bowls of the bare trunk and Pod reserve stay dark and say so.
-- **Save:** version 5 once a later round is begun or won, no new entries. All 34 older test saves load and play on for 10 minutes exactly as in 0.38.0 and are written as before. No pinned bot time moved; two are new.
-
