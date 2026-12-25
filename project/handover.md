@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.48.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.49.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -59,7 +59,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 ## The texts (0.14.0)
 - **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
-- The model Fable writes new story texts (owner, 2026-12-23).
+- The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
 - WARDEN's log is an entry of year 120, the shower. The present year: below, and `measured.md`.
 - Button words: Grow (growths), Place (Roots), Make (Bark), Graft (memory). `rules.test.js` holds the wording checks.
 
@@ -143,7 +143,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## Act II (0.23.0)
 - Owner's pick "A: five sections with wintering" (2026-12-23); what is still to come is in `roadmap.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
-- `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open. Such a save opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
+- `S.early`: a game kindled in 0.22.0 had all five at once and keeps them open.
 - **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are.  A save further ahead keeps it.
 - **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Because of the limit any split ends near even.
 
@@ -175,7 +175,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Every group finished makes a pulse count once more** (0.43.0, owner's pick "Your idea, everywhere"): `GROUPS` lists the eleven, `groupsWon` counts those won whole by `S.tries` alone (`S.lone` finishes none), and `pulseN` multiplies all of its count by 1 + that. Nothing is in the save. A pulse can count hundreds of times, so what spends it must take many at once (K-7s: one a pulse, seconds in all). Scripts: `shorter-ladder/`.
 - Saves: version 4 only with a challenge begun or done, 5 only with a later round, 6 only with several parts struck (`trialV`); others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
 - **By themselves inside** (0.46.0, option 1 after 0.45.0): from the first win on (`turnWon`, asks the normal game), `S.autoEddy` lets `advance` go through the Eddy (`eddyGoes`), and `autoHuskOpen` holds from the first fight. `turnSwitch` sets both games, `beginTrial` carries both in. `eddyOn` in `app.js`: ask it for every line that says she chooses.
-- **Switches that come along** (0.47.0, option 1 after 0.46.0): a part's first round won brings its switch (`BRINGS`) into later turnings as it stands at home; `brings` opens it there, and with Roots all growths buy themselves. Faint memory won also brings `S.autoRet` (0.48.0): `autoRetOpen` holds there from the first return on, at home still from the Long Current. **The next turning:** with `S.autoNext`, `trialDone` begins `nextTurn` at once. So `news` may wait at home (`mainOf`) while another turning runs: ask that game for what was won. Texts, scripts: `earned-switches/`, `after-046/`.
+- **Switches that come along** (0.47.0, option 1 after 0.46.0): a part's first round won brings its switch (`BRINGS`) into later turnings as it stands at home; `brings` opens it there, and with Roots all growths buy themselves. Faint memory won also brings `S.autoRet` (0.48.0): `autoRetOpen` holds there from the first return on. **The next turning:** with `S.autoNext`, `trialDone` begins `nextTurn` at once. So `news` may wait at home (`mainOf`) while another turning runs: ask that game for what was won. Texts, scripts: `earned-switches/`, `after-046/`.
 - **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
 
 ## The larger unit for sap (0.37.0)
@@ -192,15 +192,14 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - `autoHusk` comes with Tessaly (`autoHuskOpen`) and stays through the Eddy, cheapest first (`huskNext`). Off at the start like every switch.
 - Once the hive is loose husks buy nothing more (`huskOpen`).
 - **Arrival:** `ORBIT` 1e205 sap in one life (1e173 before 0.29.0, 1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose (`arrived`); it stays made in the Eddy, and the story ends Act II there. The game runs on.
-- A save from before is told of Tessaly again, because its last paragraph is new; `fight` missing is how it is known.
-- Always open, Selene is clear 0.6 h after the Boughs open and the hive loose after 1.6 h. After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
+- After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
 - Bots: `{orbit:true}`.
 
 ## Automation (older rules: `measured.md`)
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner). `S.auto` is read by nothing; it stays in the save for older builds.
-- Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), then switches come with the Bark for Roots (`autoGraftOpen`), the Heartwood for deadwood (`autoBarkOpen`), the Ember Crown for grafted memory (`autoMemOpen`). WARDEN's move-on switch comes with WARDEN, as before.
+- Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), then switches come with the Bark for Roots (`autoGraftOpen`), the Heartwood for deadwood (`autoBarkOpen`), and with the first possible return both switches of the Grafts page (`graftSelf`, 0.49.0, owner's pick), for grafted memory (`autoMemOpen`) and returns. In a turning those two still come with the Ember Crown and the Long Current, or along with Faint memory won. WARDEN's move-on switch comes with WARDEN, as before.
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
-- All switches start off, and each game keeps its own (owner, 2026-12-22). A first life from 0.3.0 or 0.3.1, whose player never saw the Roots switch, loads with it off.
+- All switches start off, and each game keeps its own (owner, 2026-12-22).
 - Taking root points back, all or one (`ungraft`, 0.45.1), switches automatic Roots off, or they would be placed again on the next pulse.
-- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, from the Long Current on (`autoRetOpen`). `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy is always the player's. Kindling to orbit 7.4 h always open, 12.1 and 15.0 h with looks of 10 and 3 minutes. Bots: `{ret:true}`. Scripts: `automation/`.
+- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, `autoRetOpen`; never opened without the switch for echoes: returns alone took 51.0 h to orbit, both 31.2. `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy is always the player's. Bots: `{ret:true}`. Scripts: `automation/`, `after-048/`, `earlier-switches/`.
 - **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.

@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.49.0 (2026-12-25): both switches of the Grafts page with the first return
+Pick: "Earlier switches in a new game", option 1 of the options after 0.48.0. Texts by Fable, "Version A, plain".
+- **In the normal game the switches for returns and for echoes come together, with the tenth K-7.** Before, echoes waited for the Ember Crown and returns for the Long Current. Echoes so come one section sooner than the rule "each section opens the automation of the one before it". Stray turnings stay as they are. While the echoes' switch is off, a line under the one for returns says so.
+- **Pace:** a new game reaches orbit after 31.2 h in place of 35.2 (average of seven bot runs: looks of 10 minutes 30.1, of 3 minutes 32.7). Always open 16.07 in place of 15.96. All 23 turnings 22.0 days, as before (one run). Returns alone, without the echoes' switch, measured 51.0 h.
+- **Pinned bot times that moved with the pick:** the Ember Crown 6.61 to 6.52 h always open, 11.47 to 11.40 with looks; after it the first step of the fire 0.55 to 0.51, the tenth 2.33 to 2.20, the kindling 2.71 to 2.64. With returns by themselves: the kindling 9.16 to 9.08 and orbit 6.79 to 6.99 h after it, always open; with looks of 10 and 3 minutes orbit is now counted from the start, 28.2 to 27.8 and 31.0 to 27.8.
+- **Story:** "The tenth pair of hands" names both switches at home. "The Ember Crown" and "The Long Current" name theirs only in a turning where they really come then.
+- **The away report** counts the falls of the Thorns through times through the Eddy.
+- **Save:** version as before, no new entry.
+- **Cold review:** 3 small findings. Fixed: falls before the very first time through a game were lost. Left: a game between the tenth K-7 and the Long Current when it is updated gets the switches without a pop-up; when a next turning begins and goes through its first Eddy within one absence, falls before that are not counted (the test runs had none).
+- **Planted faults:** 5, all caught.
+
 ## 0.48.0 (2026-12-25): returns by themselves in the turnings, and a fuller away report
 Pick: "Returns + fuller away report", option 2 of the options after 0.47.0. Texts by Fable, "Version B, a little freer".
 - **Faint memory won brings the switch for returns along too:** in every later turning she returns by herself from the first return on, on or off as at home. Before, it came with the Long Current, and a return stood ready and waited for a visit in 322 of the 631 hours of the ladder. At home nothing changes. A turning begun in 0.47.0 has the switch too, but off.

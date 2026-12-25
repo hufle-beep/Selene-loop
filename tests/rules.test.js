@@ -626,13 +626,14 @@ test('20 times comes with the Ember Crown, 50 with the first time through the Ed
   const at = (sec, winters) => { const S = R.newGame(0); Object.assign(S, {sec, winters, bank:HOUR}); return [20, 50].map(p => { const T = twin(S); const ok = R.setPace(T, p); T.pace = p; assert.equal(twin(T).pace, ok ? p : 1); return ok; }); };
   assert.deepEqual([at(4, 0), at(5, 0), at(8, 0), at(0, 1), at(9, 2)], [[false, false], [true, false], [true, false], [true, true], [true, true]]);
 });
-test('returns by themselves: open from the Long Current on, off until chosen, and then as soon as the rings are there', () => {
-  assert.deepEqual([[4, 0], [5, 0], [6, 0], [0, 1]].map(([sec, w]) => { const S = R.newGame(0); S.sec = sec; S.winters = w; return R.autoRetOpen(S); }), [false, false, true, true]); assert.equal(R.newGame(0).autoRet, false);
+test('returns by themselves: at home open from the first possible return on, in a turning from the Long Current on, off until chosen, and then as soon as the rings are there', () => {
+  assert.deepEqual([[4, 0, 9], [4, 0, 10], [5, 0, 10], [0, 1, 0]].map(([sec, w, k]) => { const S = R.newGame(0); S.sec = sec; S.winters = w; S.crew.beds = k; return [R.autoRetOpen(S), R.autoMemOpen(S)].join(); }), ['false,false', 'true,true', 'true,true', 'true,true']);
+  assert.deepEqual([4, 5, 6].map(sec => { const S = begun('mind1', () => {}); S.sec = sec; S.crew.beds = 10; return [R.autoRetOpen(S), R.autoMemOpen(S)].join(); }), ['false,false', 'false,true', 'true,true'], 'a turning they did not come along into'); assert.equal(R.newGame(0).autoRet, false);
   const S = play('open', {goal:6, button:true, maxH:20}).state; S.life.sr = R.needRings(S) + 5; S.acc = 0; const off = twin(S), on = twin(S), low = twin(S), hand = twin(S); assert.ok(R.canReturn(S)); R.advance(off, 5000); assert.equal(off.returns, S.returns);
   on.autoRet = low.autoRet = true; const one = R.pulseMs(on); R.advance(on, one); assert.equal(on.returns, S.returns + 1); assert.ok(on.echoesAll > S.echoesAll && !R.canReturn(on));
   R.advance(hand, one); R.doReturn(hand); hand.autoRet = true; same(on, hand);   // exactly what a return by hand on that pulse gives
   low.life.sr = low.life.pr = 0; low.life.b.fill(0); const n = low.returns; for (let i = 0; i < 600 && R.rings(low) < R.needRings(low); i++) { assert.equal(low.returns, n); R.pulse(low); }
-  const E = R.newGame(0); Object.assign(E, {sec:5, returns:2, autoRet:true}); E.crew.beds = 30; E.life.sr = 500; assert.ok(R.canReturn(E)); R.advance(E, 5000); assert.equal(E.returns, 2, 'not before the Long Current, whatever the save says');
+  const E = R.newGame(0); Object.assign(E, {sec:5, returns:2, autoRet:true}); E.crew.beds = 30; E.life.sr = 500; E.crew.beds = R.RET_AT - 1; R.advance(E, 5000); assert.equal(E.returns, 2, 'not before the tenth K-7, whatever the save says'); E.crew.beds = R.RET_AT; assert.ok(R.canReturn(E)); R.advance(E, 5000); assert.equal(E.returns, 3);
 });
 test('returns by themselves wait while automatic buying is off, for time away and for stored time, and never set off the Eddy', () => {
   const S = play('open', {goal:7, button:true, maxH:20}).state; S.autoRet = true; S.life.sr = 500; S.bank = 10 * HOUR; const a = twin(S), b = twin(S), c = twin(S);
@@ -1014,9 +1015,16 @@ test('Faint memory won brings the switch for returns along too: a later turning 
   { const S = go({bark1:won()}); S.autoRet = true; assert.equal(ran(S), 0, 'the switch alone is not enough'); }
   assert.deepEqual([go(G(), true, S => { S.life.sr = 59; S.life.pr = 0; }), go(G(), true, S => { S.crew.beds = R.RET_AT - 1; })].map(ran), [0, 0], 'a ring or a K-7 short');
   { const S = go(G()); R.advance(S, R.pulseMs(S), true); assert.equal(S.returns, 0, 'not while automation is held'); }
-  { const H = R.newGame(0); Object.assign(H, {sec:5, autoRet:true, tries:G()}); H.crew.beds = R.RET_AT; H.life.sr = 60; assert.ok(R.canReturn(H) && !R.autoRetOpen(H)); assert.equal(ran(H), 0, 'at home it stays with the Long Current'); }
+  { const H = R.newGame(0); Object.assign(H, {sec:5, autoRet:true, tries:G()}); H.crew.beds = R.RET_AT; H.life.sr = 60; assert.ok(R.canReturn(H) && R.autoRetOpen(H)); assert.equal(ran(H), 1, 'at home it needs no turning won'); }
   { const S = go(G()), T = R.fromSave(all(S)); assert.ok(T.autoRet && R.autoRetOpen(T), 'and after loading'); }
   { const o = all(go(G(), true, S => { S.life.n[0] = 5; S.echoes = 1e3; S.autoMem = true; })), a = R.fromSave(o), b = R.fromSave(o), T = 900e3 + 333; R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(100, T - t); R.advance(b, d); t += d; } assert.ok(a.returns > 0); assert.deepEqual(all(a), all(b), 'time away equals time played'); }
+});
+test('at home both switches of the Grafts page come with the tenth K-7: away or played, she returns and spends the echoes, and the story says so where it is true', () => {
+  const S = R.newGame(0); S.sec = 4; S.returns = 1; S.rise = 1; S.crew.beds = R.RET_AT; S.life.sr = 61; S.life.n[0] = 5; S.echoes = 1e3; S.autoMem = S.autoRet = true;
+  const o = all(S), a = R.fromSave(o), b = R.fromSave(o), T = 900e3 + 333; R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(100, T - t); R.advance(b, d); t += d; } assert.ok(a.returns > 1 && Object.values(a.mem).some(n => n > 0)); assert.deepEqual(all(a), all(b));
+  const says = (S, id) => /<b>(spend themselves|return by themselves)<\/b>/.test(R.storyText(S, R.STORY.find(b => b.id === id))), ids = ['ready', 'ember', 'current'], at = S => ids.map(id => says(S, id));
+  assert.deepEqual(at(R.newGame(0)), [true, false, false], 'at home'); assert.deepEqual(at(begun('mind1', () => {})), [false, true, true], 'a turning without them'); assert.deepEqual(at(begun('mind1', S => { S.tries = {grafts1:won()}; })), [false, false, false], 'one they came along into');
+  for (const b of R.STORY) { assert.equal(!!b.also, !!b.y, b.id); assert.ok(R.storyText(R.newGame(0), b).startsWith(b.x)); }
 });
 test('the husk upgrade the report names carries the Thorns furthest, and asking changes nothing', () => {
   const at = o => { const S = R.newGame(0); S.sec = 9; Object.assign(S.fight, {s:0, ...o, up:{...S.fight.up, ...o.up}}); return S; };
