@@ -180,3 +180,8 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 - A first life from 0.3.0 or 0.3.1, whose player never saw the Roots switch, loads with it off.
 - A game kindled in 0.22.0 (`S.early`) opens on loading every section its best life has earned; its first entry in 0.23.0 is told by the missing `early`.
 - Always open, Selene is clear 0.6 h after the Boughs open and the hive loose after 1.6 h.
+
+## Moved from the handover with 0.50.0
+- Rooms: in the Log behind their sections (`SEC_ROOM`, owner, 0.19.0) and in the story (`ROOM_OF`): the Seedling Vaults, Roots, WARDEN, the gardens, the Grafts, and the stasis groves with "The sleepers" only there. The menus, the Bark and Ember stay still, because their buttons and flames sit on fixed places.
+- Without a graphics chip she rests longer between pictures (`shipNext`, `measured.md`). The browser checks keep her still unless they are about motion; `K7.ship` gives them her state. **Not measured: battery on a phone.**
+- `growthsOpen` (at each placing, and on loading): once 11, 21 or 40 points are placed in one life, Boughs, Burls or Crowns open for good, and at 55 Whorls (`mem.tier1` to `tier4`, as in older saves). Taking points back closes nothing.

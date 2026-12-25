@@ -2,6 +2,14 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.40.0 (2026-12-24): every round makes her stronger, and 48 hours for time away
+Picks: "A. Everything +5% per round" and "48 hours for both, now". Fable wrote the texts, version 1.
+- **Each stray turning round won makes everything 5% stronger, for good,** on top of its page's reward: sap, growths made by growths, echoes, deadwood, study points, K-7s and the fire. They multiply, up to x2.08 with all 15. Rounds won before count; doing one again adds nothing more. Inside a turning the rounds of the other four parts count.
+- **Always open, hours to orbit** (one bot run each, before and after): a fresh game with 5 rounds won 16.1 and 13.2, with all 15 won 13.5 and 8.3. Last rounds in the order of the plan: K-7s 38 and 27, Grafts 75 and 54, Roots 56 and 36, Bark 78 and 43, WARDEN 93 and 56.
+- **On the Eddy's page** a line counts the rounds won and what they add up to; the cards, the news of an orbit, both pop-ups and the help say the rule.
+- **Time away:** the store and the time Selene grows for at once both end at 48 hours (72 hours and seven days before). More than that already stored stays until it is used.
+- **Save:** unchanged. All 35 older test saves load the same; 34 play on for 10 minutes exactly as in 0.39.0, and the one with a round won is stronger, as picked. Four pinned bot times of the challenges moved with the pick: 22.9 to 22.05 h, 32.55 to 28.85, 25.18 to 22.64 and 45.05 to 41.37.
+
 ## 0.39.0 (2026-12-24): ten harder stray turnings
 Pick: "A. The whole ladder", its second step. Fable wrote the names and texts.
 - **Two more rounds for each of the five parts:** a quarter of it, then nothing. WARDEN and Grafts keep a tenth in the last round, because without them two stretches took 82 and 90 h. A round opens when the one before it on the same page has reached orbit; until then it stays out of sight, and the news of an orbit names the next.

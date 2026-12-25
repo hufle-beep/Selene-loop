@@ -1,6 +1,6 @@
 // Offline play for the web version. The Android app carries the files itself and runs no service worker.
 // VERSION goes up with every push that changes the game, together with BUILD in js/rules.js (tests/project.test.js checks both).
-const VERSION = 'selene-loop-0.49.0';
+const VERSION = 'selene-loop-0.50.0';
 const FILES = [
   'index.html', 'manifest.webmanifest',
   'css/style.css', 'css/art.css',
@@ -9,7 +9,7 @@ const FILES = [
   'css/fonts/selene-mono-400.woff2', 'css/fonts/selene-mono-500.woff2',
   'css/art/bead.webp', 'css/art/bough.webp', 'css/art/burl.webp', 'css/art/button.webp', 'css/art/crown.webp',
   'css/art/eddy.webp', 'css/art/eddy-rings.webp', 'css/art/whorl.webp', 'css/art/ember.webp', 'css/art/flame.webp', 'css/art/gardens.webp', 'css/art/grafts.webp', 'css/art/grove.webp',
-  'css/art/menu-grafts.webp', 'css/art/menu-mind.webp', 'css/art/menu-roots.webp', 'css/art/mind.webp', 'css/art/pearl.webp', 'css/art/rootlet.webp', 'css/art/roots.webp', 'css/art/runner.webp',
+  'css/art/menu-crown.webp', 'css/art/menu-grafts.webp', 'css/art/menu-mind.webp', 'css/art/menu-roots.webp', 'css/art/mind.webp', 'css/art/pearl.webp', 'css/art/rootlet.webp', 'css/art/roots.webp', 'css/art/runner.webp',
   'css/art/boarder.webp', 'css/art/boughs.webp', 'css/art/current.webp', 'css/art/dark.webp', 'css/art/hive.webp', 'css/art/kernel.webp', 'css/art/orbit.webp', 'css/art/thorn.webp', 'css/art/turn.webp', 'css/art/watch.webp',
   'css/art/ship.webp', 'css/art/slice.webp', 'css/art/taproot.webp', 'css/art/trunk.webp', 'css/art/vault.webp', 'css/art/wood.webp',
   'js/fault.js', 'js/rules.js', 'js/story.js', 'js/ship-mesh.js', 'js/ship.js', 'js/app.js',

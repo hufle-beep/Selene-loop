@@ -76,7 +76,7 @@ test('tampered seedlings come back clean and play on', () => {
   o.share = false; o.post = ['beds']; assert.equal(R.fromSave(o).post, ''); o.post = 'beds'; assert.equal(R.fromSave(o).post, 'beds'); o.share = true; assert.equal(R.fromSave(o).post, ''); for (const x of [null, 5, []]) { o.crew = x; assert.ok(R.fromSave(o)); }
 });
 test('games from before 0.8.0 keep growths, memory and echoes, and are told when returns open again', () => {
-  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-studies.json'), S = R.fromSave(o); assert.ok(o.log.includes('ready') && S.returns > 0 && !R.retOpen(S) && !R.canReturn(S)); assert.deepEqual([S.mem, S.echoes], [{...o.mem, warm:0, keep:0, tier4:0}, o.echoes]);
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-studies.json'), S = R.fromSave(o); assert.ok(o.log.includes('ready') && S.returns > 0 && !R.retOpen(S) && !R.canReturn(S)); assert.deepEqual([S.mem, S.echoes], [{...o.mem, warm:0, keep:0, tier4:0, lasting:0}, o.echoes]);
   assert.ok(!R.tell(S).some(b => b.id === 'ready')); S.crew.beds = 10; assert.ok(R.tell(S).some(b => b.id === 'ready')); assert.ok(!R.tell(rt(S)).some(b => b.id === 'ready'));
   const T = R.fromSave(load('v2-gardens.json')); assert.ok(R.retOpen(T)); assert.ok(!R.tell(T).some(b => b.id === 'ready'));   // ten K-7s already: nothing closes
 });
@@ -337,4 +337,12 @@ test('the switch for the next turning is in the save only while it is on, and a 
   for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json') && f !== 'v4-next.json')) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S) { assert.equal(S.autoNext, false, f); assert.ok(!R.toSave(S).includes('autoNext'), f); } }
   const o = two('v4-next.json'), S = R.fromSave(o); assert.deepEqual([o.v, S.trial, S.autoNext, S.beside[0].autoNext, S.beside[0].tries.roots1.news, S.tries.roots1.news, S.autoGraft, S.autoBark, R.autoOpen(S), R.autoBarkOpen(S)], [4, 'mind1', true, true, true, false, true, true, true, true]); assert.deepEqual(JSON.parse(R.toSave(S)), o); assert.equal(R.toSave(S).length - R.toSave(Object.assign(R.fromSave(o), {autoNext:false})).length, '"autoNext":true,'.length);
   for (const x of [1, 'yes', {}, null]) assert.equal(R.fromSave({...o, autoNext:x}).autoNext, false, 'only a true switch is on');
+});
+// 0.50.0: the memory after orbit
+test('levels of the memory after orbit come through a save whole; without one the save is written as before, and a game that can\u2019t have it loads with none', () => {
+  const o = two('v6-ninth.json'), S = R.fromSave(o); assert.deepEqual([o.v, o.mem.lasting, o.big, S.told.ninth], [6, 15, true, 1]); assert.deepEqual(JSON.parse(R.toSave(S)), o);
+  const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S)));
+  const none = {...o.mem}; delete none.lasting; for (const x of [undefined, 0, -3, 'a', null, NaN]) { const N = R.fromSave({...o, mem:{...none, lasting:x}}); assert.equal(N.mem.lasting, 0); assert.ok(!('lasting' in JSON.parse(R.toSave(N)).mem)); } assert.equal(R.fromSave({...o, mem:{...none, lasting:1e9}}).mem.lasting, 280);
+  const early = two('v2-kindled.json'); early.mem.lasting = 9; assert.equal(R.fromSave(early).mem.lasting, 0, 'before orbit'); const t = two('v4-turning.json'); t.mem.lasting = 9; assert.equal(R.fromSave(t).mem.lasting, 0, 'in a turning');
+  t.beside[0].big = true; t.beside[0].mem.lasting = 4; const B = R.fromSave(t); assert.equal(B.beside[0].mem.lasting, 4, 'it rests with the game at home'); assert.equal(rt(B).beside[0].mem.lasting, 4);
 });
