@@ -58,6 +58,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
+**Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
+
 **Going back past 0.53.0:** nothing is lost, only the texts change.
 
 **Going back past 0.52.0:** a game that has not been in orbit loads as ever. One that has is saved in version 7: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.52.0 there, or stay on 0.52.0.
@@ -147,10 +149,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-lasting-root` | 0.50.0 (`c42e0f9`), before the root after orbit and its new entry in the save |
 | `fallback/2026-12-25-before-higher-ceiling` | 0.51.0 (`9202fb3`), before the raised unit for sap, save format 7 and the study after orbit |
 | `fallback/2026-12-25-before-long-brake` | 0.52.0 (`4c6011c`), before the long brake; made for an upgrade that became story alone |
+| `fallback/2026-12-25-before-hive-first` | 0.53.0 (`090c01d`), before the hive comes before Tessaly and the chart's new entry in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.53.0 (`090c01d`) | the long brake, told | full |
 | 0.52.0 (`4c6011c`) | The remainder, a study after orbit; sap up to 1.3e600 | full |
 | 0.51.0 (`9202fb3`) | the Plumb root, a root after orbit | full |
 | 0.50.0 (`c42e0f9`) | All hands, a memory after orbit | full |
