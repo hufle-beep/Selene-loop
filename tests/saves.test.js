@@ -328,3 +328,8 @@ test('an outgrown game loads as it was, and nothing about the seven gifts is kep
   const o = two('v6-outgrown.json'), S = R.fromSave(o); assert.deepEqual(JSON.parse(R.toSave(S)), o); assert.deepEqual([o.v, S.sec, S.kindled, S.winters, S.fight.g], [6, 10, true, 10, R.GROUNDS.length]); assert.ok(R.keeps(S, R.FREE)); assert.deepEqual(Object.keys(o).sort(), Object.keys(JSON.parse(R.toSave(R.newGame(0)))).concat('big', 'tries').sort());
   const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S)));
 });
+test('the switch of the Eddy is in the save only while it is on, and older games load with it off', () => {
+  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S && f !== 'v6-self.json') { assert.equal(S.autoEddy, false, f); assert.ok(!R.toSave(S).includes('autoEddy'), f); } }
+  const o = two('v6-self.json'), S = R.fromSave(o); assert.deepEqual([o.v, S.trial, S.autoEddy, S.autoHusk, S.beside[0].autoEddy, S.sec], [6, 'mind1', true, true, true, 2]); assert.deepEqual(JSON.parse(R.toSave(S)), o); R.changeGame(S); assert.ok(S.autoEddy && S.beside[0].autoHusk);
+  for (const x of [1, 'yes', {}, null]) assert.equal(R.fromSave({...o, autoEddy:x}).autoEddy, false, 'only a true switch is on');
+});
