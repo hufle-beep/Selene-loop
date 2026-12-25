@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.45.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.45.1. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -208,7 +208,6 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), then switches come with the Bark for Roots (`autoGraftOpen`), the Heartwood for deadwood (`autoBarkOpen`), the Ember Crown for grafted memory (`autoMemOpen`). WARDEN's move-on switch comes with WARDEN, as before.
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 - All switches start off, and each game keeps its own (owner, 2026-12-22). A first life from 0.3.0 or 0.3.1, whose player never saw the Roots switch, loads with it off.
-- The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
-- Taking root points back switches automatic Roots off, or they would be placed again on the next pulse.
+- Taking root points back, all or one (`ungraft`, 0.45.1), switches automatic Roots off, or they would be placed again on the next pulse.
 - **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, from the Long Current on (`autoRetOpen`). `advance` returns after the first pulse with enough rings, never while `hold`. The Eddy is always the player's. Kindling to orbit 7.4 h always open, 12.1 and 15.0 h with looks of 10 and 3 minutes. Bots: `{ret:true}`. Scripts: `automation/`.
 - **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.

@@ -77,3 +77,6 @@ html[data-rest=on] :is(*,::before,::after){animation-play-state:paused!important
 #v-eddy :is(.pick,.con,.panel,.tr){background:#031826e6;border:1px solid #1fd8ff66;border-radius:3px 18px;box-shadow:0 0 18px #0fc8ff2e,inset 0 0 22px #0affa814}#v-eddy .tr{padding:10px 12px}#v-eddy .pick h3{color:#8dffd2}
 #v-eddy :is(.buy,.btn)::before{border-image:none;border:1px solid #2c6f80;border-radius:3px 14px;background:#06222e;filter:none}#v-eddy :is(.buy.ok,.btn.pri,#coreall:not(:disabled))::before{border-color:#4dffb0;background:linear-gradient(120deg,#0a5b4c,#0a5670);box-shadow:0 0 16px #20ffd066}
 #v-eddy :is(.buy.ok,.btn.pri)::after{background:none;box-shadow:none}#v-eddy .buy.ok b{color:#d8fff0}#v-eddy .buy.ok span{color:#a9ffe0}#v-eddy .buy i{background:#20d8ff30;border-radius:3px 12px}#v-eddy .btn:disabled::before,#v-eddy .buy.max::before{background:#04141e;border-color:#1d4552}#coreall{white-space:nowrap}
+/* a panel with a second, smaller button under the first: Take 1 back. On a very narrow screen the two stand side by side below the text */
+.two{display:grid;gap:8px}.two .btn{white-space:nowrap;padding:8px 10px}
+@media(max-width:360px){.pick>.two{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:4px}}

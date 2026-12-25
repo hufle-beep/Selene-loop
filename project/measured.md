@@ -157,3 +157,5 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 ## The Eddy, older saves (moved from the handover with 0.43.0)
 - Look: `css/art.css`; pictures from `tools/art/eddy/`.
 - **Saves from before 0.29.0** (no `core`): `oldCore` turns core memories and the four husk upgrades for Selene into places worth at least the same. Those husk ids stay in the save as `OLD_HUSKS`. Before 0.27.0 (no `high`): winters don't count towards the gifts, their log entries go.
+
+The dot on the Growths tab shows only for a growth that doesn't buy itself yet.

@@ -49,6 +49,18 @@ test('Roots: one point a ring, closed before the Galleries open, all taken back'
   assert.ok(R.graft(S, 'sapwood') && R.graft(S, 'sapwood') && !R.graft(S, 'sapwood')); assert.ok(Math.abs(R.graftV(S, 'sapwood') - Math.pow(120, 2 / 50)) < 1e-9);
   R.clearGrafts(S); assert.equal(R.graftPts(S), 2); assert.equal(R.graftV(S, 'sapwood'), 1);
 });
+test('0.45.1: one root point taken back at a time, the last placed in that root', () => {
+  const S = G(S => { S.sec = 1; S.life.sr = 12; }); for (let i = 0; i < 11; i++) assert.ok(R.graft(S, i % 3 ? 'deep' : 'sapwood')); assert.equal(S.mem.tier1, 1); const was = S.life.order;
+  assert.ok(!R.ungraft(S, 'beat'), 'nothing placed there'); assert.ok(!R.ungraft(S, 'toString') && !R.ungraft(S, undefined)); assert.equal(R.graftPts(S), 1);
+  assert.ok(R.ungraft(S, 'sapwood')); assert.equal(R.graftPts(S), 2); assert.equal(S.life.graft.sapwood, 3); assert.equal(S.life.graft.deep, 7); assert.equal(S.mem.tier1, 1, 'what it opened stays open');
+  assert.deepEqual(S.life.order, was.filter((x, i) => i !== 9), 'the order of the others stays'); assert.equal(was.length, 11, 'in a list of its own');
+  const T = R.fromSave(JSON.parse(R.toSave(S))); assert.deepEqual([T.life.graft, T.life.order, R.graftPts(T)], [S.life.graft, S.life.order, 2]);
+  for (const n of [2, 1, 0]) { assert.ok(R.ungraft(S, 'sapwood')); assert.equal(S.life.graft.sapwood, n); } assert.ok(!R.ungraft(S, 'sapwood')); assert.equal(S.life.graft.sapwood, 0);
+  S.lock = 'roots'; assert.ok(!R.ungraft(S, 'deep'), 'not under ward-lock'); assert.equal(S.life.graft.deep, 7);
+  // a plan with nothing more to give is remembered by the list and its length: a point moved from one root to another keeps the length
+  const P = G(S => { S.sec = 2; S.life.sr = 3; S.follow = true; S.autoGraft = true; S.plan = ['deep', 'sapwood']; }); R.shareRoots(P); assert.deepEqual(P.life.order, ['deep', 'sapwood']); R.shareRoots(P); assert.equal(R.graftPts(P), 1);
+  assert.ok(R.ungraft(P, 'deep') && R.graft(P, 'beat')); R.shareRoots(P); assert.deepEqual(P.life.order, ['sapwood', 'beat', 'deep']);
+});
 test('Roots open Boughs, Burls and Crowns at 11, 21 and 40 points placed in one life, for good', () => {
   const S = G(S => { S.sec = 1; S.life.sr = 60; }), open = () => [3, 4, 5].map(i => { S.life.sap = 1e30; return +(R.growPlan(S, i, 1).k > 0); }).join(''), got = [];
   for (let n = 1; n <= 42; n++) { assert.ok(R.graft(S, n % 2 ? 'sapwood' : 'deep')); if (open() !== (got.length ? got[got.length - 1][1] : '000')) got.push([n, open()]); } assert.deepEqual(got, [[11, '100'], [21, '110'], [40, '111']]);
