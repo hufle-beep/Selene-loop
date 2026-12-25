@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.42.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The whole ladder of challenges is done. **Next, picked:** every finished group of turnings makes each pulse count more (`roadmap.md`, section 4). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.43.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The whole ladder of challenges is done. Each finished group of turnings makes every pulse count more. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -167,22 +167,21 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words. Variants measured: `eddy-short/`.
 - Automation stays open once `S.winters` > 0 (`autoOpen` and the others), husks only with Tessaly.
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
-- **Saves from before 0.29.0** (no `core`): `oldCore` turns core memories and the four husk upgrades for Selene into places worth at least the same. Those husk ids stay in the save as `OLD_HUSKS`. Before 0.27.0 (no `high`): winters don't count towards the gifts, their log entries go.
 - `sapMult` stops at 1e300 (of its unit, see the larger unit below), what a number holds.
 - `allV`, `milestones` and `crewAll` run many times a pulse: a loop there slows long absences.
 - **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
-- Look: `css/art.css`; pictures from `tools/art/eddy/`.
 - Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
-## Challenges: stray turnings (0.38.0 to 0.41.0)
+## Challenges: stray turnings (0.38.0 to 0.43.0)
 - Owner's picks (2026-12-24): "A. The whole ladder", "Replace them now" for the five goals of 0.35.0, and "A. Five pairs at a third" for step 3. Plan: `roadmap.md`; scripts: `fresh-challenges/`, `harder-rounds/`, `several-parts/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
 - **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. Stored time stays with its game; time still to play goes along.
 - `TRIALS`: `page`, `round` (1 to 3), `share` (.5, .25, then 0, or .1 for WARDEN and Grafts). `roundOpen`: a round opens once the one before it on its page is won. A last level can be 0: divide by it only through `part1` in `app.js`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home.
 - **Several parts struck (0.41.0):** five pairs (`pages`, no `round`) and three with all five (`pages` and `round`); neither has a `page`. Ask `struck`, `gives` and `kindOf` in place of `page`, and `partOf` for a share of whole things. `needs` lists what opens one. Inside, everything won counts but what this very turning brought (`counts`). `gift` is `thirds`, then 4 and 5 with one and two pairs of a page won: `DUG`, `MORE_LV`, `TEND_BY`, `part` and `top` go by it.
 - **Rewards count in thirds:** `thirds(S, page)` is 0 to 3, the rounds won; a goal of 0.35.0 (`S.lone`) counts as 3. `S.tries[id]`: `n`, `set` (most core memories), `ms` (best), `eddy`, `pay`, `last`, `news` (orbit reached, not told yet).
 - **Every round won makes everything 5% stronger** (0.40.0, owner's pick "A. Everything +5% per round"): `roundsWon` counts `S.tries`, `allV` takes `roundV` of it. Repeats and pages won whole as `S.lone` add nothing. Inside a challenge its own page's rounds don't count, because `beginTrial` leaves them at home. Numbers: `changelog.md`; scripts: `harder-rounds/`; texts: `round-strength/`.
+- **Every group finished makes a pulse count once more** (0.43.0, owner's pick "Your idea, everywhere"): `GROUPS` lists the eleven, `groupsWon` counts those won whole by `S.tries` alone (`S.lone` finishes none), and `pulseN` multiplies all of its count by 1 + that. Nothing is in the save. A pulse can count hundreds of times, so what spends it must take many at once (K-7s: one a pulse, seconds in all). Scripts: `shorter-ladder/`.
 - Saves: version 4 only with a challenge begun or done, 5 only with a later round, 6 only with several parts struck (`trialV`); others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
 - **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
 

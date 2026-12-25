@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.43.0 (2026-12-25): every finished group makes each pulse count more
+Pick: "1. Your idea, everywhere", with the ten steps of the fire still multiplied. Texts by Fable, "Version A, plain".
+- **Eleven groups of stray turnings:** the three rounds of each of the five parts, each of the five pairs, and the three with all five parts. Each group finished makes every pulse count once more, for good: from 1 to 12. The fire and the Contested Boughs multiply it, so the lit tree's 11 become 132. Pulses stay as long as they are.
+- **At home and inside the turnings,** from the first pulse. Inside, a part's own group rests in that part's rounds, and a turning done again leaves its own group out. A page won whole as an old thing left alone finishes no group.
+- **All 23 turnings, always open, one bot run each:** 440 h in place of 867 in the order of the plan (single rounds 393 and 506, pairs 30 and 198, all five parts 17 and 163), 311 h when one part is finished after the other. With a 10-minute look every 3 h: No hands 25 in place of 37, Shortest studies 31 and 79, Thin findings 25 and 76, Half of everything 28 and 179.
+- **At home with all 23 won** a game far along reaches the most sap there can be, 1.5e500, after 6 hours in place of 24.
+- **Screen:** the groups in the text above the turnings, a line that counts them, a sentence on the card that finishes one, the pop-ups, two help entries. The top bar shows how often a pulse counts before the fire too, and the Contested Boughs in the core name the multiplied number.
+- **Save:** no change, still version 6; groups finished before count at once. Two pinned bot times moved with the pick: Faint hands 26.5 to 5.5 h, Struck all over 15.3 to 2.5 h. 48 h away take as long to work out as before.
+- **Cold review:** the Ember page's "once more" for each step names the right number now, and a repeat promises no group that rests in it.
+- **Planted faults:** 10, of which 9 were caught; the last is harmless (`tests/README.md`).
+
 ## 0.42.0 (2026-12-25): she outgrows the Eddy
 Picks: "A. Seven gifts, then free", step 4 of the whole ladder; "Version 2, freer" for five WARDEN sentences; "Yes, as they are" for the texts, all by Fable.
 - **Seven more gifts of the Eddy,** by how many times through count: at 8 the hive stays cut loose, at 14 grafted memory stays, at 20 what was made at the Bark, at 28 WARDEN's studies, at 36 the K-7s, at 45 the kindled fire with every section open. At 60 new steps of the fire set their core memories at once and all core memories place themselves, also while away: she never has to go back.
@@ -106,13 +117,3 @@ Pick: "F. The game survives its own errors".
 - **"Return to Selene?"** follows the game's numbers. **New Bark plates** bring their strength with them. **The Eddy's hint** at the Contested Boughs no longer goes away after 20 lives. The credits no longer call the texts placeholders.
 - **For later repairs:** a save can be put right once by a named repair, and every entry of the save is marked as staying or starting over at the Eddy.
 - **Save:** two new entries, `held` and `fixed`, about 24 bytes; still version 2. Of the 27 older test saves 26 play on for two hours exactly as in 0.31.0; the one in the middle of the fight differs through the plates alone. No pinned bot time moved.
-
-## 0.31.0 (2026-12-24): saves that can't be lost
-Picks: "A. Save safety", six parts, then "Yes to all, with S7 and S8" for the messages and two more parts.
-- **Loading from text** shows both games side by side first. The game that is replaced is kept, also when a slot is started over. Before, its only copy was overwritten at once.
-- **Safety copies**, a button under More: from the last minutes, about half an hour and about two hours ago, from the last opening, and the last three games that were replaced. Any of them can be looked at, loaded or copied as text, damaged saves too. About 7 KB each, at most 49 KB a slot.
-- **A save from a later version** is left untouched. Before, a new game was written over it and the text could not be opened in the game.
-- **Broken numbers** are never saved. The game stops, says which number broke, and goes on from the last good save. Before, they turned into 0 without a word (5 of 5 tested).
-- **When something goes wrong** a bar says so, with details to copy. Nothing is sent.
-- **A device that doesn't let the game save** is named at once by a bar (S7); before, only the More page said so. **A save the browser can't read for a moment** is left alone (S8); before, a new game was written over it. A browser that says "nothing there" in place of an error still looks like a first start.
-- **Save:** format 2 as before, no new entry. New storage names beside the old ones: `seleneloop.copy`, `.before`, `.damaged2`. No pinned bot time moved.

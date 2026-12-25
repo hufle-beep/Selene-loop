@@ -1080,3 +1080,25 @@ test('kept K-7s and studies take their posts and their desk along', () => {
   const W = go(36, S => { S.crew = {sapline:0, beds:0, hush:0, breach:0, desk:0}; S.free = 40; S.lock = 'gardens'; S.share = true; }); assert.deepEqual([W.sec, W.lock, W.free], [0, '', 40]); R.advance(W, 6e4); assert.ok(W.free >= 40); W.sec = 4; R.pulse(W); assert.equal(W.free, 0); assert.ok(R.crewAll(W) >= 40);
   const S = go(36); assert.ok(R.retOpen(S)); assert.equal(R.year(S), 240, 'K-7s that stayed move no year before the Gardens are reached'); S.sec = 4; assert.equal(R.year(S), 240 + 5 * 6);
 });
+// 0.43.0: every finished group of turnings makes a pulse count once more, multiplied with the fire
+test('eleven groups: each counts once all its turnings are won, in any order, and a page won whole before finishes none', () => {
+  assert.equal(R.GROUPS.length, 11); assert.deepEqual(R.GROUPS.flat().sort(), R.TRIALS.map(x => x.id).sort()); for (const g of R.GROUPS) assert.ok(g.length === 1 ? PAIRS.some(x => x.id === g[0]) : g.length === 3 && new Set(g.map(id => R.TRIALS.find(x => x.id === id).page)).size === 1, g.join());
+  const at = (ids, f) => orbiter(S => { S.core.nerve = 4; for (const id of ids) S.tries[id] = won(3); f && f(S); }), n = (ids, f) => R.groupsWon(at(ids, f)); assert.equal(n([]), 0); assert.equal(n([], S => { S.lone = PAGES; }), 0); assert.equal(n(['roots1', 'roots2'], S => { S.lone = PAGES; }), 0);
+  for (const g of R.GROUPS) { assert.equal(n(g), 1, g.join()); assert.equal(n(g.slice().reverse()), 1); for (const id of g) assert.equal(n(g.filter(x => x !== id)), 0, 'without ' + id); }
+  R.GROUPS.forEach((_, i) => { const S = at(R.GROUPS.slice(0, i + 1).flat()); assert.deepEqual([R.groupsWon(S), R.pulseN(S), R.pulseN(R.fromSave(all(S)))], [i + 1, 15 * (i + 2), 15 * (i + 2)]); S.core.nerve = 0; assert.equal(R.pulseN(S), 11 * (i + 2)); S.fire = 0; assert.equal(R.pulseN(S), i + 2); });
+});
+test('inside, only the groups count whose turnings all count there; the moment a group is finished it counts at home', () => {
+  const inside = (id, have) => { const S = begun(id, S => { for (const k of have) S.tries[k] = won(); }); return [R.groupsWon(S), R.pulseN(S)]; }, every = R.TRIALS.map(x => x.id);
+  assert.deepEqual(inside('roots1', []), [0, 1]); assert.deepEqual(inside('roots2', every), [10, 11], 'its own part\u2019s group rests'); assert.deepEqual(inside('barkmind', []), [2, 3]); assert.deepEqual(inside('barkmind', every), [10, 11], 'done again'); assert.deepEqual(inside('all1', []), [10, 11]); assert.deepEqual(inside('all1', every), [10, 11]); assert.deepEqual(inside('all3', []), [10, 11]);
+  for (const [id, a] of [['roots1', 0], ['roots2', 0], ['roots3', 1], ['barkmind', 3], ['all2', 10], ['all3', 11]]) { const S = begun(id); finish(S); assert.equal(R.groupsWon(S), a, id); const k = R.pulseN(S); assert.ok(R.beginTrial(S, id)); finish(S); assert.equal(R.pulseN(S), k, 'again: ' + id); }
+});
+test('a pulse that counts six times before the fire makes six times as much of everything it makes', () => {
+  const at = ids => { const S = G(S => { S.sec = 4; S.life.n[1] = 100; S.wp = 1; for (const id of ids) S.tries[id] = won(); S.life.n[0] = 1000; }); const w = [R.makes(S, 0), R.makes(S, 1)]; R.pulse(S, true); return [S.life.made / w[0] / (S.life.n[0] / 1000), (S.life.n[0] - 1000) / w[1], S.life.pulses, S.wp - 1, S.sp, S.tp]; };
+  const a = at([]), b = at(PAIRS.map(x => x.id)); a.forEach((v, i) => assert.ok(Math.abs(v - 1) < 1e-9, i + ' ' + v)); b.forEach((v, i) => assert.ok(Math.abs(v - 6) < 1e-9, i + ' ' + v));
+});
+test('with all eleven groups, at home and inside: time away gives what time played gives, and nothing breaks', () => {
+  for (const mk of [() => orbiter(S => { S.told.orbit = 1; S.won = R.GROUNDS.length; S.core.nerve = 20; S.life.sr = 90; for (const x of R.TRIALS) S.tries[x.id] = won(); }), () => begun('all3')]) {
+    const a = R.fromSave(all(mk())), b = R.fromSave(all(a)); for (const S of [a, b]) S.autoGraft = S.autoMem = S.autoBark = S.share = S.move = true; R.advance(a, 6 * 36e5); for (let i = 0; i < 360; i++) R.advance(b, 6e4);
+    assert.deepEqual(all(a), all(b)); assert.deepEqual(R.holes(a), []); assert.deepEqual(all(R.fromSave(all(a))), all(a)); assert.ok(R.pulseN(a) >= 12 || a.trial === 'all3' && R.pulseN(a) >= 11, R.pulseN(a));
+  }
+});
