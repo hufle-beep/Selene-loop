@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.45.1';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.46.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -376,7 +376,7 @@ const FEATS = [
   {id:'root1500', name:'Nowhere left to step', goal:'Grow 1,500 Rootlets in one life', far:true, have:S => S.life.b[0], at:1500, txt:'Fifteen hundred Rootlets, and the deck has run out of places you can step.'},
   {id:'blaze50', name:'Fifty and no landing', goal:'Reach step 50 of the kindled fire', far:true, have:S => Math.max(S.blaze, S.buds), at:50, txt:'Fifty steps of kindled fire, and nobody has yet found a landing to rest on.'},
   {id:'turn10', name:'Entered as routine', goal:'Win 10 stray turnings', far:true, have:S => roundsWon(S), at:10, txt:'Ten turnings won, and WARDEN enters the core\u2019s leaving as routine.'},
-  {id:'group1', name:'Counted once more', goal:'Finish a group of stray turnings', far:true, have:S => groupsWon(S), at:1, txt:'One whole group of turnings is won, and Selene makes every pulse count once more.'},
+  {id:'group1', name:'Counted once more', goal:'Finish a group of stray turnings', far:true, have:S => groupsWon(S), at:1, txt:'One whole group of turnings is won, and what a pulse counts, Selene counts once more.'},
   {id:'sap350', name:'Noughts to spare', goal:'Make 1e350 sap in one life', far:true, have:S => S.best, at:bigAt(350), unit:true, txt:'Three hundred and fifty noughts, and WARDEN offers to round them if it helps.'},
   {id:'blaze60', name:'As warm as the first', goal:'Reach step 60 of the kindled fire', far:true, have:S => Math.max(S.blaze, S.buds), at:60, txt:'Sixty steps of kindled fire, and the top one is as warm as the first was.'},
   {id:'pass60', name:'Only if you ask', goal:'Have 60 times through the Eddy count', far:true, have:S => outgrows(S) ? passes(S) : 0, at:FREE, txt:'Sixty times through have counted, and Selene goes back only if you ask her to.'},
@@ -415,7 +415,7 @@ const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, root
 function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -547,7 +547,7 @@ const thornPow = powers(THORN.lv), thorn = (S, id) => THORN[id] * Math.pow(CB.ne
 const thornXp = l => THORN.xp * Math.pow(THORN.xpG, l);
 const huskOpen = S => watchOpen(S) && !hiveLoose(S);      // once the hive is gone the Thorns need no more strength
 const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost = (S, id) => huskAt(HB[id], S.fight.up[id]);
-const autoHuskOpen = S => hasCrossed(S);                  // one section behind, like every switch: it comes with Tessaly, and the Eddy leaves it
+const autoHuskOpen = S => hasCrossed(S) || turnSelf(S);   // one section behind, like every switch: it comes with Tessaly, and the Eddy leaves it. Inside a stray turning it is there from the first fight, once one has been won
 const arrived = S => !!S.told.orbit || (crossed(S) && S.best >= ORBIT / sapU(S) && hiveLoose(S));     // the Ship log keeps it, so it stays made when she goes back into the Eddy. Held before Tessaly, a life can make more than ORBIT
 // Things left alone
 const loneOpen = S => S.trip.open && !madeIt(S);           // only a time through that began before 0.38.0 can still meet one: challenges took their place
@@ -683,7 +683,7 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock'];
 // What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
@@ -861,12 +861,18 @@ function advance(S, ms, hold){
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
     if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game
-    else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). The Eddy never touches her by itself. Under ward-lock echoes can't be spent, so a return would only throw a life away
+    else if (!hold && eddyGoes(S)) { doWinter(S); coreShare(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
+    else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). In the normal game the Eddy never touches her by itself. Under ward-lock echoes can't be spent, so a return would only throw a life away
   }
   return n;
 }
 // The challenges. Both games are in one save, and only the open one runs; time passing is the open one's. Changing between them is as if one were saved and the other loaded.
 const trialOpen = S => S.trial === '' && (arrived(S) || S.lone.length > 0 || Object.keys(S.tries).length > 0);
+// What the first turning won brings (owner's pick, 2026-12-25): inside every later one the Eddy (S.autoEddy) and husks (S.autoHusk) can go by themselves. In the normal game the Eddy stays the player's choice.
+// The normal game is asked, because a round doesn't count the others of its own part (counts). The two switches are one choice for both games, so whoever is laid away gets it too
+const turnWon = S => Object.keys(mainOf(S).tries || {}).length > 0, turnSelf = S => S.trial !== '' && turnWon(S);
+const eddyGoes = S => S.autoEddy && turnSelf(S) && winterDue(S) && winterGain(S) > 0;
+function turnSwitch(S, k, on){ S[k] = on; if (S.beside.length && turnWon(S)) S.beside[0][k] = on; }
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
 // g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
 function takeUp(S, g, rest){
@@ -879,9 +885,14 @@ function beginTrial(S, id){
   if (!Object.hasOwn(TI, id) || !trialOpen(S) || !roundOpen(S, id) || S.beside.length) return false;
   const g = newGame(S.at), page = TI[id].page; g.trial = id;   // of all that has been won, the rewards of the other pages count in it, and nothing else. With several parts struck all of it does, but for what this very challenge brought
   g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k]);
+  if (turnWon(S)) { g.autoEddy = S.autoEddy; g.autoHusk = S.autoHusk; }
   takeUp(S, g, true); return true;
 }
-function changeGame(S){ if (!S.beside.length) return false; takeUp(S, fromSave(S.beside[0], true), true); return true; }
+function changeGame(S){
+  if (!S.beside.length) return false; takeUp(S, fromSave(S.beside[0], true), true);
+  if (turnWon(S)) S.autoHusk = S.beside[0].autoHusk = S.autoHusk || S.beside[0].autoHusk;   // before 0.46.0 a turning had this switch off until its own Tessaly, whatever it was at home
+  return true;
+}
 function goHome(S){ const bank = S.bank; takeUp(S, fromSave(S.beside[0], true), false); joinBank(S, bank); }   // the challenge ends here. Time she had stored in it goes home too
 function giveUp(S){   // from either game
   if (!S.beside.length) return false;
@@ -944,7 +955,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   if (is) S.lone = S.lone.filter(id => id !== TI[S.trial].page);
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k], 0, k === 'wounds' ? 1e15 : 1e9));   // wounds: with every turning won a game passes a billion cuts after about 490 h
-  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet;   // before 0.30.0 there was no autoRet: off
+  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet; S.autoEddy = o.autoEddy === true;   // before 0.46.0 there was no autoEddy, before 0.30.0 no autoRet: off
   // rise: returns since the Eddy (before 0.27.0, since the last wintering), for the rings the next one needs. Before 0.26.0 there was none, and the need rose by 0.3 a return: such a game stands at the last step that asks no more than that
   const old26 = !Object.hasOwn(o, 'rise'); const old29 = !Object.hasOwn(o, 'core'); if (!S.big && S.best >= (old26 ? 1e160 : old29 ? 1e173 : ORBIT)) S.best = Math.max(S.best, ORBIT);   // orbit took less before 0.26.0 and before 0.29.0: who had made it keeps that half of the arrival
   if (old26) while (needAt(S.rise + 1) <= NEED_BASE + Math.floor(0.3 * S.returns + 1e-9)) S.rise++; else S.rise = int(o.rise, 0, S.returns);
@@ -965,7 +976,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= (SECTIONS[S.sec + 1].was || SECTIONS[S.sec + 1].at)) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
   S.high = int(o.high, 0, (VOYAGE - YEAR_0) / YEAR_STEP);
   S.bank = int(o.bank, 0, BANK_WAS); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
-  S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && autoHuskOpen(S);
+  S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && (S.trial !== '' || autoHuskOpen(S));   // a turning may be read without its normal game beside it, which knows whether the switch is there
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
@@ -1034,7 +1045,7 @@ function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= a
 const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
 function plain(S){
   const known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:known ? Math.max(trialV(S), ...S.beside.map(trialV)) : S.big ? 3 : 2}); delete o.told; if (!S.big) delete o.big;
-  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; return JSON.parse(JSON.stringify(o));
+  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 // Beats that are due now and not told yet; marks them told

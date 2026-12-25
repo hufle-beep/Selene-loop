@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.35.0 (2026-12-24): things left alone
+Picks: "J. A reason to go back", then "Small" for the size of the rewards and "B. Story: Things left alone" for the names and texts, which Fable wrote.
+- **Four goals on the Eddy's page, once she has reached orbit:** go back in and reach orbit again with one page never used. Always open they took 0.34 h without Roots, 1.91 without the Bark, 5.43 without Grafts and 7.48 without WARDEN's studies; with nothing left alone 0.24 h.
+- **A ward-lock** keeps one page shut, its automation too. Under the one on Grafts returns by themselves rest as well: without echoes they only throw lives away (10.05 h in place of 5.43). It lifts itself once the goal is met. Without a lock the first thing spent lets the goal go for this time through, and the Eddy's page says so.
+- **One lasting reward each:** every level of a root counts a tenth more; 3 more levels for six makings on the Bark; 1 more for six studies; 3 more for four memories. More points, echoes or kept levels were measured too and gained nothing, because those pages fill within minutes.
+- **All four rewards together** after a week of visits: sap at 1.4e295, against 2.7e288 without them, and at 6.3e298 after ten days. A number holds 1e300. One at a time, a day always open after the Eddy: ×320 for Roots, ×113 for the Bark, ×490 for the studies, ×600 for Grafts (one bot run each).
+- **Grounds won once are fought 5 times as fast:** after orbit the hive is loose after 14 minutes in place of 66.
+- **The core's tally:** how long each time through the Eddy took to the Crown, the kindling, Tessaly, the hive and orbit, with the quickest above. The last 20 are kept.
+- **The help** and the bar at the top know of it: while something is left alone the bar names the way to orbit again.
+- **Save:** six new entries, `won`, `lone`, `lock`, `trip`, `trips`, `fast`; still version 2. All 29 older test saves load and play on for 10 minutes exactly as in 0.34.0. A time through that was under way before the update can meet no goal. No pinned bot time moved.
+
 ## 0.34.0 (2026-12-24): the Eddy stays open after Tessaly
 Owner's ask: "Once Thessaly is reached, Selene can go back deliberately to reset herself still. so the Eddy mechanic stays open." Picks: "1. Open, paid for new steps" and "Version B" of the texts, which Fable wrote.
 - **From Tessaly on Selene can go back into the Eddy** whenever the player chooses, as often as they like. It is the full reset to year 240, the Watch and the hive too, and never comes by itself. The arrival in orbit stays made and the switch for husks stays.

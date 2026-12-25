@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.45.1. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.46.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -169,7 +169,6 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
 - `sapMult` stops at 1e300 (of its unit, see the larger unit below), what a number holds.
 - `allV`, `milestones` and `crewAll` run many times a pulse: a loop there slows long absences.
-- **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
 - Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
 - Bots: `play(style, {winter:true})` follows the hint and shares out evenly; `core` places by a function. Scripts: `eddy-points/`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
@@ -183,6 +182,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Every round won makes everything 5% stronger** (0.40.0, owner's pick "A. Everything +5% per round"): `roundsWon` counts `S.tries`, `allV` takes `roundV` of it. Repeats and pages won whole as `S.lone` add nothing. Inside a challenge its own page's rounds don't count, because `beginTrial` leaves them at home. Numbers: `changelog.md`; scripts: `harder-rounds/`; texts: `round-strength/`.
 - **Every group finished makes a pulse count once more** (0.43.0, owner's pick "Your idea, everywhere"): `GROUPS` lists the eleven, `groupsWon` counts those won whole by `S.tries` alone (`S.lone` finishes none), and `pulseN` multiplies all of its count by 1 + that. Nothing is in the save. A pulse can count hundreds of times, so what spends it must take many at once (K-7s: one a pulse, seconds in all). Scripts: `shorter-ladder/`.
 - Saves: version 4 only with a challenge begun or done, 5 only with a later round, 6 only with several parts struck (`trialV`); others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
+- **By themselves inside** (0.46.0, option 1 after 0.45.0): from the first win on (`turnWon`, asks the normal game), `S.autoEddy` lets `advance` go through the Eddy (`eddyGoes`), and `autoHuskOpen` holds from the first fight. `turnSwitch` sets both games, `beginTrial` carries both in. `eddyOn` in `app.js`: ask it for every line that says she chooses.
 - **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
 
 ## The larger unit for sap (0.37.0)
@@ -209,5 +209,5 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 - All switches start off, and each game keeps its own (owner, 2026-12-22). A first life from 0.3.0 or 0.3.1, whose player never saw the Roots switch, loads with it off.
 - Taking root points back, all or one (`ungraft`, 0.45.1), switches automatic Roots off, or they would be placed again on the next pulse.
-- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, from the Long Current on (`autoRetOpen`). `advance` returns after the first pulse with enough rings, never while `hold`. The Eddy is always the player's. Kindling to orbit 7.4 h always open, 12.1 and 15.0 h with looks of 10 and 3 minutes. Bots: `{ret:true}`. Scripts: `automation/`.
+- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, from the Long Current on (`autoRetOpen`). `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy is always the player's. Kindling to orbit 7.4 h always open, 12.1 and 15.0 h with looks of 10 and 3 minutes. Bots: `{ret:true}`. Scripts: `automation/`.
 - **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.

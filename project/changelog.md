@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.46.0 (2026-12-25): the Eddy and husks by themselves inside the turnings
+Pick: "go on with the next pick", option 1 of the options after 0.45.0. Texts by Fable, "Version B, a little freer", with two lines corrected after the cold review ("Yes, with both fixes").
+- **Two switches from the first turning won on,** on the Eddy's page, off at the start. Inside a turning the Eddy takes her as soon as its hint shows, before a return, and all core memories are placed evenly; husks are spent from the first fight on. Both count for time away too.
+- **At home the Eddy stays the player's choice.** Nothing changes there.
+- **Pace:** all 23 turnings with looks of 10 minutes every 3 h by day take 30.1 days in place of 38.1 (one bot run each), with 3 trips by hand in place of 69. Always open: no pinned time moved.
+- **Told:** a word when it has happened, also after a short absence; a longer one lists the times through and leaves out what started over.
+- **Save:** still version 6. One new entry, `autoEddy`, only while it is on: 16 bytes for each of the two games. With it off every older test save is written as in 0.45.1. New fixture: `v6-self.json`.
+- "Counted once more" has a text that also holds with the fire lit.
+- **Cold review:** 3 middling and 5 small findings, fixed: a turning begun in 0.45.1 with the husk switch on at home alone; help lines that still said she chooses; the switch out of reach before the Long Dark. **Planted faults:** 16, 15 caught, one harmless (`tests/README.md`).
+
 ## 0.45.1 (2026-12-25): one root point back at a time
 Owner's ask: "there should be a button to remove placed points in growths too 1 by 1". Pick: "A. Under Place".
 - **"Take 1 back"** stands under Place in the panel of each root and frees the point placed last there. Before, one point in the wrong place meant taking all back: 58 taps in a test save with 57 placed, 2 now.
@@ -104,14 +114,3 @@ Owner's asks: "one bonus could also be a limit break on K-7's" and "statistics f
 - **The core's tally opens:** a tap on a time through shows how long it lasted, returns, the furthest step of the fire, core memories set, best sap, K-7s, falls of the Thorns and what was left alone. The one under way follows live. Those from before 0.36.0 have only their times.
 - **"Like last return"** keeps its shares through a return at which no K-7 stood at a post (cold review).
 - **Save:** still version 2; each past time through may hold its statistics, about 75 bytes each. All 30 older test saves load and play on for 10 minutes exactly as in 0.35.0. No pinned bot time moved.
-
-## 0.35.0 (2026-12-24): things left alone
-Picks: "J. A reason to go back", then "Small" for the size of the rewards and "B. Story: Things left alone" for the names and texts, which Fable wrote.
-- **Four goals on the Eddy's page, once she has reached orbit:** go back in and reach orbit again with one page never used. Always open they took 0.34 h without Roots, 1.91 without the Bark, 5.43 without Grafts and 7.48 without WARDEN's studies; with nothing left alone 0.24 h.
-- **A ward-lock** keeps one page shut, its automation too. Under the one on Grafts returns by themselves rest as well: without echoes they only throw lives away (10.05 h in place of 5.43). It lifts itself once the goal is met. Without a lock the first thing spent lets the goal go for this time through, and the Eddy's page says so.
-- **One lasting reward each:** every level of a root counts a tenth more; 3 more levels for six makings on the Bark; 1 more for six studies; 3 more for four memories. More points, echoes or kept levels were measured too and gained nothing, because those pages fill within minutes.
-- **All four rewards together** after a week of visits: sap at 1.4e295, against 2.7e288 without them, and at 6.3e298 after ten days. A number holds 1e300. One at a time, a day always open after the Eddy: ×320 for Roots, ×113 for the Bark, ×490 for the studies, ×600 for Grafts (one bot run each).
-- **Grounds won once are fought 5 times as fast:** after orbit the hive is loose after 14 minutes in place of 66.
-- **The core's tally:** how long each time through the Eddy took to the Crown, the kindling, Tessaly, the hive and orbit, with the quickest above. The last 20 are kept.
-- **The help** and the bar at the top know of it: while something is left alone the bar names the way to orbit again.
-- **Save:** six new entries, `won`, `lone`, `lock`, `trip`, `trips`, `fast`; still version 2. All 29 older test saves load and play on for 10 minutes exactly as in 0.34.0. A time through that was under way before the update can meet no goal. No pinned bot time moved.

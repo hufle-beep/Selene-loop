@@ -973,11 +973,29 @@ const finish = S => { lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.lif
 test('a challenge is a new game to the last field, and the normal game rests beside it whole', () => {
   for (const x of R.TRIALS) {
     const N = orbiter(S => { S.told.orbit = 1; S.core.sap = 9; S.bank = 5000; S.at = 77; before(S, x.id); }), was = all(R.fromSave(all(N))), same = N; assert.ok(R.beginTrial(N, x.id)); assert.equal(N, same);
-    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.page ? x.round > 1 ? 5 : 4 : 6]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; assert.deepEqual(now, fresh, x.id);
+    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.page ? x.round > 1 ? 5 : 4 : 6]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; fresh.autoHusk = x.needs.length > 0; assert.deepEqual(now, fresh, x.id);   // only the two switches of the first turning won come along
     { const rest = JSON.stringify(N.beside[0]); assert.deepEqual(R.fromSave(N.beside[0], true), R.fromSave(was)); R.advance(N, 3600e3); assert.equal(JSON.stringify(N.beside[0]), rest, 'nothing moves on in it'); }
     assert.equal(R.mainOf(N), N.beside[0]); assert.ok(R.changeGame(N)); assert.equal(N.trial, ''); assert.equal(R.mainOf(N), N, 'the normal game, also with a challenge beside it'); const back = all(N), c = back.beside[0]; delete back.beside; if (!x.needs.length) delete back.tries; assert.deepEqual({...back, v:was.v}, was, 'and it goes on as it was'); assert.deepEqual([c.trial, c.ms], [x.id, 3600e3]);
     assert.ok(R.changeGame(N)); assert.deepEqual([N.trial, N.ms, N.beside.length], [x.id, 3600e3, 1]);
   }
+});
+const inside = (f, tries = {mind1:won()}) => { const S = begun('bark1', S => { S.tries = tries; S.autoHusk = false; }); Object.assign(S, {sec:7, fire:10, kindled:true, blaze:14}); f && f(S); return S; };
+test('the Eddy goes by itself inside a turning once one has been won, never at home, and as the hand would', () => {
+  const on = S => { S.autoEddy = true; }, one = S => { R.advance(S, R.pulseMs(S)); return S.winters; };
+  assert.deepEqual([inside(on), inside(), inside(on, {}), inside(S => { on(S); S.blaze = 2; })].map(one), [1, 0, 0, 0], 'on, off, nothing won, no good time');
+  assert.equal(one(inside(on, {bark1:won()})), 1, 'a win of the same part counts too, though the turning itself is not told of it');
+  { const S = orbiter(S => { S.tries = {mind1:won()}; S.autoEddy = true; }); assert.ok(R.winterDue(S)); R.advance(S, 3600e3); assert.equal(S.winters, 3, 'at home it stays a choice'); }
+  { const S = inside(on); R.advance(S, R.pulseMs(S), true); assert.equal(S.winters, 0, 'not while automation is held'); }
+  { const a = inside(on), b = inside(), n = R.winterGain(b); one(a); one(b); assert.equal(R.winterGain(b), n); assert.ok(R.doWinter(b)); R.coreShare(b); b.autoEddy = true; assert.deepEqual(all(a), all(b), 'the same as by hand on that pulse'); assert.equal(a.pts, 0); assert.ok(R.coreSum(a) > 0); }
+  { const S = inside(S => { on(S); S.autoRet = true; S.crew.beds = 10; S.life.sr = 200; }); assert.ok(R.canReturn(S)); one(S); assert.deepEqual([S.winters, S.returns], [1, 0], 'before a return'); }
+  { const o = all(inside(S => { on(S); S.autoHusk = true; S.life.n[0] = 5; })), a = R.fromSave(o), b = R.fromSave(o), T = 1800e3 + 777; R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(100, T - t); R.advance(b, d); t += d; } assert.deepEqual(all(a), all(b), 'time away equals time played'); }
+});
+test('the two switches are one choice for the normal game and its turnings, and nothing before the first win', () => {
+  const S = inside(); assert.ok(R.turnWon(S) && R.turnSelf(S) && R.autoHuskOpen(S)); R.turnSwitch(S, 'autoEddy', true); R.turnSwitch(S, 'autoHusk', true); assert.deepEqual([S, S.beside[0]].map(x => [x.autoEddy, x.autoHusk]), [[true, true], [true, true]]);
+  R.changeGame(S); assert.ok(!R.turnSelf(S)); R.turnSwitch(S, 'autoEddy', false); R.changeGame(S); assert.deepEqual([S.autoEddy, S.autoHusk], [false, true]); R.turnSwitch(S, 'autoEddy', true); R.giveUp(S); assert.ok(S.autoEddy && R.beginTrial(S, 'roots1') && S.autoEddy && S.autoHusk, 'the next one begins with them');
+  const N = inside(null, {}); assert.ok(!R.turnWon(N) && !R.turnSelf(N) && !R.autoHuskOpen(N)); R.turnSwitch(N, 'autoHusk', true); assert.equal(N.beside[0].autoHusk, false, 'before the first win nothing is shared');
+  const M = begun('bark1', S => { S.autoHusk = true; }); assert.equal(M.autoHusk, false, 'nor carried in'); assert.equal(R.fromSave(all(M)).autoHusk, false);
+  for (const home of [false, true]) { const o = all(inside()); o.autoHusk = false; o.beside[0].autoHusk = true; const T = R.fromSave(home ? {...o.beside[0], v:6, beside:[{...o, beside:undefined}]} : o); assert.equal(T.trial, home ? '' : 'bark1'); R.changeGame(T); assert.deepEqual([T.autoHusk, T.beside[0].autoHusk], [true, true], 'a turning from 0.45.1 had it off inside and on at home'); }
 });
 test('challenges open with orbit and stay open; one at a time, none inside one, and no other name begins one', () => {
   const open = f => R.trialOpen(orbiter(f)); assert.deepEqual([open(), open(S => { S.best = 1; }), open(S => { S.told.orbit = 1; S.sec = 0; }), open(S => { S.best = 1; S.lone = ['bark']; }), open(S => { S.best = 1; S.tries.bark1 = won(); }), R.trialOpen(R.newGame(0))], [true, false, true, true, true, false]);
