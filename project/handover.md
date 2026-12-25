@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.50.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.51.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -82,12 +82,11 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Not measured on a phone.** Scripts: `away-time/`.
 
 ## The painted menus and the light (0.19.0)
-- Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it, as the Bark has (owner). `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken again since 0.22.0 (9 roots, 8 studies, 8 memories, 9 from orbit on): the next section's upgrade needs new pictures** (`tools/art/menus.py`, `guide-*.webp`).
+- Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it, as the Bark has (owner). `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken again since 0.22.0 (9 roots and 8 memories, one more of each from orbit on; 8 studies): the next section's upgrade needs new pictures** (`tools/art/menus.py`, `guide-*.webp`).
 - Tap chooses (`comb`, `lens`, `pod`, `node`; `selG`, `selW`, `selP`, `selM`), the panel below acts. `desk` and `post` are the panels' buttons in WARDEN and the Gardens.
-- **`glow(f)` is the light for a share of the last level:** 0 at 0, 1 when full; `setG` puts it on a button as `--g`, its root or twig (`VEIN`) takes it too. Every new upgrade needs it. No last level: full at `GLOW_GROW` 100 bought this life, `GLOW_POST` 20 K-7s, `GLOW_LAST` 20 levels of New bark and Nurse logs. Only a full one breathes, and not with "Moving trunk" off.
+- **`glow(f)` is the light for a share of the last level:** 0 at 0, 1 when full; `setG` puts it on a button as `--g`, its root or twig (`VEIN`) takes it too. Every new upgrade needs it. No last level: full at `GLOW_GROW` 100 bought this life, `GLOW_POST` 20 K-7s, `GLOW_LAST` 20 levels of New bark and Nurse logs, `GLOW_ROOT` 100 points. Only a full one breathes, and not with "Moving trunk" off.
 - `.can` is the amber drop: affordable, or in WARDEN and the Gardens where points and new K-7s go.
 - Ember's coals (`feeds`, `visit`) open the page and choose what feeds the fire, the core and "Everything" too.
-- Text on the light keeps a contrast of at least 4.5, empty and full. Scripts: `menu-choices/`.
 
 ## The moving pictures (0.16.0)
 - **The ship is in the header, below the numbers, on every page** (owner, 0.18.0: "I want to see her visual state constantly"): `#ship` in `index.html`, 215 px high at the top of a page and 104 px once it has scrolled 111 px (`--up` in `style.css`). The header itself slides up behind its own numbers, which stick, so its place in the page never changes and nothing can jump. `pictures` makes her canvas as high as what is left. From 900 px on, and on a phone held sideways, she sits beside the numbers and takes no height.
@@ -124,7 +123,10 @@ How the trunk page, New bark, Nurse logs and the prices work: `measured.md`. Eve
 ## The memory after orbit (0.50.0)
 - Owner's pick "A new memory after orbit" (2026-12-25), "All hands" on the page, `lasting` in the code: a line in `MEMORY` with `orbit:true` (`memOpen` asks `farOpen`: at home, from orbit on) and `last:true` (no last level to show). It counts in `allV`. The save has it only from level 1 on (`plain`). Tests: `ninth` in `browser.js`. Scripts: `lasting-memory/`.
 - From orbit on the page is `SPOT.crown` with `menu-crown.webp` (`tools/art/ninth.py`), `UP` 78 higher than `SPOT.grafts`: whoever moves a bowl makes both pictures anew.
-- `SET.two`: this device has been told of the two switches of 0.49.0 (`twoTold`).
+
+## The root after orbit (0.51.0)
+- Owner's pick "A new root without a last level" (2026-12-25), "Plumb root" on the page, `below` in the code: a line in `GRAFTS` with `orbit:true` (`graftOpen` asks `farOpen`) and `last:true`. Everything ×1.01 a point, in `allV`; the reward of Roots counts for it (`graftAt`). The switch fills the nine first (`graftNext`), and so does "Like last life" (`planNext`, `plumbRest`; owner's pick). The save has it only from one point on (`plain`), and holds up to `ORDER_MAX` 1,000 points, placed or planned: a root with more levels must raise it. Tests: `plumb` in `browser.js`. Scripts: `lasting-root/`.
+- From orbit on the page is `SPOT.taproot` with `menu-taproot.webp` (`tools/art/tenth.py`), 100 taller than `SPOT.roots`: whoever moves a bowl makes both pictures anew.
 
 ## Returns (the Grafts page)
 - `retOpen`: `RET_AT` = 10 tended K-7s. Only the Eddy closes it again. `needRings` is `needAt(S.rise)`: 60, then +1, +1, +2, +2, +3, +3 ... (0.26.0). `S.rise` counts returns since the Eddy last touched her. `echoGain` counts `ECHO_K7` (2) for each tended K-7, waiting ones included.
@@ -157,11 +159,8 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Open, options later:** the same short trips before Tessaly (82 of them, at every ninth step) still take sap to 1e300.
 - Gifts by `S.winters`: `KEEP_CODES` 1, `KEEP_HULL` 2, `KEEP_GROWTHS` 3, `KEEP_LAST` 4 (Whorls).
 - **Outgrown (0.42.0,** owner's pick "A. Seven gifts, then free"): seven more gifts by `passes(S)`, asked with `keeps(S, n)`: `KEEP_HIVE` 8, `KEEP_MEM` 14, `KEEP_BARK` 20, `KEEP_STUDY` 28, `KEEP_CREW` 36, `KEEP_FIRE` 45, `FREE` 60. At home a time counts for every three steps of `S.buds`, in the turnings won at most six for each try (summed over the tries of one turning), or short trips could be tapped together. Only in the normal game with Tessaly reached and the hive once loose (`outgrows`). Nothing of it is in the save. `hiveGone` ends the fight as the Contested Boughs open; `setFree` sets and places core memories from `FREE` on, also in `advance` for a game loaded with enough. A new thing the Eddy takes: say in `doWinter` which gift keeps it. Texts and scripts: `outgrown-eddy/`.
-- **Whorls** (`eddy:true` in `GROWTHS`, `tier4`, 55 points in Roots) only once `S.winters` > 0.
-- **Sap goals** from Turnover on rose with it (`was` holds the old ones, for saves from 0.22.0), or skipping the Eddy would be the fastest way. The story's reason: Selene grows with each core memory placed and drinks more.
 - The hint (`winterDue`) shows from `winterFrom`: 9 steps, then 3 past `S.buds` (owner, 0.29.1; scripts: `eddy-hint/`). The question before it always shows.
 - **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words. Variants measured: `eddy-short/`.
-- Automation stays open once `S.winters` > 0 (`autoOpen` and the others), husks only with Tessaly.
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
 - `sapMult` stops at 1e300 (of its unit, see the larger unit below), what a number holds.
 - `allV`, `milestones` and `crewAll` run many times a pulse: a loop there slows long absences.

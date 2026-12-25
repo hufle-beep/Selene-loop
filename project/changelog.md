@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.51.0 (2026-12-25): a root after orbit
+Pick: "A new root without a last level", option 1 of the options after 0.50.0. First look: "Cradled picture, texts B (Plumb root)" (Fable).
+- **The Plumb root**, a tenth root on the Roots page, at home from orbit on: every point makes everything 1% stronger, and there is no last level in reach. Points that found no place before (112 to 199 a life) go into it. Like the other roots it empties with each return. The switch fills the nine others first, exactly as before, and gives it the rest. The lasting reward of Roots, more for every level of a root, counts for it too.
+- **"Like last life":** extra points still wait for the player, but once the nine others are full they go into the Plumb root (owner's pick "Into the Plumb root by themselves"). Without it the new root stayed empty for whoever follows: 1e482 in place of 1e496 after 48 h with ten turnings won.
+- **Picture:** a larger bowl below the nine, held by two roots (`menu-taproot.webp`). Before orbit and in the turnings the page looks as before.
+- **Measured, built rules, 48 h at home** (the outgrown test save, one run each): 1e426 to 1e435 sap and step 76 to 79 with no turning won, 1e482 to 1e496 and step 92 to 96 with ten, at the ceiling step 111 to 116 with all 23. The options said 1e435 and step 79, 1e495 and step 95; the rest comes from the reward of Roots, which the trial left out. The way to orbit does not change.
+- **Story:** "Still falling", once the nine are full in one life and a point is left over or has gone into the tenth.
+- **Save:** version as before. `life.graft.below` is written only from the first point on, so all other saves stay as they were. A save now holds up to 1,000 root points, placed or planned, in place of 500.
+- **Planted faults:** 43 in two rounds, 39 caught, some of them because the tests then never end; two got a new test on the way, and four are harmless (`tests/README.md`).
+- **Cold review:** two, nothing serious. Fixed: shared evenly with the nine, the Plumb root made a life of 100 to 260 points weaker (sap x0.27 at 220 points), so now it comes last; in "Like last life" its places in the order could take points from other roots after the Eddy or after points were taken back; choosing "Like last life" while buying rests emptied it; one help line. Left: with the reward of Roots won a point gives 1.1 to 1.2%, where the texts say 1%; the page shows the true number.
+
 ## 0.50.0 (2026-12-25): a memory after orbit
 Pick: "A new memory after orbit", option 1 of the options after 0.49.0. First look: "Crowned picture, texts B" (Fable).
 - **All hands**, a ninth memory on the Grafts page, at home from orbit on: every level makes everything 10% stronger. The first costs 1e20 echoes, each next one ten times as much, and there is no last level in reach.
@@ -91,23 +102,3 @@ Pick: "1. Your idea, everywhere", with the ten steps of the fire still multiplie
 - **Save:** no change, still version 6; groups finished before count at once. Two pinned bot times moved with the pick: Faint hands 26.5 to 5.5 h, Struck all over 15.3 to 2.5 h. 48 h away take as long to work out as before.
 - **Cold review:** the Ember page's "once more" for each step names the right number now, and a repeat promises no group that rests in it.
 - **Planted faults:** 10, of which 9 were caught; the last is harmless (`tests/README.md`).
-
-## 0.42.0 (2026-12-25): she outgrows the Eddy
-Picks: "A. Seven gifts, then free", step 4 of the whole ladder; "Version 2, freer" for five WARDEN sentences; "Yes, as they are" for the texts, all by Fable.
-- **Seven more gifts of the Eddy,** by how many times through count: at 8 the hive stays cut loose, at 14 grafted memory stays, at 20 what was made at the Bark, at 28 WARDEN's studies, at 36 the K-7s, at 45 the kindled fire with every section open. At 60 new steps of the fire set their core memories at once and all core memories place themselves, also while away: she never has to go back.
-- **What counts:** at home one time for every three steps of the furthest fire; in the turnings that reached orbit at most six for each try, also from those already won. Without that limit 57 short trips could be tapped together within one game.
-- **Only at home,** once she has been in orbit. A stray turning stays a fresh game.
-- **Measured, always open, from the Eddy back to orbit,** with 0, 1, 5, 9 and 23 turnings won: 9.6, 4.8, 4.0, 4.0 and 4.0 minutes before; 9.6, 0.27, 0.01, 0.05 and 0.04 now. After a day with all 23 won the best sap is 1e470 in place of 1e460.
-- **Screen:** the list of gifts and the count in the memory core on the Eddy's page, a new help entry, and the question before going in names only what still goes.
-- **Save:** no change, still version 6, and nothing new is stored. All 36 older test saves load, play on for 10 minutes and are written exactly as in 0.41.0. No pinned bot time moved.
-- **Planted faults:** 28, of which 21 were caught; one got a test, six are harmless (`tests/README.md`). **Cold review:** a standstill with K-7s waiting under an old ward-lock, lines on the page that forgot the gifts, a 0 in the tally and two log years, all fixed.
-
-## 0.41.0 (2026-12-24): several parts struck at once
-Pick: "A. Five pairs at a third", step 3 of the whole ladder. Fable wrote the names and texts.
-- **Five stray turnings with two parts at a third:** Grafts and Gardens, WARDEN and Gardens, Roots and Grafts, Roots and Bark, Bark and WARDEN. Each opens once the last rounds of both its parts are won.
-- **Then three with all five parts,** at 70, 60 and 50%, one after another, once all five pairs are won.
-- **A pair brings half of both page rewards once more:** a twentieth more on every level of a root, 2 and then 1 more level for makings and memories, a stronger last level of six studies, 3 more K-7s (111 at most). The last three bring core memories and the 5% alone. All 23 won make everything x3.07 as strong.
-- **Everything won before counts inside,** also for the struck parts.
-- **Always open, hours to orbit** (one bot run each, in this order): 26, 39, 31, 36, 65, then 15, 40, 108.
-- **A finished part** no longer says that it has nothing left to teach, because its pairs follow.
-- **Save:** version 6 once one of the eight is begun or won, no new entries. All 35 older test saves load, play on for 10 minutes and are written exactly as in 0.40.0. No pinned bot time moved; two are new.

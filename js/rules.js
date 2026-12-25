@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.50.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.51.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -102,7 +102,11 @@ const GRAFTS = [
   {id:'tend',    name:'Cradle root',    max:20, end:2, what:'Speed at which K-7s grow', txt:'Carries warm sap under the garden beds.', sec:4},
   {id:'coal',    name:'Ember root',     max:20, end:3, what:'Growth of the fire', txt:'Brings the Hearth Tree resin from the deepest channels.', sec:5},
   {id:'draught', name:'Draught root',   max:20, end:3, esc:true, what:'Everything', txt:'Draws air up through the hollow channels, and all of Selene breathes with the fire.', sec:6},
+  // The root after orbit (owner's pick "A new root without a last level", 2026-12-25): orbit, only in the normal game and from orbit on (farOpen). Without a real end, like New bark: max only keeps the numbers finite,
+  // and with it all roots together hold ORDER_MAX points
+  {id:'below',   name:'Plumb root',     max:780, per:1.01, last:true, orbit:true, what:'Everything', txt:'Goes straight down past every channel and has yet to touch bottom.'},
 ];
+const ORDER_MAX = 1000;   // the longest list of root points a save holds, placed or planned (500 before 0.51.0)
 const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
 
 // The Shattered Bark: deadwood buys these. They are kept until the Eddy.
@@ -439,7 +443,7 @@ const graftAt = (id, l, deep) => { if (!deep) return lvl(id, l); const x = GB[id
 const coreV = (S, id) => coreAt(id, S.core[id]);
 const memV = (S, id) => lvl(id, S.mem[id]), barkV = (S, id) => lvl(id, S.bark[id]);
 const graftV = (S, id) => graftAt(id, S.life.graft[id], dug(S));
-const graftOpen = (S, id) => S.sec >= 1 && added(S, GB[id]);
+const graftOpen = (S, id) => S.sec >= 1 && (!GB[id].orbit || farOpen(S)) && added(S, GB[id]);
 const graftAll = S => GRAFTS.reduce((a, x) => a + S.life.graft[x.id], 0);             // root points placed this life
 const studyV = (S, id) => { const l = S.study[id]; return S.lone.length === 0 && S.tries.mind1 === undefined ? lvl(id, l) : l > SB[id].max ? lvl(id, l, gift(S, 'mind')) : lvl(id, l); };
 const rootPts = S => rings(S) + coreV(S, 'root');                                      // one for each ring, and those of the core
@@ -453,12 +457,12 @@ const k7All = S => k7Twice(S) ? 1 + (K7_ALL - 1) * crewAll(S) * (crewAll(S) + 1)
 const ROUND_V = 1.05;
 const roundsWon = S => { let n = 0; for (const k in S.tries) n++; return n; };
 const roundV = n => Math.pow(ROUND_V, n);
-const allWas = {won:0, deep:0, core:-1, keep:0, lasting:0, draught:0, ash:0, steady:0, k7:0, v:1};
+const allWas = {won:0, deep:0, core:-1, keep:0, lasting:0, draught:0, below:0, ash:0, steady:0, k7:0, v:1};
 function allV(S){
-  const w = allWas, core = S.core.all, keep = S.mem.keep, lasting = S.mem.lasting, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S), won = roundsWon(S);
-  if (w.won !== won || w.deep !== deep || w.core !== core || w.keep !== keep || w.lasting !== lasting || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
-    w.won = won; w.deep = deep; w.core = core; w.keep = keep; w.lasting = lasting; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
-    w.v = coreAt('all', core) * lvl('keep', keep) * lvl('lasting', lasting) * graftAt('draught', draught, deep) * lvl('ash', ash) * lvl('steady', steady) * k7 * roundV(won);
+  const w = allWas, core = S.core.all, keep = S.mem.keep, lasting = S.mem.lasting, draught = S.life.graft.draught, below = S.life.graft.below, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S), won = roundsWon(S);
+  if (w.won !== won || w.deep !== deep || w.core !== core || w.keep !== keep || w.lasting !== lasting || w.draught !== draught || w.below !== below || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
+    w.won = won; w.deep = deep; w.core = core; w.keep = keep; w.lasting = lasting; w.draught = draught; w.below = below; w.ash = ash; w.steady = steady; w.k7 = k7;
+    w.v = coreAt('all', core) * lvl('keep', keep) * lvl('lasting', lasting) * graftAt('draught', draught, deep) * graftAt('below', below, deep) * lvl('ash', ash) * lvl('steady', steady) * k7 * roundV(won);
   }
   return w.v;
 }
@@ -743,7 +747,8 @@ function autoGrow(S){
 }
 // Roots that place themselves share evenly: the lowest level next, the first in the list when equal.
 const graftAuto = (S, id) => graftOpen(S, id) && !(id === 'coal' && fireRests(S));   // the Ember root does nothing on the lit tree until it is kindled
-const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || S.life.graft[x.id] < S.life.graft[a.id]) ? x : a, null);
+// The root without a last level takes only what the others have no room for: shared evenly with them it made a life of 100 to 260 points weaker (cold review of 0.51.0). It stands last in the list.
+const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || (!x.last && S.life.graft[x.id] < S.life.graft[a.id])) ? x : a, null);
 // When a root lies more than one level above the lowest (a new section brought one, or they were placed by hand), all points are shared out again,
 // so taking them back and placing them again by hand gains nothing.
 // Or they follow the last life (owner's pick, 2026-12-23): its points in the same order, each one that this life does not have yet.
@@ -751,26 +756,32 @@ const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graf
 // While the lit tree waits for the codes the switch leaves the Ember root out. Its places in the plan stay, so that it finds them again after the kindling (cold review of 0.22.0).
 function keepCoal(plan, order){
   const o = order.slice(); if (!o.includes('coal')) plan.forEach((id, i) => { if (id === 'coal') o.splice(i, 0, id); });
-  return o.slice(0, 500);
+  return o.slice(0, ORDER_MAX);
 }
 // By herself she returns as early as she can, and a life that short would cut the order a little more each time. While that is on, the order only grows (owner's pick, 2026-12-24):
 // what this life had no points for stays behind what it placed, and a root it had not opened keeps its places.
 function keepPlan(S, order){
   const n = {}; order.forEach(id => { n[id] = (n[id] || 0) + 1; }); const shut = id => !n[id] && !graftAuto(S, id), left = Object.assign({}, n);
   const o = order.concat(S.plan.filter(id => !shut(id) && !(left[id]-- > 0))); S.plan.forEach((id, i) => { if (shut(id)) o.splice(i, 0, id); });
-  return o.slice(0, 500);
+  return o.slice(0, ORDER_MAX);
 }
+// The root without a last level comes after every other place of the order, or points taken back from the others, or meant for a root still shut, would go into it for good (cold review of 0.51.0)
 function planNext(S){
-  const left = Object.assign({}, S.life.graft);
-  for (const id of S.plan) { if (left[id] > 0) left[id]--; else if (graftAuto(S, id) && S.life.graft[id] < GB[id].max) return GB[id]; }
-  return null;
+  const left = Object.assign({}, S.life.graft); let end = null, shut = false;
+  for (const id of S.plan) {
+    if (left[id] > 0) { left[id]--; continue; } if (S.life.graft[id] >= GB[id].max) continue;
+    if (!graftAuto(S, id)) shut = shut || !GB[id].last; else if (GB[id].last) end = GB[id]; else return GB[id];
+  }
+  return shut ? null : end;
 }
+// Extra points wait for the player, but once every other root is full they go into the one without a last level (owner's pick "Into the Plumb root by themselves", 2026-12-25). n: at most so many points in all
+function plumbRest(S, n){ if (graftPts(S) >= 1 && graftOpen(S, 'below') && GRAFTS.every(x => x.last || S.life.graft[x.id] >= x.max)) while (graftAll(S) < n && graft(S, 'below')); }
 // Choosing to follow lays the roots out anew, as if it had been so from the start of this life. Switched on while they follow (keep), what was placed past the last life's order stays as far as there are points.
 function layRoots(S, keep){
   if (!S.autoGraft || S.lock === 'roots') return; const n = resting(S) ? graftAll(S) : Infinity;   // while automatic buying rests, only the points already placed move
   if (!(S.follow && S.plan.length)) { if (n === Infinity) shareRoots(S); return; }
   if (keep && n < Infinity) return;   // the pulse after the rest lays what the order still lacks
-  freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n);
+  freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n); plumbRest(S, n);
   if (keep) was.forEach(id => { if (++seen[id] > S.life.graft[id]) graft(S, id); });
 }
 function followRoots(S, on){ if (S.follow === on) return; S.follow = on; layRoots(S); }   // the choice that already stands moves nothing
@@ -779,7 +790,7 @@ const planDone = {order:null, n:0, plan:null, open:0};   // the plan had nothing
 function freeCoal(S){
   if (!GRAFTS.some(x => S.life.graft[x.id] && !graftAuto(S, x.id))) return;
   const was = S.life.order, count = l => l.filter(id => id === 'coal').length, more = count(was) - count(S.plan);
-  if (more > 0) S.plan = S.plan.concat(Array(more).fill('coal')).slice(0, 500);
+  if (more > 0) S.plan = S.plan.concat(Array(more).fill('coal')).slice(0, ORDER_MAX);
   clearGrafts(S); was.forEach(id => graftAuto(S, id) && graft(S, id));
 }
 function followPlan(S, n){
@@ -790,11 +801,10 @@ function followPlan(S, n){
 }
 function shareRoots(S){
   if (S.lock === 'roots') return;
-  if (S.follow && S.plan.length) return followPlan(S, Infinity);
+  if (S.follow && S.plan.length) { followPlan(S, Infinity); plumbRest(S, Infinity); return; }
   let low = Infinity, top = 0, stray = false;   // one round over the list: this runs on every pulse
-  for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (l > top) top = l; if (!graftAuto(S, y.id)) { if (l) stray = true; } else if (l < y.max && l < low) low = l; }
-  if (low === Infinity) return;
-  if (top > low + 1 || stray) clearGrafts(S);
+  for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (y.last) { if (l && low < Infinity) stray = true; continue; } if (l > top) top = l; if (!graftAuto(S, y.id)) { if (l) stray = true; } else if (l < y.max && l < low) low = l; }
+  if (low < Infinity && (top > low + 1 || stray)) clearGrafts(S);
   for (let x; graftPts(S) >= 1 && (x = graftNext(S));) graft(S, x.id);
 }
 // What a bar that has filled carries over: never more than this pulse brought, so nothing carries over while a pulse counts once,
@@ -1000,7 +1010,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   S.high = int(o.high, 0, (VOYAGE - YEAR_0) / YEAR_STEP);
   S.bank = int(o.bank, 0, BANK_WAS); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
   S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && (S.trial !== '' || autoHuskOpen(S));   // a turning may be read without its normal game beside it, which knows whether the switch is there
-  const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x)).slice(0, 500) : [];
+  const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x) && (!GB[x].orbit || farOpen(S))).slice(0, ORDER_MAX) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
   if (!o.crew) S.log = S.log.filter(k => k !== 'gardens');   // before 0.7.0 the gardens were only a closed door: their opening is told again
@@ -1068,7 +1078,7 @@ function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= a
 const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
 function plain(S){
   const known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:known ? Math.max(trialV(S), ...S.beside.map(trialV)) : S.big ? 3 : 2}); delete o.told; if (!S.big) delete o.big;
-  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.mem.lasting) { o.mem = {...S.mem}; delete o.mem.lasting; } return JSON.parse(JSON.stringify(o));
+  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.mem.lasting) { o.mem = {...S.mem}; delete o.mem.lasting; } if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 // Beats that are due now and not told yet; marks them told

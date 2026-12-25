@@ -2,6 +2,26 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.42.0 (2026-12-25): she outgrows the Eddy
+Picks: "A. Seven gifts, then free", step 4 of the whole ladder; "Version 2, freer" for five WARDEN sentences; "Yes, as they are" for the texts, all by Fable.
+- **Seven more gifts of the Eddy,** by how many times through count: at 8 the hive stays cut loose, at 14 grafted memory stays, at 20 what was made at the Bark, at 28 WARDEN's studies, at 36 the K-7s, at 45 the kindled fire with every section open. At 60 new steps of the fire set their core memories at once and all core memories place themselves, also while away: she never has to go back.
+- **What counts:** at home one time for every three steps of the furthest fire; in the turnings that reached orbit at most six for each try, also from those already won. Without that limit 57 short trips could be tapped together within one game.
+- **Only at home,** once she has been in orbit. A stray turning stays a fresh game.
+- **Measured, always open, from the Eddy back to orbit,** with 0, 1, 5, 9 and 23 turnings won: 9.6, 4.8, 4.0, 4.0 and 4.0 minutes before; 9.6, 0.27, 0.01, 0.05 and 0.04 now. After a day with all 23 won the best sap is 1e470 in place of 1e460.
+- **Screen:** the list of gifts and the count in the memory core on the Eddy's page, a new help entry, and the question before going in names only what still goes.
+- **Save:** no change, still version 6, and nothing new is stored. All 36 older test saves load, play on for 10 minutes and are written exactly as in 0.41.0. No pinned bot time moved.
+- **Planted faults:** 28, of which 21 were caught; one got a test, six are harmless (`tests/README.md`). **Cold review:** a standstill with K-7s waiting under an old ward-lock, lines on the page that forgot the gifts, a 0 in the tally and two log years, all fixed.
+
+## 0.41.0 (2026-12-24): several parts struck at once
+Pick: "A. Five pairs at a third", step 3 of the whole ladder. Fable wrote the names and texts.
+- **Five stray turnings with two parts at a third:** Grafts and Gardens, WARDEN and Gardens, Roots and Grafts, Roots and Bark, Bark and WARDEN. Each opens once the last rounds of both its parts are won.
+- **Then three with all five parts,** at 70, 60 and 50%, one after another, once all five pairs are won.
+- **A pair brings half of both page rewards once more:** a twentieth more on every level of a root, 2 and then 1 more level for makings and memories, a stronger last level of six studies, 3 more K-7s (111 at most). The last three bring core memories and the 5% alone. All 23 won make everything x3.07 as strong.
+- **Everything won before counts inside,** also for the struck parts.
+- **Always open, hours to orbit** (one bot run each, in this order): 26, 39, 31, 36, 65, then 15, 40, 108.
+- **A finished part** no longer says that it has nothing left to teach, because its pairs follow.
+- **Save:** version 6 once one of the eight is begun or won, no new entries. All 35 older test saves load, play on for 10 minutes and are written exactly as in 0.40.0. No pinned bot time moved; two are new.
+
 ## 0.40.0 (2026-12-24): every round makes her stronger, and 48 hours for time away
 Picks: "A. Everything +5% per round" and "48 hours for both, now". Fable wrote the texts, version 1.
 - **Each stray turning round won makes everything 5% stronger, for good,** on top of its page's reward: sap, growths made by growths, echoes, deadwood, study points, K-7s and the fire. They multiply, up to x2.08 with all 15. Rounds won before count; doing one again adds nothing more. Inside a turning the rounds of the other four parts count.

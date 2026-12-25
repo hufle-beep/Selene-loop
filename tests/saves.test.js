@@ -100,7 +100,7 @@ test('a tree lit before the kindling was built waits for the codes, and the poin
 });
 test('the kindling comes through a save: codes part-way, and the steps after it', () => {
   const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-kindled.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.kindled && o.blaze === 3); assert.deepEqual([S.kindled, S.codes, S.blaze, S.burn, S.fire], [true, 8e10, 3, o.burn, 10]); assert.ok(S.burn > 0); assert.deepEqual(R.tell(S), []);
-  for (const [l, k] of [[R.MEMORY, 'mem'], [R.BARK, 'bark'], [R.STUDIES, 'study']]) assert.deepEqual(S[k], {...S[k], ...o[k]}); assert.deepEqual(S.life.graft, o.life.graft); assert.ok(S.life.graft.draught > 0);
+  for (const [l, k] of [[R.MEMORY, 'mem'], [R.BARK, 'bark'], [R.STUDIES, 'study']]) assert.deepEqual(S[k], {...S[k], ...o[k]}); assert.deepEqual(S.life.graft, {...o.life.graft, below:0}); assert.ok(S.life.graft.draught > 0);
   const b = rt(S); R.advance(S, 1200e3); R.advance(b, 1200e3); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
   const T = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-lit.json'), 'utf8'))); for (const x of R.STUDIES) if (!(x.sec > 5)) T.study[x.id] = x.max; R.pulse(T); assert.ok(T.codes > 0 && !T.kindled); assert.equal(rt(T).codes, T.codes);
 });
@@ -129,7 +129,7 @@ test('the last life\u2019s roots and the choice come through a save; older saves
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-follow.json'), S = R.fromSave(o); assert.ok(o.plan.length > 50 && S.follow); assert.deepEqual([S.plan, rt(S).plan, rt(S).follow], [o.plan, o.plan, true]); assert.deepEqual(S.life.order, o.life.order);
   assert.deepEqual(R.fromSave(load('v1-door.json')).plan, load('v1-door.json').plan);   // builds before 0.8.0 kept the last life's order under the same name
   for (const f of ['v2-returns.json', 'v2-stored.json']) { const T = R.fromSave(load(f)); assert.deepEqual([T.plan, T.follow], [[], false]); }
-  Object.assign(o, {plan:['constructor', 'deep', ['beat'], 5, 'nothing', ...Array(900).fill('beat')], follow:1}); const T = R.fromSave(o); assert.deepEqual([T.plan.length, T.plan[0], T.plan[1], T.follow], [500, 'deep', 'beat', true]); T.autoGraft = true; R.advance(T, 60000); assert.ok(R.graftPts(T) >= 0 && T.life.graft.beat <= 10); for (const x of [null, 'deep', {}, 7]) { o.plan = x; assert.deepEqual(R.fromSave(o).plan, []); }
+  Object.assign(o, {plan:['constructor', 'deep', ['beat'], 5, 'nothing', ...Array(1900).fill('beat')], follow:1}); const T = R.fromSave(o); assert.deepEqual([T.plan.length, T.plan[0], T.plan[1], T.follow], [1000, 'deep', 'beat', true]); T.autoGraft = true; R.advance(T, 60000); assert.ok(R.graftPts(T) >= 0 && T.life.graft.beat <= 10); for (const x of [null, 'deep', {}, 7]) { o.plan = x; assert.deepEqual(R.fromSave(o).plan, []); }
 });
 test('Act II in a save: closed before the kindling, a game kindled in 0.22.0 keeps its five upgrades and finds the sections its best life has earned', () => {
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-kindled.json'), S = R.fromSave(o); assert.ok(!('early' in o) && S.early && S.sec === 5 && R.k7Twice(S)); assert.ok(rt(S).early && rt(S).sec === 5);
@@ -345,4 +345,12 @@ test('levels of the memory after orbit come through a save whole; without one th
   const none = {...o.mem}; delete none.lasting; for (const x of [undefined, 0, -3, 'a', null, NaN]) { const N = R.fromSave({...o, mem:{...none, lasting:x}}); assert.equal(N.mem.lasting, 0); assert.ok(!('lasting' in JSON.parse(R.toSave(N)).mem)); } assert.equal(R.fromSave({...o, mem:{...none, lasting:1e9}}).mem.lasting, 280);
   const early = two('v2-kindled.json'); early.mem.lasting = 9; assert.equal(R.fromSave(early).mem.lasting, 0, 'before orbit'); const t = two('v4-turning.json'); t.mem.lasting = 9; assert.equal(R.fromSave(t).mem.lasting, 0, 'in a turning');
   t.beside[0].big = true; t.beside[0].mem.lasting = 4; const B = R.fromSave(t); assert.equal(B.beside[0].mem.lasting, 4, 'it rests with the game at home'); assert.equal(rt(B).beside[0].mem.lasting, 4);
+});
+// 0.51.0: the root after orbit
+test('points in the root after orbit come through a save whole, also far past 500 in all; without one the save is written as before, and a game that can\u2019t have it loads with none', () => {
+  const o = two('v6-plumb.json'), S = R.fromSave(o); assert.ok(o.v === 6 && o.big && o.life.graft.below > 100 && S.told.plumb && o.plan.includes('below')); assert.equal(o.life.order.filter(x => x === 'below').length, o.life.graft.below); assert.deepEqual(JSON.parse(R.toSave(S)), o);
+  const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S)));
+  const none = two('v6-ninth.json'); assert.ok(!('below' in none.life.graft)); { const N = R.fromSave(none); assert.equal(N.life.graft.below, 0); assert.ok(!('below' in JSON.parse(R.toSave(N)).life.graft)); }
+  const L = R.fromSave(o); L.life.sr = 500; L.core.root = 99; L.follow = false; L.autoGraft = true; R.shareRoots(L); L.plan = L.life.order.slice(); assert.ok(L.life.order.length > 600); { const M = rt(L); assert.deepEqual([M.life.order, M.plan, M.life.graft], [L.life.order, L.plan, L.life.graft]); }
+  const early = two('v6-plumb.json'); early.v = 2; early.big = false; for (const k of ['tries', 'trial', 'beside']) delete early[k]; const E = R.fromSave(early); assert.ok(!E.big && E.life.graft.below === 0 && !E.life.order.includes('below') && !E.plan.includes('below'), 'before orbit');
 });
