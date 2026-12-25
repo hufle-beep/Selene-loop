@@ -88,7 +88,7 @@ section.v{display:grid;gap:12px;align-content:start}
 #ret,#win{min-height:52px;padding:6px 8px}#ret:disabled,#win:disabled{background:var(--panel2);border-color:var(--line2);color:var(--dim);opacity:1}
 /* the menus as pictures: bowls that everything scales with. --g: how far the level is, 0 to 1, the glow of fungus on old wood */
 .stage{position:relative;width:calc(100% + 32px);max-width:520px;margin:-14px -16px 0;justify-self:center;container-type:inline-size;background:linear-gradient(#1a140c00 var(--dark,88%,var(--bg))),var(--pic) 50% 0/100% auto no-repeat}
-.s-roots{--pic:url(art/menu-roots.webp)}.s-mind{--pic:url(art/menu-mind.webp)}.s-grafts{--pic:url(art/menu-grafts.webp)}.s-gardens{--pic:url(art/gardens.webp);--dark:70%,var(--bg) 92%}
+.s-roots{--pic:url(art/menu-roots.webp)}.s-mind{--pic:url(art/menu-mind.webp)}.s-grafts{--pic:url(art/menu-grafts.webp)}.s-crown{--pic:url(art/menu-crown.webp)}.s-crown .purse{top:3px}.s-gardens{--pic:url(art/gardens.webp);--dark:70%,var(--bg) 92%}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}.stage g{opacity:var(--g,0)}.stage path{stroke:#58e6c422;stroke-width:12}.stage path+path{stroke:#58e6c455;stroke-width:5.5}.stage path+path+path{stroke:#d6fff2;stroke-width:1.6}
 .sp{position:absolute;translate:-50% -50%;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;isolation:isolate;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
 .sp b{font:600 3.6cqw/1.05 var(--disp);padding:0 4%}.sp span{font:500 3.2cqw/1.2 var(--mono);color:#ecd9ae;margin-top:.5cqw}.s-mind .sp b{font-size:3.4cqw}

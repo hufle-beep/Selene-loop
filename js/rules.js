@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.49.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.50.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -85,6 +85,8 @@ const MEMORY = [
   {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], more:3, far:2500, top:3100, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
   {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, more:3, far:16, top:28, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
   {id:'keep',  name:'Fire-keeping',      base:1e10, g:5, max:12, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('keep', l))}`, txt:'Each new seedling knows by the sound of the fire what all of Selene needs.', req:['sap', 1], kin:true},
+  // The memory after orbit (owner's pick "A new memory after orbit", 2026-12-25): orbit, only in the normal game and from orbit on (farOpen). Without a real end, like New bark: max only keeps the numbers finite
+  {id:'lasting', name:'All hands', base:1e20, g:10, per:1.1, max:280, last:true, orbit:true, eff:l => `Everything \u00d7${fx(lvl('lasting', l))}`, txt:'Every seedling that has lain down against Selene lends a hand to all of her.', req:['sap', 1]},
 ];
 const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
 
@@ -451,12 +453,12 @@ const k7All = S => k7Twice(S) ? 1 + (K7_ALL - 1) * crewAll(S) * (crewAll(S) + 1)
 const ROUND_V = 1.05;
 const roundsWon = S => { let n = 0; for (const k in S.tries) n++; return n; };
 const roundV = n => Math.pow(ROUND_V, n);
-const allWas = {won:0, deep:0, core:-1, keep:0, draught:0, ash:0, steady:0, k7:0, v:1};
+const allWas = {won:0, deep:0, core:-1, keep:0, lasting:0, draught:0, ash:0, steady:0, k7:0, v:1};
 function allV(S){
-  const w = allWas, core = S.core.all, keep = S.mem.keep, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S), won = roundsWon(S);
-  if (w.won !== won || w.deep !== deep || w.core !== core || w.keep !== keep || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
-    w.won = won; w.deep = deep; w.core = core; w.keep = keep; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
-    w.v = coreAt('all', core) * lvl('keep', keep) * graftAt('draught', draught, deep) * lvl('ash', ash) * lvl('steady', steady) * k7 * roundV(won);
+  const w = allWas, core = S.core.all, keep = S.mem.keep, lasting = S.mem.lasting, draught = S.life.graft.draught, ash = S.bark.ash, steady = S.study.steady, k7 = k7All(S), deep = dug(S), won = roundsWon(S);
+  if (w.won !== won || w.deep !== deep || w.core !== core || w.keep !== keep || w.lasting !== lasting || w.draught !== draught || w.ash !== ash || w.steady !== steady || w.k7 !== k7) {
+    w.won = won; w.deep = deep; w.core = core; w.keep = keep; w.lasting = lasting; w.draught = draught; w.ash = ash; w.steady = steady; w.k7 = k7;
+    w.v = coreAt('all', core) * lvl('keep', keep) * lvl('lasting', lasting) * graftAt('draught', draught, deep) * lvl('ash', ash) * lvl('steady', steady) * k7 * roundV(won);
   }
   return w.v;
 }
@@ -516,7 +518,7 @@ const canReturn = S => retOpen(S) && rings(S) >= needRings(S);
 const pulseRingMs = S => Math.ceil(pulseReq(S.life.pr) / pulseN(S)) * pulseMs(S);           // how long the pulse ring now filling takes, from 0 to closed
 const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a hint: nothing in the rules depends on it
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
-const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && added(S, MB[id]) && (!r || S.mem[r[0]] >= r[1]); };
+const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && (!MB[id].orbit || farOpen(S)) && added(S, MB[id]) && (!r || S.mem[r[0]] >= r[1]); };
 BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + 2 * (x.more || 0); l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
 const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 // Nothing more to make: at its last level, or it would do nothing any more. The lit tree needs no Kiln until it is kindled, and after the last K-7 no logs.
@@ -981,7 +983,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   const old26 = !Object.hasOwn(o, 'rise'); const old29 = !Object.hasOwn(o, 'core'); if (!S.big && S.best >= (old26 ? 1e160 : old29 ? 1e173 : ORBIT)) S.best = Math.max(S.best, ORBIT);   // orbit took less before 0.26.0 and before 0.29.0: who had made it keeps that half of the arrival
   if (old26) while (needAt(S.rise + 1) <= NEED_BASE + Math.floor(0.3 * S.returns + 1e-9)) S.rise++; else S.rise = int(o.rise, 0, S.returns);
   if (S.returns > 0 && S.sec < 1) S.sec = 1;   // returned before 0.5.0, when a return did not open the Galleries yet
-  pick(MEMORY, o.mem, S.mem); pick(BARK, o.bark, S.bark); pick(STUDIES, o.study, S.study);
+  pick(MEMORY, o.mem, S.mem); if (!farOpen(S)) S.mem.lasting = 0; pick(BARK, o.bark, S.bark); pick(STUDIES, o.study, S.study);
   STUDIES.forEach(x => { const p = num((o.put || {})[x.id]); S.put[x.id] = studyFull(S, x.id) ? 0 : p < studyCost(S, x.id) ? p : studyCost(S, x.id) - 1; });
   // Before 0.27.0 there was wintering: its buds are the core memories now, and its winters don't count as times through the Eddy. Before 0.24.0 there was neither.
   const old27 = !Object.hasOwn(o, 'high'); S.buds = !old27 || o.kindled === true ? int(o.buds, 0, BLAZE_MAX) : 0; S.winters = old27 ? 0 : int(o.winters);
@@ -1066,7 +1068,7 @@ function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= a
 const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
 function plain(S){
   const known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:known ? Math.max(trialV(S), ...S.beside.map(trialV)) : S.big ? 3 : 2}); delete o.told; if (!S.big) delete o.big;
-  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; return JSON.parse(JSON.stringify(o));
+  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.mem.lasting) { o.mem = {...S.mem}; delete o.mem.lasting; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 // Beats that are due now and not told yet; marks them told

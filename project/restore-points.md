@@ -66,6 +66,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
+**Going back past 0.50.0:** older builds load the save, but drop the levels of All hands; the echoes in them are gone. Copy the save first.
+
 **Going back past 0.49.0:** nothing is lost. In the normal game the switch for returns rests until the Long Current again.
 
 **Going back past 0.48.0:** nothing is lost. In a turning the switch for returns rests until the Long Current again.
@@ -149,10 +151,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-earned-switches` | 0.46.0 (`054d1e8`), before switches that come along and the next turning by itself |
 | `fallback/2026-12-25-before-earlier-switches` | 0.48.0 (`7e11932`), before both switches of the Grafts page with the first return |
 | `fallback/2026-12-25-before-turning-returns` | 0.47.0 (`96e3c58`), before returns by themselves in the turnings |
+| `fallback/2026-12-25-before-lasting-memory` | 0.49.0 (`7ff5180`), before the memory after orbit and its new entry in the save |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.49.0 (`7ff5180`) | both switches of the Grafts page with the first return | full `check.sh` |
 | 0.48.0 (`7e11932`) | returns by themselves in the turnings, a fuller away report | full `check.sh` |
 | 0.47.0 (`96e3c58`) | switches that come along, the next turning by itself | full `check.sh` |
 | 0.45.1 (`1dbcb0c`) | one root point back at a time | full `check.sh` |

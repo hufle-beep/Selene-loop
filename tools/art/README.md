@@ -7,6 +7,7 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 | `recipes.json` | every picture: prompt, seed, size. The same seed gives the same picture |
 | `build.py` | cuts the originals to the game's size, evens out their brightness, frees buttons and beads from their background |
 | `menus.py` | the pictures the buttons lie on (Roots, WARDEN, Grafts and the Bark's trunk): size, light, and dark bowls at the places in `SPOT` and `KNOT` in `js/app.js` |
+| `ninth.py` | the Grafts page from orbit on: a ninth bowl above the eight, from the same painting (`crowned` is in the game: `css/art/menu-crown.webp`) |
 | `guide-*.webp` | the drawn guides those four start from |
 | `ship.py` | Selene herself: her shape and wounds (`js/ship-mesh.js`), the closed form she grows into (`bend`), and her skin from three paintings (`css/art/ship.webp`) |
 | `eddy/` | the Eddy page's two pictures, drawn in a browser (`arms.html`: `eddy.webp`, `rings.html`: `eddy-rings.webp`), and the Whorls (`whorl.py`: `whorl.webp`) |
