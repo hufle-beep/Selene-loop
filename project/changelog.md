@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.54.0 (2026-12-25): the hive first, then the chart of the system
+Pick: "Hive first, then she scans the system", option 1 of the options for the hive and the star charts. The owner: "The point is that the boarders don't and can't leave the Eddy." First look: version B, then more planets and an anomaly on the owner's word: "A: the bent light", with five hundred light-years and 1,200 years. Texts by Fable.
+- **The hive before Tessaly:** the edge of the system opens only once the hive is cut loose, also for those who have been there before, and in the stray turnings. Before, all eight test games reached Tessaly with the hive still attached, with visits 0.6 to 1.1 h before it went. The Eddy's hint rests while only the hive is missing, because the fight would start over. A game already at Tessaly stays there.
+- **The switch for husks** comes with the Watch in place of Tessaly. Without that the way to orbit took 39.1 h with visits. A game past that moment is told of it once.
+- **The chart of the system:** from the edge of the system on WARDEN scans it by itself, on its page and also while nobody plays: eleven parts from the outside in, seven planets, a belt, a moon, ice and the anomaly, 45 minutes in all. She settles into orbit once it is done and there is sap enough. It is made once, gives no strength, and the turnings have none. The report on time away counts the scans.
+- **Story:** two new moments, "One line at a time" and "Nothing there to bend it"; "Line T-3", "Tessaly" and the entry of year 480 are changed to fit.
+- **Hours to orbit, eight new games, 0.53.0 and 0.54.0:** 31.23 and 31.49 with visits (average of seven), 16.07 and 16.82 always open. Pinned bot times moved with the pick; `tests/pacing.test.js` lists them.
+- **Save:** one new entry, `scan`, written only while a chart is under way, so all others are written as before; no new version. All 42 older test saves load to the same text as in 0.53.0. Played on for three hours, 38 of them are the same to the last digit, three at Tessaly differ only in the chart, and one that comes to Tessaly later only in that mark of its tally. Whoever was in orbit has the whole chart. New fixture: `v2-chart.json`. Fallback branch: `fallback/2026-12-25-before-hive-first`.
+- **Cold review:** 1 high, 2 medium and 6 low findings. Fixed: both new story moments were lost to whoever was away until the chart was done; the Eddy's page still named a good time while only the hive was missing; "Tessaly" spoke of the hive cut loose in older games that still have it; the switch for husks was not announced to games past the Watch; help lines, `README.md` and the report.
+- **Planted faults:** 52, all there was room for on the changed lines. 50 caught; the two missed, both at exactly the sap needed, have tests now.
+- **Full check:** one old browser check read a word that shows for 2.6 s, too late on a slow machine. It now notes every word there was.
+
 ## 0.53.0 (2026-12-25): the long brake, told
 Pick: "The long brake", option 1 of the options after 0.52.0, which the owner then made a story beat alone: "It's a story beat, no additional mechanics required for it." First look: "Version B, Downhill" (Fable).
 - **Turnover** says that Selene has been running close to the speed of light, and that the fire needs until the edge of the Tessaly system to slow her.
@@ -81,21 +93,3 @@ Pick: "go on with the next pick", option 1 of the options after 0.45.0. Texts by
 - **Save:** still version 6. One new entry, `autoEddy`, only while it is on: 16 bytes for each of the two games. With it off every older test save is written as in 0.45.1. New fixture: `v6-self.json`.
 - "Counted once more" has a text that also holds with the fire lit.
 - **Cold review:** 3 middling and 5 small findings, fixed: a turning begun in 0.45.1 with the husk switch on at home alone; help lines that still said she chooses; the switch out of reach before the Long Dark. **Planted faults:** 16, 15 caught, one harmless (`tests/README.md`).
-
-## 0.45.1 (2026-12-25): one root point back at a time
-Owner's ask: "there should be a button to remove placed points in growths too 1 by 1". Pick: "A. Under Place".
-- **"Take 1 back"** stands under Place in the panel of each root and frees the point placed last there. Before, one point in the wrong place meant taking all back: 58 taps in a test save with 57 placed, 2 now.
-- **As with "Take all back":** what the points opened stays open, it costs nothing, and roots that place themselves stop doing so. Under ward-lock it rests.
-- **Save and pace:** no change. All points could be taken back for free before. Picture and script: `take-one-back/` in the shared folder.
-- **Planted faults:** 1, caught. **Cold review:** no fault in the game; a check that failed now and then and the button's spoken name fixed.
-
-## 0.45.0 (2026-12-25): feats after orbit, and New bark without waiting
-Pick: "24 feats after orbit + New bark rule". Names and texts by Fable, "Version B, a little freer".
-- **24 feats after orbit:** stray turnings won (1 to all 23), a finished group, steps 30 to 75 of the kindled fire, sap from 1e250 to 1e450, rings, Rootlets, 105 K-7s, 10 million cuts and the 60 times with which she outgrows the Eddy. Before, nothing of this kind came in the 425 h of the turnings.
-- **Each makes all sap ×1.1 for good,** as before: ×1,000 with all 72 in place of ×100. They are met in the normal game alone and from orbit on, so no turning and no way to orbit changes with them. At home the best sap after 3 days is 1e272 in place of 1e271.
-- **When they come:** a bot played the whole ladder three times, always open. In the order of the plan with an hour at home before each turning, the first comes 32 h after orbit, the last with the 23rd turning, and never more than 52 h lie between two (74 h part by part).
-- **New bark and Nurse logs wait for what Act I brings to the Bark alone.** Before, Ash glaze had to be full too once the Long Dark was open, so more sap could make her slower.
-- **Hours to orbit, one bot run each, returns by themselves, before and after:** new game always open 16.82 and 15.96, looks of 10 minutes 28.22 and 28.18, of 3 minutes 30.95 and 30.93. All 23 turnings together 434 and 425; Roots round 2 33.8 and 31.6, WARDEN round 1 30.4 and 28.7. K-7s round 3 is slower: 4.8 and 5.1.
-- **The first feats met right after coming home from a turning** are told too.
-- **Save:** no change, still version 6; what a game has earned is met on its next pulse. Pinned bot times moved with the pick: orbit after the kindling with returns by themselves 7.36 to 6.79 h, Tessaly 17.52 to 17.35, few hands 17.98 to 17.70, faint memory 22.05 to 21.63, sparse roots 28.85 to 26.48, fewer hands 22.64 to 22.42, the first pair 5.47 to 5.33.
-- **Planted faults:** 9, all caught. **Cold review:** a page opened over a turning at the edge of orbit counted every feat as new, and the help still said that New bark waits for everything else; both fixed.

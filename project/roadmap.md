@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.53.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.54.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -68,6 +68,7 @@ Last updated: 2026-12-25 (0.53.0). The order is Claude's proposal; the owner can
 - 0.51.0 the Plumb root, a root after orbit without a last level: everything 1% stronger with each point.
 - 0.52.0 The remainder, a study after orbit without a last level: everything 10% stronger with each one; sap up to 1.3e600.
 - 0.53.0 the long brake as a story beat: she slows from Turnover to the edge of the Tessaly system, also while the Thorns fight.
+- 0.54.0 the hive is cut loose before Tessaly, and WARDEN charts the system on the way into orbit.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -93,7 +94,7 @@ Last updated: 2026-12-25 (0.53.0). The order is Claude's proposal; the owner can
 - **What comes after 0.49.0:** option 1 is done with 0.50.0. The others, with numbers, are still open: https://claude.ai/artifact/CsxNBEystRYqMMSGorH8Fq; scripts: `after-049/`.
 - **What comes after 0.50.0:** option 1 is done with 0.51.0, two more with 0.52.0. Numbers: https://claude.ai/artifact/NgNdSxV3XNRW2gyA9GWSC4; scripts: `after-050/`.
 - **What comes after 0.51.0:** option 2 is done with 0.52.0. The Eddy by itself in a new game is still open (29.2 h to orbit in place of 31.2), with numbers: https://claude.ai/artifact/3ZZ5HTUk1zm9MXWP9ArvVE; scripts: `after-051/`.
-- **What comes after 0.52.0:** the star charts, the Eddy by itself in a new game and sap past 1.3e600 are still open, with numbers: https://claude.ai/artifact/Wq7bQspGTeiMgMZv2PDhnP; scripts: `after-052/`. With all 23 turnings won sap reaches the ceiling after 15 days at home.
+- **What comes after 0.52.0:** the Eddy by itself in a new game and sap past 1.3e600 are still open, with numbers: https://claude.ai/artifact/UpXdorMbEYyCtjqzVXxjuZ; scripts: `after-053/`. With all 23 turnings won sap reaches the ceiling after 15 days at home.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -106,7 +107,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Done in 0.25.0:** the watch and the hive ship, the arrival in orbit (1e173 sap in one life since 0.26.0), pictures for the Long Current, the Long Dark, Turnover and the Contested Boughs.
 - **Done in 0.28.0:** redistributing the K-7s in the Gardens, and the Ship log from oldest to newest.
 - **Waits for Act III: husks for all of Selene** (owner's pick, 2026-12-24; measurements in the shared folder, `husks-selene/`): a category for each tab and resource, with several levels each. Since 0.29.0 husks strengthen the Thorns alone until Tessaly, and the core holds what they gave Selene; upgrades for all of her would come after Tessaly.
-- **The long brake:** done with 0.53.0, a story beat alone (owner: no mechanics). **The star charts**: measured as an upgrade after 0.52.0, still open; ask first whether they are story too.
+- **The long brake:** done with 0.53.0, a story beat alone (owner: no mechanics). **The star charts:** done with 0.54.0 as the chart of the system, without strength (owner: "mapping and scanning the system slowly"). **For Act III:** the boarders can't leave the Eddy, and the anomaly on the chart is unexplained.
 - **Done in 0.29.0:** the Eddy with points, its page and pictures, Fire-keeping from the kindling on.
 - **Done in 0.29.1:** when the Eddy's hint shows, from step 9 on and then 3 past her furthest.
 - **Done in 0.29.2:** Tessaly opens only after three times through the Eddy.
@@ -138,7 +139,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.
 
 ## Order of the open steps (Claude's proposal, 2026-12-24)
-Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (star charts, picture of Tessaly), finish (sound, painted heartwood, Selene's loose tips).
+Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly), finish (sound, painted heartwood, Selene's loose tips).
 
 ## Open, options later
 Everything above except the finished steps. Nothing here has been analysed in full yet.

@@ -2,6 +2,24 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.45.1 (2026-12-25): one root point back at a time
+Owner's ask: "there should be a button to remove placed points in growths too 1 by 1". Pick: "A. Under Place".
+- **"Take 1 back"** stands under Place in the panel of each root and frees the point placed last there. Before, one point in the wrong place meant taking all back: 58 taps in a test save with 57 placed, 2 now.
+- **As with "Take all back":** what the points opened stays open, it costs nothing, and roots that place themselves stop doing so. Under ward-lock it rests.
+- **Save and pace:** no change. All points could be taken back for free before. Picture and script: `take-one-back/` in the shared folder.
+- **Planted faults:** 1, caught. **Cold review:** no fault in the game; a check that failed now and then and the button's spoken name fixed.
+
+## 0.45.0 (2026-12-25): feats after orbit, and New bark without waiting
+Pick: "24 feats after orbit + New bark rule". Names and texts by Fable, "Version B, a little freer".
+- **24 feats after orbit:** stray turnings won (1 to all 23), a finished group, steps 30 to 75 of the kindled fire, sap from 1e250 to 1e450, rings, Rootlets, 105 K-7s, 10 million cuts and the 60 times with which she outgrows the Eddy. Before, nothing of this kind came in the 425 h of the turnings.
+- **Each makes all sap ×1.1 for good,** as before: ×1,000 with all 72 in place of ×100. They are met in the normal game alone and from orbit on, so no turning and no way to orbit changes with them. At home the best sap after 3 days is 1e272 in place of 1e271.
+- **When they come:** a bot played the whole ladder three times, always open. In the order of the plan with an hour at home before each turning, the first comes 32 h after orbit, the last with the 23rd turning, and never more than 52 h lie between two (74 h part by part).
+- **New bark and Nurse logs wait for what Act I brings to the Bark alone.** Before, Ash glaze had to be full too once the Long Dark was open, so more sap could make her slower.
+- **Hours to orbit, one bot run each, returns by themselves, before and after:** new game always open 16.82 and 15.96, looks of 10 minutes 28.22 and 28.18, of 3 minutes 30.95 and 30.93. All 23 turnings together 434 and 425; Roots round 2 33.8 and 31.6, WARDEN round 1 30.4 and 28.7. K-7s round 3 is slower: 4.8 and 5.1.
+- **The first feats met right after coming home from a turning** are told too.
+- **Save:** no change, still version 6; what a game has earned is met on its next pulse. Pinned bot times moved with the pick: orbit after the kindling with returns by themselves 7.36 to 6.79 h, Tessaly 17.52 to 17.35, few hands 17.98 to 17.70, faint memory 22.05 to 21.63, sparse roots 28.85 to 26.48, fewer hands 22.64 to 22.42, the first pair 5.47 to 5.33.
+- **Planted faults:** 9, all caught. **Cold review:** a page opened over a turning at the edge of orbit counted every feat as new, and the help still said that New bark waits for everything else; both fixed.
+
 ## 0.44.0 (2026-12-25): 24 more feats
 Pick: "24 more feats and two small repairs". Names and texts by Fable, "Version B, a little freer".
 - **24 more feats,** from the fire to the hive ship: rings, K-7s, steps of the fire before and after the kindling, sap from 1e100 to 1e200, Rootlets, times through the Eddy, a Whorl, boarders and grounds. Before, the last one came with the fire's first step, 9.5 h before orbit always open and 15.9 h with looks of 10 minutes.

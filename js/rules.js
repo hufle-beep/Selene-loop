@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 7, BUILD = '0.53.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. All others are still written as 2, so that older builds read them
+const VERSION = 7, BUILD = '0.54.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -297,6 +297,22 @@ const HUSKS = [
 ];
 const OLD_HUSKS = [{id:'husk', max:10}, {id:'gland', max:10}, {id:'lantern', max:10}, {id:'nerve', max:5}];   // those four: their ids and levels stay in the save, and nothing in the rules reads them but oldCore
 const HB = {}; HUSKS.forEach(x => HB[x.id] = x); ups(HUSKS);
+// The chart of the system (owner's pick, 2026-12-25): from the edge of the Tessaly system on WARDEN scans it by itself, from the outside in, and she settles into orbit once the last is done. min: the minutes each takes, 45 in all. In the stray turnings there is none
+const SCANS = [
+  {min:3, name:'The outer dark',     txt:'Slow ice a long way out. Some of it will fall sunward, in time.'},
+  {min:3, name:'The blue giant',     txt:'Cold and blue, lying on its side. Its moons are ice all through.'},
+  {min:4, name:'The pale giant',     txt:'Pale green and colder still. Its clouds lie smooth, with hardly a band.'},
+  {min:7, name:'The bent light',     txt:'The stars behind it stand out of place. Nothing is there. Entered as open.'},
+  {min:4, name:'The ringed giant',   txt:'Pale gold, its rings bright enough to throw a shadow on the clouds below.'},
+  {min:4, name:'The storm giant',    txt:'The largest of them, banded cream and rust. A storm turns in it, unhurried.'},
+  {min:4, name:'The stone belt',     txt:'Broken stone, thinly spread. Every piece near her way is marked and watched.'},
+  {min:4, name:'The red world',      txt:'Dry and rust-red under thin air. Dust, and the tracks the wind leaves.'},
+  {min:3, name:'The scorched world', txt:'Small, bare, close in by the sun. Its day side has run like wax.'},
+  {min:4, name:'The grey moon',      txt:'Tessaly\u2019s moon, cratered and bare. It raises slow tides in the water below.'},
+  {min:5, name:'Tessaly',            txt:'Cloud over open water, rain somewhere under it, and a brown edge of land.'},
+];
+const SCAN_ODD = 4;     // the scan that finds the anomaly, the longest, as its story says
+const SCAN_ALL = SCANS.reduce((a, x) => a + x.min * 60000, 0);
 // The arrival in orbit, the end of Act II: by itself, once a life has made this much sap and the hive is cut loose
 const ORBIT = 1e205;   // 1e173 before 0.29.0, 1e160 before 0.26.0
 
@@ -428,7 +444,7 @@ const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, root
 function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -503,8 +519,10 @@ const winterCan = S => winterOpen(S) && S.blaze > 0;
 const stepSum = b => b * (b + 1) / 2;
 const winterGain = S => !winterCan(S) ? 0 : hasCrossed(S) ? Math.max(0, stepSum(S.blaze) - stepSum(S.buds)) : stepSum(S.blaze);        // core memories one touch sets. After Tessaly it can be none, and she can go all the same
 const winterFrom = S => Math.max(WIN_FROM, S.buds + WIN_MORE);                // the kindled step from which the hint shows: past the furthest she has gone, however often that was
+// Boarders can't leave the Eddy (owner, 2026-12-25): the edge of the system opens only once the hive is cut loose, also to those who have been there before. atEdge: only the hive is missing
+const atEdge = S => S.sec === TESSALY - 1 && !hiveLoose(S) && (S.winters >= TIMES || hasCrossed(S)) && (S.held || S.life.made >= SECTIONS[TESSALY].at / sapU(S));
 const heldBack = S => S.sec === TESSALY - 1 && S.winters < TIMES && !hasCrossed(S) && (S.held || S.life.made >= SECTIONS[TESSALY].at / sapU(S));   // a life since the last time through has made enough sap for Tessaly, and only the Eddy is missing; a return changes nothing about that (S.held)
-const winterDue = S => winterCan(S) && (S.blaze >= winterFrom(S) && (!hasCrossed(S) || arrived(S)) || heldBack(S));   // only a hint: nothing in the rules depends on it. Between Tessaly and orbit it waits, because the fight would start over
+const winterDue = S => winterCan(S) && !atEdge(S) && (S.blaze >= winterFrom(S) && (!hasCrossed(S) || arrived(S)) || heldBack(S));   // only a hint: nothing in the rules depends on it. While only the hive keeps her from Tessaly, and from there to orbit, it waits, because the fight would start over
 const outgrows = S => S.trial === '' && hasCrossed(S) && S.won >= GROUNDS.length;
 const passes = S => { let n = Math.min(S.winters, Math.floor(S.buds / PASS_STEPS)); for (const k in S.tries) n += Math.min(S.tries[k].eddy, PASS_TRY * S.tries[k].n); return n; };   // the times through the Eddy that count, in the normal game and in the turnings won
 const keeps = (S, n) => outgrows(S) && passes(S) >= n;        // never asked at every pulse: it goes through all that has been won
@@ -561,8 +579,11 @@ const thornPow = powers(THORN.lv), thorn = (S, id) => THORN[id] * Math.pow(CB.ne
 const thornXp = l => THORN.xp * Math.pow(THORN.xpG, l);
 const huskOpen = S => watchOpen(S) && !hiveLoose(S);      // once the hive is gone the Thorns need no more strength
 const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost = (S, id) => huskAt(HB[id], S.fight.up[id]);
-const autoHuskOpen = S => hasCrossed(S) || turnSelf(S);   // one section behind, like every switch: it comes with Tessaly, and the Eddy leaves it. Inside a stray turning it is there from the first fight, once one has been won
-const arrived = S => !!S.told.orbit || (crossed(S) && S.best >= ORBIT / sapU(S) && hiveLoose(S));     // the Ship log keeps it, so it stays made when she goes back into the Eddy. Held before Tessaly, a life can make more than ORBIT
+const autoHuskOpen = S => coreSeen(S) >= WATCH || turnSelf(S);   // with the Watch since 0.54.0, and the Eddy leaves it: Tessaly, where it came before, waits for the hive now, and Thorns without new strength took 39 h to orbit in place of 31. Inside a stray turning it is there from the first fight, once one has been won
+const mapped = S => S.trial !== '' || S.scan >= SCAN_ALL;
+const scanning = S => S.trial === '' && crossed(S) && S.scan < SCAN_ALL;
+const scansDone = S => { let n = 0, t = S.scan; while (n < SCANS.length && t >= SCANS[n].min * 60000) t -= SCANS[n++].min * 60000; return n; };   // how many are finished
+const arrived = S => !!S.told.orbit || (crossed(S) && S.best >= ORBIT / sapU(S) && hiveLoose(S) && mapped(S));     // the Ship log keeps it, so it stays made when she goes back into the Eddy. Held before Tessaly, a life can make more than ORBIT
 // Things left alone
 const loneOpen = S => S.trip.open && !madeIt(S);           // only a time through that began before 0.38.0 can still meet one: challenges took their place
 const madeIt = S => S.trip.t[MARKS - 1] > 0;                // she has come to orbit in this time through
@@ -713,7 +734,7 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'scan'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock'];
 // What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
@@ -845,7 +866,7 @@ function watch(S, hold){
 // The marks of this time through, looked at after every pulse, and what was left alone on the way
 function markTrip(S){
   const p = S.trip; if (S.life.made >= ORBIT / sapU(S)) p.sap = true; if (S.life.made > p.best) p.best = S.life.made; if (p.from < 0 || madeIt(S)) return;
-  const on = [S.sec >= ACT1, S.kindled, crossed(S), hiveLoose(S), crossed(S) && p.sap && hiveLoose(S)];
+  const on = [S.sec >= ACT1, S.kindled, crossed(S), hiveLoose(S), crossed(S) && p.sap && hiveLoose(S) && mapped(S)];
   on.forEach((x, i) => { if (x && !p.t[i]) { p.t[i] = Math.max(1, S.ms - p.from); if (!S.fast[i] || p.t[i] < S.fast[i]) S.fast[i] = p.t[i]; } });
   if (madeIt(S) && p.open) { p.left = LONE.map(x => x.id).filter(id => whole(S, id)); p.left.forEach(id => { if (!S.lone.includes(id)) S.lone.push(id); }); S.lock = ''; }   // done, or let go: the lock has no more use
 }
@@ -873,7 +894,8 @@ function pulse(S, hold){
   if (S.free > 0) crewFlow(S);   // at every pulse: once the ward-lock is lifted those who waited go to work, also when no more can grow
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S); }   // with many levels of the core, or groups finished, one pulse can fill it more than once, as at the Bark
   const was = S.sec;
-  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at / sapU(S) && !(L.pulses >= n.pulses)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && S.winters < TIMES && !hasCrossed(S))) break; S.sec++; }
+  while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at / sapU(S) && !(L.pulses >= n.pulses) && !(n.id === 'tessaly' && S.held)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && (!hiveLoose(S) || (S.winters < TIMES && !hasCrossed(S))))) break; S.sec++; }
+  if (scanning(S)) S.scan = Math.min(SCAN_ALL, S.scan + pulseMs(S));
   if (S.sec > was && was < WATCH) hiveGone(S);
   if (burning(S)) {
     const lit = S.blaze; S.burn += K * fireGain(S);
@@ -1031,6 +1053,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   const old = !Object.hasOwn(o.bark || {}, 'ledger');   // from before 0.8.0
   if (old && !retOpen(S)) S.log = S.log.filter(k => k !== 'ready');   // returns came first then: that they open is told again
   S.log.forEach(k => S.told[k] = 1);
+  S.scan = S.told.orbit || S.big || (!Object.hasOwn(o, 'scan') && crossed(S) && hiveLoose(S) && S.best >= ORBIT / sapU(S)) ? SCAN_ALL : Math.min(num(o.scan), SCAN_ALL);   // who was in orbit before there was a chart has been past all of it, also before the story told so
   if (old && !S.returns && !S.told.auto) S.autoGraft = false;   // 0.3.0 and 0.3.1 saved it on before anyone could see a switch
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
   S.held = o.held === true || S.hist.some(h => h.sap >= SECTIONS[TESSALY].at / sapU(S));   // before 0.32.0 only the list knew
@@ -1087,7 +1110,7 @@ function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= a
 // A game as it is saved. What only a few games have is left out of all the others, so that these stay byte for byte what older builds write
 const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
 function plain(S){
-  const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big;
+  const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan;
   if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.mem.lasting) { o.mem = {...S.mem}; delete o.mem.lasting; } if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
