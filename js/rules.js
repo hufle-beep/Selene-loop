@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.47.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.48.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -529,7 +529,7 @@ const autoOpen = S => S.sec >= 1 || S.winters > 0 || !!S.told.auto || brings(S, 
 const growsSelf = (S, i) => isOpen(S, i) && (autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
 const autoGraftOpen = S => S.sec >= 2 || S.winters > 0 || S.autoGraft || brings(S, 'roots');     // on since before 0.5.0: it stays until it is switched off
 const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem || brings(S, 'grafts');         // the same: 0.5.0 to 0.7.0 opened it with the Bark
-const autoRetOpen = S => S.sec >= 6 || S.winters > 0;       // the Long Current: with the first returns it would throw lives away before memory can spend itself (measured: the kindling at 29.7 h in place of 10.2)
+const autoRetOpen = S => S.sec >= 6 || S.winters > 0 || brings(S, 'grafts');   // with Faint memory won, a later turning has them from its first possible return (owner's pick, 2026-12-25): echoes spend themselves there too, so each return brings something at once (all 23 turnings with visits: 22.0 days in place of 26.3). At home: the Long Current: with the first returns it would throw lives away before memory can spend itself (measured: the kindling at 29.7 h in place of 10.2)
 const autoBarkOpen = S => S.sec >= 3 || S.winters > 0 || brings(S, 'bark');
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
 const studyFull = (S, id) => S.study[id] >= topLv(S, SB[id]);
@@ -622,6 +622,18 @@ function huskBuy(S, id){
   const W = S.fight, was = thorn(S, 'hp'); W.husk -= huskCost(S, id); W.up[id]++; if (W.hp > 0) W.hp += thorn(S, 'hp') - was; return true;   // new plates bring their strength with them (hp 0 is whole, or resting)
 }
 function spendHusks(S){ for (let x; (x = huskNext(S)) && huskBuy(S, x.id);); }
+// Which husk upgrade would carry the Thorns furthest from the start of the ground they stand on: a few levels more of each are tried on a copy of the fight, until they fall. The report after time away names it
+const TRY_HUSKS = 5, TRY_MAX = 20000;
+function huskBest(S){
+  let best = null, most = -1; if (!huskOpen(S)) return best;
+  for (const x of HUSKS) {
+    if (S.fight.up[x.id] >= x.max) continue;
+    const T = {...S, fight:{...S.fight, up:{...S.fight.up}, st:0, k:0, hp:0, eh:0, rest:0}}, W = T.fight, falls = W.falls; W.up[x.id] = Math.min(x.max, W.up[x.id] + TRY_HUSKS);
+    let far = 0; for (let n = 0; n < TRY_MAX && W.falls === falls && !hiveLoose(T); n++) { far = W.kills + 1 - Math.max(0, W.eh || foeNow(T).hp) / foeNow(T).hp; watchTick(T, false); }
+    if (far > most) { most = far; best = x; }
+  }
+  return best;
+}
 function autoSpend(S){ if (S.autoMem && autoMemOpen(S)) spendEchoes(S); if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
 // Points go into the chosen study until they run out or it is full; the rest wait, and none are lost while this seedling lives.
 function studyFlow(S){
@@ -891,6 +903,7 @@ function beginTrial(S, id){
   g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k], {news:false});
   if (turnWon(S)) { g.autoEddy = S.autoEddy; g.autoHusk = S.autoHusk; g.autoNext = S.autoNext; }
   for (const p in BRINGS) if (S.tries[p + '1']) g[BRINGS[p]] = S[BRINGS[p]];
+  if (S.tries.grafts1) g.autoRet = S.autoRet;   // Grafts bring two: echoes and returns
   takeUp(S, g, true); return true;
 }
 function changeGame(S){

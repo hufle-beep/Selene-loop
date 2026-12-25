@@ -1008,6 +1008,26 @@ test('a first round won brings its part\u2019s switch into every later turning, 
   const H = R.newGame(0); H.tries = {roots1:won(), bark1:won(), grafts1:won()}; assert.ok(!R.autoOpen(H) && !R.autoGraftOpen(H) && !R.autoBarkOpen(H) && !R.autoMemOpen(H) && !R.brings(H, 'roots'), 'never in the normal game');
   const grown = tries => { const S = begun('mind1', S => { S.tries = tries; }); R.grow(S, 0, 1); R.advance(S, 400e3); return S.sec ? -1 : S.life.b[1]; }; assert.ok(grown({roots1:won()}) > 0 && grown({bark1:won()}) === 0, 'Runners buy themselves from the first Rootlet on');
 });
+test('Faint memory won brings the switch for returns along too: a later turning returns as soon as it can, long before the Long Current', () => {
+  const go = (tries, on = true, f) => { const S = begun('mind1', S => { S.tries = tries; S.autoRet = on; }); Object.assign(S, {sec:4}); S.crew.beds = R.RET_AT; S.life.sr = 60; f && f(S); return S; }, ran = S => { R.advance(S, R.pulseMs(S)); return S.returns; }, G = () => ({grafts1:won()});
+  assert.deepEqual([go(G()), go(G(), false), go({bark1:won()}), go({grafts2:won()})].map(S => [S.autoRet, R.autoRetOpen(S), ran(S)]), [[true, true, 1], [false, true, 0], [false, false, 0], [false, false, 0]], 'on, off at home, another part, not the first round');
+  { const S = go({bark1:won()}); S.autoRet = true; assert.equal(ran(S), 0, 'the switch alone is not enough'); }
+  assert.deepEqual([go(G(), true, S => { S.life.sr = 59; S.life.pr = 0; }), go(G(), true, S => { S.crew.beds = R.RET_AT - 1; })].map(ran), [0, 0], 'a ring or a K-7 short');
+  { const S = go(G()); R.advance(S, R.pulseMs(S), true); assert.equal(S.returns, 0, 'not while automation is held'); }
+  { const H = R.newGame(0); Object.assign(H, {sec:5, autoRet:true, tries:G()}); H.crew.beds = R.RET_AT; H.life.sr = 60; assert.ok(R.canReturn(H) && !R.autoRetOpen(H)); assert.equal(ran(H), 0, 'at home it stays with the Long Current'); }
+  { const S = go(G()), T = R.fromSave(all(S)); assert.ok(T.autoRet && R.autoRetOpen(T), 'and after loading'); }
+  { const o = all(go(G(), true, S => { S.life.n[0] = 5; S.echoes = 1e3; S.autoMem = true; })), a = R.fromSave(o), b = R.fromSave(o), T = 900e3 + 333; R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(100, T - t); R.advance(b, d); t += d; } assert.ok(a.returns > 0); assert.deepEqual(all(a), all(b), 'time away equals time played'); }
+});
+test('the husk upgrade the report names carries the Thorns furthest, and asking changes nothing', () => {
+  const at = o => { const S = R.newGame(0); S.sec = 9; Object.assign(S.fight, {s:0, ...o, up:{...S.fight.up, ...o.up}}); return S; };
+  const far = (S, id) => { const T = JSON.parse(JSON.stringify(S)); Object.assign(T.fight, {st:0, k:0, hp:0, eh:0, rest:0}); T.fight.up[id] = Math.min(300, T.fight.up[id] + 5); const was = {...T.fight}; let n = 0; while (T.fight.falls === was.falls && n++ < 20000 && T.fight.g < 6) R.watchTick(T, false); return T.fight.kills - was.kills; };
+  const seen = new Set(); for (const o of [{lv:0}, {lv:8, up:{hook:3, plate:3, salve:3}}, {lv:8, st:9, k:4, hp:3, eh:2, rest:0, up:{salve:30}}, {lv:8, rest:12, up:{plate:30, salve:30}}, {lv:15, g:1, up:{hook:25, salve:25}}]) {
+    const S = at(o), was = JSON.stringify(S), b = R.huskBest(S), k = R.HUSKS.map(h => far(S, h.id)); assert.equal(JSON.stringify(S), was); assert.equal(far(S, b.id), Math.max(...k), JSON.stringify(o) + k); if (k.filter(x => x === Math.max(...k)).length === 1) seen.add(b.id);
+  }
+  assert.ok(seen.size >= 2, 'more than one answer: ' + [...seen]);
+  assert.equal(R.huskBest(at({g:6})), null, 'nothing once the hive is loose'); { const S = at({}); S.sec = 8; assert.equal(R.huskBest(S), null, 'nor before the Contested Boughs'); }
+  { const S = at({lv:8, up:{salve:300}}); assert.notEqual(R.huskBest(S).id, 'salve', 'a full one is not named'); } assert.equal(R.huskBest(at({up:{hook:300, plate:300, salve:300}})), null);
+});
 test('the core goes on into the next turning by itself, and what it won is told at home', () => {
   const at = (id, tries, f) => begun(id, S => { S.tries = tries; S.autoNext = true; f && f(S); }), T = (...l) => Object.fromEntries(l.map(k => [k, won()]));
   { const S = at('roots1', T('bark1'), S => { S.bank = 1000; S.autoEddy = true; }); assert.equal(S.autoNext, true); S.bank = 500; finish(S); const M = R.mainOf(S); assert.deepEqual([S.trial, S.beside.length, S.autoNext, S.autoEddy, M.trial, S.bank, M.bank, M.autoNext], ['mind1', 1, true, true, undefined, 0, 1500, true]); assert.deepEqual([M.tries.roots1.news, S.tries.roots1.news, M.tries.roots1.n], [true, false, 1]); assert.equal(M.pts, 7 + M.tries.roots1.pay); assert.deepEqual(all(R.fromSave(all(S))), all(S)); }

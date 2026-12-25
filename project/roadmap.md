@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.47.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.48.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -62,6 +62,7 @@ Last updated: 2026-12-25 (0.47.0). The order is Claude's proposal; the owner can
 - 0.45.1 one root point taken back at a time.
 - 0.46.0 the Eddy and husks by themselves inside the turnings, once one has been won.
 - 0.47.0 each part's first round brings its switch into later turnings, and the core can go on into the next one by itself.
+- 0.48.0 returns by themselves in the turnings once Faint memory is won, and an away report that says more.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -82,6 +83,7 @@ Last updated: 2026-12-25 (0.47.0). The order is Claude's proposal; the owner can
 - **New bark waited for Ash glaze:** done with 0.45.0. Options and numbers for what comes next, measured on 0.44.0: https://claude.ai/artifact/AZMz9yZjiDdaScTWwUhVfR; scripts: `after-044/`.
 - **What comes after 0.45.0:** option 1 is done with 0.46.0. The others, with numbers, are still open: https://claude.ai/artifact/3W3Xy2wRokzpdEf5BjWSoy; scripts: `after-045/`.
 - **What comes after 0.46.0:** option 1 is done with 0.47.0. The others, with numbers, are still open: https://claude.ai/artifact/7A1QmMk67sWq61Wxy7PZHp; scripts: `after-046/`.
+- **What comes after 0.47.0:** option 2 is done with 0.48.0. A higher sap ceiling, a new memory and the Eddy's timing in the turnings are still open, with numbers: https://claude.ai/artifact/Pm999zpt4XoQr3bB68xZP5; scripts: `after-047/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
