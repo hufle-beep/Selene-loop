@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 6, BUILD = '0.43.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
+const VERSION = 6, BUILD = '0.44.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -309,7 +309,8 @@ function fmt(n){
 // Feats: goals met once, each making all sap stronger for good; neither a return nor the Eddy takes one back (owner's pick, 2026-12-24). S.feats holds the ids of those met.
 // have reaches at: met. see: shown before that once what it speaks of is open; without it always. All of them together make FEAT_END, a clean number, so each gives \u00d71.1.
 // A new feat goes to the end, and is worth its own step: FEAT_END rises with it, or everyone who has all of them would lose sap.
-const FEAT_END = 10;
+const FEAT_END = 100;   // 10 for the 24 of 0.33.0
+const beaten = S => Math.max(S.fight.kills, Math.max(S.fight.g, S.won) * WAVES * PACK);   // boarders: a ground won holds that many, also where the core keeps the hive cut loose and nobody fights
 const metGrowth = (S, i) => i < 3 ? i === 0 || S.life.b[i - 1] > 0 || S.sec > 0 : isOpen(S, i);   // the growths the player has met
 const FEATS = [
   {id:'runner', name:'A Runner sets out', goal:'Grow a Runner', have:S => S.life.b[1], at:1, see:S => metGrowth(S, 1), txt:'Once Selene has seen one Runner go, she remembers the way.'},
@@ -336,11 +337,42 @@ const FEATS = [
   {id:'crew10', name:'Ten stand up', goal:'Tend 10 K-7s', have:S => crewAll(S), at:10, see:S => S.sec >= 4, txt:'Ten seedlings have stood up from the beds, and each one asked for work.'},
   {id:'return', name:'Into the wood', goal:'Return to Selene', have:S => S.returns, at:1, see:S => retOpen(S), txt:'A seedling has lain down against Selene, and she keeps what it knew.'},
   {id:'fire', name:'Glow in the trunk', goal:'Reach the first step of the fire', have:S => S.fire, at:1, see:S => S.sec >= 5, txt:'The Hearth Tree has taken its first fire, and Selene feels the warmth.'},
+  // 0.44.0 (owner's pick "24 more feats and two small repairs", 2026-12-25): from the fire to the hive ship. What an older game did before the Eddy and what is still known of it counts: the furthest step, the best sap, the most grounds
+  {id:'ring100', name:'The hundredth ring', goal:'Close 100 rings in one life', have:S => rings(S), at:100, see:S => S.sec >= 5, txt:'The hundredth ring closes like the first, and Selene is glad of it all the same.'},
+  {id:'crew30', name:'Thirty asking for work', goal:'Tend 30 K-7s', have:S => crewAll(S), at:30, see:S => S.sec >= 5, txt:'Thirty K-7s are up, and there is still more work than there are hands.'},
+  {id:'fire5', name:'Halfway up the tree', goal:'Reach step 5 of the fire', have:S => S.buds ? FIRE_MAX : S.fire, at:5, see:S => S.sec >= 5, txt:'The fire is halfway up the Hearth Tree, and Selene\u2019s old wood leans towards it.'},
+  {id:'sap100', name:'WARDEN counts noughts', goal:'Make 1e100 sap in one life', have:S => realSap(S, Math.max(S.life.made, S.best)), at:1e100, see:S => S.sec >= 5, txt:'WARDEN reports the sap with a hundred noughts and asks if you want them read out.'},
+  {id:'root500', name:'A floor of Rootlets', goal:'Grow 500 Rootlets in one life', have:S => S.life.b[0], at:500, see:S => S.sec >= 5, txt:'Five hundred Rootlets drink together, and you can hear it if you stand still.'},
+  {id:'ring120', name:'A ring for each year', goal:'Close 120 rings in one life', have:S => rings(S), at:120, see:S => S.sec >= 5, txt:'A hundred and twenty rings: one for each year Selene flew before the shower.'},
+  {id:'fire10', name:'Gold against the dark', goal:'Reach step 10 of the fire', have:S => S.buds ? FIRE_MAX : S.fire, at:10, see:S => S.sec >= 5, txt:'Every branch of the Hearth Tree is lit, and the black wood has gone to gold.'},
+  {id:'crew50', name:'Where one began', goal:'Tend 50 K-7s', have:S => crewAll(S), at:50, see:S => S.sec >= 5, txt:'Fifty K-7s stand where one seedling began, and each of them asks for work.'},
+  {id:'blaze1', name:'No last step', goal:'Reach step 1 of the kindled fire', have:S => Math.max(S.blaze, S.buds), at:1, see:S => S.kindled, txt:'The fire has climbed one step past where it used to end, and it goes on.'},
+  {id:'blaze4', name:'Warm underfoot', goal:'Reach step 4 of the kindled fire', have:S => Math.max(S.blaze, S.buds), at:4, see:S => S.kindled, txt:'Four steps of kindled fire, and the deck is warm under your feet.'},
+  {id:'blaze6', name:'Six steps of light', goal:'Reach step 6 of the kindled fire', have:S => Math.max(S.blaze, S.buds), at:6, see:S => S.kindled, txt:'Six steps up, the kindled fire lights the stair you climbed to find one coal.'},
+  {id:'crew75', name:'All entered as K-7', goal:'Tend 75 K-7s', have:S => crewAll(S), at:75, see:S => S.sec >= 5, txt:'Seventy-five K-7s tend Selene, and WARDEN still enters each of them as K-7.'},
+  {id:'eddy1', name:'Year 240, again', goal:'Let the Eddy touch Selene once', have:S => S.winters, at:1, see:S => winterOpen(S), txt:'A turning has thrown Selene back to year 240, and the core has kept its place.'},
+  {id:'whorl', name:'Round one stem', goal:'Grow a Whorl', have:S => S.life.b[6], at:1, see:S => metGrowth(S, 6), txt:'A ring of boughs turns round one stem, and Crowns bud along it as it goes.'},
+  {id:'sap150', name:'The column runs on', goal:'Make 1e150 sap in one life', have:S => realSap(S, Math.max(S.life.made, S.best)), at:1e150, see:S => S.kindled, txt:'The sap has a hundred and fifty noughts, and WARDEN has stopped reading them out.'},
+  {id:'blaze10', name:'Ten steps and no end', goal:'Reach step 10 of the kindled fire', have:S => Math.max(S.blaze, S.buds), at:10, see:S => S.kindled, txt:'The kindled fire is ten steps up, and there is still no last one in sight.'},
+  {id:'eddy3', name:'Three times thrown back', goal:'Let the Eddy touch Selene 3 times', have:S => S.winters, at:3, see:S => S.winters > 0, txt:'Three times the Eddy has thrown Selene back, and three times she has come on.'},
+  {id:'blaze15', name:'Fifteen and climbing', goal:'Reach step 15 of the kindled fire', have:S => Math.max(S.blaze, S.buds), at:15, see:S => S.kindled, txt:'Fifteen steps of kindled fire, and Selene carries them as if they weighed nothing.'},
+  {id:'beat100', name:'A hundred boarders', goal:'Beat 100 boarders', have:S => beaten(S), at:100, see:S => watchOpen(S), txt:'A hundred boarders have met the Thorns, and the Thorns have not asked for help.'},
+  {id:'sap200', name:'The figure stands', goal:'Make 1e200 sap in one life', have:S => realSap(S, Math.max(S.life.made, S.best)), at:1e200, see:S => S.kindled, txt:'Two hundred noughts stand behind the sap, and WARDEN lets the figure stand.'},
+  {id:'root1000', name:'A thousand drinking', goal:'Grow 1,000 Rootlets in one life', have:S => S.life.b[0], at:1000, see:S => S.kindled, txt:'A thousand Rootlets, and the first one you planted is somewhere under them all.'},
+  {id:'ground1', name:'The top of the stair', goal:'Win the Grove Stair', have:S => Math.max(S.fight.g, S.won), at:1, see:S => watchOpen(S), txt:'The Grove Stair is won, and a Thorn stands at the top of it when nothing comes.'},
+  {id:'ground3', name:'Her own wood again', goal:'Win all 3 grounds aboard Selene', have:S => Math.max(S.fight.g, S.won), at:3, see:S => S.fight.g > 0, txt:'Three grounds won, and there is no boarder left anywhere in Selene\u2019s wood.'},
+  {id:'ground6', name:'It lets go', goal:'Cut the hive ship loose', have:S => Math.max(S.fight.g, S.won), at:6, see:S => S.fight.g >= HIVE, txt:'The ring is cut, and the hive lets go of Selene and grows small astern.'},
 ];
 const FI = {}; FEATS.forEach(x => FI[x.id] = x);
 const FEAT_V = FEATS.map((_, i) => Math.pow(FEAT_END, i / FEATS.length)).concat(FEAT_END), featV = S => FEAT_V[S.feats.length];
 const featNext = S => FEATS.filter(x => !S.feats.includes(x.id) && (!x.see || x.see(S)));
-function meetFeats(S){ if (S.feats.length < FEATS.length) for (const x of FEATS) if (x.have(S) >= x.at && !S.feats.includes(x.id)) S.feats.push(x.id); }   // once a pulse, so time away finds the same ones as time played
+// Asked once a pulse, so time away finds the same ones as time played. Those still to come are kept beside the list they were worked out from: asking about all 48 every time made long absences a third slower.
+let unmetOf = null, unmetN = -1, unmet = [];
+function meetFeats(S){
+  const f = S.feats; if (f.length >= FEATS.length) return;
+  if (unmetOf !== f || unmetN !== f.length) { unmet = FEATS.filter(x => !f.includes(x.id)); unmetOf = f; unmetN = f.length; }
+  for (let i = 0; i < unmet.length; i++) if (unmet[i].have(S) >= unmet[i].at) f.push(unmet[i].id);
+}
 
 /* ----- state ----- */
 // The fight: g grounds won, st fights won on this ground, k boarders beaten in this fight, hp of the Thorns and eh of the boarder (0: whole, and the next one), rest seconds left to rest,
@@ -879,7 +911,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   if (o.tries && typeof o.tries === 'object') for (const x of TRIALS) { const t = o.tries[x.id]; if (t && typeof t === 'object' && !(is && !counts(S.trial, x.id))) S.tries[x.id] = {n:Math.max(1, int(t.n)), set:int(t.set), ms:int(t.ms, 0, 1e15), eddy:int(t.eddy), pay:int(t.pay), last:int(t.last, 0, 1e15), news:t.news === true}; }
   if (is) S.lone = S.lone.filter(id => id !== TI[S.trial].page);
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
-  ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k]));
+  ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k], 0, k === 'wounds' ? 1e15 : 1e9));   // wounds: with every turning won a game passes a billion cuts after about 490 h
   S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet;   // before 0.30.0 there was no autoRet: off
   // rise: returns since the Eddy (before 0.27.0, since the last wintering), for the rings the next one needs. Before 0.26.0 there was none, and the need rose by 0.3 a return: such a game stands at the last step that asks no more than that
   const old26 = !Object.hasOwn(o, 'rise'); const old29 = !Object.hasOwn(o, 'core'); if (!S.big && S.best >= (old26 ? 1e160 : old29 ? 1e173 : ORBIT)) S.best = Math.max(S.best, ORBIT);   // orbit took less before 0.26.0 and before 0.29.0: who had made it keeps that half of the arrival

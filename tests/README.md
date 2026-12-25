@@ -32,7 +32,7 @@
 - in `lvlOf` and `stretch`, `>=` against `>` and `&&` against `||` at the last level, also the last one a won goal adds, and `>` against `>=` at the old last level (`mid`), and the same at the last levels the pairs add (`top`): the other line works out the same clean number;
 - in `added`, `>` against `>=` at `ACT1` for a game kindled in 0.22.0: a kindled game is always at the Ember Crown or further, so the upgrades of section 5 are open either way;
 - `>` against `>=` where a number is cut to 1e300, where a tenth is shown (0.004), or `<` against `<=` at exactly 10 in `fx`: the result is the same;
-- in `meetFeats`, `<` against `<=` once every feat is met: it then looks for more and finds none;
+- in `meetFeats`, `>=` against `>` once every feat is met: it then looks for more and finds none;
 - in `pulse`, `GROWTHS.length + 1` as the start of the loop over the growths: there is nothing past the last one, so nothing is made.
 - in `memNext`, which of two at exactly the same price goes first: it is only asked whether there is one;
 - in `barkNext`, `<` against `<=` at the last level a won goal adds: there is no price past it;

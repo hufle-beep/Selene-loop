@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.43.0. Act I and Act II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The whole ladder of challenges is done. Each finished group of turnings makes every pulse count more. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.44.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The whole ladder of challenges is done. Each finished group of turnings makes every pulse count more. 48 feats. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -47,11 +47,11 @@
 - **The Eddy** (S13): every entry of the save stands in `SHIELDED` or `CLEARED`, or a test fails.
 - `S.held`: a life since the Eddy had sap enough for Tessaly (`heldBack`); the list of 20 lives forgot it.
 
-## Feats and the first hour (0.33.0)
-- Owner's pick "A. Even steps + feats" (2026-12-24), texts version 1. Scripts: `first-hour/`. Tests: `feats` in `browser.js`.
+## Feats and the first hour (0.33.0, 0.44.0)
+- Owner's picks (2026-12-24, 2026-12-25). Scripts: `first-hour/`, `more-feats/`. Tests: `feats` in `browser.js`.
 - **Even steps:** Boughs cost 3e6, Burls 1e10 and open at 21 root points.
-- **Feats:** `FEATS` in `rules.js`, 24 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV` hangs on how many there are: `FEAT_END` 10 for all. **More feats:** at the end of the list, and raise `FEAT_END` by the same ratio, or whoever has all 24 loses sap.
-- `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and all 24 once through the Eddy (`fromSave`).
+- **Feats:** `FEATS` in `rules.js`, 48 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV` hangs on how many there are: `FEAT_END` 100 for all. **More feats:** at the end of the list, and raise `FEAT_END` by the same ratio, or whoever has them all loses sap.
+- `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and the 24 of 0.33.0 once through the Eddy (`fromSave`).
 - The Growths page shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones once no pop-up and no other word is showing.
 
 ## The voyage's year and the Ember Crown
@@ -133,7 +133,7 @@ How the trunk page, New bark, Nurse logs and the prices work: `measured.md`. Eve
 - Growths and WARDEN are no longer bought with echoes: those memories have `open` and are never for sale.
 - Games from before 0.8.0 keep growths, memory, echoes and their Grafts page, where echoes can still be spent. Returns wait for ten K-7s, and the story tells of it again.
 
-**The pulse:** `pulseMs` is 5 s (`PULSE_MS`) divided by `pulseSpeed`, never under 0.1 s (`PULSE_MIN`). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open it is 0.1 s from the Ember Crown on.
+**The pulse:** `pulseMs` is 5 s (`PULSE_MS`) divided by `pulseSpeed`, never under 0.1 s (`PULSE_MIN`). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open: 0.1 s from the Ember Crown on.
 
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
 

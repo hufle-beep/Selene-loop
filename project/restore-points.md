@@ -62,6 +62,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
 
+**Going back past 0.44.0:** older builds load the save, but drop the 24 newer feats, so all sap is up to ten times less, and show at most 1 billion cuts at the Bark. Back in 0.44.0 the feats are met again as their goals are reached.
+
 **Going back past 0.43.0:** nothing is lost. 0.42.0 loads the save with everything in it, and a pulse counts as often as before again.
 
 **Going back past 0.42.0:** nothing is lost. 0.41.0 loads the save with everything in it, the Eddy takes all it took before, and core memories have to be placed by hand again.
@@ -129,10 +131,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-24-before-pairs` | 0.40.0 (`5062813`), before several parts struck at once and save format 6 |
 | `fallback/2026-12-25-before-outgrown-eddy` | 0.41.0 (`6b987f8`), before the seven gifts of the Eddy |
 | `fallback/2026-12-25-before-stronger-pulses` | 0.42.0 (`32ee6d6`), before finished groups make each pulse count more |
+| `fallback/2026-12-25-before-more-feats` | 0.43.0 (`ea6aa7f`), before the feats from the fire to the hive ship |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.43.0 (`ea6aa7f`) | finished groups make each pulse count more | full `check.sh` |
 | 0.42.0 (`32ee6d6`) | she outgrows the Eddy | full `check.sh` |
 | 0.41.0 (`6b987f8`) | several parts struck at once | full `check.sh` |
 | 0.40.0 (`5062813`) | every round won 5% for everything, 48 hours for time away | full `check.sh` |

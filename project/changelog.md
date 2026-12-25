@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.44.0 (2026-12-25): 24 more feats
+Pick: "24 more feats and two small repairs". Names and texts by Fable, "Version B, a little freer".
+- **24 more feats,** from the fire to the hive ship: rings, K-7s, steps of the fire before and after the kindling, sap from 1e100 to 1e200, Rootlets, times through the Eddy, a Whorl, boarders and grounds. Before, the last one came with the fire's first step, 9.5 h before orbit always open and 15.9 h with looks of 10 minutes.
+- **Each makes all sap ×1.1 for good,** as before: ×100 with all 48 in place of ×10. The 24 there were keep their worth, and the next three are shown as before. Nothing of a closed section is named.
+- **The number of cuts at the Bark** no longer falls back to 1 billion on loading; it is kept up to 1e15.
+- **The Ember Crown's story** no longer says that each step of the fire makes a pulse count just once more, which finished groups of turnings make untrue.
+- **Hours to orbit, one bot run each, returns by themselves, before and after:** new game always open 16.52 and 16.82, looks of 10 minutes 28.22 both, of 3 minutes 30.95 and 30.93. Turnings: Roots round 2 34.5 and 33.8, WARDEN round 3 21.5 and 20.9, K-7s round 3 4.7 and 4.8, Bark and WARDEN 7.6 and 8.1, all five parts round 3 9.8 and 9.6.
+- **Why some are later:** with more sap the Long Dark can open before the Bark is full. Its Ash glaze then has to be full before New bark shows up. That rule is older and stays; options later (`roadmap.md`).
+- **Save:** no change, still version 6; feats a game has earned are met on its next pulse, also what was done before the Eddy where the save still knows it: the furthest step of the fire, the best sap, the most grounds won. Rings, Rootlets and K-7s of then are not known. Pinned bot times moved with the pick: the fire's tenth step 2.28 to 2.33 h, the Long Dark 9.38 to 9.63 and the first way back there 2.02 to 2.15, Tessaly 16.79 to 17.52, orbit with looks of 10 minutes 20.45 to 20.87, No hands 41.37 to 41.02.
+- **Planted faults:** 17, of which 16 were caught; the last is harmless (`tests/README.md`). **Cold review:** feats already earned before the Eddy were asked for again; fixed. Asking about 48 feats at every pulse made long absences a third slower; only those still to come are asked about now, and they take as long as before.
+
 ## 0.43.0 (2026-12-25): every finished group makes each pulse count more
 Pick: "1. Your idea, everywhere", with the ten steps of the fire still multiplied. Texts by Fable, "Version A, plain".
 - **Eleven groups of stray turnings:** the three rounds of each of the five parts, each of the five pairs, and the three with all five parts. Each group finished makes every pulse count once more, for good: from 1 to 12. The fire and the Contested Boughs multiply it, so the lit tree's 11 become 132. Pulses stay as long as they are.
@@ -98,22 +109,3 @@ Owner's ask: "Once Thessaly is reached, Selene can go back deliberately to reset
 - **Save:** no new entry, still version 2. The switch for husks now stays at the Eddy. No pinned bot time moved.
 - **Tests:** the browser groups run three to five at a time in place of 17. All at once, a slow machine failed one or more checks in every run, mostly different ones.
 
-## 0.33.0 (2026-12-24): even steps and feats
-Picks: "A. Even steps + feats", then "Version 1, plain and warm" for the names and texts, which Fable wrote.
-- **Even steps:** Boughs cost 3 M sap (50 M before), Burls 10 B (10 T before) and open at 21 root points placed (26 before).
-- **Feats:** 24 goals that are met once, under Growths. Each makes all sap ×1.1 for good, all of them ×10. No return and no Eddy takes one back. The page shows the next three and those met.
-- **The first hour, always open:** the Bark after 44 minutes in place of 60, and the longest early wait for something new 7 minutes in place of 22.5.
-- **Hours to the kindling,** always open / 10-minute / 3-minute looks: 9.2 / 20.6 / 22.7 (10.2 / 20.9 / 25.9 before). **To orbit** with returns by themselves: 16.5 / 32.7 / 37.7 (17.9 / 33.1 / 42.3 before); by hand 18.3 / 43.6 / 49.2 (19.5 / 44.4 / 52.1 before). Always open by hand now goes three times through the Eddy, four before. The pinned bot times changed with the pick.
-- **Save:** one new entry, `feats`; still version 2. All 28 older test saves load with everything they held. One gets Burls at once, because it has 21 points placed. A game that has reached the Heartwood starts with 20 feats, one that has been through the Eddy with all 24.
-
-## 0.32.0 (2026-12-24): the game survives its own errors
-Pick: "F. The game survives its own errors".
-- **A mistake in the rules** no longer keeps the game from opening. It stops, the save stays as it was with all time away, and the update, the safety copies and the other slots are within reach. Before, an absence froze the first opening and left the next ones empty, each using up some of the time away.
-- **A game that can't start at all** shows a page with the saves to copy and, in the app, the update.
-- **An error while drawing** costs only that part of the screen; before, Selene stood still until the page was scrolled.
-- **An older page** that missed the browser's message no longer saves over a newer game.
-- **Pop-ups** take no answer in their first 0.4 seconds and none from a held Enter key. Before, a double tap could send her through the Eddy unread (6 of 6 tries).
-- **The app's update:** a file that is just being swapped is tried again three times, no second download starts while Android asks for its permission, and GitHub's limit, a missing version and an unknown build are named for what they are.
-- **"Return to Selene?"** follows the game's numbers. **New Bark plates** bring their strength with them. **The Eddy's hint** at the Contested Boughs no longer goes away after 20 lives. The credits no longer call the texts placeholders.
-- **For later repairs:** a save can be put right once by a named repair, and every entry of the save is marked as staying or starting over at the Eddy.
-- **Save:** two new entries, `held` and `fixed`, about 24 bytes; still version 2. Of the 27 older test saves 26 play on for two hours exactly as in 0.31.0; the one in the middle of the fight differs through the plates alone. No pinned bot time moved.

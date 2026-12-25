@@ -2,6 +2,26 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.33.0 (2026-12-24): even steps and feats
+Picks: "A. Even steps + feats", then "Version 1, plain and warm" for the names and texts, which Fable wrote.
+- **Even steps:** Boughs cost 3 M sap (50 M before), Burls 10 B (10 T before) and open at 21 root points placed (26 before).
+- **Feats:** 24 goals that are met once, under Growths. Each makes all sap ×1.1 for good, all of them ×10. No return and no Eddy takes one back. The page shows the next three and those met.
+- **The first hour, always open:** the Bark after 44 minutes in place of 60, and the longest early wait for something new 7 minutes in place of 22.5.
+- **Hours to the kindling,** always open / 10-minute / 3-minute looks: 9.2 / 20.6 / 22.7 (10.2 / 20.9 / 25.9 before). **To orbit** with returns by themselves: 16.5 / 32.7 / 37.7 (17.9 / 33.1 / 42.3 before); by hand 18.3 / 43.6 / 49.2 (19.5 / 44.4 / 52.1 before). Always open by hand now goes three times through the Eddy, four before. The pinned bot times changed with the pick.
+- **Save:** one new entry, `feats`; still version 2. All 28 older test saves load with everything they held. One gets Burls at once, because it has 21 points placed. A game that has reached the Heartwood starts with 20 feats, one that has been through the Eddy with all 24.
+
+## 0.32.0 (2026-12-24): the game survives its own errors
+Pick: "F. The game survives its own errors".
+- **A mistake in the rules** no longer keeps the game from opening. It stops, the save stays as it was with all time away, and the update, the safety copies and the other slots are within reach. Before, an absence froze the first opening and left the next ones empty, each using up some of the time away.
+- **A game that can't start at all** shows a page with the saves to copy and, in the app, the update.
+- **An error while drawing** costs only that part of the screen; before, Selene stood still until the page was scrolled.
+- **An older page** that missed the browser's message no longer saves over a newer game.
+- **Pop-ups** take no answer in their first 0.4 seconds and none from a held Enter key. Before, a double tap could send her through the Eddy unread (6 of 6 tries).
+- **The app's update:** a file that is just being swapped is tried again three times, no second download starts while Android asks for its permission, and GitHub's limit, a missing version and an unknown build are named for what they are.
+- **"Return to Selene?"** follows the game's numbers. **New Bark plates** bring their strength with them. **The Eddy's hint** at the Contested Boughs no longer goes away after 20 lives. The credits no longer call the texts placeholders.
+- **For later repairs:** a save can be put right once by a named repair, and every entry of the save is marked as staying or starting over at the Eddy.
+- **Save:** two new entries, `held` and `fixed`, about 24 bytes; still version 2. Of the 27 older test saves 26 play on for two hours exactly as in 0.31.0; the one in the middle of the fight differs through the plates alone. No pinned bot time moved.
+
 ## 0.31.0 (2026-12-24): saves that can't be lost
 Picks: "A. Save safety", six parts, then "Yes to all, with S7 and S8" for the messages and two more parts.
 - **Loading from text** shows both games side by side first. The game that is replaced is kept, also when a slot is started over. Before, its only copy was overwritten at once.
