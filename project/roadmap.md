@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.43.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-25 (0.44.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -57,6 +57,7 @@ Last updated: 2026-12-25 (0.43.0). The order is Claude's proposal; the owner can
 - 0.41.0 challenges, step 3: five turnings with two parts at a third, then three with all five parts at 70, 60 and 50%.
 - 0.42.0 challenges, step 4: seven more gifts with which she outgrows the Eddy. The whole ladder is done.
 - 0.43.0 every finished group of stray turnings makes each pulse count once more, 12 times with all eleven.
+- 0.44.0 24 more feats, from the fire to the hive ship, and two small repairs.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -73,7 +74,8 @@ Last updated: 2026-12-25 (0.43.0). The order is Claude's proposal; the owner can
 ## 3. Depth
 - **The Roots page** refills in every life.
 - **A larger memory tree:** 6 memories for sale now, CIFI has about 217 loop mods. Changes the balance.
-- **More feats** for the later sections: the 24 of 0.33.0 end with the first step of the fire.
+- **More feats:** done with 0.44.0, up to the hive ship. After orbit there are none.
+- **New bark waits for Ash glaze** (found for 0.44.0): whoever opens the Long Dark before the Bark is full has to fill its Ash glaze before New bark shows up, so more sap can make her slower. Without that, one bot run each: a new game always open 15.96 h to orbit in place of 16.82, Roots round 2 31.6 in place of 33.8, K-7s round 3 5.1 in place of 4.8, visits the same. Changes the balance. Options later; scripts: `more-feats/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -110,7 +112,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 ## 5. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
-- **The number of cuts at the Bark** falls back to 1e9 on loading (found for 0.43.0): only the number shown, after about 490 h with all 23 turnings won. Open, options later.
+- **The number of cuts at the Bark:** repaired in 0.44.0.
 - **Two full stores when a stray turning ends:** settled (owner, 2026-12-24): "no growth or any stored time past 48 hours. everything above that is lost." It stays as it is.
 - **Five stories of the last single rounds:** new wording in 0.42.0 (Fable, the owner's pick).
 - **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.
