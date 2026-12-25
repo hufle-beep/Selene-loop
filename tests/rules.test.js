@@ -1020,11 +1020,11 @@ test('Faint memory won brings the switch for returns along too: a later turning 
 });
 test('the husk upgrade the report names carries the Thorns furthest, and asking changes nothing', () => {
   const at = o => { const S = R.newGame(0); S.sec = 9; Object.assign(S.fight, {s:0, ...o, up:{...S.fight.up, ...o.up}}); return S; };
-  const far = (S, id) => { const T = JSON.parse(JSON.stringify(S)); Object.assign(T.fight, {st:0, k:0, hp:0, eh:0, rest:0}); T.fight.up[id] = Math.min(300, T.fight.up[id] + 5); const was = {...T.fight}; let n = 0; while (T.fight.falls === was.falls && n++ < 20000 && T.fight.g < 6) R.watchTick(T, false); return T.fight.kills - was.kills; };
-  const seen = new Set(); for (const o of [{lv:0}, {lv:8, up:{hook:3, plate:3, salve:3}}, {lv:8, st:9, k:4, hp:3, eh:2, rest:0, up:{salve:30}}, {lv:8, rest:12, up:{plate:30, salve:30}}, {lv:15, g:1, up:{hook:25, salve:25}}]) {
+  const far = (S, id) => { const T = JSON.parse(JSON.stringify(S)); Object.assign(T.fight, {st:0, k:0, hp:0, eh:0, rest:0}); if (T.fight.husk < Math.min(...R.HUSKS.map(h => R.huskCost(S, h.id)))) T.fight.husk = Math.max(...R.HUSKS.map(h => R.huskCost(S, h.id))); if (!R.huskBuy(T, id)) return -1; while (R.huskBuy(T, id)); const was = {...T.fight}; let n = 0; while (T.fight.falls === was.falls && n++ < 20000 && T.fight.g < 6) R.watchTick(T, false); return T.fight.kills - was.kills; };
+  const seen = new Set(); for (const o of [{lv:0}, {lv:8, up:{hook:3, plate:3, salve:3}}, {lv:8, st:9, k:4, hp:3, eh:2, rest:0, up:{salve:30}}, {lv:8, rest:12, up:{plate:30, salve:30}}, {lv:15, g:1, up:{hook:25, salve:25}}, {lv:2, husk:1000, up:{hook:8, plate:20}}, {lv:2, husk:50, up:{hook:8, plate:20}}, {lv:2, husk:12, up:{hook:8, plate:20}}]) {
     const S = at(o), was = JSON.stringify(S), b = R.huskBest(S), k = R.HUSKS.map(h => far(S, h.id)); assert.equal(JSON.stringify(S), was); assert.equal(far(S, b.id), Math.max(...k), JSON.stringify(o) + k); if (k.filter(x => x === Math.max(...k)).length === 1) seen.add(b.id);
   }
-  assert.ok(seen.size >= 2, 'more than one answer: ' + [...seen]);
+  { const S = at({lv:2, husk:1000, up:{hook:8, plate:20}}); assert.equal(R.huskBest(S).id, 'salve', 'the husks are spent, so the cheap one wins'); } assert.ok(seen.size >= 2, 'more than one answer: ' + [...seen]);
   assert.equal(R.huskBest(at({g:6})), null, 'nothing once the hive is loose'); { const S = at({}); S.sec = 8; assert.equal(R.huskBest(S), null, 'nor before the Contested Boughs'); }
   { const S = at({lv:8, up:{salve:300}}); assert.notEqual(R.huskBest(S).id, 'salve', 'a full one is not named'); } assert.equal(R.huskBest(at({up:{hook:300, plate:300, salve:300}})), null);
 });

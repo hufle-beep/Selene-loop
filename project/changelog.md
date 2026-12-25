@@ -5,11 +5,12 @@ Newest first. Past 20,000 bytes the oldest entries move word for word to `change
 ## 0.48.0 (2026-12-25): returns by themselves in the turnings, and a fuller away report
 Pick: "Returns + fuller away report", option 2 of the options after 0.47.0. Texts by Fable, "Version B, a little freer".
 - **Faint memory won brings the switch for returns along too:** in every later turning she returns by herself from the first return on, on or off as at home. Before, it came with the Long Current, and a return stood ready and waited for a visit in 322 of the 631 hours of the ladder. At home nothing changes. A turning begun in 0.47.0 has the switch too, but off.
-- **Pace:** PACE
+- **Pace:** all 23 turnings with visits of 10 minutes take 22.0 days in place of 26.3, with visits of 3 minutes 22.0 in place of 27.4 (built rules, one bot run each). Pinned bot times that moved with the pick, always open: fewer hands 23.05 to 22.37 h, no hands 40.03 to 39.91, the first pair 5.33 to 4.90, the first with all five parts 2.50 to 2.36.
 - **The report after a won turning** also says how many core memories came home, and what has grown since, in the next turning or at home.
 - **Falls of the Thorns** are counted in the report. While husks don't spend themselves it also says where they begin again, whether husks lie unspent and which upgrade would carry them furthest. In eight test games to orbit they fell 10 to 37 times.
 - **Save:** version as before, no new entry.
-- REVIEW
+- **Cold review:** 1 middling and 8 small findings. Fixed: the advice on husks took a dear level for as good as a cheap one, and now spends the husks at hand on a copy of the fight; a page closed in the middle of an absence counted too little of the next turning; advice for a ground the Thorns never fell on; a help line. Left: after a time through the Eddy the report counts no falls; the Ship log's Long Current still calls the switch new inside a turning; with "Spend by itself" off, returns by themselves slow a turning down (8e93 sap after 48 h, 3e104 without them, 1e164 with both on).
+- **Planted faults:** MUT
 
 ## 0.47.0 (2026-12-25): switches that come along, and the next turning by itself
 Pick: "Earned switches + next turning alone", option 1 of the options after 0.46.0. Texts by Fable, "Version B, a little freer".

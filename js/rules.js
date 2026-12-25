@@ -622,14 +622,16 @@ function huskBuy(S, id){
   const W = S.fight, was = thorn(S, 'hp'); W.husk -= huskCost(S, id); W.up[id]++; if (W.hp > 0) W.hp += thorn(S, 'hp') - was; return true;   // new plates bring their strength with them (hp 0 is whole, or resting)
 }
 function spendHusks(S){ for (let x; (x = huskNext(S)) && huskBuy(S, x.id);); }
-// Which husk upgrade would carry the Thorns furthest from the start of the ground they stand on: a few levels more of each are tried on a copy of the fight, until they fall. The report after time away names it
-const TRY_HUSKS = 5, TRY_MAX = 20000;
+// Which husk upgrade would carry the Thorns furthest from the start of the ground they stand on: on a copy of the fight all husks at hand go into one of them, and the Thorns fight until they fall.
+// With too few for any, as many as the dearest next level costs. The report after time away names it
+const TRY_MAX = 20000;
 function huskBest(S){
   let best = null, most = -1; if (!huskOpen(S)) return best;
-  for (const x of HUSKS) {
-    if (S.fight.up[x.id] >= x.max) continue;
-    const T = {...S, fight:{...S.fight, up:{...S.fight.up}, st:0, k:0, hp:0, eh:0, rest:0}}, W = T.fight, falls = W.falls; W.up[x.id] = Math.min(x.max, W.up[x.id] + TRY_HUSKS);
-    let far = 0; for (let n = 0; n < TRY_MAX && W.falls === falls && !hiveLoose(T); n++) { far = W.kills + 1 - Math.max(0, W.eh || foeNow(T).hp) / foeNow(T).hp; watchTick(T, false); }
+  const list = HUSKS.filter(x => S.fight.up[x.id] < x.max), cost = list.map(x => huskCost(S, x.id)), have = cost.some(c => c <= S.fight.husk) ? S.fight.husk : Math.max(...cost);
+  for (const x of list) {
+    const T = {...S, fight:{...S.fight, up:{...S.fight.up}, husk:have, st:0, k:0, hp:0, eh:0, rest:0}}, W = T.fight, falls = W.falls;
+    if (!huskBuy(T, x.id)) continue; while (huskBuy(T, x.id));
+    let far = 0; for (let n = 0; n < TRY_MAX && W.falls === falls && !hiveLoose(T); n++) { far = W.kills + 1 - (W.eh || foeNow(T).hp) / foeNow(T).hp; watchTick(T, false); }
     if (far > most) { most = far; best = x; }
   }
   return best;

@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.48.0 (cold review): advice that compares equal steps at unequal prices, with a test that repeats the same measure; a report that starts counting where the page opened, though what it tells of began before; advice drawn from a state the player has already left behind.
 - 0.47.0 (cold review): a question left open while the game moves on by itself, so that yes hits something else; a setting lost where one game takes the other's place without the player; news told from the state at the end, though several things happened on the way.
 - 0.46.0 (cold review): one switch shown in two games that an older save holds apart; a word on the screen that only the ticking page gives, while a short absence takes another way; a new exception to "never" that leaves the same promise standing in another help entry.
 - 0.45.1 (cold review): a check that takes the page's starting number for granted, while a pulse before it can change it; a button whose spoken name differs from the words on it.
