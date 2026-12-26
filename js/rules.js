@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 7, BUILD = '0.56.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. All others are still written as 2, so that older builds read them
+const VERSION = 7, BUILD = '0.57.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -558,7 +558,7 @@ const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S
 // What she has learned to do by herself lies in the memory core: once the Eddy has touched her (S.winters) these stay open.
 const autoOpen = S => S.sec >= 1 || S.winters > 0 || !!S.told.auto || brings(S, 'roots');        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
 const growsSelf = (S, i) => isOpen(S, i) && (autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
-const autoGraftOpen = S => S.sec >= 2 || S.winters > 0 || S.autoGraft || brings(S, 'roots');     // on since before 0.5.0: it stays until it is switched off
+const autoGraftOpen = S => S.sec >= (S.trial === '' ? 1 : 2) || S.winters > 0 || S.autoGraft || brings(S, 'roots');     // with the Galleries in the normal game (owner's pick, 2026-12-26), in a turning with the Bark. On since before 0.5.0: it stays until it is switched off
 const graftSelf = S => S.trial === '' && retOpen(S);
 const autoMemOpen = S => S.sec >= 5 || S.winters > 0 || S.autoMem || brings(S, 'grafts') || graftSelf(S);         // the same: 0.5.0 to 0.7.0 opened it with the Bark
 const autoRetOpen = S => S.sec >= 6 || S.winters > 0 || brings(S, 'grafts') || graftSelf(S);   // with Faint memory won, a later turning has them from its first possible return (owner's pick, 2026-12-25): echoes spend themselves there too, so each return brings something at once (all 23 turnings with visits: 22.0 days in place of 26.3).
@@ -920,20 +920,22 @@ function advance(S, ms, hold){
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
     if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game, or to the next turning
     else if (!hold && eddyGoes(S)) { doWinter(S); coreShare(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
-    else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). In the normal game the Eddy never touches her by itself. Under ward-lock echoes can't be spent, so a return would only throw a life away
+    else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). Under ward-lock echoes can't be spent, so a return would only throw a life away
   }
   return n;
 }
 // The challenges. Both games are in one save, and only the open one runs; time passing is the open one's. Changing between them is as if one were saved and the other loaded.
 const trialOpen = S => S.trial === '' && (arrived(S) || S.lone.length > 0 || Object.keys(S.tries).length > 0);
-// What the first turning won brings (owner's pick, 2026-12-25): inside every later one the Eddy (S.autoEddy) and husks (S.autoHusk) can go by themselves. In the normal game the Eddy stays the player's choice.
+// What the first turning won brings (owner's pick, 2026-12-25): inside every later one the Eddy (S.autoEddy) and husks (S.autoHusk) can go by themselves. 
 // The normal game is asked, because a round doesn't count the others of its own part (counts). The two switches are one choice for both games, so whoever is laid away gets it too
 const turnWon = S => Object.keys(mainOf(S).tries || {}).length > 0, turnSelf = S => S.trial !== '' && turnWon(S);
+// In the normal game the same switch works from the Long Dark until she has reached Tessaly once (owner's pick, 2026-12-26). From then on going back is the player's choice alone. No turning can be won before that, so the switch never means both at once.
+const homeSelf = S => S.trial === '' && !hasCrossed(S) && (winterOpen(S) || S.winters > 0), eddySelf = S => turnSelf(S) || homeSelf(S);
 // A part's first round won brings its switch along into every later turning, on or off as it stands at home (owner's pick, 2026-12-25). With the one for Roots all growths buy themselves from the first Rootlet on
 const BRINGS = {roots:'autoGraft', bark:'autoBark', mind:'move', grafts:'autoMem', gardens:'share'};
 const brings = (S, page) => S.trial !== '' && !!(mainOf(S).tries || {})[page + '1'];
 const nextTurn = S => TRIALS.find(x => !S.tries[x.id] && roundOpen(S, x.id));   // the first in the list that is open and not won yet: where the core goes on to by itself (S.autoNext)
-const eddyGoes = S => S.autoEddy && turnSelf(S) && winterDue(S) && winterGain(S) > 0;
+const eddyGoes = S => S.autoEddy && eddySelf(S) && winterDue(S) && winterGain(S) > 0;
 function turnSwitch(S, k, on){ S[k] = on; if (S.beside.length && turnWon(S)) S.beside[0][k] = on; }
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
 // g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player

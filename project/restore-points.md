@@ -60,6 +60,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.55.0 or 0.56.0:** nothing is lost, only texts and pictures change.
 
+**Going back past 0.57.0:** nothing is lost. Older builds let the Eddy wait for the player again.
+
 **Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
 
 **Going back past 0.53.0:** nothing is lost, only the texts change.
@@ -152,10 +154,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-higher-ceiling` | 0.51.0 (`9202fb3`), before the raised unit for sap, save format 7 and the study after orbit |
 | `fallback/2026-12-25-before-long-brake` | 0.52.0 (`4c6011c`), before the long brake; made for an upgrade that became story alone |
 | `fallback/2026-12-25-before-hive-first` | 0.53.0 (`090c01d`), before the hive comes before Tessaly and the chart's new entry in the save |
+| `fallback/2026-12-26-before-earlier-roots-and-eddy` | 0.56.0 (`7941693`), before Roots place themselves from the Galleries on and the Eddy goes by itself until Tessaly |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.56.0 (`7941693`) | Selene's tips grow into the ring | full |
 | 0.55.0 (`2091198`) | how Act II ends | full |
 | 0.54.0 (`613e7e1`) | the hive before Tessaly, and the chart of the system | full |
 | 0.53.0 (`090c01d`) | the long brake, told | full |

@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.57.0 (2026-12-26): Roots place themselves sooner, and the Eddy by itself on the way to Tessaly
+Pick: "Roots switch and the Eddy", option 3 of the options after 0.56.0. Texts by Fable, "Version A, plain". It makes two exceptions to rules of the owner: Roots do not wait for the next section, and the Eddy need not be the player's choice.
+- **The switch for Roots comes with the Taproot Galleries** in the normal game, off at first. Before, it came with the Shattered Bark. In a stray turning it still does, or comes along with Roots won.
+- **The Eddy by itself:** from the Long Dark on, its page has a switch, off at first. On, the Eddy takes her as soon as the page names a good time, also while the player is away, and the core memories place themselves evenly. Once she has reached Tessaly the switch is gone, and going back is the player's choice alone.
+- **Pace, orbit in a new game:** 28.2 h with visits in place of 30.9 with the Roots switch alone and 31.5 in 0.56.0 (average of seven bot runs). Always open 16.8, as before.
+- **Pinned bot times that moved with the pick,** all with looks of 10 minutes: the Heartwood 4 to 2.82 h, the gardens 7.08 to 4.92, the Ember Crown 11.4 to 9.67. New: orbit with the Eddy by itself, 25.92 h with looks of 10 and of 3 minutes from 8:00.
+- **Story:** "The Taproot Galleries" names the switch for Roots in place of "The Shattered Bark", and "Where the stars keep still" the one for the Eddy. In a stray turning, and once Tessaly has been reached, both read as before.
+- **Save:** no new entry and no new version. The switch is `autoEddy`, the one of the turnings: no turning can be won before Tessaly is reached, so it never means both at once. If it is on when the first turning is won, it is on in the next ones too.
+
 ## 0.56.0 (2026-12-26): Selene's tips grow into the ring
 Pick: option 1 of the options after 0.55.0, "Selene's tips and ring", which the owner had asked for on 2026-12-24 with four tips marked. First look: approved ("yes").
 - **The four tips meet:** fully grown, they end in one spot inside the ring's wood. Before, they stopped 3 to 4% of her length away from it.
