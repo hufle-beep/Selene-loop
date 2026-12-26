@@ -35,3 +35,18 @@ test('the game talks to GitHub only; a new outside address needs a pick', () => 
 });
 test('the page for a game that cannot start gets the same app file as the game', () => { const repo = /REPO = '([^']+)'/.exec(read('js/app.js'))[1], apk = /APK = `([^`]+)`/.exec(read('js/app.js'))[1].replace('${REPO}', repo); assert.equal(/APK = '([^']+)'/.exec(read('js/fault.js'))[1], apk); });
 test('the history rule for GitHub covers main and the fallback branches', () => { const r = JSON.parse(read('.github/rulesets/protect-history.json')); assert.equal(r.enforcement, 'active'); assert.deepEqual(r.rules.map(x => x.type).sort(), ['deletion', 'non_fast_forward']); assert.deepEqual(r.conditions.ref_name.include, ['~DEFAULT_BRANCH', 'refs/heads/fallback/**/*']); assert.equal(r.bypass_actors.length, 0); });
+
+// 0.56.0: her four tips grow into the ring (owner, 2026-12-26)
+test('fully grown, her four loose tips end in one spot of a ring that is whole', () => {
+  const M = new Function(read('js/ship-mesh.js') + ';return SHIP_MESH')(), b = Buffer.from(M.d, 'base64'), g = Buffer.from(M.grown, 'base64'), n = M.v, u = 1.8 / 2047; let o = 0;
+  const run = m => { let a = 0; return Array.from({length:m}, () => { a += b.readInt16LE(o); o += 2; return a; }); };
+  const P = [run(n), run(n), run(n)], F = [run(M.f), run(M.f), run(M.f)], rest = i => P.map(p => p[i] * u), full = i => P.map((p, k) => (p[i] + g.readInt16LE((k * n + i) * 2)) * u), far = (a, c) => Math.hypot(...a.map((x, k) => x - c[k]));
+  const all = Array.from({length:n}, (_, i) => i), near = t => all.reduce((a, i) => far(rest(i), t) < far(rest(a), t) ? i : a, 0), spot = [-1.68, .12, 0];
+  for (const t of [[-1.45, -.46, .34], [-1.45, -.46, -.34], [-1.3, .5, .56], [-1.3, .5, -.56]]) assert.ok(far(full(near(t)), spot) < .08, 'the tip at ' + t + ' ends at ' + full(near(t)).map(x => x.toFixed(2)));   // 0.55.0: .19 to .25 away
+  let seam = 0, worst = 0; for (let i = 0; i < M.f; i++) { const f = F.map(x => x[i]); if (!f.every(j => { const r = rest(j); return r[0] < -1.5 && r[1] > -.05 && r[1] < .27 && Math.abs(r[2]) < .2; })) continue; seam++; for (const [a, c] of [[0, 1], [1, 2], [2, 0]]) worst = Math.max(worst, far(full(f[a]), full(f[c])) - far(rest(f[a]), rest(f[c]))); }
+  assert.ok(seam > 50 && worst < .05, `${seam} faces where the arms meet, none torn: ${worst.toFixed(3)}`);   // 0.55.0: torn by the arms crossing
+});
+test('the wood where her arms meet is taken from further back only once no wound there is open', () => {
+  const M = new Function(read('js/ship-mesh.js') + ';return SHIP_MESH')(), from = +/s\.w - (\d+)\) \/ 3/.exec(read('js/ship.js'))[1];
+  M.w.forEach(([x, , z], i) => { if (x < -1.4 && Math.abs(z) < .32) assert.ok(i < from, 'wound ' + i); });
+});

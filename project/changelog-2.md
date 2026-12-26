@@ -2,6 +2,14 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.47.0 (2026-12-25): switches that come along, and the next turning by itself
+Pick: "Earned switches + next turning alone", option 1 of the options after 0.46.0. Texts by Fable, "Version B, a little freer".
+- **Each part's first round won brings its switch into every later turning,** from its start, on or off as it stands at home: Roots, deadwood, WARDEN's studies, echoes, K-7s. With Roots all growths buy themselves from the first Rootlet on. Pages still open with their sections.
+- **A third switch on the Eddy's page, off at the start:** a turning won, the core goes on into the first one in the list that is open and not won yet, also while the player is away. Selene at home rests meanwhile. Stored time goes home, as before.
+- **Pace:** all 23 turnings with visits of 10 minutes, bot with everything on, at three starting minutes with the same result: 32.0 days in 0.46.0, 30.0 with the switches alone, 26.3 with both. The options promised 30.1, 27.5 and 24.1 from an older driver; on the same driver trial rules and built rules play alike. Two pinned bot times moved with the pick, always open: fewer hands 22.42 to 23.05 h, no hands 41.02 to 40.03. With the brought switches taken out both are as before.
+- **Save:** version as before. One new entry, `autoNext`, only while it is on: 16 bytes for each of the two games. With it off every older test save is written as in 0.46.0. New fixture: `v4-next.json`.
+- **Cold review:** 2 middling and 5 small findings, none that harms a save, fixed: "Give it up" could throw away the turning the core had gone on into while the question stood open; automatic buying, switched off, came back on when the core went on; several wins in one absence told the same news twice; the turning's pop-up and two help answers did not know the new switches. **Planted faults:** 19, all caught.
+
 ## 0.46.0 (2026-12-25): the Eddy and husks by themselves inside the turnings
 Pick: "go on with the next pick", option 1 of the options after 0.45.0. Texts by Fable, "Version B, a little freer", with two lines corrected after the cold review ("Yes, with both fixes").
 - **Two switches from the first turning won on,** on the Eddy's page, off at the start. Inside a turning the Eddy takes her as soon as its hint shows, before a return, and all core memories are placed evenly; husks are spent from the first fight on. Both count for time away too.

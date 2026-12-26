@@ -161,7 +161,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 
 ## Her growing (moved from the handover with 0.46.0)
-- **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
+- **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. Since 0.56.0 the four tips and both arms end in one spot of the ring. The arms' ends may move but never turn there, or the ring tears open. The painting has a gap at that spot (`wood`, `join` in `ship.js`): new wounds near it need a look at 0, 45, 61 and 80 closed. Scripts to draw it: `after-055/ship-trial/`. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
 
 ## Older saves and one gap in the log (moved from the handover with 0.47.0)
 - Games from before 0.8.0 keep growths, memory, echoes and their Grafts page, where echoes can still be spent. Returns wait for ten K-7s, and the story tells of it again.

@@ -22,12 +22,13 @@ void main(){vec3 c=texture2D(A,vec2(u.x,C.x+(1.-u.y)*C.y)).rgb;
  gl_FragColor=vec4(c,a<.1?0.:.5+.5*g);}`];
 // 2. the hull, every frame
 const HULLS = [HEAD + GROW + EYE + 'varying vec3 P,N,M;varying vec3 q;void main(){P=p;M=n;N=R*mix(n,n2,grow);q=s;gl_Position=eye(R*(p+p2*grow)*big);}',
-`precision highp float;varying vec3 P,N,M,q;uniform sampler2D A;uniform float T,sap,fire;uniform vec3 hub;
+`precision highp float;varying vec3 P,N,M,q;uniform sampler2D A;uniform float T,sap,fire,join;uniform vec3 hub;
 vec4 g(vec2 a,vec2 o){return texture2D(A,vec2(a.x/3.5+.5,o.x+o.y*(a.y*.5+.5)));}
+vec4 wood(vec3 Q,float up,vec3 w){vec4 y=up>0.?g(vec2(Q.x,-Q.z/1.0208),vec2(0.,.3735)):g(vec2(Q.x,Q.z/1.0208),vec2(.3735)),x=g(vec2(Q.x,(Q.y-.033)/.6927),vec2(.747,.253));return vec4((y*w.y+x*w.z).rgb,(w.y>.5?y.a:x.a)<.3?-1.:y.a*w.y+x.a*w.z);}
 void main(){vec3 n=normalize(N),m=normalize(M);if(!gl_FrontFacing)n=-n;vec3 w=pow(abs(m),vec3(3.));w.z+=w.x*.6;w.y+=w.x*.4;w/=w.y+w.z;
- vec3 Q=P;if(P.x<-1.57)Q=vec3(-1.57,P.y,(P.z<0.?-1.:1.)*max(abs(P.z),.09));   // the painting has a gap between the ends of the arms
- vec4 y=m.y>0.?g(vec2(Q.x,-Q.z/1.0208),vec2(0.,.3735)):g(vec2(Q.x,Q.z/1.0208),vec2(.3735)),x=g(vec2(Q.x,(P.y-.033)/.6927),vec2(.747,.253)),t=y*w.y+x*w.z;
- if((w.y>.5?y.a:x.a)<.3)discard;
+ float e=-1.57-P.x;vec4 t;   // the painting has a gap between the ends of the arms: there the wood of both arms runs on, mirrored, and one passes into the other. join: how far back it is taken from
+ if(e>0.){vec3 Q=vec3(-1.57+e*join,P.y,max(abs(P.z),.09)+e*join);t=mix(wood(Q*vec3(1.,1.,-1.),m.y,w),wood(Q,m.y,w),smoothstep(-.07,.07,P.z));}else t=wood(P,m.y,w);
+ if(t.a<0.)discard;
  if(!gl_FrontFacing){gl_FragColor=vec4(pow(vec3(.05,.028,.014)+vec3(.20,.09,.025)*sap*(.8+.2*sin(T*2.2))*max(n.y+.5,0.),vec3(.85)),1.);return;}
  vec3 a=t.rgb;float o=q.y,l=dot(a,vec3(.35,.5,.15));vec3 L=normalize(vec3(-.5,.8,.55));n=normalize(n+vec3((l-.3)*.25,0.,0.));float d=dot(n,L),r=max(d*.5+.5,0.);d=max(d,0.);
  vec3 c=a*(.10+.55*r*r*o+1.25*d*o)+vec3(1.,.8,.55)*pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),22.)*.22*o*(.35+l*1.6);
@@ -139,7 +140,7 @@ function ship(to, s, t){   // t: seconds. false until there is something to show
   if (e > 0) { gl.viewport(0, cv.height - h, w, h); use('eddy', {T:t, on:e, y:h / w, at:[.1 * Math.sin(t * .11), .08 * Math.sin(t * .17)]}); only(B.quad, 2); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.viewport(0, cv.height - h + up, w, h); }   // in the Eddy she rides its turning, and it winds round behind her
   gl.enable(gl.DEPTH_TEST);
   const air = (face, on) => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); gl.cullFace(face); gl.depthMask(false); use('air', {R, V, S:[1.95, .88, 1.22], T:t, warm:on, eddy:s.eddy}); only(B.ball, 3); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, B.bi); gl.drawElements(gl.TRIANGLES, B.bn, gl.UNSIGNED_SHORT, 0); gl.disable(gl.CULL_FACE); gl.depthMask(true); gl.disable(gl.BLEND); };
-  gl.bindTexture(gl.TEXTURE_2D, B.skin); const o = SHIP_MESH.tree; use('hull', {R, V, T:t, grow:grown * (1 - .07 * e * (1 - grown) * (1 + Math.sin(t * .8))), big, sap:s.sap, fire:s.fire / 10, hub:[o[0], o[1] + .3, o[2]]}); hullMesh();
+  gl.bindTexture(gl.TEXTURE_2D, B.skin); const o = SHIP_MESH.tree; use('hull', {R, V, T:t, grow:grown * (1 - .07 * e * (1 - grown) * (1 + Math.sin(t * .8))), big, sap:s.sap, fire:s.fire / 10, join:.3 + 1.3 * Math.max(0, Math.min(1, (s.w - 59) / 3)), hub:[o[0], o[1] + .3, o[2]]}); hullMesh();   // join: while the wounds near the ends of the arms are open (59 are mended before the last of them closes) the wood there comes from close by, or they would show twice
   air(gl.FRONT, 1);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
   for (const [b, n, m, d] of [[B.lights, s.lights ? SHIP_MESH.lights.length : 0, 0, .017], [B.tips, Math.min(s.fire, SHIP_MESH.tips.length), 1, .042]]) if (n) { use('dots', {R:R.map(x => x * big), V, T:t, z:d * w, flame:m, col:[.45, .95, 1]}); only(b, 3); gl.drawArrays(gl.POINTS, 0, n); }
