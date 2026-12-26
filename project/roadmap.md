@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.62.1). **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.63.0). **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -78,6 +78,7 @@ Last updated: 2026-12-26 (0.62.1). **Order (owner, 2026-12-26):** everything els
 - 0.61.0 no "you" in any text, and four moments for Tally.
 - 0.62.0 years three to five on Tessaly, nurseries, halls, and the likeness of the wildlife to the boarders.
 - 0.62.1 a tab that stood still no longer saves over a newer game from another tab, and each save names the version that wrote it.
+- 0.63.0 five new memories, one with each section of Act II, and a second storey on the Grafts page.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -93,7 +94,9 @@ Last updated: 2026-12-26 (0.62.1). **Order (owner, 2026-12-26):** everything els
 
 ## 3. Depth
 - **The Roots page** refills in every life; the Plumb root (0.51.0) takes what the others have no room for.
-- **A larger memory tree:** 9 memories for sale now, the ninth from orbit on (0.50.0), CIFI has about 217 loop mods. Changes the balance.
+- **A larger memory tree:** 14 memories since 0.63.0, the last from orbit on.
+- **What comes after 0.62.1:** option 1 is done with 0.63.0. Still open, with numbers: small polish (paintings in the Log and the pop-ups, the Eddy sooner in the turnings), roots that remember, growth marks, sap past 1.3e600: https://claude.ai/artifact/ETK341PKppzuRHok7vpmPN; scripts: `after-062/next/`. No options yet: more sound, ideas from other games.
+- **Found by the cold review of 0.63.0, for the owner:** the rewards for Grafts won speak of "the memories of sap and the fire", two each now, and give levels to one of each; "A second storey" in games long in orbit.
 - **More feats:** done with 0.44.0, up to the hive ship, and 0.45.0, up to the last of the stray turnings.
 - **New bark waited for Ash glaze:** done with 0.45.0. Options and numbers for what comes next, measured on 0.44.0: https://claude.ai/artifact/AZMz9yZjiDdaScTWwUhVfR; scripts: `after-044/`.
 - **What comes after 0.45.0:** option 1 is done with 0.46.0. The others, with numbers, are still open: https://claude.ai/artifact/3W3Xy2wRokzpdEf5BjWSoy; scripts: `after-045/`.

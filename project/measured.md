@@ -211,7 +211,7 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 
 ## The memory after orbit, moved from the handover with 0.58.0
 - Owner's pick "A new memory after orbit" (2026-12-25), "All hands" on the page, `lasting` in the code: a line in `MEMORY` with `orbit:true` (`memOpen` asks `farOpen`: at home, from orbit on) and `last:true` (no last level to show). It counts in `allV`. The save has it only from level 1 on (`plain`). Tests: `ninth` in `browser.js`. Scripts: `lasting-memory/`.
-- From orbit on the page is `SPOT.crown` with `menu-crown.webp` (`tools/art/ninth.py`), `UP` 78 higher than `SPOT.grafts`: whoever moves a bowl makes both pictures anew.
+- From orbit on the page is `SPOT.crown` with `menu-crown.webp`. Since 0.63.0 it has the second storey too, see the next part.
 
 ## Pulse rings, moved from the handover with 0.59.0
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
@@ -241,3 +241,15 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 ## The root after orbit (0.51.0), moved from the handover with 0.62.0
 - Owner's pick "A new root without a last level" (2026-12-25), "Plumb root" on the page, `below` in the code: a line in `GRAFTS` with `orbit:true` (`graftOpen` asks `farOpen`) and `last:true`. Everything ×1.01 a point, in `allV`; the reward of Roots counts for it (`graftAt`). The switch fills the nine first (`graftNext`), and so does "Like last life" (`planNext`, `plumbRest`; owner's pick). The save has it only from one point on (`plain`), and holds up to `ORDER_MAX` 1,000 points, placed or planned: a root with more levels must raise it. Tests: `plumb` in `browser.js`. Scripts: `lasting-root/`.
 - From orbit on the page is `SPOT.taproot` with `menu-taproot.webp` (`tools/art/tenth.py`), 100 taller than `SPOT.roots`: whoever moves a bowl makes both pictures anew.
+
+## The five memories of Act II (0.63.0)
+- Owner's picks "Five new memories" and "Ten times cheaper" (2026-12-26). `mdead`, `mgrow`, `mtend`, `mfire`, `msap` in `MEMORY`, each with the `sec` that opens it. `LATE_MEM` keeps those without a level out of the save. Tests: `storey` and `ninth` in `browser.js`, "five" in the rules and save tests.
+- `vGrafts` shows `SPOT.grafts` (8 bowls), `SPOT.bough` (13, `coreSeen` past `ACT1` or `S.early`, 146 higher) or `SPOT.crown` (14, from orbit on at home, 196 higher), with `menu-grafts`, `menu-bough` and `menu-crown.webp`. The last two come from `tools/art/storey.py`: whoever moves a bowl makes all three anew.
+- Hours from the start to orbit, 0.62.1 / the first prices (ten times dearer) / as built: always open with returns by themselves 17.07 / 16.75 / 16.64; looks of 10 minutes with returns by themselves, 4 starts, 26.02 / 25.97 / 26.04; returns by hand, looks of 2, 3, 4, 5, 6 and 8 minutes from 8, 11 and 15 h, 45.07 / 45.99 / 45.39. Stronger levels (×5) at the first prices: 46.08. A single game moves by up to 6 h, because one missed evening costs the night: compare averages only. Scripts: `five-memories/pace/`.
+
+## The long brake, moved from the handover with 0.63.0
+- **The long brake** (0.53.0) is story alone (owner): from Turnover to the edge of the Tessaly system, never pausing, also under the fight (`downhill`).
+
+## Two old finds, moved from the review checklist with 0.63.0
+- 0.3.3 (cold review): single bot runs and averages side by side without saying which is which; keyboard focus is lost when a tap rebuilds the page (left as it is).
+- 0.3.2 (cold review): switches saved as on before the player could see them; a story text that names one way to reach a moment when there are two.

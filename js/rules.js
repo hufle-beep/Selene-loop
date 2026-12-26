@@ -55,7 +55,7 @@ const SECTIONS = [
   {id:'heartwood', name:'The Heartwood',      sub:'Mind \u00b7 navigation and WARDEN',       at:1e28, quick:1.35, hull:true},
   {id:'gardens',   name:'The Canopy Gardens', sub:'Life \u00b7 food, water and light',                at:1e45, quick:1.4},
   {id:'ember',     name:'The Ember Crown',    sub:'Fire \u00b7 the Hearth Tree',          at:1e75},   // makes no pulse shorter: its fire makes each one count more often
-  // Act II (owner's pick, 2026-12-23): five sections along the current, found after the kindling, each with one more upgrade in place of one for every menu.
+  // Act II (owner's pick, 2026-12-23): five sections along the current, found after the kindling, each with one more upgrade in place of one for every menu, and since 0.63.0 one grafted memory.
   // was: what it took before 0.29.0. From Turnover on it takes more since, or a game that never uses the Eddy would be the fastest (measured for the pick).
   // They make no pulse shorter either: at 0.1 s it has been as short as it gets since the Crown.
   {id:'current', name:'The Long Current',     sub:'Act II \u00b7 Selene gathers speed',        at:1e108, act:2},

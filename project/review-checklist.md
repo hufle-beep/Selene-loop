@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.63.0 (cold review): a reward text that names things by what they do, once a second thing does the same; "above all it knows" told to games that already have what hangs higher; a page keyed to how many rows it has, though which ones can change.
 - 0.62.1 (cold review): an answer that is out of date by the time it arrives; a question left open when what it was about is replaced.
 - 0.61.0 (cold review): new wording leaves a negated check that can no longer fail; a story that answers another, told in the same look; a text that names a button only one state of the page has.
 - 0.60.0 (cold review): a limit on loading taken from today's bonus cuts what was begun under yesterday's; a share of "this year's" things that treats a kind new this year like the others; "nothing new" that was true until a second kind of reward came.
@@ -67,5 +68,3 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.2.0 (planted faults): a memory's effect text, the switch to scientific numbers at 1e36 and the rounding of a tampered save had no test; neither had a return at exactly the rings needed.
 - 0.3.0 (cold review): inherited names such as `constructor` in id lists of a tampered save, "off by default" against "chosen off" in old saves, and the root `README.md` when a rule changes.
 - 0.3.1 (cold review): lives saved under older amounts can show an overfull ring until the next pulse; `tools/bot.js` must still play older rules (`JS=<folder>`).
-- 0.3.3 (cold review): single bot runs and averages side by side without saying which is which; keyboard focus is lost when a tap rebuilds the page (left as it is).
-- 0.3.2 (cold review): switches saved as on before the player could see them; a story text that names one way to reach a moment when there are two.
