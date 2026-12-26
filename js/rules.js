@@ -446,7 +446,10 @@ function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROW
 // Forage, crystals and Selene's own wood pay for it (a: of each); on is what a building strengthens, from the year on which its kind comes. A kind of which ATTUNE stand is attuned: it plants itself, for good.
 // A year ends once all it has room for stands and its fights are won. So far there are GROUND_YEARS of five; the next ones take up a finished site where it stands.
 const GROUND_YEARS = 2, ROOM = 10, ATTUNE = 5, SITE_G = 1.24, SITE_P = 10, SITE_UP = 1.13, SITE_S = 60, SITE_SG = 1.1;
+// The core of the site is a hearth tree in its middle (owner, 2026-12-26): it turns the magic of the place into energy. It comes first, nothing else grows before it stands, and each of its levels strengthens all that is gathered and the guard (SITE_TREE).
+const SITE_TREE = 1.05;
 const BUILDS = [
+  {id:'tree',  a:[2, 1, 2], from:1, on:'all'},
   {id:'home',  a:[3, 1, 2], from:1, on:''},
   {id:'store', a:[2, 0, 1], from:1, on:'forage'},
   {id:'hedge', a:[1, 0, 2], from:1, on:'guard'},
@@ -889,7 +892,8 @@ function land(S, place){
 }
 function choosePlace(S, place){ if (!groundOpen(S) || landed(S) || !PLACES.some(x => x.id === place)) return false; S.land.place = place; return true; }
 const groundV = powers(GROUND_V), gV = (S, id) => groundV(S.land.core[id]), upV = powers(SITE_UP), upHalf = powers(Math.sqrt(SITE_UP)), siteG = powers(SITE_G), siteSG = powers(SITE_SG), wildG = powers(WILD_G);
-const buildOpen = (S, i) => landed(S) && BUILDS[i].from <= S.site.y;
+const treeV = powers(SITE_TREE);
+const buildOpen = (S, i) => landed(S) && BUILDS[i].from <= S.site.y && (i === 0 || S.site.lv.tree > 0);
 const buildMax = S => ROOM * S.site.y;                                             // so many of each kind have room this year
 const buildCost = (S, i) => { const c = SITE_P * siteG(S.site.lv[BUILDS[i].id]), a = BUILDS[i].a; return [a[0] * c, S.site.y < 2 ? 0 : a[1] * c, a[2] * c]; };   // crystals are found from the second year on
 const buildSecs = (S, i) => Math.max(1, Math.ceil(SITE_S / gV(S, 'grow') * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
@@ -897,20 +901,20 @@ const attuned = (S, i) => S.land.att[i];
 const siteWork = S => 8 + 4 * S.site.y;                                            // K-7s who gather
 // Forage, crystals and wood a second. Her wood hangs on the length of her best sap alone, so a player far ahead can't skip the ground
 function siteRates(S){
-  const W = S.site, h = siteWork(S), two = W.y > 1;
-  return [gV(S, 'forage') * h / (two ? 3 : 2) * .12 * upV(W.lv.store), two ? gV(S, 'crystal') * h / 3 * .05 * upV(W.lv.well) : 0, gV(S, 'wood') * .35 * logSap(S, S.best) / 234 * upHalf(W.lv.store + W.lv.well)];
+  const W = S.site, h = siteWork(S), two = W.y > 1, all = treeV(W.lv.tree);
+  return [all * gV(S, 'forage') * h / (two ? 3 : 2) * .12 * upV(W.lv.store), two ? all * gV(S, 'crystal') * h / 3 * .05 * upV(W.lv.well) : 0, all * gV(S, 'wood') * .35 * logSap(S, S.best) / 234 * upHalf(W.lv.store + W.lv.well)];
 }
 function plantSite(S, i){
   if (!BUILDS[i] || !buildOpen(S, i)) return false;
   const W = S.site, id = BUILDS[i].id, c = buildCost(S, i); if (W.left[id] > 0 || W.lv[id] >= buildMax(S) || W.forage < c[0] || W.crystal < c[1] || W.wood < c[2]) return false;
   W.forage -= c[0]; W.crystal -= c[1]; W.wood -= c[2]; W.left[id] = buildSecs(S, i); return true;
 }
-const siteFull = S => BUILDS.every((x, i) => !buildOpen(S, i) || S.site.lv[x.id] >= buildMax(S));
+const siteFull = S => BUILDS.every((x, i) => x.from > S.site.y || S.site.lv[x.id] >= buildMax(S));
 const wildLeft = S => WILD * S.site.y - S.site.wild;                               // fights still to come this year
 const siteDone = S => S.site.y >= GROUND_YEARS && siteFull(S) && wildLeft(S) <= 0;
 const wildHp = S => WILD_HP * wildG(S.site.wild);
 const guardV = S => { const m = S.site.met, i = STANDS.findIndex(x => x.id === S.land.stand); return 1 - LEARN * (i < 0 ? (m[0] + m[1] + m[2]) / 3 : m[i]); };   // what the wild has left of the Thorns' strength
-const guardPow = S => gV(S, 'guard') * upV(S.site.lv.hedge) * Math.pow(1 + S.site.xp, THORN_XP) * guardV(S);
+const guardPow = S => gV(S, 'guard') * treeV(S.site.lv.tree) * upV(S.site.lv.hedge) * Math.pow(1 + S.site.xp, THORN_XP) * guardV(S);
 function setStand(S, id){ if (id && !STANDS.some(x => x.id === id)) return false; S.land.stand = id; return true; }
 // One second on the ground; rate as siteRates says, worked out anew when something has grown
 function siteTick(S, auto){
@@ -935,7 +939,7 @@ function siteRun(S, hold){
 // How far the site has come, in steps: STEPS for every year behind it, and of this year by what has been planted and stands
 function siteSteps(S){
   if (!landed(S)) return 0; const W = S.site; let have = 0, all = 0;
-  BUILDS.forEach((x, i) => { if (buildOpen(S, i)) { all += ROOM; have += Math.max(0, W.lv[x.id] - ROOM * (W.y - 1)); } });
+  BUILDS.forEach(x => { if (x.from <= W.y) { all += ROOM; have += Math.max(0, W.lv[x.id] - ROOM * (W.y - 1)); } });
   return STEPS * (W.y - 1) + Math.floor(STEPS * have / all);
 }
 const groundGain = S => Math.max(0, stepSum(siteSteps(S)) - stepSum(S.land.best));    // ground memories the Eddy would set now
