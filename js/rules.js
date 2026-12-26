@@ -445,9 +445,9 @@ function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROW
 // The ground (owner's picks "One site, five years" and "First two years, guard and learning", 2026-12-26). K-7s plant the seeds of buildings at one site on Tessaly, the Thorns guard it, and once every second it grows.
 // Forage, crystals and Selene's own wood pay for it (a: of each); on is what a building strengthens, from the year on which its kind comes. A kind of which ATTUNE stand is attuned: it plants itself, for good.
 // A year ends once all it has room for stands and its fights are won. So far there are GROUND_YEARS of five; the next ones take up a finished site where it stands.
-const GROUND_YEARS = 2, ROOM = 10, ATTUNE = 5, SITE_G = 1.24, SITE_P = 10, SITE_UP = 1.13, SITE_S = 60, SITE_SG = 1.1;
+const GROUND_YEARS = 2, ROOM = 10, ATTUNE = 5, SITE_G = 1.28, SITE_P = 10, SITE_UP = 1.13, SITE_S = 60, SITE_SG = 1.1;
 // The core of the site is a hearth tree in its middle (owner, 2026-12-26): it turns the magic of the place into energy. It comes first, nothing else grows before it stands, and each of its levels strengthens all that is gathered and the guard (SITE_TREE).
-const SITE_TREE = 1.05;
+const SITE_TREE = 1.03;
 const BUILDS = [
   {id:'tree',  a:[2, 1, 2], from:1, on:'all'},
   {id:'home',  a:[3, 1, 2], from:1, on:''},
@@ -459,7 +459,7 @@ const BI = {}; BUILDS.forEach((x, i) => { BI[x.id] = i; });
 const PLACES = [{id:'coast'}, {id:'river'}, {id:'height'}];   // where she lands: another picture and other words, none of them stronger
 // The guard. What lives on Tessaly comes in WILD fights a year, each harder than the last. It learns: of three ways to stand guard it resists the more, up to LEARN, the more it meets them, over LEARN_S seconds, and forgets what it no longer meets.
 // Sharing the Thorns out evenly beats any one way and any changing by hand (measured), so nothing is won by playing by hand.
-const STANDS = [{id:'reach'}, {id:'wall'}, {id:'snare'}], WILD = 12, WILD_HP = 600, WILD_G = 1.16, LEARN = .8, LEARN_S = 1800, THORN_XP = 2 * Math.log(1.08);
+const STANDS = [{id:'reach'}, {id:'wall'}, {id:'snare'}], WILD = 12, WILD_HP = 800, WILD_G = 1.16, LEARN = .8, LEARN_S = 1800, THORN_XP = 2 * Math.log(1.08);
 // Ground memories (owner, 2026-12-26: "The site doesn't stay, since time resets, though Selene learns"). The Eddy takes the site and pays for its steps, STEPS a year: 1 for the first, 2 for the second and so on, only for steps past her furthest.
 // They are placed like core memories, the next level one dearer than the last. Paid in full each time, eight quick trips halved the way to the fifth year (measured).
 const GROUND = [{id:'grow'}, {id:'forage'}, {id:'crystal'}, {id:'wood'}, {id:'guard'}], GROUND_V = 1.3, STEPS = 4;
