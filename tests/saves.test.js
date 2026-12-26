@@ -422,3 +422,9 @@ test('a site past its second year comes through a save whole, as version 9; a yo
 test('a building under way keeps its time over a reload, also when nurseries have grown since it was planted', () => {
   const S = R.fromSave(two('v9-halls.json')); S.site.left.home = 0; S.site.lv.home = 30; S.site.lv.nursery = 0; S.site.forage = S.site.crystal = S.site.wood = 1e12; assert.ok(R.plantSite(S, 1)); const n = S.site.left.home; S.site.lv.nursery = 30; assert.ok(n > R.buildSecs(S, 1)); assert.equal(R.fromSave(JSON.parse(R.toSave(S))).site.left.home, n);
 });
+test('the text the screen writes names the version that wrote it, and the mark changes nothing in the game', () => {
+  const d = path.join(__dirname, 'fixtures'); let n = 0;
+  for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))), {by, ...o} = JSON.parse(R.signed(S)); assert.equal(by, R.BUILD, f); assert.deepEqual(o, JSON.parse(R.toSave(S)), f); assert.equal(R.toSave(R.fromSave(JSON.parse(R.signed(S)))), R.toSave(R.fromSave(JSON.parse(R.toSave(S)))), f); n++; }
+  assert.ok(n >= 45); for (const by of [null, 5, {}, '<b>']) { const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(R.toSave(R.fromSave({...o, by})), R.toSave(R.fromSave(o))); }
+  assert.ok(!/toSave\(/.test(fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8')), 'the screen writes no save without it');
+});

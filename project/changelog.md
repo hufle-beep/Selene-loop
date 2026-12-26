@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.62.1 (2026-12-26): two open tabs, and a mark in each save
+Pick: "Tabs and mark", option 1 of the options for the small technical repairs after 0.62.0.
+- **Two open tabs on one slot:** a tab that stood still for 3 s or more could wake up, still read the old save and write it over the newer game of the other tab. It now asks the browser which tab the slot belongs to before it plays or saves (Web Locks). Without locks it waits 1.5 s for the messages on their way. The Android app has only one page and never asks.
+- **Measured** with one tab held up on purpose: the newer game was lost in 8 of 16 tries in 0.62.0, in 3 of 16 with the wait alone, and in 0 of 12 with the repair as built, half of them on a busy computer.
+- **A mark in each save:** `by`, the version that wrote it. It changes nothing in the game, and loading drops it.
+- **Save:** 14 characters more, 9,532 in place of 9,518 for the fullest site. All 45 test saves load to the same game as in 0.62.0, and 0.61.0, 0.55.0, 0.45.0, 0.30.0 and 0.20.0 treat them alike with and without the mark. The save version stays 9.
+- **Closed without a change:** wildlife that learns up to 90% (20.2 h in place of 20.0 with the Thorns shared out evenly, 88.6 in place of 50.8 all on one way), and a newly opened root going to its old place at once (orbit at most 11 minutes sooner).
+- **Left as it is:** a standstill under 3 s is not asked about. Leaving the page right after a longer one skips its last save, at most about 15 s of taps. A browser without locks takes no taps for the 1.5 s it waits.
+- **Cold review:** nothing high. Fixed: an answer from before a second standstill was trusted; a game that stopped with an error while a question was open stood still until a reload. Both have a test now.
+- **Planted faults:** the changed lines of the rules have no place for one.
+- **Balance and pace:** no change.
+
 ## 0.62.0 (2026-12-26): the whole site on Tessaly
 Pick: "The whole site, with the likeness", parts A, B, C, E and F of the options after 0.61.0. Texts by Fable and the pictures, after a first look.
 - **Years three to five:** room for 50 of a kind and 60 fights in all. Year three opens nurseries (everything grows quicker), year four halls (more forage, crystals and wood). Prices and the wildlife grow more slowly from the third year on, or the site would have taken about 190 h.
@@ -98,10 +110,3 @@ Pick: "Hive first, then she scans the system", option 1 of the options for the h
 - **Cold review:** 1 high, 2 medium and 6 low findings. Fixed: both new story moments were lost to whoever was away until the chart was done; the Eddy's page still named a good time while only the hive was missing; "Tessaly" spoke of the hive cut loose in older games that still have it; the switch for husks was not announced to games past the Watch; help lines, `README.md` and the report.
 - **Planted faults:** 52, all there was room for on the changed lines. 50 caught; the two missed, both at exactly the sap needed, have tests now.
 - **Full check:** one old browser check read a word that shows for 2.6 s, too late on a slow machine. It now notes every word there was.
-
-## 0.53.0 (2026-12-25): the long brake, told
-Pick: "The long brake", option 1 of the options after 0.52.0, which the owner then made a story beat alone: "It's a story beat, no additional mechanics required for it." First look: "Version B, Downhill" (Fable).
-- **Turnover** says that Selene has been running close to the speed of light, and that the fire needs until the edge of the Tessaly system to slow her.
-- **"Downhill",** a new story moment, once, after the first ten boarders in the Contested Boughs: the fire has slowed her at every pulse since Turnover, and the Thorns fight braced against the lean. At ten boarders every bot run reached it before Tessaly; a ground won there would have been too late, none was.
-- **Tessaly** says that the long brake is over at the edge of the system. Before, she was still braking further in.
-- **Rules, balance, pace and saves:** no change. The Ship log can hold one new entry, `downhill`. A game already at Tessaly sees it only after going back through the Eddy.

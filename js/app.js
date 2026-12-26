@@ -63,13 +63,13 @@ function readSlot(i, anyway){   // {S, how}: how = ok, copy (the save was damage
 const names = bad => `${bad.slice(0, 3).join(', ')}${bad.length > 3 ? ` and ${bad.length - 3} more` : ''}`;
 // at is the moment played up to, also while the page is hidden; what a catch-up still has to play is in the save too (S.run). Says whether the game is saved.
 function save(){
-  if (halted || !S) return false; if (!late) { unread = false; const now = get(K.slot(slot)); if (unread) { noRoom(); return false; } if (now && now !== known) { elsewhere(); return false; } }   // another page has played this slot on, and its message never came: the newer game stays
+  if (halted || !S || !sure()) return false; if (!late) { unread = false; const now = get(K.slot(slot)); if (unread) { noRoom(); return false; } if (now && now !== known) { elsewhere(); return false; } }   // another page has played this slot on, and its message never came: the newer game stays
   S.at = last; const bad = holes(S); if (bad.length) { stop(bad); return false; }
   let found = null; if (late) { unread = false; const w = get(K.slot(slot)); copies(slot); if (unread || w && !keepBefore(w)) { noRoom(); return false; } late = false; found = w; }   // begun without the save: nothing is written until it can be read again, and kept
-  const t = toSave(S); storeOk = true; if (!put(K.slot(slot), t)) { noRoom(); return false; } known = t;
+  const t = signed(S); storeOk = true; if (!put(K.slot(slot), t)) { noRoom(); return false; } known = t;
   FAULT.hide('store'); put(K.cur, String(slot)); keepCopy(t); if (found) lookAt(read(found, 'Before a change of game'), null); return true;
 }
-function noRoom(){ FAULT.show('store', 'The game can\u2019t save on this device right now. Copy the save and keep the text before closing the game.', [['Copy the save', () => toSave(S)]]); }
+function noRoom(){ FAULT.show('store', 'The game can\u2019t save on this device right now. Copy the save and keep the text before closing the game.', [['Copy the save', () => signed(S)]]); }
 // The safety copies, one after the other from the oldest, so that a write that fails loses nothing.
 function keepCopy(t){
   const n = copyShift(S.at, kept); if (n) copyOk = true;
@@ -100,11 +100,11 @@ function open(i, fresh, anyway){   // false when the slot can't be opened by thi
   const r = fresh ? {S:null, how:'empty'} : readSlot(i, anyway);
   if (r.how === 'newer' || r.how === 'full' || r.how === 'unread' || r.how === 'fault') { if (!S) { slot = i; S = newGame(Date.now()); halted = true; } wait(i, r); return false; }   // nothing is written: the save waits for the right version
   slot = FAULT.slot = i; halted = false; known = r.raw && r.how === 'ok' ? r.raw : get(K.slot(i)); kept = COPY_AGE.map((x, n) => { const o = parse(get(K.copy(i, n))); return o ? o.at : NaN; });
-  S = r.S || newGame(Date.now()); last = Date.now();
+  hold(i); S = r.S || newGame(Date.now()); last = Date.now();
   featSeen.S = S; featSeen.n = r.S && Object.hasOwn(parse(r.raw) || r.S, 'feats') ? S.feats.length : 0; featSeen.home = (mainOf(S).feats || []).length;   // before anything is played, so what a short absence met is told too; a game from before feats is told of all it has
   const lost = r.safe ? ' The damaged one is set aside, under Safety copies.' : '', broke = r.bad && r.bad.length ? ` Broken: ${names(r.bad)}.` : '';
   const note = {copy:`This slot\u2019s save was damaged or missing. The newest good copy was loaded. It was made ${ago(r.at)}.${broke}${lost}`, holes:`Some numbers in this slot\u2019s save were broken, and there was no good copy, so they start from 0.${broke}${lost}`, damaged:`This slot\u2019s save was damaged and there was no copy, so a new game was started.${lost}`}[r.how];
-  if (r.S) put(K.bak(i), r.raw || toSave(r.S));   // as it was read, before this build changes anything in it
+  if (r.S) put(K.bak(i), r.raw || signed(r.S));   // as it was read, before this build changes anything in it
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
   if (!r.S && !late) drop(K.bak(i));
   key = {}; busy = false; dlgAct = null; dlgQ.length = 0; trialWas = S.trial; if ($('dlg').open) $('dlg').close();
@@ -119,7 +119,7 @@ function alone(d){ dlgQ.length = 0; dlgAct = null; if ($('dlg').open) $('dlg').c
 const copied = (t, d) => FAULT.copy(t, ok => say(ok ? {...d, get x(){ return d.x + '<p class="dim" role="status">Copied.</p>'; }} : {h:'Copy this text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done', () => say(d)]]}));   // back to the pop-up d afterwards
 function stop(bad, e){   // a broken number is never saved, and neither is a game in which the rules failed halfway (e): it stands still, and the time counts as time away once it goes on
   halted = true; const r = (unread = false, get(K.slot(slot))), lost = unread, c = r && read(r), why = e ? `${e && e.stack || e}` : `Broken numbers: ${bad.join(', ')}`;
-  let t = `Selene Loop ${BUILD}\n${new Date().toISOString()}\n${why}\n`; try { t += toSave(S); } catch (x) {}
+  let t = `Selene Loop ${BUILD}\n${new Date().toISOString()}\n${why}\n`; try { t += signed(S); } catch (x) {}
   const d = {upd:true, col:true, h:'The game has stopped', get x(){ return `<p>${e ? 'The game made a mistake it can\u2019t get past. The save was not touched.' : `A number in the game broke (${esc(names(bad))}). Nothing broken was saved.`}</p><p>${c && c.s ? `The last good save was made ${ago(c.at)}.` : lost ? 'The last save can\u2019t be read right now.' : c && c.err ? 'This version of the game can\u2019t open the last save. It was left as it is.' : 'There is no earlier save in this slot.'}</p>${APP && updTxt ? `<p>${esc(updTxt)}</p>` : ''}`; },
     b:[[c || lost ? 'Go on from the last good save' : 'Start again', () => { if (open(slot)) go('grow'); }], ...(e ? newer(() => d) : []), ['Choose a safety copy', () => listCopies(stopped)], ...(c ? [['Copy the last good save', () => copied(r, d)]] : []), ['Copy the details', () => copied(t, d)], ...others(slot)]};
   stopped = () => say(d); alone(d);
@@ -130,6 +130,26 @@ function guard(f, ...a){ try { return f(...a); } catch (e) { broke(e); } }
 function broke(e){ if (halted) { FAULT.report(e && e.message || e, e && e.stack); if (!$('dlg').open && stopped) part(stopped); return; }   // something in the way on failed too: back to where it began
   console.error(e); busy = false; if (!S) S = newGame(Date.now()); stop([], e); draw(); }
 const part = (f, ...a) => { try { f(...a); } catch (e) { FAULT.report(e && e.message || e, e && e.stack); } };   // one thing on the screen: if it fails, the others and the game go on
+// Two tabs on one slot. A tab that stood still (put to sleep by the browser, or on a computer with too much to do) can wake up and still read the old save, before it hears that another tab has played on, and
+// would write over the newer game. So the tab that opens a slot takes a lock on it, and one that has stood still asks the browser whose the lock is before it plays or saves anything.
+// Without locks (an older browser) it waits for the messages that are on their way. The app has only one page and never asks.
+const STILL = 3000, WAIT = 1500, NO_ANSWER = 5000, LOCKS = navigator.locks && navigator.locks.query ? navigator.locks : null;
+let beat = Date.now(), asking = 0, claim = null;   // beat: when this page last ran. asking: the number of the question that is open, 0 without one. claim: {base, own}, the names of the locks this page took
+function hold(i){   // a question still open was about the slot as it was, so it ends here
+  beat = Date.now(); asking = 0; if (APP || !LOCKS) return; if (claim) claim.free(); const c = claim = {base:K.slot(i), own:`${K.slot(i)}.${Math.random()}`}, till = new Promise(f => { c.free = f; });
+  LOCKS.request(c.own, () => till).catch(() => {}); LOCKS.request(c.base, {steal:true}, () => till).catch(e => { if (claim === c && !halted && e && e.name === 'AbortError') elsewhere(); });   // own tells which of the lock holders this page is
+}
+function stood(){ const now = Date.now(), gap = Math.abs(now - beat); beat = now; return gap >= STILL; }   // whether this page has stood still since it last asked itself
+function sure(){   // false while it is not known whose the slot is: nothing is played or saved then
+  if (APP || halted) return true; if (stood()) ask(); return !asking;
+}
+let asked = 0;
+function ask(){   // whoever stands still again meanwhile asks anew, and the older answer no longer counts: see sure
+  const n = asking = ++asked, c = claim, on = () => { if (asking === n) asking = 0; }, later = () => setTimeout(on, WAIT);
+  if (!LOCKS || !c) { later(); return; }
+  setTimeout(on, NO_ANSWER);   // no answer: it goes on as a browser without locks would
+  LOCKS.query().then(q => { if (asking !== n) return; const me = q.held.find(x => x.name === c.own), b = q.held.find(x => x.name === c.base); if (!me) { later(); return; } on(); if (!halted && !(b && b.clientId === me.clientId)) elsewhere(); }, later);
+}
 function elsewhere(){ halted = true; stopped = elsewhere; alone({h:'Open somewhere else', x:'<p>This slot is being played in another tab, so this one has stopped to keep the save safe.</p>', b:[['Play here instead', () => location.reload()]]}); }
 const others = i => [1, 2, 3].filter(n => n !== i).map(n => [`${get(K.slot(n)) ? 'Play' : 'New game in'} slot ${n}`, () => { if (open(n)) go('grow'); }]);
 function wait(i, r){   // at the start the game waits here; from the Saves page the slot that is being played goes on
@@ -159,7 +179,7 @@ function versus(c, name){
   return `<table class="vs"><tr><th></th><th>Slot ${slot} now</th><th>${name}</th></tr>${row('Section', s => SECTIONS[s.sec].name)}${row('Seedling', s => s.returns + 1)}${a && a.winters || b.winters ? row('Through the Eddy', s => s.winters) : ''}${row('Most sap in a life', s => fmtSap(s, s.best))}${row('Echoes, all in all', s => fmt(s.echoesAll))}${row('Time grown', s => hrs(s.ms))}${a0 && inside(a0) || inside(c.s) ? row('Stray turning', s => { const t = inside(s === a ? a0 : c.s); const x = s === a ? a0 : c.s; return t ? `${t.replace(/^.*\u201c(.*)\u201d$/, '$1')}, ${hrs((x.trial ? x : x.beside[0]).ms)}` : 'none'; }) : ''}${row('Saved', s => s === a && a0 === S ? 'now' : ago((s === a ? a0 : c.s).at))}</table>
     ${c.bad.length ? `<p class="bad">Some numbers in it are broken and start from 0: ${esc(names(c.bad))}.</p>` : ''}${a && played(a0) > played(c.s) ? `<p class="bad">The game in slot ${slot} has grown for longer.</p>` : ''}${a ? `<p>The game in slot ${slot} now is kept under Safety copies.</p>` : ''}`;
 }
-function load(c){ const s = c.s; s.at = s.at || Date.now(); if (swap(toSave(s))) { go('grow'); toast('Save loaded'); } }
+function load(c){ const s = c.s; s.at = s.at || Date.now(); if (swap(signed(s))) { go('grow'); toast('Save loaded'); } }
 
 /* ----- pop-ups ----- */
 const dlgQ = [], HOLD = 400; let dlgAct = null, shown = 0;   // shown: when the open pop-up came up. For HOLD ms it takes no answer, or the second of two quick taps would answer what nobody has read
@@ -326,7 +346,7 @@ function beats(){
 const stay = () => { if (!tabOpen[tab]()) go('grow'); };   // the Eddy has gone by itself, and the open page starts over with everything else
 const byItself = m => toast(`${S.trial ? 'The core found the Eddy by itself and' : 'The Eddy took her by itself. The core'} has set ${memories(coreSum(S) + S.pts - m)}`);   // m: the core memories before
 function tick(){
-  if (halted || busy || !S) return;
+  if (halted || !S || !sure() || busy) return;
   const now = Date.now(); let dt = now - last;
   if (dt < 0) { last = now; return; }   // the device's clock was set back
   if (dt > 5000) { gone(dt); return; }
@@ -1061,8 +1081,8 @@ const ACT = {
   slot(i){ if (save() && open(+i)) go('grow'); }, copies(){ listCopies(); },   // not saved: the bar or the pop-up says why, and the game stays
   wipe(){ say({h:`Start slot ${slot} over?`, x:'<p>A new game begins in this slot. The one there now is kept under Safety copies. The other slots stay as they are.</p>', b:[['Keep playing'], ['Start over', () => { if (swap(null)) go('grow'); }, 'warn']]}); },
   updcheck(){ checkUpdate(true); }, updget(){ if (!APP || updBusy) return; if (newest && newest <= mine) return upd(`This is the latest build (${mine}).`); updBusy = true; save(); upd('Downloading\u2026'); APP.downloadUpdate(APK); },
-  share(){ if (!save() && halted) return; APP.shareFile(`selene-loop-slot${slot}-seedling${S.returns + 1}.json`, toSave(S)); },
-  copy(){ if (!save() && halted) return; const t = toSave(S), show = () => say({h:'The save as text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done']]});
+  share(){ if (!save() && halted) return; APP.shareFile(`selene-loop-slot${slot}-seedling${S.returns + 1}.json`, signed(S)); },
+  copy(){ if (!save() && halted) return; const t = signed(S), show = () => say({h:'The save as text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done']]});
     try { navigator.clipboard.writeText(t).then(() => toast('Save copied'), show); } catch (e) { show(); } },
   paste(){ say({h:'Load from text', x:`<p>Paste a saved game. Both games are shown side by side before anything is loaded into slot ${slot}.</p><textarea id="in" aria-label="Saved game text"></textarea>`, b:[['Look at it', () => {
       const c = read($('in').value.trim(), ''); if (c.newer) return say({h:'This save needs a newer version', x:`<p>It was written by a later version of the game (save format ${esc(c.v)}, this one reads up to ${VERSION}). Nothing was changed. ${APP ? 'Get the update under More first.' : 'Load this page again to get the newest version.'}</p>`});
@@ -1071,7 +1091,7 @@ const ACT = {
       say({h:`Load it into slot ${slot}?`, x:versus(c, 'The text'), b:[['Load it', () => load(c)], ['Keep this game']]}); }], ['Cancel']]}); },
 };
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button'); if (!b || !sure()) return;
   if (b.dataset.dlg != null) return void ((e.timeStamp - shown >= HOLD || performance.now() - shown >= 2000 + HOLD) && guard(closeDlg, +b.dataset.dlg));   // when the tap was made counts, also on a phone that is busy just then. The second half is for a browser whose events carry another clock
   if (halted || (busy && b.dataset.act !== 'buying')) return;
   if (b.dataset.tab) return go(b.dataset.tab);
@@ -1081,7 +1101,7 @@ $('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) retur
 $('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
 document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && $('dlg').open && e.target.tagName !== 'TEXTAREA') e.preventDefault(); }, true);   // a held Enter that opened a pop-up doesn't answer it
 document.addEventListener('keydown', e => {
-  if (busy || halted || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (busy || halted || !sure() || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key >= '1' && e.key <= String(GROWTHS.length)) guard(() => { ACT.grow(+e.key - 1); beats(); draw(); }); else if (e.key === 'r' || e.key === 'R') guard(ACT.ret);
 });
 addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); next(0); } guard(tick); if (document.hidden) guard(save); });   // a hidden page rests: when it shows again, that was time away
@@ -1095,6 +1115,6 @@ if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol))
 for (const e of ['click', 'keydown']) addEventListener(e, soundReady, {passive:true, capture:true});
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
-setInterval(step, TICK); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get asleep(){ return asleep; }, set halted(v){ halted = v; }};   // for the browser checks
+setInterval(step, TICK); setInterval(sure, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get asleep(){ return asleep; }, set halted(v){ halted = v; }};   // for the browser checks
 }
