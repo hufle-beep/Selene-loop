@@ -449,20 +449,20 @@ const GROUND_YEARS = 2, ROOM = 10, ATTUNE = 5, SITE_G = 1.28, SITE_P = 10, SITE_
 // The core of the site is a hearth tree in its middle (owner, 2026-12-26): it turns the magic of the place into energy. It comes first, nothing else grows before it stands, and each of its levels strengthens all that is gathered and the guard (SITE_TREE).
 const SITE_TREE = 1.03;
 const BUILDS = [
-  {id:'tree',  a:[2, 1, 2], from:1, on:'all'},
-  {id:'home',  a:[3, 1, 2], from:1, on:''},
-  {id:'store', a:[2, 0, 1], from:1, on:'forage'},
-  {id:'hedge', a:[1, 0, 2], from:1, on:'guard'},
-  {id:'well',  a:[1, 2, 0], from:2, on:'crystal'},
+  {id:'tree', name:'Hearth tree', txt:'One, in the middle. It feeds the site, keeps its count and shields it.',  a:[2, 1, 2], from:1, on:'all'},
+  {id:'home', name:'Homes', txt:'What it is all for. A door that shuts, a roof already on, nobody in yet.',  a:[3, 1, 2], from:1, on:''},
+  {id:'store', name:'Stores', txt:'Dry rooms for what the forest gives. The K-7s bring in more forage.', a:[2, 0, 1], from:1, on:'forage'},
+  {id:'hedge', name:'Hedges', txt:'Her wood, grown close and thorned. The guard stands stronger for them.', a:[1, 0, 2], from:1, on:'guard'},
+  {id:'well', name:'Wells', txt:'A shaft of her wood down to the deep seams. More crystals come up.',  a:[1, 2, 0], from:2, on:'crystal'},
 ];
 const BI = {}; BUILDS.forEach((x, i) => { BI[x.id] = i; });
-const PLACES = [{id:'coast'}, {id:'river'}, {id:'height'}];   // where she lands: another picture and other words, none of them stronger
+const PLACES = [{id:'coast', name:'The coast', txt:'A shelf above the tide. Salt in the wind, and the sea never still.'}, {id:'river', name:'The river', txt:'A broad bend of slow brown water, with the forest down to the bank.'}, {id:'height', name:'The high ground', txt:'A bare shoulder above the forest. Long views and a great deal of sky.'}];   // where she lands: another picture and other words, none of them stronger
 // The guard. What lives on Tessaly comes in WILD fights a year, each harder than the last. It learns: of three ways to stand guard it resists the more, up to LEARN, the more it meets them, over LEARN_S seconds, and forgets what it no longer meets.
 // Sharing the Thorns out evenly beats any one way and any changing by hand (measured), so nothing is won by playing by hand.
-const STANDS = [{id:'reach'}, {id:'wall'}, {id:'snare'}], WILD = 12, WILD_HP = 800, WILD_G = 1.16, LEARN = .8, LEARN_S = 1800, THORN_XP = 2 * Math.log(1.08);
+const STANDS = [{id:'reach', name:'Long reach', txt:'The Thorns strike first, from afar, before anything touches the line.'}, {id:'wall', name:'Bark to bark', txt:'The Thorns stand close, shoulder to shoulder, and give no ground.'}, {id:'snare', name:'Snares', txt:'Resin and roots laid in the grass. What steps in is held fast.'}], WILD = 12, WILD_HP = 800, WILD_G = 1.16, LEARN = .8, LEARN_S = 1800, THORN_XP = 2 * Math.log(1.08);
 // Ground memories (owner, 2026-12-26: "The site doesn't stay, since time resets, though Selene learns"). The Eddy takes the site and pays for its steps, STEPS a year: 1 for the first, 2 for the second and so on, only for steps past her furthest.
 // They are placed like core memories, the next level one dearer than the last. Paid in full each time, eight quick trips halved the way to the fifth year (measured).
-const GROUND = [{id:'grow'}, {id:'forage'}, {id:'crystal'}, {id:'wood'}, {id:'guard'}], GROUND_V = 1.3, STEPS = 4;
+const GROUND = [{id:'grow', name:'Quick grain', txt:'Her seeds have grown here before. Every building grows faster.'}, {id:'forage', name:'Forest paths', txt:'The K-7s know where the forest keeps things. More forage.'}, {id:'crystal', name:'Crystal sense', txt:'They know which roots the crystals grow under. More crystals.'}, {id:'wood', name:'Ready billets', txt:'Selene has the wood cut before it is asked for. More wood.'}, {id:'guard', name:'Old watch', txt:'The Thorns have stood on this ground before. A stronger guard.'}], GROUND_V = 1.3, STEPS = 4;
 const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), forage:y ? 60 : 0, crystal:0, wood:y ? 40 : 0, wild:0, hit:0, xp:0, met:STANDS.map(() => 0), s});   // y: the year, 0 without a site. left: seconds until the one under way stands. met: how far each way to stand guard is known to the wild
 const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false)});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
 function newGame(now, big = false){
@@ -882,10 +882,12 @@ function watchTick(S, auto){
   if (W.hp <= 0) { W.falls++; W.st = W.k = W.hp = W.eh = 0; W.rest = REST; }
 }
 // ----- the ground -----
-const groundOpen = S => farOpen(S) && (S.land.n > 0 || !!S.told.homes);            // its pages are there: at home, from orbit on
+// Its pages are there at home, once the houses have been folded into seeds: SEEDS_MS after this time through came to orbit, so that `homes`, where they begin to grow, is behind her
+const SEEDS_MS = 600000, seedsReady = S => S.trip.from < 0 || (S.trip.t[MARKS - 1] > 0 && S.ms - S.trip.from - S.trip.t[MARKS - 1] >= SEEDS_MS);
+const groundOpen = S => farOpen(S) && (S.land.n > 0 || !!S.told.seeds);
 const landed = S => S.site.y > 0;
 // The first time she lands where and when the player says. After the Eddy she comes down by herself, once she is at Tessaly again with sap enough for orbit in one life
-const canLand = S => farOpen(S) && !landed(S) && crossed(S) && hiveLoose(S) && (S.land.n === 0 ? arrived(S) : S.life.made >= ORBIT / sapU(S));
+const canLand = S => farOpen(S) && !landed(S) && crossed(S) && hiveLoose(S) && (S.land.n === 0 ? arrived(S) && groundOpen(S) : S.life.made >= ORBIT / sapU(S));
 function land(S, place){
   if (!PLACES.some(x => x.id === place) || !canLand(S)) return false;
   S.land.place = place; S.land.n++; S.site = newSite(1, Math.floor(S.ms / 1000)); return true;
