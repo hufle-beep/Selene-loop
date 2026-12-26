@@ -2,6 +2,27 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.55.0 (2026-12-26): how Act II ends
+Pick: option 1 of the options after 0.54.0, "Finish Act II's story", with the owner's ending: "The story ends with Selene starting to grow the prefabricated houses and buildings for the colony, and preparing to pick the initial colony site. Not waking the sleepers before everything is established so they wake to ready homes." First look: version A of both texts (Fable), the view "from the Crown", drawn again in a more realistic look.
+- **"Grown to be carried",** a new last moment of Act II, in orbit, also for games that were there before. "Here Act II ends" moved to it from the entry of year 480.
+- **"Kept for the ground",** a new moment in the Long Dark at step 5 of the kindled fire. In the always open test game that was the longest stretch without a new one, 2.1 h, and falls to about 1.3. It is also told after an absence that went on past Turnover. A game already past Turnover hears of it after its next time through the Eddy.
+- **The sleepers stay asleep:** the kindling, the entry of year 480 and the first turning won with Roots had them waking.
+- **A picture for Tessaly,** in its story and in the Log. All five sections of Act II have one now.
+- **Repairs:** Tessaly's text also names WARDEN's look at the system as a condition for orbit; the Plumb root's help and story say that a point can give more than 1%; the help on the lights names nothing whose page is closed after the Eddy.
+- **Rules, balance, pace and saves:** no change. The Ship log can hold two new entries, `far` and `homes`.
+
+## 0.54.0 (2026-12-25): the hive first, then the chart of the system
+Pick: "Hive first, then she scans the system", option 1 of the options for the hive and the star charts. The owner: "The point is that the boarders don't and can't leave the Eddy." First look: version B, then more planets and an anomaly on the owner's word: "A: the bent light", with five hundred light-years and 1,200 years. Texts by Fable.
+- **The hive before Tessaly:** the edge of the system opens only once the hive is cut loose, also for those who have been there before, and in the stray turnings. Before, all eight test games reached Tessaly with the hive still attached, with visits 0.6 to 1.1 h before it went. The Eddy's hint rests while only the hive is missing, because the fight would start over. A game already at Tessaly stays there.
+- **The switch for husks** comes with the Watch in place of Tessaly. Without that the way to orbit took 39.1 h with visits. A game past that moment is told of it once.
+- **The chart of the system:** from the edge of the system on WARDEN scans it by itself, on its page and also while nobody plays: eleven parts from the outside in, seven planets, a belt, a moon, ice and the anomaly, 45 minutes in all. She settles into orbit once it is done and there is sap enough. It is made once, gives no strength, and the turnings have none. The report on time away counts the scans.
+- **Story:** two new moments, "One line at a time" and "Nothing there to bend it"; "Line T-3", "Tessaly" and the entry of year 480 are changed to fit.
+- **Hours to orbit, eight new games, 0.53.0 and 0.54.0:** 31.23 and 31.49 with visits (average of seven), 16.07 and 16.82 always open. Pinned bot times moved with the pick; `tests/pacing.test.js` lists them.
+- **Save:** one new entry, `scan`, written only while a chart is under way, so all others are written as before; no new version. All 42 older test saves load to the same text as in 0.53.0. Played on for three hours, 38 of them are the same to the last digit, three at Tessaly differ only in the chart, and one that comes to Tessaly later only in that mark of its tally. Whoever was in orbit has the whole chart. New fixture: `v2-chart.json`. Fallback branch: `fallback/2026-12-25-before-hive-first`.
+- **Cold review:** 1 high, 2 medium and 6 low findings. Fixed: both new story moments were lost to whoever was away until the chart was done; the Eddy's page still named a good time while only the hive was missing; "Tessaly" spoke of the hive cut loose in older games that still have it; the switch for husks was not announced to games past the Watch; help lines, `README.md` and the report.
+- **Planted faults:** 52, all there was room for on the changed lines. 50 caught; the two missed, both at exactly the sap needed, have tests now.
+- **Full check:** one old browser check read a word that shows for 2.6 s, too late on a slow machine. It now notes every word there was.
+
 ## 0.53.0 (2026-12-25): the long brake, told
 Pick: "The long brake", option 1 of the options after 0.52.0, which the owner then made a story beat alone: "It's a story beat, no additional mechanics required for it." First look: "Version B, Downhill" (Fable).
 - **Turnover** says that Selene has been running close to the speed of light, and that the fire needs until the edge of the Tessaly system to slow her.

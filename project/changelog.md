@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.63.0 (2026-12-26): five new memories
+Picks: "Five new memories", option 1 of the options after 0.62.1; "Picture, all texts A" after a first look (texts by Fable, picture from the owner's painting); "Ten times cheaper" once the check had shown a delay.
+- **The memories:** Clean cuts (deadwood), Close planting (growths made by growths), Banked beds (K-7 speed), Guarded coals (the fire), Level decks (all sap). One opens with each section of Act II and stays open. Twelve levels each, up to ×3; the first costs 1e10, 1e11, 1e12, 1e13 and 1e14 echoes, each further level 3.5 times more.
+- **The page:** a second storey with five bowls from the Long Current on (13 at home, 14 from orbit on). The Ember page lists Guarded coals. The story "A second storey" tells of it once, and All hands is no longer called the ninth memory.
+- **Pace,** hours from the start to orbit, 0.62.1 first: always open with returns by themselves 17.1 and 16.6; looks of 10 minutes with returns by themselves 26.0 and 26.0 (4 starts); returns by hand with looks of 2 to 8 minutes 45.1 and 45.4 (18 games). At the prices first picked the last were at 46.0, so the owner picked cheaper ones.
+- **Pinned bot times,** moved with the picks: always open to Tessaly 18.32 to 17.92 h, orbit 9.91 to 9.51 h after the kindling (7.74 to 7.37 with returns by themselves); looks of 10 minutes 20 to 19.78, of 3 minutes 24.25 to 30.35 (this one start misses an evening and waits for the morning); returns by themselves, looks of 10 minutes 27.8 to 25.82, of 3 minutes 27.8 to 27.9; with the Eddy by itself 25.92 to 25.82; the first round of Gardens 17.7 to 17.18, Grafts 21.63 to 21, Roots 26.62 to 25.81, the second of Gardens 22.37 to 21.75, the third 39.91 to 39.32.
+- **Save:** version as before. A memory is in it only from its first level on: all 45 older test saves are written exactly as in 0.62.1, and the fullest site with all five full takes 9,592 characters in place of 9,518. One new test save, `v2-storey.json`.
+- **Cold review:** nothing high, 2 medium, 7 low. Fixed: the help said "twelve levels each" inside turnings that allow fewer; the Ember page could keep the name of a feed that had gone; `README.md`, two comments, two gaps in the browser checks. Left for the owner: the rewards for Grafts won promise more levels to "the memories of sap and the fire", which are two each now, and only Sweeter sap and Warm hands get them; games long in orbit read "above the pods it knows", though All hands hangs higher; a game met inside a turning hears the story there and again at home, as with older ones.
+- **Planted faults:** 41, all caught.
+
 ## 0.62.1 (2026-12-26): two open tabs, and a mark in each save
 Pick: "Tabs and mark", option 1 of the options for the small technical repairs after 0.62.0.
 - **Two open tabs on one slot:** a tab that stood still for 3 s or more could wake up, still read the old save and write it over the newer game of the other tab. It now asks the browser which tab the slot belongs to before it plays or saves (Web Locks). Without locks it waits 1.5 s for the messages on their way. The Android app has only one page and never asks.
@@ -89,24 +99,3 @@ Pick: option 1 of the options after 0.55.0, "Selene's tips and ring", which the 
 - **The wood at that spot:** both arms' wood runs on and passes into the other's, in place of a hard line and a dark patch, at every stage of her growth. While wounds near there are open it is taken from close by, or a wound would show twice.
 - **Tests:** two new ones, both on her shape. The first fails with the shape of 0.55.0.
 - **Rules, balance, pace and saves:** no change. Her file stays the same size, 210 KB.
-
-## 0.55.0 (2026-12-26): how Act II ends
-Pick: option 1 of the options after 0.54.0, "Finish Act II's story", with the owner's ending: "The story ends with Selene starting to grow the prefabricated houses and buildings for the colony, and preparing to pick the initial colony site. Not waking the sleepers before everything is established so they wake to ready homes." First look: version A of both texts (Fable), the view "from the Crown", drawn again in a more realistic look.
-- **"Grown to be carried",** a new last moment of Act II, in orbit, also for games that were there before. "Here Act II ends" moved to it from the entry of year 480.
-- **"Kept for the ground",** a new moment in the Long Dark at step 5 of the kindled fire. In the always open test game that was the longest stretch without a new one, 2.1 h, and falls to about 1.3. It is also told after an absence that went on past Turnover. A game already past Turnover hears of it after its next time through the Eddy.
-- **The sleepers stay asleep:** the kindling, the entry of year 480 and the first turning won with Roots had them waking.
-- **A picture for Tessaly,** in its story and in the Log. All five sections of Act II have one now.
-- **Repairs:** Tessaly's text also names WARDEN's look at the system as a condition for orbit; the Plumb root's help and story say that a point can give more than 1%; the help on the lights names nothing whose page is closed after the Eddy.
-- **Rules, balance, pace and saves:** no change. The Ship log can hold two new entries, `far` and `homes`.
-
-## 0.54.0 (2026-12-25): the hive first, then the chart of the system
-Pick: "Hive first, then she scans the system", option 1 of the options for the hive and the star charts. The owner: "The point is that the boarders don't and can't leave the Eddy." First look: version B, then more planets and an anomaly on the owner's word: "A: the bent light", with five hundred light-years and 1,200 years. Texts by Fable.
-- **The hive before Tessaly:** the edge of the system opens only once the hive is cut loose, also for those who have been there before, and in the stray turnings. Before, all eight test games reached Tessaly with the hive still attached, with visits 0.6 to 1.1 h before it went. The Eddy's hint rests while only the hive is missing, because the fight would start over. A game already at Tessaly stays there.
-- **The switch for husks** comes with the Watch in place of Tessaly. Without that the way to orbit took 39.1 h with visits. A game past that moment is told of it once.
-- **The chart of the system:** from the edge of the system on WARDEN scans it by itself, on its page and also while nobody plays: eleven parts from the outside in, seven planets, a belt, a moon, ice and the anomaly, 45 minutes in all. She settles into orbit once it is done and there is sap enough. It is made once, gives no strength, and the turnings have none. The report on time away counts the scans.
-- **Story:** two new moments, "One line at a time" and "Nothing there to bend it"; "Line T-3", "Tessaly" and the entry of year 480 are changed to fit.
-- **Hours to orbit, eight new games, 0.53.0 and 0.54.0:** 31.23 and 31.49 with visits (average of seven), 16.07 and 16.82 always open. Pinned bot times moved with the pick; `tests/pacing.test.js` lists them.
-- **Save:** one new entry, `scan`, written only while a chart is under way, so all others are written as before; no new version. All 42 older test saves load to the same text as in 0.53.0. Played on for three hours, 38 of them are the same to the last digit, three at Tessaly differ only in the chart, and one that comes to Tessaly later only in that mark of its tally. Whoever was in orbit has the whole chart. New fixture: `v2-chart.json`. Fallback branch: `fallback/2026-12-25-before-hive-first`.
-- **Cold review:** 1 high, 2 medium and 6 low findings. Fixed: both new story moments were lost to whoever was away until the chart was done; the Eddy's page still named a good time while only the hive was missing; "Tessaly" spoke of the hive cut loose in older games that still have it; the switch for husks was not announced to games past the Watch; help lines, `README.md` and the report.
-- **Planted faults:** 52, all there was room for on the changed lines. 50 caught; the two missed, both at exactly the sap needed, have tests now.
-- **Full check:** one old browser check read a word that shows for 2.6 s, too late on a slow machine. It now notes every word there was.

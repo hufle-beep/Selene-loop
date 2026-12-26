@@ -6,6 +6,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
+**Going back past 0.63.0:** older builds load the save, but drop the levels of the five memories of Act II; the echoes in them are gone. Copy the save first.
+
 **Going back past 0.62.1:** nothing is lost. Older builds drop the mark in the save, and a second tab on the same slot is as risky as before.
 
 **Going back past 0.62.0:** a game that has never been past the second year on Tessaly loads as ever. One that has is saved in version 9: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the third year there, or stay on 0.62.0.
@@ -128,6 +130,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-26-before-the-landing` | 0.59.0 (`8117578`), before the ground and save version 8 |
 | `fallback/2026-12-26-before-years-three-to-five` | 0.61.0 (`7d8c4e5`), before years three to five and save version 9 |
 | `fallback/2026-12-26-before-tab-repair` | 0.62.0 (`bbc7890`), before a tab asks whose the slot is and the mark in each save |
+| `fallback/2026-12-26-before-five-memories` | 0.62.1 (`37630fb`), before the five memories of Act II and their new entries in the save |
 
 ## Known-good versions, newest first
 All with the full check, unless it says otherwise.
