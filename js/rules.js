@@ -890,7 +890,6 @@ function land(S, place){
   if (!PLACES.some(x => x.id === place) || !canLand(S)) return false;
   S.land.place = place; S.land.n++; S.site = newSite(1, Math.floor(S.ms / 1000)); return true;
 }
-function choosePlace(S, place){ if (!groundOpen(S) || landed(S) || !PLACES.some(x => x.id === place)) return false; S.land.place = place; return true; }
 const groundV = powers(GROUND_V), gV = (S, id) => groundV(S.land.core[id]), upV = powers(SITE_UP), upHalf = powers(Math.sqrt(SITE_UP)), siteG = powers(SITE_G), siteSG = powers(SITE_SG), wildG = powers(WILD_G);
 const treeV = powers(SITE_TREE);
 const buildOpen = (S, i) => landed(S) && BUILDS[i].from <= S.site.y && (i === 0 || S.site.lv.tree > 0);
@@ -1194,7 +1193,7 @@ function fightFrom(S, o){
 // The ground in a save. Only the normal game from orbit on has one
 function groundFrom(S, o){
   const l = o.land, w = o.site, W = S.site; if (!farOpen(S) || !l || typeof l !== 'object') return;
-  const L = S.land; L.n = int(l.n); L.place = PLACES.some(x => x.id === l.place) ? l.place : L.n ? PLACES[0].id : ''; L.stand = STANDS.some(x => x.id === l.stand) ? l.stand : '';
+  const L = S.land; L.n = int(l.n); L.place = !L.n ? '' : PLACES.some(x => x.id === l.place) ? l.place : PLACES[0].id; L.stand = STANDS.some(x => x.id === l.stand) ? l.stand : '';
   L.pts = int(l.pts); L.best = int(l.best, 0, STEPS * GROUND_YEARS); GROUND.forEach(x => { L.core[x.id] = int((l.core || {})[x.id], 0, CORE_MAX); }); if (Array.isArray(l.att)) L.att = BUILDS.map((x, i) => l.att[i] === true);
   if (!L.n || !crossed(S) || !w || typeof w !== 'object' || !int(w.y)) return;
   W.y = int(w.y, 0, GROUND_YEARS); BUILDS.forEach((x, i) => { if (!buildOpen(S, i)) return; W.lv[x.id] = int((w.lv || {})[x.id], 0, buildMax(S)); if (W.lv[x.id] >= ATTUNE) L.att[i] = true; W.left[x.id] = W.lv[x.id] < buildMax(S) ? int((w.left || {})[x.id], 0, buildSecs(S, i)) : 0; });
@@ -1213,7 +1212,7 @@ const COPY_AGE = [300000, 1800000, 7200000];
 function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= at[n] && now - at[n] < COPY_AGE[n])) n++; return n; }
 // A game as it is saved. What only a few games have is left out of all the others, so that these stay byte for byte what older builds write
 const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
-const hasLand = S => !!S.land && (S.land.n > 0 || !!S.land.place);
+const hasLand = S => !!S.land && S.land.n > 0;
 function plain(S){
   const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
   if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.mem.lasting) { o.mem = {...S.mem}; delete o.mem.lasting; } if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
