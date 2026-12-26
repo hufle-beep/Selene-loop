@@ -775,7 +775,7 @@ const stepsAll = STEPS * GROUND_YEARS;
 function vFoot(){
   const L = S.land;
   build('v-eddy', ['foot', L.n, L.best].join('|'), () => `<h2 class="edh">The Eddy</h2><p class="edy"><small>furthest site</small><b>step ${L.best}</b><small>of ${stepsAll}</small></p>${eddyTabs()}
-    <div class="panel foot"><p class="purse2"><b id="fp"></b> <small>to place</small></p><small>What Selene keeps of the ground when the Eddy takes the site back. The Eddy takes the site and everything on it, and the core keeps what she learned.</small><p id="fg2"></p><div class="bar c"><i id="fgf"></i></div>
+    <div class="panel foot"><p class="purse2"><b id="fp"></b> <small>to place</small></p><small>What Selene keeps of the ground when the Eddy takes the site back.</small><p id="fg2"></p><div class="bar c"><i id="fgf"></i></div>
       <small>Every quarter of a year\u2019s buildings is a step. A time through the Eddy sets footholds for the steps past her furthest: 1 for the first step, 2 for the second, and so on.</small></div>
     <div class="tr"><p>Place what is left<small>The lowest place first, until nothing more can be placed</small></p><button class="btn" id="footall" data-act="footall">Share out</button></div>
     ${GROUND.map(x => `<div class="row plain hk" id="fr-${x.id}"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="fl-${x.id}"></span><span class="num nx" id="fx-${x.id}"></span></div>${buyBtn('foot', x.id, 'Place')}</div>`).join('')}`);
