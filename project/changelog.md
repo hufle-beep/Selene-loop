@@ -11,7 +11,7 @@ Picks: "First two years, guard and learning", with a hearth tree as the core of 
 - **Tally:** the K-7 that remembers gives its name at the kindling. The new texts speak to no "you"; the older ones follow in the next push.
 - **Save:** version 8 once she has landed, with 488 more characters on about 8,300 for a full site. All other games are written as before, and every older save loads.
 - **Cold review:** 4 middling and 5 small findings. Fixed: a reload shortened a building under way, the first ten wells counted for no step, "nothing new" in the Eddy's question, page and help, older help that left out the ground, "it has met nothing" after it had. Left for the next push, because the texts are approved as they stand: three help lines and two story lines, see the roadmap.
-- **Planted faults:** MUTANTS
+- **Planted faults:** 48, 39 caught. Seven more are caught by new tests, two are harmless (`tests/README.md`).
 
 ## 0.59.0 (2026-12-26): quick trips through the Eddy gain nothing
 Pick: "Close the Eddy gap alone", option 3 of the options after 0.58.0. Texts by Fable, "A. Plain".

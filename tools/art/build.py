@@ -18,7 +18,7 @@ if len(sys.argv)>2 and sys.argv[2]=='act2':act2();sys.exit()   # only these
 PLACES=('coast','river','height','hearth')
 def ground():
   for n in PLACES:sv(Image.open(S+n+'.png').convert('RGB').resize((780,520),Image.LANCZOS),n)
-  for n in('wild','wild-reach','wild-wall','wild-snare'):sv(ImageEnhance.Brightness(Image.open(S+n+'.png').convert('RGB').crop((470,80,1070,680)).resize((168,168),Image.LANCZOS)).enhance(1.3),n,82)   # the wildlife, by what it has learned
+  for n in('wild','wild-reach','wild-wall','wild-snare'):sv(ImageEnhance.Brightness(Image.open(S+n+'.png').convert('RGB').crop((410,70,1110,770)).resize((168,168),Image.LANCZOS)).enhance(1.3),n,82)   # the wildlife, by what it has learned
 if len(sys.argv)>2 and sys.argv[2]=='ground':ground();sys.exit()
 act2()
 # one light for all: pull every picture's mean brightness towards the set's

@@ -399,6 +399,10 @@ test('in a turning the ground is laid away with the normal game, and the save is
 test('a building under way keeps its time over a reload, also when Quick grain was placed after it was planted', () => {
   const S = R.fromSave(two('v8-ground.json')); S.site.left.home = 0; S.site.forage = S.site.crystal = S.site.wood = 1e9; assert.ok(R.plantSite(S, 1)); const n = S.site.left.home; S.land.core.grow = 5; assert.ok(n > R.buildSecs(S, 1)); assert.equal(R.fromSave(JSON.parse(R.toSave(S))).site.left.home, n);
 });
+test('a kind of which exactly five stand is attuned after loading, and the clock of the site never runs ahead of the game', () => {
+  const o = two('v8-ground.json'), f = (lv, x = {}) => R.fromSave({...o, ...x, land:{...o.land, att:[false, false, false, false, false]}, site:{...o.site, lv, s:1e15}});
+  assert.deepEqual(f({tree:5, home:4, store:5, hedge:0, well:6}).land.att, [true, false, true, false, true]); const S = f({tree:5}, {ms:o.ms + 500}); assert.equal(S.site.s, Math.floor(S.ms / 1000)); assert.ok(S.ms % 1000 > 0);
+});
 test('a tampered ground comes back clean and plays on', () => {
   const o = two('v8-ground.json'), f = (land, site) => R.fromSave({...o, land:{...o.land, ...land}, site:{...o.site, ...site}});
   const S = f({place:'moon', stand:{}, pts:-3, best:99, att:'x', core:{grow:1e9, guard:-1, x:5}}, {y:9, lv:{tree:99, home:-2, store:'a', hedge:7.9}, left:{tree:1e9, hedge:1e9}, wild:1e9, met:[5, -1, 'x'], forage:-1, wood:'b', xp:null, s:1e15});

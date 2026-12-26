@@ -254,6 +254,30 @@
    "seed": 44,
    "width": 1536,
    "height": 1024
+  },
+  "wild": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
+  },
+  "wild-reach": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. Rows of short blunt dark brown wooden thorns grow out of its folds along the back and in a row down each leg. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
+  },
+  "wild-wall": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. Thick overlapping plates of rough grey-brown tree bark grow across its whole back like armour, with green skin showing between them. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
+  },
+  "wild-snare": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. A thick glossy coat of clear golden amber resin covers its back and its mouth and hangs down in slow shining drops. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
   }
  }
 }

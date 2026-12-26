@@ -126,6 +126,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.59.0 (`8117578`) | quick trips through the Eddy before Tessaly gain nothing |
 | 0.58.0 (`6d4e643`) | the first sounds |
 | 0.57.0 (`9967cdb`) | Roots place themselves sooner, the Eddy by itself until Tessaly |
 | 0.56.0 (`7941693`) | Selene's tips grow into the ring |

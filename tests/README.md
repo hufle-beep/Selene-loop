@@ -12,6 +12,7 @@
 
 `fixtures/` holds one save for each stage and each save version, and `ids.txt`, the ids that may never go.
 `node tools/mutate.js` plants faults in the rules and lists those no test caught. Known harmless ones:
+- in `siteRun`, `&&` against `||` and `>` against `>=` before `land`: `land` asks `canLand` again, and before the first landing there is no place to land at;
 - in `barkNext`, `<` against `<=` at the last level: `barkDone` asks the same again, the first question only saves time;
 - the `PULSE_SUM` table one entry longer: no life gets near its end;
 - in `studyFlow`, `>` against `>=` at 0 points, for a study and for the kindling codes: they then get 0 more;
