@@ -14,6 +14,11 @@ def act2():
   for n,box in(('thorn',(400,60,820,480)),('boarder',(460,30,1050,620))):
     i=Image.open(S+n+'.png').convert('RGB');c=Image.new('RGB',(box[2]-box[0],box[3]-box[1]),i.getpixel((8,i.height-8)));c.paste(i,(-box[0],-box[1]));sv(ImageEnhance.Brightness(c.resize((168,168),Image.LANCZOS)).enhance(1.6 if n=='thorn' else 1.12),n,82)
 if len(sys.argv)>2 and sys.argv[2]=='act2':act2();sys.exit()   # only these
+# Tessaly: python3 -I tools/art/build.py <folder> ground
+PLACES=('coast','river','height','hearth')
+def ground():
+  for n in PLACES:sv(Image.open(S+n+'.png').convert('RGB').resize((780,520),Image.LANCZOS),n)
+if len(sys.argv)>2 and sys.argv[2]=='ground':ground();sys.exit()
 act2()
 # one light for all: pull every picture's mean brightness towards the set's
 def grade(i,target):

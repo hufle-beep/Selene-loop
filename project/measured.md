@@ -215,3 +215,25 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 
 ## Pulse rings, moved from the handover with 0.59.0
 Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
+
+## The moving pictures, moved from the handover with 0.60.0
+- **The ship is in the header, below the numbers, on every page** (owner, 0.18.0: "I want to see her visual state constantly"): `#ship` in `index.html`, 215 px high at the top of a page and 104 px once it has scrolled 111 px (`--up` in `style.css`). The header itself slides up behind its own numbers, which stick, so its place in the page never changes and nothing can jump. `pictures` makes her canvas as high as what is left. From 900 px on, and on a phone held sideways, she sits beside the numbers and takes no height.
+- `js/ship.js` draws on one hidden WebGL canvas and copies to the page: `SHIP.ship(canvas, state, seconds)` and `SHIP.room(canvas, name, part, seconds)`. `pictures` in `app.js` calls them for what is in sight, about 12 times a second, and 30 while a page scrolls (`frame`). With "Moving trunk" off all are still pictures, hers drawn again when her state or height changes. Behind a pop-up she stands still too.
+- **Her state is read from the game, never saved** (`shipState`): wounds closed (in thirds for the one being mended), sap from the Galleries on, WARDEN's lights with the Heartwood, green with the gardens and their K-7s, a flame for each step of the fire, better wood with the hull, the Heartwood and New bark. **A new section or act can add its own look there.**
+- **To spare the battery** (0.29.4): she is drawn at 1.5 times the screen's points, the numbers follow every `TICK` 250 ms, and the CSS movement goes in `steps`. After `REST_AT` (a minute) without a touch `rest` stops the frames and every CSS animation, and `step` plays and shows the game once a second. Any touch or key wakes her (`wake`). A new CSS animation needs steps. Tests: `K7.idle(ms)`.
+- Her skin, the amber bubble and what happens without WebGL: `measured.md`.
+
+## Options after 0.50.0 to 0.56.0, moved from the roadmap with 0.60.0
+- **What comes after 0.50.0:** option 1 is done with 0.51.0, two more with 0.52.0. Numbers: https://claude.ai/artifact/NgNdSxV3XNRW2gyA9GWSC4; scripts: `after-050/`.
+- **What comes after 0.51.0:** option 2 is done with 0.52.0. The Eddy by itself in a new game is still open (29.2 h to orbit in place of 31.2), with numbers: https://claude.ai/artifact/3ZZ5HTUk1zm9MXWP9ArvVE; scripts: `after-051/`.
+- **What comes after 0.52.0:** the Eddy by itself in a new game and sap past 1.3e600 are still open, with numbers: https://claude.ai/artifact/UpXdorMbEYyCtjqzVXxjuZ; scripts: `after-053/`. With all 23 turnings won sap reaches the ceiling after 15 days at home.
+- **What comes after 0.54.0:** option 1 is done with 0.55.0. Still open, with numbers: the switch for Roots with the Galleries (30.9 h to orbit with visits, 31.5 today), that and the Eddy by itself (28.3), the Eddy alone (30.0), sap past 1.3e600: https://claude.ai/artifact/Runs9xyXr9d3cKVZdxj7SA; scripts: `after-054/`.
+- **What comes after 0.55.0:** option 1 is done with 0.56.0. Still open, with numbers: first sounds (a knock every 2 s costs 0.6% of a processor core on Claude's machine, no phone measured), a plan for Act III, and the three from after 0.54.0: https://claude.ai/artifact/XixsuKbEsNec9d6CxMujPq; scripts: `after-055/`.
+- **What comes after 0.56.0:** option 3 is done with 0.57.0. First sounds: done with 0.58.0. Still open, with numbers: a plan for Act III, sap past 1.3e600: https://claude.ai/artifact/1mJA53Y4Uefoz7m8us9Eyb; scripts: `after-056/`.
+
+## The memory after orbit (0.50.0), moved from the handover with 0.60.0
+- All hands, `lasting` in the code. How it works, and which two pictures go together: `measured.md`.
+
+## The study after orbit (0.52.0), moved from the handover with 0.60.0
+- Owner's pick "Higher ceiling and new study together" (2026-12-25), "The remainder" on the page, `sum` in the code: a line in `STUDIES` with `orbit:true` (`added` asks `farOpen`) and `last:true`. Everything ×1.1 a level, in `allV`. `studyLast`: with the move-on switch it waits until no other study can rise. The save has it only from the first point on (`plain`). Tests: `lens` in `browser.js`. Scripts: `after-051/`, `lasting-study/`.
+- From orbit on the page is `SPOT.lens` with `menu-lens.webp` (`tools/art/lens.py`), 100 taller than `SPOT.mind`: whoever moves a bowl makes both pictures anew.

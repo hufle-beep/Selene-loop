@@ -10,7 +10,7 @@ const FILES = [
   'css/art/bead.webp', 'css/art/bough.webp', 'css/art/burl.webp', 'css/art/button.webp', 'css/art/crown.webp',
   'css/art/eddy.webp', 'css/art/eddy-rings.webp', 'css/art/whorl.webp', 'css/art/ember.webp', 'css/art/flame.webp', 'css/art/gardens.webp', 'css/art/grafts.webp', 'css/art/grove.webp',
   'css/art/menu-crown.webp', 'css/art/menu-grafts.webp', 'css/art/menu-lens.webp', 'css/art/menu-mind.webp', 'css/art/menu-roots.webp', 'css/art/menu-taproot.webp', 'css/art/mind.webp', 'css/art/pearl.webp', 'css/art/rootlet.webp', 'css/art/roots.webp', 'css/art/runner.webp',
-  'css/art/boarder.webp', 'css/art/boughs.webp', 'css/art/current.webp', 'css/art/dark.webp', 'css/art/hive.webp', 'css/art/kernel.webp', 'css/art/orbit.webp', 'css/art/tessaly.webp', 'css/art/thorn.webp', 'css/art/turn.webp', 'css/art/watch.webp',
+  'css/art/boarder.webp', 'css/art/boughs.webp', 'css/art/coast.webp', 'css/art/current.webp', 'css/art/dark.webp', 'css/art/hearth.webp', 'css/art/height.webp', 'css/art/hive.webp', 'css/art/kernel.webp', 'css/art/orbit.webp', 'css/art/river.webp', 'css/art/tessaly.webp', 'css/art/thorn.webp', 'css/art/turn.webp', 'css/art/watch.webp',
   'css/art/ship.webp', 'css/art/slice.webp', 'css/art/taproot.webp', 'css/art/trunk.webp', 'css/art/vault.webp', 'css/art/wood.webp',
   'js/fault.js', 'js/rules.js', 'js/story.js', 'js/ship-mesh.js', 'js/ship.js', 'js/app.js',
   'sounds/feat.mp3', 'sounds/return.mp3', 'sounds/story.mp3',

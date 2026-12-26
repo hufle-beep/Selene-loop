@@ -6,37 +6,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
-**Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
-
-**Going back past 0.7.0:** older builds load the save, but drop the tended seedlings, Taut sinews and The slow beat, and save without them. Copy the save first here too.
-
-**Going back past 0.8.0:** older builds load the save, but drop the Cradle root, Sounding boards, Cradle beams and Seedling care, and automatic grafts wait until an order is placed by hand. A first life can return there after a few rings again. Copy the save first.
-
-**Going back past 0.9.0:** older builds load the save, but drop the fire and the levels of its four upgrades. Copy the save first.
-
-**Going back past 0.10.0:** nothing is lost. Older builds show the growth switches again, all on.
-
-**Going back past 0.12.0:** older builds load the save, but drop the levels of New bark and Nurse logs; the deadwood in them is gone. Copy the save first.
-
-**Going back past 0.13.0 to 0.16.0, 0.18.0, 0.19.0, 0.53.0, 0.55.0 or 0.56.0:** nothing is lost, only the look or the texts change; before 0.15.0 there is no year.
-
-**Going back past 0.17.0:** nothing is lost. Older builds give the old numbers for the same levels.
-
-**Going back past 0.20.0:** older builds load the save, but drop the stored time and use all time away at once. Use the stored time first and answer the question about time away, or copy the save.
-
-**Going back past 0.21.0:** older builds load the save, but forget the last life's roots and share evenly.
-
-**Going back past 0.22.0:** older builds load the save with the tree lit, but drop WARDEN's codes, the kindling, the steps after it and the levels of the four new upgrades. Copy the save first.
-
-**Going back past 0.23.0:** 0.22.0 loads the save at the Ember Crown, with the kindling, the fire's steps and all levels, and opens all five fire upgrades at once; it forgets the sections of Act II and the K-7s of the last return. Back in 0.23.0, such a game keeps the five open and finds its sections again by its best life.
-
-**Going back past 0.24.0:** 0.23.0 loads the save, but drops the buds and forgets that there was a wintering, so the fire and the sap grow more slowly. Copy the save first.
-
-**Going back past 0.25.0:** 0.24.0 loads the save, but drops the whole fight: grounds, husks and everything made of them. Sap, fire, studies and pulses grow more slowly there. Copy the save first.
-
-**Going back past 0.26.0:** 0.25.0 loads the save, but cuts every level past its old last one, and needs fewer rings again. Copy the save first.
-
-**Going back past 0.27.0:** 0.26.0 loads the save, but the Eddy is wintering again: core memories count as buds without the faster pulses and studies, and in a game thrown back whose tree is not kindled again they are lost. Copy the save first.
+**Going back past 0.60.0:** a game that has not landed on Tessaly loads as ever. One that has is saved in version 8: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the landing there, or stay on 0.60.0.
 
 **Going back past 0.28.0:** nothing is lost. Older builds count every K-7 at the listening roots at once and show the log newest first.
 
@@ -94,6 +64,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.29.4, 0.29.3 or 0.29.2:** nothing is lost: pictures draw power as before, echoes and extra root points are spent in the old order, Tessaly no longer waits.
 
+**Going back past 0.27.0 or anything older:** `restore-points-2.md`.
+
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
@@ -147,6 +119,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-long-brake` | 0.52.0 (`4c6011c`), before the long brake; made for an upgrade that became story alone |
 | `fallback/2026-12-25-before-hive-first` | 0.53.0 (`090c01d`), before the hive comes before Tessaly and the chart's new entry in the save |
 | `fallback/2026-12-26-before-earlier-roots-and-eddy` | 0.56.0 (`7941693`), before the earlier switch for Roots and the Eddy by itself |
+| `fallback/2026-12-26-before-the-landing` | 0.59.0 (`8117578`), before the ground and save version 8 |
 
 ## Known-good versions, newest first
 All with the full check, unless it says otherwise.

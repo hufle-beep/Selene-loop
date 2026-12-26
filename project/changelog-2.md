@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.50.0 (2026-12-25): a memory after orbit
+Pick: "A new memory after orbit", option 1 of the options after 0.49.0. First look: "Crowned picture, texts B" (Fable).
+- **All hands**, a ninth memory on the Grafts page, at home from orbit on: every level makes everything 10% stronger. The first costs 1e20 echoes, each next one ten times as much, and there is no last level in reach.
+- **Picture:** the tree with a ninth, larger bowl above the others (`menu-crown.webp`). Before orbit and in the turnings the page looks as before.
+- **Measured, built rules, 48 h at home** (the outgrown test save, echoes spent by themselves): 1e413 to 1e426 sap and step 73 to 76 with no turning won, 1e468 to 1e482 and step 88 to 92 with ten, at the ceiling step 106 to 111 with all 23. The same as in the options. The way to orbit does not change.
+- **Story:** "Where two branches meet", once every other memory is full and the first level can be paid or has been.
+- **Two leftovers of 0.49.0:** a game past the tenth K-7 and before the Long Current that has both switches off is told of them, once on each device. `tools/check.sh` shows where a tap that timed out stands. The browser part took about 8 minutes, its old limit, and now has 15.
+- **Save:** version as before. `mem.lasting` is written only from the first level on, so all other saves stay as they were.
+- **Planted faults:** 15, all caught.
+- **Cold review:** 1 middling and 3 small findings. Fixed: the notice of the two switches also came to games the Eddy had touched, which had both before; the help on the lights left All hands out. Left: the notice comes once per device, so a second game in another slot may miss it; a game begun in 0.49.0 or at the Ember Crown may read of a switch it knows.
+
 ## 0.49.0 (2026-12-25): both switches of the Grafts page with the first return
 Pick: "Earlier switches in a new game", option 1 of the options after 0.48.0. Texts by Fable, "Version A, plain".
 - **In the normal game the switches for returns and for echoes come together, with the tenth K-7.** Before, echoes waited for the Ember Crown and returns for the Long Current. Echoes so come one section sooner than the rule "each section opens the automation of the one before it". Stray turnings stay as they are. While the echoes' switch is off, a line under the one for returns says so.
