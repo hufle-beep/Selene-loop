@@ -42,8 +42,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.29.0:** 0.28.0 loads the save, but drops everything placed in the core and the Whorls, takes the highest step of the fire ever burnt for the number of core memories, and feeds only the fire with the five upgrades. Copy the save first.
 
-**Going back past 0.29.1:** nothing is lost, only the Eddy's hint comes earlier again.
-
 **Going back past 0.30.0:** 0.29.4 loads the save with everything in it, but forgets the switch for returns and plays stored time at 1× until a speed is chosen.
 
 **Going back past 0.31.0:** nothing in the save is lost. Older builds don't know the safety copies and leave them alone, but loading from text there overwrites the only copy they keep. Copy the save first.
@@ -56,7 +54,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
-**Going back past 0.57.0:** nothing is lost. Older builds let the Eddy wait for the player again.
+**Going back past 0.57.0 or 0.29.1:** nothing is lost. The Eddy waits for the player again, and before 0.29.1 its hint comes earlier.
 
 **Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
 
