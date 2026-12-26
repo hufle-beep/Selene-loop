@@ -90,6 +90,12 @@ const MEMORY = [
   {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], more:3, far:2500, top:3100, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
   {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, more:3, far:16, top:28, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
   {id:'keep',  name:'Fire-keeping',      base:1e10, g:5, max:12, end:3, esc:true, eff:l => `Everything \u00d7${fx(lvl('keep', l))}`, txt:'Each new seedling knows by the sound of the fire what all of Selene needs.', req:['sap', 1], kin:true},
+  // One with each section of Act II (owner's pick "Five new memories", 2026-12-26). The prices are set so that the last of them are full about when she reaches orbit: the time to orbit hardly moves (project/measured.md)
+  {id:'mdead', name:'Clean cuts', base:1e11, g:3.5, max:12, end:3, eff:l => `Deadwood \u00d7${fx(lvl('mdead', l))}`, txt:'Each new seedling cuts along the grain, and less deadwood is lost.', req:['sap', 1], sec:6},
+  {id:'mgrow', name:'Close planting', base:1e12, g:3.5, max:12, end:3, eff:l => `Growths made by growths \u00d7${fx(lvl('mgrow', l))}`, txt:'Each new seedling plants close for warmth, and growths put out more growths.', req:['sap', 1], sec:7},
+  {id:'mtend', name:'Banked beds', base:1e13, g:3.5, max:12, end:3, eff:l => `K-7s grow \u00d7${fx(lvl('mtend', l))} as fast`, txt:'Each new seedling banks the beds against the lean, and K-7s grow sooner.', req:['sap', 1], sec:8},
+  {id:'mfire', name:'Guarded coals', base:1e14, g:3.5, max:12, end:3, eff:l => `The fire grows \u00d7${fx(lvl('mfire', l))} as fast`, txt:'Each new seedling works with the fire at its back and never lets it sink.', req:['sap', 1], sec:9},
+  {id:'msap',  name:'Level decks', base:1e15, g:3.5, max:12, end:3, eff:l => `All sap \u00d7${fx(lvl('msap', l))}`, txt:'Each new seedling remembers level decks, and how sap runs on even wood.', req:['sap', 1], sec:10},
   // The memory after orbit (owner's pick "A new memory after orbit", 2026-12-25): orbit, only in the normal game and from orbit on (farOpen). Without a real end, like New bark: max only keeps the numbers finite
   {id:'lasting', name:'All hands', base:1e20, g:10, per:1.1, max:280, last:true, orbit:true, eff:l => `Everything \u00d7${fx(lvl('lasting', l))}`, txt:'Every seedling that has lain down against Selene lends a hand to all of her.', req:['sap', 1]},
 ];
@@ -516,10 +522,10 @@ function allV(S){
   }
   return w.v;
 }
-const sapMult = S => Math.min(1e300, featV(S) / sapU(S) * allV(S) * coreV(S, 'sap') * memV(S, 'sap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S));   // steps and the core together could pass what a number holds
+const sapMult = S => Math.min(1e300, featV(S) / sapU(S) * allV(S) * coreV(S, 'sap') * memV(S, 'sap') * memV(S, 'msap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S));   // steps and the core together could pass what a number holds
 const crewHeard = S => S.crew.hush - S.late;                       // late: K-7s moved to the listening roots in this life, which bring echoes only once it has ended
 const crewV = (S, id) => Math.pow(PB[id].per, id === 'hush' ? crewHeard(S) : S.crew[id]);
-const tendSpeed = S => allV(S) * coreV(S, 'tend') * graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
+const tendSpeed = S => allV(S) * coreV(S, 'tend') * memV(S, 'mtend') * graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
 const tendReq = S => Math.round(TEND_P * Math.pow(TEND_G, crewAll(S)) / tendSpeed(S));                          // pulses for the next K-7
 const milesOf = S => SECTIONS.reduce((a, x, i) => i <= S.sec && x.quick ? a * x.quick : a, 1) * GROWTHS.reduce((a, x) => x.quick && S.mem[x.mem] ? a * x.quick : a, 1);
 const milesWas = [];   // asked for before every pulse, and it hangs on the sections and the later growths alone, so each answer is kept
@@ -533,7 +539,7 @@ const pulseN = S => (1 + S.fire + coreV(S, 'nerve')) * (1 + groupsWon(S));      
 const huskV = (S, id) => lvl(id, S.fight.up[id]);
 const k7Twice = S => S.sec >= TWICE || S.early;               // early: a game kindled in 0.22.0, where the kindling itself brought all five upgrades of Act II, keeps them open
 const fireK7 = S => Math.pow(FIRE_K7, crewAll(S));
-const fireGain = S => allV(S) * coreV(S, 'fire') * graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * fireK7(S);   // heat each time a pulse counts
+const fireGain = S => allV(S) * coreV(S, 'fire') * graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * memV(S, 'mfire') * fireK7(S);   // heat each time a pulse counts
 const fireReq = S => FIRE_P * Math.pow(FIRE_G, S.fire + S.blaze);      // heat for the next step
 const fireLit = S => S.fire >= FIRE_MAX;
 const fireRests = S => fireLit(S) && !S.kindled;              // lit and waiting for WARDEN's codes: nothing makes it grow then
@@ -564,13 +570,13 @@ const coreNext = S => CORE.reduce((a, x) => coreOpen(S, x.id) && S.core[x.id] < 
 const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
 const growCost = (S, i, k = 0) => GROWTHS[i].base * (S.big ? powBig(GROWTHS[i], S.life.b[i] + k) : GROWTHS[i].pow(S.life.b[i] + k));
-const growMult = S => allV(S) * coreV(S, 'grow') * graftV(S, 'deep') * studyV(S, 'form') * crewV(S, 'beds');
+const growMult = S => allV(S) * coreV(S, 'grow') * memV(S, 'mgrow') * graftV(S, 'deep') * studyV(S, 'form') * crewV(S, 'beds');
 const makes = (S, i) => S.life.n[i] * GROWTHS[i].rate * ringMult(S) * (i ? growMult(S) : sapMult(S));             // each time a pulse counts
 const sapReq = (S, k) => 50 / sapU(S) * (k > 180 ? Math.pow(1.02, k * k / 2) : 1) * Math.pow(memV(S, 'ring'), k) * Math.pow(1.02, k > 180 ? k * k / 2 : k * k);              // sap made this life. From ring 190 on the last power is past what a number holds, so it goes in halves
 const pulseReq = k => Math.ceil(10 * Math.pow(1.25, k));                                                       // pulses for ring k alone: each fills from 0
 const PULSE_SUM = [0]; for (let k = 0; k < 120; k++) PULSE_SUM.push(PULSE_SUM[k] + pulseReq(k));                // pulses this life when k rings are closed
 const woundPulses = l => Math.round(lvl('hands', l));
-const woundYield = S => allV(S) * coreV(S, 'dead') * (1 + 0.1 * rings(S)) * barkV(S, 'knife') * graftV(S, 'mend') * studyV(S, 'grain') * crewV(S, 'breach');
+const woundYield = S => allV(S) * coreV(S, 'dead') * memV(S, 'mdead') * (1 + 0.1 * rings(S)) * barkV(S, 'knife') * graftV(S, 'mend') * studyV(S, 'grain') * crewV(S, 'breach');
 const echoGain = S => Math.floor(allV(S) * coreV(S, 'echo') * ECHO_K7 * crewAll(S) * Math.pow(rings(S), 1.35) * memV(S, 'gain') * (1 + 0.05 * S.returns) * graftV(S, 'echo') * studyV(S, 'recall') * crewV(S, 'hush') * barkV(S, 'marrow') + 1e-9);
 const canReturn = S => retOpen(S) && rings(S) >= needRings(S);
 const pulseRingMs = S => Math.ceil(pulseReq(S.life.pr) / pulseN(S)) * pulseMs(S);           // how long the pulse ring now filling takes, from 0 to closed

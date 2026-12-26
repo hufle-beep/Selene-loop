@@ -405,8 +405,11 @@ const SPOT = {
   eddy:{h:416, p:Object.fromEntries(['all', 'sap', 'grow', 'dead', 'study', 'tend', 'fire', 'pulse', 'echo', 'root', 'nerve'].map((id, i) => [id, [195 + 148 * Math.sin(i * Math.PI * 2 / 11), 212 - 160 * Math.cos(i * Math.PI * 2 / 11), 33, 33]]))},   // the ring of the memory core, everything at the top and the sections clockwise
   gardens:{h:272, p:{sapline:[56.5, 124, 33, 37], beds:[124, 131, 33, 37], hush:[194, 143, 33, 37], breach:[264, 131, 33, 37], desk:[331, 124, 33, 37]}},
 };
-// From orbit on the tree of the Grafts page has a ninth bowl, in a picture of its own (menu-crown.webp, tools/art/ninth.py): UP higher, so every other place lies that much further down
-const UP = 78; SPOT.crown = {h:SPOT.grafts.h + UP, p:{...Object.fromEntries(Object.entries(SPOT.grafts.p).map(([k, [x, y, a, b]]) => [k, [x, y + UP, a, b]])), lasting:[195.5, 113.9, 34.7, 42.6]}};
+// From the Long Current on the tree of the Grafts page has a second storey of five bowls (menu-bough.webp), and from orbit on a last one at the very top (menu-crown.webp), both by tools/art/storey.py.
+// higher() moves the places of the eight down by as much as the picture is higher; those of NEW_UP are counted from the top of the old one, so they lie above 0
+const NEW_UP = {mdead:[66, -12, 31, 38], mgrow:[131, -48, 31, 38], mtend:[260, -48, 31, 38], mfire:[325, -12, 31, 38], msap:[195.5, 45, 31, 38], lasting:[195.5, -130, 34, 42]};
+const higher = (up, ids) => ({h:SPOT.grafts.h + up, p:Object.fromEntries(Object.entries({...SPOT.grafts.p, ...Object.fromEntries(ids.map(id => [id, NEW_UP[id]]))}).map(([k, [x, y, a, b]]) => [k, [x, y + up, a, b]]))});
+SPOT.bough = higher(146, ['mdead', 'mgrow', 'mtend', 'mfire', 'msap']); SPOT.crown = higher(196, Object.keys(NEW_UP));
 // And a tenth root hangs below the nine, in a picture that is as much taller (menu-taproot.webp, tools/art/tenth.py), so every other place stays
 SPOT.taproot = {h:SPOT.roots.h + 100, p:{...SPOT.roots.p, below:[195.5, 440.7, 34.2, 39.9]}};
 // A ninth lens hangs below WARDEN's eight, the same way (menu-lens.webp, tools/art/lens.py)
@@ -419,8 +422,12 @@ const VEIN = {
   grafts:{sap:[[195, 408], [193, 380], [195, 354]], pulse:[[194, 262], [192, 236], [195, 196]], ring:[[184, 246], [150, 212], [129, 165], [112, 145], [92, 136]], keep:[[206, 246], [243, 212], [257, 168], [278, 138], [298, 132]], study:[[186, 246], [160, 228], [125, 221], [94, 223]], warm:[[214, 254], [248, 234], [276, 231], [297, 222]],
     store:[[186, 250], [150, 232], [124, 236], [100, 256], [72, 276]], gain:[[214, 252], [255, 242], [290, 258], [316, 276]]},
 };
-// Two branches carry the ninth bowl, so its light has two ways up (a list of ways)
-VEIN.crown = {...Object.fromEntries(Object.entries(VEIN.grafts).map(([k, P]) => [k, P.map(([x, y]) => [x, y + UP])])), lasting:[[[184, 324], [150, 290], [131, 246], [135, 224], [142, 203], [157, 179], [171, 152]], [[206, 324], [241, 290], [260, 246], [256, 224], [249, 203], [234, 179], [220, 152]]]};
+// The way of the light to the second storey: up the branch on its side, then along the new stem. The bowl in the middle and the one at the top hang between both, so their light has two ways up (a list of ways)
+const flip = P => P.map(([x, y]) => [391 - x, y]), STEM = [[184, 246], [150, 212], [131, 168], [129, 140], [127, 105], [126, 78]], WAY_UP = {
+  mdead:[...STEM, [114, 58], [100, 46], [86, 34], [78, 26]], mgrow:[...STEM, [125, 60], [127, 34], [130, 0], [130, -8]],
+  msap:[[...STEM, [138, 48], [150, 44], [164, 46]]], lasting:[[...STEM, [128, 40], [144, 22], [160, 0], [169, -30], [172, -58], [182, -92]]]};
+WAY_UP.mfire = flip(WAY_UP.mdead); WAY_UP.mtend = flip(WAY_UP.mgrow); for (const k of ['msap', 'lasting']) WAY_UP[k].push(flip(WAY_UP[k][0]));
+for (const page of ['bough', 'crown']) { const up = SPOT[page].h - SPOT.grafts.h, low = P => Array.isArray(P[0][0]) ? P.map(low) : P.map(([x, y]) => [x, y + up]); VEIN[page] = Object.fromEntries(Object.entries({...VEIN.grafts, ...WAY_UP}).filter(([k]) => SPOT[page].p[k]).map(([k, P]) => [k, low(P)])); }
 VEIN.lens = {...VEIN.mind, sum:[[[320.6, 333], [308.4, 375], [286.9, 401.2], [260.6, 420], [231, 435]], [[69.4, 333], [81.6, 375], [103.1, 401.2], [129.4, 420], [159, 435]]]};   // two arms hold it, and the light comes along both
 VEIN.taproot = {...VEIN.roots, below:[[194, 296], [192, 313], [199, 338], [199, 363], [196, 388]]};
 const curve = P => Array.isArray(P[0][0]) ? P.map(curve).join('') : 'M' + P[0].map(v => v.toFixed(1)).join(' ') + P.slice(1).map((c, i) => { const b = P[i], a = P[i - 1] || b, d = P[i + 2] || c, q = (u, v, w, s) => (v + s * (w - u) / 6).toFixed(1); return `C${q(a[0], b[0], c[0], 1)} ${q(a[1], b[1], c[1], 1)} ${q(b[0], c[0], d[0], -1)} ${q(b[1], c[1], d[1], -1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; }).join('');
@@ -476,7 +483,7 @@ const memSelf = () => autoMemOpen(S) && (lived(S) || graftSelf(S));   // at home
 const lived = S => S.returns > 0 || S.winters > 0;   // there was a life before this one: what follows it can be chosen, also right after the Eddy
 function vGrafts(){
   const L = S.life, on = retOpen(S);
-  const page = farOpen(S) ? 'crown' : 'grafts';
+  const page = farOpen(S) ? 'crown' : coreSeen(S) > ACT1 || S.early ? 'bough' : 'grafts';
   build('v-grafts', [page, loneKey('grafts'), on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem, autoRetOpen(S) && on, S.autoRet, lived(S), resting(S), eddyOn()].join('|'), () => { if (!memOpen(S, selM)) selM = 'sap'; const m = MB[selM]; return `${loneNote('grafts')}${S.returns ? `${spots(page, 'node', MEMORY.filter(x => memOpen(S, x.id)), selM, '<p class="purse"><b id="ech"></b><small>echoes to spend</small></p>')}
     ${panel('mem', m.id, m.name, m.txt, 'Graft')}` : ''}<h2>Grafts</h2>
     <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
