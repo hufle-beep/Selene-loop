@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.55.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.56.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -70,6 +70,7 @@ Last updated: 2026-12-26 (0.55.0). The order is Claude's proposal; the owner can
 - 0.53.0 the long brake as a story beat: she slows from Turnover to the edge of the Tessaly system, also while the Thorns fight.
 - 0.54.0 the hive is cut loose before Tessaly, and WARDEN charts the system on the way into orbit.
 - 0.55.0 how Act II ends: Selene begins to grow the houses, the sleepers sleep on, and Tessaly has a picture.
+- 0.56.0 Selene's four loose tips grow into the ring, and the ring is whole.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -97,6 +98,7 @@ Last updated: 2026-12-26 (0.55.0). The order is Claude's proposal; the owner can
 - **What comes after 0.51.0:** option 2 is done with 0.52.0. The Eddy by itself in a new game is still open (29.2 h to orbit in place of 31.2), with numbers: https://claude.ai/artifact/3ZZ5HTUk1zm9MXWP9ArvVE; scripts: `after-051/`.
 - **What comes after 0.52.0:** the Eddy by itself in a new game and sap past 1.3e600 are still open, with numbers: https://claude.ai/artifact/UpXdorMbEYyCtjqzVXxjuZ; scripts: `after-053/`. With all 23 turnings won sap reaches the ceiling after 15 days at home.
 - **What comes after 0.54.0:** option 1 is done with 0.55.0. Still open, with numbers: the switch for Roots with the Galleries (30.9 h to orbit with visits, 31.5 today), that and the Eddy by itself (28.3), the Eddy alone (30.0), sap past 1.3e600: https://claude.ai/artifact/Runs9xyXr9d3cKVZdxj7SA; scripts: `after-054/`.
+- **What comes after 0.55.0:** option 1 is done with 0.56.0. Still open, with numbers: first sounds (a knock every 2 s costs 0.6% of a processor core on Claude's machine, no phone measured), a plan for Act III, and the three from after 0.54.0: https://claude.ai/artifact/XixsuKbEsNec9d6CxMujPq; scripts: `after-055/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -138,10 +140,10 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Five stories of the last single rounds:** new wording in 0.42.0 (Fable, the owner's pick).
 - **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.
 - **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
-- **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.
+- **Selene's loose tips grow into the ring** (owner, 2026-12-24): done with 0.56.0.
 
 ## Order of the open steps (Claude's proposal, 2026-12-24)
-Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly, done with 0.55.0), finish (sound, painted heartwood, Selene's loose tips).
+Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly, done with 0.55.0), finish (Selene's loose tips, done with 0.56.0; sound and painted heartwood are left).
 
 ## Open, options later
 Everything above except the finished steps. Nothing here has been analysed in full yet.

@@ -58,7 +58,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
-**Going back past 0.55.0:** nothing is lost, only texts and a picture change.
+**Going back past 0.55.0 or 0.56.0:** nothing is lost, only texts and pictures change.
 
 **Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
 
@@ -156,6 +156,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.55.0 (`2091198`) | how Act II ends | full |
 | 0.54.0 (`613e7e1`) | the hive before Tessaly, and the chart of the system | full |
 | 0.53.0 (`090c01d`) | the long brake, told | full |
 | 0.52.0 (`4c6011c`) | The remainder, a study after orbit; sap up to 1.3e600 | full |
