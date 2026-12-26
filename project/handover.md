@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.58.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders, the arrival in orbit, and houses that begin to grow. The ladder of challenges is done. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.59.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders, the arrival in orbit, and houses that begin to grow. The ladder of challenges is done. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -114,7 +114,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 Hours to each step, always open and with looks of 10 and 3 minutes: `measured.md`.
 
 ## The Bark
-How the trunk page, New bark, Nurse logs and the prices work: `measured.md`. Every bowl of its picture is taken.
+How it works: `measured.md`. Every bowl of its picture is taken.
 
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
@@ -139,8 +139,6 @@ How the trunk page, New bark, Nurse logs and the prices work: `measured.md`. Eve
 
 **The pulse:** `pulseMs` is 5 s (`PULSE_MS`) divided by `pulseSpeed`, never under 0.1 s (`PULSE_MIN`). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open: 0.1 s from the Ember Crown on.
 
-Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.
-
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
 - `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest (or like the last return; both within `AHEAD`, see Act II). `S.crew` holds how many work at each of `POSTS`; no return takes one away.
@@ -154,8 +152,9 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## The Eddy (0.27.0; with points since 0.29.0)
 - Owner's pick "A. Each upgrade up to x3" (2026-12-23): a return with points of its own. **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is from the Long Dark on, `crossed` is being at Tessaly (`TESSALY` 10) now, `hasCrossed` having reached it once (`coreSec` keeps that).
+- **Paid at a good time alone** (0.59.0, owner's pick): `winterPays`. Before Tessaly only the first time through sets core memories at any step, later ones when `winterDue` holds; a time that sets none leaves `S.buds`. So `winterDue` is a rule there, and `winterGain` can be 0. Scripts: `after-058/`.
 - `doWinter` makes a new game and puts back only `SHIELDED`: the log, the counts, stored time, the switches and choices, the core. Everything else starts over. The desk is cleared when its study is hours away.
-- **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level, `coreShare` spreads them. A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds` is now the highest step taken, for older builds only.
+- **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level, `coreShare` spreads them. A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds`: the highest step that set some.
 - **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. Scripts: `eddy-open/`.
 - Gifts by `S.winters`: `KEEP_CODES` 1, `KEEP_HULL` 2, `KEEP_GROWTHS` 3, `KEEP_LAST` 4 (Whorls).
 - **Outgrown (0.42.0,** owner's pick "A. Seven gifts, then free"): seven more gifts by `passes(S)`, asked with `keeps(S, n)`: `KEEP_HIVE` 8, `KEEP_MEM` 14, `KEEP_BARK` 20, `KEEP_STUDY` 28, `KEEP_CREW` 36, `KEEP_FIRE` 45, `FREE` 60. At home a time counts for every three steps of `S.buds`, in the turnings won at most six for each try (summed over the tries of one turning), or short trips could be tapped together. Only in the normal game with Tessaly reached and the hive once loose (`outgrows`). Nothing of it is in the save. `hiveGone` ends the fight as the Contested Boughs open; `setFree` sets and places core memories from `FREE` on, also in `advance` for a game loaded with enough. A new thing the Eddy takes: say in `doWinter` which gift keeps it. Texts and scripts: `outgrown-eddy/`.

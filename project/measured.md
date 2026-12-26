@@ -212,3 +212,6 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 ## The memory after orbit, moved from the handover with 0.58.0
 - Owner's pick "A new memory after orbit" (2026-12-25), "All hands" on the page, `lasting` in the code: a line in `MEMORY` with `orbit:true` (`memOpen` asks `farOpen`: at home, from orbit on) and `last:true` (no last level to show). It counts in `allV`. The save has it only from level 1 on (`plain`). Tests: `ninth` in `browser.js`. Scripts: `lasting-memory/`.
 - From orbit on the page is `SPOT.crown` with `menu-crown.webp` (`tools/art/ninth.py`), `UP` 78 higher than `SPOT.grafts`: whoever moves a bowl makes both pictures anew.
+
+## Pulse rings, moved from the handover with 0.59.0
+Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals. `life.pulses` still counts the whole life, so the save format is unchanged. A life saved before 0.3.1 is lifted to the total of its closed rings on load, and rings already due close then.

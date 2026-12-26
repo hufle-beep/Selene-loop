@@ -68,3 +68,7 @@ test('challenges, always open and with no reward won before: few hands in 18 h, 
 test('two parts at a third take 4.9 h always open, and all five at 70% 2.4 h', () => {
   for (const [id, h] of [['graftsgardens', 4.9], ['all1', 2.36]]) { const S = R.newGame(0); Object.assign(S, {sec:10, best:R.ORBIT, told:{orbit:1}, log:['orbit']}); for (const x of R.TRIALS) { if (x.id === id) break; S.tries[x.id] = {n:1, set:1, ms:1, eddy:1, pay:1, last:1, news:false}; } assert.ok(R.beginTrial(S, id)); play('open', {state:S, button:true, ret:true, goal:99, maxH:60, step:2000, orbit:true, winter:T => T.trial !== '' && R.winterDue(T) && R.winterGain(T) > 0}); const t = S.tries[id]; assert.ok(t && S.trial === '', id); near(t.ms / 3600e3, h, 0.3, id); assert.ok(t.eddy >= 3 && S.pts === t.pay, JSON.stringify(t)); }
 });
+// Quick trips by hand before Tessaly (0.59.0): 20 at step 9 or later reached orbit with 1,015 core memories in place of 243, 82 with 148,099
+test('quick trips through the Eddy before Tessaly gain nothing', () => {
+  let n = 0; const S = play('open', {button:true, ret:true, orbit:true, maxH:22, step:2000, winter:S => S.blaze >= 9 && S.sec < R.TESSALY && ++n > 0}).state; assert.ok(n >= 4, n); assert.equal(R.coreSum(S) + S.pts, 45); assert.ok(S.sec < R.TESSALY && S.best < 1e205, S.best);
+});

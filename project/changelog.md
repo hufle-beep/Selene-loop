@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.59.0 (2026-12-26): quick trips through the Eddy gain nothing
+Pick: "Close the Eddy gap alone", option 3 of the options after 0.58.0. Texts by Fable, "A. Plain".
+- **The rule:** until she has reached Tessaly, only the first time through the Eddy sets core memories at any step. After that the core sets them only when the page names a good time: 3 steps past her furthest, never before step 9, or at any step while only times through keep her from Tessaly. Going in sooner sets none, and her furthest step stays where it was. After Tessaly nothing changes.
+- **Why:** every trip was paid whole. 82 quick ones brought 148,099 core memories and 1e543 sap at orbit, where normal play has 243 and 1e230, and the ceiling a day later.
+- **Pace:** no pinned bot time moved. Orbit 16.82 h always open and 27.93 with looks from 8:00, as before. In the stray turnings too: 82 quick trips brought 257,647 core memories home from "all five at 70%", now 678, as in normal play.
+- **Who goes in too early** is told so on the page, in the question before it and in the help. A test player who went at every new step all the same never reached orbit in 60 h.
+- **Core memories already earned stay,** however they were earned.
+- **Save:** no new entry and no new version.
+- **Cold review:** 1 medium and 4 low findings. Fixed: a save from the wintering days (0.24 to 0.26) got nothing for its first time through; the Eddy's page and the help called a step her furthest after a trip that set nothing had gone past it; the Ember page promised core memories at any time; the handover contradicted itself. Left: the count towards the seven gifts follows the furthest step that set core memories, and catches up with the next one that does.
+- **Planted faults:** 6, all caught.
+- **Tests:** two browser checks for the sounds failed by chance of timing, also possible in 0.58.0. A feat could sound before the return they wait for; repaired.
+
 ## 0.58.0 (2026-12-26): the first sounds
 Pick: first sounds, made with a sound model on the owner's computer, "Living wood", "take three on all", with a switch that is off at first. First look of the words: "A. Plain".
 - **Three sounds:** a creak of old wood for a return made by hand, a low bowl for a story moment that pops up, a seed pod for a feat. Returns she makes by herself, pulse rings, the Eddy and feats met while away stay silent, and so do story moments that go into the log alone.
@@ -93,14 +105,3 @@ Pick: "A new memory after orbit", option 1 of the options after 0.49.0. First lo
 - **Save:** version as before. `mem.lasting` is written only from the first level on, so all other saves stay as they were.
 - **Planted faults:** 15, all caught.
 - **Cold review:** 1 middling and 3 small findings. Fixed: the notice of the two switches also came to games the Eddy had touched, which had both before; the help on the lights left All hands out. Left: the notice comes once per device, so a second game in another slot may miss it; a game begun in 0.49.0 or at the Ember Crown may read of a switch it knows.
-
-## 0.49.0 (2026-12-25): both switches of the Grafts page with the first return
-Pick: "Earlier switches in a new game", option 1 of the options after 0.48.0. Texts by Fable, "Version A, plain".
-- **In the normal game the switches for returns and for echoes come together, with the tenth K-7.** Before, echoes waited for the Ember Crown and returns for the Long Current. Echoes so come one section sooner than the rule "each section opens the automation of the one before it". Stray turnings stay as they are. While the echoes' switch is off, a line under the one for returns says so.
-- **Pace:** a new game reaches orbit after 31.2 h in place of 35.2 (average of seven bot runs: looks of 10 minutes 30.1, of 3 minutes 32.7). Always open 16.07 in place of 15.96. All 23 turnings 22.0 days, as before (one run). Returns alone, without the echoes' switch, measured 51.0 h.
-- **Pinned bot times that moved with the pick:** the Ember Crown 6.61 to 6.52 h always open, 11.47 to 11.40 with looks; after it the first step of the fire 0.55 to 0.51, the tenth 2.33 to 2.20, the kindling 2.71 to 2.64. With returns by themselves: the kindling 9.16 to 9.08 and orbit 6.79 to 6.99 h after it, always open; with looks of 10 and 3 minutes orbit is now counted from the start, 28.2 to 27.8 and 31.0 to 27.8.
-- **Story:** "The tenth pair of hands" names both switches at home. "The Ember Crown" and "The Long Current" name theirs only in a turning where they really come then.
-- **The away report** counts the falls of the Thorns through times through the Eddy.
-- **Save:** version as before, no new entry.
-- **Cold review:** 3 small findings. Fixed: falls before the very first time through a game were lost. Left: a game between the tenth K-7 and the Long Current when it is updated gets the switches without a pop-up; when a next turning begins and goes through its first Eddy within one absence, falls before that are not counted (the test runs had none).
-- **Planted faults:** 5, all caught.
