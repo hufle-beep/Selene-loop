@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.46.0 (2026-12-25): the Eddy and husks by themselves inside the turnings
+Pick: "go on with the next pick", option 1 of the options after 0.45.0. Texts by Fable, "Version B, a little freer", with two lines corrected after the cold review ("Yes, with both fixes").
+- **Two switches from the first turning won on,** on the Eddy's page, off at the start. Inside a turning the Eddy takes her as soon as its hint shows, before a return, and all core memories are placed evenly; husks are spent from the first fight on. Both count for time away too.
+- **At home the Eddy stays the player's choice.** Nothing changes there.
+- **Pace:** all 23 turnings with looks of 10 minutes every 3 h by day take 30.1 days in place of 38.1 (one bot run each), with 3 trips by hand in place of 69. Always open: no pinned time moved.
+- **Told:** a word when it has happened, also after a short absence; a longer one lists the times through and leaves out what started over.
+- **Save:** still version 6. One new entry, `autoEddy`, only while it is on: 16 bytes for each of the two games. With it off every older test save is written as in 0.45.1. New fixture: `v6-self.json`.
+- "Counted once more" has a text that also holds with the fire lit.
+- **Cold review:** 3 middling and 5 small findings, fixed: a turning begun in 0.45.1 with the husk switch on at home alone; help lines that still said she chooses; the switch out of reach before the Long Dark. **Planted faults:** 16, 15 caught, one harmless (`tests/README.md`).
+
 ## 0.45.1 (2026-12-25): one root point back at a time
 Owner's ask: "there should be a button to remove placed points in growths too 1 by 1". Pick: "A. Under Place".
 - **"Take 1 back"** stands under Place in the panel of each root and frees the point placed last there. Before, one point in the wrong place meant taking all back: 58 taps in a test save with 57 placed, 2 now.

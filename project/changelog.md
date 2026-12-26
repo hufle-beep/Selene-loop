@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.55.0 (2026-12-26): how Act II ends
+Pick: option 1 of the options after 0.54.0, "Finish Act II's story", with the owner's ending: "The story ends with Selene starting to grow the prefabricated houses and buildings for the colony, and preparing to pick the initial colony site. Not waking the sleepers before everything is established so they wake to ready homes." First look: version A of both texts (Fable), the view "from the Crown", drawn again in a more realistic look.
+- **"Grown to be carried",** a new last moment of Act II, in orbit, also for games that were there before. "Here Act II ends" moved to it from the entry of year 480.
+- **"Kept for the ground",** a new moment in the Long Dark at step 5 of the kindled fire. In the always open test game that was the longest stretch without a new one, 2.1 h, and falls to about 1.3. It is also told after an absence that went on past Turnover. A game already past Turnover hears of it after its next time through the Eddy.
+- **The sleepers stay asleep:** the kindling, the entry of year 480 and the first turning won with Roots had them waking.
+- **A picture for Tessaly,** in its story and in the Log. All five sections of Act II have one now.
+- **Repairs:** Tessaly's text also names WARDEN's look at the system as a condition for orbit; the Plumb root's help and story say that a point can give more than 1%; the help on the lights names nothing whose page is closed after the Eddy.
+- **Rules, balance, pace and saves:** no change. The Ship log can hold two new entries, `far` and `homes`.
+
 ## 0.54.0 (2026-12-25): the hive first, then the chart of the system
 Pick: "Hive first, then she scans the system", option 1 of the options for the hive and the star charts. The owner: "The point is that the boarders don't and can't leave the Eddy." First look: version B, then more planets and an anomaly on the owner's word: "A: the bent light", with five hundred light-years and 1,200 years. Texts by Fable.
 - **The hive before Tessaly:** the edge of the system opens only once the hive is cut loose, also for those who have been there before, and in the stray turnings. Before, all eight test games reached Tessaly with the hive still attached, with visits 0.6 to 1.1 h before it went. The Eddy's hint rests while only the hive is missing, because the fight would start over. A game already at Tessaly stays there.
@@ -83,13 +92,3 @@ Pick: "Earned switches + next turning alone", option 1 of the options after 0.46
 - **Pace:** all 23 turnings with visits of 10 minutes, bot with everything on, at three starting minutes with the same result: 32.0 days in 0.46.0, 30.0 with the switches alone, 26.3 with both. The options promised 30.1, 27.5 and 24.1 from an older driver; on the same driver trial rules and built rules play alike. Two pinned bot times moved with the pick, always open: fewer hands 22.42 to 23.05 h, no hands 41.02 to 40.03. With the brought switches taken out both are as before.
 - **Save:** version as before. One new entry, `autoNext`, only while it is on: 16 bytes for each of the two games. With it off every older test save is written as in 0.46.0. New fixture: `v4-next.json`.
 - **Cold review:** 2 middling and 5 small findings, none that harms a save, fixed: "Give it up" could throw away the turning the core had gone on into while the question stood open; automatic buying, switched off, came back on when the core went on; several wins in one absence told the same news twice; the turning's pop-up and two help answers did not know the new switches. **Planted faults:** 19, all caught.
-
-## 0.46.0 (2026-12-25): the Eddy and husks by themselves inside the turnings
-Pick: "go on with the next pick", option 1 of the options after 0.45.0. Texts by Fable, "Version B, a little freer", with two lines corrected after the cold review ("Yes, with both fixes").
-- **Two switches from the first turning won on,** on the Eddy's page, off at the start. Inside a turning the Eddy takes her as soon as its hint shows, before a return, and all core memories are placed evenly; husks are spent from the first fight on. Both count for time away too.
-- **At home the Eddy stays the player's choice.** Nothing changes there.
-- **Pace:** all 23 turnings with looks of 10 minutes every 3 h by day take 30.1 days in place of 38.1 (one bot run each), with 3 trips by hand in place of 69. Always open: no pinned time moved.
-- **Told:** a word when it has happened, also after a short absence; a longer one lists the times through and leaves out what started over.
-- **Save:** still version 6. One new entry, `autoEddy`, only while it is on: 16 bytes for each of the two games. With it off every older test save is written as in 0.45.1. New fixture: `v6-self.json`.
-- "Counted once more" has a text that also holds with the fire lit.
-- **Cold review:** 3 middling and 5 small findings, fixed: a turning begun in 0.45.1 with the husk switch on at home alone; help lines that still said she chooses; the switch out of reach before the Long Dark. **Planted faults:** 16, 15 caught, one harmless (`tests/README.md`).

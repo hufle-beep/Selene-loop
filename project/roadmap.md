@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-25 (0.54.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.55.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -69,6 +69,7 @@ Last updated: 2026-12-25 (0.54.0). The order is Claude's proposal; the owner can
 - 0.52.0 The remainder, a study after orbit without a last level: everything 10% stronger with each one; sap up to 1.3e600.
 - 0.53.0 the long brake as a story beat: she slows from Turnover to the edge of the Tessaly system, also while the Thorns fight.
 - 0.54.0 the hive is cut loose before Tessaly, and WARDEN charts the system on the way into orbit.
+- 0.55.0 how Act II ends: Selene begins to grow the houses, the sleepers sleep on, and Tessaly has a picture.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -95,6 +96,7 @@ Last updated: 2026-12-25 (0.54.0). The order is Claude's proposal; the owner can
 - **What comes after 0.50.0:** option 1 is done with 0.51.0, two more with 0.52.0. Numbers: https://claude.ai/artifact/NgNdSxV3XNRW2gyA9GWSC4; scripts: `after-050/`.
 - **What comes after 0.51.0:** option 2 is done with 0.52.0. The Eddy by itself in a new game is still open (29.2 h to orbit in place of 31.2), with numbers: https://claude.ai/artifact/3ZZ5HTUk1zm9MXWP9ArvVE; scripts: `after-051/`.
 - **What comes after 0.52.0:** the Eddy by itself in a new game and sap past 1.3e600 are still open, with numbers: https://claude.ai/artifact/UpXdorMbEYyCtjqzVXxjuZ; scripts: `after-053/`. With all 23 turnings won sap reaches the ceiling after 15 days at home.
+- **What comes after 0.54.0:** option 1 is done with 0.55.0. Still open, with numbers: the switch for Roots with the Galleries (30.9 h to orbit with visits, 31.5 today), that and the Eddy by itself (28.3), the Eddy alone (30.0), sap past 1.3e600: https://claude.ai/artifact/Runs9xyXr9d3cKVZdxj7SA; scripts: `after-054/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -123,8 +125,8 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
   4. **Done in 0.42.0:** seven more gifts by the times through that count, the last at 60: she never has to go back. Options and numbers: https://claude.ai/artifact/2rjSg3SMQBLiicQ5fu717u.
 - **Done in 0.43.0: a shorter ladder** (owner, 2026-12-25: "almost 40 days to max out everything are a bit too much"). Each finished group of turnings adds 1 to how often a pulse counts, from 1 to 12, and the lit fire multiplies it. All 23 turnings take 440 h in place of 867. At home sap then stands at its ceiling within hours, so Act III needs a larger one. Numbers: https://claude.ai/artifact/7LZwECcXPZZsR3UXTWggma; scripts: `shorter-ladder/`.
 - **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
-- **A picture** for Tessaly. The owner sees drafts first.
-- The voyage's 480 years are used up at Tessaly, so an Act III would play there.
+- **A picture** for Tessaly: done with 0.55.0.
+- The voyage's 480 years are used up at Tessaly, so an Act III would play there. It begins with the houses growing, the first site still to pick, and all 3,112 asleep until everything stands (owner, 2026-12-26).
 - **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
 - **Farming the Eddy, for later chapters (owner, 2026-12-23; the owner decides the structure of Act III first):** once the colony stands, Selene farms the Eddy and grows into its mothership and warship. Its bonuses: more levels to unlock in every upgrade category, one more growth, and maybe a category for weapon systems and a starfighter bay. Husk upgrades should also reach the growths somehow, maybe through a central node that makes everything else more efficient (Act III).
 
@@ -139,7 +141,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): in her grown form the four tips the owner marked should grow on into the ring at the back, which is whole by then, and all meet in one spot, where the first part fused. Needs a new closed form of her mesh (`bend` in `tools/art/ship.py`) and pictures for a first look. The marked picture: the shared folder, `ship-tips/`.
 
 ## Order of the open steps (Claude's proposal, 2026-12-24)
-Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly), finish (sound, painted heartwood, Selene's loose tips).
+Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly, done with 0.55.0), finish (sound, painted heartwood, Selene's loose tips).
 
 ## Open, options later
 Everything above except the finished steps. Nothing here has been analysed in full yet.

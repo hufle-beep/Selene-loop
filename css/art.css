@@ -18,7 +18,7 @@ header{box-shadow:0 2px 10px #0009;background-position:0 var(--s,0)}nav{box-shad
 .hearth i{position:absolute;width:5.6%;aspect-ratio:78/170;translate:-50% -88%;background:url(art/flame.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 7px #ff9d3c);transform-origin:50% 90%}
 .hearth .on{fill:none;stroke:none}.hearth .coal{width:2.6%}
 .p-watch{--p:url(art/watch.webp);--g:24% 40%;--gc:#f0a03c55}.p-hive{--p:url(art/hive.webp);--g:78% 47%;--gc:#f0a03c55}.p-kernel{--p:url(art/kernel.webp);--g:51% 57%;--gc:#8fe6ee66}.ground{height:250px}
-.p-current{--p:url(art/current.webp);--g:74% 50%;--gc:#8fe6ee33}.p-dark{--p:url(art/dark.webp);--g:34% 40%;--gc:#f0a03c55}.p-turn{--p:url(art/turn.webp);--g:68% 34%;--gc:#f0a03c55}.p-boughs{--p:url(art/boughs.webp);--g:60% 30%;--gc:#f0a03c44}.p-orbit{--p:url(art/orbit.webp);--g:70% 66%;--gc:#f0a03c44}
+.p-current{--p:url(art/current.webp);--g:74% 50%;--gc:#8fe6ee33}.p-dark{--p:url(art/dark.webp);--g:34% 40%;--gc:#f0a03c55}.p-turn{--p:url(art/turn.webp);--g:68% 34%;--gc:#f0a03c55}.p-boughs{--p:url(art/boughs.webp);--g:60% 30%;--gc:#f0a03c44}.p-tessaly{--p:url(art/tessaly.webp);--g:51% 47%;--gc:#f0a03c55}.p-orbit{--p:url(art/orbit.webp);--g:70% 66%;--gc:#f0a03c44}
 /* rooms that only the story shows, and the moving pictures: a canvas over the still one, with the same dark edges */
 .p-vault{--p:url(art/vault.webp);--g:50% 60%;--gc:#f0a03c44}.p-grove{--p:url(art/grove.webp);--g:50% 40%;--gc:#8fe6ee44}
 .pic.room{margin:8px 0;height:150px;padding:0;border-radius:8px}.pic.room::before{background:var(--p) 50% 58%/cover}

@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.54.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders and the arrival in orbit. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.55.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders, the arrival in orbit, and houses that begin to grow. The ladder of challenges is done. Each finished group of turnings makes every pulse count more. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -41,12 +41,9 @@
 - Owner's pick "F" (2026-12-24). Tests: `survive`, `taps`, `update` in `browser.js`.
 - **An error in the rules** (S9): everything the player or the clock sets off runs through `guard`. `broke` halts the game, so nothing half-done is saved, and `stop` shows the way on. The rules work on the live game, no copy: time away costs nothing extra. New handlers and timers need `guard`. A save `fromSave` fails on is `err` in `read`, `fault` in `readSlot`: left as it is, also when only copies are left.
 - **Drawing** (S15) runs in `part`: an error there shows the bar once, and the rest goes on.
-- **A game that never starts:** `FAULT.up` is still false on `load`; then `fault.js` shows a page of its own that needs no other script. It holds the app file's address too.
-- **An older page** (S10): `known` is the slot's text as this page last read or wrote it. `save` looks first, and stops if another page has written (`elsewhere`).
 - **Pop-ups** (S14) take no answer for `HOLD` 400 ms, by the time of the tap, and none from a held Enter. `over` closes a question that has lost its point; `refresh` changes numbers and leaves the buttons.
 - **Repairs** (S12): `REPAIRS` in `rules.js`, empty so far; the rules for a new one stand there. `S.fixed` holds the ids asked.
 - **The Eddy** (S13): every entry of the save stands in `SHIELDED` or `CLEARED`, or a test fails.
-- `S.held`: a life since the Eddy had sap enough for Tessaly (`heldBack`); the list of 20 lives forgot it.
 
 ## Feats and the first hour (0.33.0, 0.44.0, 0.45.0)
 - Owner's picks (2026-12-24, 2026-12-25). Scripts: `first-hour/`, `more-feats/`, `feats-after-orbit/`. Tests: `feats` in `browser.js`.
@@ -63,6 +60,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
 - WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
 - **The long brake** (0.53.0) is story alone (owner): from Turnover to the edge of the Tessaly system, never pausing, also under the fight (`downhill`).
+- **How Act II ends** (0.55.0, owner): `homes`, in orbit. Selene starts to grow the houses and prepares to pick the first site; none is picked, nobody has gone down. **The sleepers sleep until everything stands**, so no text may have them waking. `far` (Long Dark, step 5) finds the stock the houses grow from. Texts, drafts: `act2-ending/`.
+- **Help about closed pages:** `glowLast` lists what the lights name.
 
 ## Clean final numbers (0.17.0)
 - **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end` and a line in `ENDS` (`rules.test.js`). How `lvl`, `end`, `per` and `fx` work: `measured.md`. Folders named in these notes, such as `clean-numbers/`, are in the project's shared folder.
