@@ -1002,7 +1002,7 @@ test('a challenge is a new game to the last field, and the normal game rests bes
   }
 });
 const inside = (f, tries = {mind1:won()}) => { const S = begun('bark1', S => { S.tries = tries; S.autoHusk = false; }); Object.assign(S, {sec:7, fire:10, kindled:true, blaze:14}); f && f(S); return S; };
-test('the Eddy goes by itself inside a turning once one has been won, never at home, and as the hand would', () => {
+test('the Eddy goes by itself inside a turning once one has been won, not at home once Tessaly was reached, and as the hand would', () => {
   const on = S => { S.autoEddy = true; }, one = S => { R.advance(S, R.pulseMs(S)); return S.winters; };
   assert.deepEqual([inside(on), inside(), inside(on, {}), inside(S => { on(S); S.blaze = 2; })].map(one), [1, 0, 0, 0], 'on, off, nothing won, no good time');
   assert.equal(one(inside(on, {bark1:won()})), 1, 'a win of the same part counts too, though the turning itself is not told of it');
@@ -1021,7 +1021,7 @@ test('the switch for Roots comes with the Galleries in the normal game, and with
 test('on the way to Tessaly the Eddy goes by itself in the normal game too, once its switch is on, and never after', () => {
   const at = f => G(S => { Object.assign(S, {sec:7, fire:10, kindled:true, blaze:14, autoEddy:true}); f && f(S); }), one = S => { const n = S.winters; R.advance(S, R.pulseMs(S)); return S.winters - n; };
   assert.deepEqual([at(), at(S => { S.autoEddy = false; }), at(S => { S.blaze = 2; }), at(S => { S.coreSec = 10; })].map(one), [1, 0, 0, 0], 'on, off, no good time, Tessaly reached once');
-  { const S = at(S => { S.coreSec = 10; S.scan = 1e9; S.log = ['orbit']; S.fight.g = R.GROUNDS.length; S.blaze = 40; }); assert.ok(!R.homeSelf(S) && !R.eddySelf(S)); assert.equal(one(S), 0, 'also in orbit'); }
+  { const S = orbiter(S => { S.told.orbit = 1; S.autoEddy = true; S.blaze = 40; }); assert.ok(R.winterDue(S) && R.winterGain(S) > 0 && !R.homeSelf(S) && !R.eddySelf(S)); assert.equal(one(S), 0, 'in orbit neither, though the time is good'); }
   { const S = at(); R.advance(S, R.pulseMs(S), true); assert.equal(S.winters, 0, 'not while automation is held'); }
   { const a = at(), b = at(S => { S.autoEddy = false; }); one(a); one(b); assert.ok(R.doWinter(b)); R.coreShare(b); b.autoEddy = true; assert.deepEqual(all(a), all(b), 'the same as by hand on that pulse'); assert.ok(a.pts === 0 && R.coreSum(a) > 0 && a.autoEddy); assert.ok(R.homeSelf(a), 'the switch stays in reach before the Long Dark'); }
   assert.deepEqual([6, 7, 9].map(k => R.homeSelf(at(S => { S.sec = k; }))), [false, true, true]); { const T = R.fromSave(all(at())); assert.ok(T.autoEddy); }
