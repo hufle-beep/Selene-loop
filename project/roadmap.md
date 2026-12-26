@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.58.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.59.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -73,6 +73,7 @@ Last updated: 2026-12-26 (0.58.0). The order is Claude's proposal; the owner can
 - 0.56.0 Selene's four loose tips grow into the ring, and the ring is whole.
 - 0.57.0 Roots can place themselves from the Galleries on, and the Eddy can take her by itself until Tessaly; 28.2 h to orbit with visits.
 - 0.58.0 the first sounds, for a return by hand, a story pop-up and a feat, with a switch that is off at first.
+- 0.59.0 quick trips through the Eddy before Tessaly gain nothing.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -102,6 +103,7 @@ Last updated: 2026-12-26 (0.58.0). The order is Claude's proposal; the owner can
 - **What comes after 0.54.0:** option 1 is done with 0.55.0. Still open, with numbers: the switch for Roots with the Galleries (30.9 h to orbit with visits, 31.5 today), that and the Eddy by itself (28.3), the Eddy alone (30.0), sap past 1.3e600: https://claude.ai/artifact/Runs9xyXr9d3cKVZdxj7SA; scripts: `after-054/`.
 - **What comes after 0.55.0:** option 1 is done with 0.56.0. Still open, with numbers: first sounds (a knock every 2 s costs 0.6% of a processor core on Claude's machine, no phone measured), a plan for Act III, and the three from after 0.54.0: https://claude.ai/artifact/XixsuKbEsNec9d6CxMujPq; scripts: `after-055/`.
 - **What comes after 0.56.0:** option 3 is done with 0.57.0. First sounds: done with 0.58.0. Still open, with numbers: a plan for Act III, sap past 1.3e600: https://claude.ai/artifact/1mJA53Y4Uefoz7m8us9Eyb; scripts: `after-056/`.
+- **What comes after 0.58.0:** option 3 is done with 0.59.0. Still open, with numbers: a plan for Act III, sap past 1.3e600: https://claude.ai/artifact/DQ6SPAshGwM6LCH1YahED2; scripts: `after-058/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -119,7 +121,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Done in 0.29.1:** when the Eddy's hint shows, from step 9 on and then 3 past her furthest.
 - **Done in 0.29.2:** Tessaly opens only after three times through the Eddy.
 - **Done in 0.34.0:** the Eddy stays open after Tessaly, paid for new steps alone.
-- **Short trips before Tessaly** (found for 0.34.0): 82 trips at step 9 or more take the core to 7,146 core memories and sap to 1e300. Open, options later.
+- **Short trips before Tessaly** (found for 0.34.0): closed with 0.59.0.
 - **Done in 0.35.0 and 0.36.0:** things left alone, five goals, and the full tally.
 - **Done in 0.37.0: room above 1e300.** Pick "1. Your rule, three rounds, room first". With 5,000 more core memories sap stood at 1e381 after a week.
 - **Challenges, "A. The whole ladder"** (owner's pick, 2026-12-24; plan: https://claude.ai/artifact/2g58hMTF3RJqLY6bqpUTKE). The owner's rule: "the Eddy should be reset, not sealed, to be unlocked and used as normal. autobuyers and everything to be earned like in a fresh new game, with only the other challenge bonuses active", and "the bonuses should be added to the "normal" game again". Four steps, each with its own go:

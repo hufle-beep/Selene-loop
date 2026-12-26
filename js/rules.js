@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 7, BUILD = '0.58.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. All others are still written as 2, so that older builds read them
+const VERSION = 7, BUILD = '0.59.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -244,7 +244,7 @@ const CODES_P = 8e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9, K7_ALL = 3;   // B
 // the core keeps for each time it held (KEEP_...). It is a return with points of its own: each time sets core memories, 1 for the first kindled step, 2 more for the second, and so on (winterGain).
 // They are placed in CORE (S.core, for good): one place for each section she has ever reached, and one for everything. The next level of a place costs one core memory more than the last,
 // so spreading them beats putting all into one place (measured). Since 0.34.0 she can go back from Tessaly too, as often as the player likes (owner's pick, 2026-12-24): from the first time
-// she has reached it, only steps past the furthest ever taken into the Eddy set core memories. Paid in full, sap reached 1e300 in 5 minutes of short trips. S.pts: those not placed yet. S.buds: the highest step taken, what older builds read as their number.
+// she has reached it, only steps past S.buds set core memories. Paid in full, sap reached 1e300 in 5 minutes of short trips. S.pts: those not placed yet. S.buds: the highest step taken at a time that set them, what older builds read as their number.
 const WINTER = 7, WIN_FROM = 9, WIN_MORE = 3;   // the hint shows from this many kindled steps on, and so many past the highest step taken (owner's pick, 2026-12-23)
 const CORE_MAX = 99;   // only keeps the numbers finite
 const CORE = [
@@ -517,12 +517,14 @@ const crossed = S => S.sec >= TESSALY;                        // she is at Tessa
 const hasCrossed = S => coreSeen(S) >= TESSALY;               // she has reached Tessaly once, also when she has gone back since
 const winterCan = S => winterOpen(S) && S.blaze > 0;
 const stepSum = b => b * (b + 1) / 2;
-const winterGain = S => !winterCan(S) ? 0 : hasCrossed(S) ? Math.max(0, stepSum(S.blaze) - stepSum(S.buds)) : stepSum(S.blaze);        // core memories one touch sets. After Tessaly it can be none, and she can go all the same
+const winterGain = S => !winterCan(S) || !winterPays(S) ? 0 : hasCrossed(S) ? Math.max(0, stepSum(S.blaze) - stepSum(S.buds)) : stepSum(S.blaze);        // core memories one touch sets. After Tessaly it can be none, and she can go all the same
 const winterFrom = S => Math.max(WIN_FROM, S.buds + WIN_MORE);                // the kindled step from which the hint shows: past the furthest she has gone, however often that was
 // Boarders can't leave the Eddy (owner, 2026-12-25): the edge of the system opens only once the hive is cut loose, also to those who have been there before. atEdge: only the hive is missing
 const atEdge = S => S.sec === TESSALY - 1 && !hiveLoose(S) && (S.winters >= TIMES || hasCrossed(S)) && (S.held || S.life.made >= SECTIONS[TESSALY].at / sapU(S));
 const heldBack = S => S.sec === TESSALY - 1 && S.winters < TIMES && !hasCrossed(S) && (S.held || S.life.made >= SECTIONS[TESSALY].at / sapU(S));   // a life since the last time through has made enough sap for Tessaly, and only the Eddy is missing; a return changes nothing about that (S.held)
-const winterDue = S => winterCan(S) && !atEdge(S) && (S.blaze >= winterFrom(S) && (!hasCrossed(S) || arrived(S)) || heldBack(S));   // only a hint: nothing in the rules depends on it. While only the hive keeps her from Tessaly, and from there to orbit, it waits, because the fight would start over
+const winterDue = S => winterCan(S) && !atEdge(S) && (S.blaze >= winterFrom(S) && (!hasCrossed(S) || arrived(S)) || heldBack(S));   // the hint, and what sets core memories before Tessaly (winterPays). While only the hive keeps her from Tessaly, and from there to orbit, it waits, because the fight would start over
+// Until she has reached Tessaly, only the first time through sets core memories at any step, every later one at a good time alone (owner's pick, 2026-12-26): 82 quick trips took sap to 1e543 at orbit in place of 1e230. A time that sets none leaves S.buds as it is, so the good time stays where it was
+const winterPays = S => hasCrossed(S) || !S.winters || winterDue(S);
 const outgrows = S => S.trial === '' && hasCrossed(S) && S.won >= GROUNDS.length;
 const passes = S => { let n = Math.min(S.winters, Math.floor(S.buds / PASS_STEPS)); for (const k in S.tries) n += Math.min(S.tries[k].eddy, PASS_TRY * S.tries[k].n); return n; };   // the times through the Eddy that count, in the normal game and in the turnings won
 const keeps = (S, n) => outgrows(S) && passes(S) >= n;        // never asked at every pulse: it goes through all that has been won
@@ -743,7 +745,7 @@ const tripStats = (S, set = 0) => ({ms:S.ms - S.trip.from, ret:S.rise, step:S.bl
 function doWinter(S){
   if (!winterCan(S)) return 0; const b = winterGain(S), trip = newTrip(S.ms, S.winters + 1);
   if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t, s:tripStats(S, b)}); S.trips.length = Math.min(S.trips.length, TRIPS); }
-  S.high = Math.max(S.high, yearSteps(S)); S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
+  S.high = Math.max(S.high, yearSteps(S)); if (winterPays(S)) S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
   const was = Object.assign({}, S); Object.assign(S, newGame(S.at, S.big)); SHIELDED.forEach(k => S[k] = was[k]); S.trip = trip;
   if (S.winters >= KEEP_CODES) S.codes = CODES_P;
   if (S.winters >= KEEP_HULL) S.wounds = HULL;

@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.59.0 (cold review): "the first time" read from an entry that an older save fills in another way; a number whose meaning narrows ("furthest" to "furthest that paid") while texts still tell the old one.
 - 0.57.0 (cold review): a switch whose text promises more than one of the two ways to the same act does (by itself, and by the button); a test of "also in orbit" whose game failed for another reason; the root `README.md` again.
 - 0.54.0 (cold review): story told while something is under way, which an absence finishes before anyone looks; a hint that rests while the line beside it still gives its advice; a story text rewritten for a new order of events, untrue in older saves that are past it the old way. Found by a new check: an option saved but missing from the list of allowed values is forgotten at the next start.
 - 0.52.0 (cold review): a choice another switch undoes at once, so a tap does nothing and loses what was chosen before; a damaged save whose unit hangs on a word nobody checks. Found by the full check: an entry the save leaves out at 0 is missing in the game laid away, so whatever adds it up there needs `|| 0`.

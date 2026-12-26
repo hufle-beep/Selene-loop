@@ -437,12 +437,20 @@ test('K-7s moved to the listening roots bring echoes only from the return after 
 });
 // The Eddy (0.27.0): it throws her back to the start, and the memory core is shielded. The code still calls it winter
 const winters = f => kindled(S => { S.sec = 7; S.blaze = 9; f && f(S); });
-test('the Eddy opens with the Long Dark, sets 1 core memory for the first kindled step, 2 more for the second and so on, every time until Tessaly is reached', () => {
+test('the Eddy opens with the Long Dark, sets 1 core memory for the first kindled step, 2 more for the second and so on', () => {
   for (const sec of [0, 5, 6]) { const S = winters(S => S.sec = sec), was = all(S); assert.deepEqual([R.winterOpen(S), R.winterGain(S), R.doWinter(S)], [false, 0, 0], sec); assert.deepEqual(all(S), was); }
   assert.equal(R.WINTER, R.SECTIONS.findIndex(x => x.id === 'dark')); assert.equal(R.TESSALY, R.SECTIONS.findIndex(x => x.id === 'tessaly')); assert.deepEqual([9, 10].map(n => R.crossed(winters(S => S.sec = n))), [false, true]);
   assert.deepEqual([0, 1, 2, 3, 4, 8, 9].map(b => R.winterGain(winters(S => S.blaze = b))), [0, 1, 3, 6, 10, 36, 45]); const S = winters(); assert.deepEqual([R.doWinter(S), S.pts, S.buds, S.winters, S.blaze, S.sec, S.coreSec], [45, 45, 9, 1, 0, 0, 7]);
-  for (const sec of [7, 8, 9]) { const T = winters(S => { S.sec = sec; S.buds = 9; S.pts = 3; S.blaze = 4; S.winters = 1; }); assert.equal(R.doWinter(T), 10, 'a lower step than before counts whole'); assert.deepEqual([T.pts, T.buds, T.winters, T.coreSec], [13, 9, 2, sec]); }
   const N = winters(S => S.blaze = 0), was = all(N); assert.equal(R.doWinter(N), 0); assert.deepEqual(all(N), was, 'without a kindled step nothing happens');
+});
+// Until then any trip was paid whole, and 82 quick ones took sap to 1e543 at orbit in place of 1e230 (0.59.0, owner's pick "Close the Eddy gap alone")
+test('until Tessaly is reached only the first time through sets core memories at any step, and later ones at a good time alone', () => {
+  const at = (b, f) => winters(S => { S.buds = 9; S.pts = 3; S.winters = 1; S.blaze = b; f && f(S); }), first = winters(S => S.blaze = 2); assert.ok(!R.winterDue(first)); assert.deepEqual([R.doWinter(first), first.buds], [3, 2], 'the first time at any step'); const old = R.fromSave(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures/v2-wintered.json'), 'utf8'))); assert.deepEqual([old.winters, old.buds > 0, R.winterGain(old)], [0, true, 45], 'also in a save from before the Eddy, whose buds are no time through it');
+  for (const sec of [7, 8, 9]) for (const [b, g] of [[1, 0], [9, 0], [11, 0], [12, 78], [13, 91]]) { const S = at(b, S => S.sec = sec); assert.equal(R.winterDue(S), g > 0, 'as the page says'); assert.ok(R.winterCan(S)); assert.deepEqual([R.winterGain(S), R.doWinter(S), S.pts, S.buds, S.winters, S.blaze, S.sec], [g, g, 3 + g, g ? b : 9, 2, 0, 0], sec + ' ' + b); }
+  const S = at(11); R.doWinter(S); Object.assign(S, {sec:7, fire:10, kindled:true, blaze:12}); assert.deepEqual([R.winterFrom(S), R.winterDue(S), R.doWinter(S)], [12, true, 78], 'a time that set none leaves the good time where it was');
+  const H = at(4, S => { S.sec = 9; S.held = true; }); assert.ok(R.heldBack(H)); assert.deepEqual([R.doWinter(H), H.buds], [10, 9], 'held back from Tessaly, at any step');
+  const E = at(20, S => { S.sec = 9; S.held = true; S.winters = 3; }); assert.ok(R.atEdge(E)); assert.equal(R.winterGain(E), 0, 'while only the hive is missing the page names no good time'); E.fight.g = R.GROUNDS.length; assert.ok(!R.atEdge(E)); assert.equal(R.winterGain(E), 210);
+  const T = R.newGame(0); Object.assign(T, {sec:10, best:R.ORBIT, told:{orbit:1}, log:['orbit']}); assert.ok(R.beginTrial(T, 'roots1')); Object.assign(T, {sec:7, fire:10, kindled:true, buds:9, winters:1}); T.blaze = 11; assert.equal(R.winterGain(T), 0, 'in a stray turning too'); T.blaze = 12; assert.equal(R.winterGain(T), 78);
 });
 // The Eddy stays open after Tessaly (0.34.0, owner's pick "Open, paid for new steps")
 const orbiter = f => winters(S => { S.sec = 10; S.wounds = R.HULL; S.winters = 3; S.buds = 9; S.blaze = 12; S.best = 2e205; S.fight.g = R.GROUNDS.length; S.scan = R.SCAN_ALL; S.autoHusk = true; f && f(S); });
@@ -572,7 +580,7 @@ test('the Ship log\u2019s years: each moment at its step, never backwards, never
   assert.equal(R.year(T), 275); assert.deepEqual(R.logYears(T), [240, 275, 275, 275, 275]);
   assert.deepEqual(R.logYears(G(S => { S.log = ['lit', 'wake']; })), [240, 240]);
   // the Eddy: entries from before keep their years though she is back in 240, also past a fourth time, which no moment tells of before Tessaly
-  { const E = far(S => { S.sec = 9; S.blaze = 5; S.wounds = 900; S.crew.beds = 10; S.log = ['wake', 'kindle', 'dark', 'stair']; }), ys0 = R.logYears(E); assert.deepEqual(ys0, [240, 330, 390, 450]); for (let k = 0; k < 4; k++) { assert.ok(R.doWinter(E)); assert.equal(R.year(E), 240); assert.deepEqual(R.logYears(E), ys0); assert.deepEqual(R.logYears(R.fromSave(all(E))), ys0); Object.assign(E, {sec:7, fire:10, kindled:true, blaze:E.buds + 1}); } assert.equal(E.high, 42); }
+  { const E = far(S => { S.sec = 9; S.blaze = 5; S.wounds = 900; S.crew.beds = 10; S.log = ['wake', 'kindle', 'dark', 'stair']; }), ys0 = R.logYears(E); assert.deepEqual(ys0, [240, 330, 390, 450]); for (let k = 0; k < 4; k++) { assert.ok(R.doWinter(E)); assert.equal(R.year(E), 240); assert.deepEqual(R.logYears(E), ys0); assert.deepEqual(R.logYears(R.fromSave(all(E))), ys0); Object.assign(E, {sec:7, fire:10, kindled:true, blaze:R.winterFrom(E)}); } assert.equal(E.high, 42); }
   { const H = G(S => { S.wounds = R.HULL; }); assert.equal(R.year(H), 240, 'a hull that came through closed moves no year before the Bark is reached'); }
   // told as play goes, every entry keeps the year it was told in (cold review of 0.15.0: Burls come before the Bark)
   const adv = R.advance, seen = {}; R.advance = (S, ms) => { for (const n = S.fire < 10 ? 1 : 10, i = {n}; i.n > 0; i.n--) { adv(S, ms / n); for (const b of R.tell(S)) seen[b.id] = R.year(S); } };   // pulse by pulse from the lit tree on: the Long Current can open on the pulse after the kindling
