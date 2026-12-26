@@ -1,5 +1,5 @@
 # The Grafts page from the Long Current on: the tree has grown a second storey of five bowls, one for each section of Act II. python3 -I tools/art/storey.py <menu_grafts.png> [bough|crown] [out.webp]. Needs Pillow, numpy and scipy.
-# bough: thirteen bowls. crown: from orbit on, a fourteenth at the very top, with leaves and a warmer rim. Nothing is painted anew: bowls and twigs are taken from the painting of the eight, as in ninth.py.
+# bough: thirteen bowls. crown: from orbit on, a fourteenth at the very top, with leaves and a warmer rim. Nothing is painted anew: bowls and twigs are taken from the painting of the eight, as 0.50.0 did for the ninth.
 # Places are in units of a picture 390 wide, counted from the top of the painting of the eight, so the new ones lie above 0. SPOT.bough and SPOT.crown in js/app.js hold the same ones.
 import sys, os, re, numpy as np
 from PIL import Image, ImageFilter

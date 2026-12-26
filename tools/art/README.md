@@ -7,7 +7,7 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 | `recipes.json` | every picture: prompt, seed, size. The same seed gives the same picture |
 | `build.py` | cuts the originals to the game's size, evens out their brightness, frees buttons and beads from their background |
 | `menus.py` | the pictures the buttons lie on (Roots, WARDEN, Grafts and the Bark's trunk): size, light, and dark bowls at the places in `SPOT` and `KNOT` in `js/app.js` |
-| `ninth.py` | the Grafts page from orbit on: a ninth bowl above the eight, from the same painting (`crowned` is in the game: `css/art/menu-crown.webp`) |
+| `storey.py` | the Grafts page with a second storey, from the same painting: `bough` from the Long Current on (thirteen bowls, `css/art/menu-bough.webp`), `crown` from orbit on (a fourteenth at the top, `css/art/menu-crown.webp`) |
 | `tenth.py` | the Roots page from orbit on: a tenth bowl below the nine, from the same painting (`cradled` is in the game: `css/art/menu-taproot.webp`) |
 | `lens.py` | WARDEN's page from orbit on: a ninth lens below the eight, from the same painting (`cradled` is in the game: `css/art/menu-lens.webp`) |
 | `guide-*.webp` | the drawn guides those four start from |
