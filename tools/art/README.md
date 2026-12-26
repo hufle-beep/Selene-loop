@@ -16,6 +16,8 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 
 **Act II's pictures** (sections, grounds, Thorns, boarders): `python3 -I tools/art/build.py <folder> act2`, with the originals as `watch.png`, `thorn.png` and so on. They lie in the project's shared folder, `act2-sections/final/`.
 
+**Tessaly's later years** (nursery, hall, the whole site, the wildlife that has learned all three ways): `python3 -I tools/art/build.py <folder> years`; originals: `act3-years/pictures/originals/`.
+
 **Tessaly's pictures** (the three places, the hearth tree, the wildlife's four looks): `python3 -I tools/art/build.py <folder> ground`; originals: `act3-landing/pictures/final/`. The looks share a seed and all words but one sentence, so the animal and its pose stay the same.
 
 **A new picture:** start the prompt with the style sentence most recipes share ("Smooth painterly digital illustration, elegant Art Nouveau ornament ..."), draw two or three seeds, compare them with the set side by side, cut with `build.py`, add the file to `sw.js` and the recipe here.

@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 8, BUILD = '0.61.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.62.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -444,8 +444,10 @@ const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, root
 function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 // The ground (owner's picks "One site, five years" and "First two years, guard and learning", 2026-12-26). K-7s plant the seeds of buildings at one site on Tessaly, the Thorns guard it, and once every second it grows.
 // Forage, crystals and Selene's own wood pay for it (a: of each); on is what a building strengthens, from the year on which its kind comes. A kind of which ATTUNE stand is attuned: it plants itself, for good.
-// A year ends once all it has room for stands and its fights are won. So far there are GROUND_YEARS of five; the next ones take up a finished site where it stands.
-const GROUND_YEARS = 2, ROOM = 10, ATTUNE = 5, SITE_G = 1.28, SITE_P = 10, SITE_UP = 1.13, SITE_S = 60, SITE_SG = 1.1;
+// A year ends once all it has room for stands and its fights are won. There are GROUND_YEARS of them (the later three: owner's pick "The whole site, with the likeness", 2026-12-26), and a site finished in 0.61.0 goes on where it stands.
+const GROUND_YEARS = 5, ROOM = 10, ATTUNE = 5, SITE_G = 1.28, SITE_P = 10, SITE_UP = 1.13, SITE_S = 60, SITE_SG = 1.1;
+// Past the second year prices rise more slowly (SITE_G2 from level SITE_OLD on, and all along for the kinds that come later, which start p times as dear), or five years would take 190 hours in place of 20 (measured).
+const SITE_OLD = 2 * ROOM, SITE_G2 = 1.16, SITE_MORE = 1.02;
 // The core of the site is a hearth tree in its middle (owner, 2026-12-26): it turns the magic of the place into energy. It comes first, nothing else grows before it stands, and each of its levels strengthens all that is gathered and the guard (SITE_TREE).
 const SITE_TREE = 1.03;
 const BUILDS = [
@@ -454,12 +456,14 @@ const BUILDS = [
   {id:'store', name:'Stores', txt:'Dry rooms for what the forest gives. The K-7s bring in more forage.', a:[2, 0, 1], from:1, on:'forage'},
   {id:'hedge', name:'Hedges', txt:'Her wood, grown close and thorned. The guard stands stronger for them.', a:[1, 0, 2], from:1, on:'guard'},
   {id:'well', name:'Wells', txt:'A shaft of her wood down to the deep seams. More crystals come up.',  a:[1, 2, 0], from:2, on:'crystal'},
+  {id:'nursery', name:'Nurseries', txt:'Warm beds where seeds wake first. Every building grows a little faster.', a:[2, 1, 1], from:3, on:'speed', p:20},
+  {id:'hall', name:'Halls', txt:'One long room where the work comes together. More forage, crystals and wood.', a:[2, 3, 3], from:4, on:'more', p:40},
 ];
 const BI = {}; BUILDS.forEach((x, i) => { BI[x.id] = i; });
 const PLACES = [{id:'coast', name:'The coast', txt:'A shelf above the tide. Salt in the wind, and the sea never still.'}, {id:'river', name:'The river', txt:'A broad bend of slow brown water, with the forest down to the bank.'}, {id:'height', name:'The high ground', txt:'A bare shoulder above the forest. Long views and a great deal of sky.'}];   // where she lands: another picture and other words, none of them stronger
 // The guard. What lives on Tessaly comes in WILD fights a year, each harder than the last. It learns: of three ways to stand guard it resists the more, up to LEARN, the more it meets them, over LEARN_S seconds, and forgets what it no longer meets.
 // Sharing the Thorns out evenly beats any one way and any changing by hand (measured), so nothing is won by playing by hand.
-const STANDS = [{id:'reach', name:'Long reach', txt:'The Thorns strike first, from afar, before anything touches the line.'}, {id:'wall', name:'Bark to bark', txt:'The Thorns stand close, shoulder to shoulder, and give no ground.'}, {id:'snare', name:'Snares', txt:'Resin and roots laid in the grass. What steps in is held fast.'}], WILD = 12, WILD_HP = 800, WILD_G = 1.16, LEARN = .8, LEARN_S = 1800, THORN_XP = 2 * Math.log(1.08);
+const STANDS = [{id:'reach', name:'Long reach', txt:'The Thorns strike first, from afar, before anything touches the line.'}, {id:'wall', name:'Bark to bark', txt:'The Thorns stand close, shoulder to shoulder, and give no ground.'}, {id:'snare', name:'Snares', txt:'Resin and roots laid in the grass. What steps in is held fast.'}], WILD = 12, WILD_HP = 800, WILD_G = 1.16, WILD_G2 = 1.2, WILD_OLD = 2 * WILD, LEARN = .8, LEARN_S = 1800, THORN_XP = 2 * Math.log(1.08);
 // Ground memories (owner, 2026-12-26: "The site doesn't stay, since time resets, though Selene learns"). The Eddy takes the site and pays for its steps, STEPS a year: 1 for the first, 2 for the second and so on, only for steps past her furthest.
 // They are placed like core memories, the next level one dearer than the last. Paid in full each time, eight quick trips halved the way to the fifth year (measured).
 const GROUND = [{id:'grow', name:'Quick grain', txt:'Her seeds have grown here before. Every building grows faster.'}, {id:'forage', name:'Forest paths', txt:'The K-7s know where the forest keeps things. More forage.'}, {id:'crystal', name:'Crystal sense', txt:'They know which roots the crystals grow under. More crystals.'}, {id:'wood', name:'Ready billets', txt:'The wood is cut before it is asked for. More wood.'}, {id:'guard', name:'Old watch', txt:'The Thorns have stood on this ground before. A stronger guard.'}], GROUND_V = 1.3, STEPS = 4;
@@ -892,17 +896,17 @@ function land(S, place){
   if (!PLACES.some(x => x.id === place) || !canLand(S)) return false;
   S.land.place = place; S.land.n++; S.site = newSite(1, Math.floor(S.ms / 1000)); return true;
 }
-const groundV = powers(GROUND_V), gV = (S, id) => groundV(S.land.core[id]), upV = powers(SITE_UP), upHalf = powers(Math.sqrt(SITE_UP)), siteG = powers(SITE_G), siteSG = powers(SITE_SG), wildG = powers(WILD_G);
+const groundV = powers(GROUND_V), gV = (S, id) => groundV(S.land.core[id]), upV = powers(SITE_UP), upHalf = powers(Math.sqrt(SITE_UP)), siteG = powers(SITE_G), siteSG = powers(SITE_SG), wildG = powers(WILD_G), siteG2 = powers(SITE_G2), wildG2 = powers(WILD_G2), moreV = powers(SITE_MORE);
 const treeV = powers(SITE_TREE);
 const buildOpen = (S, i) => landed(S) && BUILDS[i].from <= S.site.y && (i === 0 || S.site.lv.tree > 0);
 const buildMax = S => ROOM * S.site.y;                                             // so many of each kind have room this year
-const buildCost = (S, i) => { const c = SITE_P * siteG(S.site.lv[BUILDS[i].id]), a = BUILDS[i].a; return [a[0] * c, S.site.y < 2 ? 0 : a[1] * c, a[2] * c]; };   // crystals are found from the second year on
-const buildSecs = (S, i, v = gV(S, 'grow')) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
+const buildCost = (S, i) => { const {id, a, p} = BUILDS[i], l = S.site.lv[id], c = SITE_P * (p ? p * siteG2(l) : siteG(Math.min(l, SITE_OLD)) * siteG2(Math.max(0, l - SITE_OLD))); return [a[0] * c, S.site.y < 2 ? 0 : a[1] * c, a[2] * c]; };   // crystals are found from the second year on
+const buildSecs = (S, i, v = gV(S, 'grow') * moreV(S.site.lv.nursery)) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
 const attuned = (S, i) => S.land.att[i];
 const siteWork = S => 8 + 4 * S.site.y;                                            // K-7s who gather
 // Forage, crystals and wood a second. Her wood hangs on the length of her best sap alone, so a player far ahead can't skip the ground
 function siteRates(S){
-  const W = S.site, h = siteWork(S), two = W.y > 1, all = treeV(W.lv.tree);
+  const W = S.site, h = siteWork(S), two = W.y > 1, all = treeV(W.lv.tree) * moreV(W.lv.hall);
   return [all * gV(S, 'forage') * h / (two ? 3 : 2) * .12 * upV(W.lv.store), two ? all * gV(S, 'crystal') * h / 3 * .05 * upV(W.lv.well) : 0, all * gV(S, 'wood') * .35 * logSap(S, S.best) / 234 * upHalf(W.lv.store + W.lv.well)];
 }
 function plantSite(S, i){
@@ -913,7 +917,7 @@ function plantSite(S, i){
 const siteFull = S => BUILDS.every((x, i) => x.from > S.site.y || S.site.lv[x.id] >= buildMax(S));
 const wildLeft = S => WILD * S.site.y - S.site.wild;                               // fights still to come this year
 const siteDone = S => S.site.y >= GROUND_YEARS && siteFull(S) && wildLeft(S) <= 0;
-const wildHp = S => WILD_HP * wildG(S.site.wild);
+const wildHp = S => WILD_HP * wildG(Math.min(S.site.wild, WILD_OLD)) * wildG2(Math.max(0, S.site.wild - WILD_OLD));
 const guardV = S => { const m = S.site.met, i = STANDS.findIndex(x => x.id === S.land.stand); return 1 - LEARN * (i < 0 ? (m[0] + m[1] + m[2]) / 3 : m[i]); };   // what the wild has left of the Thorns' strength
 const guardPow = S => gV(S, 'guard') * treeV(S.site.lv.tree) * upV(S.site.lv.hedge) * Math.pow(1 + S.site.xp, THORN_XP) * guardV(S);
 function setStand(S, id){ if (id && !STANDS.some(x => x.id === id)) return false; S.land.stand = id; return true; }
@@ -1104,7 +1108,7 @@ function repair(S, o){
 }
 function fromSave(o, inner){   // inner: it is the game at rest beside another. Takes any parsed JSON; returns a clean state, or null when it isn't a save
   if (!o || typeof o !== 'object' || !Number.isInteger(o.v) || o.v < 1 || o.v > VERSION || !o.life || typeof o.life !== 'object' || !o.mem) return null;
-  const is = typeof o.trial === 'string' && Object.hasOwn(TI, o.trial), big = o.big === true || o.v === 3 || (o.v >= 7 && !is); if (big && o.v < 7) o = widen(o);   // 3, and 7 and 8 for the normal game, say it also where the word is lost
+  const is = typeof o.trial === 'string' && Object.hasOwn(TI, o.trial), big = o.big === true || o.v === 3 || (o.v >= 7 && !is); if (big && o.v < 7) o = widen(o);   // 3, and 7 and later for the normal game, say it also where the word is lost
   const S = newGame(0, big), pick = (list, src, dst) => list.forEach(x => dst[x.id] = int((src || {})[x.id], 0, topLv(S, x)));
   S.lone = Array.isArray(o.lone) ? LONE.map(x => x.id).filter(id => o.lone.includes(id)) : Object.hasOwn(o, 'lone') || !Array.isArray(o.log) ? [] : LONE.map(x => x.id).filter(id => o.log.includes(LI[id].log)); if (Array.isArray(o.lone) && Array.isArray(o.log) && o.log.includes(LI.gardens.log) && !S.lone.includes('gardens')) S.lone.push('gardens');   // 0.35.0 writes the list without this one   // the last levels hang on it, so it comes first. An older build drops the list when it saves, and the Ship log still has it
   // The other game comes first. A challenge without its normal game, or two games of a kind, is a damaged save: a safety copy takes its place. A normal game without a readable challenge goes on alone
@@ -1215,8 +1219,9 @@ function copyShift(now, at){ let n = 0; while (n < COPY_AGE.length && !(now >= a
 // A game as it is saved. What only a few games have is left out of all the others, so that these stay byte for byte what older builds write
 const trialV = S => Math.max(4, ...[S.trial, ...Object.keys(S.tries || {})].map(id => !id ? 4 : !TI[id].page ? 6 : TI[id].round > 1 ? 5 : 4));   // the oldest save version that knows them all: 5 came with 0.39.0, 6 with 0.41.0
 const hasLand = S => !!S.land && S.land.n > 0;
+const lateLand = S => hasLand(S) && (S.site.y > 2 || S.land.best > 2 * STEPS || BUILDS.some((x, i) => x.from > 2 && S.land.att[i]));   // past the second year: 0.61.0 would cut such a site back to its second year without a word, so it must see a later version
 function plain(S){
-  const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
+  const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:lateLand(S) || S.beside.some(lateLand) ? 9 : hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
   if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.mem.lasting) { o.mem = {...S.mem}; delete o.mem.lasting; } if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
@@ -1227,7 +1232,8 @@ function toSave(S){ return JSON.stringify(plain(S)); }
 // Waking from the Eddy (back on a moment) is told in year 240 again, and the entries after it go on from there.
 function logYears(S){
   let y = YEAR_0; const now = Math.min(VOYAGE, YEAR_0 + YEAR_STEP * Math.max(S.high, yearSteps(S)));
-  return S.log.map(id => { const b = STORY.find(x => x.id === id), at = b ? YEAR_0 + YEAR_STEP * (b.at || 0) : 0; if (b && b.back) y = YEAR_0; else if (at > y && at <= now) y = at; return y; });
+  let fire = false;   // once the core keeps the fire as well (gift45), a turning stays in year 480, and back leads nowhere
+  return S.log.map(id => { if (id === 'gift45') fire = true; const b = STORY.find(x => x.id === id), at = b ? YEAR_0 + YEAR_STEP * (b.at || 0) : 0; if (b && b.back && !fire) y = YEAR_0; else if (at > y && at <= now) y = at; return y; });
 }
 function tell(S){
   const out = [];

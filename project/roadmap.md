@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.61.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.62.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -76,6 +76,7 @@ Last updated: 2026-12-26 (0.61.0). The order is Claude's proposal; the owner can
 - 0.59.0 quick trips through the Eddy before Tessaly gain nothing.
 - 0.60.0 the landing on Tessaly: the first two years of the site, its guard, what Selene keeps of it, and Tally.
 - 0.61.0 no "you" in any text, and four moments for Tally.
+- 0.62.0 years three to five on Tessaly, nurseries, halls, and the likeness of the wildlife to the boarders.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -136,8 +137,9 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 ## 5. Act III
 Owner's pick "One site, five years" (2026-12-26). Plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder.
 - **Done in 0.60.0:** seeds, landing, the first two years, the guard, footholds in the Eddy.
-- **Done in 0.61.0:** the rest of the voice, no "you" anywhere in the game. `README.md` on GitHub still says it.
-- **Open, options later:** years three to five; the likeness of the wildlife to the boarders; the colonists wake once the site is whole and running, the story beat after it.
+- **Done in 0.61.0:** the rest of the voice, no "you" anywhere in the game. `README.md` followed with 0.62.0.
+- **Done in 0.62.0:** years three to five; the likeness of the wildlife to the boarders, left as an open question. Options and numbers: https://claude.ai/artifact/JAGCnA35FYefC96mC2JMJN; scripts: `after-061/`.
+- **Open, options later:** the colonists wake, now that the site can stand whole; what the likeness means; learning at 90% (measured, not picked).
 
 ## 6. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).

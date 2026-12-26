@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.62.0 (2026-12-26): the whole site on Tessaly
+Pick: "The whole site, with the likeness", parts A, B, C, E and F of the options after 0.61.0. Texts by Fable and the pictures, after a first look.
+- **Years three to five:** room for 50 of a kind and 60 fights in all. Year three opens nurseries (everything grows quicker), year four halls (more forage, crystals and wood). Prices and the wildlife grow more slowly from the third year on, or the site would have taken about 190 h.
+- **Pace, hours to the end of year 1 to 5:** always open 1.8, 4.2, 8.3, 13.7 and 20.0; visits of 10 minutes 4.7, 10.0, 15.8, 21.8 and 28.2; visits of 3 minutes 8.7, 15.4, 20.0, 27.1 and 33.4. A site finished in 0.61.0 goes on where it stands, 15.8 h more always open. The first two years are as they were, and no pinned bot time moved.
+- **Footholds:** 20 steps in place of 8, 210 in place of 36.
+- **The likeness:** WARDEN compares the wildlife with the boarders and leaves the question open. Seven new story moments, a new ending for "Empty rooms, kept", four pictures. The sleepers sleep on.
+- **Ship log:** "Said first" showed year 480 where it belongs in 240. Repaired, also in older saves. The core's gifts can still show a wrong year: they can be told in 240 or in 480, and the save does not hold which.
+- **`README.md`** says "you" no more.
+- **Cold review:** 3 middling and 4 small findings. Fixed: a story that told the last fight and the last row in the wrong order, "Said first" for games whose core already keeps the fire (there year 480 is right), two story moments no test held to their year, a restore note, the order of the hive's finds. Left: whoever finished the site in 0.61.0 has read "Empty rooms, kept" and gets no pop-up for the third year; the dot, the bar and the page say it.
+- **Save:** version 9 for a site past its second year; every other game is written as before. The same landed game takes 9,267 characters in place of 9,213, for the two new kinds. Every older fixture still loads as before.
+- **Planted faults:** 38, 37 caught, the other is the known harmless one in `logYears`.
+- **Tests:** six older browser checks failed by timing on a slow machine, four of them seen in 0.61.0 as well: the Eddy went by itself, a game was still working out its time away, or a pulse or a story came in between. All repaired.
+
 ## 0.61.0 (2026-12-26): nobody says "you"
 Pick: "Yes, all of them", after a first look at 211 texts. Story texts by Fable.
 - **The voice:** no text in the game speaks to a "you": 65 story moments, 37 feats, turnings and posts, 121 places in the help, pages and pop-ups. Selene feels, WARDEN thinks, the K-7s work, and after the kindling the one that remembers is Tally.
@@ -92,15 +105,3 @@ Pick: "The long brake", option 1 of the options after 0.52.0, which the owner th
 - **"Downhill",** a new story moment, once, after the first ten boarders in the Contested Boughs: the fire has slowed her at every pulse since Turnover, and the Thorns fight braced against the lean. At ten boarders every bot run reached it before Tessaly; a ground won there would have been too late, none was.
 - **Tessaly** says that the long brake is over at the edge of the system. Before, she was still braking further in.
 - **Rules, balance, pace and saves:** no change. The Ship log can hold one new entry, `downhill`. A game already at Tessaly sees it only after going back through the Eddy.
-
-## 0.52.0 (2026-12-25): a study after orbit, and sap past 1e500
-Pick: "Higher ceiling and new study together", option 2 of the options after 0.51.0. First look: "Cradled picture, texts B (The remainder)" (Fable).
-- **The remainder**, a ninth study with WARDEN, at home from orbit on: every level makes everything 10% stronger. The first takes 1e20 study points, each next one ten times as many, and there is no last level in reach. With "Move on by itself" it comes after all the others: until they are full its button says "Others first".
-- **Sap goes up to about 1.3e600** in place of 1.5e500. The larger unit it is counted in from orbit on is now 2^997 in place of 2^665. Both are powers of two, so no digit of an old game changes.
-- **Picture:** a ninth, larger lens below the ring, held by two arms (`menu-lens.webp`). Before orbit and in the turnings the page looks as before.
-- **Measured, built rules, 48 h at home** (the outgrown test save, one run each), 0.51.0 and 0.52.0: 1e435 sap at step 79 and 1e444 at step 81 with no turning won; 1e496 at 96 and 1e506 at 99 with ten; the ceiling after 8 h, at 102, and 1e530 at 106 with fifteen; the ceiling after 1 h, at 116, and 1e582 at 121 with all 23. The same as in the options. A week with all 23 (trial rules): 1e597, so the new ceiling is close there too. The way to orbit does not change, and no pinned bot time moved.
-- **Story:** "More than the sum", once every other study is full.
-- **Save:** version 7, for a game that has been in orbit, or a turning beside one. All others are written as before. All 41 older test saves load, and with the new study held shut they play three hours on exactly as in 0.51.0, to the last digit. `study.sum` and its points are written only from the first on. New fixture: `v7-sum.json`. Fallback branch: `fallback/2026-12-25-before-higher-ceiling`.
-- **Planted faults:** 53, all there was room for on the changed lines. 51 caught, two harmless and known (`tests/README.md`).
-- **Cold review:** 1 middling and 2 small findings. Fixed: with "Move on by itself" on, choosing The remainder too early did nothing and lost the study chosen before; a damaged version 7 save that had lost its unit and named an unknown turning was read in the small unit. Left: the help on the lights names The remainder also while WARDEN is closed after the Eddy, as it does for All hands and the Plumb root.
-- **Full check:** it found that the report on coming home from a won turning could not count study levels. Fixed. One old browser check failed now and then, in 0.51.0 too, because the game went on between two of its steps; it now holds the clock.
