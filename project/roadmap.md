@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.57.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.58.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -72,6 +72,7 @@ Last updated: 2026-12-26 (0.57.0). The order is Claude's proposal; the owner can
 - 0.55.0 how Act II ends: Selene begins to grow the houses, the sleepers sleep on, and Tessaly has a picture.
 - 0.56.0 Selene's four loose tips grow into the ring, and the ring is whole.
 - 0.57.0 Roots can place themselves from the Galleries on, and the Eddy can take her by itself until Tessaly; 28.2 h to orbit with visits.
+- 0.58.0 the first sounds, for a return by hand, a story pop-up and a feat, with a switch that is off at first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -100,7 +101,7 @@ Last updated: 2026-12-26 (0.57.0). The order is Claude's proposal; the owner can
 - **What comes after 0.52.0:** the Eddy by itself in a new game and sap past 1.3e600 are still open, with numbers: https://claude.ai/artifact/UpXdorMbEYyCtjqzVXxjuZ; scripts: `after-053/`. With all 23 turnings won sap reaches the ceiling after 15 days at home.
 - **What comes after 0.54.0:** option 1 is done with 0.55.0. Still open, with numbers: the switch for Roots with the Galleries (30.9 h to orbit with visits, 31.5 today), that and the Eddy by itself (28.3), the Eddy alone (30.0), sap past 1.3e600: https://claude.ai/artifact/Runs9xyXr9d3cKVZdxj7SA; scripts: `after-054/`.
 - **What comes after 0.55.0:** option 1 is done with 0.56.0. Still open, with numbers: first sounds (a knock every 2 s costs 0.6% of a processor core on Claude's machine, no phone measured), a plan for Act III, and the three from after 0.54.0: https://claude.ai/artifact/XixsuKbEsNec9d6CxMujPq; scripts: `after-055/`.
-- **What comes after 0.56.0:** option 3 is done with 0.57.0. **Next: first sounds** (owner, 2026-12-26: made with a sound model in ComfyUI on the owner's computer, with a setting in the game). Chosen by ear: "Living wood", "take three on all": `after-056/model-sounds/README.md` names the files. The switch starts off; returns she makes by herself and pulse rings stay silent. Still open, with numbers: a plan for Act III, sap past 1.3e600: https://claude.ai/artifact/1mJA53Y4Uefoz7m8us9Eyb; scripts: `after-056/`.
+- **What comes after 0.56.0:** option 3 is done with 0.57.0. First sounds: done with 0.58.0. Still open, with numbers: a plan for Act III, sap past 1.3e600: https://claude.ai/artifact/1mJA53Y4Uefoz7m8us9Eyb; scripts: `after-056/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.

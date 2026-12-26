@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.58.0 (2026-12-26): the first sounds
+Pick: first sounds, made with a sound model on the owner's computer, "Living wood", "take three on all", with a switch that is off at first. First look of the words: "A. Plain".
+- **Three sounds:** a creak of old wood for a return made by hand, a low bowl for a story moment that pops up, a seed pod for a feat. Returns she makes by herself, pulse rings, the Eddy and feats met while away stay silent, and so do story moments that go into the log alone.
+- **Never two at once:** a return comes before a story moment, that before a feat, and what is asked for while one sounds is left out.
+- **The switch** is under More, off at first, for this device and all slots. Off, nothing is fetched. No new app permission and no outside address; the files are in the offline list and in the app.
+- **Evened:** the greatest momentary loudness of the three was 10.3 LU apart in the drafts and is 0.7 now, peaks at -3 dB or under. 51 KB together.
+- **Battery:** the browser's sound part rests between two sounds.
+- **Not heard on a phone yet.**
+- **Rules, balance, pace and saves:** no change. The choice is a new entry, `sound`, in the options of the device.
+
 ## 0.57.0 (2026-12-26): Roots place themselves sooner, and the Eddy by itself on the way to Tessaly
 Pick: "Roots switch and the Eddy", option 3 of the options after 0.56.0. Texts by Fable, "Version A, plain". It makes two exceptions to rules of the owner: Roots do not wait for the next section, and the Eddy need not be the player's choice.
 - **The switch for Roots comes with the Taproot Galleries** in the normal game, off at first. Before, it came with the Shattered Bark. In a stray turning it still does, or comes along with Roots won.
@@ -94,13 +104,3 @@ Pick: "Earlier switches in a new game", option 1 of the options after 0.48.0. Te
 - **Save:** version as before, no new entry.
 - **Cold review:** 3 small findings. Fixed: falls before the very first time through a game were lost. Left: a game between the tenth K-7 and the Long Current when it is updated gets the switches without a pop-up; when a next turning begins and goes through its first Eddy within one absence, falls before that are not counted (the test runs had none).
 - **Planted faults:** 5, all caught.
-
-## 0.48.0 (2026-12-25): returns by themselves in the turnings, and a fuller away report
-Pick: "Returns + fuller away report", option 2 of the options after 0.47.0. Texts by Fable, "Version B, a little freer".
-- **Faint memory won brings the switch for returns along too:** in every later turning she returns by herself from the first return on, on or off as at home. Before, it came with the Long Current, and a return stood ready and waited for a visit in 322 of the 631 hours of the ladder. At home nothing changes. A turning begun in 0.47.0 has the switch too, but off.
-- **Pace:** all 23 turnings with visits of 10 minutes take 22.0 days in place of 26.3, with visits of 3 minutes 22.0 in place of 27.4 (built rules, one bot run each). Pinned bot times that moved with the pick, always open: fewer hands 23.05 to 22.37 h, no hands 40.03 to 39.91, sparse roots 26.48 to 26.62, the first pair 5.33 to 4.90, the first with all five parts 2.50 to 2.36.
-- **The report after a won turning** also says how many core memories came home, and what has grown since, in the next turning or at home.
-- **Falls of the Thorns** are counted in the report. While husks don't spend themselves it also says where they begin again, whether husks lie unspent and which upgrade would carry them furthest. In eight test games to orbit they fell 10 to 37 times.
-- **Save:** version as before, no new entry.
-- **Cold review:** 1 middling and 8 small findings. Fixed: the advice on husks took a dear level for as good as a cheap one, and now spends the husks at hand on a copy of the fight; a page closed in the middle of an absence counted too little of the next turning; advice for a ground the Thorns never fell on; a help line. Left: after a time through the Eddy the report counts no falls; the Ship log's Long Current still calls the switch new inside a turning; with "Spend by itself" off, returns by themselves slow a turning down (8e93 sap after 48 h, 3e104 without them, 1e164 with both on).
-- **Planted faults:** 9, 4 caught at once, 1 by a new test, 4 harmless (`tests/README.md`).
