@@ -250,7 +250,7 @@ public class MainActivity extends Activity {
                 pendingInstall = null;
                 install(f);
             } else {
-                post("error", "Install permission was not given. You can try again under More.");
+                post("error", "Install permission was not given. It can be tried again under More.");
             }
         } else if (requestCode == REQ_IMPORT && fileCallback != null) {
             Uri[] result = null;
@@ -278,7 +278,7 @@ public class MainActivity extends Activity {
             i.setDataAndType(uri, "application/vnd.android.package-archive");
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
-            post("ready", "Installer opened. Confirm the update; your saves are kept.");
+            post("ready", "Installer opened. Confirm the update; the saves are kept.");
         } catch (Exception e) {
             post("error", "Couldn't open the installer: " + e.getMessage());
         }

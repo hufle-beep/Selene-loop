@@ -39,7 +39,7 @@ const FAULT = (() => {
     if (app) { let busy = false; b.push(['Get the update', () => { if (busy) return; busy = true; window.onAppUpdate = (state, msg) => { if (state !== 'progress' && state !== 'permission') busy = false; const p = bar && bar.querySelector('p'); if (p) p.textContent = state === 'progress' ? `Downloading, ${msg}%` : String(msg); }; app.downloadUpdate(APK); }]); }
     for (const i of [1, 2, 3]) { const s = read('seleneloop.slot.' + i), c = read(`seleneloop.copy.${i}.0`) || read('seleneloop.bak.' + i); if (s) b.push([`Copy the save of slot ${i}`, () => s]); if (c && c !== s) b.push([`Copy a safety copy of slot ${i}`, () => c]); }
     b.push(['Copy the details', () => details(last ? last.msg : 'The game did not start', last && last.more)]);
-    show('dead', `The game couldn\u2019t start. Your saves are still on this device. ${app ? 'Get the update, or start it again.' : 'Start it again: that also looks for a newer version.'}`, b); if (bar) bar.className = 'page';
+    show('dead', `The game couldn\u2019t start. The saves are still on this device. ${app ? 'Get the update, or start it again.' : 'Start it again: that also looks for a newer version.'}`, b); if (bar) bar.className = 'page';
   });
   return api;
 })();

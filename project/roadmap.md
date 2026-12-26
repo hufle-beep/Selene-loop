@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.60.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.61.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -75,6 +75,7 @@ Last updated: 2026-12-26 (0.60.0). The order is Claude's proposal; the owner can
 - 0.58.0 the first sounds, for a return by hand, a story pop-up and a feat, with a switch that is off at first.
 - 0.59.0 quick trips through the Eddy before Tessaly gain nothing.
 - 0.60.0 the landing on Tessaly: the first two years of the site, its guard, what Selene keeps of it, and Tally.
+- 0.61.0 no "you" in any text, and four moments for Tally.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -135,7 +136,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 ## 5. Act III
 Owner's pick "One site, five years" (2026-12-26). Plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder.
 - **Done in 0.60.0:** seeds, landing, the first two years, the guard, footholds in the Eddy.
-- **Picked, next:** the rest of the voice, no "you" anywhere: about 100 older story and goal texts, about 130 places in the help and pages, four new moments for Tally. First look for each. With it, from the cold review of 0.60.0: the last gift's story says "nothing new" though a new step of the site sets footholds; `ashore` speaks of homes also when none stood; the help on the Eddy and the site leaves out that only steps past her furthest pay, and that stores and wells also bring wood.
+- **Done in 0.61.0:** the rest of the voice, no "you" anywhere in the game. `README.md` on GitHub still says it.
 - **Open, options later:** years three to five; the likeness of the wildlife to the boarders; the colonists wake once the site is whole and running, the story beat after it.
 
 ## 6. Finish

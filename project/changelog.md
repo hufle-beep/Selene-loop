@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.61.0 (2026-12-26): nobody says "you"
+Pick: "Yes, all of them", after a first look at 211 texts. Story texts by Fable.
+- **The voice:** no text in the game speaks to a "you": 65 story moments, 37 feats, turnings and posts, 121 places in the help, pages and pop-ups. Selene feels, WARDEN thinks, the K-7s work, and after the kindling the one that remembers is Tally.
+- **Four new moments for Tally,** at home, after the first turning: "A stranger it knows", "It remembers lying down", "Cause found", "Said first". A game that is past one of them may not hear it.
+- **From the cold review of 0.60.0:** the last gift no longer says "nothing new", the second landing speaks of no homes that may not have stood, the help says that only steps past her furthest set footholds, and that stores and wells also bring wood.
+- **Rules, balance, saves:** nothing moved; four new story ids in the log.
+- **Cold review:** 3 medium and 7 low findings. Fixed: an entry of WARDEN’s that could open and close in the same look, moments told long after what they tell of, a page naming a button that was not there, two checks that could no longer fail, a gap in the new test, "Keep my game". Left: the Ship log can give "Said first" the year of the entry before it, as with the gifts; `README.md`.
+- **Planted faults:** 6, all caught.
+- **Tests:** two new ones, one of them over every text; the browser checks follow the new words.
+
 ## 0.60.0 (2026-12-26): the landing on Tessaly
 Picks: "First two years, guard and learning", with a hearth tree as the core of the site, and "Tally, landing first". Texts by Fable and the pictures, each with the owner's yes.
 - **The site:** ten minutes into orbit the houses fold into seeds, and a third button at the top leads to Tessaly. She lands at the coast, the river or the high ground, none stronger than another. K-7s gather forage and, from year two, crystals, Selene sends her wood. The hearth tree comes first, then homes, stores, hedges and wells, 10 of each in the first year and 20 in the second. Five of a kind attune it: from then on it plants itself.
@@ -94,14 +104,3 @@ Pick: "Higher ceiling and new study together", option 2 of the options after 0.5
 - **Planted faults:** 53, all there was room for on the changed lines. 51 caught, two harmless and known (`tests/README.md`).
 - **Cold review:** 1 middling and 2 small findings. Fixed: with "Move on by itself" on, choosing The remainder too early did nothing and lost the study chosen before; a damaged version 7 save that had lost its unit and named an unknown turning was read in the small unit. Left: the help on the lights names The remainder also while WARDEN is closed after the Eddy, as it does for All hands and the Plumb root.
 - **Full check:** it found that the report on coming home from a won turning could not count study levels. Fixed. One old browser check failed now and then, in 0.51.0 too, because the game went on between two of its steps; it now holds the clock.
-
-## 0.51.0 (2026-12-25): a root after orbit
-Pick: "A new root without a last level", option 1 of the options after 0.50.0. First look: "Cradled picture, texts B (Plumb root)" (Fable).
-- **The Plumb root**, a tenth root on the Roots page, at home from orbit on: every point makes everything 1% stronger, and there is no last level in reach. Points that found no place before (112 to 199 a life) go into it. Like the other roots it empties with each return. The switch fills the nine others first, exactly as before, and gives it the rest. The lasting reward of Roots, more for every level of a root, counts for it too.
-- **"Like last life":** extra points still wait for the player, but once the nine others are full they go into the Plumb root (owner's pick "Into the Plumb root by themselves"). Without it the new root stayed empty for whoever follows: 1e482 in place of 1e496 after 48 h with ten turnings won.
-- **Picture:** a larger bowl below the nine, held by two roots (`menu-taproot.webp`). Before orbit and in the turnings the page looks as before.
-- **Measured, built rules, 48 h at home** (the outgrown test save, one run each): 1e426 to 1e435 sap and step 76 to 79 with no turning won, 1e482 to 1e496 and step 92 to 96 with ten, at the ceiling step 111 to 116 with all 23. The options said 1e435 and step 79, 1e495 and step 95; the rest comes from the reward of Roots, which the trial left out. The way to orbit does not change.
-- **Story:** "Still falling", once the nine are full in one life and a point is left over or has gone into the tenth.
-- **Save:** version as before. `life.graft.below` is written only from the first point on, so all other saves stay as they were. A save now holds up to 1,000 root points, placed or planned, in place of 500.
-- **Planted faults:** 43 in two rounds, 39 caught, some of them because the tests then never end; two got a new test on the way, and four are harmless (`tests/README.md`).
-- **Cold review:** two, nothing serious. Fixed: shared evenly with the nine, the Plumb root made a life of 100 to 260 points weaker (sap x0.27 at 220 points), so now it comes last; in "Like last life" its places in the order could take points from other roots after the Eddy or after points were taken back; choosing "Like last life" while buying rests emptied it; one help line. Left: with the reward of Roots won a point gives 1.1 to 1.2%, where the texts say 1%; the page shows the true number.
