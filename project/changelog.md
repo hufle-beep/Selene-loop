@@ -11,6 +11,7 @@ Pick: "Roots switch and the Eddy", option 3 of the options after 0.56.0. Texts b
 - **Story:** "The Taproot Galleries" names the switch for Roots in place of "The Shattered Bark", and "Where the stars keep still" the one for the Eddy. In a stray turning, and once Tessaly has been reached, both read as before.
 - **Told once:** a game that had heard of either moment before this build gets a short word about the new switch, in the words of the approved texts.
 - **Cold review,** no serious finding, seven smaller ones. Fixed: games past those moments never heard of the switches; with the switch on, core memories set by the button, or waiting when it was switched on, did not place themselves; three lines of `README.md` and one of the help were untrue; a test and a test title that proved or said the wrong thing. Left as it is: "Where the stars keep still" still ends on core memories that "are yours to place", which holds while the switch is off.
+- **Planted faults:** 12, 11 caught; the twelfth is the known harmless one in `eddyGoes`.
 - **Save:** no new entry and no new version. The switch is `autoEddy`, the one of the turnings: no turning can be won before Tessaly is reached, so it never means both at once. If it is on when the first turning is won, it is on in the next ones too.
 
 ## 0.56.0 (2026-12-26): Selene's tips grow into the ring
