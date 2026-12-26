@@ -13,7 +13,7 @@ Pick: "The whole site, with the likeness", parts A, B, C, E and F of the options
 - **Cold review:** 3 middling and 4 small findings. Fixed: a story that told the last fight and the last row in the wrong order, "Said first" for games whose core already keeps the fire (there year 480 is right), two story moments no test held to their year, a restore note, the order of the hive's finds. Left: whoever finished the site in 0.61.0 has read "Empty rooms, kept" and gets no pop-up for the third year; the dot, the bar and the page say it.
 - **Save:** version 9 for a site past its second year; every other game is written as before. The same landed game takes 9,267 characters in place of 9,213, for the two new kinds. Every older fixture still loads as before.
 - **Planted faults:** 38, 37 caught, the other is the known harmless one in `logYears`.
-- **Tests:** six older browser checks failed by timing on a slow machine, four of them seen in 0.61.0 as well: the Eddy went by itself, a game was still working out its time away, or a pulse or a story came in between. All repaired.
+- **Tests:** six older browser checks failed by timing on a slow machine, four of them seen in 0.61.0 as well: the Eddy went by itself, a game was still working out its time away, or a pulse or a story came in between. All repaired, and the sounds are checked alone.
 
 ## 0.61.0 (2026-12-26): nobody says "you"
 Pick: "Yes, all of them", after a first look at 211 texts. Story texts by Fable.
