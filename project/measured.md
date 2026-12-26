@@ -203,3 +203,8 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 ## Moved from the handover with 0.54.0
 - A second tap on the chosen post makes new ones wait. `post` and `share` exclude each other. `postOpen` keeps the listening roots out of sight until returns open. A K-7 takes 4,000 pulses at first (1,500 in 0.7.0), and the Cradle root, Cradle beams and Seedling care shorten it (`tendSpeed`). Bots share out (`{post:'hush'}` sends all to one place).
 - **Like last return** (`S.asLast`, with `S.share` on): `doReturn` keeps the posts in `S.crewWas`, except while they already follow one: shares taken anew at each return would drift. `crewNext` gives a new K-7 to the post furthest behind its share of then, within the limit. Because of the limit any split ends near even.
+
+## The game survives its own errors, moved here word for word from the handover (2026-12-26)
+- **A game that never starts:** `FAULT.up` is still false on `load`; then `fault.js` shows a page of its own that needs no other script. It holds the app file's address too.
+- **An older page** (S10): `known` is the slot's text as this page last read or wrote it. `save` looks first, and stops if another page has written (`elsewhere`).
+- `S.held`: a life since the Eddy had sap enough for Tessaly (`heldBack`); the list of 20 lives forgot it.

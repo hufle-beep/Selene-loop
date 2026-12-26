@@ -19,6 +19,7 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 **A new picture:** start the prompt with the style sentence most recipes share ("Smooth painterly digital illustration, elegant Art Nouveau ornament ..."), draw two or three seeds, compare them with the set side by side, cut with `build.py`, add the file to `sw.js` and the recipe here.
 
 **Rules learnt**
+- The style sentence tends towards flat leaves and flat discs. For a more real look (owner, 0.55.0) start as the `tessaly` recipe does: "Realistic detailed digital matte painting for a science fiction film ... heavy sculpted wood with real volume". "Airless black of outer space with thousands of tiny sharp white stars" keeps a sun from turning into a moon over a wood.
 - "Scythe blade arms" draws tools held in hands; "scythe claws grow straight out of its shoulders on bent insect limbs" draws limbs. "Pale bone" near a head draws a skull, "heart chamber" a human heart.
 - The model takes words literally: "heartwood" draws hearts, "like a carrot" a carrot, "like a bone in its joint" a bone, "an eye of light" a human eye. Describe the shape itself.
 - Negatives are ignored. Say what fills the background.

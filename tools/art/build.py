@@ -8,7 +8,7 @@ S=sys.argv[1].rstrip('/')+'/';O=os.path.join(os.path.dirname(os.path.abspath(__f
 # ORIGINALS: roots mind gardens grafts ember vault grove, i_<growth>, u_plaque (button, wood), u_pearl, u_bead, u_slice, u_flame, all .webp
 def sv(i,n,q=76): i.save(O+n+'.webp',quality=q,method=6)
 # Act II: rooms of the sections and grounds, and the two fighters as round portraits. Their originals are .png, named as here
-ROOMS2=('current','dark','turn','boughs','watch','hive','kernel','orbit')
+ROOMS2=('current','dark','turn','boughs','watch','hive','kernel','orbit','tessaly')
 def act2():
   for n in ROOMS2:sv(Image.open(S+n+'.png').convert('RGB').resize((780,520),Image.LANCZOS),n)
   for n,box in(('thorn',(400,60,820,480)),('boarder',(460,30,1050,620))):

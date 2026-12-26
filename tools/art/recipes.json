@@ -224,6 +224,12 @@
    "seed": 44,
    "width": 1536,
    "height": 1024
+  },
+  "tessaly": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, heavy sculpted wood with real volume, polished flowing grain, fine detail, calm mood. Between the huge dark twisted branches of a gigantic living tree, near and almost black at the edges of the picture, opens the airless black of outer space with thousands of tiny sharp white stars. In the middle a small distant sun, blinding white in its centre with a golden corona and thin rays, and close beside it to the right one bright pale blue dot, a distant planet. A few small real flames burn on the twig tips, some small dark green leaves catch the golden light along their edges.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
   }
  }
 }
