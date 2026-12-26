@@ -19,6 +19,8 @@ header{box-shadow:0 2px 10px #0009;background-position:0 var(--s,0)}nav{box-shad
 .hearth .on{fill:none;stroke:none}.hearth .coal{width:2.6%}
 .p-watch{--p:url(art/watch.webp);--g:24% 40%;--gc:#f0a03c55}.p-hive{--p:url(art/hive.webp);--g:78% 47%;--gc:#f0a03c55}.p-kernel{--p:url(art/kernel.webp);--g:51% 57%;--gc:#8fe6ee66}.ground{height:250px}
 .p-current{--p:url(art/current.webp);--g:74% 50%;--gc:#8fe6ee33}.p-dark{--p:url(art/dark.webp);--g:34% 40%;--gc:#f0a03c55}.p-turn{--p:url(art/turn.webp);--g:68% 34%;--gc:#f0a03c55}.p-boughs{--p:url(art/boughs.webp);--g:60% 30%;--gc:#f0a03c44}.p-tessaly{--p:url(art/tessaly.webp);--g:51% 47%;--gc:#f0a03c55}.p-orbit{--p:url(art/orbit.webp);--g:70% 66%;--gc:#f0a03c44}
+/* the three places on Tessaly, and the hearth tree on the ground */
+.p-coast{--p:url(art/coast.webp);--g:38% 36%;--gc:#f0a03c44}.p-river{--p:url(art/river.webp);--g:36% 60%;--gc:#f0a03c44}.p-height{--p:url(art/height.webp);--g:50% 20%;--gc:#f0a03c33}.p-hearth{--p:url(art/hearth.webp);--g:50% 55%;--gc:#f0a03c55}
 /* rooms that only the story shows, and the moving pictures: a canvas over the still one, with the same dark edges */
 .p-vault{--p:url(art/vault.webp);--g:50% 60%;--gc:#f0a03c44}.p-grove{--p:url(art/grove.webp);--g:50% 40%;--gc:#8fe6ee44}
 .pic.room{margin:8px 0;height:150px;padding:0;border-radius:8px}.pic.room::before{background:var(--p) 50% 58%/cover}

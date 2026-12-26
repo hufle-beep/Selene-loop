@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.60.0 (2026-12-26): the landing on Tessaly
+Picks: "First two years, guard and learning", with a hearth tree as the core of the site, and "Tally, landing first". Texts by Fable and the pictures, each with the owner's yes.
+- **The site:** ten minutes into orbit the houses fold into seeds, and a third button at the top leads to Tessaly. She lands at the coast, the river or the high ground, none stronger than another. K-7s gather forage and, from year two, crystals, Selene sends her wood. The hearth tree comes first, then homes, stores, hedges and wells, 10 of each in the first year and 20 in the second. Five of a kind attune it: from then on it plants itself.
+- **The guard:** the wildlife comes 12 times a year. The Thorns always hold. It learns the way they stand and takes up to 80% off it, so sharing out evenly works best.
+- **The Eddy takes the site.** Attuned kinds stay, and each quarter of a year past her furthest sets footholds: 1, 2, 3 and so on, for five places at +30% a level.
+- **Pace:** both years 4.07 h always open, about 10 h with visits of 10 minutes, about 16 h with 3. No pinned bot time moved. A trip through the Eddy on the way makes it 4.41 to 5.44 h.
+- **Tally:** the K-7 that remembers gives its name at the kindling. The new texts speak to no "you"; the older ones follow in the next push.
+- **Save:** version 8 once she has landed, with 488 more characters on about 8,300 for a full site. All other games are written as before, and every older save loads.
+- **Cold review:** 4 middling and 5 small findings. Fixed: a reload shortened a building under way, the first ten wells counted for no step, "nothing new" in the Eddy's question, page and help, older help that left out the ground, "it has met nothing" after it had. Left for the next push, because the texts are approved as they stand: three help lines and two story lines, see the roadmap.
+- **Planted faults:** 48, 39 caught. Seven more are caught by new tests, two are harmless (`tests/README.md`).
+
 ## 0.59.0 (2026-12-26): quick trips through the Eddy gain nothing
 Pick: "Close the Eddy gap alone", option 3 of the options after 0.58.0. Texts by Fable, "A. Plain".
 - **The rule:** until she has reached Tessaly, only the first time through the Eddy sets core memories at any step. After that the core sets them only when the page names a good time: 3 steps past her furthest, never before step 9, or at any step while only times through keep her from Tessaly. Going in sooner sets none, and her furthest step stays where it was. After Tessaly nothing changes.
@@ -94,14 +105,3 @@ Pick: "A new root without a last level", option 1 of the options after 0.50.0. F
 - **Save:** version as before. `life.graft.below` is written only from the first point on, so all other saves stay as they were. A save now holds up to 1,000 root points, placed or planned, in place of 500.
 - **Planted faults:** 43 in two rounds, 39 caught, some of them because the tests then never end; two got a new test on the way, and four are harmless (`tests/README.md`).
 - **Cold review:** two, nothing serious. Fixed: shared evenly with the nine, the Plumb root made a life of 100 to 260 points weaker (sap x0.27 at 220 points), so now it comes last; in "Like last life" its places in the order could take points from other roots after the Eddy or after points were taken back; choosing "Like last life" while buying rests emptied it; one help line. Left: with the reward of Roots won a point gives 1.1 to 1.2%, where the texts say 1%; the page shows the true number.
-
-## 0.50.0 (2026-12-25): a memory after orbit
-Pick: "A new memory after orbit", option 1 of the options after 0.49.0. First look: "Crowned picture, texts B" (Fable).
-- **All hands**, a ninth memory on the Grafts page, at home from orbit on: every level makes everything 10% stronger. The first costs 1e20 echoes, each next one ten times as much, and there is no last level in reach.
-- **Picture:** the tree with a ninth, larger bowl above the others (`menu-crown.webp`). Before orbit and in the turnings the page looks as before.
-- **Measured, built rules, 48 h at home** (the outgrown test save, echoes spent by themselves): 1e413 to 1e426 sap and step 73 to 76 with no turning won, 1e468 to 1e482 and step 88 to 92 with ten, at the ceiling step 106 to 111 with all 23. The same as in the options. The way to orbit does not change.
-- **Story:** "Where two branches meet", once every other memory is full and the first level can be paid or has been.
-- **Two leftovers of 0.49.0:** a game past the tenth K-7 and before the Long Current that has both switches off is told of them, once on each device. `tools/check.sh` shows where a tap that timed out stands. The browser part took about 8 minutes, its old limit, and now has 15.
-- **Save:** version as before. `mem.lasting` is written only from the first level on, so all other saves stay as they were.
-- **Planted faults:** 15, all caught.
-- **Cold review:** 1 middling and 3 small findings. Fixed: the notice of the two switches also came to games the Eddy had touched, which had both before; the help on the lights left All hands out. Left: the notice comes once per device, so a second game in another slot may miss it; a game begun in 0.49.0 or at the Ember Crown may read of a switch it knows.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.59.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.60.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -74,6 +74,7 @@ Last updated: 2026-12-26 (0.59.0). The order is Claude's proposal; the owner can
 - 0.57.0 Roots can place themselves from the Galleries on, and the Eddy can take her by itself until Tessaly; 28.2 h to orbit with visits.
 - 0.58.0 the first sounds, for a return by hand, a story pop-up and a feat, with a switch that is off at first.
 - 0.59.0 quick trips through the Eddy before Tessaly gain nothing.
+- 0.60.0 the landing on Tessaly: the first two years of the site, its guard, what Selene keeps of it, and Tally.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -97,13 +98,7 @@ Last updated: 2026-12-26 (0.59.0). The order is Claude's proposal; the owner can
 - **What comes after 0.47.0:** option 2 is done with 0.48.0. A new memory: done with 0.50.0, a higher sap ceiling: with 0.52.0. The Eddy's timing in the turnings is still open, with numbers: https://claude.ai/artifact/Pm999zpt4XoQr3bB68xZP5; scripts: `after-047/`.
 - **What comes after 0.48.0:** option 1 is done with 0.49.0. A new memory after orbit: done with 0.50.0. A higher sap ceiling: done with 0.52.0. Numbers: https://claude.ai/artifact/28Q1Nqh4YCkNg6eJ9joQZP; scripts: `after-048/`.
 - **What comes after 0.49.0:** option 1 is done with 0.50.0. The others, with numbers, are still open: https://claude.ai/artifact/CsxNBEystRYqMMSGorH8Fq; scripts: `after-049/`.
-- **What comes after 0.50.0:** option 1 is done with 0.51.0, two more with 0.52.0. Numbers: https://claude.ai/artifact/NgNdSxV3XNRW2gyA9GWSC4; scripts: `after-050/`.
-- **What comes after 0.51.0:** option 2 is done with 0.52.0. The Eddy by itself in a new game is still open (29.2 h to orbit in place of 31.2), with numbers: https://claude.ai/artifact/3ZZ5HTUk1zm9MXWP9ArvVE; scripts: `after-051/`.
-- **What comes after 0.52.0:** the Eddy by itself in a new game and sap past 1.3e600 are still open, with numbers: https://claude.ai/artifact/UpXdorMbEYyCtjqzVXxjuZ; scripts: `after-053/`. With all 23 turnings won sap reaches the ceiling after 15 days at home.
-- **What comes after 0.54.0:** option 1 is done with 0.55.0. Still open, with numbers: the switch for Roots with the Galleries (30.9 h to orbit with visits, 31.5 today), that and the Eddy by itself (28.3), the Eddy alone (30.0), sap past 1.3e600: https://claude.ai/artifact/Runs9xyXr9d3cKVZdxj7SA; scripts: `after-054/`.
-- **What comes after 0.55.0:** option 1 is done with 0.56.0. Still open, with numbers: first sounds (a knock every 2 s costs 0.6% of a processor core on Claude's machine, no phone measured), a plan for Act III, and the three from after 0.54.0: https://claude.ai/artifact/XixsuKbEsNec9d6CxMujPq; scripts: `after-055/`.
-- **What comes after 0.56.0:** option 3 is done with 0.57.0. First sounds: done with 0.58.0. Still open, with numbers: a plan for Act III, sap past 1.3e600: https://claude.ai/artifact/1mJA53Y4Uefoz7m8us9Eyb; scripts: `after-056/`.
-- **What comes after 0.58.0:** option 3 is done with 0.59.0. Still open, with numbers: a plan for Act III, sap past 1.3e600: https://claude.ai/artifact/DQ6SPAshGwM6LCH1YahED2; scripts: `after-058/`.
+- **What comes after 0.58.0:** option 3 is done with 0.59.0. The plan for Act III is picked (section 5). Still open, with numbers: sap past 1.3e600: https://claude.ai/artifact/DQ6SPAshGwM6LCH1YahED2; scripts: `after-058/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
 - **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
@@ -137,7 +132,13 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
 - **Farming the Eddy, for later chapters (owner, 2026-12-23; the owner decides the structure of Act III first):** once the colony stands, Selene farms the Eddy and grows into its mothership and warship. Its bonuses: more levels to unlock in every upgrade category, one more growth, and maybe a category for weapon systems and a starfighter bay. Husk upgrades should also reach the growths somehow, maybe through a central node that makes everything else more efficient (Act III).
 
-## 5. Finish
+## 5. Act III
+Owner's pick "One site, five years" (2026-12-26). Plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder.
+- **Done in 0.60.0:** seeds, landing, the first two years, the guard, footholds in the Eddy.
+- **Picked, next:** the rest of the voice, no "you" anywhere: about 100 older story and goal texts, about 130 places in the help and pages, four new moments for Tally. First look for each. With it, from the cold review of 0.60.0: the last gift's story says "nothing new" though a new step of the site sets footholds; `ashore` speaks of homes also when none stood; the help on the Eddy and the site leaves out that only steps past her furthest pay, and that stores and wells also bring wood.
+- **Open, options later:** years three to five; the likeness of the wildlife to the boarders; the colonists wake once the site is whole and running, the story beat after it.
+
+## 6. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
 - **Sound.**
 - **The number of cuts at the Bark:** repaired in 0.44.0.
@@ -148,7 +149,7 @@ Owner's pick "A: five sections with wintering" (2026-12-23). One push after anot
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): done with 0.56.0.
 
 ## Order of the open steps (Claude's proposal, 2026-12-24)
-Act III is tabled for now (owner, 2026-12-24). Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly, done with 0.55.0), finish (Selene's loose tips, done with 0.56.0; sound and painted heartwood are left).
+Act III was tabled on 2026-12-24 and begun with 0.60.0. Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly, done with 0.55.0), finish (Selene's loose tips, done with 0.56.0; sound and painted heartwood are left).
 
 ## Open, options later
 Everything above except the finished steps. Nothing here has been analysed in full yet.

@@ -4,7 +4,7 @@ GRAFTS sapwood deep beat echo mend listen tend coal draught below
 BARK resin knife hands marrow sinew ledger cradle kiln newbark log ash
 SECTIONS vaults galleries bark heartwood gardens ember current dark turn boughs tessaly
 STUDIES flow form recall grain tempo nurse hearth steady sum
-STORY wake root runner ring log1 ready ret1 pods galleries graft short boughs auto bark w10 w25 burls r10 w50 r15 hull door warden study1 gardens tended tend10 ember fire1 fire5 lit kindle blaze1 current draught dark glaze turn steady stair tessaly keeping watch downhill rake clear hive gland lantern nerve loose orbit whorl bigger bud winter winter1 winter2 winter3 astern again lone dry pile unasked looking fifth room ninth plumb sum chart anomaly
+STORY wake root runner ring log1 ready ret1 pods galleries graft short boughs auto bark w10 w25 burls r10 w50 r15 hull door warden study1 gardens tended tend10 ember fire1 fire5 lit kindle blaze1 current draught dark glaze turn steady stair tessaly keeping watch downhill rake clear hive gland lantern nerve loose orbit whorl bigger bud winter winter1 winter2 winter3 astern again lone dry pile unasked looking fifth room ninth plumb sum chart anomaly seeds landed tree wild attuned learns year2 stands2 ashore
 POSTS sapline beds hush breach desk
 GROUNDS stair outer cut seal passages kernel
 HUSKS hook plate salve husk gland lantern nerve
@@ -12,3 +12,7 @@ CORE sap grow dead study tend fire pulse echo root nerve all
 FEATS runner root10 ring5 ring10 root25 sap6 bough ring20 sap9 run25 ring25 root50 sap12 burl wound10 wound40 wound80 ring40 crown root100 flow crew10 return fire ring100 crew30 fire5 sap100 root500 ring120 fire10 crew50 blaze1 blaze4 blaze6 crew75 eddy1 whorl sap150 blaze10 eddy3 blaze15 beat100 sap200 root1000 ground1 ground3 ground6 turn1 blaze30 sap250 turn3 blaze40 turn5 sap300 ring200 root1500 blaze50 turn10 group1 sap350 blaze60 pass60 turn15 crew105 sap400 root2000 blaze75 cut10m turn20 sap450 turn23
 LONE roots bark mind grafts gardens
 TRIALS roots1 bark1 mind1 grafts1 gardens1 roots2 bark2 mind2 grafts2 gardens2 roots3 bark3 mind3 grafts3 gardens3 graftsgardens mindgardens rootsgrafts rootsbark barkmind all1 all2 all3
+BUILDS tree home store hedge well
+PLACES coast river height
+STANDS reach wall snare
+GROUND grow forage crystal wood guard

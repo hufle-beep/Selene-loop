@@ -230,6 +230,54 @@
    "seed": 44,
    "width": 1536,
    "height": 1024
+  },
+  "coast": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, real volume, fine detail, calm mood. A wide flat grassy shelf of land above a grey restless sea at dusk, long waves with pale foam far below, wind in the tall grass. On the left near and dark the last huge old trees of a strange forest with twisted roots reach the edge. Low warm golden light breaks under heavy clouds over the sea. The grassy shelf in the middle is open, wide and empty.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "river": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, real volume, fine detail, calm mood. A broad slow brown river makes one wide bend through a deep strange forest at dusk, seen from a low rise. Huge old trees with twisted roots stand down to the water on the far bank, thin mist lies on the water, warm golden light glints on the surface. Inside the bend in the middle lies an open, flat, empty meadow of dark soft soil and grass.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "height": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, real volume, fine detail, calm mood. A bare broad grassy shoulder of a high hill in the early morning, open and empty, with a few mossy stones. Far below on every side a dark endless strange forest fills the valleys, white clouds drift past at the height of the hill, long views to blue ridges, a great pale golden sky.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "hearth": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, real volume, fine detail, calm mood. One young slender dark tree with a straight stem and a wide crown of bare fine twigs stands alone in the exact centre of an open field of dark soft soil at dusk. Every twig carries many tiny steady pale golden lights along it, and they light the ground around the stem in a warm circle. Its roots glow faintly pale cyan where they enter the soil. Behind the field stands the black edge of a deep forest under a dark blue evening sky.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "wild": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
+  },
+  "wild-reach": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. Rows of short blunt dark brown wooden thorns grow out of its folds along the back and in a row down each leg. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
+  },
+  "wild-wall": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. Thick overlapping plates of rough grey-brown tree bark grow across its whole back like armour, with green skin showing between them. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
+  },
+  "wild-snare": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. A thick glossy coat of clear golden amber resin covers its back and its mouth and hangs down in slow shining drops. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
   }
  }
 }

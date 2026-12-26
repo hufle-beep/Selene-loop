@@ -22,7 +22,7 @@ test('a tampered save comes back clean', () => {
 });
 test('broken counts are rounded down, never up', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.returns = 2.7; o.mem.sap = 1.9; const S = R.fromSave(o); assert.equal(S.returns, 2); assert.equal(S.mem.sap, 1); });
 // A save from 0.37.0 to 0.51.0 as this build writes it: the same amounts in the unit of now, 2^332 times larger, and version 7. All others stay as they are
-const now = o => { o = structuredClone(o); const k = 2 ** -332, turn = g => { for (const [x, i] of [[g, 'best'], [g, 'sapAll'], [g.life, 'sap'], [g.life, 'made'], [g.trip, 'best'], ...g.hist.map(h => [h, 'sap']), ...g.trips.filter(t => t.s).map(t => [t.s, 'best'])]) x[i] *= k; g.v = 7; }; if (o.v === 7) return o; const b = o.beside && o.beside[0]; if (o.big) turn(o); if (b && b.big) turn(b); if (b && (o.big || b.big)) o.v = 7; if (b && o.big) b.v = b.big ? 7 : b.v; return o; };
+const now = o => { o = structuredClone(o); const k = 2 ** -332, turn = g => { for (const [x, i] of [[g, 'best'], [g, 'sapAll'], [g.life, 'sap'], [g.life, 'made'], [g.trip, 'best'], ...g.hist.map(h => [h, 'sap']), ...g.trips.filter(t => t.s).map(t => [t.s, 'best'])]) x[i] *= k; g.v = 7; }; if (o.v >= 7) return o; const b = o.beside && o.beside[0]; if (o.big) turn(o); if (b && b.big) turn(b); if (b && (o.big || b.big)) o.v = 7; if (b && o.big) b.v = b.big ? 7 : b.v; return o; };
 test('every save version there has been has a fixture', () => {
   const d = path.join(__dirname, 'fixtures'), v = new Set(fs.readdirSync(d).filter(x => x.endsWith('.json')).map(x => JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')).v)); for (let i = 1; i <= R.VERSION; i++) assert.ok(v.has(i), 'version ' + i);
 });
@@ -206,7 +206,7 @@ test('K-7s moved to the listening roots in this life (0.28.0) come through a sav
 test('a game of 0.30.0 with returns by themselves and 50 times the speed comes through a save whole; in every older game the switch is off', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-self-return.json'), S = R.fromSave(o); assert.ok(o.autoRet === true && o.pace === 50 && o.winters === 1); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o), held:false, fixed:[], feats:ALL});
   const b = rt(S), n = S.returns; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.returns > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/self-return|held|feats|lone|posts|chart|big|v4|v5|v6|v7/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/self-return|held|feats|lone|posts|chart|big|v4|v5|v6|v7|v8/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
 });
 // Saves are safe from loss (0.31.0)
 test('no save there has been and no game that is played holds a broken number', () => {
@@ -247,7 +247,7 @@ test('sap enough for Tessaly in a life since the Eddy is remembered: older saves
 
 test('feats come through a save; an older game has those its sections prove, the rest shows on the next pulse, and tampered ones come back clean', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-feats.json'), S = R.fromSave(o); assert.ok(o.feats.length > 5 && o.feats.length < 20); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o)}); const b = rt(S), n = S.feats.length; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.feats.length > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/feats|lone|posts|chart|big|v4|v5|v6|v7/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/feats|lone|posts|chart|big|v4|v5|v6|v7|v8/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
   const h = play('open', {maxH:4, goal:3}).state; assert.deepEqual([...h.feats].sort().join(), ALL.slice(0, 20).sort().join(), 'the Heartwood does prove the first twenty');
   const at = feats => R.fromSave({...o, feats}).feats; assert.deepEqual([at(['ring5', 'ring5', 'x', 'constructor', 3, null, 'runner']), at([]), at('ring5'), at({length:3})], [['ring5', 'runner'], [], [], []]);
 });
@@ -331,7 +331,7 @@ test('an outgrown game loads as it was, and nothing about the seven gifts is kep
   const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S)));
 });
 test('the switch of the Eddy is in the save only while it is on, and older games load with it off', () => {
-  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S && !['v6-self.json', 'v4-next.json'].includes(f)) { assert.equal(S.autoEddy, false, f); assert.ok(!R.toSave(S).includes('autoEddy'), f); } }
+  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S && !['v6-self.json', 'v4-next.json', 'v8-ground.json'].includes(f)) { assert.equal(S.autoEddy, false, f); assert.ok(!R.toSave(S).includes('autoEddy'), f); } }
   const o = two('v6-self.json'), S = R.fromSave(o); assert.deepEqual([o.v, S.trial, S.autoEddy, S.autoHusk, S.beside[0].autoEddy, S.sec], [6, 'mind1', true, true, true, 2]); assert.deepEqual(JSON.parse(R.toSave(S)), now(o)); R.changeGame(S); assert.ok(S.autoEddy && S.beside[0].autoHusk);
   for (const x of [1, 'yes', {}, null]) assert.equal(R.fromSave({...o, autoEddy:x}).autoEddy, false, 'only a true switch is on');
 });
@@ -358,7 +358,7 @@ test('points in the root after orbit come through a save whole, also far past 50
 });
 // 0.52.0: the higher ceiling and the study after orbit
 test('every save of an older build that counts in the larger unit reads the same in the one of now, at home and in a turning, and plays on from there', () => {
-  let n = 0; for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const o = two(f), S = R.fromSave(o); if (!S || o.v === 7) continue; const c = structuredClone(o);
+  let n = 0; for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const o = two(f), S = R.fromSave(o); if (!S || o.v >= 7) continue; const c = structuredClone(o);
     assert.deepEqual(JSON.parse(R.toSave(R.fromSave(JSON.parse(R.toSave(S))))), JSON.parse(R.toSave(S)), f + ' a second time'); for (const [g, G] of [[o, S], ...(o.beside && o.beside.length ? [[o.beside[0], R.fromSave(S.beside[0], true)]] : [])]) if (g.big) { n++; for (const [x, y] of [[g.best, G.best], [g.sapAll, G.sapAll], [g.life.sap, G.life.sap], [g.life.made, G.life.made], [g.trip.best, G.trip.best], ...g.hist.map((h, i) => [h.sap, G.hist[i].sap]), ...g.trips.map((t, i) => t.s ? [t.s.best, G.trips[i].s.best] : [1, 2 ** -332])]) assert.equal(y, x * 2 ** -332, f); assert.equal(R.toSave(G).includes('"v":7'), true); }
     else assert.equal(G.best, Math.max(g.best, G.best)); assert.deepEqual(o, c, 'the save that was read stays as it is'); }
   assert.ok(n >= 9, 'games in the larger unit: ' + n);
@@ -384,4 +384,30 @@ test('a chart under way comes through a save whole and plays on; a game without 
   for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json') && f !== 'v2-chart.json')) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (!S) continue; assert.ok(!('scan' in JSON.parse(R.toSave(S))), f); if (S.told.orbit) assert.ok(R.mapped(S) && R.arrived(S), f); }
   for (const x of [undefined, -5, 'a', null, {}, true]) assert.equal(R.fromSave({...o, scan:x}).scan, 0); assert.equal(R.fromSave({...o, scan:1e99}).scan, R.SCAN_ALL);
   const old = {...o}; delete old.scan; assert.ok(R.arrived(R.fromSave(old)) && !R.arrived(R.fromSave({...old, scan:0})), 'in orbit before there was a chart, and not told yet'); { const x = {...old, best:R.ORBIT, life:{...old.life, made:1}}; assert.ok(R.arrived(R.fromSave(x)), 'with exactly enough too'); } old.best = 1e204; const D = R.fromSave(old); assert.equal(D.scan, 0, 'at Tessaly without a chart it begins'); R.pulse(D); assert.ok(D.sec === 10 && D.scan > 0);
+});
+// 0.60.0: the ground
+test('a site under way comes through a save whole and plays on; a game that has never landed is written as before', () => {
+  const o = two('v8-ground.json'), S = R.fromSave(o); assert.ok(o.v === 8 && o.land.n === 2 && o.site.y === 2 && o.site.lv.tree > 5 && o.land.stand === 'wall' && o.land.pts > 0 && o.land.core.grow === 1); assert.deepEqual(JSON.parse(R.toSave(S)), o);
+  const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S))); assert.ok(S.site.lv.tree > o.site.lv.tree || S.site.wild > o.site.wild);
+  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json') && f !== 'v8-ground.json')) { const w = JSON.parse(R.toSave(R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))))); assert.ok(w.v < 8 && !('land' in w) && !('site' in w), f); }
+  const H = R.fromSave(o); H.site = R.newSite(); H.sec = 7; const w = JSON.parse(R.toSave(H)); assert.ok(w.v === 8 && w.land.n === 2); assert.deepEqual(R.fromSave(w).land, H.land, 'also while she is on her way back');
+});
+test('in a turning the ground is laid away with the normal game, and the save is version 8', () => {
+  const S = R.fromSave(two('v8-ground.json')), was = JSON.stringify([S.site, S.land]); assert.ok(R.beginTrial(S, 'roots1')); assert.deepEqual([S.land.n, S.site.y], [0, 0]); R.advance(S, 6e5); assert.equal(S.site.y, 0); const o = JSON.parse(R.toSave(S)); assert.deepEqual([o.v, o.beside[0].v, 'land' in o], [8, 8, false]);
+  const T = R.fromSave(o); R.giveUp(T); const [w, l] = JSON.parse(was); assert.deepEqual(T.land, l); assert.deepEqual(T.site.lv, w.lv); assert.equal(T.site.y, 2);
+});
+test('a building under way keeps its time over a reload, also when Quick grain was placed after it was planted', () => {
+  const S = R.fromSave(two('v8-ground.json')); S.site.left.home = 0; S.site.forage = S.site.crystal = S.site.wood = 1e9; assert.ok(R.plantSite(S, 1)); const n = S.site.left.home; S.land.core.grow = 5; assert.ok(n > R.buildSecs(S, 1)); assert.equal(R.fromSave(JSON.parse(R.toSave(S))).site.left.home, n);
+});
+test('a kind of which exactly five stand is attuned after loading, and the clock of the site never runs ahead of the game', () => {
+  const o = two('v8-ground.json'), f = (lv, x = {}) => R.fromSave({...o, ...x, land:{...o.land, att:[false, false, false, false, false]}, site:{...o.site, lv, s:1e15}});
+  assert.deepEqual(f({tree:5, home:4, store:5, hedge:0, well:6}).land.att, [true, false, true, false, true]); const S = f({tree:5}, {ms:o.ms + 500}); assert.equal(S.site.s, Math.floor(S.ms / 1000)); assert.ok(S.ms % 1000 > 0);
+});
+test('a tampered ground comes back clean and plays on', () => {
+  const o = two('v8-ground.json'), f = (land, site) => R.fromSave({...o, land:{...o.land, ...land}, site:{...o.site, ...site}});
+  const S = f({place:'moon', stand:{}, pts:-3, best:99, att:'x', core:{grow:1e9, guard:-1, x:5}}, {y:9, lv:{tree:99, home:-2, store:'a', hedge:7.9}, left:{tree:1e9, hedge:1e9}, wild:1e9, met:[5, -1, 'x'], forage:-1, wood:'b', xp:null, s:1e15});
+  assert.deepEqual([S.land.place, S.land.stand, S.land.pts, S.land.best, S.land.core.grow, S.land.core.guard, 'x' in S.land.core], ['coast', '', 0, 8, R.CORE_MAX, 0, false]); assert.deepEqual([S.site.y, S.site.lv, S.site.left.tree, S.site.wild, S.site.met, S.site.forage, S.site.wood, S.site.xp], [2, {tree:20, home:0, store:0, hedge:7, well:0}, 0, 24, [1, 0, 0], 0, 0, 0]);
+  assert.deepEqual(S.land.att, [true, false, false, true, false], 'what stands five times is attuned'); assert.equal(S.site.left.hedge, R.buildSecs(S, 3, 1)); R.advance(S, 6e5); assert.ok(!R.holes(S).length);
+  assert.equal(f({}, {lv:{home:9}, left:{home:4}}).site.lv.home, 0, 'nothing stands without the tree'); assert.equal(f({}, {s:-1}).site.s, Math.floor(o.ms / 1000) - 10);
+  for (const x of [null, 5, 'a', []]) for (const k of ['land', 'site']) { const S = R.fromSave({...o, [k]:x}); assert.ok(S && !R.holes(S).length && S.site.y === 0); R.advance(S, 6e4); } assert.equal(R.fromSave({...o, land:{...o.land, n:0}}).site.y, 0); assert.equal(R.fromSave({...o, big:false, v:7, trial:'zz'}).v, R.VERSION);
 });

@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.59.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders, the arrival in orbit, and houses that begin to grow. The ladder of challenges is done. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.60.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, the first two of five years at the site, and Tally, the K-7 that remembers. 72 feats. **Next, picked by the owner:** the rest of the voice, no "you" anywhere (see "The texts"); then the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -56,7 +56,7 @@
 How both work: `measured.md`. **A new section must add its steps to the year** (`LEG`), and a new story moment needs its `at`. The names in the scripts share one space: a rules function must not have the name of one in `app.js`.
 
 ## The texts (0.14.0)
-- **Voice:** the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
+- **There is no "you"** (owner, 2026-12-26): "Selene is not sapient, but sentient. The Warden AI is the brain. The K-7's are the player avatar". So Selene feels and never thinks or decides, WARDEN thinks, the K-7s do the work, and **Tally**, the one K-7 that remembers through returns and turnings, hands it out ("it", third person). Thimble is the friend who forgets. Done with 0.60.0: Tessaly, its help, `kindle`. **Next push:** about 100 older story and goal texts, about 130 "you" in the help and pages, four new moments: `act3-landing/voice-audit.md`, `voice-samples.md` (WAY 2). Until then the older texts still say: the seedling is "you", present tense. WARDEN is "it". "She" is Selene alone, also never the Hearth Tree. Before the gardens one seedling does the work; the tended ones are K-7s, and WARDEN enters each as K-7.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
 - WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
@@ -79,7 +79,6 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Screen:** `gone(ms)` decides what becomes of time away by `SET.gone` (`ask`, `keep`, `now`; this device, all slots). A further absence joins an open question. "Keep it stored" also goes back to 1×. Escape does nothing while some of the time would be lost. Behind any pop-up the game runs at 1× and the store rests. `catchUp` plays `S.run` in slices; what passes meanwhile counts as time away afterwards. Under `ASK_MIN` (5 min) an absence counts as playing, with normal buying.
 - **The report** (0.48.0): `mark` is where a game stood, `grew` what changed since, `since` what a won turning brought and what grew after it (in the next turning, or at home), `fell` why the Thorns fall, with `huskBest` spending the husks at hand on each upgrade in a copy of the fight. A new thing that grows in time away gets a line in `mark` and `grew`.
 - A hidden page does not tick; it catches up when it shows again.
-- **Not measured on a phone.** Scripts: `away-time/`.
 
 ## The painted menus and the light (0.19.0)
 - Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it, as the Bark has (owner). `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken again since 0.22.0 (9 roots and 8 memories, 8 studies; one more of each from orbit on): the next section's upgrade needs new pictures** (`tools/art/menus.py`, `guide-*.webp`).
@@ -88,12 +87,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - `.can` is the amber drop: affordable, or in WARDEN and the Gardens where points and new K-7s go.
 - Ember's coals (`feeds`, `visit`) open the page and choose what feeds the fire, the core and "Everything" too.
 
-## The moving pictures (0.16.0)
-- **The ship is in the header, below the numbers, on every page** (owner, 0.18.0: "I want to see her visual state constantly"): `#ship` in `index.html`, 215 px high at the top of a page and 104 px once it has scrolled 111 px (`--up` in `style.css`). The header itself slides up behind its own numbers, which stick, so its place in the page never changes and nothing can jump. `pictures` makes her canvas as high as what is left. From 900 px on, and on a phone held sideways, she sits beside the numbers and takes no height.
-- `js/ship.js` draws on one hidden WebGL canvas and copies to the page: `SHIP.ship(canvas, state, seconds)` and `SHIP.room(canvas, name, part, seconds)`. `pictures` in `app.js` calls them for what is in sight, about 12 times a second, and 30 while a page scrolls (`frame`). With "Moving trunk" off all are still pictures, hers drawn again when her state or height changes. Behind a pop-up she stands still too.
-- **Her state is read from the game, never saved** (`shipState`): wounds closed (in thirds for the one being mended), sap from the Galleries on, WARDEN's lights with the Heartwood, green with the gardens and their K-7s, a flame for each step of the fire, better wood with the hull, the Heartwood and New bark. **A new section or act can add its own look there.**
-- **To spare the battery** (0.29.4): she is drawn at 1.5 times the screen's points, the numbers follow every `TICK` 250 ms, and the CSS movement goes in `steps`. After `REST_AT` (a minute) without a touch `rest` stops the frames and every CSS animation, and `step` plays and shows the game once a second. Any touch or key wakes her (`wake`). A new CSS animation needs steps. Tests: `K7.idle(ms)`.
-- Her skin, the amber bubble and what happens without WebGL: `measured.md`.
+## The moving pictures
+`js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery). All of it: `measured.md`.
 
 ## Sounds (0.58.0)
 - Owner's pick (2026-12-26). `sound(k)` in `app.js` plays `ret`, `story` or `feat`, never two at once; `SET.sound`, off at first. `soundReady` fetches them at a tap. Tests: `sounds` in `browser.js`.
@@ -122,16 +117,12 @@ How it works: `measured.md`. Every bowl of its picture is taken.
 - The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. 
 - **Like last life** (0.21.0): `S.follow`, `S.plan`; how the order is kept and what waits for the player: `measured.md`.
 
-## The memory after orbit (0.50.0)
-- All hands, `lasting` in the code. How it works, and which two pictures go together: `measured.md`.
-
 ## The root after orbit (0.51.0)
 - Owner's pick "A new root without a last level" (2026-12-25), "Plumb root" on the page, `below` in the code: a line in `GRAFTS` with `orbit:true` (`graftOpen` asks `farOpen`) and `last:true`. Everything ×1.01 a point, in `allV`; the reward of Roots counts for it (`graftAt`). The switch fills the nine first (`graftNext`), and so does "Like last life" (`planNext`, `plumbRest`; owner's pick). The save has it only from one point on (`plain`), and holds up to `ORDER_MAX` 1,000 points, placed or planned: a root with more levels must raise it. Tests: `plumb` in `browser.js`. Scripts: `lasting-root/`.
 - From orbit on the page is `SPOT.taproot` with `menu-taproot.webp` (`tools/art/tenth.py`), 100 taller than `SPOT.roots`: whoever moves a bowl makes both pictures anew.
 
 ## The study after orbit (0.52.0)
-- Owner's pick "Higher ceiling and new study together" (2026-12-25), "The remainder" on the page, `sum` in the code: a line in `STUDIES` with `orbit:true` (`added` asks `farOpen`) and `last:true`. Everything ×1.1 a level, in `allV`. `studyLast`: with the move-on switch it waits until no other study can rise. The save has it only from the first point on (`plain`). Tests: `lens` in `browser.js`. Scripts: `after-051/`, `lasting-study/`.
-- From orbit on the page is `SPOT.lens` with `menu-lens.webp` (`tools/art/lens.py`), 100 taller than `SPOT.mind`: whoever moves a bowl makes both pictures anew.
+"The remainder", `sum`, without a last level: `measured.md`.
 
 ## Returns (the Grafts page)
 - `retOpen`: `RET_AT` = 10 tended K-7s. Only the Eddy closes it again. `needRings` is `needAt(S.rise)`: 60, then +1, +1, +2, +2, +3, +3 ... (0.26.0). `S.rise` counts returns since the Eddy last touched her. `echoGain` counts `ECHO_K7` (2) for each tended K-7, waiting ones included.
@@ -197,6 +188,16 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Arrival:** `ORBIT` 1e205 sap in one life (1e173 before 0.29.0, 1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose and the chart done (`arrived`); it stays made in the Eddy, and the story ends Act II there. The game runs on.
 - After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
 - Bots: `{orbit:true}`.
+
+## The ground (0.60.0)
+- Owner's picks (2026-12-26): "One site, five years", "First two years, guard and learning", a hearth tree as the core, "Tally, landing first". Rules: "the ground" in `rules.js`; pages `vSite`, `vGuard`, `vFoot`; tests: `ground` in `browser.js`, the end of `rules.test.js` and `saves.test.js`. Design, tuning, pictures: `act3-landing/`, `act3-plan/` in the shared folder.
+- `S.land` (`SHIELDED`): landings, place, how the Thorns stand, footholds, furthest step paid, attuned kinds. `S.site` (`CLEARED`): year, buildings, materials, fights, what the wildlife has learned. `siteRun` plays whole seconds of `S.ms`, as at the Watch, so time away gives the same; in a stray turning it rests.
+- `BUILDS`: the tree first (`buildOpen`), room for `ROOM` a kind and year, `ATTUNE` 5 make a kind plant itself. A year ends when all is grown and `WILD` 12 fights are won. **The next years:** raise `GROUND_YEARS`; a finished site goes on where it stands.
+- **The Thorns never lose and nothing built is lost.** Sharing them out evenly is never beaten by any changing by hand (measured).
+- **Footholds** (`GROUND`) are paid only for steps past `S.land.best`. Always open, hours to the end of year two: 4.07 without a trip, 4.41 to 5.44 with one, so quick trips gain nothing.
+- Her wood hangs on the length of her best sap alone (`logSap`), so a player far ahead can't skip the ground.
+- On the ground the bottom bar is its own (`onGround`), `aboard` is the page the way back leads to. `TABS` in `browser.js` leaves both pages to the group `ground`.
+- **Save version 8** only once she has landed; all other games are written as before.
 
 ## Automation (older rules: `measured.md`)
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner). `S.auto` is read by nothing; it stays in the save for older builds.
