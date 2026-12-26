@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.51.0 (2026-12-25): a root after orbit
+Pick: "A new root without a last level", option 1 of the options after 0.50.0. First look: "Cradled picture, texts B (Plumb root)" (Fable).
+- **The Plumb root**, a tenth root on the Roots page, at home from orbit on: every point makes everything 1% stronger, and there is no last level in reach. Points that found no place before (112 to 199 a life) go into it. Like the other roots it empties with each return. The switch fills the nine others first, exactly as before, and gives it the rest. The lasting reward of Roots, more for every level of a root, counts for it too.
+- **"Like last life":** extra points still wait for the player, but once the nine others are full they go into the Plumb root (owner's pick "Into the Plumb root by themselves"). Without it the new root stayed empty for whoever follows: 1e482 in place of 1e496 after 48 h with ten turnings won.
+- **Picture:** a larger bowl below the nine, held by two roots (`menu-taproot.webp`). Before orbit and in the turnings the page looks as before.
+- **Measured, built rules, 48 h at home** (the outgrown test save, one run each): 1e426 to 1e435 sap and step 76 to 79 with no turning won, 1e482 to 1e496 and step 92 to 96 with ten, at the ceiling step 111 to 116 with all 23. The options said 1e435 and step 79, 1e495 and step 95; the rest comes from the reward of Roots, which the trial left out. The way to orbit does not change.
+- **Story:** "Still falling", once the nine are full in one life and a point is left over or has gone into the tenth.
+- **Save:** version as before. `life.graft.below` is written only from the first point on, so all other saves stay as they were. A save now holds up to 1,000 root points, placed or planned, in place of 500.
+- **Planted faults:** 43 in two rounds, 39 caught, some of them because the tests then never end; two got a new test on the way, and four are harmless (`tests/README.md`).
+- **Cold review:** two, nothing serious. Fixed: shared evenly with the nine, the Plumb root made a life of 100 to 260 points weaker (sap x0.27 at 220 points), so now it comes last; in "Like last life" its places in the order could take points from other roots after the Eddy or after points were taken back; choosing "Like last life" while buying rests emptied it; one help line. Left: with the reward of Roots won a point gives 1.1 to 1.2%, where the texts say 1%; the page shows the true number.
+
 ## 0.50.0 (2026-12-25): a memory after orbit
 Pick: "A new memory after orbit", option 1 of the options after 0.49.0. First look: "Crowned picture, texts B" (Fable).
 - **All hands**, a ninth memory on the Grafts page, at home from orbit on: every level makes everything 10% stronger. The first costs 1e20 echoes, each next one ten times as much, and there is no last level in reach.

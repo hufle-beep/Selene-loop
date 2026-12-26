@@ -3,7 +3,7 @@
 
     <!-- Only for the update check and the update download; the game itself runs offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Lets the app install its own updates downloaded from GitHub (you confirm each one). -->
+    <!-- Lets the app install its own updates downloaded from GitHub (each one is confirmed by hand). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
