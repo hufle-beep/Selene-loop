@@ -208,3 +208,7 @@ The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 - **A game that never starts:** `FAULT.up` is still false on `load`; then `fault.js` shows a page of its own that needs no other script. It holds the app file's address too.
 - **An older page** (S10): `known` is the slot's text as this page last read or wrote it. `save` looks first, and stops if another page has written (`elsewhere`).
 - `S.held`: a life since the Eddy had sap enough for Tessaly (`heldBack`); the list of 20 lives forgot it.
+
+## The memory after orbit, moved from the handover with 0.58.0
+- Owner's pick "A new memory after orbit" (2026-12-25), "All hands" on the page, `lasting` in the code: a line in `MEMORY` with `orbit:true` (`memOpen` asks `farOpen`: at home, from orbit on) and `last:true` (no last level to show). It counts in `allV`. The save has it only from level 1 on (`plain`). Tests: `ninth` in `browser.js`. Scripts: `lasting-memory/`.
+- From orbit on the page is `SPOT.crown` with `menu-crown.webp` (`tools/art/ninth.py`), `UP` 78 higher than `SPOT.grafts`: whoever moves a bowl makes both pictures anew.

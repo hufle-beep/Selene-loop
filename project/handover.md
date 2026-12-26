@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.57.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders, the arrival in orbit, and houses that begin to grow. The ladder of challenges is done. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.58.0. Acts I and II are complete: five sections, the Eddy, the watch against the boarders, the arrival in orbit, and houses that begin to grow. The ladder of challenges is done. 72 feats, 24 after orbit. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -15,6 +15,7 @@
 | `js/story.js` | the story moments |
 | `js/ship.js`, `js/ship-mesh.js` | the turning ship and the drifting rooms (WebGL); her shape |
 | `js/app.js` | screen, input, saving, the app's update check |
+| `sounds/` | the three sounds; made by `after-056/model-sounds/even.sh` |
 | `css/`, `icons/` | look, fonts (with their licences), pictures (`css/art/`), icon |
 | `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them; rules for new ones: `tools/art/README.md` |
 | `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
@@ -94,6 +95,9 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **To spare the battery** (0.29.4): she is drawn at 1.5 times the screen's points, the numbers follow every `TICK` 250 ms, and the CSS movement goes in `steps`. After `REST_AT` (a minute) without a touch `rest` stops the frames and every CSS animation, and `step` plays and shows the game once a second. Any touch or key wakes her (`wake`). A new CSS animation needs steps. Tests: `K7.idle(ms)`.
 - Her skin, the amber bubble and what happens without WebGL: `measured.md`.
 
+## Sounds (0.58.0)
+- Owner's pick (2026-12-26). `sound(k)` in `app.js` plays `ret`, `story` or `feat`, never two at once; `SET.sound`, off at first. `soundReady` fetches them at a tap. Tests: `sounds` in `browser.js`.
+
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
 2. `bash tools/check.sh` (`quick` leaves out the browser, only for use while building). The speed test plays the 48 h that count at once: 3.3 to 4.2 s, 20 s allowed.
@@ -119,8 +123,7 @@ How the trunk page, New bark, Nurse logs and the prices work: `measured.md`. Eve
 - **Like last life** (0.21.0): `S.follow`, `S.plan`; how the order is kept and what waits for the player: `measured.md`.
 
 ## The memory after orbit (0.50.0)
-- Owner's pick "A new memory after orbit" (2026-12-25), "All hands" on the page, `lasting` in the code: a line in `MEMORY` with `orbit:true` (`memOpen` asks `farOpen`: at home, from orbit on) and `last:true` (no last level to show). It counts in `allV`. The save has it only from level 1 on (`plain`). Tests: `ninth` in `browser.js`. Scripts: `lasting-memory/`.
-- From orbit on the page is `SPOT.crown` with `menu-crown.webp` (`tools/art/ninth.py`), `UP` 78 higher than `SPOT.grafts`: whoever moves a bowl makes both pictures anew.
+- All hands, `lasting` in the code. How it works, and which two pictures go together: `measured.md`.
 
 ## The root after orbit (0.51.0)
 - Owner's pick "A new root without a last level" (2026-12-25), "Plumb root" on the page, `below` in the code: a line in `GRAFTS` with `orbit:true` (`graftOpen` asks `farOpen`) and `last:true`. Everything ×1.01 a point, in `allV`; the reward of Roots counts for it (`graftAt`). The switch fills the nine first (`graftNext`), and so does "Like last life" (`planNext`, `plumbRest`; owner's pick). The save has it only from one point on (`plain`), and holds up to `ORDER_MAX` 1,000 points, placed or planned: a root with more levels must raise it. Tests: `plumb` in `browser.js`. Scripts: `lasting-root/`.

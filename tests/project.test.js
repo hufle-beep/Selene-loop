@@ -5,7 +5,7 @@ const walk = d => fs.readdirSync(path.join(root, d), {withFileTypes:true}).flatM
 const build = read('js/rules.js').match(/BUILD = '([^']+)'/)[1];
 test('the offline list names every shipped file, and nothing else', () => {
   const list = [...read('sw.js').matchAll(/^  '.*$/gm)].flatMap(m => [...m[0].matchAll(/'([^']+)'/g)].map(x => x[1])).sort();
-  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons'].flatMap(walk).filter(f => !/OFL/.test(f))].sort());
+  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons', 'sounds'].flatMap(walk).filter(f => !/OFL/.test(f))].sort());
   for (const [, f] of read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(list.includes(f), f);
 });
 test('the version is the same everywhere', () => {
@@ -22,15 +22,15 @@ test('the app keeps its id and its key, or installed copies could never update',
 });
 test('no tokens or private keys in the repository (the app key is the one exception)', () => {
   const files = execSync('git ls-files -co --exclude-standard', {cwd:root}).toString().trim().split('\n').filter(f => fs.existsSync(path.join(root, f)));
-  for (const f of files) { assert.ok(!/\.(pem|p12|jks|env)$|secrets?\.json$/.test(f) && (!/\.keystore$/.test(f) || f === 'android/seleneloop.keystore'), f); if (!/\.(png|webp|woff2|keystore)$/.test(f)) assert.ok(!/gh[pousr]_[A-Za-z0-9]{30}|github_pat_[A-Za-z0-9_]{30}|sk-[A-Za-z0-9-]{30}|BEGIN [A-Z ]*PRIVATE KEY/.test(read(f)), f); }
+  for (const f of files) { assert.ok(!/\.(pem|p12|jks|env)$|secrets?\.json$/.test(f) && (!/\.keystore$/.test(f) || f === 'android/seleneloop.keystore'), f); if (!/\.(png|webp|woff2|mp3|keystore)$/.test(f)) assert.ok(!/gh[pousr]_[A-Za-z0-9]{30}|github_pat_[A-Za-z0-9_]{30}|sk-[A-Za-z0-9-]{30}|BEGIN [A-Z ]*PRIVATE KEY/.test(read(f)), f); }
 });
 test('the docs every push changes stay small', () => { for (const [f, max] of [['handover', 35000], ['roadmap', 20000], ['changelog', 20000], ['restore-points', 20000]]) assert.ok(read(`project/${f}.md`).length < max, f); });
 test('no e-mail addresses in the repository', () => {
-  for (const f of execSync('git ls-files -co --exclude-standard', {cwd:root}).toString().trim().split('\n').filter(f => fs.existsSync(path.join(root, f)) && !/\.(png|webp|woff2|keystore)$|OFL-/.test(f))) for (const [m] of read(f).matchAll(/[\w.+-]+@[\w-]+\.(?:com|org|net|hu|io|dev|me)\b/g)) assert.equal(m, 'noreply' + '@anthropic.com', f);
+  for (const f of execSync('git ls-files -co --exclude-standard', {cwd:root}).toString().trim().split('\n').filter(f => fs.existsSync(path.join(root, f)) && !/\.(png|webp|woff2|mp3|keystore)$|OFL-/.test(f))) for (const [m] of read(f).matchAll(/[\w.+-]+@[\w-]+\.(?:com|org|net|hu|io|dev|me)\b/g)) assert.equal(m, 'noreply' + '@anthropic.com', f);
 });
 test('the game talks to GitHub only; a new outside address needs a pick', () => {
   const ok = ['api.github.com', 'github.com', 'appassets.androidplatform.net', 'schemas.android.com', 'www.w3.org'];
-  for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', ...['js', 'css', 'icons', 'android/app/src'].flatMap(walk)].filter(f => !/\.(png|webp|woff2)$|OFL-/.test(f))) for (const [, h] of read(f).matchAll(/(?:https?|wss?):\/\/([\w.-]+)/g)) assert.ok(ok.includes(h), `${f}: ${h}`);
+  for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', ...['js', 'css', 'icons', 'sounds', 'android/app/src'].flatMap(walk)].filter(f => !/\.(png|webp|woff2|mp3)$|OFL-/.test(f))) for (const [, h] of read(f).matchAll(/(?:https?|wss?):\/\/([\w.-]+)/g)) assert.ok(ok.includes(h), `${f}: ${h}`);
   assert.deepEqual([...read('android/app/src/main/AndroidManifest.xml').matchAll(/uses-permission android:name="android\.permission\.(\w+)"/g)].map(m => m[1]).sort(), ['INTERNET', 'REQUEST_INSTALL_PACKAGES']);
 });
 test('the page for a game that cannot start gets the same app file as the game', () => { const repo = /REPO = '([^']+)'/.exec(read('js/app.js'))[1], apk = /APK = `([^`]+)`/.exec(read('js/app.js'))[1].replace('${REPO}', repo); assert.equal(/APK = '([^']+)'/.exec(read('js/fault.js'))[1], apk); });
@@ -50,3 +50,10 @@ test('the wood where her arms meet is taken from further back only once no wound
   const M = new Function(read('js/ship-mesh.js') + ';return SHIP_MESH')(), from = +/s\.w - (\d+)\) \/ 3/.exec(read('js/ship.js'))[1];
   M.w.forEach(([x, , z], i) => { if (x < -1.4 && Math.abs(z) < .32) assert.ok(i < from, 'wound ' + i); });
 });
+
+// 0.58.0
+test('the app gets every folder the offline list names, or it would miss files', () => {
+  const y = read('.github/workflows/android.yml'), dirs = [...new Set([...read('sw.js').matchAll(/'(\w+)\/[^']+'/g)].map(m => m[1]))].sort(); assert.ok(dirs.includes('sounds'));
+  assert.deepEqual(/cp -r ([\w ]+) "\$A\/"/.exec(y)[1].split(' ').sort(), dirs); assert.deepEqual(/\(\?:([\w|]+)\)/.exec(y)[1].split('|').sort(), dirs); for (const d of dirs) assert.ok(y.includes(`- '${d}/**'`), d);
+});
+test('the three sounds are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(); assert.deepEqual(f, walk('sounds').sort()); assert.ok(f.length === 3 && f.reduce((a, x) => a + fs.statSync(path.join(root, x)).size, 0) < 60000); });

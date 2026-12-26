@@ -1,6 +1,6 @@
 // Offline play for the web version. The Android app carries the files itself and runs no service worker.
 // VERSION goes up with every push that changes the game, together with BUILD in js/rules.js (tests/project.test.js checks both).
-const VERSION = 'selene-loop-0.57.0';
+const VERSION = 'selene-loop-0.58.0';
 const FILES = [
   'index.html', 'manifest.webmanifest',
   'css/style.css', 'css/art.css',
@@ -13,6 +13,7 @@ const FILES = [
   'css/art/boarder.webp', 'css/art/boughs.webp', 'css/art/current.webp', 'css/art/dark.webp', 'css/art/hive.webp', 'css/art/kernel.webp', 'css/art/orbit.webp', 'css/art/tessaly.webp', 'css/art/thorn.webp', 'css/art/turn.webp', 'css/art/watch.webp',
   'css/art/ship.webp', 'css/art/slice.webp', 'css/art/taproot.webp', 'css/art/trunk.webp', 'css/art/vault.webp', 'css/art/wood.webp',
   'js/fault.js', 'js/rules.js', 'js/story.js', 'js/ship-mesh.js', 'js/ship.js', 'js/app.js',
+  'sounds/feat.mp3', 'sounds/return.mp3', 'sounds/story.mp3',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 // 'reload' skips the browser's own cache, which GitHub Pages lets it keep for 10 minutes. One failed file fails the install, and the old version stays.

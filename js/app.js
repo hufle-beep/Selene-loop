@@ -12,10 +12,32 @@ const drop = k => { try { localStorage.removeItem(k); } catch (e) { storeOk = fa
 const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
 /* ----- settings (this device, all slots) ----- */
-const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], two:['no', 'yes'], husk:['no', 'yes'], own:['no', 'yes']};
-const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', gone:'ask', ask:'on', upd:'on', two:'no', husk:'no', own:'no'};   // two, husk and own: has this device been told of the two switches under Grafts (twoTold), of the one for husks (huskTold), and of those of 0.57.0 (ownTold)?
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], two:['no', 'yes'], husk:['no', 'yes'], own:['no', 'yes'], sound:['on', 'off']};
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', gone:'ask', ask:'on', upd:'on', two:'no', husk:'no', own:'no', sound:'off'};   // two, husk and own: has this device been told of the two switches under Grafts (twoTold), of the one for husks (huskTold), and of those of 0.57.0 (ownTold)?
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; }
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
+
+/* ----- sounds (0.58.0): one for a return made by hand, one for a story moment that stops you, one for a feat ----- */
+// Off until switched on, and nothing is fetched before that. Web Audio leaves the music of other apps alone, and it rests between two sounds, for the battery
+const SOUND = {feat:'sounds/feat.mp3', story:'sounds/story.mp3', ret:'sounds/return.mp3'}, RANK = ['feat', 'story', 'ret'], SOUND_LATE = 1000;
+let AC = null, heard = {}, loading = null, playing = null, till = 0, wish = '';
+// Fetches the three and makes them ready. Called at a tap, because a browser lets a page make sounds only after one
+function soundReady(){
+  if (SET.sound !== 'on' || AC || !window.AudioContext) return;
+  try { AC = new AudioContext(); } catch (e) { return; }
+  loading = Promise.all(Object.keys(SOUND).map(k => fetch(SOUND[k]).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(b => { heard[k] = b; }).catch(() => {}))).then(hush);   // no sound is no fault: the game goes on without
+}
+const sounding = () => performance.now() < till, hush = () => { if (!sounding() && !wish) AC.suspend().catch(() => {}); };
+// Never two at once: of those asked for together the highest in RANK is heard, and one asked for while another sounds is left out
+function sound(k){
+  if (SET.sound !== 'on' || document.hidden || !AC || sounding()) return;
+  const first = !wish, t = performance.now(); if (RANK.indexOf(k) > RANK.indexOf(wish)) wish = k;
+  if (first) Promise.all([loading, AC.resume()]).then(() => {
+    const b = heard[wish]; wish = ''; if (!b || SET.sound !== 'on' || document.hidden || performance.now() - t > SOUND_LATE) return hush();   // the browser has waited for a tap: too late for this one
+    if (playing) playing.disconnect();   // a call has cut it short
+    const n = playing = AC.createBufferSource(); n.buffer = b; n.connect(AC.destination); n.onended = () => { if (playing === n) till = 0; hush(); }; till = performance.now() + b.duration * 1000; n.start();   // the end can come a little before till
+  }).catch(() => { wish = ''; });
+}
 
 /* ----- saves ----- */
 let slot = Math.min(3, Math.max(1, +get(K.cur) || 1)), S, last = Date.now(), halted = false, busy = false, kept = [], copyOk = true, late = false, blind = unread, known = null;   // known: the slot's text as this page last read or wrote it. blind: which slot was played last could not be read either
@@ -253,7 +275,7 @@ function feats(quiet){
   if (S.trial) featSeen.home = mainOf(S).feats.length;
   const now = S.feats.slice(featSeen.n); if (!quiet && now.length && ($('dlg').open || !$('toast').hidden)) return;
   featSeen.n = S.feats.length;
-  if (now.length && !quiet) toast(now.length === 1 ? `Feat: ${FEATS.find(x => x.id === now[0]).name}. All sap \u00d7${fx(FEAT_V[1])}` : `${now.length} feats met`);
+  if (now.length && !quiet) toast(now.length === 1 ? `Feat: ${FEATS.find(x => x.id === now[0]).name}. All sap \u00d7${fx(FEAT_V[1])}` : `${now.length} feats met`), sound('feat');
 }
 // A challenge that has come to orbit and has not been told of. The save keeps the mark, so the news also survives a page that closes at the wrong moment
 // It stands in the normal game's list, which is asked also while the core is in the next turning already
@@ -297,7 +319,7 @@ function beats(){
   homeAgain(); feats();
   let due = []; part(() => { due = tell(S); }); twoTold(due); huskTold(due); ownTold(due); if (!due.length) return;
   if (tab !== 'log') fresh.log = true;
-  due.forEach(b => { if (b.pop && SET.story === 'pop' && !(S.trial && mainOf(S).log.includes(b.id))) say({h:b.t, x:`${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}`}); });
+  due.forEach(b => { if (!b.pop || SET.story !== 'pop' || S.trial && mainOf(S).log.includes(b.id)) return; sound('story'); say({h:b.t, x:`${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}`}); });
   save();
 }
 const stay = () => { if (!tabOpen[tab]()) go('grow'); };   // the Eddy has gone by itself, and the open page starts over with everything else
@@ -775,7 +797,7 @@ function vMore(){
   const info = [1, 2, 3].map(i => { const raw = i !== slot && get(K.slot(i)), r = raw && read(raw), s = r ? r.s : i === slot && S; return s ? place(s).replace(/^./, c => c.toUpperCase()) : r && r.newer ? 'From a newer version' : r && r.err ? 'Can\u2019t be opened by this version' : i !== slot && copies(i).some(c => c.s) ? 'Damaged save, a safety copy is ready' : r ? 'Damaged save' : 'Empty'; });
   const row = (k, t, x) => `<div class="tr"><p>${t}<small>${x}</small></p>${togg('flip" data-id="' + k, SET[k] === 'on', t)}</div>`;
   const fld = (k, t, x, o) => `<div class="fld"><p>${t}<small>${x}</small></p>${seg(k, o)}</div>`;
-  build('v-more', JSON.stringify(SET) + info.join() + storeOk + copyOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + hasCrossed(S) + crossed(S) + atEdge(S) + chartShow(S) + arrived(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + '/' + (groupsWon(S) ? pulseN(S) : 0) + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g + S.trial + S.beside.length + trialOpen(S) + loneOpen(S) + outgrows(S) + passes(S) + turnWon(S) + eddyOn(), () => `
+  build('v-more', JSON.stringify(SET) + info.join() + storeOk + copyOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + hasCrossed(S) + crossed(S) + atEdge(S) + chartShow(S) + arrived(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + '/' + (groupsWon(S) ? pulseN(S) : 0) + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g + S.trial + S.beside.length + trialOpen(S) + loneOpen(S) + outgrows(S) + passes(S) + turnWon(S) + eddyOn() + autoRetOpen(S), () => `
     <h2>Options</h2><div class="panel">
     ${fld('story', 'Story moments', 'Pop-up: the important ones stop you for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
     ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and lets you change your mind.') : ''}
@@ -785,7 +807,8 @@ function vMore(){
     ${fld('away', 'Report after time away', 'What grew in that time.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
-    ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}</div>
+    ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
+    ${row('sound', 'Sounds', `${retOpen(S) || S.returns ? 'Three soft wooden sounds: for a return you make, a story pop-up and a feat.' : 'Two soft wooden sounds: for a story pop-up and a feat.'}${autoRetOpen(S) ? ' Returns she makes by herself stay silent.' : ''}`)}</div>
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without your yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy your save as text before you close the page.</p>'}
@@ -793,7 +816,7 @@ function vMore(){
       <div>${[1, 2, 3].map(i => `<div class="slot"><div><b>Slot ${i}${i === slot ? ', playing now' : ''}</b><small>${info[i - 1]}</small></div>${i === slot ? '' : `<button class="btn" data-act="slot" data-id="${i}">${info[i - 1] === 'Empty' ? 'New game' : 'Play'}</button>`}</div>`).join('')}</div>
       <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button><button class="btn" data-act="copies">Safety copies</button>${APP ? '<button class="btn" data-act="share">Share as a file</button>' : ''}<button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>
     <h2>Help</h2><div>${FAQ.filter(f => !f[2] || f[2]()).map(f => `<details><summary>${f[0]}</summary><p>${typeof f[1] === 'function' ? f[1]() : f[1]}</p></details>`).join('')}
-      <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts were written with Claude too, and the pictures were made with an image model on the maker\u2019s computer. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details></div>
+      <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts were written with Claude too, and the pictures and sounds were made with an image model and a sound model on the maker\u2019s computer. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details></div>
     <small>Build ${BUILD}</small>`);
   T('bankt', `${hrs(S.bank)} of ${BANK_MAX / 3600000} h`);
 }
@@ -915,7 +938,7 @@ function go(t){
 /* ----- input ----- */
 const show = act => { draw(); const e = $(act + '-panel'); if (e) e.scrollIntoView({block:'nearest', behavior:still.matches ? 'auto' : 'smooth'}); };   // the panel may sit below the fold
 const learned = was => MEMORY.filter(m => S.mem[m.id] > was[m.id]).map(m => { const k = S.mem[m.id] - was[m.id]; return m.name + (k > 1 ? ` \u00d7${k}` : ''); }).join(', ');
-function returnNow(){ const was = {...S.mem}, e = doReturn(S); if (!e) return; const got = learned(was); toast(`${fmt(e)} echoes went into the wood${got ? '. Remembered: ' + got : ''}`); beats(); save(); go('grafts'); }
+function returnNow(){ const was = {...S.mem}, e = doReturn(S); if (!e) return; sound('ret'); const got = learned(was); toast(`${fmt(e)} echoes went into the wood${got ? '. Remembered: ' + got : ''}`); beats(); save(); go('grafts'); }
 function winterNow(){ if (busy) return void setTimeout(guard, 50, winterNow);   // time away is being worked out: the report counts in this life, so the Eddy waits for its end
   if (!winterCan(S)) return; const b = doWinter(S); if (S.autoEddy && homeSelf(S)) coreShare(S); toast(`${keeps(S, KEEP_FIRE) ? 'She is out where she went in.' : `Year ${year(S)}.`} The core has set ${b ? memories(b) : 'no new core memories'}`); beats(); save(); go('eddy'); }
 const calm = f => { const g = S; (function wait(){ if (S !== g) return; if (busy) return void setTimeout(guard, 50, wait); f(); })(); };   // the games change places only once time away has been worked out, like winterNow
@@ -957,7 +980,7 @@ const ACT = {
     say({over:() => !winterCan(S), live:() => `${S.blaze} ${winterGain(S)} ${S.sec} ${arrived(S)}`, h:'Let the Eddy touch Selene?', x:() => { const b = winterGain(S), w = S.winters + 1, stay = keepsNext, back = stay(KEEP_FIRE); return `<p>${back ? `${keeps(S, FREE) ? 'Going in sets nothing new now: she' : 'She'} is turned back and comes out where she went in, with the fire at its kindling again, and this cannot be undone.` : `She is thrown back to year ${YEAR_0}, and this cannot be undone.`}</p><p>${b ? `The core sets <b>${memories(b)}</b> for step ${S.blaze} of the kindled fire. ${stay(FREE) || S.autoEddy && homeSelf(S) ? 'They place themselves.' : 'You place them on this page.'}` : ''}${onlyNew() && !keeps(S, FREE) ? (b ? ' ' : '') + newOnly() : ''}</p>
       <p><b>Starts over:</b> sap, growths, roots and rings. ${back ? '' : 'Every section beyond the first, and every page: each has to be earned and opened again. '}${w >= KEEP_HULL ? 'Deadwood' : 'The eighty wounds, deadwood'}${stay(KEEP_BARK) ? ' not yet used.' : ' and all it made on the Bark.'}${stay(KEEP_STUDY) ? ' Study points not yet used.' : ' WARDEN\u2019s studies.'}${stay(KEEP_CREW) ? '' : ' The gardens and every K-7.'} ${stay(KEEP_MEM) ? 'Echoes not yet spent.' : 'Echoes and grafted memory.'} ${back ? 'Every step of the fire since the kindling.' : 'The Hearth Tree\u2019s fire, its kindling and every step since.'}${!watchOpen(S) ? '' : stay(KEEP_HIVE) ? ' The Thorns and their husks.' : ' The Thorns, the fight and their husks. The hive comes back whole, as if it had never met her.'}</p>
       <p><b>Stays:</b> the Ship log, every feat, every core memory, stored time, and all that Selene has learned to do by herself: every switch you have earned. The core also keeps ${KEPT().filter(x => w >= x[1]).concat(GIFTS.filter(x => x[1] < FREE && stay(x[1]))).map(x => x[0].replace(/^The/, 'the')).join(', ')}.${arrived(S) ? ' The arrival in orbit stays made.' : ''}${S.lone.length ? ' So does what leaving things alone has brought.' : ''}${Object.keys(S.tries).length ? ' So do the rewards of the stray turnings.' : ''}</p>${LONE.some(x => loneOn(S, x.id) && whole(S, x.id)) ? '<p>What is left alone in this time through can\u2019t be met any more once she goes in. The stray turnings have taken its place.</p>' : ''}`; }, b:[['Let it touch her', winterNow], ['Hold off']]}); },
-  set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
+  set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; soundReady(); }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
   slot(i){ if (save() && open(+i)) go('grow'); }, copies(){ listCopies(); },   // not saved: the bar or the pop-up says why, and the game stays
   wipe(){ say({h:`Start slot ${slot} over?`, x:'<p>A new game begins in this slot. The one there now is kept under Safety copies. The other slots stay as they are.</p>', b:[['Keep playing'], ['Start over', () => { if (swap(null)) go('grow'); }, 'warn']]}); },
   updcheck(){ checkUpdate(true); }, updget(){ if (!APP || updBusy) return; if (newest && newest <= mine) return upd(`You have the latest build (${mine}).`); updBusy = true; save(); upd('Downloading\u2026'); APP.downloadUpdate(APK); },
@@ -992,6 +1015,7 @@ wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab :
 applySet(); guard(open, slot); guard(go, 'grow');
 if (SET.upd === 'on') checkUpdate(false);
 if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});   // offline play on the web
+for (const e of ['click', 'keydown']) addEventListener(e, soundReady, {passive:true, capture:true});
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
 setInterval(step, TICK); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;

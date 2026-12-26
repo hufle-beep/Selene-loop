@@ -54,7 +54,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
-**Going back past 0.57.0 or 0.29.1:** nothing is lost. The Eddy waits for the player again, and before 0.29.1 its hint comes earlier.
+**Going back past 0.58.0, 0.57.0 or 0.29.1:** nothing is lost. Before 0.58.0 there are no sounds, before 0.57.0 the Eddy waits for the player again, and before 0.29.1 its hint comes earlier.
 
 **Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
 
@@ -64,7 +64,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.50.0:** older builds load the save, but drop the levels of All hands; the echoes in them are gone. Copy the save first.
 
-**Going back past 0.49.0 or 0.48.0:** nothing is lost. The switch for returns rests until the Long Current again, in the normal game or in a turning.
+**Going back past 0.49.0 or 0.48.0:** nothing is lost. The switch for returns rests until the Long Current again.
 
 **Going back past 0.47.0:** older builds load the save, but forget the switch for the next turning. A turning under way keeps the switches it began with that are on.
 
@@ -72,9 +72,9 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.45.0:** older builds load the save, but drop the 24 feats after orbit, so all sap at home is up to ten times less. Back in 0.45.0 they are met again as their goals are reached.
 
-**Going back past 0.43.0:** nothing is lost. 0.42.0 loads the save with everything in it, and a pulse counts as often as before again.
+**Going back past 0.43.0:** nothing is lost. A pulse counts as often as before again.
 
-**Going back past 0.42.0:** nothing is lost. 0.41.0 loads the save with everything in it, the Eddy takes all it took before, and core memories have to be placed by hand again.
+**Going back past 0.42.0:** nothing is lost. The Eddy takes all it took before, and core memories have to be placed by hand again.
 
 **Going back past 0.41.0:** a game that has never begun one of the eight new turnings loads as ever. One that has is saved in a new format: 0.40.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that turning there, or stay on 0.41.0.
 
@@ -151,6 +151,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.57.0 (`9967cdb`) | Roots place themselves sooner, the Eddy by itself until Tessaly | full |
 | 0.56.0 (`7941693`) | Selene's tips grow into the ring | full |
 | 0.55.0 (`2091198`) | how Act II ends | full |
 | 0.54.0 (`613e7e1`) | the hive before Tessaly, and the chart of the system | full |
@@ -168,7 +169,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | 0.42.0 (`32ee6d6`) | she outgrows the Eddy | full |
 | 0.41.0 (`6b987f8`) | several parts struck at once | full |
 | 0.40.0 (`5062813`) | every round won 5% for everything, 48 hours for time away | full |
-| 0.39.0 (`52f6aac`) | rounds two and three of the stray turnings | `check.sh`: all but the speed of a week away, 22 s on a slow machine where 20 are allowed, merged on the owner's pick |
+| 0.39.0 (`52f6aac`) | rounds two and three of the stray turnings | all but the speed of a week away (22 s of 20), owner's pick |
 | 0.38.0 (`5c6a541`) | the stray turnings, a fresh game beside the normal one | full |
 | 0.37.0 (`864d3a4`) | sap in a larger unit from orbit on | full |
 | 0.36.0 (`6ff8ca4`) | K-7s left alone, and the full tally | full |
