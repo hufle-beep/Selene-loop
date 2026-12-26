@@ -396,11 +396,14 @@ test('in a turning the ground is laid away with the normal game, and the save is
   const S = R.fromSave(two('v8-ground.json')), was = JSON.stringify([S.site, S.land]); assert.ok(R.beginTrial(S, 'roots1')); assert.deepEqual([S.land.n, S.site.y], [0, 0]); R.advance(S, 6e5); assert.equal(S.site.y, 0); const o = JSON.parse(R.toSave(S)); assert.deepEqual([o.v, o.beside[0].v, 'land' in o], [8, 8, false]);
   const T = R.fromSave(o); R.giveUp(T); const [w, l] = JSON.parse(was); assert.deepEqual(T.land, l); assert.deepEqual(T.site.lv, w.lv); assert.equal(T.site.y, 2);
 });
+test('a building under way keeps its time over a reload, also when Quick grain was placed after it was planted', () => {
+  const S = R.fromSave(two('v8-ground.json')); S.site.left.home = 0; S.site.forage = S.site.crystal = S.site.wood = 1e9; assert.ok(R.plantSite(S, 1)); const n = S.site.left.home; S.land.core.grow = 5; assert.ok(n > R.buildSecs(S, 1)); assert.equal(R.fromSave(JSON.parse(R.toSave(S))).site.left.home, n);
+});
 test('a tampered ground comes back clean and plays on', () => {
   const o = two('v8-ground.json'), f = (land, site) => R.fromSave({...o, land:{...o.land, ...land}, site:{...o.site, ...site}});
   const S = f({place:'moon', stand:{}, pts:-3, best:99, att:'x', core:{grow:1e9, guard:-1, x:5}}, {y:9, lv:{tree:99, home:-2, store:'a', hedge:7.9}, left:{tree:1e9, hedge:1e9}, wild:1e9, met:[5, -1, 'x'], forage:-1, wood:'b', xp:null, s:1e15});
   assert.deepEqual([S.land.place, S.land.stand, S.land.pts, S.land.best, S.land.core.grow, S.land.core.guard, 'x' in S.land.core], ['coast', '', 0, 8, R.CORE_MAX, 0, false]); assert.deepEqual([S.site.y, S.site.lv, S.site.left.tree, S.site.wild, S.site.met, S.site.forage, S.site.wood, S.site.xp], [2, {tree:20, home:0, store:0, hedge:7, well:0}, 0, 24, [1, 0, 0], 0, 0, 0]);
-  assert.deepEqual(S.land.att, [true, false, false, true, false], 'what stands five times is attuned'); assert.ok(S.site.left.hedge <= R.buildSecs(S, 3)); R.advance(S, 6e5); assert.ok(!R.holes(S).length);
+  assert.deepEqual(S.land.att, [true, false, false, true, false], 'what stands five times is attuned'); assert.equal(S.site.left.hedge, R.buildSecs(S, 3, 1)); R.advance(S, 6e5); assert.ok(!R.holes(S).length);
   assert.equal(f({}, {lv:{home:9}, left:{home:4}}).site.lv.home, 0, 'nothing stands without the tree'); assert.equal(f({}, {s:-1}).site.s, Math.floor(o.ms / 1000) - 10);
   for (const x of [null, 5, 'a', []]) for (const k of ['land', 'site']) { const S = R.fromSave({...o, [k]:x}); assert.ok(S && !R.holes(S).length && S.site.y === 0); R.advance(S, 6e4); } assert.equal(R.fromSave({...o, land:{...o.land, n:0}}).site.y, 0); assert.equal(R.fromSave({...o, big:false, v:7, trial:'zz'}).v, R.VERSION);
 });

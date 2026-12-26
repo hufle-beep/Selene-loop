@@ -897,7 +897,7 @@ const treeV = powers(SITE_TREE);
 const buildOpen = (S, i) => landed(S) && BUILDS[i].from <= S.site.y && (i === 0 || S.site.lv.tree > 0);
 const buildMax = S => ROOM * S.site.y;                                             // so many of each kind have room this year
 const buildCost = (S, i) => { const c = SITE_P * siteG(S.site.lv[BUILDS[i].id]), a = BUILDS[i].a; return [a[0] * c, S.site.y < 2 ? 0 : a[1] * c, a[2] * c]; };   // crystals are found from the second year on
-const buildSecs = (S, i) => Math.max(1, Math.ceil(SITE_S / gV(S, 'grow') * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
+const buildSecs = (S, i, v = gV(S, 'grow')) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
 const attuned = (S, i) => S.land.att[i];
 const siteWork = S => 8 + 4 * S.site.y;                                            // K-7s who gather
 // Forage, crystals and wood a second. Her wood hangs on the length of her best sap alone, so a player far ahead can't skip the ground
@@ -940,7 +940,7 @@ function siteRun(S, hold){
 // How far the site has come, in steps: STEPS for every year behind it, and of this year by what has been planted and stands
 function siteSteps(S){
   if (!landed(S)) return 0; const W = S.site; let have = 0, all = 0;
-  BUILDS.forEach(x => { if (x.from <= W.y) { all += ROOM; have += Math.max(0, W.lv[x.id] - ROOM * (W.y - 1)); } });
+  BUILDS.forEach(x => { if (x.from <= W.y) { const was = x.from < W.y ? ROOM * (W.y - 1) : 0; all += buildMax(S) - was; have += Math.max(0, W.lv[x.id] - was); } });   // a kind that is new this year has all of its room still to grow
   return STEPS * (W.y - 1) + Math.floor(STEPS * have / all);
 }
 const groundGain = S => Math.max(0, stepSum(siteSteps(S)) - stepSum(S.land.best));    // ground memories the Eddy would set now
@@ -1198,7 +1198,7 @@ function groundFrom(S, o){
   const L = S.land; L.n = int(l.n); L.place = !L.n ? '' : PLACES.some(x => x.id === l.place) ? l.place : PLACES[0].id; L.stand = STANDS.some(x => x.id === l.stand) ? l.stand : '';
   L.pts = int(l.pts); L.best = int(l.best, 0, STEPS * GROUND_YEARS); GROUND.forEach(x => { L.core[x.id] = int((l.core || {})[x.id], 0, CORE_MAX); }); if (Array.isArray(l.att)) L.att = BUILDS.map((x, i) => l.att[i] === true);
   if (!L.n || !crossed(S) || !w || typeof w !== 'object' || !int(w.y)) return;
-  W.y = int(w.y, 0, GROUND_YEARS); BUILDS.forEach((x, i) => { if (!buildOpen(S, i)) return; W.lv[x.id] = int((w.lv || {})[x.id], 0, buildMax(S)); if (W.lv[x.id] >= ATTUNE) L.att[i] = true; W.left[x.id] = W.lv[x.id] < buildMax(S) ? int((w.left || {})[x.id], 0, buildSecs(S, i)) : 0; });
+  W.y = int(w.y, 0, GROUND_YEARS); BUILDS.forEach((x, i) => { if (!buildOpen(S, i)) return; W.lv[x.id] = int((w.lv || {})[x.id], 0, buildMax(S)); if (W.lv[x.id] >= ATTUNE) L.att[i] = true; W.left[x.id] = W.lv[x.id] < buildMax(S) ? int((w.left || {})[x.id], 0, buildSecs(S, i, 1)) : 0; });   // one under way keeps the time it was planted with, also when Quick grain has been placed since
   ['forage', 'crystal', 'wood', 'xp', 'hit'].forEach(k => { W[k] = num(w[k]); }); W.wild = int(w.wild, 0, WILD * W.y); if (Array.isArray(w.met)) W.met = STANDS.map((x, i) => num(w.met[i], 0, 1));
   const now = Math.floor(S.ms / 1000); W.s = Math.max(now - 10, int(w.s, 0, now));   // never more than the seconds of one pulse
 }
