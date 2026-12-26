@@ -6,6 +6,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
+**Going back past 0.62.0:** a game that has never been past the second year on Tessaly loads as ever. One that has is saved in version 9: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the third year there, or stay on 0.62.0.
+
 **Going back past 0.61.0:** nothing is lost. Older builds skip Tally’s four moments in the Ship log and keep them in the save.
 
 **Going back past 0.60.0:** a game that has not landed on Tessaly loads as ever. One that has is saved in version 8: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the landing there, or stay on 0.60.0.
@@ -122,6 +124,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-hive-first` | 0.53.0 (`090c01d`), before the hive comes before Tessaly and the chart's new entry in the save |
 | `fallback/2026-12-26-before-earlier-roots-and-eddy` | 0.56.0 (`7941693`), before the earlier switch for Roots and the Eddy by itself |
 | `fallback/2026-12-26-before-the-landing` | 0.59.0 (`8117578`), before the ground and save version 8 |
+| `fallback/2026-12-26-before-years-three-to-five` | 0.61.0 (`7d8c4e5`), before years three to five and save version 9 |
 
 ## Known-good versions, newest first
 All with the full check, unless it says otherwise.

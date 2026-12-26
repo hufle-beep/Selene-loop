@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.61.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, the first two of five years at the site, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.62.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the owner picks from `roadmap.md`. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -119,8 +119,7 @@ How it works: `measured.md`. Every bowl of its picture is taken.
 - **Like last life** (0.21.0): `S.follow`, `S.plan`; how the order is kept and what waits for the player: `measured.md`.
 
 ## The root after orbit (0.51.0)
-- Owner's pick "A new root without a last level" (2026-12-25), "Plumb root" on the page, `below` in the code: a line in `GRAFTS` with `orbit:true` (`graftOpen` asks `farOpen`) and `last:true`. Everything ×1.01 a point, in `allV`; the reward of Roots counts for it (`graftAt`). The switch fills the nine first (`graftNext`), and so does "Like last life" (`planNext`, `plumbRest`; owner's pick). The save has it only from one point on (`plain`), and holds up to `ORDER_MAX` 1,000 points, placed or planned: a root with more levels must raise it. Tests: `plumb` in `browser.js`. Scripts: `lasting-root/`.
-- From orbit on the page is `SPOT.taproot` with `menu-taproot.webp` (`tools/art/tenth.py`), 100 taller than `SPOT.roots`: whoever moves a bowl makes both pictures anew.
+Plumb root, `below`, without a last level: `measured.md`.
 
 ## The study after orbit (0.52.0)
 "The remainder", `sum`, without a last level: `measured.md`.
@@ -193,12 +192,14 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 ## The ground (0.60.0)
 - Owner's picks (2026-12-26): "One site, five years", "First two years, guard and learning", a hearth tree as the core, "Tally, landing first". Rules: "the ground" in `rules.js`; pages `vSite`, `vGuard`, `vFoot`; tests: `ground` in `browser.js`, the end of `rules.test.js` and `saves.test.js`. Design, tuning, pictures: `act3-landing/`, `act3-plan/` in the shared folder.
 - `S.land` (`SHIELDED`): landings, place, how the Thorns stand, footholds, furthest step paid, attuned kinds. `S.site` (`CLEARED`): year, buildings, materials, fights, what the wildlife has learned. `siteRun` plays whole seconds of `S.ms`, as at the Watch, so time away gives the same; in a stray turning it rests.
-- `BUILDS`: the tree first (`buildOpen`), room for `ROOM` a kind and year, `ATTUNE` 5 make a kind plant itself. A year ends when all is grown and `WILD` 12 fights are won. **The next years:** raise `GROUND_YEARS`; a finished site goes on where it stands.
+- `BUILDS`: the tree first (`buildOpen`), room for `ROOM` a kind and year, `ATTUNE` 5 make a kind plant itself. A year ends when all is grown and `WILD` 12 fights are won. A finished site goes on where it stands when `GROUND_YEARS` rises.
 - **The Thorns never lose and nothing built is lost.** Sharing them out evenly is never beaten by any changing by hand (measured).
 - **Footholds** (`GROUND`) are paid only for steps past `S.land.best`. Always open, hours to the end of year two: 4.07 without a trip, 4.41 to 5.44 with one, so quick trips gain nothing.
 - Her wood hangs on the length of her best sap alone (`logSap`), so a player far ahead can't skip the ground.
 - On the ground the bottom bar is its own (`onGround`), `aboard` is the page the way back leads to. `TABS` in `browser.js` leaves both pages to the group `ground`.
-- **Save version 8** only once she has landed; all other games are written as before.
+- **Save version 8** only once she has landed; version 9 only past the second year (`lateLand`); all other games are written as before.
+- **Years three to five** (0.62.0, owner's pick "The whole site, with the likeness"): `from` in `BUILDS` opens nurseries (`p` 20, building time) in year 3 and halls (`p` 40, materials) in year 4. Past `SITE_OLD` levels prices grow by `SITE_G2`, past `WILD_OLD` fights the wildlife by `WILD_G2`; the first two years are untouched. The whole site: 20.0 h always open, 28.2 with visits of 10 minutes.
+- **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookNow`). Texts, pictures and the brief: `act3-years/` in the shared folder.
 
 ## Automation (older rules: `measured.md`)
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner). `S.auto` is read by nothing; it stays in the save for older builds.

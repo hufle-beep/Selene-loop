@@ -278,6 +278,30 @@
    "seed": 22,
    "width": 1152,
    "height": 896
+  },
+  "nursery": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, real volume, fine detail, calm mood. Inside a low long shelter grown from one living dark tree, open at the far end where dusk light falls in. The roof is a close vault of smooth curved living branches. Two long rows of low wooden troughs filled with dark moist soil run away from the viewer on both sides of a narrow path. In the soil lie large round smooth wooden seeds as big as two fists, a few split open with one short white root and a small green shoot. Under the troughs a thick tree root glows warm amber and lights the soil from below.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "hall": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, real volume, fine detail, calm mood. Inside one very long wide empty hall grown from living dark trees, seen from one end down its whole length. Smooth curved trunks rise on both sides and meet high above in a ribbed vault of branches. A tall open doorway stands at the far end with pale dusk light in it. Along the walls lie orderly heaps of woven baskets with roots and leaves, clear pale cyan crystals in wooden bowls, and stacked bundles of cut dark wood. Tiny steady golden lights run along the ribs of the roof. The broad wooden floor in the middle is bare and open.",
+   "seed": 44,
+   "width": 1536,
+   "height": 1024
+  },
+  "whole": {
+   "prompt": "Realistic detailed digital matte painting for a science fiction film, soft low light, deep dark brown shadows, rich dark wood browns with warm amber glow, real volume, fine detail, calm mood. View along a path of dark soil through a silent settlement grown from living wood at dusk. On both sides stand rows of large rounded dwellings like giant smooth hollow gourds of dark bark, grown in one piece out of thick roots, each with one dark oval doorway and moss on its curved top. At the end of the path, high above everything, stands one very tall dark tree with a wide crown of bare fine twigs covered in hundreds of tiny steady golden lights, and its warm glow lies on the bark of the dwellings. A shimmering very faint pale dome of light arches over the place in the dark blue evening sky. The black edge of a strange forest stands behind.",
+   "seed": 22,
+   "width": 1536,
+   "height": 1024
+  },
+  "wild-all": {
+   "prompt": "Realistic detailed digital creature painting for a science fiction film, soft low light, deep dark shadows, real volume, fine detail, quiet watchful tense mood. One alien forest predator shaped like a giant tardigrade, whole body in the picture, seen half from the side, creeping forward low to the ground with its head lowered, watching its prey. A long broad barrel body of six thick rounded folds of velvety dark moss-green skin over strong muscle, on six sturdy bent legs that end in broad pads with short dark claws. The front end is a smooth broad blunt dome with one very wide mouth, slightly open, with a dark inside and a row of small blunt pale teeth, and four small narrow slanted glowing amber eyes under a heavy brow fold. Faint pale cyan spots glow in the creases between the folds. Rows of short blunt dark brown wooden thorns grow out of its folds along the back and down each leg, thick overlapping plates of rough grey-brown tree bark cover its shoulders between the thorns, and a glossy coat of clear golden amber resin lies over the bark and hangs from its mouth in slow shining drops. It stands alone, large, clearly lit from the upper left. The background is even black-brown darkness.",
+   "seed": 22,
+   "width": 1152,
+   "height": 896
   }
  }
 }

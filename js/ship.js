@@ -62,7 +62,7 @@ void main(){vec2 q=(u-at)*vec2(1.,y*1.75);float d=length(q)+.02,a=atan(q.y,q.x),
  vec3 c=mix(vec3(.05,.62,.95),vec3(.16,1.,.62),smoothstep(.25,.75,f+.25*sin(s*.5)));float m=smoothstep(.02,.35,d)*smoothstep(1.75,.35,d)*on;
  vec3 o=(c*(l*.62+r)+vec3(.01,.10,.14))*m;gl_FragColor=vec4(o,clamp(max(o.g,o.b),0.,1.)*.9);}`];
 const ROOMS = {roots:[.78, .5], mind:[.5, .46], gardens:[.5, .1], grafts:[.5, .55], vault:[.42, .54], grove:[.8, .62],
-  current:[.74, .5], dark:[.4, .5], turn:[.7, .35], boughs:[.45, .45], watch:[.7, .52], hive:[.46, .5], kernel:[.51, .57], tessaly:[.51, .47], orbit:[.4, .6], coast:[.4, .42], river:[.33, .36], height:[.5, .22], hearth:[.5, .6]};   // the far point of each picture
+  current:[.74, .5], dark:[.4, .5], turn:[.7, .35], boughs:[.45, .45], watch:[.7, .52], hive:[.46, .5], kernel:[.51, .57], tessaly:[.51, .47], orbit:[.4, .6], coast:[.4, .42], river:[.33, .36], height:[.5, .22], hearth:[.5, .6], nursery:[.48, .38], hall:[.49, .55], whole:[.5, .35]};   // the far point of each picture
 
 let gl = null, cv = null, dead = false, lost = 0, skin = null, todo = []; const P = {}, B = {}, tex = {}, AW = 1024, AH = 1600;
 // a phone may take the graphics away while the app rests: start afresh, and after the fourth time leave the pictures still
