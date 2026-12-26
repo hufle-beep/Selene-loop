@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.62.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.62.1';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -1225,6 +1225,7 @@ function plain(S){
   if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.mem.lasting) { o.mem = {...S.mem}; delete o.mem.lasting; } if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
+function signed(S){ return JSON.stringify({...plain(S), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. No rule reads it, and loading drops it: it only says where a save has come from
 // Beats that are due now and not told yet; marks them told
 // The year of each entry in the Ship log, in the log's order. at on a story moment is the number of steps it is told at; a moment told later
 // (a return after the fire has begun) takes the year of the entry before it, so the years never run backwards. One told before its step, as a return

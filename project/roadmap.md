@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (0.62.0). The order is Claude's proposal; the owner can move anything. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+Last updated: 2026-12-26 (0.62.1). **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ## Done
 - 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
@@ -77,6 +77,7 @@ Last updated: 2026-12-26 (0.62.0). The order is Claude's proposal; the owner can
 - 0.60.0 the landing on Tessaly: the first two years of the site, its guard, what Selene keeps of it, and Tally.
 - 0.61.0 no "you" in any text, and four moments for Tally.
 - 0.62.0 years three to five on Tessaly, nurseries, halls, and the likeness of the wildlife to the boarders.
+- 0.62.1 a tab that stood still no longer saves over a newer game from another tab, and each save names the version that wrote it.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -102,7 +103,7 @@ Last updated: 2026-12-26 (0.62.0). The order is Claude's proposal; the owner can
 - **What comes after 0.49.0:** option 1 is done with 0.50.0. The others, with numbers, are still open: https://claude.ai/artifact/CsxNBEystRYqMMSGorH8Fq; scripts: `after-049/`.
 - **What comes after 0.58.0:** option 3 is done with 0.59.0. The plan for Act III is picked (section 5). Still open, with numbers: sap past 1.3e600: https://claude.ai/artifact/DQ6SPAshGwM6LCH1YahED2; scripts: `after-058/`.
 - **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
-- **A newly opened root** in "Like last life" after the Eddy: where it lands. **A mark in each save** for the version that wrote it.
+- **A newly opened root** in "Like last life": closed (owner, 2026-12-26), at most 11 minutes. **A mark in each save:** done with 0.62.1.
 - **Ideas from other incremental games:** the round of reading the owner allowed for later.
 
 ## 4. Act II
@@ -139,7 +140,7 @@ Owner's pick "One site, five years" (2026-12-26). Plan: https://claude.ai/artifa
 - **Done in 0.60.0:** seeds, landing, the first two years, the guard, footholds in the Eddy.
 - **Done in 0.61.0:** the rest of the voice, no "you" anywhere in the game. `README.md` followed with 0.62.0.
 - **Done in 0.62.0:** years three to five; the likeness of the wildlife to the boarders, left as an open question. Options and numbers: https://claude.ai/artifact/JAGCnA35FYefC96mC2JMJN; scripts: `after-061/`.
-- **Open, options later:** the colonists wake, now that the site can stand whole; what the likeness means; learning at 90% (measured, not picked).
+- **Open, options later:** the colonists wake, now that the site can stand whole; what the likeness means. Learning at 90%: closed (owner, 2026-12-26), scripts: `after-062/`.
 
 ## 6. Finish
 - **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
@@ -147,7 +148,7 @@ Owner's pick "One site, five years" (2026-12-26). Plan: https://claude.ai/artifa
 - **The number of cuts at the Bark:** repaired in 0.44.0.
 - **Two full stores when a stray turning ends:** settled (owner, 2026-12-24): "no growth or any stored time past 48 hours. everything above that is lost." It stays as it is.
 - **Five stories of the last single rounds:** new wording in 0.42.0 (Fable, the owner's pick).
-- **Two open tabs on an overloaded computer** (found for 0.36.0, there in 0.35.0 too): Chrome can show one tab what the other saved up to a second late, and a save in that moment goes over the newer one. In a stress test with the message between tabs switched off: 21 of 47 tries in 0.35.0, 18 of 44 in 0.36.0. With one tab, and in the app, it can't happen. Open, options later.
+- **Two open tabs:** repaired in 0.62.1 for standstills of 3 s or more. Numbers and scripts: `after-062/`.
 - **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
 - **Selene's loose tips grow into the ring** (owner, 2026-12-24): done with 0.56.0.
 
