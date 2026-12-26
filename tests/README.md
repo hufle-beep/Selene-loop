@@ -47,7 +47,7 @@
 - in `setFree`, `>` against `>=` at no new step: 0 core memories are added;
 - in `pulse`, `>` against `>=` before `hiveGone`: it asks for the Contested Boughs itself, and below them nothing can be past them; and before `setFree`: without a new step there is nothing left to set or place;
 - in `advance`, `>` against `>=` before `setFree`, at no core memory waiting or no new step: the question only saves time;
-- in `eddyGoes`, `> 0` against `>= 0` for the core memories set: whenever the hint shows there is a kindled step beyond the furthest, so at least one is set. The comparison is a second guard against an endless loop.
+- in `eddyGoes`, `> 0` against `>= 0` for the core memories set: whenever the hint shows there is a kindled step beyond the furthest, so at least one is set; before Tessaly every step counts, so that holds on the way there too (0.57.0). The comparison is a second guard against an endless loop.
 - in `groupsWon`, `<` against `<=` at the end of a group: no turning stands there, so the count stops at the same place.
 - in `huskBest`, `<` against `<=` for a full upgrade: it can't be bought, so it is passed over all the same, and the 300 states tried name the same one; `n < TRY_MAX` or one second more; `+ 1` against `+ 2`: all three count one more alike; `>` against `>=`: which of two that carry equally far is named.
 - in `freeCoal`, `more > 0` against `>= 0`: with 0 the plan is copied and nothing added;

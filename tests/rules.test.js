@@ -106,7 +106,7 @@ test('the Heartwood\u2019s door needs both the sap and the mended hull', () => {
 test('automation: every switch starts off, growths need none, and each section opens those of the one before it', () => {
   const n = G(); assert.ok(!n.autoGraft && !n.autoMem && !n.autoBark);
   const open = S => [R.autoOpen, R.autoGraftOpen, R.autoMemOpen, R.autoBarkOpen].map(f => +f(S)).join('');
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map(k => open(G(S => { S.sec = k; S.life.b[1] = 5; }))), ['0000', '1000', '1100', '1101', '1101', '1111']);   // Runners don't open the Galleries' part
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(k => open(G(S => { S.sec = k; S.life.b[1] = 5; }))), ['0000', '1100', '1100', '1101', '1101', '1111']);   // Runners don't open the Galleries' part
   const a = G(), b = G(S => S.sec = 1); for (const S of [a, b]) R.pulse(S); assert.deepEqual([a, b].map(S => S.life.b[0]), [0, 1]);   // the first Rootlet is the player's
   ten(b); b.life.sr = 60; assert.ok(R.doReturn(b)); R.pulse(b); assert.equal(b.life.b[0], 1);   // the next life starts by itself
 });
@@ -121,9 +121,9 @@ test('the first prices: Rootlets 10, Runners 100, Taproots 500', () => assert.de
 test('5,000 sap open the Taproot Galleries, 1e13 the Bark', () => {
   const T = G(S => S.life.made = 4999); R.pulse(T); assert.equal(T.sec, 0); T.life.made = 5000; R.pulse(T); assert.deepEqual([T.sec, T.returns], [1, 0]); T.life.made = 0.99e13; R.pulse(T); assert.equal(T.sec, 1); T.life.made = 1e13; R.pulse(T); assert.equal(T.sec, 2);
 });
-test('switches older games had stay until they are switched off: growths in a first life, Roots before the Bark, memory before the Ember Crown', () => {
+test('switches older games had stay until they are switched off: growths in a first life, Roots before the Galleries, memory before the Ember Crown', () => {
   const S = G(S => { S.told.auto = 1; S.life.sap = 10; }); assert.ok(R.autoOpen(S)); R.pulse(S); assert.equal(S.life.b[0], 1);
-  const T = G(S => { S.sec = 1; S.life.sr = 2; S.autoGraft = true; }); assert.ok(R.autoGraftOpen(T)); R.pulse(T); assert.equal(T.life.order.length, 2); T.autoGraft = false; assert.ok(!R.autoGraftOpen(T));
+  const T = G(S => { S.life.sr = 2; S.autoGraft = true; }); assert.ok(R.autoGraftOpen(T)); T.autoGraft = false; assert.ok(!R.autoGraftOpen(T));
   const M = G(S => { S.sec = 4; S.autoMem = true; }); assert.ok(R.autoMemOpen(M)); M.autoMem = false; assert.ok(!R.autoMemOpen(M));
 });
 test('grafted memory by itself: spends at the return like the button, and Pod reserve counts for the next life', () => {
@@ -1002,7 +1002,7 @@ test('a challenge is a new game to the last field, and the normal game rests bes
   }
 });
 const inside = (f, tries = {mind1:won()}) => { const S = begun('bark1', S => { S.tries = tries; S.autoHusk = false; }); Object.assign(S, {sec:7, fire:10, kindled:true, blaze:14}); f && f(S); return S; };
-test('the Eddy goes by itself inside a turning once one has been won, never at home, and as the hand would', () => {
+test('the Eddy goes by itself inside a turning once one has been won, not at home once Tessaly was reached, and as the hand would', () => {
   const on = S => { S.autoEddy = true; }, one = S => { R.advance(S, R.pulseMs(S)); return S.winters; };
   assert.deepEqual([inside(on), inside(), inside(on, {}), inside(S => { on(S); S.blaze = 2; })].map(one), [1, 0, 0, 0], 'on, off, nothing won, no good time');
   assert.equal(one(inside(on, {bark1:won()})), 1, 'a win of the same part counts too, though the turning itself is not told of it');
@@ -1011,6 +1011,26 @@ test('the Eddy goes by itself inside a turning once one has been won, never at h
   { const a = inside(on), b = inside(), n = R.winterGain(b); one(a); one(b); assert.equal(R.winterGain(b), n); assert.ok(R.doWinter(b)); R.coreShare(b); b.autoEddy = true; assert.deepEqual(all(a), all(b), 'the same as by hand on that pulse'); assert.equal(a.pts, 0); assert.ok(R.coreSum(a) > 0); }
   { const S = inside(S => { on(S); S.autoRet = true; S.crew.beds = 10; S.life.sr = 200; }); assert.ok(R.canReturn(S)); one(S); assert.deepEqual([S.winters, S.returns], [1, 0], 'before a return'); }
   { const o = all(inside(S => { on(S); S.autoHusk = true; S.life.n[0] = 5; })), a = R.fromSave(o), b = R.fromSave(o), T = 1800e3 + 777; R.advance(a, T); for (let t = 0; t < T;) { const d = Math.min(100, T - t); R.advance(b, d); t += d; } assert.deepEqual(all(a), all(b), 'time away equals time played'); }
+});
+// 0.57.0, owner's pick "Roots switch and the Eddy" (2026-12-26)
+test('the switch for Roots comes with the Galleries in the normal game, and with the Bark in a turning', () => {
+  assert.deepEqual([0, 1, 2].map(k => R.autoGraftOpen(G(S => { S.sec = k; }))), [false, true, true]);
+  const T = begun('bark1'); assert.deepEqual([0, 1, 2].map(k => { T.sec = k; return R.autoGraftOpen(T); }), [false, false, true]);
+  const S = G(S => { S.sec = 1; S.life.sr = 3; }); R.pulse(S); assert.equal(S.life.order.length, 0, 'off at the start'); S.autoGraft = true; R.pulse(S); assert.equal(S.life.order.length, 3);
+});
+test('on the way to Tessaly the Eddy goes by itself in the normal game too, once its switch is on, and never after', () => {
+  const at = f => G(S => { Object.assign(S, {sec:7, fire:10, kindled:true, blaze:14, autoEddy:true}); f && f(S); }), one = S => { const n = S.winters; R.advance(S, R.pulseMs(S)); return S.winters - n; };
+  assert.deepEqual([at(), at(S => { S.autoEddy = false; }), at(S => { S.blaze = 2; }), at(S => { S.coreSec = 10; })].map(one), [1, 0, 0, 0], 'on, off, no good time, Tessaly reached once');
+  { const S = orbiter(S => { S.told.orbit = 1; S.autoEddy = true; S.blaze = 40; }); assert.ok(R.winterDue(S) && R.winterGain(S) > 0 && !R.homeSelf(S) && !R.eddySelf(S)); assert.equal(one(S), 0, 'in orbit neither, though the time is good'); }
+  { const S = at(); R.advance(S, R.pulseMs(S), true); assert.equal(S.winters, 0, 'not while automation is held'); }
+  { const a = at(), b = at(S => { S.autoEddy = false; }); one(a); one(b); assert.ok(R.doWinter(b)); R.coreShare(b); b.autoEddy = true; assert.deepEqual(all(a), all(b), 'the same as by hand on that pulse'); assert.ok(a.pts === 0 && R.coreSum(a) > 0 && a.autoEddy); assert.ok(R.homeSelf(a), 'the switch stays in reach before the Long Dark'); }
+  assert.deepEqual([6, 7, 9].map(k => R.homeSelf(at(S => { S.sec = k; }))), [false, true, true]); { const T = R.fromSave(all(at())); assert.ok(T.autoEddy); }
+  const T = begun('bark1'); assert.ok(!R.homeSelf(T) && !T.autoEddy); T.autoEddy = true; Object.assign(T, {sec:7, fire:10, kindled:true, blaze:14}); assert.equal(one(T), 0, 'nothing of it in the first turning');
+});
+test('the story names each switch where it comes', () => {
+  const say = (id, S) => R.storyText(S, R.STORY.find(b => b.id === id)), h = G(), t = begun('bark1'), past = G(S => { S.coreSec = 10; }), roots = /<b>place themselves<\/b>/;
+  assert.deepEqual([say('galleries', h), say('bark', h), say('galleries', t), say('bark', t)].map(x => roots.test(x)), [true, false, false, true]);
+  assert.match(say('winter', h), /<b>steers her in once the time is good<\/b>.*Then Selene is thrown back/); for (const S of [t, past]) { assert.match(say('winter', S), /It never touches her by itself: you choose when\. Then Selene/); assert.doesNotMatch(say('winter', S), /switch/); }
 });
 test('the two switches are one choice for the normal game and its turnings, and nothing before the first win', () => {
   const S = inside(); assert.ok(R.turnWon(S) && R.turnSelf(S) && R.autoHuskOpen(S)); R.turnSwitch(S, 'autoEddy', true); R.turnSwitch(S, 'autoHusk', true); assert.deepEqual([S, S.beside[0]].map(x => [x.autoEddy, x.autoHusk]), [[true, true], [true, true]]);

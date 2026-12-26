@@ -18,11 +18,9 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.12.0:** older builds load the save, but drop the levels of New bark and Nurse logs; the deadwood in them is gone. Copy the save first.
 
-**Going back past 0.13.0, 0.14.0, 0.15.0 or 0.16.0:** nothing is lost, only the look or the texts change; before 0.15.0 there is no year.
+**Going back past 0.13.0 to 0.16.0, 0.18.0, 0.19.0, 0.53.0, 0.55.0 or 0.56.0:** nothing is lost, only the look or the texts change; before 0.15.0 there is no year.
 
 **Going back past 0.17.0:** nothing is lost. Older builds give the old numbers for the same levels.
-
-**Going back past 0.18.0 or 0.19.0:** nothing is lost, only the look changes.
 
 **Going back past 0.20.0:** older builds load the save, but drop the stored time and use all time away at once. Use the stored time first and answer the question about time away, or copy the save.
 
@@ -44,8 +42,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.29.0:** 0.28.0 loads the save, but drops everything placed in the core and the Whorls, takes the highest step of the fire ever burnt for the number of core memories, and feeds only the fire with the five upgrades. Copy the save first.
 
-**Going back past 0.29.1:** nothing is lost, only the Eddy's hint comes earlier again.
-
 **Going back past 0.30.0:** 0.29.4 loads the save with everything in it, but forgets the switch for returns and plays stored time at 1× until a speed is chosen.
 
 **Going back past 0.31.0:** nothing in the save is lost. Older builds don't know the safety copies and leave them alone, but loading from text there overwrites the only copy they keep. Copy the save first.
@@ -58,11 +54,9 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
-**Going back past 0.55.0 or 0.56.0:** nothing is lost, only texts and pictures change.
+**Going back past 0.57.0 or 0.29.1:** nothing is lost. The Eddy waits for the player again, and before 0.29.1 its hint comes earlier.
 
 **Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
-
-**Going back past 0.53.0:** nothing is lost, only the texts change.
 
 **Going back past 0.52.0:** a game that has not been in orbit loads as ever. One that has is saved in version 7: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.52.0 there, or stay on 0.52.0.
 
@@ -152,10 +146,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-25-before-higher-ceiling` | 0.51.0 (`9202fb3`), before the raised unit for sap, save format 7 and the study after orbit |
 | `fallback/2026-12-25-before-long-brake` | 0.52.0 (`4c6011c`), before the long brake; made for an upgrade that became story alone |
 | `fallback/2026-12-25-before-hive-first` | 0.53.0 (`090c01d`), before the hive comes before Tessaly and the chart's new entry in the save |
+| `fallback/2026-12-26-before-earlier-roots-and-eddy` | 0.56.0 (`7941693`), before the earlier switch for Roots and the Eddy by itself |
 
 ## Known-good versions, newest first
 | Version | What it is | Checks |
 |---|---|---|
+| 0.56.0 (`7941693`) | Selene's tips grow into the ring | full |
 | 0.55.0 (`2091198`) | how Act II ends | full |
 | 0.54.0 (`613e7e1`) | the hive before Tessaly, and the chart of the system | full |
 | 0.53.0 (`090c01d`) | the long brake, told | full |
