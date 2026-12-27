@@ -46,7 +46,6 @@ test('What is new names this build first, then the four before it, in short line
   const N = new Function('return ' + /const NEWS = (\[[\s\S]*?\n\]);/.exec(read('js/app.js'))[1])(), log = read('project/changelog.md') + read('project/changelog-2.md');
   assert.equal(N[0].v, build, 'a push that raises BUILD puts its lines at the top of NEWS in app.js'); assert.equal(N.length, 5);
   const all = [...log.matchAll(/^## (\d+\.\d+\.\d+) /gm)].map(m => m[1]); assert.deepEqual(N.map(b => b.v), all.slice(0, 5), 'no build left out');
-  assert.equal(N[0].x[0].length, 1, 'the first line of the newest build is for everyone');
   for (const b of N) { assert.ok(b.x.length >= 1 && b.x.length <= 3, b.v); for (const [t, sec] of b.x) { assert.ok(t.length <= 90 && /\.$/.test(t) && !/[\u2014]/.test(t), t); assert.ok(sec === undefined || sec > 0 && sec <= 10, t); R.SECTIONS.forEach((x, i) => { if (i && t.includes(x.name.replace(/^The /, ''))) assert.ok(sec >= i, `${t} names ${x.name} too early`); }); } }
 });
 

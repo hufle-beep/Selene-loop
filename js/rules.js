@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.73.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.74.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -902,6 +902,7 @@ function watchTick(S, auto){
 // ----- the ground -----
 // Its pages are there at home, once the houses have been folded into seeds: SEEDS_MS after this time through came to orbit, so that `homes`, where they begin to grow, is behind her
 const SEEDS_MS = 600000, seedsReady = S => S.trip.from < 0 || (S.trip.t[MARKS - 1] > 0 && S.ms - S.trip.from - S.trip.t[MARKS - 1] >= SEEDS_MS);
+const seedsLeft = S => S.trial !== '' || S.told.seeds || !crossed(S) || !arrived(S) || S.trip.from < 0 || !S.trip.t[MARKS - 1] ? 0 : Math.max(0, S.trip.from + S.trip.t[MARKS - 1] + SEEDS_MS - S.ms);   // how long until the way down opens: the bar at the top counts it down (0.74.0)
 const groundOpen = S => farOpen(S) && (S.land.n > 0 || !!S.told.seeds);
 const landed = S => S.site.y > 0;
 // The first time she lands where and when the player says. After the Eddy she comes down by herself, once she is at Tessaly again with sap enough for orbit in one life
@@ -1062,22 +1063,24 @@ const counts = (id, k) => id !== k && !(TI[id].page && TI[k].page === TI[id].pag
 function beginTrial(S, id){
   if (!Object.hasOwn(TI, id) || !trialOpen(S) || !roundOpen(S, id) || S.beside.length) return false;
   const g = newGame(S.at), page = TI[id].page; g.trial = id;   // of all that has been won, the rewards of the other pages count in it, and nothing else. With several parts struck all of it does, but for what this very challenge brought
+  g.bank = S.bank; S.bank = 0;   // there is one store of stored time, and it is always with the open game (owner's pick, 2026-12-27)
   g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k], {news:false});
   if (turnWon(S)) { g.autoEddy = S.autoEddy; g.autoHusk = S.autoHusk; g.autoNext = S.autoNext; }
   for (const p in BRINGS) if (S.tries[p + '1']) g[BRINGS[p]] = S[BRINGS[p]];
   if (S.tries.grafts1) g.autoRet = S.autoRet;   // Grafts bring two: echoes and returns
   takeUp(S, g, true); return true;
 }
+// Until 0.73.0 a turning could be put on hold, with the normal game open and a store of time in each. Such a save opens inside the turning, and joinStores makes one store of the two (owner's pick, 2026-12-27)
 function changeGame(S){
   if (!S.beside.length) return false; takeUp(S, fromSave(S.beside[0], true), true);
   if (turnWon(S)) S.autoHusk = S.beside[0].autoHusk = S.autoHusk || S.beside[0].autoHusk;   // before 0.46.0 a turning had this switch off until its own Tessaly, whatever it was at home
   return true;
 }
-function goHome(S){ const bank = S.bank; takeUp(S, fromSave(S.beside[0], true), false); joinBank(S, bank); }   // the challenge ends here. Time she had stored in it goes home too
-function giveUp(S){   // from either game
-  if (!S.beside.length) return false;
-  if (S.trial !== '') goHome(S); else { joinBank(S, S.beside[0].bank); S.beside = []; }
-  return true;
+function joinStores(S){ if (!S.beside.length || !S.beside[0].bank) return; const x = S.beside[0].bank; S.beside[0].bank = 0; joinBank(S, x); }
+function goHome(S){ const bank = S.bank; takeUp(S, fromSave(S.beside[0], true), false); joinBank(S, bank); }   // the challenge ends here, and the stored time comes home with the core
+function giveUp(S){
+  if (S.trial === '' || !S.beside.length) return false;
+  goHome(S); return true;
 }
 // Orbit: all core memories set in it, with those one more time through the Eddy would set, go to the normal game, as far as they are more than in the best try so far
 function trialDone(S){
@@ -1188,7 +1191,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   L.order = []; ids(l.order).forEach(id => { if (L.graft[id] < GB[id].max && L.order.length < rootMay(S)) { L.graft[id]++; L.order.push(id); } });
   tripFrom(S, o); groundFrom(S, o);
   growthsOpen(S);   // points placed in an older build count as well
-  repair(S, o); return S;
+  repair(S, o); if (!inner) { if (S.trial === '' && S.beside.length) changeGame(S); joinStores(S); } return S;
 }
 // Before 0.29.0 each core memory gave the same four things and had no place, and four things made of husks helped Selene. Such a game gets every place it needs to have at least
 // what they gave: sap, the fire, pulses, study points and how often a pulse counts. It had reached the sections its highest year says.

@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.64.0 (2026-12-26): pictures and true words
+Picks: "Pictures and true words", option 1 of the options after 0.63.0; "Pictures, and the marked texts" after a first look (texts by Fable, pictures already in the game).
+- **The Log:** the Shattered Bark and the Ember Crown have a picture too, the last two sections without one. The tree there carries as many flames as the fire has steps.
+- **Stories:** 14 more show a picture, 31 of 94 in all: the Galleries, the Bark, the healed hull, WARDEN, the Gardens, the first return, the Ember Crown, the lit tree, the kindling, "A stranger it knows", "A second storey", All hands, the Plumb root and The remainder.
+- **Rewards for Grafts:** 12 texts promised more levels to "the memories of sap, echoes, study points and the fire", though there are two for sap and two for the fire since 0.63.0. They now name the four that get them: Sweeter sap, Louder echoes, Shared thought and Warm hands.
+- **"A second storey":** true in games long in orbit too, where All hands hangs higher. It is told at home alone, so a game that was inside a stray turning when it came doesn't hear it there and again at home. Whoever has heard it inside one in 0.63.0 still does.
+- **Balance, pace, save:** no change.
+- **Measured for the options:** the Eddy sooner in the stray turnings gains nothing since 0.63.0 (21.0 and 20.8 days with and without). With all 23 won, sap reaches its ceiling after five days at home; on 0.62.1 it took more than nine.
+- **Cold review:** nothing high, 1 medium, 4 low. Fixed: on the card in the Log the first flames lay behind the shade and the title, or outside the frame on a wide screen; the single-file copy would have grown by about 180 KB, now by 18; a sentence in these notes. Left: the card of the Shattered Bark keeps the open wound once the hull holds, as the Bark page does.
+- **Planted faults:** the changed lines of the rules have no place for one.
+- **Tests:** an older browser check failed by timing in one full run ("Away for 8 h 30 min" in place of 27): on a busy machine the page really stood still for 3 s, asked whose the slot is, and two absences became one. Nothing is lost in the game. The check now waits for the first one.
+
 ## 0.63.0 (2026-12-26): five new memories
 Picks: "Five new memories", option 1 of the options after 0.62.1; "Picture, all texts A" after a first look (texts by Fable, picture from the owner's painting); "Ten times cheaper" once the check had shown a delay.
 - **The memories:** Clean cuts (deadwood), Close planting (growths made by growths), Banked beds (K-7 speed), Guarded coals (the fire), Level decks (all sap). One opens with each section of Act II and stays open. Twelve levels each, up to ×3; the first costs 1e10, 1e11, 1e12, 1e13 and 1e14 echoes, each further level 3.5 times more.

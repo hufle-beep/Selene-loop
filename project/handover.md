@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.73.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4 and 5, then 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.74.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4 and 5, then 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -81,13 +81,14 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - A growth is one whole-card button; a line below says when it grows by itself.
 
 ## Stored time (0.20.0)
-- `S.bank`, `S.pace`, `S.buy`, `S.due`, `S.run`; `flow`, `storeTime`, `advance(S, ms, hold)`, `resting`; `gone` and `catchUp` on the screen: `measured.md`, "Stored time: rules, screen and report". Read it before touching time away.
+- `S.bank`, `S.pace`, `S.buy`, `S.due`, `S.run`; `flow`, `storeTime`, `advance(S, ms, hold)`, `resting`; `gone` and `catchUp` on the screen: `measured.md`, "Stored time: rules, screen and report". Read it first.
 - **A new thing that grows in time away gets a line in `mark` and `grew`** (the away report).
-- **It stops at something new** (0.70.0, owner's pick), with a slider and Pause: `firsts`, `see`, `putBack`, `useStored`; both over Selene on every page since 0.72.0 (`drawAw`), Pause for time away too; more in `measured.md`. Tests: `halts`.
+- **It stops at something new** (0.70.0, owner's pick), with a slider and Pause: `firsts`, `see`, `putBack`, `useStored`; both over Selene (`drawAw`), Pause for time away too; more in `measured.md`. Tests: `halts`.
+- **One store** for home and turnings (0.74.0): with the open game (`beginTrial`, `goHome`, `joinStores`).
 - With `hold` nothing buys itself. Closing the game at any moment loses nothing and gives nothing twice.
 
 ## The painted menus and the light (0.19.0)
-- Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it, as the Bark has (owner). `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken (9 roots, 8 studies, 13 memories; one more of each from orbit on): another upgrade needs new pictures** (`tools/art/`). The five memories of Act II (0.63.0): `measured.md`.
+- Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it. `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken (9 roots, 8 studies, 13 memories; one more of each from orbit on): another upgrade needs new pictures** (`tools/art/`). The five memories of Act II (0.63.0): `measured.md`.
 - Tap chooses (`comb`, `lens`, `pod`, `node`; `selG`, `selW`, `selP`, `selM`), the panel below acts. `desk` and `post` are the panels' buttons in WARDEN and the Gardens.
 - **`glow(f)` is the light for a share of the last level:** 0 at 0, 1 when full; `setG` puts it on a button as `--g`, its root or twig (`VEIN`) takes it too. Every new upgrade needs it. No last level: full at `GLOW_GROW` 100 bought this life, `GLOW_POST` 20 K-7s, `GLOW_LAST` 20 levels of New bark, Nurse logs and The remainder, `GLOW_ROOT` 100 points. Only a full one breathes, and not with "Moving trunk" off.
 - `.can` is the amber drop: affordable, or in WARDEN and the Gardens where points and new K-7s go.
@@ -103,7 +104,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Music** (0.68.0): `MUSIC`, `musicReady`, `musicStep`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `sounds/leaves.mp3` stays out of the list in `sw.js` for its size. Tests: `music` in `browser.js`.
 
 ## The way ahead (0.69.0)
-- Owner's pick "1. The way ahead" (2026-12-27). `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), and `short` when more than one thing can hold it up.
+- `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), and `short` when more than one thing can hold it up.
 - The time holds until a tap changes something: `changed`; taps that only look stand in `IDLE`. An error there takes the time alone (`way.off`).
 - `ready` (the dots), `waiting`, `switchesOff`: a new switch or a new thing to spend gets a line there. Tests: `ahead`.
 
@@ -111,7 +112,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - `ACT.sap`: `sapText` from `sapFrom`, `growFrom`, `canGrow`. **A new factor in `sapMult`, `growMult` or `pulseN` gets a line there.** Tests: `sources`.
 
 ## Every push that changes the game
-1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds, the oldest goes; a first look like every text). A line on a section names its number, so it waits until that has been reached.
+1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.
 2. `bash tools/check.sh` (`quick` leaves out the browser, only for use while building). The speed test plays the 48 h that count at once: 3.3 to 4.2 s, 20 s allowed.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
@@ -172,12 +173,12 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## Challenges: stray turnings (0.38.0 to 0.43.0)
 - Owner's picks (2026-12-24): "A. The whole ladder", "Replace them now" for the five goals of 0.35.0, and "A. Five pairs at a third" for step 3. Plan: `roadmap-done.md`; scripts: `fresh-challenges/`, `harder-rounds/`, `several-parts/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
-- **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. Stored time stays with its game; time still to play goes along.
+- **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. No turning can be held (0.74.0, owner): out is orbit or `giveUp`; an old save with one on hold opens inside it. Time still to play goes along.
 - `TRIALS`: `page`, `round` (1 to 3), `share` (.5, .25, then 0, or .1 for WARDEN and Grafts). `roundOpen`: a round opens once the one before it on its page is won. A last level can be 0: divide by it only through `part1` in `app.js`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home, or in the next turning.
 - **Several parts struck (0.41.0):** five pairs (`pages`, no `round`) and three with all five (`pages` and `round`); neither has a `page`. Ask `struck`, `gives` and `kindOf` in place of `page`, and `partOf` for a share of whole things. `needs` lists what opens one. Inside, everything won counts but what this very turning brought (`counts`). `gift` is `thirds`, then 4 and 5 with one and two pairs of a page won: `DUG`, `MORE_LV`, `TEND_BY`, `part` and `top` go by it.
 - **Rewards count in thirds:** `thirds(S, page)` is 0 to 3, the rounds won; a goal of 0.35.0 (`S.lone`) counts as 3. `S.tries[id]`: `n`, `set` (most core memories), `ms` (best), `eddy`, `pay`, `last`, `news` (orbit reached, not told yet).
 - **Every round won makes everything 5% stronger** (0.40.0, owner's pick "A. Everything +5% per round"): `roundsWon` counts `S.tries`, `allV` takes `roundV` of it. Repeats and pages won whole as `S.lone` add nothing. Inside a challenge its own page's rounds don't count, because `beginTrial` leaves them at home.
-- **Every group finished makes a pulse count once more** (0.43.0, owner's pick "Your idea, everywhere"): `GROUPS` lists the eleven, `groupsWon` counts those won whole by `S.tries` alone (`S.lone` finishes none), and `pulseN` multiplies all of its count by 1 + that. Nothing is in the save. A pulse can count hundreds of times, so what spends it must take many at once (K-7s: one a pulse, seconds in all). Scripts: `shorter-ladder/`.
+- **Every group finished makes a pulse count once more** (0.43.0, owner's pick "Your idea, everywhere"): `GROUPS` lists the eleven, `groupsWon` counts those won whole by `S.tries` alone (`S.lone` finishes none), and `pulseN` multiplies all of its count by 1 + that. Nothing is in the save. A pulse can count hundreds of times, so what spends it must take many at once (K-7s: one a pulse, seconds in all). 
 - Saves: version 4 only with a challenge begun or done, 5 only with a later round, 6 only with several parts struck (`trialV`), 7 with the larger unit in either game; others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
 - **By themselves inside** (0.46.0, option 1 after 0.45.0): from the first win on (`turnWon`, asks the normal game), `S.autoEddy` lets `advance` go through the Eddy (`eddyGoes`), and `autoHuskOpen` holds from the first fight. `turnSwitch` sets both games, `beginTrial` carries both in. `eddyOn` in `app.js`: ask it for every line that says she chooses.
 - **Switches that come along** (0.47.0, option 1 after 0.46.0): a part's first round won brings its switch (`BRINGS`) into later turnings as it stands at home; `brings` opens it there, and with Roots all growths buy themselves. Faint memory won also brings `S.autoRet` (0.48.0): `autoRetOpen` holds there from the first return on. **The next turning:** with `S.autoNext`, `trialDone` begins `nextTurn` at once. So `news` may wait at home (`mainOf`) while another turning runs: ask that game for what was won. Texts, scripts: `earned-switches/`, `after-046/`.
@@ -209,7 +210,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **The Thorns never lose and nothing built is lost.** Sharing them out evenly is never beaten by any changing by hand (measured).
 - **Footholds** (`GROUND`) are paid only for steps past `S.land.best`. Always open, hours to the end of year two: 4.07 without a trip, 4.41 to 5.44 with one, so quick trips gain nothing.
 - Her wood hangs on the length of her best sap alone (`logSap`), so a player far ahead can't skip the ground.
-- On the ground the bottom bar is its own (`onGround`), `aboard` is the page the way back leads to. `TABS` in `browser.js` leaves both pages to the group `ground`.
+- Tessaly is the tenth button of her bar (0.74.0). On the ground the bar is its own (`onGround`), `aboard` leads back. `seedsLeft`: the wait before. `TABS` in `browser.js` leaves both pages to the group `ground`.
 - **Save version 8** only once she has landed; version 9 only past the second year (`lateLand`); all other games are written as before.
 - **Years three to five** (0.62.0): `measured.md`.
 - **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookNow`). Texts, pictures and the brief: `act3-years/` in the shared folder.

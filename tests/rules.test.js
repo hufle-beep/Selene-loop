@@ -1034,8 +1034,8 @@ const lateIn = S => Object.assign(S, {sec:9, fire:10, kindled:true, codes:R.CODE
 const finish = S => { lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; R.advance(S, 5000); return S; };
 test('a challenge is a new game to the last field, and the normal game rests beside it whole', () => {
   for (const x of R.TRIALS) {
-    const N = orbiter(S => { S.told.orbit = 1; S.core.sap = 9; S.bank = 5000; S.at = 77; before(S, x.id); }), was = all(R.fromSave(all(N))), same = N; assert.ok(R.beginTrial(N, x.id)); assert.equal(N, same);
-    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.page ? x.round > 1 ? 5 : 4 : 6]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; fresh.autoHusk = x.needs.length > 0; assert.deepEqual(now, fresh, x.id);   // only the two switches of the first turning won come along
+    const N = orbiter(S => { S.told.orbit = 1; S.core.sap = 9; S.bank = 5000; S.at = 77; before(S, x.id); }), was = {...all(R.fromSave(all(N))), bank:0}, same = N; assert.ok(R.beginTrial(N, x.id)); assert.equal(N, same);
+    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.page ? x.round > 1 ? 5 : 4 : 6]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; fresh.autoHusk = x.needs.length > 0; fresh.bank = 5000; assert.deepEqual(now, fresh, x.id);   // only the two switches of the first turning won come along, and the store of time, which is one for both
     { const rest = JSON.stringify(N.beside[0]); assert.deepEqual(R.fromSave(N.beside[0], true), R.fromSave(was)); R.advance(N, 3600e3); assert.equal(JSON.stringify(N.beside[0]), rest, 'nothing moves on in it'); }
     assert.equal(R.mainOf(N), N.beside[0]); assert.ok(R.changeGame(N)); assert.equal(N.trial, ''); assert.equal(R.mainOf(N), N, 'the normal game, also with a challenge beside it'); const back = all(N), c = back.beside[0]; delete back.beside; if (!x.needs.length) delete back.tries; assert.deepEqual({...back, v:was.v}, was, 'and it goes on as it was'); assert.deepEqual([c.trial, c.ms], [x.id, 3600e3]);
     assert.ok(R.changeGame(N)); assert.deepEqual([N.trial, N.ms, N.beside.length], [x.id, 3600e3, 1]);
@@ -1077,7 +1077,7 @@ test('the two switches are one choice for the normal game and its turnings, and 
   R.changeGame(S); assert.ok(!R.turnSelf(S)); R.turnSwitch(S, 'autoEddy', false); R.changeGame(S); assert.deepEqual([S.autoEddy, S.autoHusk], [false, true]); R.turnSwitch(S, 'autoEddy', true); R.giveUp(S); assert.ok(S.autoEddy && R.beginTrial(S, 'roots1') && S.autoEddy && S.autoHusk, 'the next one begins with them');
   const N = inside(null, {}); assert.ok(!R.turnWon(N) && !R.turnSelf(N) && !R.autoHuskOpen(N)); R.turnSwitch(N, 'autoHusk', true); assert.equal(N.beside[0].autoHusk, false, 'before the first win nothing is shared');
   const M = begun('bark1', S => { S.autoHusk = true; }); assert.equal(M.autoHusk, false, 'nor carried in'); assert.equal(R.fromSave(all(M)).autoHusk, false);
-  for (const home of [false, true]) { const o = all(inside()); o.autoHusk = false; o.beside[0].autoHusk = true; const T = R.fromSave(home ? {...o.beside[0], v:6, beside:[{...o, beside:undefined}]} : o); assert.equal(T.trial, home ? '' : 'bark1'); R.changeGame(T); assert.deepEqual([T.autoHusk, T.beside[0].autoHusk], [true, true], 'a turning from 0.45.1 had it off inside and on at home'); }
+  for (const home of [false, true]) { const o = all(inside()); o.autoHusk = false; o.beside[0].autoHusk = true; const T = R.fromSave(home ? {...o.beside[0], v:6, beside:[{...o, beside:undefined}]} : o); assert.equal(T.trial, 'bark1', 'one on hold opens inside'); if (!home) R.changeGame(T); assert.deepEqual([T.autoHusk, T.beside[0].autoHusk], [true, true], 'a turning from 0.45.1 had it off inside and on at home'); }
 });
 test('a first round won brings its part\u2019s switch into every later turning, as it stands at home, and nothing at home itself', () => {
   const K = Object.entries(R.BRINGS), open = {roots:R.autoGraftOpen, bark:R.autoBarkOpen, grafts:R.autoMemOpen}, on = {autoGraft:true, autoBark:true, move:true, autoMem:true, share:true}; assert.deepEqual(K.map(x => x[0]).sort(), R.LONE.map(x => x.id).sort());
@@ -1119,7 +1119,7 @@ test('the husk upgrade the report names carries the Thorns furthest, and asking 
 });
 test('the core goes on into the next turning by itself, and what it won is told at home', () => {
   const at = (id, tries, f) => begun(id, S => { S.tries = tries; S.autoNext = true; f && f(S); }), T = (...l) => Object.fromEntries(l.map(k => [k, won()]));
-  { const S = at('roots1', T('bark1'), S => { S.bank = 1000; S.autoEddy = true; }); assert.equal(S.autoNext, true); S.bank = 500; finish(S); const M = R.mainOf(S); assert.deepEqual([S.trial, S.beside.length, S.autoNext, S.autoEddy, M.trial, S.bank, M.bank, M.autoNext], ['mind1', 1, true, true, undefined, 0, 1500, true]); assert.deepEqual([M.tries.roots1.news, S.tries.roots1.news, M.tries.roots1.n], [true, false, 1]); assert.equal(M.pts, 7 + M.tries.roots1.pay); assert.deepEqual(all(R.fromSave(all(S))), all(S)); }
+  { const S = at('roots1', T('bark1'), S => { S.bank = 1000; S.autoEddy = true; }); assert.equal(S.autoNext, true); S.bank = 500; finish(S); const M = R.mainOf(S); assert.deepEqual([S.trial, S.beside.length, S.autoNext, S.autoEddy, M.trial, S.bank, M.bank, M.autoNext], ['mind1', 1, true, true, undefined, 500, 0, true]); assert.deepEqual([M.tries.roots1.news, S.tries.roots1.news, M.tries.roots1.n], [true, false, 1]); assert.equal(M.pts, 7 + M.tries.roots1.pay); assert.deepEqual(all(R.fromSave(all(S))), all(S)); }
   { const S = at('roots1', {}, S => { S.autoNext = false; }); R.turnSwitch(S, 'autoNext', true); finish(S); assert.deepEqual([S.trial, S.autoNext], ['', false], 'nothing is shared before the first win'); }
   { const S = begun('roots1', S => { S.tries = T('bark1'); }); assert.equal(S.autoNext, false); finish(S); assert.deepEqual([S.trial, S.beside.length], ['', 0], 'off: home'); }
   { const S = at('bark1', T('bark1', 'roots1')); finish(S); assert.equal(S.trial, 'mind1', 'after one done again too'); }
@@ -1153,17 +1153,26 @@ test('the switches stop at half by themselves and go on elsewhere', () => {
 });
 test('orbit ends a challenge: home at once, with its core memories and a third of the reward; a repeat pays only what goes beyond', () => {
   const S = begun('mind1', S => { S.bank = 1000; }), step = S => R.coreSum(S) + S.pts + R.winterGain(S); S.pts = 30; S.core.grow = 4; S.ms = 9e6; S.winters = 2; S.bank = 500; const base = S.beside[0].pts, set = step(S); finish(S);
-  assert.deepEqual([S.trial, S.beside, S.pts, S.bank], ['', [], base + set, 1500]); assert.deepEqual([S.tries.mind1.n, S.tries.mind1.set, S.tries.mind1.eddy, S.tries.mind1.pay], [1, set, 2, set]); assert.ok(S.tries.mind1.ms >= 9e6 && S.tries.mind1.ms <= 9e6 + 5000 && S.tries.mind1.last === S.tries.mind1.ms); assert.equal(R.thirds(S, 'mind'), 1); assert.deepEqual(S.lone, []);
+  assert.deepEqual([S.trial, S.beside, S.pts, S.bank], ['', [], base + set, 500]); assert.deepEqual([S.tries.mind1.n, S.tries.mind1.set, S.tries.mind1.eddy, S.tries.mind1.pay], [1, set, 2, set]); assert.ok(S.tries.mind1.ms >= 9e6 && S.tries.mind1.ms <= 9e6 + 5000 && S.tries.mind1.last === S.tries.mind1.ms); assert.equal(R.thirds(S, 'mind'), 1); assert.deepEqual(S.lone, []);
   const again = (pts, ms) => { assert.ok(R.beginTrial(S, 'mind1')); assert.equal(R.thirds(S, 'mind'), 0); S.pts = pts; S.ms = ms; finish(S); return S.tries.mind1; }, best = S.tries.mind1.ms;
   const p = S.pts, a = {...again(5, 5e6)}; assert.deepEqual([a.n, a.set, a.pay, S.pts], [2, set, 0, p]); assert.ok(a.ms < best && a.last === a.ms); const b = again(set + 12, 20e6); assert.deepEqual([b.n, b.set, b.pay, S.pts], [3, set + 12, 12, p + 12]); assert.ok(b.ms === a.ms && b.last > 19e6, 'the best time stays');
+});
+test('one store of stored time goes along into a turning, through the next one by itself, and home', () => {
+  const H = 3600e3, S = begun('roots1', S => { S.bank = 40 * H; S.autoNext = true; S.tries = {bark1:won()}; }); assert.deepEqual([S.bank, S.beside[0].bank], [40 * H, 0]); assert.equal(R.storeTime(S, 9 * H), H, 'full at 48, wherever she is'); finish(S); assert.deepEqual([S.trial, S.bank, S.beside[0].bank], ['mind1', 48 * H, 0]); assert.ok(R.giveUp(S)); assert.equal(S.bank, 48 * H);
+  const T = begun('roots1', S => { S.bank = 90 * H; }); assert.equal(T.bank, 90 * H, 'more than fits today is not cut'); finish(T); assert.deepEqual([T.trial, T.bank], ['', 90 * H]);
+});
+test('the wait for the way down can be counted: ten minutes from orbit, none before it, in a turning, or once it is open', () => {
+  const at = f => orbiter(S => { S.big = true; S.best = 1; S.scan = R.SCAN_ALL; S.told.orbit = S.told.homes = 1; S.trip = {...R.newTrip(0, 3), t:[1, 1, 1, 1, 5]}; S.ms = 5; f && f(S); }), left = f => R.seedsLeft(at(f)); assert.equal(left(), R.SEEDS_MS); assert.equal(left(S => { S.ms = 5 + R.SEEDS_MS - 1; }), 1); assert.equal(left(S => { S.ms = 5 + R.SEEDS_MS; }), 0); assert.equal(left(S => { S.ms = 9e9; }), 0);
+  for (const f of [S => { S.told.seeds = 1; }, S => { S.sec = 9; }, S => { S.trip.t[4] = 0; }, S => { S.trip.from = -1; }, S => { S.trial = 'roots1'; }, S => { delete S.told.orbit; S.best = 0; }]) assert.equal(left(f), 0, String(f));
+  for (const ms of [5, 6e4, 5 + R.SEEDS_MS]) { const S = at(S => { S.ms = ms; }); assert.equal(R.seedsLeft(S) === 0, R.STORY.find(b => b.id === 'seeds').when(S), 'it ends when the story comes'); }
 });
 test('what the last steps of the fire would have set counts at orbit too', () => { const S = begun('bark1'); S.blaze = 6; S.coreSec = 10; const g = R.winterGain(lateIn(S)); S.sec = 10; assert.ok(g > 0); const p = S.beside[0].pts; finish(S); assert.equal(S.pts, p + g); });
 test('time that runs past orbit goes to the normal game, in one go as in many', () => {
   const at = () => { const S = begun('grafts1'); lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; S.life.pulses = 5; return S; }, a = at(), b = at(), t = a.beside[0].ms; R.advance(a, 600e3); for (let i = 0; i < 600; i++) R.advance(b, 1000);
   assert.equal(a.trial, ''); assert.deepEqual(all(a), all(b)); assert.ok(a.ms > t + 590e3 && a.ms + a.tries.grafts1.ms - t <= 600e3 + 1, a.ms - t);
 });
-test('given up, from inside or from outside: nothing is added, the rest stays, and time stored in it is kept', () => {
-  for (const inside of [true, false]) { const S = begun('roots1', S => { S.tries.roots1 = won(); }); S.pts = 90; S.bank = 400; if (!inside) R.changeGame(S); assert.ok(R.giveUp(S)); assert.deepEqual([S.trial, S.beside, S.pts, S.bank, S.tries], ['', [], 7, 400, {roots1:won()}]); assert.ok(!R.giveUp(S)); assert.ok(R.beginTrial(S, 'roots1')); assert.equal(S.ms, 0); }
+test('given up: nothing is added, the rest stays, and time stored in it is kept', () => {
+  { const S = begun('roots1', S => { S.tries.roots1 = won(); }); S.pts = 90; S.bank = 400; assert.ok(R.giveUp(S)); assert.deepEqual([S.trial, S.beside, S.pts, S.bank, S.tries], ['', [], 7, 400, {roots1:won()}]); assert.ok(!R.giveUp(S)); assert.ok(R.beginTrial(S, 'roots1')); assert.equal(S.ms, 0); }
 });
 test('the rewards come in thirds: a thirtieth a level, 1 of 3 levels, 2 of 6 K-7s, and a study level by its part', () => {
   const at = t => G(S => { S.sec = 9; for (const x of R.TRIALS) if (t !== 4 && x.page && x.round <= t) S.tries[x.id] = won(); if (t === 4) S.lone = R.LONE.map(x => x.id); }), [a, b, m, c, w] = [0, 1, 2, 3, 4].map(at);

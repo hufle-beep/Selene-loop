@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
+
 **Going back past 0.73.0:** nothing is lost. The save is the same.
 
 **Going back past 0.72.0:** nothing is lost. The save is the same; the volume is forgotten.
@@ -95,6 +97,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-27-before-one-store` | 0.73.0 (`55aeb6a`), before the one store of stored time and the end of held turnings |
 | `fallback/2026-12-22-before-folders` | 0.1.0 (`6c16342`), the game as one file, before it was split into folders |
 | `fallback/2026-12-22-before-studies` | 0.3.5 (`e87f6bb`), before the studies and save format 2 |
 | `fallback/2026-12-22-before-slow-pulse` | 0.4.0 (`7334aa2`), before the 5-second first pulse |
@@ -155,7 +158,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.73.0 | all about sap |
+| 0.74.0 | the wait before the landing shown, one store of stored time, no holding a turning |
+| 0.73.0 (`55aeb6a`) | all about sap |
 | 0.72.0 (`eae6d6c`) | stored time and Pause on every page, volume |
 | 0.71.0 (`6f4a6cc`) | the switches choose better |
 | 0.70.0 (`37a2073`) | stored time that stops, a pause button and a slider |
