@@ -18,7 +18,6 @@ Done with 0.65.0. Open, options later:
 
 ### 2. Small leftovers from earlier pushes
 Done with 0.66.0. Open, options later:
-- **A sentence in the story `trials`** still says "It can be called home at any pulse", true only of giving up since 0.74.0. New words by Fable are with the owner: "There are two ways back. She reaches orbit there, or the turning is given up. Given up, it begins at year 240 again the next time. Both have been checked twice."
 - **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
 ### 3. More sound
