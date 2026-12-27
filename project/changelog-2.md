@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.61.0 (2026-12-26): nobody says "you"
+Pick: "Yes, all of them", after a first look at 211 texts. Story texts by Fable.
+- **The voice:** no text in the game speaks to a "you": 65 story moments, 37 feats, turnings and posts, 121 places in the help, pages and pop-ups. Selene feels, WARDEN thinks, the K-7s work, and after the kindling the one that remembers is Tally.
+- **Four new moments for Tally,** at home, after the first turning: "A stranger it knows", "It remembers lying down", "Cause found", "Said first". A game that is past one of them may not hear it.
+- **From the cold review of 0.60.0:** the last gift no longer says "nothing new", the second landing speaks of no homes that may not have stood, the help says that only steps past her furthest set footholds, and that stores and wells also bring wood.
+- **Rules, balance, saves:** nothing moved; four new story ids in the log.
+- **Cold review:** 3 medium and 7 low findings. Fixed: an entry of WARDEN’s that could open and close in the same look, moments told long after what they tell of, a page naming a button that was not there, two checks that could no longer fail, a gap in the new test, "Keep my game". Left: the Ship log can give "Said first" the year of the entry before it, as with the gifts; `README.md`.
+- **Planted faults:** 6, all caught.
+- **Tests:** two new ones, one of them over every text; the browser checks follow the new words.
+
 ## 0.60.0 (2026-12-26): the landing on Tessaly
 Picks: "First two years, guard and learning", with a hearth tree as the core of the site, and "Tally, landing first". Texts by Fable and the pictures, each with the owner's yes.
 - **The site:** ten minutes into orbit the houses fold into seeds, and a third button at the top leads to Tessaly. She lands at the coast, the river or the high ground, none stronger than another. K-7s gather forage and, from year two, crystals, Selene sends her wood. The hearth tree comes first, then homes, stores, hedges and wells, 10 of each in the first year and 20 in the second. Five of a kind attune it: from then on it plants itself.

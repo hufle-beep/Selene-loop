@@ -21,11 +21,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; the first line of the newest is for everyone, as the dot is
 const NEWS = [
+  {v:'0.69.0', x:[['Below the bar at the top stands how long the next goal takes.'], ['A tap there shows what holds it up and what waits for a tap.'], ['The report after time away names the next goal too.']]},
   {v:'0.68.0', x:[['Music, with a switch of its own under Options. It starts off.']]},
   {v:'0.67.0', x:[['With Sounds on, stories are easier to hear, and a ring sounds after ten quiet minutes.'], ['A return made by hand is easier to hear, and every tenth step of the fire has a sound.', 5], ['A time through the Eddy and every ground won on the Watch have a sound too.', 9]]},
   {v:'0.66.0', x:[['This list. After an update a dot on More leads here.'], ['Once the hull holds, the Shattered Bark shows healed wood, on its page and in the Log.', 2]]},
   {v:'0.65.0', x:[['Three or more stories at once come as one list, to read now or later.'], ['Stories nobody has read yet are kept when the game closes.'], ['The Grafts page names a good time to return.', 4]]},
-  {v:'0.64.0', x:[['Many more stories show a picture.'], ['The Ember Crown has a picture in the Log, with a flame for each step of its fire.', 5]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -248,9 +248,9 @@ function nextDlg(){
   const g = $('dlg'); if (g.open || !dlgQ.length) return;
   dlgAct = dlgQ.shift(); fillDlg(); g.showModal(); g.scrollTop = 0; shown = performance.now();
 }
-function fillDlg(){   // h and x may be functions: worked out when the pop-up shows
+function fillDlg(){   // h and x may be functions: worked out when the pop-up shows. way: there are buttons in its text, so Enter goes to the one below it
   const d = dlgAct, now = v => typeof v === 'function' ? v() : v; if (d.live) d.was = d.live();
-  $('dlg').innerHTML = `<h2 id="dlg-h">${esc(now(d.h))}</h2><div>${now(d.x)}</div><div class="btns${d.col ? ' col' : ''}">${(btns(d) || [['Continue']]).map((b, i) => `<button class="btn${b[2] ? ' ' + b[2] : i === 0 ? ' pri' : ''}" data-dlg="${i}"${d.col && !i ? ' autofocus' : ''}>${esc(b[0])}</button>`).join('')}</div>`;
+  $('dlg').innerHTML = `<h2 id="dlg-h">${esc(now(d.h))}</h2><div>${now(d.x)}</div><div class="btns${d.col ? ' col' : ''}">${(btns(d) || [['Continue']]).map((b, i) => `<button class="btn${b[2] ? ' ' + b[2] : i === 0 ? ' pri' : ''}" data-dlg="${i}"${(d.col || d.way) && !i ? ' autofocus' : ''}>${esc(b[0])}</button>`).join('')}</div>`;
 }
 // New numbers in an open pop-up. The buttons stay as they are unless their words change, or a tap that lands meanwhile would find its button gone
 function refresh(){
@@ -258,7 +258,7 @@ function refresh(){
   if (e.length === l.length && l.every((b, i) => e[i].textContent === b[0])) { d.was = d.live(); g.children[0].textContent = now(d.h); g.children[1].innerHTML = now(d.x); return; }
   const f = document.activeElement && document.activeElement.dataset.dlg; fillDlg(); const b = f != null && g.querySelector(`[data-dlg="${f}"]`); if (b) b.focus();
 }
-function closeDlg(i){ const d = dlgAct, b = d && i != null && (btns(d) || [])[i]; dlgAct = null; $('dlg').close(); if (d && d.tale) heard1(d.tale); if (d && d.pile && i === 1) putOff(d.was.split(',')); if (b && b[1]) b[1](); nextDlg(); }
+function closeDlg(i){ const d = dlgAct, b = d && i != null && (btns(d) || [])[i]; dlgAct = null; $('dlg').close(); if (d && d.tale) heard1(d.tale); if (d && d.pile && i === 1) putOff(d.was.split(',')); if (b && b[1]) { b[1](); changed(''); } nextDlg(); }
 
 /* ----- stories nobody has read yet (0.65.0, owner's pick) ----- */
 // tales: id -> 1 (its pop-up is still to come) or 0 (put off with Later: only marked in the Ship log). Kept beside the save, so a pop-up that was waiting when the app closed comes again
@@ -370,11 +370,11 @@ function catchUp(lg, title, over){   // plays S.run. last stays where it is, so 
     if (S !== g || halted) return;   // another game was opened, or this one has stopped
     const t0 = Date.now(); if (S.run > was) total += S.run - was;
     while (S.run > 0 && Date.now() - t0 < 40) { const W = S.fight, f = W.falls, at = S.trial + W.g; runTime(S, 600000, long && !S.buy || resting(S)); if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
-    const left = was = S.run; if (left > 0) { $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; return void setTimeout(slice, 0); }
+    const left = was = S.run; if (left > 0) { $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; $('goalwhen').textContent = ''; return void setTimeout(slice, 0); }
     busy = false; if (!save() && halted) return;
     const done = news(), names = done.map(x => esc(x.name)).join(', ').replace(/, ([^,]*)$/, ' and $1'), told = SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000;
     if (done.length) say({h:title || 'In the time away', x:(S.trial ? `<p>${names} reached orbit in that time (${dur(total)} in all). The core did not wait in between: it is in ${esc(TI[S.trial].name)} now, and Selene at home has rested.</p>` : `<p>${names} reached orbit in that time (${dur(total)} in all), and the rest of the time went to Selene at home.</p>`) + (told ? since(done, S.trial ? mark(newGame(0)) : home, b, hit) : '')}), feats(true);
-    else if (told) { const r = grew(b); feats(true); say({h:title || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${tableOf(r)}${fell(b, hit)}`}); }
+    else if (told) { const r = grew(b); feats(true); say({way:true, h:title || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${tableOf(r)}${fell(b, hit)}${goal() ? `<h3>Next</h3><p><b id="wayn"></b><br><span id="wayt"></span></p>${wayLists()}` : ''}`}); }
     else if (S.winters > b.x) byItself(b.y);   // too short for a report
     heard0 = null; stay(); beats(); draw(true);
   }); })();
@@ -904,23 +904,28 @@ function vFoot(){
   const n = siteSteps(S), g = groundGain(S), none = !footNext(); T('fp', fmt(L.pts)); T('fg2', !landed(S) ? 'She has not landed again yet. No site, no footholds.' : `The site stands at step ${n} of ${stepsAll}. ${g ? `Going in now sets ${FOOT(g)}.` : L.best >= stepsAll ? 'Every step there is so far has set its footholds.' : 'Going in now sets none.'}`); X('fgf', n / stepsAll); if ($('footall').disabled !== none) $('footall').disabled = none;
   GROUND.forEach(x => { const l = L.core[x.id], mx = l >= CORE_MAX, c = groundCost(S, x.id); setG($('fr-' + x.id), l / GLOW_CORE); T('fl-' + x.id, `Level ${l}. ${footSay(x.id, l)}`); T('fx-' + x.id, mx ? '' : `Next: ${footSay(x.id, l + 1)}`); btnState('foot', x.id, !mx && L.pts >= c, mx, L.pts / c, mx ? 'Full' : 'Place', mx ? '' : `for ${c}`); });
 }
-// The way to the next thing that opens, for the bar at the top
+// The way to the next thing that opens, for the bar at the top. met(T) says whether a game T has got there, short(T) what it still lacks; both are asked of the copy that looks ahead (wayAhead). tap: nothing but a tap leads on
+const met = {sec:k => T => T.sec > k, fire:k => T => T.fire > k || T.kindled, blaze:k => T => T.blaze > k, year:k => T => T.site.y > k || siteDone(T)};
+const LACK = {sap:() => 'sap', hull:() => 'the open wounds in the hull', hive:() => 'the fight on the Watch', scan:() => 'the scans for the chart', times:T => { const n = TIMES - T.winters; return `${n} more time${n === 1 ? '' : 's'} through the Eddy`; }};
+const lacks = o => T => Object.keys(o).filter(k => o[k](T)).map(k => LACK[k](T));
+const SHORT = {orbit:lacks({sap:T => T.best < ORBIT / sapU(T), hive:T => !hiveLoose(T), scan:T => !mapped(T)}), times:lacks({times:T => T.winters < TIMES}),
+  sec:n => lacks({sap:T => T.life.made < n.at / sapU(T) && !(n.id === 'tessaly' && T.held), hull:T => !!n.hull && !hullOk(T), hive:T => n.id === 'tessaly' && !hiveLoose(T), times:T => n.id === 'tessaly' && T.winters < TIMES && !hasCrossed(T)})};
 function goal(){
   const L = S.life;
-  if (onGround() && landed(S) && !siteDone(S)) return {t:`${YEARS[S.site.y]} on Tessaly`, f:grownNow() / roomNow(), pct:`${grownNow()} of ${roomNow()}`};
-  if (S.land.n === 0 && groundOpen(S) && canLand(S)) return {t:'Tessaly: pick the place to land', f:1, pct:''};
-  if (S.sec >= 4 && !retOpen(S)) return {t:`Grafts: tend ${RET_AT} K-7s`, f:crewAll(S) / RET_AT, pct:`${crewAll(S)} of ${RET_AT}`};
-  if (S.sec >= 5 && !fireLit(S)) return {t:`The Hearth Tree: step ${S.fire + 1} of ${FIRE_MAX}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
-  if (fireRests(S)) return {t:codesOpen(S) ? 'The kindling: WARDEN\u2019s codes' : 'The kindling: finish every study', f:S.codes / CODES_P, pct:`${Math.floor(S.codes / CODES_P * 100)}%`};
-  if (S.sec === SECTIONS.length - 1 && !arrived(S)) return S.best < ORBIT / sapU(S) ? {t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:logSap(S, L.made) / Math.log10(ORBIT), pct:fmtSap(S, L.made)} : !hiveLoose(S) ? {t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`} : {t:'Orbit: the chart of the system', f:S.scan / SCAN_ALL, pct:`${scansDone(S)} of ${SCANS.length} scans`};
-  if (crossed(S) && LONE.some(x => loneOn(S, x.id) && whole(S, x.id))) return S.trip.sap ? {t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`} : {t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:logSap(S, L.made) / Math.log10(ORBIT), pct:fmtSap(S, L.made)};   // something is left alone: the way to orbit counts again
-  if (S.sec === SECTIONS.length - 1 && burning(S)) return {t:`The kindled fire: step ${S.blaze + 1}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
-  if (heldBack(S)) return {t:'Tessaly: times through the Eddy', f:S.winters / TIMES, pct:`${S.winters} of ${TIMES}`};
-  if (atEdge(S)) return {t:'Tessaly: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`};
+  if (onGround() && landed(S) && !siteDone(S)) return {met:met.year(S.site.y), t:`${YEARS[S.site.y]} on Tessaly`, f:grownNow() / roomNow(), pct:`${grownNow()} of ${roomNow()}`};
+  if (S.land.n === 0 && groundOpen(S) && canLand(S)) return {tap:true, t:'Tessaly: pick the place to land', f:1, pct:''};
+  if (S.sec >= 4 && !retOpen(S)) return {met:retOpen, t:`Grafts: tend ${RET_AT} K-7s`, f:crewAll(S) / RET_AT, pct:`${crewAll(S)} of ${RET_AT}`};
+  if (S.sec >= 5 && !fireLit(S)) return {met:met.fire(S.fire), t:`The Hearth Tree: step ${S.fire + 1} of ${FIRE_MAX}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
+  if (fireRests(S)) return {met:T => T.kindled, t:codesOpen(S) ? 'The kindling: WARDEN\u2019s codes' : 'The kindling: finish every study', f:S.codes / CODES_P, pct:`${Math.floor(S.codes / CODES_P * 100)}%`};
+  if (S.sec === SECTIONS.length - 1 && !arrived(S)) return S.best < ORBIT / sapU(S) ? {met:arrived, short:SHORT.orbit, t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:logSap(S, L.made) / Math.log10(ORBIT), pct:fmtSap(S, L.made)} : !hiveLoose(S) ? {met:arrived, short:SHORT.orbit, t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`} : {met:arrived, short:SHORT.orbit, t:'Orbit: the chart of the system', f:S.scan / SCAN_ALL, pct:`${scansDone(S)} of ${SCANS.length} scans`};
+  if (crossed(S) && LONE.some(x => loneOn(S, x.id) && whole(S, x.id))) return S.trip.sap ? {met:hiveLoose, t:'Orbit: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`} : {met:T => T.trip.sap, t:`Orbit: ${fmt(ORBIT)} sap in one life`, f:logSap(S, L.made) / Math.log10(ORBIT), pct:fmtSap(S, L.made)};   // something is left alone: the way to orbit counts again
+  if (S.sec === SECTIONS.length - 1 && burning(S)) return {met:met.blaze(S.blaze), t:`The kindled fire: step ${S.blaze + 1}`, f:S.burn / fireReq(S), pct:`${Math.floor(S.burn / fireReq(S) * 100)}%`};
+  if (heldBack(S)) return {met:T => T.winters >= TIMES, short:SHORT.times, t:'Tessaly: times through the Eddy', f:S.winters / TIMES, pct:`${S.winters} of ${TIMES}`};
+  if (atEdge(S)) return {met:hiveLoose, t:'Tessaly: cut the hive loose', f:waveOf(S) / FOES.length, pct:`${S.fight.g} of ${GROUNDS.length} grounds`};
   const n = SECTIONS[S.sec + 1]; if (!n) return null;
   const sapF = logSap(S, L.made) / Math.log10(1 + n.at), hull = n.hull && !hullOk(S);
-  if (n.pulses) return {t:`${n.name}: ${fmt(n.at)} sap or ${n.pulses} pulses`, f:Math.max(sapF, L.pulses / n.pulses), pct:`${Math.floor(Math.max(sapF, L.pulses / n.pulses) * 100)}%`};   // how near the nearer of the two is: both numbers would not fit a phone
-  return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:fmtSap(S, L.made)};
+  if (n.pulses) return {met:met.sec(S.sec), t:`${n.name}: ${fmt(n.at)} sap or ${n.pulses} pulses`, f:Math.max(sapF, L.pulses / n.pulses), pct:`${Math.floor(Math.max(sapF, L.pulses / n.pulses) * 100)}%`};   // how near the nearer of the two is: both numbers would not fit a phone
+  return {met:met.sec(S.sec), short:SHORT.sec(n), t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:fmtSap(S, L.made)};
 }
 function vLog(){
   build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial + hullOk(S), () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${newHere() ? '<button class="btn" id="firstnew" data-act="firstnew">First new</button>' : ''}${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat${b.id in tales ? ' new' : ''}" data-id="${b.id}"><h3><small>Year ${y}${b.id in tales ? ' <i>New</i>' : ''}</small>${b.t}</h3>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</article>`).join('')}`; });
@@ -1052,10 +1057,76 @@ const V = {grow:vGrow, roots:vRoots, grafts:vGrafts, bark:vBark, mind:vMind, gar
 // Pages stay out of the menu until what they hold is open
 const tabOpen = {grow:() => true, roots:() => S.sec >= 1, grafts:() => retOpen(S) || S.returns > 0,   // a game from before 0.8.0 keeps its memory page
    bark:() => S.sec >= 2, mind:() => studyOpen(S), gardens:() => S.sec >= 4, ember:() => S.sec >= 5, eddy:() => S.sec >= WINTER || S.winters > 0 || S.buds > 0 || S.pts > 0, watch:() => watchOpen(S), site:() => groundOpen(S), guard:() => groundOpen(S) && landed(S), log:() => true, more:() => true};
+// What waits for a tap on each page. The dots in the menu and the way ahead go by it
+const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S) || !!coreNext(S) || (footTab() && footNext()), site:groundOpen(S) && (landed(S) ? BUILDS.some((x, i) => !attuned(S, i) && buildOpen(S, i) && !S.site.left[x.id] && S.site.lv[x.id] < buildMax(S) && buildCost(S, i).every((c, k) => S.site[MAT[k]] >= c)) : S.land.n === 0 && canLand(S)), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)),
+    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id))});
+/* ----- the way ahead: when the next goal comes, what holds it up, and what waits for a tap (0.69.0) -----
+   A copy of the game is played ahead by the rules themselves, hands off, until the goal is met. Nothing in the rules is left to chance, so what it finds holds until the player changes something, and the time only has to be counted down.
+   It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
+const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
+let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
+const IDLE = /^(node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|toward|tale|copy|copies|paste|share|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
+const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
+function wayAhead(){
+  if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
+  const same = way && way.S === S && way.id === id;
+  if (same) {
+    if (way.off || way.run) return; if (way.old && Date.now() - way.old < 1500) return;   // several taps in a row are looked at once
+    if (!way.old && (way.end === null ? S.ms < way.at + WAY_AGAIN || Date.now() < way.when + 300000 : S.ms < way.end + 60000)) return;
+  }
+  const w = {S, id, at:S.ms, when:Date.now(), run:true, end:null, lack:[], done:same && way.done ? {end:way.done.end, lack:way.done.lack} : null}, q = S.trial; way = w;   // what was found before stays in sight until the new time is there
+  let T = null, n = 0;
+  (function slice(){
+    if (way !== w) return; if (document.hidden) { way = null; return; }
+    if (busy || halted) return void setTimeout(slice, 500);
+    try {
+      const t0 = performance.now(), there = () => T.trial !== q || g.met(T);
+      if (!T) { T = JSON.parse(JSON.stringify(S)); w.at = T.ms; w.old = 0; }
+      while (n < WAY_MAX && !there() && performance.now() - t0 < WAY_WORK) { if (g.short) { const l = g.short(T); if (l.length) w.lack = l; } advance(T, WAY_STEP); n += WAY_STEP; }
+      if (!there() && n < WAY_MAX) return void setTimeout(slice, WAY_REST);
+      w.end = there() ? w.at + n : null; w.done = {end:w.end, lack:w.lack}; w.run = false;
+    } catch (e) { w.off = true; w.run = false; w.done = null; }
+  })();
+}
+const about = ms => { let m = Math.round(ms / 60000); if (m < 1) return 'less than a minute'; if (m >= 60) m = Math.round(m / 5) * 5; return 'about ' + (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`); };
+const wayFound = () => way && way.S === S && way.done;
+// What a tap would move on now, page by page. What a switch does by itself is left out
+function waiting(){
+  const r = ready(), own = k => S[k] && !resting(S), a = [], add = (id, x) => a.push([id, x]);
+  if (S.land.n === 0 && canLand(S) && groundOpen(S)) add('site', 'A place to land'); else if (r.site) add('site', 'Buildings to grow');
+  if (winterDue(S) && !(own('autoEddy') && eddySelf(S))) add('eddy', 'A time through the Eddy'); if (r.eddy && !!coreNext(S)) add('eddy', 'Core memories to place'); if (r.eddy && footTab() && footNext()) add('eddy', 'Footholds to place');
+  if (goodReturn(S) && !own('autoRet')) add('grafts', 'A return'); if (S.returns > 0 && !!memNext(S) && !own('autoMem')) add('grafts', 'Echoes to spend');
+  if (r.roots && !own('autoGraft')) add('roots', 'Points for Roots'); if (r.bark && !own('autoBark')) add('bark', 'Deadwood to spend'); if (r.mind && !own('move')) add('mind', 'A study to choose'); if (r.gardens && !own('share')) add('gardens', 'K-7s without a post'); if (r.watch && !own('autoHusk')) add('watch', 'Husks to spend');
+  return a.filter(x => tabOpen[x[0]]());
+}
+// The switches that are there and off, as long as they still have something to do. A post chosen for new K-7s is a choice of its own
+function switchesOff(){
+  const free = k => S.lock !== k, a = [], add = (k, on, id, x) => { if (on && !S[k]) a.push([id, x]); };
+  add('autoGraft', autoGraftOpen(S) && free('roots') && GRAFTS.some(g => graftOpen(S, g.id) && S.life.graft[g.id] < topLv(S, g)), 'roots', 'Roots place themselves');
+  add('autoBark', autoBarkOpen(S) && free('bark') && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id)), 'bark', 'Deadwood spends itself');
+  add('move', studyOpen(S) && free('mind') && studySort(S).length > 0, 'mind', 'Studies move on by themselves');
+  add('share', S.sec >= 4 && !S.post && free('gardens') && shareOf(S, 'gardens') > 0 && crewAll(S) < crewMax(S), 'gardens', 'K-7s share out by themselves');
+  add('autoRet', autoRetOpen(S) && free('grafts') && tabOpen.grafts(), 'grafts', 'Returns come by themselves');
+  add('autoMem', memSelf() && free('grafts') && tabOpen.grafts() && MEMORY.some(m => memOpen(S, m.id) && S.mem[m.id] < topLv(S, m)), 'grafts', 'Echoes spend themselves');
+  add('autoHusk', huskOpen(S) && autoHuskOpen(S), 'watch', 'Husks spend themselves');
+  add('autoEddy', eddySelf(S) && tabOpen.eddy(), 'eddy', 'The Eddy takes her by itself');
+  return a;
+}
+const wayPage = id => document.querySelector(`[data-tab=${id}]`).textContent.trim() || 'Tessaly';
+function wayLine(g){   // the line below the bar
+  if (!g) return ''; if (g.tap) return 'Waiting for a tap'; if (resting(S)) return 'Nothing buys itself while stored time runs';
+  const f = wayFound(); if (!f) return way && way.off ? '' : 'Looking ahead\u2026'; if (f.end !== null) return `In ${about(f.end - S.ms)}`;
+  const w = [...new Set(waiting().map(x => wayPage(x[0])))]; return w.length ? `Waiting for a tap: ${w.join(', ')}` : `More than ${WAY_MAX / 3600000} hours away`;
+}
+function wayText(){   // the same in full, for the pop-up and the report after time away
+  const g = goal(), f = wayFound(); if (!g || g.tap || resting(S) || !f) { const l = wayLine(g); return /\w$/.test(l) ? l + '.' : l; }
+  const why = f.lack.join() === 'sap' && / sap /.test(g.t) ? [] : f.lack;   // the goal says that much itself
+  return `${f.end !== null ? `In ${about(f.end - S.ms)}` : `More than ${WAY_MAX / 3600000} hours away`}, if nothing is changed.${why.length ? ` ${f.end !== null ? 'What takes longest' : 'Still missing by then'}: ${why.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''}`;
+}
+const wayList = (h, a, x) => a.length ? `<h3>${h}</h3><div class="way">${a.map(([id, t]) => `<button class="btn" data-act="toward" data-id="${id}"><b>${t}</b><span>${wayPage(id)}</span></button>`).join('')}</div>${x || ''}` : '';
+const wayLists = () => { const off = switchesOff(); return wayList('Waiting for a tap', waiting()) + wayList('Switches that are off', off, off.some(x => x[0] === 'eddy') ? `<small>With the Eddy\u2019s switch on, the next goal can come later, and ${S.trial ? 'orbit' : 'Tessaly'} comes sooner.</small>` : ''); };
 function dots(){
-  const L = S.life;
-  const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S) || !!coreNext(S) || (footTab() && footNext()), site:groundOpen(S) && (landed(S) ? BUILDS.some((x, i) => !attuned(S, i) && buildOpen(S, i) && !S.site.left[x.id] && S.site.lv[x.id] < buildMax(S) && buildCost(S, i).every((c, k) => S.site[MAT[k]] >= c)) : S.land.n === 0 && canLand(S)), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)),
-    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id)), log:!!fresh.log || newHere(), more:newsDot()};
+  const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), ...ready(), log:!!fresh.log || newHere(), more:newsDot()};
   // On the ground the menu at the bottom is the ground's own, with the way back; aboard it has Selene's pages
   const G = onGround(), land = k => k === 'site' || k === 'guard';
   document.querySelectorAll('[data-tab]').forEach(b => { const k = b.dataset.tab; b.hidden = !tabOpen[k]() || (!!b.closest('nav') && land(k) !== G); }); document.querySelector('nav [data-act=aboard]').hidden = !G; document.querySelector('.tools').classList.toggle('three', groundOpen(S));
@@ -1064,14 +1135,15 @@ function dots(){
 }
 function draw(){
   if (!S || busy) return;
-  part(numbers); if (wide.matches && tab !== 'grow') part(vGrow); part(V[tab]); part(dots); part(drawAw);
+  part(wayAhead); part(numbers); if (wide.matches && tab !== 'grow') part(vGrow); part(V[tab]); part(dots); part(drawAw);
 }
 function numbers(){
   T('sapn', fmtSap(S, S.life.sap)); T('rate', `+${fmtSap(S, pulseN(S) * makes(S, 0))} a pulse`); T('beat', `${pulseMs(S) === PULSE_MIN ? 'shortest pulse,' : 'a pulse every'} ${(pulseMs(S) / 1000).toFixed(2)} s${pulseN(S) > 1 ? `, \u00d7${pulseN(S)}` : ''}`);
   T('rn', retOpen(S) ? `${rings(S)} of ${needRings(S)} rings` : `${rings(S)} ring${rings(S) === 1 ? '' : 's'}`);
   T('yn', `\u00b7 year ${year(S)}`);
   { const e = $('chal'), x = TI[S.trial]; if (e.hidden === !!x) e.hidden = !x; if (x) { T('chal-n', `Stray turning: ${x.name}`); T('chal-c', x.cut); } }
-  const g = goal(); T('goalname', g ? g.t : 'The Hearth Tree is kindled. More of Selene comes in a later build.'); T('goalpct', g ? g.pct : ''); X('goalbar', g ? g.f : 1);
+  const g = goal(); T('goalname', g ? g.t : 'The Hearth Tree is kindled. More of Selene comes in a later build.'); T('goalpct', g ? g.pct : ''); X('goalbar', g ? g.f : 1); const l = wayLine(g); T('goalwhen', l);
+  if ($('wayn')) { T('wayn', g ? g.t : ''); T('wayt', wayText()); }   // in the report after time away, as long as it is open
 }
 /* ----- the moving pictures (js/ship.js): the ship in the header, and a slow drift through the rooms ----- */
 const ROOM_OF = {galleries:'roots', bark:'wound', hull:'healed', warden:'mind', gardens:'gardens', ret1:'vault', ember:'crown', lit:'crown', kindle:'crown', named:'gardens', storey:'grafts', ninth:'grafts', plumb:'roots', sum:'mind', wake:'vault', w50:'grove', current:'current', dark:'dark', winter:'dark', turn:'turn', stair:'boughs', watch:'watch', hive:'hive', loose:'kernel', tessaly:'tessaly', orbit:'orbit', tree:'hearth', nursery:'nursery', year4:'hall', whole:'whole'}, AT = {current:[.5, .5], dark:[.5, .4], turn:[.5, .4], boughs:[.5, .45], watch:[.5, .5], hive:[.5, .5], kernel:[.5, .65], tessaly:[.51, .47], orbit:[.5, .5], coast:[.5, .4], river:[.5, .5], height:[.5, .4], hearth:[.5, .6], roots:[.5, .45], mind:[.5, .45], gardens:[.5, .4], grafts:[.5, .08], vault:[.5, .6], grove:[.5, .55]};   // which story moment shows a room, and the part of each picture that shows
@@ -1167,6 +1239,7 @@ const ACT = {
   useall:() => S.bank && say({h:'Use all stored time now?', x:`<p>Selene grows for ${hrs(S.bank)} at once, and the store is empty afterwards.${S.buy ? '' : ' Nothing buys itself meanwhile, because automatic buying is off.'}</p>`, b:[['Use it now', () => { useBank(S); catchUp(true, 'Stored time used'); }], ['Keep it stored']]}),
   post:id => sendTo(S, id), evenly:() => shareOut(S), anew:() => { if (moveCrew(S)) toast('Every K-7 is at its new post'); },
   // with large text on a small phone the header is higher than the room kept for it, so it scrolls back by what is hidden
+  way(){ if (goal()) say({way:true, live:() => goal() ? goal().t + wayText() + wayLists() : '', over:() => !goal(), h:'The way ahead', x:() => `<p><b>${goal().t}</b><br>${wayText()}</p>${wayLists()}`, b:[['Close']]}); }, toward:id => { if ($('dlg').open) closeDlg(); go(id); },
   tale:id => { if (dlgAct && dlgAct.pile && tales[id] === 1) { dlgQ.unshift(tale(id, true)); closeDlg(); } },
   newest:() => toEntry('#v-log .beat:last-of-type h3'), firstnew:() => toEntry('#v-log .beat.new h3'),
   crewlike:v => { S.asLast = !!v; crewFlow(S); },
@@ -1206,14 +1279,14 @@ document.addEventListener('click', e => {
   if (b.dataset.dlg != null) return void ((e.timeStamp - shown >= HOLD || performance.now() - shown >= 2000 + HOLD) && guard(closeDlg, +b.dataset.dlg));   // when the tap was made counts, also on a phone that is busy just then. The second half is for a browser whose events carry another clock
   if (halted || (busy && b.dataset.act !== 'buying')) return;
   if (b.dataset.tab) return go(b.dataset.tab);
-  if (b.dataset.act) guard(() => { ACT[b.dataset.act](b.dataset.id, b.dataset.v); beats(); draw(); });
+  if (b.dataset.act) guard(() => { ACT[b.dataset.act](b.dataset.id, b.dataset.v); changed(b.dataset.act); beats(); draw(); });
 });
 $('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; guard(() => { const d = dlgAct, l = d && btns(d), i = l ? l.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= Math.max(0, BANK_MAX - S.bank)) closeDlg(0); } else closeDlg(i >= 0 ? i : null); }); });   // Escape keeps time away stored, and does nothing when some of it would be lost
 $('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
 document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && $('dlg').open && e.target.tagName !== 'TEXTAREA') e.preventDefault(); }, true);   // a held Enter that opened a pop-up doesn't answer it
 document.addEventListener('keydown', e => {
   if (busy || halted || !sure() || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if (e.key >= '1' && e.key <= String(GROWTHS.length)) guard(() => { ACT.grow(+e.key - 1); beats(); draw(); }); else if (e.key === 'r' || e.key === 'R') guard(ACT.ret);
+  if (e.key >= '1' && e.key <= String(GROWTHS.length)) guard(() => { ACT.grow(+e.key - 1); changed(''); beats(); draw(); }); else if (e.key === 'r' || e.key === 'R') guard(ACT.ret);
 });
 addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); next(0); } guard(tick); if (document.hidden) guard(save); musicStep(); });   // a hidden page rests: when it shows again, that was time away
 addEventListener('pagehide', () => guard(save));
@@ -1227,5 +1300,5 @@ for (const e of ['click', 'keydown']) { addEventListener(e, soundReady, {passive
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
 setInterval(step, TICK); setInterval(sure, 1000); setInterval(musicStep, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get asleep(){ return asleep; }, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, tune, air, missed, sounds:AC}; }};   // for the browser checks
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, goal, wayAhead, get asleep(){ return asleep; }, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, tune, air, missed, sounds:AC}; }};   // for the browser checks
 }

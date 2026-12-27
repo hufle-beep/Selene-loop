@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.67.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.69.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-27 (0.67.0). Finished steps: `roadmap-done.md`. **Order (o
 
 ## For the owner, at any time
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds are. Updating the app works (owner, 2026-12-27). Step 4 needs the battery part first. Until 0.29.4 everything was visible and nothing stuttered.
+- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds are. Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## Before the story goes on
 ### 1. Story and advice that fit how the game is played
@@ -23,12 +23,12 @@ Done with 0.66.0. Open, options later:
 ### 3. More sound
 Done with 0.67.0 and 0.68.0 (music). Open, options later: a volume setting, a switch for each sound, a piece of music for each act, music that changes with the game.
 
-### 4. Seeing ahead (probably two pushes)
-- A time beside the next goal, and what holds it up. An hour ahead took 0.13 to 0.25 s to work out on Claude's machine (0.30.0).
-- Where a number comes from, for example all sources of sap on one page.
-- Stored time that stops at the next section, return or fall.
-- "Where were we" after a long break.
-- What has stopped growing, and which switch would help most.
+### 4. Seeing ahead
+The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. Measured with it, options later (numbers: https://claude.ai/artifact/G5BSYsWkWzup6D1s5ht6EP):
+- **The numbers explained:** the 13 sources of sap on one page, and a list of the upgrades that are full (37 of 44 on first reaching orbit).
+- **Stored time that stops** at the next section, return or fall. It brings no more sap than the switch for returns.
+- Not looked at yet: the finds Q11, Q12, Q17, Q18, Q20 and Q22.
+- **Battery** of the look ahead on a real phone.
 
 ### 5. Upgrades that do too little
 Pod reserve changed the time to orbit by 0.01 h at most (0.30.0), Bark plates cost 0.16 h (0.31.0). All upgrades are measured again first.
@@ -67,9 +67,9 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q8, Q41, N5-N7, N21, N23, N25, N38, N45, N67, W1, W13 |
+| Built, some in another form | Q3, Q4, Q8, Q9, Q21, Q41, U7, N5-N7, N21, N23, N25, N38, N45, N67, W1, W13 |
 | Step 1 | V2 |
-| Step 4 | Q4, Q7, Q9-Q12, Q15, Q17, Q18, Q20-Q22, U7 |
+| Step 4 | Q7, Q10-Q12, Q15, Q17, Q18, Q20, Q22 |
 | Step 6 | U2-U6, U8 |
 | Step 7 | N41, N53, V6, V11, V12, W36 |
 | Step 8 | V5, W11 |

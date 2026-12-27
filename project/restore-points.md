@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.69.0:** nothing is lost. The save is the same.
+
 **Going back past 0.68.0:** nothing is lost. The save is the same.
 
 **Going back past 0.67.0:** nothing is lost. The save is the same.
@@ -149,7 +151,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.68.0 | music |
+| 0.69.0 | the way ahead |
+| 0.68.0 (`4bd43cd`) | music |
 | 0.67.0 (`60946b7`) | more sound |
 | 0.66.0 (`6ebbf3a`) | healed wood on the Bark, what is new after an update |
 | 0.65.0 (`b3e1f96`) | story and advice |
