@@ -645,7 +645,37 @@ test('20 times comes with the Ember Crown, 50 with the first time through the Ed
   const at = (sec, winters) => { const S = R.newGame(0); Object.assign(S, {sec, winters, bank:HOUR}); return [20, 50].map(p => { const T = twin(S); const ok = R.setPace(T, p); T.pace = p; assert.equal(twin(T).pace, ok ? p : 1); return ok; }); };
   assert.deepEqual([at(4, 0), at(5, 0), at(8, 0), at(0, 1), at(9, 2)], [[false, false], [true, false], [true, false], [true, true], [true, true]]);
 });
-test('returns by themselves: at home open from the first possible return on, in a turning from the Long Current on, off until chosen, and then as soon as the rings are there', () => {
+// 0.75.0: every switch but the Eddy's turns itself on in the pulse it opens in
+const SWITCHES = ['autoGraft', 'autoBark', 'move', 'share', 'autoMem', 'autoRet', 'autoHusk'], onOf = S => SWITCHES.filter(k => S[k]).join();
+const opening = sec => { const S = R.newGame(0); S.sec = sec - 1; S.coreSec = Math.max(0, sec - 1); S.life.made = 1e300; S.wounds = R.HULL; if (sec > 5) { S.kindled = true; S.fire = 10; } S.held = true; return S; };
+test('switches turn themselves on in the pulse they open in, all but the one for the Eddy', () => {
+  const S = R.newGame(0); R.pulse(S); assert.equal(onOf(S), '');
+  for (const [sec, l] of [[1, 'autoGraft'], [3, 'autoBark,move'], [4, 'share']]) { const T = opening(sec); T.life.made = 0; R.pulse(T); assert.equal(onOf(T), '', 'not before ' + sec); T.life.made = 1e300; const at = T.sec; R.pulse(T); assert.ok(T.sec > at); for (const k of l.split(',')) assert.equal(T[k], true, k + ' at ' + sec); assert.equal(T.autoEddy, false); }
+  const t = opening(5); t.sec = 4; t.life.made = 0; t.crew.beds = 9; t.free = 0; R.pulse(t); assert.equal(onOf(t), ''); t.tp = 1e9; R.pulse(t); assert.ok(R.retOpen(t)); assert.equal(onOf(t), 'autoMem,autoRet');
+});
+test('a whole game: each switch turns itself on once, also in time away, and one turned off stays off through returns and the Eddy', () => {
+  const S = R.newGame(0), n = {}; let was = onOf(S); for (let t = 0; t < 14 * 60; t++) { R.advance(S, 60e3); if (!R.autoOpen(S)) for (let i = 5; i >= 0; i--) while (!R.growsSelf(S, i) && R.grow(S, i, 1)); if (S.sec === 2) while (R.barkNext(S) && R.mendBuy(S, R.barkNext(S).id)); const now = onOf(S); if (now !== was) { for (const k of SWITCHES) if (S[k] && !was.split(',').includes(k)) n[k] = (n[k] || 0) + 1; was = now; } if (R.winterDue(S)) R.doWinter(S); }
+  assert.deepEqual(n, Object.fromEntries(SWITCHES.map(k => [k, 1]))); assert.ok(S.winters > 0); assert.ok(!S.autoEddy && !S.autoNext);
+  for (const k of SWITCHES) S[k] = false; const T = twin(S); R.advance(T, 4 * 3600e3); assert.equal(onOf(T), '');
+});
+test('switches that were open already stay as they are: older saves, and a section that opens again after the Eddy', () => {
+  const S = play('open', {goal:4, maxH:20}).state; for (const k of SWITCHES) S[k] = false; const T = twin(S); R.advance(T, 60e3); assert.equal(onOf(T), '', 'an older save'); T.autoGraft = true;
+  const W = opening(3); W.winters = 1; W.coreSec = 7; for (let i = 0; i < 3; i++) R.pulse(W); assert.ok(W.sec >= 4); assert.ok(!W.move && !W.share && !W.autoBark, onOf(W));
+});
+test('a post chosen for new K-7s stays, and with automatic buying off the switches turn on and wait', () => {
+  const S = opening(4); S.post = 'beds'; R.pulse(S); assert.equal(S.sec >= 4, true); assert.ok(!S.share && S.post === 'beds');
+  const T = opening(3); T.dead = 1e9; const bark = JSON.stringify(T.bark); R.pulse(T, true); assert.ok(T.autoBark && T.move); assert.equal(JSON.stringify(T.bark), bark);
+});
+test('the first return by itself comes a pulse after its switch, once the Echo root has its points', () => {
+  const S = play('open', {goal:4, maxH:20}).state; S.autoMem = S.autoRet = false; let open = 0; for (; !R.retOpen(S) && open < 1e6; open++) R.advance(S, R.pulseMs(S)); assert.ok(S.autoRet && S.autoMem); assert.equal(S.returns, 0); S.life.sr = Math.max(S.life.sr, R.needRings(S)); assert.equal(S.life.graft.echo, 0);
+  R.pulse(S); assert.ok(S.life.graft.echo > 0); R.advance(S, R.pulseMs(S)); assert.equal(S.returns, 1);
+});
+test('in a stray turning a switch the core brings along stands as at home, and the others turn themselves on there', () => {
+  const S = begun('mind1', S => { S.autoGraft = S.autoBark = false; S.move = false; }); const go = T => { T.life.made = 1e300; T.wounds = R.HULL; T.held = true; for (let i = 0; i < 6 && T.sec < 4; i++) { T.life.made = 1e300; R.pulse(T); } return T; };
+  go(S); assert.ok(S.sec >= 4 && S.autoGraft && S.autoBark && S.move && S.share, onOf(S));
+  const H = orbiter(x => { x.told.orbit = 1; x.pts = 7; before(x, 'gardens1'); for (const k of ['roots1', 'bark1', 'mind1', 'grafts1']) x.tries[k] = {n:1, ms:1}; for (const k of SWITCHES) x[k] = false; }); assert.ok(R.beginTrial(H, 'gardens1')); go(H); assert.equal(onOf(H), 'share'); assert.ok(!H.autoEddy && !H.autoNext);
+});
+test('returns by themselves: at home open from the first possible return on, in a turning from the Long Current on, and then as soon as the rings are there', () => {
   assert.deepEqual([[4, 0, 9], [4, 0, 10], [5, 0, 10], [0, 1, 0]].map(([sec, w, k]) => { const S = R.newGame(0); S.sec = sec; S.winters = w; S.crew.beds = k; return [R.autoRetOpen(S), R.autoMemOpen(S)].join(); }), ['false,false', 'true,true', 'true,true', 'true,true']);
   assert.deepEqual([4, 5, 6].map(sec => { const S = begun('mind1', () => {}); S.sec = sec; S.crew.beds = 10; return [R.autoRetOpen(S), R.autoMemOpen(S)].join(); }), ['false,false', 'false,true', 'true,true'], 'a turning they did not come along into'); assert.equal(R.newGame(0).autoRet, false);
   const S = play('open', {goal:6, button:true, maxH:20}).state; S.life.sr = R.needRings(S) + 5; S.acc = 0; const off = twin(S), on = twin(S), low = twin(S), hand = twin(S); assert.ok(R.canReturn(S)); R.advance(off, 5000); assert.equal(off.returns, S.returns);

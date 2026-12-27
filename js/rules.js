@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.74.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.75.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -984,8 +984,17 @@ function markTrip(S){
 }
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 // hold: nothing buys itself on this pulse; what is there waits for the next one that may
+// Each switch turns itself on in the pulse it opens in (owner's pick, 2026-12-27), once for each game: after that it stands as the player leaves it. The Eddy's (S.autoEddy) and the one for the next turning (S.autoNext) start off: they decide where she goes.
+// Those a turning gets from the core stand as at home. After the Eddy studies and K-7s wait for their sections again, and that is no opening. Asked at every pulse, so it is a number with a bit for each
+const switchesOpen = S => (autoGraftOpen(S) ? 1 : 0) + (autoBarkOpen(S) ? 2 : 0) + (studyOpen(S) || S.winters > 0 || brings(S, 'mind') ? 4 : 0) + (S.sec >= 4 || S.winters > 0 || brings(S, 'gardens') ? 8 : 0)
+  + (autoMemOpen(S) ? 16 : 0) + (autoRetOpen(S) ? 32 : 0) + (autoHuskOpen(S) ? 64 : 0);
+function switchOn(S, was){
+  const now = switchesOpen(S) & ~was; if (!now) return;
+  if (now & 1) S.autoGraft = true; if (now & 2) S.autoBark = true; if (now & 4) S.move = true; if (now & 8 && !S.post) S.share = true;
+  if (now & 16) S.autoMem = true; if (now & 32) S.autoRet = true; if (now & 64) S.autoHusk = true;
+}
 function pulse(S, hold){
-  const L = S.life, K = pulseN(S); let kin = false;
+  const L = S.life, K = pulseN(S), open = switchesOpen(S); let kin = false;
   watch(S, hold); siteRun(S, hold);
   if (!hold) autoGrow(S);
   meetFeats(S);   // after the growths that buy themselves, so buying by hand meets none sooner
@@ -1016,6 +1025,7 @@ function pulse(S, hold){
     if (S.blaze > lit) setFree(S);
   }
   if (fireRests(S) && S.codes >= CODES_P) { S.kindled = true; kin = true; }
+  switchOn(S, open);
   if ((S.sec > was || kin) && !hold) autoSpend(S);   // a new section can put something new up for sale
   if (S.sec >= 3) S.done = true;
   if (S.trial !== '' && shareOf(S, 'roots') < 1) growthsOpen(S);   // there no placing opens them
@@ -1031,10 +1041,10 @@ function advance(S, ms, hold, see){
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; const was = see && S.trial === '' ? firsts(S) : Infinity;   // a turning won brings the normal game back, and nothing in it is new
-    pulse(S, hold); n++;
+    const ret = S.autoRet; pulse(S, hold); n++;   // ret: a switch that turned itself on in this pulse waits for the next, so the Echo root, new with it, gets its points before the first return
     if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game, or to the next turning
     else if (!hold && eddyGoes(S)) { doWinter(S); coreShare(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
-    else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). Under ward-lock echoes can't be spent, so a return would only throw a life away
+    else if (ret && S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). Under ward-lock echoes can't be spent, so a return would only throw a life away
     if (S.trial === '' && firsts(S) > was) { see.left = left; see.sec = firsts(S) - was > 1 ? coreSeen(S) : 0; break; }
   }
   return n;
@@ -1100,7 +1110,7 @@ function setPace(S, p){ if (!PACES.includes(p) || !paceOpen(S, p) || (p > 1 && !
 // While stored time runs, the buying switch decides whether anything buys itself.
 // slow: a pop-up is open, so nothing comes from the store; the switch still holds, or what was saved up would be spent meanwhile
 const resting = S => S.pace > 1 && !S.buy;
-// Stored time stops when a section opens that never was open before, and when returns open for the first time: switches that come then would stay off for the rest of it.
+// Stored time stops when a section opens that never was open before, and when returns open for the first time: the player may want to see it, and until 0.74.0 the switches that come then stayed off for the rest.
 // Only in the normal game, and not while buying rests, when no switch does anything
 const firsts = S => coreSeen(S) * 2 + (S.winters > 0 || S.returns > 0 || retOpen(S) ? 1 : 0);
 function flow(S, ms, slow, see = {}){   // see: as in advance

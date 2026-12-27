@@ -1,6 +1,6 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0 and 0.73.0: what older builds up to 0.29.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0 and 0.75.0: what older builds up to 0.36.0 do with a newer save.
 
 **Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
 
@@ -37,3 +37,11 @@ Moved word for word from `restore-points.md` with 0.60.0 and 0.73.0: what older 
 **Going back past 0.28.0:** nothing is lost. Older builds count every K-7 at the listening roots at once and show the log newest first.
 
 **Going back past 0.29.0:** 0.28.0 loads the save, but drops everything placed in the core and the Whorls, takes the highest step of the fire ever burnt for the number of core memories, and feeds only the fire with the five upgrades. Copy the save first.
+
+**Going back past 0.36.0:** 0.35.0 loads the save, but drops the statistics in the tally, the lock on the Gardens and waiting K-7s past 99. The goal is found again in the Ship log back in 0.36.0. Copy the save first.
+
+**Going back past 0.35.0:** older builds load the save, but drop the extra levels, the ward-lock and the tally. Back in 0.35.0 the goals met are found again in the Ship log; the extra levels have to be made anew. Copy the save first.
+
+**Going back past 0.34.0:** older builds load the save, but a game that has gone back into the Eddy from Tessaly has to arrive in orbit again there, and its switch for husks starts off.
+
+**Going back past 0.29.4, 0.29.3 or 0.29.2:** nothing is lost: pictures draw power as before, echoes and extra root points are spent in the old order, Tessaly no longer waits.

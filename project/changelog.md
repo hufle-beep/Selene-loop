@@ -2,6 +2,20 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.75.0 (2026-12-27): switches that turn themselves on
+Pick: "1. Switches turn themselves on" of the options for what is left of steps 4 to 6, https://claude.ai/artifact/Ffvi5X2g54Kpk8joyoZKa7; the words after a first look.
+- **Seven switches turn themselves on in the pulse they open in:** Roots, deadwood, moving on from study to study, sharing out K-7s, returns, echoes, husks. Once for each game: one turned off stays off, through returns, the Eddy and a reload. In a stray turning those the core brings along stand as at home, and the others turn themselves on there. The Eddy's switch and the one for the next turning start off as before.
+- **"Return by itself" turned on by hand** turns on "Spend by itself" for echoes as well. Returns without echoes made less sap than no returns.
+- **The four pop-ups about new switches are gone;** What is new says it. Nine story texts have new words by Fable (the starred mix).
+- **Measured,** visits of 10 minutes every 3 hours, six start times: orbit after 15.4 h on average in place of 20.1. Always open 11.2 h as before. A visitor of 3 minutes reaches orbit after 13.35 h in place of 27.87.
+- **Found while building:** a return in the very pulse its switch came left the Echo root empty, so the first return brought less and the kindling came 0.15 h later. It waits a pulse now.
+- **Good to know:** a game always open has enough rings at the tenth K-7, so the first return follows its story at once.
+- **Saves:** no new entry, the same format and version. Games under way keep their switches as they were.
+- **Balance:** no number changed. The pinned times with visits moved with the pick, listed in `pacing.test.js`; no pinned time always open moved.
+- **Tests:** new ones for every switch, for older saves, the Eddy, the turnings and the pages; 394 and 2,629 browser checks, green in the second complete run. The first stopped because three groups (`fresh`, `grafts`, `chart`) still expected switches that start off.
+- **Planted faults:** 9 possible, all caught.
+- **Cold review:** no wrong rule. Fixed: the news forgot that the switch for the next turning starts off; a very old game with the echo switch turned off early gets it back turned on, and the note says so now.
+
 ## 0.74.0 (2026-12-27): the wait shown, one store, no holding
 Pick: "1. All four" of the options for the owner's four points, https://claude.ai/artifact/UgygFsv6XH8nSCUjWoERZr; the words and the look after a first look.
 - **The wait before the landing** stands in the bar at the top, "Tessaly: the way down opens", with the minutes left (`seedsLeft`). It was there before, 10 minutes after orbit, and nothing said so.
@@ -86,25 +100,3 @@ Pick: "A. Healed wood and quiet news" of the options for step 2, https://claude.
 - **What is new:** a list at the top of More with the newest five builds, one to three short lines each, and a dot on More after an update until it has been opened. No pop-up. A line about a section not reached yet stays out of sight.
 - **Already repaired,** still on the roadmap by mistake: the help on the lights and the Plumb root's texts (0.55.0), the falls of the Thorns and the Long Current in a turning (0.49.0), "Said first" (0.62.0). Checked again on 0.65.0; no fall can be lost any more, because in all 23 turnings the Watch is still closed at the first time through the Eddy.
 - **Rules, balance, pace and saves:** no change. The device settings hold one new entry, `news`.
-
-## 0.65.0 (2026-12-27): story and advice
-Picks: "A. All of it" of the options for step 1, https://claude.ai/artifact/XvSFy3HPGi364H6SA5y284; the pop-up and the lines after a first look.
-- **When to return:** on the way to orbit the advice comes as soon as the button is lit, and names Return by itself while it is off. Hours to orbit for who follows it, 0.64.0 first: always open 20.4 and 16.5; visits of 10 minutes 36.1 and 28.0, 45.0 and 28.0, 44.5 and 37.0; of 5 minutes 47.5 and 42.9. Two stray turnings, always open and with visits, came 4 to 11 h sooner too. In orbit the hint on slow rings stays, and under ward-lock there is none.
-- **Move on by itself:** the page says what it is worth while it is off. Off, visits of 10 minutes take 8 to 15 h longer with the cheapest study picked anew all through each visit, 24 h with one study kept until it is full.
-- **Moments told before orbit,** 12 games with visits (by hand, by the advice, by themselves): "An unexpected yield" 12, "A question of number" 12, "Cause found" 10. The first two also come from the second and third return on once the Ember Crown is open, the last after one return.
-- **She grows more slowly:** full size at 235 core memories in place of 110. "More of her" and "Like a bud" never came in the same moment in these 12 games; in 0.64.0 they did in 10 of 16.
-- **A pile of stories is one pop-up:** from three on a list, read in order, one by one or later. Up to 17 opened in a row before. Those put off are marked New in the Ship log, with a button that leads to the first.
-- **No story is lost when the app closes:** each slot keeps the unread ones beside the save (`seleneloop.tales.N`), and they come again.
-- **Settled:** the app keeps updating by allowing it on the owner's phone, done only once an update is refused; no code change. Updates install clean (owner), so that part of the phone test is done. Google's free account takes new app names only.
-- **Balance and save:** no change. One pinned bot time moved with the advice: the bot that follows it reaches the Ember Crown after 6.33 h in place of 6.93.
-- **Cold review:** nothing high, 2 medium, 11 low. Fixed: "Cause found" waited for six returns more after a late "An unexpected yield", now three; the Log's dot could light with nothing new to find; the list of stories came before the report on time away; a story counted as read behind the bottom bar; the order after a reopening; an earlier state of the same game lost its marks; "It remembers lying down" could follow "Cause found"; the help ignored the ward-lock. **Different from the options:** who has heard "Like a bud" keeps seeing her full-grown, so the picture never contradicts it.
-- **Planted faults:** 5, 4 caught, the other is the known harmless one at `SLOW_MS`.
-
-## Notes alone, still 0.64.0 (2026-12-27): a place for every open item
-Pick: "Yes, all as proposed", after https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s.
-- **The roadmap** holds only what is open: two things for the owner, six steps before the story goes on, then the five story beats in the owner's order. All 169 finds from other games have a place. The old roadmap moved word for word to `roadmap-done.md`.
-- **New on it:** registering the app with Google (worldwide from January 2027), and loose items from the cold reviews and the ideas document.
-- **Closed,** with their numbers under "Looked at and dropped": seven items and 25 finds.
-- **Measured on 0.64.0** with 21 test games: two of WARDEN's moments are never told before orbit with returns by hand and visits, she is full-grown in one moment with returns by themselves, and the hint when to return costs up to 11 h.
-- **The handover:** "Stored time" moved word for word to `measured.md`; 33,700 characters in place of 34,995.
-- **Tests:** one new, so that no find can get lost. The game, its balance and its saves are untouched.
