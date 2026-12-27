@@ -38,7 +38,7 @@ The first part is done with 0.71.0: the switches choose better. All upgrades wer
 
 ### 6. Checks to trust before the next big save change
 - The app is published after a merge without running the game's tests.
-- **The full check on a busy machine:** three of four complete runs stopped at 0.72.0 and at 0.73.0, mostly each at another place. In `saves` a page was not there after a reload; the cause is open, and the check now says what it finds.
+- **The full check on a busy machine:** at 0.74.0 six complete runs stopped or failed before a green one; four causes were found and repaired. Still open: two halts at 0.74.0 (`outgrown`, `autos`), and at 0.72.0 a page that was not there after a reload, in `saves`.
 - Old test saves played on under the old and the new rules, to list every difference.
 - Planted faults for the code that saves the game; today they cover the rules alone.
 - A table of when each thing is first reached, a limit for how long nothing new may happen, a check for upgrades that do nothing.
