@@ -3,11 +3,12 @@
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
 ## 0.67.0 (2026-12-27): more sound
-Pick: "A. Great moments and quiet rings" of the options for step 3, version 1 of each sound, https://claude.ai/artifact/UDTGcz4iG7M5LJZizD7RkH; the lines after a first look.
+Pick: "A. Great moments and quiet rings" of the options for step 3, with other sounds, https://claude.ai/artifact/UDTGcz4iG7M5LJZizD7RkH; the lines after a first look.
 - **Four new sounds:** a ground won on the Watch, every tenth step of the fire, a time through the Eddy, and a ring that closes once nothing has sounded for ten minutes. A story pop-up or a return by hand in the same moment is heard in their place. What came in time away stays silent, and so do returns she makes by herself.
-- **Return and story** got overtones, because most of both lay below what a small speaker plays. Worked out for one that ends at 500 Hz: a return 10 dB louder, a story 6. No phone was measured.
+- **All seven sounds are new and organic:** branches, a campfire, a breath through a hollow tree, a drop in a forest pool, a tree that lies down in leaves, a leaf that unfolds, a seed pod. The first set rang too much like metal (owner). Made on the owner's PC with Stable Audio 3.0 Medium; takes picked by ear, https://claude.ai/artifact/TCtgW2BkEsz8pXe5hEJGFg. The share of the higher tones that hum on fell from 93% to under 1% for a won ground, 67% to under 1% for the fire, 60% to 1% for a story.
+- **Return and story** no longer lie below what a small speaker plays. Worked out for one that ends at 500 Hz: a return 10 dB louder than in 0.66.0, a story 6. No phone was measured.
 - **On the way to orbit,** always open: 134 sounds in place of 73, the longest silence 21 minutes in place of 78 (test games with the candidate rules, before the build).
-- **Size:** seven files, 102 KB together, 51 before.
+- **Size:** seven files, 101 KB together, 51 before.
 - **Tests:** the check that failed once in 0.66.0, "a return that brings a story moment", had a gap in its timing: a look of the game between two steps told the story first. Closed; the game was right.
 - **Rules, balance and saves:** no change.
 
