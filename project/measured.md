@@ -283,6 +283,10 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 ## The Ship log's years, moved from the handover on 2026-12-27
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
 
+## Automation, moved from the handover with 0.71.0
+- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, `autoRetOpen`; never opened without the switch for echoes: returns alone took 51.0 h to orbit, both 31.2. `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy goes by itself only on the way to Tessaly (`homeSelf`, 0.57.0). Bots: `{ret:true}`.
+- `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
+
 ## The oldest finds of the cold reviews, moved from the checklist on 2026-12-27
 - 0.2.0 (planted faults): effect texts and a return at exactly the rings needed had no test.
 - 0.3.0 (cold review): inherited names such as `constructor` in id lists of a tampered save, "off by default" against "chosen off" in old saves, and the root `README.md` when a rule changes.

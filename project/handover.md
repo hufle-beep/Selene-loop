@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.70.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): step 4's last part, the numbers explained (options are laid out, no pick), then 5 and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.71.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): first the picked 0.72.0 (steps 3 and 4: buttons, volume); then step 4's last part, the numbers explained (options are laid out, no pick), the rest of 5, and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -127,7 +127,7 @@ How it works: `measured.md`. Every bowl of its picture is taken.
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `graftAuto` is what the switch may place: every open root, without the Ember root while the lit tree waits for the codes (`fireRests`).
-- The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. 
+- The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`), the two marked `late` (Sapwood, Deep) once the others are full and the Plumb root after them (`rootKey`, 0.71.0). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. 
 - **Like last life** (0.21.0): `S.follow`, `S.plan`; how the order is kept and what waits for the player: `measured.md`.
 
 ## Without a last level, after orbit (0.51.0, 0.52.0)
@@ -141,7 +141,7 @@ Plumb root `below`, study `sum`: `measured.md`.
 
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
-- `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest (or like the last return; both within `AHEAD`, see Act II). `S.crew` holds how many work at each of `POSTS`; no return takes one away.
+- `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest, the `late` ones (sap lines, root beds) counted `BEHIND` 4 higher since 0.71.0 (or like the last return; both within `AHEAD`, see Act II). `S.crew` holds how many work at each of `POSTS`; no return takes one away.
 
 ## The kindling (0.22.0)
 Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
@@ -190,7 +190,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Six `GROUNDS` of `WAVES` 20 fights with `PACK` 10 boarders; the last is `STRONG` x3. Three are aboard Selene, three in the hive ship (`hive:true`, from `HIVE` on). When she is clear the hive ship opens, when the hive's nerve is cut (`hiveLoose`) the fight is over.
 - `watchTick` plays one second, `watch` as many as have passed at a pulse, so time away gives the same. A fallen Thorn rests `REST` 30 s, and the ground starts over. Strength, strikes and husks per fight are in `FOES`, the Thorn in `THORN`.
 - `HUSKS`: hooks, plates and salve, for the Thorns alone since 0.29.0 (x1.12 a level, 10 g and x1.2 each). The Contested Boughs in the core (`nerve`) also give the Thorns x1.25 a level and one more count for each pulse.
-- `autoHusk` comes with the Watch since 0.54.0 (`autoHuskOpen`) and stays through the Eddy, cheapest first (`huskNext`). Off at the start like every switch.
+- `autoHusk` comes with the Watch since 0.54.0 (`autoHuskOpen`) and stays through the Eddy. `huskNext`: the cheapest first, with hooks at `HOOK_FIRST` .2 of their price since 0.71.0, so husks can lie waiting for the next hook (`ready` lights no dot then). Off at the start like every switch.
 - Once the hive is loose husks buy nothing more (`huskOpen`).
 - **The hive before Tessaly** (0.54.0, owner's pick): boarders can't leave the Eddy, so `pulse` opens Tessaly only once `hiveLoose`. `atEdge`: only the hive is missing; the hint rests.
 - **The chart of the system** (0.54.0): `SCANS`, `S.scan` in ms, counted in `pulse` from Tessaly on (`scanning`); `mapped` is part of `arrived` and of the last mark, `chartHtml` draws it (`CHART_X`, `CHART_PIC`). Not in the turnings. Story moments met while away: ask for what is done and never for what is under way (`scanTold`). **Lore (owner):** she left from 500 light-years away at relativistic speed; about 700 years passed outside, so the Root-Kin's chart is 1,200 years old. The anomaly is unexplained. Scripts, texts: `hive-first/`.
@@ -213,8 +213,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 ## Automation (older rules: `measured.md`)
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner). `S.auto` is read by nothing; it stays in the save for older builds.
 - Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), and since 0.57.0 (owner's pick, an exception) the switch for Roots comes with them (`autoGraftOpen`; in a turning with the Bark), then come those with the Heartwood for deadwood (`autoBarkOpen`), and with the first possible return both switches of the Grafts page (`graftSelf`, 0.49.0, owner's pick), for grafted memory (`autoMemOpen`) and returns. In a turning those two still come with the Ember Crown and the Long Current, or along with Faint memory won. WARDEN's move-on switch comes with WARDEN, as before.
-- `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 - All switches start off, and each game keeps its own (owner, 2026-12-22).
 - Taking root points back, all or one (`ungraft`, 0.45.1), switches automatic Roots off, or they would be placed again on the next pulse.
-- **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, `autoRetOpen`; never opened without the switch for echoes: returns alone took 51.0 h to orbit, both 31.2. `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy goes by itself only on the way to Tessaly (`homeSelf`, 0.57.0). Bots: `{ret:true}`.
+- **Returns by themselves** (`S.autoRet`, `homeSelf`): `measured.md`.
 - **Spend echoes** (`spendEchoes`): `measured.md`.

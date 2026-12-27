@@ -21,7 +21,7 @@ function play(style, o = {}){
     if (R.rings(S) !== lr) { lr = R.rings(S); lastRing = t; }
     if (S.fight) { if (S.fight.g !== won) { won = S.fight.g; at['ground' + won] = +(t / 3600e3).toFixed(2); big.push(t); } if (!at.orbit && R.arrived(S)) at.orbit = +(t / 3600e3).toFixed(2); }
     if (!online()) continue;
-    if (R.watchOpen && R.watchOpen(S)) { if (R.autoHuskOpen(S)) { if (!S.autoHusk) { S.autoHusk = true; taps++; } } else R.spendHusks(S); }   // husks are spent by hand, cheapest first, until Tessaly brings the switch
+    if (R.watchOpen && R.watchOpen(S)) { if (R.autoHuskOpen(S)) { if (!S.autoHusk) { S.autoHusk = true; taps++; } } else R.spendHusks(S); }   // husks are spent by hand, in the order of the switch, until Tessaly brings the switch
     if (S.sec >= 3 && R.studyOpen && R.studyOpen(S)) { if (o.desk) { if (S.desk !== o.desk) { R.choose(S, o.desk); taps++; } } else if (!S.move) { S.move = true; taps++; } }   // desk: every point to one study
     if (S.sec >= 4 && R.shareOut && (o.post ? S.post !== o.post : !S.share)) { if (o.post) R.sendTo(S, o.post); else R.shareOut(S); taps++; } if (o.like) S.asLast = true;   // post: every seedling to one place, as far as AHEAD lets it; like: shared by the last return
     if (o.eddy && R.homeSelf && R.homeSelf(S) && !S.autoEddy) { S.autoEddy = true; taps++; }   // eddy: the Eddy by itself, as soon as its switch is there; what is past Tessaly is left to winter

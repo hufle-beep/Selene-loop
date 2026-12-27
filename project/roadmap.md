@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.70.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.71.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -21,9 +21,10 @@ Done with 0.66.0. Open, options later:
 - **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
 ### 3. More sound
-Done with 0.67.0 and 0.68.0 (music). Open, options later: a volume setting, a switch for each sound, a piece of music for each act, music that changes with the game.
+Done with 0.67.0 and 0.68.0 (music). **Picked, the next update:** a volume slider each for sounds and music, together with step 4's buttons. Open, options later: a switch for each sound, a piece of music for each act, music that changes with the game.
 
 ### 4. Seeing ahead
+**Picked (owner, 2026-12-27), the next update, 0.72.0:** "Use stored" and Pause over Selene, in reach on every page and when scrolled; Pause also stops time away used at once. The look is approved. Trial, picture: `anytime-volume/` in the shared folder.
 Stored time that stops is done with 0.70.0, with a pause button and a slider. The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. Still open (numbers: https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r):
 - **The numbers explained:** the 13 sources of sap on one page, and the upgrades that can still grow (7 of 44 on first reaching orbit).
 - **Switches that turn themselves on when they open:** 1e124 sap in place of 1e59 in 8 hours from the Heartwood, also in time away. It needs a new entry in the save.
@@ -33,7 +34,8 @@ Stored time that stops is done with 0.70.0, with a pause button and a slider. Th
 - **Battery** of the look ahead on a real phone.
 
 ### 5. Upgrades that do too little
-Pod reserve changed the time to orbit by 0.01 h at most (0.30.0), Bark plates cost 0.16 h (0.31.0). All upgrades are measured again first.
+The first part is done with 0.71.0: the switches choose better. All upgrades were measured on 0.70.0: https://claude.ai/artifact/3SWxzXY7FrDTvfJMHpoiDq; scripts: `weak-upgrades/` in the shared folder. Still open, options later:
+- **Upgrades without a last level** that add little, **weak places in the core**, and the **later rounds of the turnings**.
 
 ### 6. Checks to trust before the next big save change
 - The app is published after a merge without running the game's tests.
