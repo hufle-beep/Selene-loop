@@ -25,6 +25,12 @@ test('no tokens or private keys in the repository (the app key is the one except
   for (const f of files) { assert.ok(!/\.(pem|p12|jks|env)$|secrets?\.json$/.test(f) && (!/\.keystore$/.test(f) || f === 'android/seleneloop.keystore'), f); if (!/\.(png|webp|woff2|mp3|keystore)$/.test(f)) assert.ok(!/gh[pousr]_[A-Za-z0-9]{30}|github_pat_[A-Za-z0-9_]{30}|sk-[A-Za-z0-9-]{30}|BEGIN [A-Z ]*PRIVATE KEY/.test(read(f)), f); }
 });
 test('the docs every push changes stay small', () => { for (const [f, max] of [['handover', 35000], ['roadmap', 20000], ['changelog', 20000], ['restore-points', 20000]]) assert.ok(read(`project/${f}.md`).length < max, f); });
+test('every find from other games has exactly one place on the roadmap', () => {   // 2026-12-27: loose items had been lost sight of
+  const span = (k, a, b) => Array.from({length:b - a + 1}, (_, i) => k + (a + i)), rows = read('project/roadmap.md').split('## The 169 finds')[1].split('\n## ')[0].split('\n').filter(l => /^\| (Built|Step|Open|Closed)/.test(l));
+  const got = rows.flatMap(l => l.split('|')[2].trim().split(', ')).flatMap(x => { const m = /^([QNWVU])(\d+)(?:-\1(\d+))?$/.exec(x); assert.ok(m, x); return span(m[1], +m[2], +(m[3] || m[2])); });
+  const all = [...span('Q', 2, 12), ...span('Q', 14, 41), ...span('N', 4, 72), ...span('W', 1, 41), ...span('V', 1, 12), ...span('U', 1, 8)];   // Q1, Q13 and N1 to N3 went in with 0.35.0, before the list
+  assert.equal(all.length, 169); assert.deepEqual(got.sort(), all.sort());
+});
 test('no e-mail addresses in the repository', () => {
   for (const f of execSync('git ls-files -co --exclude-standard', {cwd:root}).toString().trim().split('\n').filter(f => fs.existsSync(path.join(root, f)) && !/\.(png|webp|woff2|mp3|keystore)$|OFL-/.test(f))) for (const [m] of read(f).matchAll(/[\w.+-]+@[\w-]+\.(?:com|org|net|hu|io|dev|me)\b/g)) assert.equal(m, 'noreply' + '@anthropic.com', f);
 });

@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Notes alone, still 0.64.0 (2026-12-27): a place for every open item
+Pick: "Yes, all as proposed", after https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s.
+- **The roadmap** holds only what is open: two things for the owner, six steps before the story goes on, then the five story beats in the owner's order. All 169 finds from other games have a place. The old roadmap moved word for word to `roadmap-done.md`.
+- **New on it:** registering the app with Google (worldwide from January 2027), and loose items from the cold reviews and the ideas document.
+- **Closed,** with their numbers under "Looked at and dropped": seven items and 25 finds.
+- **Measured on 0.64.0** with 21 test games: two of WARDEN's moments are never told before orbit with returns by hand and visits, she is full-grown in one moment with returns by themselves, and the hint when to return costs up to 11 h.
+- **The handover:** "Stored time" moved word for word to `measured.md`; 33,700 characters in place of 34,995.
+- **Tests:** one new, so that no find can get lost. The game, its balance and its saves are untouched.
+
 ## 0.64.0 (2026-12-26): pictures and true words
 Picks: "Pictures and true words", option 1 of the options after 0.63.0; "Pictures, and the marked texts" after a first look (texts by Fable, pictures already in the game).
 - **The Log:** the Shattered Bark and the Ember Crown have a picture too, the last two sections without one. The tree there carries as many flames as the fire has steps.
@@ -103,11 +112,3 @@ Pick: "Roots switch and the Eddy", option 3 of the options after 0.56.0. Texts b
 - **Cold review,** no serious finding, seven smaller ones. Fixed: games past those moments never heard of the switches; with the switch on, core memories set by the button, or waiting when it was switched on, did not place themselves; three lines of `README.md` and one of the help were untrue; a test and a test title that proved or said the wrong thing. Left as it is: "Where the stars keep still" still ends on core memories that "are yours to place", which holds while the switch is off.
 - **Planted faults:** 12, 11 caught; the twelfth is the known harmless one in `eddyGoes`.
 - **Save:** no new entry and no new version. The switch is `autoEddy`, the one of the turnings: no turning can be won before Tessaly is reached, so it never means both at once. If it is on when the first turning is won, it is on in the next ones too.
-
-## 0.56.0 (2026-12-26): Selene's tips grow into the ring
-Pick: option 1 of the options after 0.55.0, "Selene's tips and ring", which the owner had asked for on 2026-12-24 with four tips marked. First look: approved ("yes").
-- **The four tips meet:** fully grown, they end in one spot inside the ring's wood. Before, they stopped 3 to 4% of her length away from it.
-- **The ring is whole:** the two arms crossed as she grew and tore a hole where they meet, seen from behind, half grown too. Their ends now move and never turn.
-- **The wood at that spot:** both arms' wood runs on and passes into the other's, in place of a hard line and a dark patch, at every stage of her growth. While wounds near there are open it is taken from close by, or a wound would show twice.
-- **Tests:** two new ones, both on her shape. The first fails with the shape of 0.55.0.
-- **Rules, balance, pace and saves:** no change. Her file stays the same size, 210 KB.

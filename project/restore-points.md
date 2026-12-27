@@ -6,6 +6,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
+**The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
+
 **Going back past 0.64.0:** nothing is lost. The save is the same.
 
 **Going back past 0.63.0:** older builds load the save, but drop the levels of the five memories of Act II; the echoes in them are gone. Copy the save first.
@@ -139,6 +141,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.64.0 (`79fc6c6`) | pictures in the Log and in 14 more stories |
 | 0.62.0 (`bbc7890`) | the whole site on Tessaly |
 | 0.59.0 (`8117578`) | quick trips through the Eddy before Tessaly gain nothing |
 | 0.58.0 (`6d4e643`) | the first sounds |

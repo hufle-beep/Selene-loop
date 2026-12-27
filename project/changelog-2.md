@@ -2,6 +2,14 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.56.0 (2026-12-26): Selene's tips grow into the ring
+Pick: option 1 of the options after 0.55.0, "Selene's tips and ring", which the owner had asked for on 2026-12-24 with four tips marked. First look: approved ("yes").
+- **The four tips meet:** fully grown, they end in one spot inside the ring's wood. Before, they stopped 3 to 4% of her length away from it.
+- **The ring is whole:** the two arms crossed as she grew and tore a hole where they meet, seen from behind, half grown too. Their ends now move and never turn.
+- **The wood at that spot:** both arms' wood runs on and passes into the other's, in place of a hard line and a dark patch, at every stage of her growth. While wounds near there are open it is taken from close by, or a wound would show twice.
+- **Tests:** two new ones, both on her shape. The first fails with the shape of 0.55.0.
+- **Rules, balance, pace and saves:** no change. Her file stays the same size, 210 KB.
+
 ## 0.55.0 (2026-12-26): how Act II ends
 Pick: option 1 of the options after 0.54.0, "Finish Act II's story", with the owner's ending: "The story ends with Selene starting to grow the prefabricated houses and buildings for the colony, and preparing to pick the initial colony site. Not waking the sleepers before everything is established so they wake to ready homes." First look: version A of both texts (Fable), the view "from the Crown", drawn again in a more realistic look.
 - **"Grown to be carried",** a new last moment of Act II, in orbit, also for games that were there before. "Here Act II ends" moved to it from the entry of year 480.
