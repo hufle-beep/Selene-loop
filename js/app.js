@@ -22,11 +22,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.76.0', x:[['In the browser, the first tap after a standstill now counts. It used to do nothing.']]},
   {v:'0.75.0', x:[['Each switch now turns itself on when it opens. Games under way keep theirs as they were.'], ['Turning on \u201cReturn by itself\u201d also turns on \u201cSpend by itself\u201d for echoes.', 4], ['The switches for the way ahead, on the Eddy\u2019s page, still start off.', 7]]},
   {v:'0.74.0', x:[['Fresh in orbit, the bar at the top counts down to the way down to Tessaly.', 10], ['Tessaly is now the last button in the row of pages.', 10], ['Stray turnings can no longer wait. Stored time goes along and comes home with the core.', 10]]},
   {v:'0.73.0', x:[['A tap on the sap number at the top shows everything that makes sap, line by line.'], ['It also names the upgrades that can still grow.']]},
   {v:'0.72.0', x:[['\u201cUse stored\u201d and Pause are over Selene on every page, also when it is scrolled.'], ['Pause also works while time away is used at once. The rest goes into the store.'], ['Sounds and Music each have a volume slider under More, shown while they are on.']]},
-  {v:'0.71.0', x:[['Roots that place themselves fill the Sapwood and Deep root last.'], ['K-7s that share themselves out keep the sap lines and the root beds 4 behind the others.', 4], ['Husks that spend themselves go to Thorn hooks first.', 9]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -205,19 +205,20 @@ const part = (f, ...a) => { try { f(...a); } catch (e) { FAULT.report(e && e.mes
 const STILL = 3000, WAIT = 1500, NO_ANSWER = 5000, LOCKS = navigator.locks && navigator.locks.query ? navigator.locks : null;
 let beat = Date.now(), asking = 0, claim = null;   // beat: when this page last ran. asking: the number of the question that is open, 0 without one. claim: {base, own}, the names of the locks this page took
 function hold(i){   // a question still open was about the slot as it was, so it ends here
-  beat = Date.now(); asking = 0; if (APP || !LOCKS) return; if (claim) claim.free(); const c = claim = {base:K.slot(i), own:`${K.slot(i)}.${Math.random()}`}, till = new Promise(f => { c.free = f; });
+  beat = Date.now(); asking = 0; tapped = null; if (APP || !LOCKS) return; if (claim) claim.free(); const c = claim = {base:K.slot(i), own:`${K.slot(i)}.${Math.random()}`}, till = new Promise(f => { c.free = f; });
   LOCKS.request(c.own, () => till).catch(() => {}); LOCKS.request(c.base, {steal:true}, () => till).catch(e => { if (claim === c && !halted && e && e.name === 'AbortError') elsewhere(); });   // own tells which of the lock holders this page is
 }
 function stood(){ const now = Date.now(), gap = Math.abs(now - beat); beat = now; return gap >= STILL; }   // whether this page has stood still since it last asked itself
 function sure(){   // false while it is not known whose the slot is: nothing is played or saved then
   if (APP || halted) return true; if (stood()) ask(); return !asking;
 }
-let asked = 0;
+let asked = 0, tapped = null;   // tapped: the last tap made while the question was open. It counts once the answer is there (0.76.0)
+function answered(){ if (asking || !tapped || !sure()) return; const f = tapped; tapped = null; f(); }
 function ask(){   // whoever stands still again meanwhile asks anew, and the older answer no longer counts: see sure
-  const n = asking = ++asked, c = claim, on = () => { if (asking === n) asking = 0; }, later = () => setTimeout(on, WAIT);
+  const n = asking = ++asked, c = claim, on = () => { if (asking === n) asking = 0; }, done = () => { on(); answered(); }, later = () => setTimeout(done, WAIT);
   if (!LOCKS || !c) { later(); return; }
-  setTimeout(on, NO_ANSWER);   // no answer: it goes on as a browser without locks would
-  LOCKS.query().then(q => { if (asking !== n) return; const me = q.held.find(x => x.name === c.own), b = q.held.find(x => x.name === c.base); if (!me) { later(); return; } on(); if (!halted && !(b && b.clientId === me.clientId)) elsewhere(); }, later);
+  setTimeout(done, NO_ANSWER);   // no answer: it goes on as a browser without locks would
+  LOCKS.query().then(q => { if (asking !== n) return; const me = q.held.find(x => x.name === c.own), b = q.held.find(x => x.name === c.base); if (!me) { later(); return; } on(); if (!halted && !(b && b.clientId === me.clientId)) elsewhere(); answered(); }, later);
 }
 function elsewhere(){ halted = true; stopped = elsewhere; alone({h:'Open somewhere else', x:'<p>This slot is being played in another tab, so this one has stopped to keep the save safe.</p>', b:[['Play here instead', () => location.reload()]]}); }
 const others = i => [1, 2, 3].filter(n => n !== i).map(n => [`${get(K.slot(n)) ? 'Play' : 'New game in'} slot ${n}`, () => { if (open(n)) go('grow'); }]);
@@ -1301,13 +1302,19 @@ const ACT = {
       say({h:`Load it into slot ${slot}?`, x:versus(c, 'The text'), b:[['Load it', () => load(c)], ['Keep this game']]}); }], ['Cancel']]}); },
 };
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || !sure()) return;
-  if (b.dataset.dlg != null) return void ((e.timeStamp - shown >= HOLD || performance.now() - shown >= 2000 + HOLD) && guard(closeDlg, +b.dataset.dlg));   // when the tap was made counts, also on a phone that is busy just then. The second half is for a browser whose events carry another clock
+  const b = e.target.closest('button'); if (!b) return;
+  const due = e.timeStamp - shown >= HOLD || performance.now() - shown >= 2000 + HOLD;   // for a pop-up: when the tap was made counts, also on a phone that is busy just then. The second half is for a browser whose events carry another clock
+  if (sure()) return tap(b, due);
+  const pop = !!b.closest('#dlg');   // several taps meanwhile count as one, none reaches under a pop-up that has come since, and a page drawn anew has the same button again
+  tapped = () => { const x = b.isConnected ? b : !pop && [...document.querySelectorAll('button')].find(e => !e.closest('#dlg') && ['tab', 'act', 'id', 'v'].every(k => e.dataset[k] === b.dataset[k])); if (x && !x.disabled && $('dlg').open === pop) tap(x, due); };
+});
+function tap(b, due){
+  if (b.dataset.dlg != null) return void (due && guard(closeDlg, +b.dataset.dlg));
   if (busy && !halted && b.dataset.act === 'hold') return void (pausing = true);
   if (halted || (busy && b.dataset.act !== 'buying')) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.act) guard(() => { ACT[b.dataset.act](b.dataset.id, b.dataset.v); changed(b.dataset.act); beats(); draw(); });
-});
+}
 document.addEventListener('input', e => { const i = e.target.id; if (i === 'usen') guard(() => { useN = +e.target.value; drawUse(); }); else if (i === 'svol' || i === 'mvol') guard(setVol, i, e.target.value); });
 document.addEventListener('change', e => { if (e.target.id === 'svol') guard(sound, 'feat'); });   // let go: this is how loud it is now
 $('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; guard(() => { const d = dlgAct, l = d && btns(d), i = l ? l.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= Math.max(0, BANK_MAX - S.bank)) closeDlg(0); } else closeDlg(i >= 0 ? i : null); }); });   // Escape keeps time away stored, and does nothing when some of it would be lost
@@ -1329,5 +1336,5 @@ for (const e of ['click', 'keydown']) { addEventListener(e, soundReady, {passive
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
 setInterval(step, TICK); setInterval(sure, 1000); setInterval(musicStep, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, goal, wayAhead, sapFrom, growFrom, canGrow, sapText, get asleep(){ return asleep; }, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC}; }};   // for the browser checks
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, goal, wayAhead, sapFrom, growFrom, canGrow, sapText, get asleep(){ return asleep; }, get asks(){ return {open:!!asking, tapped:!!tapped, late}; }, say, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC}; }};   // for the browser checks
 }
