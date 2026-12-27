@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.62.1 (2026-12-26): two open tabs, and a mark in each save
+Pick: "Tabs and mark", option 1 of the options for the small technical repairs after 0.62.0.
+- **Two open tabs on one slot:** a tab that stood still for 3 s or more could wake up, still read the old save and write it over the newer game of the other tab. It now asks the browser which tab the slot belongs to before it plays or saves (Web Locks). Without locks it waits 1.5 s for the messages on their way. The Android app has only one page and never asks.
+- **Measured** with one tab held up on purpose: the newer game was lost in 8 of 16 tries in 0.62.0, in 3 of 16 with the wait alone, and in 0 of 12 with the repair as built, half of them on a busy computer.
+- **A mark in each save:** `by`, the version that wrote it. It changes nothing in the game, and loading drops it.
+- **Save:** 14 characters more, 9,532 in place of 9,518 for the fullest site. All 45 test saves load to the same game as in 0.62.0, and 0.61.0, 0.55.0, 0.45.0, 0.30.0 and 0.20.0 treat them alike with and without the mark. The save version stays 9.
+- **Closed without a change:** wildlife that learns up to 90% (20.2 h in place of 20.0 with the Thorns shared out evenly, 88.6 in place of 50.8 all on one way), and a newly opened root going to its old place at once (orbit at most 11 minutes sooner).
+- **Left as it is:** a standstill under 3 s is not asked about. Leaving the page right after a longer one skips its last save, at most about 15 s of taps. A browser without locks takes no taps for the 1.5 s it waits.
+- **Cold review:** nothing high. Fixed: an answer from before a second standstill was trusted; a game that stopped with an error while a question was open stood still until a reload. Both have a test now.
+- **Planted faults:** the changed lines of the rules have no place for one.
+- **Balance and pace:** no change.
+
 ## 0.62.0 (2026-12-26): the whole site on Tessaly
 Pick: "The whole site, with the likeness", parts A, B, C, E and F of the options after 0.61.0. Texts by Fable and the pictures, after a first look.
 - **Years three to five:** room for 50 of a kind and 60 fights in all. Year three opens nurseries (everything grows quicker), year four halls (more forage, crystals and wood). Prices and the wildlife grow more slowly from the third year on, or the site would have taken about 190 h.

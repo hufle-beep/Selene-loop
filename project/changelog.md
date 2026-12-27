@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.72.0 (2026-12-27): stored time and Pause in reach, and volume
+Picks: "1. Both over Selene, on every page", a volume slider each for sounds and music (owner's words), and the look; the words after a first look.
+- **"Use stored"** over Selene opens the slider, and **Pause** is one tap, on every page and when it is scrolled. Before, the slider was under More alone and Pause took two taps on a scrolled page.
+- **Time away used at once** has a Pause too, from 5 minutes on. What is left goes into the store up to its 48 hours; what has no room is played, so nothing is lost. A full store shows no Pause for time away.
+- **Volume** under More, from 10 to 100% in steps of 10, shown while Sounds or Music is on. Sounds start at 100, their loudness until now, and can only get quieter, as louder would distort. Music starts at 50, its loudness until now. Letting go of the slider for sounds plays one. Nobody has listened to it yet.
+- **Tests:** new ones in `halts`, `sounds` and `music`; 386 and 2,570 browser checks, green in one complete run. The three complete runs before it stopped: a check looked for the old label; a page was not there after a reload (not seen again in over 100 reloads, cause open); a tap left out after a standstill of 3 s, which `panels` now repeats.
+- **Rules, balance, saves:** no change, so no planted faults and no cold review. The volume is kept with the options of the device.
+
 ## 0.71.0 (2026-12-27): the switches choose better
 Pick: "1. The switches choose better" of the options for step 5, https://claude.ai/artifact/3SWxzXY7FrDTvfJMHpoiDq; the words after a first look.
 - **Roots that place themselves** fill the Sapwood and Deep root last (`late`, `rootKey`). **K-7s that share themselves out** keep the sap lines and the root beds 4 behind the other posts (`BEHIND`). **Husks that spend themselves** go to Thorn hooks first, about nine levels ahead (`HOOK_FIRST`). A chosen post, Like last return and Like last life are as before. Anyone who follows the last life or has all K-7s at posts keeps that layout; Move all lays the K-7s out anew.
@@ -102,16 +110,3 @@ Picks: "Five new memories", option 1 of the options after 0.62.1; "Picture, all 
 - **Save:** version as before. A memory is in it only from its first level on: all 45 older test saves are written exactly as in 0.62.1, and the fullest site with all five full takes 9,592 characters in place of 9,518. One new test save, `v2-storey.json`.
 - **Cold review:** nothing high, 2 medium, 7 low. Fixed: the help said "twelve levels each" inside turnings that allow fewer; the Ember page could keep the name of a feed that had gone; `README.md`, two comments, two gaps in the browser checks. Left for the owner: the rewards for Grafts won promise more levels to "the memories of sap and the fire", which are two each now, and only Sweeter sap and Warm hands get them; games long in orbit read "above the pods it knows", though All hands hangs higher; a game met inside a turning hears the story there and again at home, as with older ones.
 - **Planted faults:** 41, all caught.
-
-## 0.62.1 (2026-12-26): two open tabs, and a mark in each save
-Pick: "Tabs and mark", option 1 of the options for the small technical repairs after 0.62.0.
-- **Two open tabs on one slot:** a tab that stood still for 3 s or more could wake up, still read the old save and write it over the newer game of the other tab. It now asks the browser which tab the slot belongs to before it plays or saves (Web Locks). Without locks it waits 1.5 s for the messages on their way. The Android app has only one page and never asks.
-- **Measured** with one tab held up on purpose: the newer game was lost in 8 of 16 tries in 0.62.0, in 3 of 16 with the wait alone, and in 0 of 12 with the repair as built, half of them on a busy computer.
-- **A mark in each save:** `by`, the version that wrote it. It changes nothing in the game, and loading drops it.
-- **Save:** 14 characters more, 9,532 in place of 9,518 for the fullest site. All 45 test saves load to the same game as in 0.62.0, and 0.61.0, 0.55.0, 0.45.0, 0.30.0 and 0.20.0 treat them alike with and without the mark. The save version stays 9.
-- **Closed without a change:** wildlife that learns up to 90% (20.2 h in place of 20.0 with the Thorns shared out evenly, 88.6 in place of 50.8 all on one way), and a newly opened root going to its old place at once (orbit at most 11 minutes sooner).
-- **Left as it is:** a standstill under 3 s is not asked about. Leaving the page right after a longer one skips its last save, at most about 15 s of taps. A browser without locks takes no taps for the 1.5 s it waits.
-- **Cold review:** nothing high. Fixed: an answer from before a second standstill was trusted; a game that stopped with an error while a question was open stood still until a reload. Both have a test now.
-- **Planted faults:** the changed lines of the rules have no place for one.
-- **Balance and pace:** no change.
-

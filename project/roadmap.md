@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.71.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.72.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-27 (0.71.0). Finished steps: `roadmap-done.md`. **Order (o
 
 ## For the owner, at any time
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds are. Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
+- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## Before the story goes on
 ### 1. Story and advice that fit how the game is played
@@ -21,11 +21,10 @@ Done with 0.66.0. Open, options later:
 - **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
 ### 3. More sound
-Done with 0.67.0 and 0.68.0 (music). **Picked, the next update:** a volume slider each for sounds and music, together with step 4's buttons. Open, options later: a switch for each sound, a piece of music for each act, music that changes with the game.
+Done with 0.67.0, 0.68.0 (music) and 0.72.0 (a volume slider each). Open, options later: a switch for each sound, a piece of music for each act, music that changes with the game.
 
 ### 4. Seeing ahead
-**Picked (owner, 2026-12-27), the next update, 0.72.0:** "Use stored" and Pause over Selene, in reach on every page and when scrolled; Pause also stops time away used at once. The look is approved. Trial, picture: `anytime-volume/` in the shared folder.
-Stored time that stops is done with 0.70.0, with a pause button and a slider. The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. Still open (numbers: https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r):
+Stored time that stops is done with 0.70.0, with a pause button and a slider; both are in reach on every page since 0.72.0, and Pause also stops time away used at once. The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. Still open (numbers: https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r):
 - **The numbers explained:** the 13 sources of sap on one page, and the upgrades that can still grow (7 of 44 on first reaching orbit).
 - **Switches that turn themselves on when they open:** 1e124 sap in place of 1e59 in 8 hours from the Heartwood, also in time away. It needs a new entry in the save.
 - **A trap:** returns by themselves without echoes by themselves made 1e51 sap from the Canopy Gardens, both off 1e61, both on 1e97.
@@ -39,6 +38,7 @@ The first part is done with 0.71.0: the switches choose better. All upgrades wer
 
 ### 6. Checks to trust before the next big save change
 - The app is published after a merge without running the game's tests.
+- **The full check on a busy machine:** three of four complete runs stopped at 0.72.0, each at another place, one of them for a changed label. In `saves` a page was not there after a reload; the cause is open, and the check now says what it finds.
 - Old test saves played on under the old and the new rules, to list every difference.
 - Planted faults for the code that saves the game; today they cover the rules alone.
 - A table of when each thing is first reached, a limit for how long nothing new may happen, a check for upgrades that do nothing.

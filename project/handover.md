@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.71.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): first the picked 0.72.0 (steps 3 and 4: buttons, volume); then step 4's last part, the numbers explained (options are laid out, no pick), the rest of 5, and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.72.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): step 4's last part, the numbers explained (options are laid out, no pick), the rest of 5, and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -83,7 +83,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 ## Stored time (0.20.0)
 - `S.bank`, `S.pace`, `S.buy`, `S.due`, `S.run`; `flow`, `storeTime`, `advance(S, ms, hold)`, `resting`; `gone` and `catchUp` on the screen: `measured.md`, "Stored time: rules, screen and report". Read it before touching time away.
 - **A new thing that grows in time away gets a line in `mark` and `grew`** (the away report).
-- **It stops at something new** (0.70.0, owner's pick), with a slider and Pause for using it at once: `firsts`, `see`, `putBack`, `useStored`; more in `measured.md`. Tests: `halts`.
+- **It stops at something new** (0.70.0, owner's pick), with a slider and Pause: `firsts`, `see`, `putBack`, `useStored`; both over Selene on every page since 0.72.0 (`drawAw`), Pause for time away too; more in `measured.md`. Tests: `halts`.
 - With `hold` nothing buys itself. Closing the game at any moment loses nothing and gives nothing twice.
 
 ## The painted menus and the light (0.19.0)
@@ -99,6 +99,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 ## Sounds and music (0.58.0, 0.67.0, 0.68.0)
 - Owner's picks (2026-12-26, 2026-12-27). `sound(k)` in `app.js` plays one of `SOUND`, never two at once, by `RANK`; `SET.sound`, off at first. `soundReady` fetches them at a tap. Returns by themselves stay silent. Tests: `sounds` in `browser.js`.
 - `heed` (0.67.0) compares with its last look: the Eddy, a won ground, every tenth step of the fire, a ring after `QUIET` 10 minutes. Time away and another game only reset it (`heard0 = null`). How the files were made: `more-sound/make-sounds.md`.
+- **Volume** (0.72.0): `SET.svol`, `SET.mvol`, `setVol`; the square of the share is the loudness.
 - **Music** (0.68.0): `MUSIC`, `musicReady`, `musicStep`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `sounds/leaves.mp3` stays out of the list in `sw.js` for its size. Tests: `music` in `browser.js`.
 
 ## The way ahead (0.69.0)
@@ -214,6 +215,5 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. There is no switch (owner). `S.auto` is read by nothing; it stays in the save for older builds.
 - Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), and since 0.57.0 (owner's pick, an exception) the switch for Roots comes with them (`autoGraftOpen`; in a turning with the Bark), then come those with the Heartwood for deadwood (`autoBarkOpen`), and with the first possible return both switches of the Grafts page (`graftSelf`, 0.49.0, owner's pick), for grafted memory (`autoMemOpen`) and returns. In a turning those two still come with the Ember Crown and the Long Current, or along with Faint memory won. WARDEN's move-on switch comes with WARDEN, as before.
 - All switches start off, and each game keeps its own (owner, 2026-12-22).
-- Taking root points back, all or one (`ungraft`, 0.45.1), switches automatic Roots off, or they would be placed again on the next pulse.
 - **Returns by themselves** (`S.autoRet`, `homeSelf`): `measured.md`.
 - **Spend echoes** (`spendEchoes`): `measured.md`.
