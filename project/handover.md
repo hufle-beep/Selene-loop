@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.63.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the owner picks from `roadmap.md`; the next story beats wait until the rest is done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.64.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the owner picks from `roadmap.md`; the next story beats wait until the rest is done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -62,6 +62,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Tally's four moments** (0.61.0), at home only: `named`, `lain`, `cause` after the first turning, `called` once the core keeps the K-7s. Each waits for a fresh state (`LAIN_MS`, `CALLED_MS`), or older saves would hear them at the wrong time. Texts, drafts: `voice-rest/`.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
+- **Pictures in stories and in the Log** (0.64.0): `ROOM_OF`, `SEC_ROOM`; 31 of 94 pop-ups have one. How `roomIn` lays flames and new wood on them: `measured.md`.
 - WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
 - **How Act II ends** (0.55.0, owner): `homes`, in orbit. Selene starts to grow the houses and prepares to pick the first site; none is picked, nobody has gone down. **The sleepers sleep until everything stands**, so no text may have them waking. `far` (Long Dark, step 5) finds the stock the houses grow from. Texts, drafts: `act2-ending/`.
 - **Help about closed pages:** `glowLast` lists what the lights name.

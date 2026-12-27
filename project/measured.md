@@ -247,6 +247,13 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - `vGrafts` shows `SPOT.grafts` (8 bowls), `SPOT.bough` (13, `coreSeen` past `ACT1` or `S.early`, 146 higher) or `SPOT.crown` (14, from orbit on at home, 196 higher), with `menu-grafts`, `menu-bough` and `menu-crown.webp`. The last two come from `tools/art/storey.py`: whoever moves a bowl makes all three anew.
 - Hours from the start to orbit, 0.62.1 / the first prices (ten times dearer) / as built: always open with returns by themselves 17.07 / 16.75 / 16.64; looks of 10 minutes with returns by themselves, 4 starts, 26.02 / 25.97 / 26.04; returns by hand, looks of 2, 3, 4, 5, 6 and 8 minutes from 8, 11 and 15 h, 45.07 / 45.99 / 45.39. Stronger levels (×5) at the first prices: 46.08. A single game moves by up to 6 h, because one missed evening costs the night: compare averages only. Scripts: `five-memories/pace/`.
 
+## Pictures in stories and in the Log (0.64.0)
+- Owner's picks "Pictures and true words" and "Pictures, and the marked texts" (2026-12-26). `SEC_ROOM` gives each section in the Log its picture, `ROOM_OF` each story; `p-<name>` in `art.css` is the picture. Tests: `pictures` in `browser.js`.
+- Three hang whole behind their frame, as a child `.in` that `roomIn` makes, because something lies on them: `wound` (the Bark), `healed` (the same with `slice.webp` where the wound was), `crown` (the Hearth Tree with as many flames as `TIPS` says, or the coal alone). They have no entry in `SHIP.ROOMS`, so they don't drift, and their flames stand still, for the battery.
+- The card of the Ember Crown burns as the fire does, so `S.fire` is in the key of `v-log`. The story of the Ember Crown shows the coal, those of the lit tree and the kindling all ten flames.
+- Left out: the painting of its page for each of the 15 single turnings; five pictures would come three times each.
+- The texts on the rewards for Grafts name the memories with `more`; a test holds them to the list. "A second storey" is told at home alone.
+
 ## The long brake, moved from the handover with 0.63.0
 - **The long brake** (0.53.0) is story alone (owner): from Turnover to the edge of the Tessaly system, never pausing, also under the fight (`downhill`).
 

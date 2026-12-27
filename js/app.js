@@ -615,8 +615,8 @@ function studyHtml(){
 }
 // what shines fully at GLOW_LAST levels, as far as its page is open: after the Eddy these pages are closed again
 const glowLast = () => [...(tabOpen.bark() && barkFull(S) && shareOf(S, 'bark') > 0 ? ['New bark', 'Nurse logs'] : []), ...(farOpen(S) && tabOpen.grafts() ? ['All hands'] : []), ...(farOpen(S) && tabOpen.mind() ? ['The remainder'] : [])];
-const SEC_ROOM = {vaults:'vault', galleries:'roots', heartwood:'mind', gardens:'gardens', current:'current', dark:'dark', turn:'turn', boughs:'boughs', tessaly:'tessaly'};   // the sections with a room of their own; the Bark and the Ember Crown are painted on their pages
-const placeHtml = (name, sub, room) => room ? `<div class="pic room sec p-${room}"><div><h3>${name}</h3><small>${sub}</small></div></div>` : `<div class="row plain"><div><h3>${name}</h3><small>${sub}</small></div></div>`;
+const SEC_ROOM = {vaults:'vault', galleries:'roots', heartwood:'mind', gardens:'gardens', current:'current', dark:'dark', turn:'turn', boughs:'boughs', tessaly:'tessaly', bark:'wound', ember:'crown'};   // the picture of each section
+const placeHtml = (name, sub, room) => room ? `<div class="pic room sec p-${room}">${roomIn(room, S.fire)}<div><h3>${name}</h3><small>${sub}</small></div></div>` : `<div class="row plain"><div><h3>${name}</h3><small>${sub}</small></div></div>`;
 const sectionsHtml = () => `<div class="head"><h2>Selene</h2></div>${SECTIONS.map((x, i) => i > S.sec ? '' : placeHtml(x.name, x.sub, SEC_ROOM[x.id])).join('')}${tabOpen.grafts() ? placeHtml('Grafts', 'Memory \u00b7 where Selene keeps what a seedling learned', 'grafts') : ''}`;
 /* The Bark as a living trunk: a bowl in the wood for each upgrade, round the wound being mended. The buttons lie on the bowls in css/art/trunk.webp, whose
    centres are KNOT in 390 x 500 units, so another picture has to keep them (tests/browser.js looks). Tap one, then make it in the panel. */
@@ -829,7 +829,7 @@ function goal(){
   return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:fmtSap(S, L.made)};
 }
 function vLog(){
-  build('v-log', S.log.join() + S.sec + '|' + year(S) + S.trial, () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</article>`).join('')}`; });
+  build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial, () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</article>`).join('')}`; });
 }
 const FAQ = [
   ['How does it begin?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, for example.'],
@@ -978,8 +978,13 @@ function numbers(){
   const g = goal(); T('goalname', g ? g.t : 'The Hearth Tree is kindled. More of Selene comes in a later build.'); T('goalpct', g ? g.pct : ''); X('goalbar', g ? g.f : 1);
 }
 /* ----- the moving pictures (js/ship.js): the ship in the header, and a slow drift through the rooms ----- */
-const ROOM_OF = {wake:'vault', w50:'grove', current:'current', dark:'dark', winter:'dark', turn:'turn', stair:'boughs', watch:'watch', hive:'hive', loose:'kernel', tessaly:'tessaly', orbit:'orbit', tree:'hearth', nursery:'nursery', year4:'hall', whole:'whole'}, AT = {current:[.5, .5], dark:[.5, .4], turn:[.5, .4], boughs:[.5, .45], watch:[.5, .5], hive:[.5, .5], kernel:[.5, .65], tessaly:[.51, .47], orbit:[.5, .5], coast:[.5, .4], river:[.5, .5], height:[.5, .4], hearth:[.5, .6], roots:[.5, .45], mind:[.5, .45], gardens:[.5, .4], grafts:[.5, .08], vault:[.5, .6], grove:[.5, .55]};   // which story moment shows a room, and the part of each picture that shows
-const roomOf = id => ROOM_OF[id] || (id === 'landed' || id === 'ashore' ? S.land.place : ''), roomPic = id => roomOf(id) ? `<div class="pic room p-${roomOf(id)}"></div>` : '';   // the two landings show the place where she landed
+const ROOM_OF = {galleries:'roots', bark:'wound', hull:'healed', warden:'mind', gardens:'gardens', ret1:'vault', ember:'crown', lit:'crown', kindle:'crown', named:'gardens', storey:'grafts', ninth:'grafts', plumb:'roots', sum:'mind', wake:'vault', w50:'grove', current:'current', dark:'dark', winter:'dark', turn:'turn', stair:'boughs', watch:'watch', hive:'hive', loose:'kernel', tessaly:'tessaly', orbit:'orbit', tree:'hearth', nursery:'nursery', year4:'hall', whole:'whole'}, AT = {current:[.5, .5], dark:[.5, .4], turn:[.5, .4], boughs:[.5, .45], watch:[.5, .5], hive:[.5, .5], kernel:[.5, .65], tessaly:[.51, .47], orbit:[.5, .5], coast:[.5, .4], river:[.5, .5], height:[.5, .4], hearth:[.5, .6], roots:[.5, .45], mind:[.5, .45], gardens:[.5, .4], grafts:[.5, .08], vault:[.5, .6], grove:[.5, .55]};   // which story moment shows a room, and the part of each picture that shows
+const roomOf = id => ROOM_OF[id] || (id === 'landed' || id === 'ashore' ? S.land.place : ''), roomPic = id => roomOf(id) ? `<div class="pic room p-${roomOf(id)}">${roomIn(roomOf(id), id === 'ember' ? 0 : FIRE_MAX)}</div>` : '';   // the two landings show the place where she landed
+// What lies over a picture that is shown whole behind its frame: n flames on the Hearth Tree, or the coal alone, and in the healed hull new wood where the wound was. The picture is a child here, so that they keep their places on it
+function roomIn(room, n){
+  if (room === 'crown') return `<div class="in${n ? '' : ' low'}">${n ? TIPS.slice(0, n).map(([x, y]) => `<i style="left:${x}%;top:${y}%"></i>`).join('') : '<i class="coal" style="left:50.8%;top:91%"></i>'}</div>`;
+  return room === 'wound' || room === 'healed' ? '<div class="in"></div>' : '';
+}
 function shipState(S){   // read from the game, never saved: wounds, sap from the Galleries on, WARDEN's lights, the gardens' green, the fire
   const m = Math.min(HULL, S.wounds + (S.wounds < HULL && S.sec >= 2 ? Math.floor(3 * Math.min(1, S.wp / woundPulses(S.bark.hands))) / 3 : 0)), h = Math.floor(m) / HULL;
   return {w:m, sap:S.sec >= 1 ? .3 + .7 * h : 0, k:Math.min(1, .6 * h + (S.sec >= 3 ? .15 : 0) + .25 * Math.min(1, S.bark.newbark / 5)), lights:S.sec >= 3 ? 1 : 0, green:S.sec >= 4 ? .4 + .6 * Math.min(1, Math.floor(crewAll(S) / 5) / 10) : 0, fire:S.fire,
