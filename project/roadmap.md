@@ -21,7 +21,7 @@ Done with 0.66.0. Open, options later:
 - **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
 ### 3. More sound
-Done with 0.67.0. Open, options later: a volume setting, a switch for each sound, a constant quiet background sound.
+Done with 0.67.0 and 0.68.0 (music). Open, options later: a volume setting, a switch for each sound, a piece of music for each act, music that changes with the game.
 
 ### 4. Seeing ahead (probably two pushes)
 - A time beside the next goal, and what holds it up. An hour ahead took 0.13 to 0.25 s to work out on Claude's machine (0.30.0).

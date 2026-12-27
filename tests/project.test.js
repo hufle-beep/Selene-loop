@@ -5,7 +5,7 @@ const walk = d => fs.readdirSync(path.join(root, d), {withFileTypes:true}).flatM
 const build = read('js/rules.js').match(/BUILD = '([^']+)'/)[1];
 test('the offline list names every shipped file, and nothing else', () => {
   const list = [...read('sw.js').matchAll(/^  '.*$/gm)].flatMap(m => [...m[0].matchAll(/'([^']+)'/g)].map(x => x[1])).sort();
-  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons', 'sounds'].flatMap(walk).filter(f => !/OFL/.test(f))].sort());
+  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons', 'sounds'].flatMap(walk).filter(f => !/OFL|leaves\.mp3/.test(f))].sort());
   for (const [, f] of read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(list.includes(f), f);
 });
 test('the version is the same everywhere', () => {
@@ -70,4 +70,4 @@ test('the app gets every folder the offline list names, or it would miss files',
   const y = read('.github/workflows/android.yml'), dirs = [...new Set([...read('sw.js').matchAll(/'(\w+)\/[^']+'/g)].map(m => m[1]))].sort(); assert.ok(dirs.includes('sounds'));
   assert.deepEqual(/cp -r ([\w ]+) "\$A\/"/.exec(y)[1].split(' ').sort(), dirs); assert.deepEqual(/\(\?:([\w|]+)\)/.exec(y)[1].split('|').sort(), dirs); for (const d of dirs) assert.ok(y.includes(`- '${d}/**'`), d);
 });
-test('the seven sounds are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(); assert.deepEqual(f, walk('sounds').sort()); assert.ok(f.length === 7 && f.reduce((a, x) => a + fs.statSync(path.join(root, x)).size, 0) < 110000); });
+test('the seven sounds and the music are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(); assert.deepEqual(f, walk('sounds').sort()); const m = f.splice(f.indexOf('sounds/leaves.mp3'), 1); assert.ok(m[0] === 'sounds/leaves.mp3' && fs.statSync(path.join(root, m[0])).size < 1700000 && !read('sw.js').includes(`'${m[0]}'`), 'the music is there, and not in the offline list'); assert.ok(f.length === 7 && f.reduce((a, x) => a + fs.statSync(path.join(root, x)).size, 0) < 110000); });

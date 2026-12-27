@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.68.0 (2026-12-27): music
+Pick: "A. A long loop with rests", with long loop 1, https://claude.ai/artifact/TCtgW2BkEsz8pXe5hEJGFg; the lines after a first look.
+- **Music** with a switch of its own under Options, off at first: one loop of 2 min 14, two rounds, then five quiet minutes. Calm minimal techno with plucked notes, leaves and drops. It fades in and out over 4 s, and stops while the game is out of sight. The music of other apps goes on beside it.
+- **How loud:** in its loudest moment 12 dB under the sounds on a small speaker, about 5 dB on headphones. Worked out; no phone was measured.
+- **What it costs:** 1.6 MB, fetched only once it is switched on (the Android app carries it), 47 MB of memory while on, 1.7% of a processor core on Claude's machine while it plays. It plays 47% of the time.
+- **Made** on the owner's PC with Stable Audio 3.0 Medium.
+- **Rules, balance and saves:** no change. The device settings hold one new entry, `music`.
+
 ## 0.67.0 (2026-12-27): more sound
 Pick: "A. Great moments and quiet rings" of the options for step 3, with other sounds, https://claude.ai/artifact/UDTGcz4iG7M5LJZizD7RkH; the lines after a first look.
 - **Four new sounds:** a ground won on the Watch, every tenth step of the fire, a time through the Eddy, and a ring that closes once nothing has sounded for ten minutes. A story pop-up or a return by hand in the same moment is heard in their place. What came in time away stays silent, and so do returns she makes by herself.
@@ -97,14 +105,3 @@ Pick: "Yes, all of them", after a first look at 211 texts. Story texts by Fable.
 - **Cold review:** 3 medium and 7 low findings. Fixed: an entry of WARDEN’s that could open and close in the same look, moments told long after what they tell of, a page naming a button that was not there, two checks that could no longer fail, a gap in the new test, "Keep my game". Left: the Ship log can give "Said first" the year of the entry before it, as with the gifts; `README.md`.
 - **Planted faults:** 6, all caught.
 - **Tests:** two new ones, one of them over every text; the browser checks follow the new words.
-
-## 0.60.0 (2026-12-26): the landing on Tessaly
-Picks: "First two years, guard and learning", with a hearth tree as the core of the site, and "Tally, landing first". Texts by Fable and the pictures, each with the owner's yes.
-- **The site:** ten minutes into orbit the houses fold into seeds, and a third button at the top leads to Tessaly. She lands at the coast, the river or the high ground, none stronger than another. K-7s gather forage and, from year two, crystals, Selene sends her wood. The hearth tree comes first, then homes, stores, hedges and wells, 10 of each in the first year and 20 in the second. Five of a kind attune it: from then on it plants itself.
-- **The guard:** the wildlife comes 12 times a year. The Thorns always hold. It learns the way they stand and takes up to 80% off it, so sharing out evenly works best.
-- **The Eddy takes the site.** Attuned kinds stay, and each quarter of a year past her furthest sets footholds: 1, 2, 3 and so on, for five places at +30% a level.
-- **Pace:** both years 4.07 h always open, about 10 h with visits of 10 minutes, about 16 h with 3. No pinned bot time moved. A trip through the Eddy on the way makes it 4.41 to 5.44 h.
-- **Tally:** the K-7 that remembers gives its name at the kindling. The new texts speak to no "you"; the older ones follow in the next push.
-- **Save:** version 8 once she has landed, with 488 more characters on about 8,300 for a full site. All other games are written as before, and every older save loads.
-- **Cold review:** 4 middling and 5 small findings. Fixed: a reload shortened a building under way, the first ten wells counted for no step, "nothing new" in the Eddy's question, page and help, older help that left out the ground, "it has met nothing" after it had. Left for the next push, because the texts are approved as they stand: three help lines and two story lines, see the roadmap.
-- **Planted faults:** 48, 39 caught. Seven more are caught by new tests, two are harmless (`tests/README.md`).
