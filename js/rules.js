@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.64.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.65.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -10,7 +10,7 @@ const RET_AT = 10;                      // returns, the last part of Act I's cor
 const NEED_BASE = 60;                   // rings needed to return: 60, then more and more after each return: +1, +1, +2, +2, +3, +3 ... (owner, 2026-12-23)
 const needAt = n => NEED_BASE + Math.floor((n + 1) * (n + 1) / 4);   // after n returns; the Eddy starts the count over
 const ECHO_K7 = 2;                      // each tended K-7 brings this many times the echoes of the rings
-const SLOW_MS = 600000;                 // a pulse ring that takes longer than this brings up the hint to return
+const SLOW_MS = 600000;                 // in orbit, a pulse ring that takes longer than this brings up the hint to return
 const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts; after them the same work is called pruning, cut by cut (texts only)
 
 // Each growth makes the one before it; the first makes sap. Ids never change: saves use them.
@@ -268,7 +268,7 @@ const CORE = [
   {id:'all',   name:'Everything',           sec:0, per:1.2,  what:'Everything', txt:'The core remembers her whole, and all of her answers.'},
 ];
 const CB = {}; CORE.forEach(x => CB[x.id] = x);
-const GROWN = 110;   // so many core memories placed, and Selene has grown back to her full size: her arms and blades meet behind the Hearth Tree (only the picture and the Ship log ask)
+const GROWN = 235;   // so many core memories placed, and Selene has grown back to her full size (owner's pick, 2026-12-27; 110 before, which the first time through often brought at once): her arms and blades meet behind the Hearth Tree (only the picture and the Ship log ask)
 CORE.forEach(x => { x.val = Array.from({length:CORE_MAX + 2}, (_, l) => x.add ? x.add * l : Math.pow(x.per, l)); });   // worked out once: pulses ask for them all the time
 const coreAt = (id, l) => CB[id].val[l];
 const TESSALY = 10;                                     // reaching it crosses the Eddy: from then on going back sets core memories for new steps alone
@@ -566,7 +566,7 @@ const coreSeen = S => Math.max(S.coreSec, S.sec);            // a place opens wi
 const coreOpen = (S, id) => coreSeen(S) >= CB[id].sec;
 const coreCost = (S, id) => S.core[id] + 1;
 const coreSum = S => CORE.reduce((a, x) => a + S.core[x.id] * (S.core[x.id] + 1) / 2, 0);   // how many have been placed
-const grownV = S => Math.min(1, Math.sqrt(coreSum(S) / GROWN));
+const grownV = S => S.told.bud ? 1 : Math.min(1, Math.sqrt(coreSum(S) / GROWN));   // who has heard that her tips have met sees them so, also from before 0.65.0
 const coreNext = S => CORE.reduce((a, x) => coreOpen(S, x.id) && S.core[x.id] < CORE_MAX && coreCost(S, x.id) <= S.pts && (!a || S.core[x.id] < S.core[a.id]) ? x : a, null);   // the lowest one, the first in the list when equal
 const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;
@@ -581,7 +581,9 @@ const woundYield = S => allV(S) * coreV(S, 'dead') * memV(S, 'mdead') * (1 + 0.1
 const echoGain = S => Math.floor(allV(S) * coreV(S, 'echo') * ECHO_K7 * crewAll(S) * Math.pow(rings(S), 1.35) * memV(S, 'gain') * (1 + 0.05 * S.returns) * graftV(S, 'echo') * studyV(S, 'recall') * crewV(S, 'hush') * barkV(S, 'marrow') + 1e-9);
 const canReturn = S => retOpen(S) && rings(S) >= needRings(S);
 const pulseRingMs = S => Math.ceil(pulseReq(S.life.pr) / pulseN(S)) * pulseMs(S);           // how long the pulse ring now filling takes, from 0 to closed
-const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;     // only a hint: nothing in the rules depends on it
+const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;
+// The advice to return, nothing in the rules depends on it. On the way to orbit it comes with the button itself (owner's pick, 2026-12-27: orbit 4 to 17 h sooner than waiting for slow rings), in orbit with slow rings. Never under ward-lock, where echoes can't be spent
+const goodReturn = S => S.lock !== 'grafts' && (arrived(S) ? slowRings(S) : canReturn(S));
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && added(S, MB[id]) && (!r || S.mem[r[0]] >= r[1]); };
 BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + 2 * (x.more || 0); l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
@@ -1244,7 +1246,7 @@ function logYears(S){
   return S.log.map(id => { if (id === 'gift45') fire = true; const b = STORY.find(x => x.id === id), at = b ? YEAR_0 + YEAR_STEP * (b.at || 0) : 0; if (b && b.back && !fire) y = YEAR_0; else if (at > y && at <= now) y = at; return y; });
 }
 function tell(S){
-  const out = [];
-  STORY.forEach(b => { if (!S.told[b.id] && b.when(S)) { S.told[b.id] = 1; S.log.push(b.id); out.push(b); } });
+  const out = [], was = S.log.length;   // was: how many entries there were before this look
+  STORY.forEach(b => { if (!S.told[b.id] && b.when(S, was)) { S.told[b.id] = 1; S.log.push(b.id); out.push(b); } });
   return out;
 }

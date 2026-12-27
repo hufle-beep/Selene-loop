@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.65.0:** nothing is lost. The save is the same. Older builds leave the list of unread stories alone; the Ship log has them all.
+
 **Going back past 0.64.0:** nothing is lost. The save is the same.
 
 **Going back past 0.63.0:** older builds load the save, but drop the levels of the five memories of Act II; the echoes in them are gone. Copy the save first.
@@ -141,6 +143,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.65.0 | story and advice |
 | 0.64.0 (`79fc6c6`) | pictures in the Log and in 14 more stories |
 | 0.62.0 (`bbc7890`) | the whole site on Tessaly |
 | 0.59.0 (`8117578`) | quick trips through the Eddy before Tessaly gain nothing |

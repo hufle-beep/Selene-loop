@@ -85,6 +85,7 @@ Then last updated: 2026-12-26 (0.64.0). **Order (owner, 2026-12-26):** everythin
 - 0.62.1 a tab that stood still no longer saves over a newer game from another tab, and each save names the version that wrote it.
 - 0.63.0 five new memories, one with each section of Act II, and a second storey on the Grafts page.
 - 0.64.0 a picture for every section in the Log and for 14 more stories, and rewards that name their memories.
+- 0.65.0 the advice when to return, WARDEN's moments for who returns seldom, one pop-up for a pile of stories, none lost when the app closes.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
