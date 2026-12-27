@@ -21,11 +21,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; the first line of the newest is for everyone, as the dot is
 const NEWS = [
+  {v:'0.67.0', x:[['With Sounds on, stories are easier to hear, and a ring sounds after ten quiet minutes.'], ['A return made by hand is easier to hear, and every tenth step of the fire has a sound.', 5], ['A time through the Eddy and every ground won on the Watch have a sound too.', 9]]},
   {v:'0.66.0', x:[['This list. After an update a dot on More leads here.'], ['Once the hull holds, the Shattered Bark shows healed wood, on its page and in the Log.', 2]]},
   {v:'0.65.0', x:[['Three or more stories at once come as one list, to read now or later.'], ['Stories nobody has read yet are kept when the game closes.'], ['The Grafts page names a good time to return.', 4]]},
   {v:'0.64.0', x:[['Many more stories show a picture.'], ['The Ember Crown has a picture in the Log, with a flame for each step of its fire.', 5]]},
   {v:'0.63.0', x:[['Five new grafted memories, on a second storey of the Grafts page.', 6]]},
-  {v:'0.62.1', x:[['The game open in two tabs no longer writes over the newer one.']]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -43,11 +43,11 @@ function newsHtml(){
   return `<details id="news"${open ? ' open' : ''}><summary>What is new</summary>${NEWS.map(b => [b, b.x.filter(l => !(l[1] > far))]).filter(([, x]) => x.length).map(([b, x]) => `<h3>Build ${b.v}${late(b) ? ' <i>New</i>' : ''}</h3><ul>${x.map(l => `<li>${l[0]}</li>`).join('')}</ul>`).join('')}</details>`;
 }
 
-/* ----- sounds (0.58.0): one for a return made by hand, one for a story moment that stops the game, one for a feat ----- */
+/* ----- sounds (0.58.0): a return made by hand, a story moment that stops the game, a feat. Since 0.67.0 also a time through the Eddy, a won ground of the Watch, every tenth step of the fire, and a ring once it has been quiet for long ----- */
 // Off until switched on, and nothing is fetched before that. Web Audio leaves the music of other apps alone, and it rests between two sounds, for the battery
-const SOUND = {feat:'sounds/feat.mp3', story:'sounds/story.mp3', ret:'sounds/return.mp3'}, RANK = ['feat', 'story', 'ret'], SOUND_LATE = 1000;
-let AC = null, heard = {}, loading = null, playing = null, till = 0, wish = '';
-// Fetches the three and makes them ready. Called at a tap, because a browser lets a page make sounds only after one
+const SOUND = {feat:'sounds/feat.mp3', story:'sounds/story.mp3', ret:'sounds/return.mp3', eddy:'sounds/eddy.mp3', ground:'sounds/ground.mp3', fire:'sounds/fire.mp3', ring:'sounds/ring.mp3'}, RANK = ['ring', 'feat', 'fire', 'ground', 'eddy', 'story', 'ret'], SOUND_LATE = 1000, QUIET = 600000;
+let AC = null, heard = {}, loading = null, playing = null, till = 0, wish = '', quiet = 0;   // quiet: since when nothing has sounded
+// Fetches them all and makes them ready. Called at a tap, because a browser lets a page make sounds only after one
 function soundReady(){
   if (SET.sound !== 'on' || AC || !window.AudioContext) return;
   try { AC = new AudioContext(); } catch (e) { return; }
@@ -61,8 +61,21 @@ function sound(k){
   if (first) Promise.all([loading, AC.resume()]).then(() => {
     const b = heard[wish]; wish = ''; if (!b || SET.sound !== 'on' || document.hidden || performance.now() - t > SOUND_LATE) return hush();   // the browser has waited for a tap: too late for this one
     if (playing) playing.disconnect();   // a call has cut it short
-    const n = playing = AC.createBufferSource(); n.buffer = b; n.connect(AC.destination); n.onended = () => { if (playing === n) till = 0; hush(); }; till = performance.now() + b.duration * 1000; n.start();   // the end can come a little before till
+    const n = playing = AC.createBufferSource(); n.buffer = b; n.connect(AC.destination); n.onended = () => { if (playing === n) till = 0; hush(); }; quiet = till = performance.now() + b.duration * 1000; n.start();   // the end can come a little before till
   }).catch(() => { wish = ''; });
+}
+// The line under the switch: what is still closed stays unnamed
+function soundText(){
+  const far = coreSeen(mainOf(S)), l = ['a story pop-up', 'a feat', ...(retOpen(S) || S.returns ? ['a return made by hand'] : []), ...(far >= 5 ? ['every tenth step of the fire'] : []), ...(far >= WINTER ? ['a time through the Eddy'] : []), ...(far >= WATCH ? ['a ground won on the Watch'] : [])];
+  return `Soft sounds for ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}. After ten quiet minutes also for a ring that closes.${autoRetOpen(S) ? ' Returns she makes by herself stay silent.' : ''}`;
+}
+// What has happened since the last look and has a sound of its own (0.67.0). After time away, or with another game open, it only takes note: the report tells of that time
+let heard0 = null;
+function heed(){
+  const w = heard0, n = heard0 = {S, trial:S.trial, eddy:S.winters, ground:S.fight.g, fire:Math.floor((S.fire + S.blaze) / 10), ring:rings(S)};
+  if (!w || w.S !== S || w.trial !== S.trial) { quiet = Math.max(quiet, performance.now()); return; }
+  for (const k of ['eddy', 'ground', 'fire']) if (n[k] > w[k]) sound(k);
+  if (n.ring > w.ring && performance.now() - quiet >= QUIET) sound('ring');
 }
 
 /* ----- saves ----- */
@@ -344,7 +357,7 @@ function catchUp(lg, title, over){   // plays S.run. last stays where it is, so 
     if (done.length) say({h:title || 'In the time away', x:(S.trial ? `<p>${names} reached orbit in that time (${dur(total)} in all). The core did not wait in between: it is in ${esc(TI[S.trial].name)} now, and Selene at home has rested.</p>` : `<p>${names} reached orbit in that time (${dur(total)} in all), and the rest of the time went to Selene at home.</p>`) + (told ? since(done, S.trial ? mark(newGame(0)) : home, b, hit) : '')}), feats(true);
     else if (told) { const r = grew(b); feats(true); say({h:title || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${tableOf(r)}${fell(b, hit)}`}); }
     else if (S.winters > b.x) byItself(b.y);   // too short for a report
-    stay(); beats(); draw(true);
+    heard0 = null; stay(); beats(); draw(true);
   }); })();
 }
 // A game kindled in 0.22.0 has had these sections' upgrades since then, so their story moments say so.
@@ -398,7 +411,7 @@ function ownTold(due){
   else say({h:'A switch under Roots', x:'<p>Under <b>Roots</b> there is a switch, off at first. Switch it on, and new roots <b>place themselves</b>.</p>'});
 }
 function beats(){
-  homeAgain(); feats();
+  homeAgain(); feats(); heed();
   let due = []; part(() => { due = tell(S); }); twoTold(due); huskTold(due); ownTold(due); if (!due.length) return offer();
   if (tab !== 'log') fresh.log = true;
   const pop = due.filter(b => b.pop && SET.story === 'pop' && !(S.trial && mainOf(S).log.includes(b.id))); pop.forEach(b => { tales[b.id] = 1; taleX[b.id] = taleText(b); });
@@ -970,7 +983,7 @@ function vMore(){
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
     ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
-    ${row('sound', 'Sounds', `${retOpen(S) || S.returns ? 'Three soft wooden sounds: for a return made by hand, a story pop-up and a feat.' : 'Two soft wooden sounds: for a story pop-up and a feat.'}${autoRetOpen(S) ? ' Returns she makes by herself stay silent.' : ''}`)}</div>
+    ${row('sound', 'Sounds', soundText())}</div>
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without a yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy the save as text before closing the page.</p>'}

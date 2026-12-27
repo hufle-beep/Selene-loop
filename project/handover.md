@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.66.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): steps 3 to 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.67.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): steps 4 to 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -15,7 +15,7 @@
 | `js/story.js` | the story moments |
 | `js/ship.js`, `js/ship-mesh.js` | the turning ship and the drifting rooms (WebGL); her shape |
 | `js/app.js` | screen, input, saving, the app's update check |
-| `sounds/` | the three sounds; made by `after-056/model-sounds/even.sh` |
+| `sounds/` | the seven sounds; how made: `more-sound/make-sounds.md` |
 | `css/`, `icons/` | look, fonts (with their licences), pictures (`css/art/`), icon |
 | `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them; rules for new ones: `tools/art/README.md` |
 | `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
@@ -95,8 +95,9 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 ## The moving pictures
 `js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery). All of it: `measured.md`.
 
-## Sounds (0.58.0)
-- Owner's pick (2026-12-26). `sound(k)` in `app.js` plays `ret`, `story` or `feat`, never two at once; `SET.sound`, off at first. `soundReady` fetches them at a tap. Tests: `sounds` in `browser.js`.
+## Sounds (0.58.0, 0.67.0)
+- Owner's picks (2026-12-26, 2026-12-27). `sound(k)` in `app.js` plays one of `SOUND`, never two at once, by `RANK`; `SET.sound`, off at first. `soundReady` fetches them at a tap. Returns by themselves stay silent. Tests: `sounds` in `browser.js`.
+- `heed` (0.67.0) compares with its last look: the Eddy, a won ground, every tenth step of the fire, a ring after `QUIET` 10 minutes. Time away and another game only reset it (`heard0 = null`). How the files were made: `more-sound/make-sounds.md`.
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds, the oldest goes; a first look like every text). A line on a section names its number, so it waits until that has been reached.

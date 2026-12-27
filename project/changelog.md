@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.67.0 (2026-12-27): more sound
+Pick: "A. Great moments and quiet rings" of the options for step 3, with other sounds, https://claude.ai/artifact/UDTGcz4iG7M5LJZizD7RkH; the lines after a first look.
+- **Four new sounds:** a ground won on the Watch, every tenth step of the fire, a time through the Eddy, and a ring that closes once nothing has sounded for ten minutes. A story pop-up or a return by hand in the same moment is heard in their place. What came in time away stays silent, and so do returns she makes by herself.
+- **All seven sounds are new and organic:** branches, a campfire, a breath through a hollow tree, a drop in a forest pool, a tree that lies down in leaves, a leaf that unfolds, a seed pod. The first set rang too much like metal (owner). Made on the owner's PC with Stable Audio 3.0 Medium; takes picked by ear, https://claude.ai/artifact/TCtgW2BkEsz8pXe5hEJGFg. The share of the higher tones that hum on fell from 93% to under 1% for a won ground, 67% to under 1% for the fire, 60% to 1% for a story.
+- **Return and story** no longer lie below what a small speaker plays. Worked out for one that ends at 500 Hz: a return 10 dB louder than in 0.66.0, a story 6. No phone was measured.
+- **On the way to orbit,** always open: 134 sounds in place of 73, the longest silence 21 minutes in place of 78 (test games with the candidate rules, before the build).
+- **Size:** seven files, 101 KB together, 51 before.
+- **Tests:** the check that failed once in 0.66.0, "a return that brings a story moment", had a gap in its timing: a look of the game between two steps told the story first. Closed; the game was right.
+- **Rules, balance and saves:** no change.
+
 ## 0.66.0 (2026-12-27): healed wood and quiet news
 Pick: "A. Healed wood and quiet news" of the options for step 2, https://claude.ai/artifact/NM4AZS7TAQUoxviR5uvEft; the lines and the pictures after a first look.
 - **The Shattered Bark** shows healed wood while the hull holds, on its card in the Log and on its page, with the picture the story "The hull holds" already had. The hull is open for only 0.7 of the 15.6 hours the card is there on the way to orbit, always open, and 0.8 of 27.2 with visits of 10 minutes. The Eddy opens the wounds again, and the pictures with them. The words on the page got a dark shade.
@@ -98,15 +108,3 @@ Picks: "First two years, guard and learning", with a hearth tree as the core of 
 - **Save:** version 8 once she has landed, with 488 more characters on about 8,300 for a full site. All other games are written as before, and every older save loads.
 - **Cold review:** 4 middling and 5 small findings. Fixed: a reload shortened a building under way, the first ten wells counted for no step, "nothing new" in the Eddy's question, page and help, older help that left out the ground, "it has met nothing" after it had. Left for the next push, because the texts are approved as they stand: three help lines and two story lines, see the roadmap.
 - **Planted faults:** 48, 39 caught. Seven more are caught by new tests, two are harmless (`tests/README.md`).
-
-## 0.59.0 (2026-12-26): quick trips through the Eddy gain nothing
-Pick: "Close the Eddy gap alone", option 3 of the options after 0.58.0. Texts by Fable, "A. Plain".
-- **The rule:** until she has reached Tessaly, only the first time through the Eddy sets core memories at any step. After that the core sets them only when the page names a good time: 3 steps past her furthest, never before step 9, or at any step while only times through keep her from Tessaly. Going in sooner sets none, and her furthest step stays where it was. After Tessaly nothing changes.
-- **Why:** every trip was paid whole. 82 quick ones brought 148,099 core memories and 1e543 sap at orbit, where normal play has 243 and 1e230, and the ceiling a day later.
-- **Pace:** no pinned bot time moved. Orbit 16.82 h always open and 27.93 with looks from 8:00, as before. In the stray turnings too: 82 quick trips brought 257,647 core memories home from "all five at 70%", now 678, as in normal play.
-- **Who goes in too early** is told so on the page, in the question before it and in the help. A test player who went at every new step all the same never reached orbit in 60 h.
-- **Core memories already earned stay,** however they were earned.
-- **Save:** no new entry and no new version.
-- **Cold review:** 1 medium and 4 low findings. Fixed: a save from the wintering days (0.24 to 0.26) got nothing for its first time through; the Eddy's page and the help called a step her furthest after a trip that set nothing had gone past it; the Ember page promised core memories at any time; the handover contradicted itself. Left: the count towards the seven gifts follows the furthest step that set core memories, and catches up with the next one that does.
-- **Planted faults:** 6, all caught.
-- **Tests:** two browser checks for the sounds failed by chance of timing, also possible in 0.58.0. A feat could sound before the return they wait for; repaired.

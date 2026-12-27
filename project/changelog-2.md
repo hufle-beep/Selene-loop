@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.59.0 (2026-12-26): quick trips through the Eddy gain nothing
+Pick: "Close the Eddy gap alone", option 3 of the options after 0.58.0. Texts by Fable, "A. Plain".
+- **The rule:** until she has reached Tessaly, only the first time through the Eddy sets core memories at any step. After that the core sets them only when the page names a good time: 3 steps past her furthest, never before step 9, or at any step while only times through keep her from Tessaly. Going in sooner sets none, and her furthest step stays where it was. After Tessaly nothing changes.
+- **Why:** every trip was paid whole. 82 quick ones brought 148,099 core memories and 1e543 sap at orbit, where normal play has 243 and 1e230, and the ceiling a day later.
+- **Pace:** no pinned bot time moved. Orbit 16.82 h always open and 27.93 with looks from 8:00, as before. In the stray turnings too: 82 quick trips brought 257,647 core memories home from "all five at 70%", now 678, as in normal play.
+- **Who goes in too early** is told so on the page, in the question before it and in the help. A test player who went at every new step all the same never reached orbit in 60 h.
+- **Core memories already earned stay,** however they were earned.
+- **Save:** no new entry and no new version.
+- **Cold review:** 1 medium and 4 low findings. Fixed: a save from the wintering days (0.24 to 0.26) got nothing for its first time through; the Eddy's page and the help called a step her furthest after a trip that set nothing had gone past it; the Ember page promised core memories at any time; the handover contradicted itself. Left: the count towards the seven gifts follows the furthest step that set core memories, and catches up with the next one that does.
+- **Planted faults:** 6, all caught.
+- **Tests:** two browser checks for the sounds failed by chance of timing, also possible in 0.58.0. A feat could sound before the return they wait for; repaired.
+
 ## 0.58.0 (2026-12-26): the first sounds
 Pick: first sounds, made with a sound model on the owner's computer, "Living wood", "take three on all", with a switch that is off at first. First look of the words: "A. Plain".
 - **Three sounds:** a creak of old wood for a return made by hand, a low bowl for a story moment that pops up, a seed pod for a feat. Returns she makes by herself, pulse rings, the Eddy and feats met while away stay silent, and so do story moments that go into the log alone.
