@@ -3,7 +3,7 @@
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
 ## Done since
-- Nothing yet.
+- 0.75.0: switches turn themselves on when they open, and returns bring echoes along (step 4). The steps before it since 0.64.0 stand in `changelog.md`.
 
 Then last updated: 2026-12-26 (0.64.0). **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 

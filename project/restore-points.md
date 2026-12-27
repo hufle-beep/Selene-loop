@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.75.0:** nothing is lost. The save is the same; switches that turned themselves on stay on. One of the old pop-ups about a new switch can come once more.
+
 **Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
 
 **Going back past 0.73.0:** nothing is lost. The save is the same.
@@ -84,19 +86,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.37.0:** a game that has not been in orbit loads as ever. One that has been there is saved in a new format: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.37.0 there, or stay on 0.37.0.
 
-**Going back past 0.36.0:** 0.35.0 loads the save, but drops the statistics in the tally, the lock on the Gardens and waiting K-7s past 99. The goal is found again in the Ship log back in 0.36.0. Copy the save first.
-
-**Going back past 0.35.0:** older builds load the save, but drop the extra levels, the ward-lock and the tally. Back in 0.35.0 the goals met are found again in the Ship log; the extra levels have to be made anew. Copy the save first.
-
-**Going back past 0.34.0:** older builds load the save, but a game that has gone back into the Eddy from Tessaly has to arrive in orbit again there, and its switch for husks starts off.
-
-**Going back past 0.29.4, 0.29.3 or 0.29.2:** nothing is lost: pictures draw power as before, echoes and extra root points are spent in the old order, Tessaly no longer waits.
-
-**Going back past 0.27.0 or anything older:** `restore-points-2.md`.
+**Going back past 0.36.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-27-before-switches` | 0.74.0 (`059a2a3`), before the switches turn themselves on |
 | `fallback/2026-12-27-before-one-store` | 0.73.0 (`55aeb6a`), before the one store of stored time and the end of held turnings |
 | `fallback/2026-12-22-before-folders` | 0.1.0 (`6c16342`), the game as one file, before it was split into folders |
 | `fallback/2026-12-22-before-studies` | 0.3.5 (`e87f6bb`), before the studies and save format 2 |
@@ -158,7 +153,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.74.0 | the wait before the landing shown, one store of stored time, no holding a turning |
+| 0.75.0 | switches turn themselves on |
+| 0.74.0 (`059a2a3`) | the wait before the landing shown, one store of stored time, no holding a turning |
 | 0.73.0 (`55aeb6a`) | all about sap |
 | 0.72.0 (`eae6d6c`) | stored time and Pause on every page, volume |
 | 0.71.0 (`6f4a6cc`) | the switches choose better |
