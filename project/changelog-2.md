@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.63.0 (2026-12-26): five new memories
+Picks: "Five new memories", option 1 of the options after 0.62.1; "Picture, all texts A" after a first look (texts by Fable, picture from the owner's painting); "Ten times cheaper" once the check had shown a delay.
+- **The memories:** Clean cuts (deadwood), Close planting (growths made by growths), Banked beds (K-7 speed), Guarded coals (the fire), Level decks (all sap). One opens with each section of Act II and stays open. Twelve levels each, up to ×3; the first costs 1e10, 1e11, 1e12, 1e13 and 1e14 echoes, each further level 3.5 times more.
+- **The page:** a second storey with five bowls from the Long Current on (13 at home, 14 from orbit on). The Ember page lists Guarded coals. The story "A second storey" tells of it once, and All hands is no longer called the ninth memory.
+- **Pace,** hours from the start to orbit, 0.62.1 first: always open with returns by themselves 17.1 and 16.6; looks of 10 minutes with returns by themselves 26.0 and 26.0 (4 starts); returns by hand with looks of 2 to 8 minutes 45.1 and 45.4 (18 games). At the prices first picked the last were at 46.0, so the owner picked cheaper ones.
+- **Pinned bot times,** moved with the picks: always open to Tessaly 18.32 to 17.92 h, orbit 9.91 to 9.51 h after the kindling (7.74 to 7.37 with returns by themselves); looks of 10 minutes 20 to 19.78, of 3 minutes 24.25 to 30.35 (this one start misses an evening and waits for the morning); returns by themselves, looks of 10 minutes 27.8 to 25.82, of 3 minutes 27.8 to 27.9; with the Eddy by itself 25.92 to 25.82; the first round of Gardens 17.7 to 17.18, Grafts 21.63 to 21, Roots 26.62 to 25.81, the second of Gardens 22.37 to 21.75, the third 39.91 to 39.32.
+- **Save:** version as before. A memory is in it only from its first level on: all 45 older test saves are written exactly as in 0.62.1, and the fullest site with all five full takes 9,592 characters in place of 9,518. One new test save, `v2-storey.json`.
+- **Cold review:** nothing high, 2 medium, 7 low. Fixed: the help said "twelve levels each" inside turnings that allow fewer; the Ember page could keep the name of a feed that had gone; `README.md`, two comments, two gaps in the browser checks. Left for the owner: the rewards for Grafts won promise more levels to "the memories of sap and the fire", which are two each now, and only Sweeter sap and Warm hands get them; games long in orbit read "above the pods it knows", though All hands hangs higher; a game met inside a turning hears the story there and again at home, as with older ones.
+- **Planted faults:** 41, all caught.
+
 ## 0.62.1 (2026-12-26): two open tabs, and a mark in each save
 Pick: "Tabs and mark", option 1 of the options for the small technical repairs after 0.62.0.
 - **Two open tabs on one slot:** a tab that stood still for 3 s or more could wake up, still read the old save and write it over the newer game of the other tab. It now asks the browser which tab the slot belongs to before it plays or saves (Web Locks). Without locks it waits 1.5 s for the messages on their way. The Android app has only one page and never asks.

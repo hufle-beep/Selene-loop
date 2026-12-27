@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.73.0 (2026-12-27): all about sap
+Pick: "1. All about sap" of the options for the last part of step 4, https://claude.ai/artifact/3wshF7K7RoNCGymkPVf4zU; the words and the look after a first look.
+- **A tap on the sap number** at the top opens a page with every source of sap, multiplied line by line to the sap made a second, then what feeds the growths, then the upgrades that can still grow, page by page. It follows the game while it is open. What does nothing yet is not named.
+- **Measured** on 0.72.0: 6 sources when the Heartwood opens, 8 at the Ember Crown, 13 in orbit. They multiply to the game's own number in all test saves, and a test holds that. In orbit 6 of 44 upgrades can still grow. The header keeps its size to the pixel at four screen sizes.
+- **Found on the way:** in the browser the first tap after a standstill of 3 s is ignored (5 of 5 after 3.5 s, 0 of 5 after 2 s). In the roadmap, step 4, beside the hidden wait before the landing.
+- **Tests:** a new group, `sources`; 386 and 2,626 browser checks, green in one complete run. The three before it failed on one or two checks each: the sap number of a new game was too narrow to tap (fixed), a new check did not wait for the page (fixed); the speeds of stored time and a picture in the Log failed once each and passed alone, cause open.
+- **Rules, balance, saves:** no change, so no planted faults and no cold review.
+
 ## 0.72.0 (2026-12-27): stored time and Pause in reach, and volume
 Picks: "1. Both over Selene, on every page", a volume slider each for sounds and music (owner's words), and the look; the words after a first look.
 - **"Use stored"** over Selene opens the slider, and **Pause** is one tap, on every page and when it is scrolled. Before, the slider was under More alone and Pause took two taps on a scrolled page.
@@ -100,13 +108,3 @@ Picks: "Pictures and true words", option 1 of the options after 0.63.0; "Picture
 - **Cold review:** nothing high, 1 medium, 4 low. Fixed: on the card in the Log the first flames lay behind the shade and the title, or outside the frame on a wide screen; the single-file copy would have grown by about 180 KB, now by 18; a sentence in these notes. Left: the card of the Shattered Bark keeps the open wound once the hull holds, as the Bark page does.
 - **Planted faults:** the changed lines of the rules have no place for one.
 - **Tests:** an older browser check failed by timing in one full run ("Away for 8 h 30 min" in place of 27): on a busy machine the page really stood still for 3 s, asked whose the slot is, and two absences became one. Nothing is lost in the game. The check now waits for the first one.
-
-## 0.63.0 (2026-12-26): five new memories
-Picks: "Five new memories", option 1 of the options after 0.62.1; "Picture, all texts A" after a first look (texts by Fable, picture from the owner's painting); "Ten times cheaper" once the check had shown a delay.
-- **The memories:** Clean cuts (deadwood), Close planting (growths made by growths), Banked beds (K-7 speed), Guarded coals (the fire), Level decks (all sap). One opens with each section of Act II and stays open. Twelve levels each, up to ×3; the first costs 1e10, 1e11, 1e12, 1e13 and 1e14 echoes, each further level 3.5 times more.
-- **The page:** a second storey with five bowls from the Long Current on (13 at home, 14 from orbit on). The Ember page lists Guarded coals. The story "A second storey" tells of it once, and All hands is no longer called the ninth memory.
-- **Pace,** hours from the start to orbit, 0.62.1 first: always open with returns by themselves 17.1 and 16.6; looks of 10 minutes with returns by themselves 26.0 and 26.0 (4 starts); returns by hand with looks of 2 to 8 minutes 45.1 and 45.4 (18 games). At the prices first picked the last were at 46.0, so the owner picked cheaper ones.
-- **Pinned bot times,** moved with the picks: always open to Tessaly 18.32 to 17.92 h, orbit 9.91 to 9.51 h after the kindling (7.74 to 7.37 with returns by themselves); looks of 10 minutes 20 to 19.78, of 3 minutes 24.25 to 30.35 (this one start misses an evening and waits for the morning); returns by themselves, looks of 10 minutes 27.8 to 25.82, of 3 minutes 27.8 to 27.9; with the Eddy by itself 25.92 to 25.82; the first round of Gardens 17.7 to 17.18, Grafts 21.63 to 21, Roots 26.62 to 25.81, the second of Gardens 22.37 to 21.75, the third 39.91 to 39.32.
-- **Save:** version as before. A memory is in it only from its first level on: all 45 older test saves are written exactly as in 0.62.1, and the fullest site with all five full takes 9,592 characters in place of 9,518. One new test save, `v2-storey.json`.
-- **Cold review:** nothing high, 2 medium, 7 low. Fixed: the help said "twelve levels each" inside turnings that allow fewer; the Ember page could keep the name of a feed that had gone; `README.md`, two comments, two gaps in the browser checks. Left for the owner: the rewards for Grafts won promise more levels to "the memories of sap and the fire", which are two each now, and only Sweeter sap and Warm hands get them; games long in orbit read "above the pods it knows", though All hands hangs higher; a game met inside a turning hears the story there and again at home, as with older ones.
-- **Planted faults:** 41, all caught.
