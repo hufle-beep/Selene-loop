@@ -1,0 +1,174 @@
+# Finished steps, moved here word for word from the roadmap
+
+The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
+
+## Done since
+- Nothing yet.
+
+Then last updated: 2026-12-26 (0.64.0). **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
+
+### Done
+- 0.1.0 the core loop (Seedling Vaults, Taproot Galleries, The Shattered Bark).
+- 0.2.0 Roots page like CIFI's installs and mods, web version, Android app, the Bone and Ash structure.
+- The project safety rules (pick B: HI, SV, SC, OW, PF, CR, CH).
+- 0.3.0 solid ground: no bonus for buying, growths by themselves after the first return, the Softer grain text.
+- 0.3.1 pulse rings that fill from 0.
+- 0.3.2 automation from the first Runner on, every switch off at the start.
+- 0.3.3 the Spend echoes button on the Roots page.
+- 0.3.4 the return button counts down the rings still needed.
+- 0.3.5 a hint to return once pulse rings get slow; the bot that took about 28 h is explained.
+- 0.4.0 WARDEN's studies, the door to the Canopy Gardens, and automatic growths take the dearest affordable first.
+- 0.4.1 a first pulse of 5 seconds; the first return makes it 2.2 times as fast.
+- 0.5.0 automation per section: each one opens the switches of the one before it, root memory and deadwood included.
+- 0.6.0 the menu redesign: a page for each upgrade section, whole-card growth buttons, closed things out of sight.
+- 0.7.0 the Canopy Gardens with tended seedlings, pulses that shorten with every step forward, the door to the Ember Crown.
+- 0.8.0 returns come last, after WARDEN and the crew; Roots and Grafts change places; each section adds an upgrade to every menu before it.
+- 0.9.0 the Ember Crown: a fire in ten steps that makes every pulse count more often, with its five upgrades.
+- 0.10.0 growths buy the ones before them, and all of them once the Galleries are open.
+- 0.11.0 a smoother start: Roots after 9 minutes at the latest; automatic Roots skip the Ember root on the lit tree.
+- 0.12.0 the Bark as a living trunk, with New bark and Nurse logs for spare deadwood.
+- 0.13.0 painted heartwood: pictures, buttons and moving parts in one style.
+- 0.14.0 the texts in one voice: the whole story rewritten, and the Bark prunes once the hull holds.
+- 0.15.0 the voyage's year in the Ship log: 240 at the start, 5 more with each step forward.
+- 0.16.0 Selene from outside, turning and healing in her bubble of air; drifting rooms; no blue circle round the trunk.
+- 0.17.0 clean final numbers: every upgrade with a last level ends on a whole number, at the same pace.
+- 0.18.0 Selene in the header on every page, large at the top and small while it scrolls.
+- 0.19.0 a picture for each menu with the choices in it, and light that grows with every level.
+- 0.20.0 stored time: up to 72 hours of time away, used at 2, 5 or 10 times the speed or all at once, by choice.
+- 0.21.0 automatic Roots can follow the last life.
+- 0.22.0 the end of Act I: WARDEN's codes, the kindling, a fire that burns on, and five new upgrades.
+- 0.23.0 Act II's five sections with their story, one fire upgrade each, a limit for K-7s at one post, and K-7s that share out like the last return.
+- 0.24.0 wintering, the second kind of return, with buds that stay.
+- 0.25.0 the watch: Thorns against the boarders, the hive ship, four upgrades from it, and the arrival in orbit. Act II is complete.
+- 0.26.0 rings that rise by more and more, and bonuses that fill over hours, with 106 new levels.
+- 0.27.0 the Eddy: a full reset of Act II with a page of its own, core memories and three gifts, 26 h from the kindling to orbit.
+- 0.28.0 K-7s that can be moved at any time, and the Ship log from oldest to newest.
+- 0.29.0 the Eddy as a return with points in eleven places, five upgrades that strengthen everything, Whorls, and a Selene who grows; 19 h from the kindling to orbit.
+- 0.29.1 the Eddy's hint waits for a higher fire; 12 h from the kindling to orbit.
+- 0.29.2 Tessaly waits for three times through the Eddy, so short visits get its whole story.
+- 0.29.3 Roots that follow the last life alone and leave extra points for the player, and echoes that buy one of each memory per round.
+- 0.29.4 a calmer picture that rests after a minute without a touch, for battery and heat; clear rings on the small trunk, and the year beside them.
+- 0.30.0 returns by themselves from the Long Current on, and stored time at 20 and 50 times the speed.
+- 0.31.0 saves that can't be lost: copies to go back to, and nothing broken or newer written over.
+- 0.32.0 the game survives its own errors: a mistake in the rules, in a drawing or at the start no longer locks anyone out.
+- 0.33.0 a fuller first hour: Boughs and Burls sooner, and 24 feats that make all sap stronger for good.
+- 0.34.0 the Eddy stays open after Tessaly: she can go back whenever the player chooses, and new steps of the fire set core memories.
+- 0.35.0 things left alone: four goals after orbit with lasting rewards, a ward-lock, faster won grounds and a tally of the times through the Eddy.
+- 0.36.0 a fifth thing left alone, Empty posts, with 105 K-7s at most as its reward, and full statistics for each time through the Eddy.
+- 0.37.0 room above 1e300: from orbit on sap counts in a larger unit, up to 1.5e500.
+- 0.38.0 challenges, step 1: five stray turnings, each a fresh game beside the normal one with one page at half.
+- 0.39.0 challenges, step 2: ten harder turnings, a quarter of a page and then nothing, or a tenth of WARDEN and Grafts.
+- 0.40.0 every round won makes everything 5% stronger; time away counts up to 48 hours, stored or used at once.
+- 0.41.0 challenges, step 3: five turnings with two parts at a third, then three with all five parts at 70, 60 and 50%.
+- 0.42.0 challenges, step 4: seven more gifts with which she outgrows the Eddy. The whole ladder is done.
+- 0.43.0 every finished group of stray turnings makes each pulse count once more, 12 times with all eleven.
+- 0.44.0 24 more feats, from the fire to the hive ship, and two small repairs.
+- 0.45.0 24 feats after orbit, and New bark no longer waits for Ash glaze.
+- 0.45.1 one root point taken back at a time.
+- 0.46.0 the Eddy and husks by themselves inside the turnings, once one has been won.
+- 0.47.0 each part's first round brings its switch into later turnings, and the core can go on into the next one by itself.
+- 0.48.0 returns by themselves in the turnings once Faint memory is won, and an away report that says more.
+- 0.49.0 the switches for returns and echoes with the first return of a new game, 31.2 h to orbit with visits.
+- 0.50.0 All hands, a memory after orbit without a last level: everything 10% stronger with each one.
+- 0.51.0 the Plumb root, a root after orbit without a last level: everything 1% stronger with each point.
+- 0.52.0 The remainder, a study after orbit without a last level: everything 10% stronger with each one; sap up to 1.3e600.
+- 0.53.0 the long brake as a story beat: she slows from Turnover to the edge of the Tessaly system, also while the Thorns fight.
+- 0.54.0 the hive is cut loose before Tessaly, and WARDEN charts the system on the way into orbit.
+- 0.55.0 how Act II ends: Selene begins to grow the houses, the sleepers sleep on, and Tessaly has a picture.
+- 0.56.0 Selene's four loose tips grow into the ring, and the ring is whole.
+- 0.57.0 Roots can place themselves from the Galleries on, and the Eddy can take her by itself until Tessaly; 28.2 h to orbit with visits.
+- 0.58.0 the first sounds, for a return by hand, a story pop-up and a feat, with a switch that is off at first.
+- 0.59.0 quick trips through the Eddy before Tessaly gain nothing.
+- 0.60.0 the landing on Tessaly: the first two years of the site, its guard, what Selene keeps of it, and Tally.
+- 0.61.0 no "you" in any text, and four moments for Tally.
+- 0.62.0 years three to five on Tessaly, nurseries, halls, and the likeness of the wildlife to the boarders.
+- 0.62.1 a tab that stood still no longer saves over a newer game from another tab, and each save names the version that wrote it.
+- 0.63.0 five new memories, one with each section of Act II, and a second storey on the Grafts page.
+- 0.64.0 a picture for every section in the Log and for 14 more stories, and rewards that name their memories.
+
+**Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
+
+**Standing rule (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, more with every step.
+
+### 1. More automation
+- Returns by themselves and faster stored time: done with 0.30.0.
+- **Play feedback** on 0.29.4 and 0.30.0: battery and heat above all.
+- **Painted heartwood for the whole game** (owner, 2026-12-23): buttons, moving parts and pictures in one style. Drawn on the owner's computer; its own thread shows it before anything goes in.
+
+### 2. Act I, the rest of CIFI's core
+- Done with 0.22.0.
+
+### 3. Depth
+- **The Roots page** refills in every life; the Plumb root (0.51.0) takes what the others have no room for.
+- **A larger memory tree:** 14 memories since 0.63.0, the last from orbit on.
+- **What comes after 0.63.0:** option 1 is done with 0.64.0. Still open, measured again: more levels for Level decks and Guarded coals, growth marks, roots that remember, sap past 1.3e600: https://claude.ai/artifact/5GwDCb1i9PcUsp6xUVV3Uu; scripts: `after-063/`. The Eddy sooner in the turnings gains nothing any more. No options yet: more sound, ideas from other games.
+- **More feats:** done with 0.44.0, up to the hive ship, and 0.45.0, up to the last of the stray turnings.
+- **New bark waited for Ash glaze:** done with 0.45.0. Options and numbers for what comes next, measured on 0.44.0: https://claude.ai/artifact/AZMz9yZjiDdaScTWwUhVfR; scripts: `after-044/`.
+- **What comes after 0.45.0:** option 1 is done with 0.46.0. The others, with numbers, are still open: https://claude.ai/artifact/3W3Xy2wRokzpdEf5BjWSoy; scripts: `after-045/`.
+- **What comes after 0.46.0:** option 1 is done with 0.47.0. The others, with numbers, are still open: https://claude.ai/artifact/7A1QmMk67sWq61Wxy7PZHp; scripts: `after-046/`.
+- **What comes after 0.47.0:** option 2 is done with 0.48.0. A new memory: done with 0.50.0, a higher sap ceiling: with 0.52.0. The Eddy's timing in the turnings is still open, with numbers: https://claude.ai/artifact/Pm999zpt4XoQr3bB68xZP5; scripts: `after-047/`.
+- **What comes after 0.48.0:** option 1 is done with 0.49.0. A new memory after orbit: done with 0.50.0. A higher sap ceiling: done with 0.52.0. Numbers: https://claude.ai/artifact/28Q1Nqh4YCkNg6eJ9joQZP; scripts: `after-048/`.
+- **What comes after 0.49.0:** option 1 is done with 0.50.0. The others, with numbers, are still open: https://claude.ai/artifact/CsxNBEystRYqMMSGorH8Fq; scripts: `after-049/`.
+- **What comes after 0.58.0:** option 3 is done with 0.59.0. The plan for Act III is picked (section 5). Still open, with numbers: sap past 1.3e600: https://claude.ai/artifact/DQ6SPAshGwM6LCH1YahED2; scripts: `after-058/`.
+- **Growth marks** (a growth works ×1.2 at 10, 25, 50 and 100 bought in a life): measured for 0.33.0 and not picked; the shared folder, `first-hour/`.
+- **A newly opened root** in "Like last life": closed (owner, 2026-12-26), at most 11 minutes. **A mark in each save:** done with 0.62.1.
+- **Ideas from other incremental games:** the round of reading the owner allowed for later.
+
+### 4. Act II
+Owner's pick "A: five sections with wintering" (2026-12-23). One push after another:
+- **Done in 0.23.0:** the five sections, their story, the unlocks spread over them, the K-7 limit, "Like last return" for K-7s.
+- **Done in 0.24.0:** wintering, the second kind of return, from the Long Dark on.
+- **Done in 0.27.0:** the Eddy in place of wintering, with a page of its own and a full reset.
+- **Done in 0.25.0:** the watch and the hive ship, the arrival in orbit (1e173 sap in one life since 0.26.0), pictures for the Long Current, the Long Dark, Turnover and the Contested Boughs.
+- **Done in 0.28.0:** redistributing the K-7s in the Gardens, and the Ship log from oldest to newest.
+- **Waits for Act III: husks for all of Selene** (owner's pick, 2026-12-24; measurements in the shared folder, `husks-selene/`): a category for each tab and resource, with several levels each. Since 0.29.0 husks strengthen the Thorns alone until Tessaly, and the core holds what they gave Selene; upgrades for all of her would come after Tessaly.
+- **The long brake:** done with 0.53.0, a story beat alone (owner: no mechanics). **The star charts:** done with 0.54.0 as the chart of the system, without strength (owner: "mapping and scanning the system slowly"). **For Act III:** the boarders can't leave the Eddy, and the anomaly on the chart is unexplained.
+- **Done in 0.29.0:** the Eddy with points, its page and pictures, Fire-keeping from the kindling on.
+- **Done in 0.29.1:** when the Eddy's hint shows, from step 9 on and then 3 past her furthest.
+- **Done in 0.29.2:** Tessaly opens only after three times through the Eddy.
+- **Done in 0.34.0:** the Eddy stays open after Tessaly, paid for new steps alone.
+- **Short trips before Tessaly** (found for 0.34.0): closed with 0.59.0.
+- **Done in 0.35.0 and 0.36.0:** things left alone, five goals, and the full tally.
+- **Done in 0.37.0: room above 1e300.** Pick "1. Your rule, three rounds, room first". With 5,000 more core memories sap stood at 1e381 after a week.
+- **Challenges, "A. The whole ladder"** (owner's pick, 2026-12-24; plan: https://claude.ai/artifact/2g58hMTF3RJqLY6bqpUTKE). The owner's rule: "the Eddy should be reset, not sealed, to be unlocked and used as normal. autobuyers and everything to be earned like in a fresh new game, with only the other challenge bonuses active", and "the bonuses should be added to the "normal" game again". Four steps, each with its own go:
+  1. **Done in 0.38.0:** the frame, and round one of the five pages at half, for a third of each reward.
+  2. **Done in 0.39.0:** rounds two and three of each page, with WARDEN and Grafts at a tenth in place of nothing.
+     - **Done in 0.40.0:** every round won makes everything 5% stronger. An automation reward: done with 0.47.0, for the first round of each part.
+  3. **Done in 0.41.0:** five pairs at a third, then all five parts at 70, 60 and 50%. Options and numbers: https://claude.ai/artifact/QpyZERHVnk5R3u1qL2SeVW. At 45% orbit stayed out of reach for 200 h.
+  4. **Done in 0.42.0:** seven more gifts by the times through that count, the last at 60: she never has to go back. Options and numbers: https://claude.ai/artifact/2rjSg3SMQBLiicQ5fu717u.
+- **Done in 0.43.0: a shorter ladder** (owner, 2026-12-25: "almost 40 days to max out everything are a bit too much"). Each finished group of turnings adds 1 to how often a pulse counts, from 1 to 12, and the lit fire multiplies it. All 23 turnings take 440 h in place of 867. At home sap then stands at its ceiling within hours, so Act III needs a larger one. Numbers: https://claude.ai/artifact/7LZwECcXPZZsR3UXTWggma; scripts: `shorter-ladder/`.
+- **More finds from the games** (owner, 2026-12-24: go on with the research and build the findings): 174 finds in the ideas document, 169 of them still open, with eight more options measured in https://claude.ai/artifact/HX2DHRVWDq9yNYZ6acGfTU; scripts in the shared folder, `next-finds/`.
+- **A picture** for Tessaly: done with 0.55.0.
+- The voyage's 480 years are used up at Tessaly, so an Act III would play there. It begins with the houses growing, the first site still to pick, and all 3,112 asleep until everything stands (owner, 2026-12-26).
+- **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
+- **Farming the Eddy, for later chapters (owner, 2026-12-23; the owner decides the structure of Act III first):** once the colony stands, Selene farms the Eddy and grows into its mothership and warship. Its bonuses: more levels to unlock in every upgrade category, one more growth, and maybe a category for weapon systems and a starfighter bay. Husk upgrades should also reach the growths somehow, maybe through a central node that makes everything else more efficient (Act III).
+
+### 5. Act III
+Owner's pick "One site, five years" (2026-12-26). Plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder.
+- **Done in 0.60.0:** seeds, landing, the first two years, the guard, footholds in the Eddy.
+- **Done in 0.61.0:** the rest of the voice, no "you" anywhere in the game. `README.md` followed with 0.62.0.
+- **Done in 0.62.0:** years three to five; the likeness of the wildlife to the boarders, left as an open question. Options and numbers: https://claude.ai/artifact/JAGCnA35FYefC96mC2JMJN; scripts: `after-061/`.
+- **Open, options later:** the colonists wake, now that the site can stand whole; what the likeness means. Learning at 90%: closed (owner, 2026-12-26), scripts: `after-062/`.
+
+### 6. Finish
+- **The texts:** rewritten in 0.14.0. New sections bring their texts in the same voice (`handover.md`).
+- **Sound.**
+- **The number of cuts at the Bark:** repaired in 0.44.0.
+- **Two full stores when a stray turning ends:** settled (owner, 2026-12-24): "no growth or any stored time past 48 hours. everything above that is lost." It stays as it is.
+- **Five stories of the last single rounds:** new wording in 0.42.0 (Fable, the owner's pick).
+- **Two open tabs:** repaired in 0.62.1 for standstills of 3 s or more. Numbers and scripts: `after-062/`.
+- **A pass on a real phone:** the owner plays on one; everything is visible and nothing stutters. Battery and heat after 0.29.4, the back button and updating the app are left.
+- **Selene's loose tips grow into the ring** (owner, 2026-12-24): done with 0.56.0.
+
+### Order of the open steps (Claude's proposal, 2026-12-24)
+Act III was tabled on 2026-12-24 and begun with 0.60.0. Before it, one push each: the first hour (done with 0.33.0), depth (memory tree, Roots), Act II (picture of Tessaly, done with 0.55.0), finish (Selene's loose tips, done with 0.56.0; sound and painted heartwood are left).
+
+### Open, options later
+Everything above except the finished steps. Nothing here has been analysed in full yet.
+
+### Looked at and dropped (2026-12-24)
+- **Named root setups:** none of four beat sharing evenly. Always open, orbit came 0.9 to 10 h later; with visits the best only came out even.
+- **A larger store for time away:** with looks of 10 minutes or more at most 35 of the 72 hours were ever used. Since 0.40.0 it holds 48 (owner).
+- **Returns by themselves from the first return on:** they throw lives away before memory can spend itself; the kindling came at 29.7 h in place of 10.2. With the switch for echoes beside it, it pays: done with 0.49.0.
+- **Automation that leaves out pulse upgrades** once pulses are at 0.1 s: the kindling comes at the same time, orbit at 19.98 h in place of 19.45, always open. Visits: no difference.
+- **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.

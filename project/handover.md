@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.64.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the owner picks from `roadmap.md`; the next story beats wait until the rest is done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.64.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): options for registering the app with Google, then steps 1 to 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -22,7 +22,7 @@
 | `android/` | the app: a WebView around the same files |
 | `.github/workflows/` | builds the app, tags restore points |
 | `tools/`, `tests/` | bots, the full check, the single-file copy; every test (`tests/README.md`) |
-| `project/` | this file, roadmap, changelog, restore points, options; `measured.md`: why, with numbers |
+| `project/` | this file, roadmap (what is open; `roadmap-done.md`: what is finished), changelog, restore points, options; `measured.md`: why, with numbers |
 
 ## How it works
 - The scripts are plain ones, loaded in order: fault, rules, story, ship-mesh, ship, app.
@@ -78,10 +78,9 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - A growth is one whole-card button; a line below says when it grows by itself.
 
 ## Stored time (0.20.0)
-- **Rules:** `S.bank` (ms, at most `BANK_MAX` 48 h), `S.pace` (one of `PACES`; 20 from the Ember Crown, 50 once through the Eddy: `paceOpen`), `S.buy` (the buying switch). `flow` plays the open game: `ms` at 1× plus `ms * (pace - 1)` from the store, and sets the speed to 1 when the store is empty. `storeTime` puts time in and returns what did not fit. Time used at once counts up to `AWAY_MAX`, 48 h too (0.40.0, owner's pick "48 hours for both, now"; 72 h and seven days before). **Who has more stored keeps it until it is used:** loading allows `BANK_WAS`, and `joinBank` brings a challenge's store home without cutting the larger one. `S.due` is time away the open question is about, `S.run` what is still to be played at once; both are in the save and shrink as they are used, so closing the game at any moment loses nothing and gives nothing twice. `advance(S, ms, hold)` and `pulse(S, hold)`: with `hold` nothing buys itself. `resting`: the switch is off and a speed above 1× is chosen; then it holds for the whole game, the played part, returns and pop-ups too, or what was saved up would be spent.
-- **Screen:** `gone(ms)` decides what becomes of time away by `SET.gone` (`ask`, `keep`, `now`; this device, all slots). A further absence joins an open question. "Keep it stored" also goes back to 1×. Escape does nothing while some of the time would be lost. Behind any pop-up the game runs at 1× and the store rests. `catchUp` plays `S.run` in slices; what passes meanwhile counts as time away afterwards. Under `ASK_MIN` (5 min) an absence counts as playing, with normal buying.
-- **The report** (0.48.0): `mark` is where a game stood, `grew` what changed since, `since` what a won turning brought and what grew after it (in the next turning, or at home), `fell` why the Thorns fall, with `huskBest` spending the husks at hand on each upgrade in a copy of the fight. A new thing that grows in time away gets a line in `mark` and `grew`.
-- A hidden page does not tick; it catches up when it shows again.
+- `S.bank`, `S.pace`, `S.buy`, `S.due`, `S.run`; `flow`, `storeTime`, `advance(S, ms, hold)`, `resting`; `gone` and `catchUp` on the screen: `measured.md`, "Stored time: rules, screen and report". Read it before touching time away.
+- **A new thing that grows in time away gets a line in `mark` and `grew`** (the away report).
+- With `hold` nothing buys itself. Closing the game at any moment loses nothing and gives nothing twice.
 
 ## The painted menus and the light (0.19.0)
 - Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it, as the Bark has (owner). `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken (9 roots, 8 studies, 13 memories; one more of each from orbit on): another upgrade needs new pictures** (`tools/art/`). The five memories of Act II (0.63.0): `measured.md`.
@@ -99,7 +98,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together.
 2. `bash tools/check.sh` (`quick` leaves out the browser, only for use while building). The speed test plays the 48 h that count at once: 3.3 to 4.2 s, 20 s allowed.
-3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. New ids go into `tests/fixtures/ids.txt`.
+3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
 5. Push the branch, open a pull request and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
 
@@ -137,7 +136,7 @@ Plumb root `below`, study `sum`: `measured.md`.
 Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## Act II (0.23.0)
-- Owner's pick "A: five sections with wintering" (2026-12-23); what is still to come is in `roadmap.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
+- Owner's pick "A: five sections with wintering" (2026-12-23); its steps are in `roadmap-done.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
 - **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are.  A save further ahead keeps it.
 
 ## The Eddy (0.27.0; with points since 0.29.0)
@@ -157,7 +156,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
 ## Challenges: stray turnings (0.38.0 to 0.43.0)
-- Owner's picks (2026-12-24): "A. The whole ladder", "Replace them now" for the five goals of 0.35.0, and "A. Five pairs at a third" for step 3. Plan: `roadmap.md`; scripts: `fresh-challenges/`, `harder-rounds/`, `several-parts/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
+- Owner's picks (2026-12-24): "A. The whole ladder", "Replace them now" for the five goals of 0.35.0, and "A. Five pairs at a third" for step 3. Plan: `roadmap-done.md`; scripts: `fresh-challenges/`, `harder-rounds/`, `several-parts/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
 - **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. Stored time stays with its game; time still to play goes along.
 - `TRIALS`: `page`, `round` (1 to 3), `share` (.5, .25, then 0, or .1 for WARDEN and Grafts). `roundOpen`: a round opens once the one before it on its page is won. A last level can be 0: divide by it only through `part1` in `app.js`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home, or in the next turning.
 - **Several parts struck (0.41.0):** five pairs (`pages`, no `round`) and three with all five (`pages` and `round`); neither has a `page`. Ask `struck`, `gives` and `kindOf` in place of `page`, and `partOf` for a share of whole things. `needs` lists what opens one. Inside, everything won counts but what this very turning brought (`counts`). `gift` is `thirds`, then 4 and 5 with one and two pairs of a page won: `DUG`, `MORE_LV`, `TEND_BY`, `part` and `top` go by it.
