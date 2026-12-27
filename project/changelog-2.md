@@ -2,6 +2,19 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.62.0 (2026-12-26): the whole site on Tessaly
+Pick: "The whole site, with the likeness", parts A, B, C, E and F of the options after 0.61.0. Texts by Fable and the pictures, after a first look.
+- **Years three to five:** room for 50 of a kind and 60 fights in all. Year three opens nurseries (everything grows quicker), year four halls (more forage, crystals and wood). Prices and the wildlife grow more slowly from the third year on, or the site would have taken about 190 h.
+- **Pace, hours to the end of year 1 to 5:** always open 1.8, 4.2, 8.3, 13.7 and 20.0; visits of 10 minutes 4.7, 10.0, 15.8, 21.8 and 28.2; visits of 3 minutes 8.7, 15.4, 20.0, 27.1 and 33.4. A site finished in 0.61.0 goes on where it stands, 15.8 h more always open. The first two years are as they were, and no pinned bot time moved.
+- **Footholds:** 20 steps in place of 8, 210 in place of 36.
+- **The likeness:** WARDEN compares the wildlife with the boarders and leaves the question open. Seven new story moments, a new ending for "Empty rooms, kept", four pictures. The sleepers sleep on.
+- **Ship log:** "Said first" showed year 480 where it belongs in 240. Repaired, also in older saves. The core's gifts can still show a wrong year: they can be told in 240 or in 480, and the save does not hold which.
+- **`README.md`** says "you" no more.
+- **Cold review:** 3 middling and 4 small findings. Fixed: a story that told the last fight and the last row in the wrong order, "Said first" for games whose core already keeps the fire (there year 480 is right), two story moments no test held to their year, a restore note, the order of the hive's finds. Left: whoever finished the site in 0.61.0 has read "Empty rooms, kept" and gets no pop-up for the third year; the dot, the bar and the page say it.
+- **Save:** version 9 for a site past its second year; every other game is written as before. The same landed game takes 9,267 characters in place of 9,213, for the two new kinds. Every older fixture still loads as before.
+- **Planted faults:** 38, 37 caught, the other is the known harmless one in `logYears`.
+- **Tests:** six older browser checks failed by timing on a slow machine, four of them seen in 0.61.0 as well: the Eddy went by itself, a game was still working out its time away, or a pulse or a story came in between. All repaired, and the sounds are checked alone.
+
 ## 0.61.0 (2026-12-26): nobody says "you"
 Pick: "Yes, all of them", after a first look at 211 texts. Story texts by Fable.
 - **The voice:** no text in the game speaks to a "you": 65 story moments, 37 feats, turnings and posts, 121 places in the help, pages and pop-ups. Selene feels, WARDEN thinks, the K-7s work, and after the kindling the one that remembers is Tally.

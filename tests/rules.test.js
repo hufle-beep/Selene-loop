@@ -636,7 +636,7 @@ test('speeds: 1, 2, 5 and 10 from the start; none faster than 1 without stored t
 });
 test('playing faster gives exactly what the same time played gives, and takes only the extra part from the store', () => {
   for (const p of R.PACES) for (const h of [0, 1.4, 7.2]) {
-    const S = play('open', {maxH:h, goal:5}).state; S.bank = 20 * HOUR; if (p > 10) S.winters = 1; S.pace = p; const a = twin(S), b = twin(S); for (let i = 0; i < 600; i++) R.flow(a, 100); R.advance(b, 60000 * p); b.bank -= 60000 * (p - 1); same(a, b);
+    const S = play('open', {maxH:h, goal:5}).state; S.bank = 20 * HOUR; S.returns = 1; S.coreSec = 10; if (p > 10) S.winters = 1; S.pace = p; const a = twin(S), b = twin(S); for (let i = 0; i < 600; i++) R.flow(a, 100); R.advance(b, 60000 * p); b.bank -= 60000 * (p - 1); same(a, b);
   }
 });
 test('20 times comes with the Ember Crown, 50 with the first time through the Eddy, and both stay after it; a save cannot ask for more', () => {
@@ -668,6 +668,27 @@ test('automatic buying off: nothing buys itself while stored time runs, sap and 
   off.life.sap = Math.max(off.life.sap, 2 * R.growCost(off, 0)); assert.ok(R.grow(off, 0, 1), 'by hand still works'); R.setPace(off, 1); const b0 = JSON.stringify([off.life.b, off.bark]); R.flow(off, 5000); assert.notEqual(JSON.stringify([off.life.b, off.bark]), b0); assert.equal(off.bank, 10 * HOUR - 4 * 60000);
   const c = twin(S); c.buy = false; R.advance(c, 600e3, true); assert.equal(has(c), was);   // the same for time away used at once
   const d = play('open', {goal:3}).state; d.sec = 2; d.autoBark = true; d.dead = 1e9; d.life.made = 1e30; const e = twin(d), kn = JSON.stringify(d.bark); d.wp = e.wp = 0; R.pulse(d, true); assert.ok(d.sec === 3 && JSON.stringify(d.bark) === kn); R.pulse(e); assert.ok(e.sec === 3 && JSON.stringify(e.bark) !== kn);   // also when a section opens
+});
+test('stored time stops at a section never open before and when returns open for the first time, to the pulse, and none of it is lost (0.70.0)', () => {
+  const S = play('open', {goal:4, maxH:20}).state; S.bank = 40 * HOUR; const free = twin(S); while (!R.retOpen(free)) R.advance(free, R.pulseMs(free) - free.acc); free.bank = 40 * HOUR;
+  const at = free.ms - S.ms, a = twin(S), see = {}; assert.ok(at > 60000 && at < 30 * HOUR); R.useBank(a, 30 * HOUR); assert.deepEqual([a.bank, a.run], [10 * HOUR, 30 * HOUR]);
+  while (a.run > 0 && see.left === undefined) R.runTime(a, 600000, false, see); assert.deepEqual([a.ms - S.ms, a.run, see.sec], [at, 30 * HOUR - at, 0], 'at the tenth K-7');
+  assert.equal(R.putBack(a), 30 * HOUR - at); assert.deepEqual([a.bank, a.run], [40 * HOUR - at, 0]); free.bank = a.bank; same(a, free);
+  { const u = twin(a), n = {}; u.run = 600000; R.runTime(u, 600000, false, n); assert.equal(n.left, undefined, 'once only'); assert.equal(u.run, 0); }
+  // by speed: real time goes on, the extra part returns to the store
+  { const f = twin(S); f.pace = 10; let real = 0; while (f.pace > 1) { R.flow(f, 60000); real += 60000; } assert.ok(R.retOpen(f)); assert.equal(f.ms - S.ms + f.bank, 40 * HOUR + real); assert.ok(f.ms - S.ms >= at && f.ms - S.ms < at + 60000, 'at most the real minute runs on'); }
+  // a section
+  const T = play('open', {goal:2, maxH:20}).state, was = T.sec; T.returns = 1; T.run = 40 * HOUR; const s2 = {}; T.wounds = R.HULL; T.life.made = 1e27; while (T.run > 0 && s2.left === undefined) R.runTime(T, 600000, false, s2); assert.deepEqual([T.sec, s2.sec], [was + 1, was + 1]);
+  // not one that was open before the Eddy, not while buying rests, not in time away, not in a turning
+  const door = () => { const D = play('open', {goal:2, maxH:20}).state; D.returns = 1; D.wounds = R.HULL; D.life.made = 1e40; D.run = HOUR; return D; }, stops = (D, hold) => { const n = {}; R.runTime(D, HOUR, hold, n); assert.ok(D.sec > 2); return n.left !== undefined; };
+  assert.ok(stops(door())); { const D = door(); D.coreSec = 9; assert.ok(!stops(D)); } { const D = door(); D.trial = 'mind1'; assert.ok(!stops(D)); }
+  { const D = door(); D.run = 0; D.bank = HOUR; D.pace = 10; D.buy = false; R.flow(D, 60000); assert.deepEqual([D.sec > 2, D.pace, D.bank], [true, 10, HOUR - 540000]); } { const D = door(), m = D.ms; R.advance(D, HOUR); assert.ok(D.sec > 2 && D.ms - m === HOUR); }
+  { const D = R.newGame(0); D.bank = 5 * HOUR; R.useBank(D, 1800000); assert.deepEqual([D.bank, D.run], [4.5 * HOUR, 1800000]); R.useBank(D, 99 * HOUR); assert.deepEqual([D.bank, D.run], [0, 5 * HOUR]); D.bank = 60 * HOUR; R.useBank(D, -5); assert.equal(D.bank, 60 * HOUR); D.run = 40 * HOUR; R.putBack(D); assert.deepEqual([D.bank, D.run, twin(D).bank], [100 * HOUR, 0, 100 * HOUR], 'a very full store loses nothing either'); }
+  // behind a pop-up nothing comes from the store, and the speed still ends there
+  { const D = door(); D.run = 0; D.bank = HOUR; D.pace = 10; const n = {}; R.flow(D, 60000, true, n); assert.deepEqual([D.sec, n.sec, D.pace, D.bank], [3, 3, 1, HOUR]); }
+  { const D = door(); D.run = 0; D.bank = HOUR; const n = {}; R.flow(D, 60000, false, n); assert.deepEqual([D.sec, n.left, D.bank], [3, undefined, HOUR], 'at 1x no stored time runs, so none stops'); }
+  // a turning won brings the normal game back: nothing there is new
+  { const o = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'v4-turning.json'), 'utf8')); Object.assign(o, {sec:10, fire:10, kindled:true, codes:8e10, wounds:80, autoNext:false}); o.fight.g = 6; o.life.made = o.best = 1e205; const D = R.fromSave(o), n = {}; D.scan = 1e12; D.run = HOUR; assert.ok(D.trial); R.runTime(D, HOUR, false, n); assert.deepEqual([D.trial, D.run, n.left], ['', 0, undefined]); }
 });
 test('a return leaves the stored time, the speed and the buying switch alone', () => { const S = play('open', {goal:5}).state; S.life.sr = 200; S.bank = 5 * HOUR; S.pace = 2; S.buy = false; assert.ok(R.doReturn(S)); assert.deepEqual([S.bank, S.pace, S.buy], [5 * HOUR, 2, false]); });
 test('time away waits in the save until it is used or stored: none is lost, none counts twice', () => {

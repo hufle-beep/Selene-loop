@@ -265,6 +265,8 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **Rules:** `S.bank` (ms, at most `BANK_MAX` 48 h), `S.pace` (one of `PACES`; 20 from the Ember Crown, 50 once through the Eddy: `paceOpen`), `S.buy` (the buying switch). `flow` plays the open game: `ms` at 1× plus `ms * (pace - 1)` from the store, and sets the speed to 1 when the store is empty. `storeTime` puts time in and returns what did not fit. Time used at once counts up to `AWAY_MAX`, 48 h too (0.40.0, owner's pick "48 hours for both, now"; 72 h and seven days before). **Who has more stored keeps it until it is used:** loading allows `BANK_WAS`, and `joinBank` brings a challenge's store home without cutting the larger one. `S.due` is time away the open question is about, `S.run` what is still to be played at once; both are in the save and shrink as they are used, so closing the game at any moment loses nothing and gives nothing twice. `advance(S, ms, hold)` and `pulse(S, hold)`: with `hold` nothing buys itself. `resting`: the switch is off and a speed above 1× is chosen; then it holds for the whole game, the played part, returns and pop-ups too, or what was saved up would be spent.
 - **Screen:** `gone(ms)` decides what becomes of time away by `SET.gone` (`ask`, `keep`, `now`; this device, all slots). A further absence joins an open question. "Keep it stored" also goes back to 1×. Escape does nothing while some of the time would be lost. Behind any pop-up the game runs at 1× and the store rests. `catchUp` plays `S.run` in slices; what passes meanwhile counts as time away afterwards. Under `ASK_MIN` (5 min) an absence counts as playing, with normal buying.
 - **The report** (0.48.0): `mark` is where a game stood, `grew` what changed since, `since` what a won turning brought and what grew after it (in the next turning, or at home), `fell` why the Thorns fall, with `huskBest` spending the husks at hand on each upgrade in a copy of the fight. A new thing that grows in time away gets a line in `mark` and `grew`.
+- **It stops at something new** (0.70.0, owner's pick): `firsts` counts sections open for the first time ever and the first returns; `advance` and `flow` tell through `see` (`left`, `sec`). Only in the normal game, with buying on, and never for time away. `putBack` stores the rest again.
+- **Used at once:** `useStored`, with a slider by `HALF` 30 minutes (`drawUse`) and Pause (`drawUsing`, `pausing`). Meanwhile the save holds the rest as stored (`asStored`), so nothing in it has to tell stored time from time away. `useNext`: asked for while time away is played. Tests: `halts`. Scripts: `explained-numbers/`.
 - A hidden page does not tick; it catches up when it shows again.
 
 ## The ground, years three to five (0.62.0), moved from the handover on 2026-12-27
@@ -277,3 +279,11 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## Spend echoes, moved from the handover on 2026-12-27
 - **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.
+
+## The Ship log's years, moved from the handover on 2026-12-27
+- **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
+
+## The oldest finds of the cold reviews, moved from the checklist on 2026-12-27
+- 0.2.0 (planted faults): effect texts and a return at exactly the rings needed had no test.
+- 0.3.0 (cold review): inherited names such as `constructor` in id lists of a tampered save, "off by default" against "chosen off" in old saves, and the root `README.md` when a rule changes.
+- 0.3.1 (cold review): lives saved under older amounts can show an overfull ring until the next pulse; `tools/bot.js` must still play older rules (`JS=<folder>`).

@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.70.0 (2026-12-27): stored time that stops
+Pick: "1. Stop at something new", https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r, with a pause button and a slider (owner, same day); the texts and the look after a first look.
+- **Stored time stops** when a section opens for the first time ever, and when returns open for the first time, at once and at a speed. What is left stays stored. Switches that come then would stay off for the rest of it.
+- **Measured,** most sap in one life after 8 stored hours, all at once / as built: from the Heartwood 1e59 / 1e125, the Ember Crown 1e176 / 1e217, the Long Current 1e181 / 1e238, with 4 or 5 stops. From the Long Dark on at most 50 times more, with 1 to 3 stops. Starting as returns open it is less, 1e164 / 1e142: the Eddy comes sooner. After the Eddy a section stops nothing again: 2 stops in place of 8 for nearly the same sap.
+- **It runs on** in a stray turning, while automatic buying is off, and for time away used at once.
+- **A slider** under More: how much is used at once, by 30 minutes. **Pause:** a button while stored time is used at once; at a speed the button for 1x turns into it.
+- **Closed while stored time is used at once,** the rest is stored again. Before, it ran on at the next start.
+- **Cold review:** 1 high, 3 middling and 3 small findings, all fixed: a turning won stopped stored time at home as if something had opened; stopping with a very full store lost what was over 72 hours; closing in between lost the stop; stored time asked for while time away is played now waits its turn.
+- **Rules:** stored time alone. **Balance:** no change, no pinned time moved. **Saves:** the same format and ids; loading allows up to 120 stored hours in place of 72, so that nothing put back is lost. New time still stops at 48.
+- **Planted faults:** 18, 17 caught; the last one, a stop told at normal speed, has a new test.
+- **Tests:** a new group, `halts`. The check of the list of what is new takes the oldest build from the list itself. "The return switch" failed once on a busy machine and passed alone and in the next full run.
+
 ## 0.69.0 (2026-12-27): the way ahead
 Pick: "1. The way ahead" of the options for step 4, https://claude.ai/artifact/G5BSYsWkWzup6D1s5ht6EP; the texts and the look after a first look.
 - **A time below the bar at the top:** how long the next goal takes if nothing is changed. The game plays a copy of itself ahead, up to 6 hours. In test games it was right within 20% in 319 of 352 looks. With no end in sight the line names the pages where something waits for a tap.
@@ -93,15 +105,3 @@ Pick: "Tabs and mark", option 1 of the options for the small technical repairs a
 - **Planted faults:** the changed lines of the rules have no place for one.
 - **Balance and pace:** no change.
 
-## 0.62.0 (2026-12-26): the whole site on Tessaly
-Pick: "The whole site, with the likeness", parts A, B, C, E and F of the options after 0.61.0. Texts by Fable and the pictures, after a first look.
-- **Years three to five:** room for 50 of a kind and 60 fights in all. Year three opens nurseries (everything grows quicker), year four halls (more forage, crystals and wood). Prices and the wildlife grow more slowly from the third year on, or the site would have taken about 190 h.
-- **Pace, hours to the end of year 1 to 5:** always open 1.8, 4.2, 8.3, 13.7 and 20.0; visits of 10 minutes 4.7, 10.0, 15.8, 21.8 and 28.2; visits of 3 minutes 8.7, 15.4, 20.0, 27.1 and 33.4. A site finished in 0.61.0 goes on where it stands, 15.8 h more always open. The first two years are as they were, and no pinned bot time moved.
-- **Footholds:** 20 steps in place of 8, 210 in place of 36.
-- **The likeness:** WARDEN compares the wildlife with the boarders and leaves the question open. Seven new story moments, a new ending for "Empty rooms, kept", four pictures. The sleepers sleep on.
-- **Ship log:** "Said first" showed year 480 where it belongs in 240. Repaired, also in older saves. The core's gifts can still show a wrong year: they can be told in 240 or in 480, and the save does not hold which.
-- **`README.md`** says "you" no more.
-- **Cold review:** 3 middling and 4 small findings. Fixed: a story that told the last fight and the last row in the wrong order, "Said first" for games whose core already keeps the fire (there year 480 is right), two story moments no test held to their year, a restore note, the order of the hive's finds. Left: whoever finished the site in 0.61.0 has read "Empty rooms, kept" and gets no pop-up for the third year; the dot, the bar and the page say it.
-- **Save:** version 9 for a site past its second year; every other game is written as before. The same landed game takes 9,267 characters in place of 9,213, for the two new kinds. Every older fixture still loads as before.
-- **Planted faults:** 38, 37 caught, the other is the known harmless one in `logYears`.
-- **Tests:** six older browser checks failed by timing on a slow machine, four of them seen in 0.61.0 as well: the Eddy went by itself, a game was still working out its time away, or a pulse or a story came in between. All repaired, and the sounds are checked alone.
