@@ -1,6 +1,6 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0: what older builds up to 0.27.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0 and 0.73.0: what older builds up to 0.29.0 do with a newer save.
 
 **Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
 
@@ -33,3 +33,7 @@ Moved word for word from `restore-points.md` with 0.60.0: what older builds up t
 **Going back past 0.26.0:** 0.25.0 loads the save, but cuts every level past its old last one, and needs fewer rings again. Copy the save first.
 
 **Going back past 0.27.0:** 0.26.0 loads the save, but the Eddy is wintering again: core memories count as buds without the faster pulses and studies, and in a game thrown back whose tree is not kindled again they are lost. Copy the save first.
+
+**Going back past 0.28.0:** nothing is lost. Older builds count every K-7 at the listening roots at once and show the log newest first.
+
+**Going back past 0.29.0:** 0.28.0 loads the save, but drops everything placed in the core and the Whorls, takes the highest step of the fire ever burnt for the number of core memories, and feeds only the fire with the five upgrades. Copy the save first.

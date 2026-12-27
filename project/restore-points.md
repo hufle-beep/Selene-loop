@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.73.0:** nothing is lost. The save is the same.
+
 **Going back past 0.72.0:** nothing is lost. The save is the same; the volume is forgotten.
 
 **Going back past 0.71.0:** nothing is lost. The save is the same; the switches share evenly again.
@@ -35,10 +37,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.61.0:** nothing is lost. Older builds skip Tally’s four moments in the Ship log and keep them in the save.
 
 **Going back past 0.60.0:** a game that has not landed on Tessaly loads as ever. One that has is saved in version 8: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the landing there, or stay on 0.60.0.
-
-**Going back past 0.28.0:** nothing is lost. Older builds count every K-7 at the listening roots at once and show the log newest first.
-
-**Going back past 0.29.0:** 0.28.0 loads the save, but drops everything placed in the core and the Whorls, takes the highest step of the fire ever burnt for the number of core memories, and feeds only the fire with the five upgrades. Copy the save first.
 
 **Going back past 0.30.0:** 0.29.4 loads the save with everything in it, but forgets the switch for returns and plays stored time at 1× until a speed is chosen.
 
@@ -157,7 +155,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.72.0 | stored time and Pause on every page, volume |
+| 0.73.0 | all about sap |
+| 0.72.0 (`eae6d6c`) | stored time and Pause on every page, volume |
 | 0.71.0 (`6f4a6cc`) | the switches choose better |
 | 0.70.0 (`37a2073`) | stored time that stops, a pause button and a slider |
 | 0.69.0 (`0193b9f`) | the way ahead |

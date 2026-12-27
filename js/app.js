@@ -22,11 +22,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; the first line of the newest is for everyone, as the dot is
 const NEWS = [
+  {v:'0.73.0', x:[['A tap on the sap number at the top shows everything that makes sap, line by line.'], ['It also names the upgrades that can still grow.']]},
   {v:'0.72.0', x:[['\u201cUse stored\u201d and Pause are over Selene on every page, also when it is scrolled.'], ['Pause also works while time away is used at once. The rest goes into the store.'], ['Sounds and Music each have a volume slider under More, shown while they are on.']]},
   {v:'0.71.0', x:[['Roots that place themselves fill the Sapwood and Deep root last.'], ['K-7s that share themselves out keep the sap lines and the root beds 4 behind the others.', 4], ['Husks that spend themselves go to Thorn hooks first.', 9]]},
   {v:'0.70.0', x:[['Stored time has a pause button and stops when a new section opens. The rest stays stored.'], ['It stops when returns open for the first time, too.', 4], ['A slider under More sets how much stored time is used at once, in steps of 30 minutes.']]},
   {v:'0.69.0', x:[['Below the bar at the top stands how long the next goal takes.'], ['A tap there shows what holds it up and what waits for a tap.'], ['The report after time away names the next goal too.']]},
-  {v:'0.68.0', x:[['Music, with a switch of its own under Options. It starts off.']]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -963,6 +963,7 @@ const FAQ = [
   ['How does it begin?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, for example.'],
   ['What are the growths like?', () => grown().map(i => `<b>${GROWTHS[i].name}.</b> ${GROWTHS[i].txt}`).join('<br>')],
   ['What is a pulse?', `The beat of the Heartwood, and the only moment anything happens. It starts at one every ${PULSE_MS / 1000} seconds. It gets faster as more of Selene opens, and with every upgrade that says so. It never beats more often than ${1000 / PULSE_MIN} times a second. The amber heart of the small trunk swells with each one, and light runs outward through its rings.`],
+  ['Where does the sap come from?', 'A tap on the sap number at the top shows every source and what the growths are fed by. Below stand the upgrades that can still grow, page by page.'],
   ['What are rings?', 'The progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
   ['What do the lights mean?', () => `The blue-green glow shows how far something has come: dark at the start, brightest when it is full. What has no last level shines fully at ${GLOW_GROW} growths of a kind bought in this life${S.sec >= 4 ? `, ${GLOW_POST} K-7s at one post` : ''}${farOpen(S) && tabOpen.roots() ? `, ${GLOW_ROOT} points in the Plumb root` : ''}${glowLast().length ? ` or ${GLOW_LAST} levels of ${glowLast().join(', ').replace(/, (?=[^,]*$)/, ' and ')}` : ''}${tabOpen.eddy() ? `, and the places in the memory core at ${GLOW_CORE}` : ''}${watchOpen(S) ? `. What husks make for the Thorns does at ${GLOW_THORN} levels` : ''}.${S.sec >= 1 ? ' An amber drop marks what can be had now' + (studyOpen(S) ? ', and under WARDEN' + (S.sec >= 4 ? ' and Gardens' : '') + ' the chosen place' : '') + '.' : ''}`],
   ['What are feats?', () => `Goals that are met once, such as growing a certain number of Rootlets or closing a certain number of rings. Each makes all sap \u00d7${fx(FEAT_V[1])} for good. ${retOpen(S) || S.returns ? 'No return' + (tabOpen.eddy() ? ' takes one back, and neither does the Eddy' : ' takes one back') + '. ' : ''}They are under Growths, and new ones show up as more of Selene opens.`],
@@ -1094,7 +1095,7 @@ const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S)
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
 const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
 let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
-const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|toward|tale|copy|copies|paste|share|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
+const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|toward|tale|copy|copies|paste|share|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
 const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
 function wayAhead(){
   if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
@@ -1154,6 +1155,21 @@ function wayText(){   // the same in full, for the pop-up and the report after t
 }
 const wayList = (h, a, x) => a.length ? `<h3>${h}</h3><div class="way">${a.map(([id, t]) => `<button class="btn" data-act="toward" data-id="${id}"><b>${t}</b><span>${wayPage(id)}</span></button>`).join('')}</div>${x || ''}` : '';
 const wayLists = () => { const off = switchesOff(); return wayList('Waiting for a tap', waiting()) + wayList('Switches that are off', off, off.some(x => x[0] === 'eddy') ? `<small>With the Eddy\u2019s switch on, the next goal can come later, and ${S.trial ? 'orbit' : 'Tessaly'} comes sooner.</small>` : ''); };
+// All about sap (0.73.0): the sap number at the top opens it. Multiplied together, the sources give exactly what she makes a second: a new factor in sapMult, growMult or pulseN gets a line here, or a test fails.
+// What does nothing yet stays out, so nothing closed is named.
+const sapFrom = () => [['Growth rings', ringMult(S)], ['Feats', featV(S)], ['Roots', graftV(S, 'sapwood')], ['Bark', barkV(S, 'resin') * barkV(S, 'newbark')], ['WARDEN', studyV(S, 'flow')], ['K-7s', crewV(S, 'sapline')], ['Grafted memory', memV(S, 'sap') * memV(S, 'msap')], ['Core memories', coreV(S, 'sap')], ['Everything stronger', allV(S)], ['The kindled fire', blazeV(S)], ['Counts of each pulse', pulseN(S)], ['Pulses a second', 1000 / pulseMs(S)]];
+const growFrom = () => [['Roots', graftV(S, 'deep')], ['WARDEN', studyV(S, 'form')], ['K-7s', crewV(S, 'beds')], ['Grafted memory', memV(S, 'mgrow')], ['Core memories', coreV(S, 'grow')], ['Everything stronger', allV(S)]];
+function canGrow(){   // upgrades below their last level, page by page. A page under ward-lock or struck whole has none
+  const on = (id, a, full) => S.lock !== id && tabOpen[id]() ? [[id, a.filter(x => !full(x)).map(x => x.name)]] : [];
+  return [...on('roots', GRAFTS.filter(g => graftOpen(S, g.id)), g => S.life.graft[g.id] >= topLv(S, g)), ...on('bark', BARK.filter(x => barkOpen(S, x.id)), x => barkDone(S, x.id)),
+    ...on('mind', studyOpen(S) ? STUDIES.filter(x => added(S, x)) : [], x => studyFull(S, x.id)), ...on('grafts', MEMORY.filter(m => memOpen(S, m.id)), m => S.mem[m.id] >= topLv(S, m))].filter(x => x[1].length);
+}
+function sapText(){
+  const full = sapMult(S) >= 1e300, rows = a => a.filter(x => Math.abs(x[1] - 1) > 1e-9).map(x => [x[0], '\u00d7' + fx(x[1])]), g = rows(growFrom()), c = canGrow();
+  return `<p>All of these are multiplied together.</p>${tableOf([['Sap from the Rootlets alone', fmt(S.life.n[0] * GROWTHS[0].rate)], ...rows(sapFrom()), ['<b>Sap a second</b>', `<b>${fmtSap(S, pulseN(S) * makes(S, 0) * 1000 / pulseMs(S))}</b>`]])}${full ? '<p>Sap has reached the most that can be counted, so more strength adds nothing now.</p>' : ''}`
+    + (g.length ? `<h3>What feeds the growths</h3><p>Each growth makes the one before it, down to the Rootlets. Rings and pulses speed them up as they do sap, and so does this:</p>${tableOf(g)}` : '')
+    + (c.length ? `<h3>What can still grow</h3>${tableOf(c.map(x => [wayPage(x[0]), x[1].join(', ')])).replace('<table>', '<table class="still">')}` : '');
+}
 function dots(){
   const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), ...ready(), log:!!fresh.log || newHere(), more:newsDot()};
   // On the ground the menu at the bottom is the ground's own, with the way back; aboard it has Selene's pages
@@ -1269,6 +1285,7 @@ const ACT = {
   usestep:d => { useN += +d; drawUse(); },
   post:id => sendTo(S, id), evenly:() => shareOut(S), anew:() => { if (moveCrew(S)) toast('Every K-7 is at its new post'); },
   // with large text on a small phone the header is higher than the room kept for it, so it scrolls back by what is hidden
+  sap(){ say({live:sapText, h:'All about sap', x:sapText, b:[['Close']]}); },
   way(){ if (goal()) say({way:true, live:() => goal() ? goal().t + wayText() + wayLists() : '', over:() => !goal(), h:'The way ahead', x:() => `<p><b>${goal().t}</b><br>${wayText()}</p>${wayLists()}`, b:[['Close']]}); }, toward:id => { if ($('dlg').open) closeDlg(); go(id); },
   tale:id => { if (dlgAct && dlgAct.pile && tales[id] === 1) { dlgQ.unshift(tale(id, true)); closeDlg(); } },
   newest:() => toEntry('#v-log .beat:last-of-type h3'), firstnew:() => toEntry('#v-log .beat.new h3'),
@@ -1333,5 +1350,5 @@ for (const e of ['click', 'keydown']) { addEventListener(e, soundReady, {passive
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
 setInterval(step, TICK); setInterval(sure, 1000); setInterval(musicStep, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, goal, wayAhead, get asleep(){ return asleep; }, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC}; }};   // for the browser checks
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, goal, wayAhead, sapFrom, growFrom, canGrow, sapText, get asleep(){ return asleep; }, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC}; }};   // for the browser checks
 }
