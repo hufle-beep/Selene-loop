@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.73.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.74.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -18,6 +18,7 @@ Done with 0.65.0. Open, options later:
 
 ### 2. Small leftovers from earlier pushes
 Done with 0.66.0. Open, options later:
+- **A sentence in the story `trials`** still says "It can be called home at any pulse", true only of giving up since 0.74.0. New words by Fable are with the owner: "There are two ways back. She reaches orbit there, or the turning is given up. Given up, it begins at year 240 again the next time. Both have been checked twice."
 - **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
 ### 3. More sound
@@ -28,7 +29,6 @@ Stored time that stops is done with 0.70.0, with a pause button and a slider; bo
 - **Switches that turn themselves on when they open:** 1e124 sap in place of 1e59 in 8 hours from the Heartwood, also in time away. It needs a new entry in the save.
 - **A trap:** returns by themselves without echoes by themselves made 1e51 sap from the Canopy Gardens, both off 1e61, both on 1e97.
 - **A stop in time away that is used at once.**
-- **The hidden wait before the landing** (asked by the owner, 2026-12-27): the way down opens 10 minutes after orbit (`SEEDS_MS`), and nothing says so; the bar goes on with the kindled fire.
 - **A lost tap in the browser:** after a standstill of 3 s or more the first tap is ignored while the game asks whose the slot is (`sure`); the next one works. The Android app never asks (0.72.0, script: `numbers-explained/`).
 - Not looked at yet: the finds Q11, Q12, Q17, Q18, Q20 and Q22.
 - **Battery** of the look ahead on a real phone.

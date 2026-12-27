@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.74.0 (2026-12-27): the wait shown, one store, no holding
+Pick: "1. All four" of the options for the owner's four points, https://claude.ai/artifact/UgygFsv6XH8nSCUjWoERZr; the words and the look after a first look.
+- **The wait before the landing** stands in the bar at the top, "Tessaly: the way down opens", with the minutes left (`seedsLeft`). It was there before, 10 minutes after orbit, and nothing said so.
+- **Tessaly** is the last button of the bottom bar, the tenth, once the way down is open. Buttons are then 36 to 39 pixels wide in place of 40 to 43, every name fits, and the bar keeps its height.
+- **One store of stored time** for the normal game and the turnings. It goes along into a turning, on into the next one, and home again. Before, each had its own: with 10 h at home and 5 in a turning, a held turning kept its 5, and the next turning by itself began with 0.
+- **No holding a turning.** The way out is orbit or giving it up. "Call the core home" and "Send the core again" are gone.
+- **Saves:** the same format, ids and version. A save with a turning on hold opens inside it, and the two stores become one, up to 48 hours; a store that is larger already is kept. All test saves load as before.
+- **Balance:** no number changed, no pinned time moved.
+- **Tests:** new ones for the one store, the wait and the ten buttons; 388 and 2,624 browser checks. The full run failed on one: a test save with a turning on hold now opens inside it, where that check wants Selene at home in orbit. It uses another save now and passed on its own, as did its group. The check for the width of a button counts the buttons there are.
+- **Planted faults:** 9 possible, all caught.
+- **Cold review:** no stored time lost or doubled, no old save that loads wrongly. Fixed: a dot led to a list with nothing new for whoever has not reached the section, so it now waits, and the list stays folded. Left: WARDEN's "It can be called home at any pulse" in the story `trials`, true only of giving up; new words are with the owner.
+
 ## 0.73.0 (2026-12-27): all about sap
 Pick: "1. All about sap" of the options for the last part of step 4, https://claude.ai/artifact/3wshF7K7RoNCGymkPVf4zU; the words and the look after a first look.
 - **A tap on the sap number** at the top opens a page with every source of sap, multiplied line by line to the sap made a second, then what feeds the growths, then the upgrades that can still grow, page by page. It follows the game while it is open. What does nothing yet is not named.
@@ -96,15 +108,3 @@ Pick: "Yes, all as proposed", after https://claude.ai/artifact/Q8C9KbPpe4oGUCj6x
 - **Measured on 0.64.0** with 21 test games: two of WARDEN's moments are never told before orbit with returns by hand and visits, she is full-grown in one moment with returns by themselves, and the hint when to return costs up to 11 h.
 - **The handover:** "Stored time" moved word for word to `measured.md`; 33,700 characters in place of 34,995.
 - **Tests:** one new, so that no find can get lost. The game, its balance and its saves are untouched.
-
-## 0.64.0 (2026-12-26): pictures and true words
-Picks: "Pictures and true words", option 1 of the options after 0.63.0; "Pictures, and the marked texts" after a first look (texts by Fable, pictures already in the game).
-- **The Log:** the Shattered Bark and the Ember Crown have a picture too, the last two sections without one. The tree there carries as many flames as the fire has steps.
-- **Stories:** 14 more show a picture, 31 of 94 in all: the Galleries, the Bark, the healed hull, WARDEN, the Gardens, the first return, the Ember Crown, the lit tree, the kindling, "A stranger it knows", "A second storey", All hands, the Plumb root and The remainder.
-- **Rewards for Grafts:** 12 texts promised more levels to "the memories of sap, echoes, study points and the fire", though there are two for sap and two for the fire since 0.63.0. They now name the four that get them: Sweeter sap, Louder echoes, Shared thought and Warm hands.
-- **"A second storey":** true in games long in orbit too, where All hands hangs higher. It is told at home alone, so a game that was inside a stray turning when it came doesn't hear it there and again at home. Whoever has heard it inside one in 0.63.0 still does.
-- **Balance, pace, save:** no change.
-- **Measured for the options:** the Eddy sooner in the stray turnings gains nothing since 0.63.0 (21.0 and 20.8 days with and without). With all 23 won, sap reaches its ceiling after five days at home; on 0.62.1 it took more than nine.
-- **Cold review:** nothing high, 1 medium, 4 low. Fixed: on the card in the Log the first flames lay behind the shade and the title, or outside the frame on a wide screen; the single-file copy would have grown by about 180 KB, now by 18; a sentence in these notes. Left: the card of the Shattered Bark keeps the open wound once the hull holds, as the Bark page does.
-- **Planted faults:** the changed lines of the rules have no place for one.
-- **Tests:** an older browser check failed by timing in one full run ("Away for 8 h 30 min" in place of 27): on a busy machine the page really stood still for 3 s, asked whose the slot is, and two absences became one. Nothing is lost in the game. The check now waits for the first one.
