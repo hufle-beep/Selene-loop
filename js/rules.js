@@ -566,7 +566,7 @@ const coreSeen = S => Math.max(S.coreSec, S.sec);            // a place opens wi
 const coreOpen = (S, id) => coreSeen(S) >= CB[id].sec;
 const coreCost = (S, id) => S.core[id] + 1;
 const coreSum = S => CORE.reduce((a, x) => a + S.core[x.id] * (S.core[x.id] + 1) / 2, 0);   // how many have been placed
-const grownV = S => Math.min(1, Math.sqrt(coreSum(S) / GROWN));
+const grownV = S => S.told.bud ? 1 : Math.min(1, Math.sqrt(coreSum(S) / GROWN));   // who has heard that her tips have met sees them so, also from before 0.65.0
 const coreNext = S => CORE.reduce((a, x) => coreOpen(S, x.id) && S.core[x.id] < CORE_MAX && coreCost(S, x.id) <= S.pts && (!a || S.core[x.id] < S.core[a.id]) ? x : a, null);   // the lowest one, the first in the list when equal
 const ringMult = S => Math.pow(RING_GROW, rings(S));         // buying gives no bonus of its own, by hand or by itself
 const isOpen = (S, i) => !GROWTHS[i].mem || S.mem[GROWTHS[i].mem] > 0;

@@ -4,15 +4,16 @@ Newest first. Past 20,000 bytes the oldest entries move word for word to `change
 
 ## 0.65.0 (2026-12-27): story and advice
 Picks: "A. All of it" of the options for step 1, https://claude.ai/artifact/XvSFy3HPGi364H6SA5y284; the pop-up and the lines after a first look.
-- **When to return:** on the way to orbit the advice comes as soon as the button is lit, and names Return by itself while it is off. Hours to orbit for who follows it, 0.64.0 first: always open 20.4 and 16.5; visits of 10 minutes 36.1 and 28.0, 45.0 and 28.0, 44.5 and 37.0; of 5 minutes 47.5 and 42.9. In orbit the hint on slow rings stays, and under ward-lock there is none.
+- **When to return:** on the way to orbit the advice comes as soon as the button is lit, and names Return by itself while it is off. Hours to orbit for who follows it, 0.64.0 first: always open 20.4 and 16.5; visits of 10 minutes 36.1 and 28.0, 45.0 and 28.0, 44.5 and 37.0; of 5 minutes 47.5 and 42.9. Two stray turnings, always open and with visits, came 4 to 11 h sooner too. In orbit the hint on slow rings stays, and under ward-lock there is none.
 - **Move on by itself:** the page says what it is worth while it is off. Off, visits of 10 minutes take 8 to 15 h longer with the cheapest study picked anew all through each visit, 24 h with one study kept until it is full.
 - **Moments told before orbit,** 12 games with visits (by hand, by the advice, by themselves): "An unexpected yield" 12, "A question of number" 12, "Cause found" 10. The first two also come from the second and third return on once the Ember Crown is open, the last after one return.
-- **She grows more slowly:** full size at 235 core memories in place of 110. "More of her" and "Like a bud" never came in the same moment in these 12 games; in 0.64.0 they did in 10 of 16. A game with 110 to 234 sees her a little smaller for a while.
+- **She grows more slowly:** full size at 235 core memories in place of 110. "More of her" and "Like a bud" never came in the same moment in these 12 games; in 0.64.0 they did in 10 of 16.
 - **A pile of stories is one pop-up:** from three on a list, read in order, one by one or later. Up to 17 opened in a row before. Those put off are marked New in the Ship log, with a button that leads to the first.
 - **No story is lost when the app closes:** each slot keeps the unread ones beside the save (`seleneloop.tales.N`), and they come again.
 - **Settled:** the app keeps updating by allowing it on the owner's phone, done only once an update is refused; no code change. Updates install clean (owner), so that part of the phone test is done. Google's free account takes new app names only.
 - **Balance and save:** no change. One pinned bot time moved with the advice: the bot that follows it reaches the Ember Crown after 6.33 h in place of 6.93.
-@@REVIEW@@
+- **Cold review:** nothing high, 2 medium, 11 low. Fixed: "Cause found" waited for six returns more after a late "An unexpected yield", now three; the Log's dot could light with nothing new to find; the list of stories came before the report on time away; a story counted as read behind the bottom bar; the order after a reopening; an earlier state of the same game lost its marks; "It remembers lying down" could follow "Cause found"; the help ignored the ward-lock. **Different from the options:** who has heard "Like a bud" keeps seeing her full-grown, so the picture never contradicts it.
+- **Planted faults:** 5, 4 caught, the other is the known harmless one at `SLOW_MS`.
 
 ## Notes alone, still 0.64.0 (2026-12-27): a place for every open item
 Pick: "Yes, all as proposed", after https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s.
