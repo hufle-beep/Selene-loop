@@ -70,4 +70,4 @@ test('the app gets every folder the offline list names, or it would miss files',
   const y = read('.github/workflows/android.yml'), dirs = [...new Set([...read('sw.js').matchAll(/'(\w+)\/[^']+'/g)].map(m => m[1]))].sort(); assert.ok(dirs.includes('sounds'));
   assert.deepEqual(/cp -r ([\w ]+) "\$A\/"/.exec(y)[1].split(' ').sort(), dirs); assert.deepEqual(/\(\?:([\w|]+)\)/.exec(y)[1].split('|').sort(), dirs); for (const d of dirs) assert.ok(y.includes(`- '${d}/**'`), d);
 });
-test('the three sounds are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(); assert.deepEqual(f, walk('sounds').sort()); assert.ok(f.length === 3 && f.reduce((a, x) => a + fs.statSync(path.join(root, x)).size, 0) < 60000); });
+test('the seven sounds are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(); assert.deepEqual(f, walk('sounds').sort()); assert.ok(f.length === 7 && f.reduce((a, x) => a + fs.statSync(path.join(root, x)).size, 0) < 110000); });
