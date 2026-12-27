@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.65.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.66.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -17,13 +17,8 @@ Done with 0.65.0. Open, options later:
 - **Returning at once** is measured up to orbit only; after orbit it is not.
 
 ### 2. Small leftovers from earlier pushes
-- The help on the lights names The remainder while WARDEN is closed after the Eddy (0.52.0).
-- The Plumb root's texts say 1%, though with the reward for Roots a point gives 1.1 to 1.2% (0.51.0).
-- After a time through the Eddy the away report counts no falls of the Thorns (0.48.0).
-- Inside a turning the Log's Long Current calls a switch new that is already there (0.48.0).
-- "Said first" can stand in the Log with the year of the entry before it (0.61.0).
-- The Log's card for the Shattered Bark keeps the open wound after the hull has healed (0.64.0).
-- After an update nothing says what is new.
+Done with 0.66.0. Open, options later:
+- **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
 ### 3. More sound
 Four won grounds of the Watch and more than 100 steps of the fire have no sound on the way to orbit (0.63.0). The first three sounds: 0.58.0.
