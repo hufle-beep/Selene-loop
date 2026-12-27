@@ -42,6 +42,14 @@ test('the game talks to GitHub only; a new outside address needs a pick', () => 
 test('the page for a game that cannot start gets the same app file as the game', () => { const repo = /REPO = '([^']+)'/.exec(read('js/app.js'))[1], apk = /APK = `([^`]+)`/.exec(read('js/app.js'))[1].replace('${REPO}', repo); assert.equal(/APK = '([^']+)'/.exec(read('js/fault.js'))[1], apk); });
 test('the history rule for GitHub covers main and the fallback branches', () => { const r = JSON.parse(read('.github/rulesets/protect-history.json')); assert.equal(r.enforcement, 'active'); assert.deepEqual(r.rules.map(x => x.type).sort(), ['deletion', 'non_fast_forward']); assert.deepEqual(r.conditions.ref_name.include, ['~DEFAULT_BRANCH', 'refs/heads/fallback/**/*']); assert.equal(r.bypass_actors.length, 0); });
 
+test('What is new names this build first, then the four before it, in short lines', () => {   // 0.66.0
+  const N = new Function('return ' + /const NEWS = (\[[\s\S]*?\n\]);/.exec(read('js/app.js'))[1])(), log = read('project/changelog.md') + read('project/changelog-2.md');
+  assert.equal(N[0].v, build, 'a push that raises BUILD puts its lines at the top of NEWS in app.js'); assert.equal(N.length, 5);
+  const all = [...log.matchAll(/^## (\d+\.\d+\.\d+) /gm)].map(m => m[1]); assert.deepEqual(N.map(b => b.v), all.slice(0, 5), 'no build left out');
+  assert.equal(N[0].x[0].length, 1, 'the first line of the newest build is for everyone');
+  for (const b of N) { assert.ok(b.x.length >= 1 && b.x.length <= 3, b.v); for (const [t, sec] of b.x) { assert.ok(t.length <= 90 && /\.$/.test(t) && !/[\u2014]/.test(t), t); assert.ok(sec === undefined || sec > 0 && sec <= 10, t); R.SECTIONS.forEach((x, i) => { if (i && t.includes(x.name.replace(/^The /, ''))) assert.ok(sec >= i, `${t} names ${x.name} too early`); }); } }
+});
+
 // 0.56.0: her four tips grow into the ring (owner, 2026-12-26)
 test('fully grown, her four loose tips end in one spot of a ring that is whole', () => {
   const M = new Function(read('js/ship-mesh.js') + ';return SHIP_MESH')(), b = Buffer.from(M.d, 'base64'), g = Buffer.from(M.grown, 'base64'), n = M.v, u = 1.8 / 2047; let o = 0;

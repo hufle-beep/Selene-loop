@@ -30,7 +30,8 @@ header{box-shadow:0 2px 10px #0009;background-position:0 var(--s,0)}nav{box-shad
 .p-wound,.p-healed,.p-crown{--gc:#0000}.p-wound.room::before,.p-healed.room::before,.p-crown.room::before{background:none}
 .pic.room .in{position:absolute;left:0;width:100%;z-index:-2;pointer-events:none}
 .p-wound .in,.p-healed .in{top:50%;translate:0 -48.9%;aspect-ratio:936/1200;background:var(--trunk) 50%/100% 100%}
-.p-healed .in::after{content:"";position:absolute;left:50.3%;top:48.9%;width:24%;aspect-ratio:1;translate:-50% -50%;background:url(art/slice.webp) 50%/contain no-repeat}
+.p-healed .in::after,.trunk.whole::before{content:"";position:absolute;left:50.3%;top:48.9%;width:24%;aspect-ratio:1;translate:-50% -50%;background:url(art/slice.webp) 50%/contain no-repeat}
+.trunk.whole .wound{isolation:isolate}.trunk.whole .wound::before{content:"";position:absolute;inset:-45% -25%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#140c06e0 45%,#140c0600)}
 .p-crown .in{top:0;aspect-ratio:780/540;translate:0 -7%;background:var(--p) 50%/100% 100%}.p-crown .in.low{top:auto;bottom:0;translate:0 3%}
 .p-crown .coal{width:2.6%}
 /* the card in the Log: its shade lies under the flames, and the tree stands small at the right, or the lowest branches, which burn first, would be cut off or behind the title */

@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.58.0 (2026-12-26): the first sounds
+Pick: first sounds, made with a sound model on the owner's computer, "Living wood", "take three on all", with a switch that is off at first. First look of the words: "A. Plain".
+- **Three sounds:** a creak of old wood for a return made by hand, a low bowl for a story moment that pops up, a seed pod for a feat. Returns she makes by herself, pulse rings, the Eddy and feats met while away stay silent, and so do story moments that go into the log alone.
+- **Never two at once:** a return comes before a story moment, that before a feat, and what is asked for while one sounds is left out.
+- **The switch** is under More, off at first, for this device and all slots. Off, nothing is fetched. No new app permission and no outside address; the files are in the offline list and in the app.
+- **Evened:** the greatest momentary loudness of the three was 10.3 LU apart in the drafts and is 0.7 now, peaks at -3 dB or under. 51 KB together.
+- **Battery:** the browser's sound part rests between two sounds.
+- **Not heard on a phone yet.**
+- **Rules, balance, pace and saves:** no change. The choice is a new entry, `sound`, in the options of the device.
+
 ## 0.57.0 (2026-12-26): Roots place themselves sooner, and the Eddy by itself on the way to Tessaly
 Pick: "Roots switch and the Eddy", option 3 of the options after 0.56.0. Texts by Fable, "Version A, plain". It makes two exceptions to rules of the owner: Roots do not wait for the next section, and the Eddy need not be the player's choice.
 - **The switch for Roots comes with the Taproot Galleries** in the normal game, off at first. Before, it came with the Shattered Bark. In a stray turning it still does, or comes along with Roots won.

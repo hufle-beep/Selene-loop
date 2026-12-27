@@ -15,8 +15,32 @@ const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 /* ----- settings (this device, all slots) ----- */
 const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], two:['no', 'yes'], husk:['no', 'yes'], own:['no', 'yes'], sound:['on', 'off']};
 const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', gone:'ask', ask:'on', upd:'on', two:'no', husk:'no', own:'no', sound:'off'};   // two, husk and own: has this device been told of the two switches under Grafts (twoTold), of the one for husks (huskTold), and of those of 0.57.0 (ownTold)?
-{ const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; }
+{ const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; if (/^\d+(\.\d+){1,2}$/.test(o.news)) SET.news = o.news; }   // news: the build whose news this device has seen (0.66.0)
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
+
+/* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
+// Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; the first line of the newest is for everyone, as the dot is
+const NEWS = [
+  {v:'0.66.0', x:[['This list. After an update a dot on More leads here.'], ['Once the hull holds, the Shattered Bark shows healed wood, on its page and in the Log.', 2]]},
+  {v:'0.65.0', x:[['Three or more stories at once come as one list, to read now or later.'], ['Stories nobody has read yet are kept when the game closes.'], ['The Grafts page names a good time to return.', 4]]},
+  {v:'0.64.0', x:[['Many more stories show a picture.'], ['The Ember Crown has a picture in the Log, with a flame for each step of its fire.', 5]]},
+  {v:'0.63.0', x:[['Five new grafted memories, on a second storey of the Grafts page.', 6]]},
+  {v:'0.62.1', x:[['The game open in two tabs no longer writes over the newer one.']]},
+];
+const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
+let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
+// Asked once at the start, before the game is opened and saved again. A device that has not kept a mark yet goes by the build that wrote its save (none before 0.62.1); with no game at all there is nothing to compare with
+function newsStart(){
+  const raw = SET.news ? '' : get(K.slot(slot)), by = raw && (parse(raw) || {}).by;
+  newsFrom = SET.news || (raw ? /^\d+(\.\d+){1,2}$/.test(by) ? by : '0' : BUILD);
+  if (!SET.news && !unread) { SET.news = newsFrom; put(K.set, JSON.stringify(SET)); }
+}
+const newsDot = () => laterThan(BUILD, SET.news || BUILD);
+function newsSeen(){ if (newsDot()) { SET.news = BUILD; put(K.set, JSON.stringify(SET)); } }
+function newsHtml(){
+  const far = coreSeen(mainOf(S)), late = b => laterThan(b.v, newsFrom);
+  return `<details id="news"${late(NEWS[0]) ? ' open' : ''}><summary>What is new</summary>${NEWS.map(b => [b, b.x.filter(l => !(l[1] > far))]).filter(([, x]) => x.length).map(([b, x]) => `<h3>Build ${b.v}${late(b) ? ' <i>New</i>' : ''}</h3><ul>${x.map(l => `<li>${l[0]}</li>`).join('')}</ul>`).join('')}</details>`;
+}
 
 /* ----- sounds (0.58.0): one for a return made by hand, one for a story moment that stops the game, one for a feat ----- */
 // Off until switched on, and nothing is fetched before that. Web Audio leaves the music of other apps alone, and it rests between two sounds, for the battery
@@ -652,9 +676,9 @@ function studyHtml(){
 }
 // what shines fully at GLOW_LAST levels, as far as its page is open: after the Eddy these pages are closed again
 const glowLast = () => [...(tabOpen.bark() && barkFull(S) && shareOf(S, 'bark') > 0 ? ['New bark', 'Nurse logs'] : []), ...(farOpen(S) && tabOpen.grafts() ? ['All hands'] : []), ...(farOpen(S) && tabOpen.mind() ? ['The remainder'] : [])];
-const SEC_ROOM = {vaults:'vault', galleries:'roots', heartwood:'mind', gardens:'gardens', current:'current', dark:'dark', turn:'turn', boughs:'boughs', tessaly:'tessaly', bark:'wound', ember:'crown'};   // the picture of each section
+const SEC_ROOM = {vaults:'vault', galleries:'roots', heartwood:'mind', gardens:'gardens', current:'current', dark:'dark', turn:'turn', boughs:'boughs', tessaly:'tessaly', bark:'wound', ember:'crown'};   // the picture of each section; the Bark's is healed while the hull holds
 const placeHtml = (name, sub, room) => room ? `<div class="pic room sec p-${room}">${roomIn(room, S.fire)}<div><h3>${name}</h3><small>${sub}</small></div></div>` : `<div class="row plain"><div><h3>${name}</h3><small>${sub}</small></div></div>`;
-const sectionsHtml = () => `<div class="head"><h2>Selene</h2></div>${SECTIONS.map((x, i) => i > S.sec ? '' : placeHtml(x.name, x.sub, SEC_ROOM[x.id])).join('')}${tabOpen.grafts() ? placeHtml('Grafts', 'Memory \u00b7 where Selene keeps what a seedling learned', 'grafts') : ''}`;
+const sectionsHtml = () => `<div class="head"><h2>Selene</h2></div>${SECTIONS.map((x, i) => i > S.sec ? '' : placeHtml(x.name, x.sub, x.id === 'bark' && hullOk(S) ? 'healed' : SEC_ROOM[x.id])).join('')}${tabOpen.grafts() ? placeHtml('Grafts', 'Memory \u00b7 where Selene keeps what a seedling learned', 'grafts') : ''}`;
 /* The Bark as a living trunk: a bowl in the wood for each upgrade, round the wound being mended. The buttons lie on the bowls in css/art/trunk.webp, whose
    centres are KNOT in 390 x 500 units, so another picture has to keep them (tests/browser.js looks). Tap one, then make it in the panel. */
 const KNOT = {resin:[66, 62], knife:[199, 62], hands:[326, 62], sinew:[60, 190], ledger:[329, 192], cradle:[58, 320], marrow:[330, 318], newbark:[58, 436], kiln:[148, 438], ash:[237.5, 436], log:[326, 436]};
@@ -662,7 +686,7 @@ let selB = 'resin'; const lev = (x, l) => noLv(x) ? 'shut in this turning' : x.l
 function vBark(){
   const list = BARK.filter(x => barkOpen(S, x.id)); if (!list.some(x => x.id === selB)) selB = 'resin';
   const b = BB[selB];
-  build('v-bark', [loneKey('bark'), list.map(x => x.id).join(), selB, hullOk(S), autoBarkOpen(S), S.autoBark, resting(S)].join('|'), () => `${loneNote('bark')}<div class="trunk">
+  build('v-bark', [loneKey('bark'), list.map(x => x.id).join(), selB, hullOk(S), autoBarkOpen(S), S.autoBark, resting(S)].join('|'), () => `${loneNote('bark')}<div class="trunk${hullOk(S) ? ' whole' : ''}">
       ${list.map(x => `<button class="kn" id="knot-${x.id}" data-act="knot" data-id="${x.id}" aria-pressed="${x.id === selB}" style="left:${(KNOT[x.id][0] / 3.9).toFixed(2)}%;top:${(KNOT[x.id][1] / 5).toFixed(2)}%"><b>${x.name}</b><span id="knots-${x.id}"></span></button>`).join('')}<p class="wound" aria-hidden="true"><small id="wl"></small><b id="wk"></b></p></div>
     <div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
     ${panel('bark', b.id, b.name, b.txt, 'Make')}
@@ -866,7 +890,7 @@ function goal(){
   return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:fmtSap(S, L.made)};
 }
 function vLog(){
-  build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial, () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${newHere() ? '<button class="btn" id="firstnew" data-act="firstnew">First new</button>' : ''}${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat${b.id in tales ? ' new' : ''}" data-id="${b.id}"><h3><small>Year ${y}${b.id in tales ? ' <i>New</i>' : ''}</small>${b.t}</h3>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</article>`).join('')}`; });
+  build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial + hullOk(S), () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${newHere() ? '<button class="btn" id="firstnew" data-act="firstnew">First new</button>' : ''}${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat${b.id in tales ? ' new' : ''}" data-id="${b.id}"><h3><small>Year ${y}${b.id in tales ? ' <i>New</i>' : ''}</small>${b.t}</h3>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</article>`).join('')}`; });
   seenTales();
 }
 const FAQ = [
@@ -934,7 +958,7 @@ function vMore(){
   const info = [1, 2, 3].map(i => { const raw = i !== slot && get(K.slot(i)), r = raw && read(raw), s = r ? r.s : i === slot && S; return s ? place(s).replace(/^./, c => c.toUpperCase()) : r && r.newer ? 'From a newer version' : r && r.err ? 'Can\u2019t be opened by this version' : i !== slot && copies(i).some(c => c.s) ? 'Damaged save, a safety copy is ready' : r ? 'Damaged save' : 'Empty'; });
   const row = (k, t, x) => `<div class="tr"><p>${t}<small>${x}</small></p>${togg('flip" data-id="' + k, SET[k] === 'on', t)}</div>`;
   const fld = (k, t, x, o) => `<div class="fld"><p>${t}<small>${x}</small></p>${seg(k, o)}</div>`;
-  build('v-more', JSON.stringify(SET) + info.join() + storeOk + copyOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + hasCrossed(S) + crossed(S) + atEdge(S) + chartShow(S) + arrived(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + '/' + (groupsWon(S) ? pulseN(S) : 0) + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g + S.trial + S.beside.length + (S.land.n > 0) + S.land.att.some(x => x) + trialOpen(S) + loneOpen(S) + outgrows(S) + passes(S) + turnWon(S) + eddyOn() + autoRetOpen(S), () => `
+  build('v-more', JSON.stringify(SET) + info.join() + storeOk + copyOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + hasCrossed(S) + crossed(S) + atEdge(S) + chartShow(S) + arrived(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + '/' + (groupsWon(S) ? pulseN(S) : 0) + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g + S.trial + S.beside.length + (S.land.n > 0) + S.land.att.some(x => x) + trialOpen(S) + loneOpen(S) + outgrows(S) + passes(S) + turnWon(S) + eddyOn() + autoRetOpen(S) + coreSeen(mainOf(S)), () => `${newsHtml()}
     <h2>Options</h2><div class="panel">
     ${fld('story', 'Story moments', 'Pop-up: the important ones stop the game for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
     ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and leaves a way back.') : ''}
@@ -997,7 +1021,7 @@ const tabOpen = {grow:() => true, roots:() => S.sec >= 1, grafts:() => retOpen(S
 function dots(){
   const L = S.life;
   const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S) || !!coreNext(S) || (footTab() && footNext()), site:groundOpen(S) && (landed(S) ? BUILDS.some((x, i) => !attuned(S, i) && buildOpen(S, i) && !S.site.left[x.id] && S.site.lv[x.id] < buildMax(S) && buildCost(S, i).every((c, k) => S.site[MAT[k]] >= c)) : S.land.n === 0 && canLand(S)), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)),
-    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id)), log:!!fresh.log || newHere()};
+    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id)), log:!!fresh.log || newHere(), more:newsDot()};
   // On the ground the menu at the bottom is the ground's own, with the way back; aboard it has Selene's pages
   const G = onGround(), land = k => k === 'site' || k === 'guard';
   document.querySelectorAll('[data-tab]').forEach(b => { const k = b.dataset.tab; b.hidden = !tabOpen[k]() || (!!b.closest('nav') && land(k) !== G); }); document.querySelector('nav [data-act=aboard]').hidden = !G; document.querySelector('.tools').classList.toggle('three', groundOpen(S));
@@ -1075,7 +1099,7 @@ function go(t){
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left
   if (t !== 'site' && t !== 'guard' && t !== 'log' && t !== 'more') aboard = t;
-  tab = t; delete fresh[t]; if (t === 'log') delete key['v-log']; for (const k in V) $('v-' + k).hidden = k !== t;
+  tab = t; delete fresh[t]; if (t === 'log') delete key['v-log']; if (t === 'more') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
   document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   scrollTo(0, 0); draw();
 }
@@ -1162,7 +1186,7 @@ addEventListener('pagehide', () => guard(save));
 addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) elsewhere(); });
 wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab : tab));
 
-applySet(); guard(open, slot); guard(go, 'grow');
+applySet(); newsStart(); guard(open, slot); guard(go, 'grow');
 if (SET.upd === 'on') checkUpdate(false);
 if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});   // offline play on the web
 for (const e of ['click', 'keydown']) addEventListener(e, soundReady, {passive:true, capture:true});
