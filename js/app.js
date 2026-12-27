@@ -28,18 +28,19 @@ const NEWS = [
   {v:'0.62.1', x:[['The game open in two tabs no longer writes over the newer one.']]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
+let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
 // Asked once at the start, before the game is opened and saved again. A device that has not kept a mark yet goes by the build that wrote its save (none before 0.62.1); with no game at all there is nothing to compare with
 function newsStart(){
   const raw = SET.news ? '' : get(K.slot(slot)), by = raw && (parse(raw) || {}).by;
   newsFrom = SET.news || (raw ? /^\d+(\.\d+){1,2}$/.test(by) ? by : '0' : BUILD);
-  if (!SET.news && !unread) { SET.news = newsFrom; put(K.set, JSON.stringify(SET)); }
+  newsOpen = laterThan(BUILD, newsFrom); if (!SET.news && !unread) { SET.news = newsFrom; put(K.set, JSON.stringify(SET)); }
 }
 const newsDot = () => laterThan(BUILD, SET.news || BUILD);
 function newsSeen(){ if (newsDot()) { SET.news = BUILD; put(K.set, JSON.stringify(SET)); } }
 function newsHtml(){
-  const far = coreSeen(mainOf(S)), late = b => laterThan(b.v, newsFrom);
-  return `<details id="news"${late(NEWS[0]) ? ' open' : ''}><summary>What is new</summary>${NEWS.map(b => [b, b.x.filter(l => !(l[1] > far))]).filter(([, x]) => x.length).map(([b, x]) => `<h3>Build ${b.v}${late(b) ? ' <i>New</i>' : ''}</h3><ul>${x.map(l => `<li>${l[0]}</li>`).join('')}</ul>`).join('')}</details>`;
+  const far = coreSeen(mainOf(S)), late = b => laterThan(b.v, newsFrom), open = newsOpen; newsOpen = false;
+  return `<details id="news"${open ? ' open' : ''}><summary>What is new</summary>${NEWS.map(b => [b, b.x.filter(l => !(l[1] > far))]).filter(([, x]) => x.length).map(([b, x]) => `<h3>Build ${b.v}${late(b) ? ' <i>New</i>' : ''}</h3><ul>${x.map(l => `<li>${l[0]}</li>`).join('')}</ul>`).join('')}</details>`;
 }
 
 /* ----- sounds (0.58.0): one for a return made by hand, one for a story moment that stops the game, one for a feat ----- */
