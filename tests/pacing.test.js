@@ -74,3 +74,14 @@ test('two parts at a third take 3.2 h always open, and all five at 70% 1.4 h', (
 test('quick trips through the Eddy before Tessaly gain nothing', () => {
   let n = 0; const S = play('open', {button:true, ret:true, orbit:true, maxH:22, step:2000, winter:S => S.blaze >= 9 && S.sec < R.TESSALY && ++n > 0}).state; assert.ok(n >= 4, n); assert.equal(R.coreSum(S) + S.pts, 45); assert.ok(S.sec < R.TESSALY && S.best < 1e205, S.best);
 });
+// The longest wait (0.76.0): the first time anything is there (a section, an upgrade, a growth, a switch, a step of the fire, a ground, a time through the Eddy), on the whole way to orbit. Feats are left out, or they would hide a wait.
+// Measured 1.46 h always open, 1.41 with visits from 8:00 and from 22:00, 1.88 with returns and the Eddy by hand. With visits from 22:00 it was 9.2 h until 0.74.0, and no test said so
+const longest = (how, start) => {
+  const S = R.newGame(0), adv = R.advance, seen = new Set(); let ms = 0, last = 0, from = 'the start', worst = [0]; const met = k => { if (seen.has(k)) return; seen.add(k); if (ms - last > worst[0]) worst = [ms - last, from, k]; last = ms; from = k; };
+  const lists = [[R.MEMORY.filter(x => !x.open && !x.orbit), () => R.retOpen(S) || S.returns > 0], [R.GRAFTS.filter(x => !x.orbit), () => S.sec >= 1], [R.BARK, () => S.sec >= 2], [R.STUDIES.filter(x => !x.orbit), () => S.sec >= 3]], switches = ['autoGraftOpen', 'autoBarkOpen', 'autoMemOpen', 'autoRetOpen', 'autoHuskOpen', 'homeSelf'];
+  const look = () => { met('section ' + S.sec); for (const [l, there] of lists) if (there()) for (const x of l) if (R.added(S, x)) met(x.id); R.GROWTHS.forEach((g, i) => { if (S.life.b[i] > 0) met(g.id); }); for (const k of switches) if (R[k](S)) met(k); if (S.returns) met('a return'); if (S.kindled) met('kindled'); if (S.fire) met('fire ' + S.fire); if (S.winters) met('Eddy ' + S.winters); if (S.fight.g) met('ground ' + S.fight.g); if (R.arrived(S)) met('orbit'); };
+  R.advance = (T, d, h) => { if (T !== S) return adv(T, d, h); let n = 0; for (let l = d; l > 0; l -= 1e4) { const x = Math.min(l, 1e4); n += adv(S, x, h); ms += x; look(); } return n; };
+  try { play(how === 'visits' ? 'check' : 'open', {state:S, orbit:true, button:true, winter:true, ...(how === 'by hand' ? {} : {ret:true, eddy:true}), start, maxH:80}); } finally { R.advance = adv; }
+  assert.ok(seen.has('orbit'), how); return worst;
+};
+for (const [how, start] of [['always open', 8], ['visits', 8], ['visits', 22], ['by hand', 8]]) test(`never more than 2 h without anything new: ${how} from ${start}:00`, () => { const [ms, a, b] = longest(how, start); assert.ok(ms > 36e5 && ms <= 72e5, `${(ms / 36e5).toFixed(2)} h between ${a} and ${b}`); });

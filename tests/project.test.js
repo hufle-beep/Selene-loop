@@ -41,6 +41,10 @@ test('the game talks to GitHub only; a new outside address needs a pick', () => 
 });
 test('the page for a game that cannot start gets the same app file as the game', () => { const repo = /REPO = '([^']+)'/.exec(read('js/app.js'))[1], apk = /APK = `([^`]+)`/.exec(read('js/app.js'))[1].replace('${REPO}', repo); assert.equal(/APK = '([^']+)'/.exec(read('js/fault.js'))[1], apk); });
 test('the history rule for GitHub covers main and the fallback branches', () => { const r = JSON.parse(read('.github/rulesets/protect-history.json')); assert.equal(r.enforcement, 'active'); assert.deepEqual(r.rules.map(x => x.type).sort(), ['deletion', 'non_fast_forward']); assert.deepEqual(r.conditions.ref_name.include, ['~DEFAULT_BRANCH', 'refs/heads/fallback/**/*']); assert.equal(r.bypass_actors.length, 0); });
+test('the tests run for every pull request, under the name the rule for GitHub waits for', () => {   // 0.76.0
+  const r = JSON.parse(read('.github/rulesets/tests-before-merge.json')), y = read('.github/workflows/tests.yml'), [on] = /^on:\n(?:  .*\n)+/m.exec(y); assert.equal(r.enforcement, 'active'); assert.deepEqual(r.conditions.ref_name.include, ['~DEFAULT_BRANCH']); assert.deepEqual(r.rules.map(x => x.type), ['required_status_checks']); assert.equal(r.bypass_actors.length, 0);
+  const [{context}, ...more] = r.rules[0].parameters.required_status_checks; assert.equal(more.length, 0); assert.ok(y.includes(`\njobs:\n  ${context}:\n    runs-on`), context); assert.ok(/ {2}pull_request:\n {4}branches: \[main\]\n/.test(on) && !/paths/.test(on), on); assert.match(y, /run: bash tools\/check\.sh quick\n/); assert.match(y, /node tools\/oldsaves\.js "\$BASE"/);
+});
 
 test('What is new names this build first, then the four before it, in short lines', () => {   // 0.66.0
   const N = new Function('return ' + /const NEWS = (\[[\s\S]*?\n\]);/.exec(read('js/app.js'))[1])(), log = read('project/changelog.md') + read('project/changelog-2.md');

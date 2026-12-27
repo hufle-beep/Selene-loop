@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.76.0:** nothing is lost. The save is the same.
+
 **Going back past 0.75.0:** nothing is lost. The save is the same; switches that turned themselves on stay on. One of the old pop-ups about a new switch can come once more.
 
 **Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
@@ -153,7 +155,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.75.0 | switches turn themselves on |
+| 0.76.0 | checks to trust, no tap lost |
+| 0.75.0 (`dd29ec2`) | switches turn themselves on |
 | 0.74.0 (`059a2a3`) | the wait before the landing shown, one store of stored time, no holding a turning |
 | 0.73.0 (`55aeb6a`) | all about sap |
 | 0.72.0 (`eae6d6c`) | stored time and Pause on every page, volume |

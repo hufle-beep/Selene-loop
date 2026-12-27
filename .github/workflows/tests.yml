@@ -1,0 +1,42 @@
+name: Tests
+
+# Runs before every merge into main: the job "tests" is what the rule "Tests before merge" waits for (.github/rulesets/tests-before-merge.json).
+# So its name must stay "tests", and it must run for every pull request: no paths here, or a merge would wait for ever.
+# The browser checks are not in it: bash tools/check.sh runs them before every push.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The quick tests (rules, saves, pacing, project files)
+        run: bash tools/check.sh quick
+
+      # Only when the rules changed. A difference is shown and stops nothing; a save that no longer loads does
+      - name: Old saves under the old and the new rules
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE" HEAD -- js/rules.js js/story.js; then echo "The rules did not change."; exit 0; fi
+          set -o pipefail
+          node tools/oldsaves.js "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"

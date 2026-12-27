@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.75.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.76.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -27,20 +27,22 @@ Done with 0.67.0, 0.68.0 (music) and 0.72.0 (a volume slider each). Open, option
 Stored time that stops is done with 0.70.0, with a pause button and a slider; both are in reach on every page since 0.72.0, and Pause also stops time away used at once. The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. The numbers explained are done with 0.73.0, for sap; echoes, deadwood, study points, K-7s and the fire could follow in the same form (39 more lines in orbit). Still open (numbers: https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r):
 Switches that turn themselves on, and the trap of returns without echoes, are done with 0.75.0. The Eddy's switch would do it too: orbit with visits after 12.5 h in place of 15.4. Everything left of steps 4 to 6, measured on 0.74.0: https://claude.ai/artifact/Ffvi5X2g54Kpk8joyoZKa7; scripts: `after-074/`.
 - **A stop in time away that is used at once.**
-- **A lost tap in the browser:** after a standstill of 3 s or more the first tap is ignored while the game asks whose the slot is (`sure`); the next one works. The Android app never asks (0.72.0, script: `numbers-explained/`).
+- **A key pressed right after a standstill** (1 to 6, R) is still ignored in the browser; taps count since 0.76.0.
 - Not looked at yet: the finds Q11, Q12, Q17, Q18, Q20 and Q22.
 - **Battery** of the look ahead on a real phone.
 
 ### 5. Upgrades that do too little
 The first part is done with 0.71.0: the switches choose better. All upgrades were measured on 0.70.0: https://claude.ai/artifact/3SWxzXY7FrDTvfJMHpoiDq; scripts: `weak-upgrades/` in the shared folder. Still open, options later:
-- **Upgrades without a last level** that add little, **weak places in the core**, and the **later rounds of the turnings**.
+- **Upgrades without a last level** that add little, **weak places in the core**, and the **later rounds of the turnings**. Measured again on 0.75.0, with options 3A, 3B and 4: https://claude.ai/artifact/UAoPnc9JmLTfMBDCeemb4W; scripts: `after-075/`.
 
 ### 6. Checks to trust before the next big save change
-- The app is published after a merge without running the game's tests.
-- **The full check on a busy machine:** at 0.74.0 six complete runs stopped or failed before a green one; four causes were found and repaired. Still open: two halts at 0.74.0 (`outgrown`, `autos`), and at 0.72.0 a page that was not there after a reload, in `saves`.
-- Old test saves played on under the old and the new rules, to list every difference.
-- Planted faults for the code that saves the game; today they cover the rules alone.
-- A table of when each thing is first reached, a limit for how long nothing new may happen, a check for upgrades that do nothing.
+Done with 0.76.0: the quick tests run on GitHub before every merge, old saves are compared under the old and the new rules, 2 h is the limit for a wait with nothing new, two gaps in the tests about saves are closed. Still open, options later:
+- **The rule on GitHub** that refuses a merge without green tests: `.github/rulesets/tests-before-merge.json`, to be set by the owner.
+- **The browser checks on GitHub:** only the quick tests run there.
+- **Two tabs opened in the same moment** can both stop, and one has to be told "Play here instead" (0.76.0). Nothing is lost.
+- **Two halts of the full check** at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs, and at 0.72.0 a page that was not there after a reload, in `saves`.
+- **Planted faults for the code that saves the game:** done by hand once (18 of 188 possible, 0.74.0; scripts: `after-074/`); `tools/mutate.js` covers the rules alone.
+- A check for upgrades that do nothing (measured for 0.75.0: 11, `after-075/`).
 - Settings and pop-ups that do nearly the same, merged before Act IV adds more.
 
 ## The end of Act III and the start of Act IV
