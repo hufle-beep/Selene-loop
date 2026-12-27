@@ -1,22 +1,20 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.64.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.65.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
 **Standing rule (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, more with every step.
 
 ## For the owner, at any time
-- **Registering the app with Google,** options before step 1. From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account needs no identity document and covers up to 50 devices. To check: the app's key is public in this repository. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.29.4, the back button, updating the app, how loud the sounds are. Step 4 needs the battery part first. Until 0.29.4 everything was visible and nothing stuttered.
+- **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
+- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds are. Updating the app works (owner, 2026-12-27). Step 4 needs the battery part first. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## Before the story goes on
 ### 1. Story and advice that fit how the game is played
-- **Two moments of WARDEN nobody hears:** with returns by hand and visits "An unexpected yield" and "A question of number" (`r10`, `r15`) were not told before orbit in 12 of 12 games (0.64.0).
-- **She is full-grown at once:** with returns by themselves and visits "More of her" and "Like a bud" (`bigger`, `bud`) came in the same moment in 6 of 6 games (0.64.0).
-- **The advice when to return** (`SLOW_MS`): following it brought orbit at 20.4 h in place of 18.7 always open, 3 and 11 h later with visits of 10 minutes, about the same with 5 (0.64.0).
-- **Story pop-ups that still wait** (`dlgQ`) are gone if the app closes. The Log keeps the text.
-- **Lost study points:** with "Move on by itself" off, 10 of 16 returns lost waiting points (0.31.0).
+Done with 0.65.0. Open, options later:
+- **Moments missed while away:** with returns by themselves "A stranger it knows" was told in 1 of 4 games with visits, "It remembers lying down" in 3 of 4 (0.64.0). Both are told only while they are fresh.
+- **Returning at once** is measured up to orbit only; after orbit it is not.
 
 ### 2. Small leftovers from earlier pushes
 - The help on the lights names The remainder while WARDEN is closed after the Eddy (0.52.0).

@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.65.0 (2026-12-27): story and advice
+Picks: "A. All of it" of the options for step 1, https://claude.ai/artifact/XvSFy3HPGi364H6SA5y284; the pop-up and the lines after a first look.
+- **When to return:** on the way to orbit the advice comes as soon as the button is lit, and names Return by itself while it is off. Hours to orbit for who follows it, 0.64.0 first: always open 20.4 and 16.5; visits of 10 minutes 36.1 and 28.0, 45.0 and 28.0, 44.5 and 37.0; of 5 minutes 47.5 and 42.9. In orbit the hint on slow rings stays, and under ward-lock there is none.
+- **Move on by itself:** the page says what it is worth while it is off. Off, visits of 10 minutes take 8 to 15 h longer with the cheapest study picked anew all through each visit, 24 h with one study kept until it is full.
+- **Moments told before orbit,** 12 games with visits (by hand, by the advice, by themselves): "An unexpected yield" 12, "A question of number" 12, "Cause found" 10. The first two also come from the second and third return on once the Ember Crown is open, the last after one return.
+- **She grows more slowly:** full size at 235 core memories in place of 110. "More of her" and "Like a bud" never came in the same moment in these 12 games; in 0.64.0 they did in 10 of 16. A game with 110 to 234 sees her a little smaller for a while.
+- **A pile of stories is one pop-up:** from three on a list, read in order, one by one or later. Up to 17 opened in a row before. Those put off are marked New in the Ship log, with a button that leads to the first.
+- **No story is lost when the app closes:** each slot keeps the unread ones beside the save (`seleneloop.tales.N`), and they come again.
+- **Settled:** the app keeps updating by allowing it on the owner's phone, done only once an update is refused; no code change. Updates install clean (owner), so that part of the phone test is done. Google's free account takes new app names only.
+- **Balance and save:** no change. One pinned bot time moved with the advice: the bot that follows it reaches the Ember Crown after 6.33 h in place of 6.93.
+@@REVIEW@@
+
 ## Notes alone, still 0.64.0 (2026-12-27): a place for every open item
 Pick: "Yes, all as proposed", after https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s.
 - **The roadmap** holds only what is open: two things for the owner, six steps before the story goes on, then the five story beats in the owner's order. All 169 finds from other games have a place. The old roadmap moved word for word to `roadmap-done.md`.
@@ -100,15 +112,3 @@ Pick: first sounds, made with a sound model on the owner's computer, "Living woo
 - **Battery:** the browser's sound part rests between two sounds.
 - **Not heard on a phone yet.**
 - **Rules, balance, pace and saves:** no change. The choice is a new entry, `sound`, in the options of the device.
-
-## 0.57.0 (2026-12-26): Roots place themselves sooner, and the Eddy by itself on the way to Tessaly
-Pick: "Roots switch and the Eddy", option 3 of the options after 0.56.0. Texts by Fable, "Version A, plain". It makes two exceptions to rules of the owner: Roots do not wait for the next section, and the Eddy need not be the player's choice.
-- **The switch for Roots comes with the Taproot Galleries** in the normal game, off at first. Before, it came with the Shattered Bark. In a stray turning it still does, or comes along with Roots won.
-- **The Eddy by itself:** from the Long Dark on, its page has a switch, off at first. On, the Eddy takes her as soon as the page names a good time, also while the player is away, and the core memories place themselves evenly. Once she has reached Tessaly the switch is gone, and going back is the player's choice alone.
-- **Pace, orbit in a new game:** 28.2 h with visits in place of 30.9 with the Roots switch alone and 31.5 in 0.56.0 (average of seven bot runs). Always open 16.8, as before.
-- **Pinned bot times that moved with the pick,** all with looks of 10 minutes: the Heartwood 4 to 2.82 h, the gardens 7.08 to 4.92, the Ember Crown 11.4 to 9.67. New: orbit with the Eddy by itself, 25.92 h with looks of 10 and of 3 minutes from 8:00.
-- **Story:** "The Taproot Galleries" names the switch for Roots in place of "The Shattered Bark", and "Where the stars keep still" the one for the Eddy. In a stray turning, and once Tessaly has been reached, both read as before.
-- **Told once:** a game that had heard of either moment before this build gets a short word about the new switch, in the words of the approved texts.
-- **Cold review,** no serious finding, seven smaller ones. Fixed: games past those moments never heard of the switches; with the switch on, core memories set by the button, or waiting when it was switched on, did not place themselves; three lines of `README.md` and one of the help were untrue; a test and a test title that proved or said the wrong thing. Left as it is: "Where the stars keep still" still ends on core memories that "are yours to place", which holds while the switch is off.
-- **Planted faults:** 12, 11 caught; the twelfth is the known harmless one in `eddyGoes`.
-- **Save:** no new entry and no new version. The switch is `autoEddy`, the one of the turnings: no turning can be won before Tessaly is reached, so it never means both at once. If it is on when the first turning is won, it is on in the next ones too.

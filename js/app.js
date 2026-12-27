@@ -4,7 +4,8 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad:i => 'seleneloop.damaged.' + i, cur:'seleneloop.cur', set:'seleneloop.set',
-  copy:(i, n) => 'seleneloop.copy.' + i + '.' + n, before:(i, n) => 'seleneloop.before.' + i + '.' + n, bad2:i => 'seleneloop.damaged2.' + i};   // since 0.31.0
+  copy:(i, n) => 'seleneloop.copy.' + i + '.' + n, before:(i, n) => 'seleneloop.before.' + i + '.' + n, bad2:i => 'seleneloop.damaged2.' + i,   // since 0.31.0
+  tales:i => 'seleneloop.tales.' + i};   // since 0.65.0: the stories of a slot that nobody has read yet
 let storeOk = true, unread = false;   // unread: a read has failed since this was last set to false, which is something else than nothing being there
 const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; unread = true; return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, put = (k, v) => { const ok = write(k, v); if (!ok) storeOk = false; return ok; };
@@ -90,8 +91,9 @@ function keepBefore(t){
 function swap(text){
   const was = halted; if (!was && !save()) { if (!halted) noSwap(); return false; }   // a broken number has stopped the game: its last good save is what stays
   unread = false; const now = get(K.slot(slot)); if (unread || (now ? !keepBefore(now) : !was)) { noSwap(); return false; }
-  if (text == null) { open(slot, true); return true; }
+  if (text == null) { drop(K.tales(slot)); open(slot, true); return true; }
   if (!put(K.slot(slot), text)) { noSwap(); return false; }
+  drop(K.tales(slot));   // they belong to the game that was here
   S = null; return open(slot);   // from here on the old game must not be saved over the new one
 }
 function noSwap(){ say({h:'Nothing was changed', x:'<p>A copy of the game in this slot couldn\u2019t be kept on this device, so it was left as it is.</p>', b:halted ? [['Back', stopped]] : null}); }   // a game that has stopped still needs its way on
@@ -107,7 +109,7 @@ function open(i, fresh, anyway){   // false when the slot can't be opened by thi
   if (r.S) put(K.bak(i), r.raw || signed(r.S));   // as it was read, before this build changes anything in it
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
   if (!r.S && !late) drop(K.bak(i));
-  key = {}; busy = false; dlgAct = null; dlgQ.length = 0; trialWas = S.trial; if ($('dlg').open) $('dlg').close();
+  key = {}; busy = false; dlgAct = null; dlgQ.length = 0; trialWas = S.trial; if ($('dlg').open) $('dlg').close(); readTales();
   if (note) say({h:'About this save', x:`<p>${esc(note)}</p>`});
   if (away > 0 || S.due || S.run) gone(away); else { S.at = Date.now(); save(); }
   return true;
@@ -199,7 +201,38 @@ function refresh(){
   if (e.length === l.length && l.every((b, i) => e[i].textContent === b[0])) { d.was = d.live(); g.children[0].textContent = now(d.h); g.children[1].innerHTML = now(d.x); return; }
   const f = document.activeElement && document.activeElement.dataset.dlg; fillDlg(); const b = f != null && g.querySelector(`[data-dlg="${f}"]`); if (b) b.focus();
 }
-function closeDlg(i){ const d = dlgAct, b = d && i != null && (btns(d) || [])[i]; dlgAct = null; $('dlg').close(); if (b && b[1]) b[1](); nextDlg(); }
+function closeDlg(i){ const d = dlgAct, b = d && i != null && (btns(d) || [])[i]; dlgAct = null; $('dlg').close(); if (d && d.tale) heard1(d.tale); if (d && d.pile && i === 1) putOff(); if (b && b[1]) b[1](); nextDlg(); }
+
+/* ----- stories nobody has read yet (0.65.0, owner's pick) ----- */
+// tales: id -> 1 (its pop-up is still to come) or 0 (put off with Later: only marked in the Ship log). Kept beside the save, so a pop-up that was waiting when the app closed comes again
+const PILE = 3; let tales = {}, taleX = {};   // PILE: from so many on, one pop-up lists them all. taleX: their texts as they were when they were told
+const toCome = () => Object.keys(tales).filter(id => tales[id] === 1);
+function keepTales(){ if (Object.keys(tales).length) write(K.tales(slot), JSON.stringify(tales)); else if (get(K.tales(slot)) !== null) drop(K.tales(slot)); }
+function readTales(){   // of the slot that has just been opened. A save older than the list has not told all of them: those will be told again
+  const o = parse(get(K.tales(slot))) || {}; tales = {}; taleX = {}; for (const b of STORY) if (Object.hasOwn(o, b.id) && (S.log.includes(b.id) || mainOf(S).log.includes(b.id))) tales[b.id] = o[b.id] === 1 ? 1 : 0;
+}
+function heard1(id){ if (!(id in tales)) return; delete tales[id]; delete taleX[id]; delete key['v-log']; keepTales(); }
+function putOff(){ toCome().forEach(id => tales[id] = 0); keepTales(); }
+const taleText = b => `${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}`;
+// row: opened from the list, so its buttons lead on to the next one or back
+function tale(id, row){
+  const b = STORY.find(x => x.id === id), more = () => toCome().filter(x => x !== id).length;
+  return {tale:id, row, h:b.t, x:() => taleX[id] || taleText(b), b:row ? () => more() ? [[`Next (${more()} more)`, nextTale], ['Back to the list', () => dlgQ.unshift(pile())]] : null : null};
+}
+function nextTale(){ const id = toCome()[0]; if (id) dlgQ.unshift(tale(id, true)); }
+const pile = () => ({pile:true, col:true, live:() => toCome().join(), h:() => `${toCome().length} ${toCome().length === 1 ? 'story' : 'stories'} to read`, x:() => `<p>The oldest is on top. Those left for later are marked as new in the Ship log.</p><div class="tales">${toCome().map(id => `<button class="btn" data-act="tale" data-id="${id}">${STORY.find(b => b.id === id).t}</button>`).join('')}</div>`, b:[['Read them in order', nextTale], ['Later']]});
+function offer(){   // the pop-ups for stories that are still to come and stand in no row yet
+  const w = toCome(), one = d => d && (d.pile || d.row); if (!w.length || SET.story !== 'pop' || one(dlgAct) || dlgQ.some(one)) return;
+  const rest = w.filter(id => !(dlgAct && dlgAct.tale === id));
+  if (rest.length >= PILE) { for (let i = dlgQ.length; i--;) if (dlgQ[i].tale) dlgQ.splice(i, 1); say(pile()); }
+  else rest.forEach(id => { if (!dlgQ.some(d => d.tale === id)) say(tale(id)); });
+}
+// In the Ship log a story counts as read once its end has come to rest on the screen. Its mark stays until the page is opened again
+function seenTales(){
+  if (tab !== 'log' || $('dlg').open || document.hidden || !Object.keys(tales).length) return;
+  const top = document.querySelector('header').getBoundingClientRect().bottom; let n = 0;
+  document.querySelectorAll('#v-log .beat.new').forEach(e => { const y = e.getBoundingClientRect().bottom; if (e.dataset.id in tales && y > top && y <= innerHeight) { delete tales[e.dataset.id]; n++; } }); if (n) keepTales();
+}
 let toastT; function toast(t){ $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 2600); }
 
 /* ----- time ----- */
@@ -338,10 +371,11 @@ function ownTold(due){
 }
 function beats(){
   homeAgain(); feats();
-  let due = []; part(() => { due = tell(S); }); twoTold(due); huskTold(due); ownTold(due); if (!due.length) return;
+  let due = []; part(() => { due = tell(S); }); twoTold(due); huskTold(due); ownTold(due); if (!due.length) return offer();
   if (tab !== 'log') fresh.log = true;
-  due.forEach(b => { if (!b.pop || SET.story !== 'pop' || S.trial && mainOf(S).log.includes(b.id)) return; sound('story'); say({h:b.t, x:`${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}`}); });
-  save();
+  const pop = due.filter(b => b.pop && SET.story === 'pop' && !(S.trial && mainOf(S).log.includes(b.id))); pop.forEach(b => { tales[b.id] = 1; taleX[b.id] = taleText(b); });
+  if (pop.length) { sound('story'); keepTales(); }   // before the save: closed in between, they are told again, and never lost
+  offer(); save();
 }
 const stay = () => { if (!tabOpen[tab]()) go('grow'); };   // the Eddy has gone by itself, and the open page starts over with everything else
 const byItself = m => toast(`${S.trial ? 'The core found the Eddy by itself and' : 'The Eddy took her by itself. The core'} has set ${memories(coreSum(S) + S.pts - m)}`);   // m: the core memories before
@@ -500,8 +534,8 @@ function vGrafts(){
   T('rethint', !on ? `Returns open once ${RET_AT} K-7s are tended in the Canopy Gardens. Memory and echoes stay.`
     : can ? `More rings and more tended K-7s bring more echoes. After this return, the next needs ${needAt(S.rise + 1)} rings.`
     : 'A return ends this seedling\u2019s life. Growths, roots and sap start over; everything learned stays.');
-  const slow = slowRings(S); if ($('slow').hidden === slow) $('slow').hidden = !slow;
-  T('slow', slow ? `Pulse rings are slow now: ring ${L.pr + 1} takes ${dur(pulseRingMs(S))} in all. A return now brings ${fmt(echoGain(S))} echoes.` : '');
+  const slow = goodReturn(S); if ($('slow').hidden === slow) $('slow').hidden = !slow;
+  T('slow', !slow ? '' : !arrived(S) ? `Now is a good time: the way to orbit is shortest when every return comes as soon as it can.${autoRetOpen(S) && !S.autoRet ? ' With Return by itself on, that also happens in time away.' : ''}` : `Pulse rings are slow now: ring ${L.pr + 1} takes ${dur(pulseRingMs(S))} in all. A return now brings ${fmt(echoGain(S))} echoes.`);
   if (S.returns) {
     T('ech', fmt(S.echoes)); const none = !memNext(S); if ($('spend').disabled !== none) $('spend').disabled = none;
     MEMORY.forEach(m => { if (!memOpen(S, m.id)) return; const l = S.mem[m.id], top = topLv(S, m), full = l >= top, can = !full && S.lock !== 'grafts' && S.echoes >= memCost(S, m.id); spotSet('node', m, m.last ? l / GLOW_LAST : part1(l, m), outOf(l, m), full && !noLv(m), can, noLv(m) ? 'shut in this turning' : BUY(full, can)); });
@@ -610,7 +644,7 @@ function studyHtml(){
       <div class="prog wide"><p><span>${S.desk !== x.id || S.lock === 'mind' ? 'Resting' : studyFull(S, x.id) ? codesOpen(S) ? 'Points go to the codes' : 'Points wait here' : 'Studying'}</span><span class="num" id="sc"></span></p><div class="bar c"><i id="sb"></i></div></div></div>
     <h2>WARDEN\u2019s studies</h2>
     <div class="panel"><div class="prog"><p><span>Every ${STUDY_P} pulses</span><span class="num" id="sy"></span></p><div class="bar c"><i id="sf"></i></div></div>
-      <div class="tr"><p>Move on by itself<small>${S.lock === 'mind' ? SHUT : `After each level, points go to the cheapest study${farOpen(S) ? '. The remainder comes after all others' : ''}`}</small></p>${togg('move" id="move', S.move, 'Move on to the cheapest study after each level')}</div>
+      <div class="tr"><p>Move on by itself<small>${S.lock === 'mind' ? SHUT : `After each level, points go to the cheapest study${farOpen(S) ? '. The remainder comes after all others' : ''}${S.move || arrived(S) ? '' : '. <b>While this is off, the way to orbit takes many hours longer</b>'}`}</small></p>${togg('move" id="move', S.move, 'Move on to the cheapest study after each level')}</div>
       ${codesShow() ? '<div class="prog"><p><span>WARDEN\u2019s kindling codes</span><span class="num" id="kc"></span></p><div class="bar c"><i id="kcf"></i></div></div>' : ''}</div>${chartShow(S) ? chartHtml() : ''}`;
 }
 // what shines fully at GLOW_LAST levels, as far as its page is open: after the Eddy these pages are closed again
@@ -829,7 +863,8 @@ function goal(){
   return {t:`${n.name}: ${fmt(n.at)} sap in one life${hull ? ', hull mended' : ''}`, f:hull ? Math.min(sapF, S.wounds / HULL) : sapF, pct:fmtSap(S, L.made)};
 }
 function vLog(){
-  build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial, () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat"><h3><small>Year ${y}</small>${b.t}</h3>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</article>`).join('')}`; });
+  build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial, () => { const ys = logYears(S); return `${sectionsHtml()}<div class="head"><h2>Ship log</h2>${Object.keys(tales).some(id => S.log.includes(id)) ? '<button class="btn" id="firstnew" data-act="firstnew">First new</button>' : ''}${S.log.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${S.log.map((id, i) => [STORY.find(b => b.id === id), ys[i]]).filter(x => x[0]).map(([b, y]) => `<article class="beat${b.id in tales ? ' new' : ''}" data-id="${b.id}"><h3><small>Year ${y}${b.id in tales ? ' <i>New</i>' : ''}</small>${b.t}</h3>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</article>`).join('')}`; });
+  seenTales();
 }
 const FAQ = [
   ['How does it begin?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, for example.'],
@@ -841,12 +876,12 @@ const FAQ = [
   ['How do Roots work?', () => `${ringsGive()}${coreRoots(' gives ', ' more')}.${shareOf(S, 'roots') < 1 ? ' New growths open by the rings themselves, the core\u2019s points counted in.' : ''} ${S.sec >= 2 ? 'Most levels multiply' : 'Levels of sap and growths multiply'} what came before; the Heartbeat root${retOpen(S) ? ' and the Echo root add' : ' adds'} the same amount each time.${shareOf(S, 'roots') < 1 ? '' : ' Placing enough points opens new growths, also for later lives.'}${shareOf(S, 'roots') === 0 ? '' : ` The points can be taken back at any time, one by one or all at once, and placed again${autoGraftOpen(S) ? '; if they were placing themselves, that stops until it is switched on again' : ''}.`}${S.big ? ' After Selene reaches orbit, the Plumb root grows in every life at home from its first ring, and in no stray turning. Every point in it makes everything 1% stronger (up to 1.2% after rounds of Roots won in the stray turnings), with no last level, and like the others it empties with each return.' : ''}`, () => S.sec >= 1],
   ['What does the Shattered Bark do?', `One wound is mended every ${WOUND_P} pulses at first, and each gives deadwood. More rings mean more deadwood. Eighty wounds close the hull. After that the old bark is pruned at the same pace, and every cut gives deadwood as before.`, () => S.sec >= 2],
   ['What is deadwood for once the Bark is full?', () => `New bark and Nurse logs. They show up on the trunk when everything else there is done${added(S, BB.ash) ? ', and they don\u2019t wait for Ash glaze' : ''}. They have no last level: each one costs two and a half times the one before. Nurse logs stop when the last K-7 is up.`, () => S.sec >= 5 && shareOf(S, 'bark') > 0 && (barkFull(S) || S.bark.newbark + S.bark.log > 0)],
-  ['How do WARDEN\u2019s studies work?', () => `Every ${STUDY_P} pulses WARDEN gathers points, more with more rings. Under WARDEN, tap a study and choose it, and the points go there until another is chosen. Points wait while no study can take them${S.sec >= 5 ? ', except for those that go to the kindling codes once every study is finished' : ''}. Levels stay through every return${held(KEEP_STUDY) ? '; the Eddy starts them over' : ''}.${S.big ? ' Once Selene has reached orbit, WARDEN keeps a ninth study at home, The remainder, on a lens below the other eight. Each level makes everything 10% stronger and there is always a next one; no stray turning has it.' : ''}`, () => studyOpen(S)],
+  ['How do WARDEN\u2019s studies work?', () => `Every ${STUDY_P} pulses WARDEN gathers points, more with more rings. Under WARDEN, tap a study and choose it, and the points go there until another is chosen. Move on by itself picks the cheapest after each level, and with it the way to orbit is many hours shorter. Points wait while no study can take them${S.sec >= 5 ? ', except for those that go to the kindling codes once every study is finished' : ''}. Levels stay through every return${held(KEEP_STUDY) ? '; the Eddy starts them over' : ''}.${S.big ? ' Once Selene has reached orbit, WARDEN keeps a ninth study at home, The remainder, on a lens below the other eight. Each level makes everything 10% stronger and there is always a next one; no stray turning has it.' : ''}`, () => studyOpen(S)],
   ['What do the tended K-7s do?', () => `They grow up one after another, each after more pulses than the last, and no return takes one away. Under Gardens, choose the post new ones go to, or let them share out by themselves.${lived(S) ? ' They go where the fewest are, or, with Like last return, keep the shares the posts had at the last return before that choice, however many returns follow. To set new shares, choose a post, press Move all and return.' : ''} A post takes new ones until it is ${AHEAD} ahead of the emptiest one; after that they go where the fewest are. Each makes the work at its post stronger and stays there until Move all is pressed: then every K-7 is laid out anew, by the choice that stands. ${retOpen(S) ? 'That can be done any number of times, but those new at the listening roots bring echoes only from the return after next. ' : 'That can be done any number of times. '}Without a choice new ones wait.${S.sec >= 5 ? ' Every one of them also warms the Hearth Tree\u2019s fire, wherever it works.' : ''}${k7Twice(S) ? ' Since the ' + (S.early ? 'kindling' : 'Contested Boughs') + ' each also makes everything stronger, by more than the one before.' : ''}`, () => S.sec >= 4],
   ['How does the Ember Crown work?', () => `The Hearth Tree\u2019s fire grows on every pulse, by itself, and there is nothing to press. After each of its ${FIRE_MAX} steps every pulse counts once more, so after all of them a pulse does the work of ${FIRE_MAX + 1}.${S.core.nerve ? ` The Contested Boughs in the memory core add ${S.core.nerve} more.` : ''}${groupsWon(S) ? ` The finished groups of stray turnings multiply all of that by ${pulseM()}, so a pulse now counts ${pulseN(S)} times.` : ''} Where a page asks for a number of pulses, each one counts that often too. The Ember page shows what makes the fire grow faster, and a tap there opens the page it comes from.`, () => S.sec >= 5],
   ['What is the kindling?', () => `What the lit tree is for. ${S.winters ? 'The memory core has kept WARDEN\u2019s codes, so the tree kindles as soon as it is lit.' : `WARDEN keeps its codes and releases them for ${fmt(CODES_P)} study points. Points go there by themselves once no study can take any more, and none that are there are lost in a return. With the last of them the tree kindles.`}${S.kindled ? ` Since then the fire has no last step: each one makes all sap \u00d7${BLAZE}, and Fire-keeping under Grafts makes everything stronger.` : ''}`, () => fireLit(S)],
   ['What does a new section change on the older pages?', () => `Each one${S.kindled ? ' up to the Ember Crown' : ''} adds an upgrade to every upgrade page before it, so each brings more than the last.${S.kindled && !S.early ? ' Each of the first four after the kindling brings one that makes everything stronger: sap, growths, echoes, deadwood, study points, K-7s and the fire.' : ''} They show up by themselves.`, () => S.sec >= 2],
-  ['When is a good time to return?', () => `Once the rings it needs are closed and new ones come slowly. When a pulse ring takes more than 10 minutes, a line under the return button says so. A return brings echoes: more with more rings, and more with every tended K-7. After each return the next one needs more rings, and the steps grow.${winterOpen(S) ? ' The Eddy sets them back to ' + NEED_BASE + '.' : ''}`, () => retOpen(S)],
+  ['When is a good time to return?', () => `${arrived(S) ? 'In orbit, once the rings it needs are closed and new ones come slowly: when a pulse ring takes more than 10 minutes, a line under the return button says so.' : `On the way to orbit, as soon as the button is lit: waiting for more rings makes the way longer.${autoRetOpen(S) ? ' Return by itself, under Grafts, does that also in time away.' : ''}`} A return brings echoes: more with more rings, and more with every tended K-7. After each return the next one needs more rings, and the steps grow.${winterOpen(S) ? ' The Eddy sets them back to ' + NEED_BASE + '.' : ''}`, () => retOpen(S)],
   ['What stays after a return?', () => `Echoes, grafted memory, feats, open sections and growths, deadwood and what was made with it, the work done at the Bark, WARDEN\u2019s studies with the points already in them, tended K-7s, ${S.sec >= 5 ? 'the Hearth Tree\u2019s fire, ' : ''}${fireLit(S) ? 'WARDEN\u2019s codes, ' : ''}${S.buds ? 'the core memories, ' : ''}${watchOpen(S) ? 'the Thorns with their husks and all that was made of them, ' : ''}and the Ship log. Sap, growths, roots, study points still waiting and rings start over.`, () => retOpen(S)],
   ['What is the Eddy?', () => `An eddy in time that lies across the way to Tessaly. It has a page of its own${eddyOn() ? '' : ' and touches Selene only when she is sent in'}. ${keeps(S, KEEP_HIVE) ? 'When it first did, she was' : eddyOn() ? 'When it touches Selene, she is' : 'Then she is'} thrown back to year ${YEAR_0} and everything ${keeps(S, KEEP_HIVE) ? 'was' : 'is'} earned again: sap, growths, roots, rings, every section and page, the hull, deadwood, studies, K-7s, echoes, grafted memory${watchOpen(S) || S.told.stair ? ', the fire and the Watch with its Thorns and husks' : ' and the fire'}${S.land.n ? ', and the whole site on Tessaly' : ''}. The memory core is shielded. It keeps the Ship log, the feats, every switch earned and the core memories${S.land.n ? ', and of the ground on Tessaly what is attuned and the footholds' : ''}. Each time sets new core memories for the kindled fire: 1 for its first step, 2 more for the second, 3 more for the third, and so on.${hasCrossed(S) ? '' : ' ' + goodOnly} ${keeps(S, FREE) ? 'They place themselves on that page.' : eddyOn() ? '' : 'They are placed on that page.'} Each section she has reached has a place there, and one strengthens everything; the next level of a place costs one more than the last. Every core memory placed makes Selene grow back bigger and sturdier, and a bigger ship drinks more: that is why the sections ahead need more sap. After the first time the core also keeps WARDEN\u2019s codes, after the second the closed hull, after the third Boughs, Burls and Crowns.${S.winters ? ' After the fourth it keeps Whorls, the growth that only the Eddy brings: they open like the others, once enough Roots are placed.' : ''} Stored time stays too.${crossed(S) ? '' : hasCrossed(S) ? ' Tessaly opens again once she has the sap for it and has cut the hive loose.' : ' Tessaly opens only once she has the sap for it, has been through the Eddy three times and has cut the hive loose; until then her fire keeps growing and nothing is lost.'}${onlyNew() ? ' ' + newOnly() : ''}${homeSelf(S) ? ' On its page there is a switch, off at first. On, the Eddy takes her by itself once the time is good, also in time away, and core memories place themselves evenly. It works until she first reaches Tessaly.' : ''}${arrived(S) ? ' The arrival in orbit stays made.' : ''} At Tessaly the Eddy is crossed, and it never comes for her. The way back to it stays open.`, () => tabOpen.eddy()],
   ['When should the Eddy touch her?', () => `Once a line on its page says it is a good time: ${atEdge(S) ? arrived(S) ? 'once the hive is cut loose, ' : 'once the hive is cut loose and she is in orbit, ' : hasCrossed(S) && !arrived(S) ? 'once she is in orbit, ' : ''}from kindled step ${winterFrom(S)} on now, and after each time ${WIN_MORE} steps past the furthest that has set core memories, but never before step ${WIN_FROM}. Every ${hasCrossed(S) ? 'new ' : ''}step brings more core memories than the one before, and every time Selene has to be rebuilt, so very small steps are slower.${S.winters < TIMES && !hasCrossed(S) ? ' Once she has the sap for Tessaly and has not yet been through the Eddy three times, it is a good time at any step.' : ''}${hasCrossed(S) ? '' : ' ' + goodOnly}`, () => held(FREE)],
@@ -959,7 +994,7 @@ const tabOpen = {grow:() => true, roots:() => S.sec >= 1, grafts:() => retOpen(S
 function dots(){
   const L = S.life;
   const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S) || !!coreNext(S) || (footTab() && footNext()), site:groundOpen(S) && (landed(S) ? BUILDS.some((x, i) => !attuned(S, i) && buildOpen(S, i) && !S.site.left[x.id] && S.site.lv[x.id] < buildMax(S) && buildCost(S, i).every((c, k) => S.site[MAT[k]] >= c)) : S.land.n === 0 && canLand(S)), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)),
-    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id)), log:!!fresh.log};
+    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id)), log:!!fresh.log || Object.values(tales).includes(0)};
   // On the ground the menu at the bottom is the ground's own, with the way back; aboard it has Selene's pages
   const G = onGround(), land = k => k === 'site' || k === 'guard';
   document.querySelectorAll('[data-tab]').forEach(b => { const k = b.dataset.tab; b.hidden = !tabOpen[k]() || (!!b.closest('nav') && land(k) !== G); }); document.querySelector('nav [data-act=aboard]').hidden = !G; document.querySelector('.tools').classList.toggle('three', groundOpen(S));
@@ -1037,7 +1072,7 @@ function go(t){
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left
   if (t !== 'site' && t !== 'guard' && t !== 'log' && t !== 'more') aboard = t;
-  tab = t; delete fresh[t]; for (const k in V) $('v-' + k).hidden = k !== t;
+  tab = t; delete fresh[t]; if (t === 'log') delete key['v-log']; for (const k in V) $('v-' + k).hidden = k !== t;
   document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   scrollTo(0, 0); draw();
 }
@@ -1045,6 +1080,7 @@ function go(t){
 /* ----- input ----- */
 const show = act => { draw(); const e = $(act + '-panel'); if (e) e.scrollIntoView({block:'nearest', behavior:still.matches ? 'auto' : 'smooth'}); };   // the panel may sit below the fold
 const learned = was => MEMORY.filter(m => S.mem[m.id] > was[m.id]).map(m => { const k = S.mem[m.id] - was[m.id]; return m.name + (k > 1 ? ` \u00d7${k}` : ''); }).join(', ');
+function toEntry(q){ const e = document.querySelector(q); if (e) { e.tabIndex = -1; e.focus({preventScroll:true}); e.scrollIntoView({block:'start'}); const d = document.querySelector('header').getBoundingClientRect().bottom + 8 - e.getBoundingClientRect().top; if (d > 0) scrollBy(0, -d); } }
 function returnNow(){ const was = {...S.mem}, e = doReturn(S); if (!e) return; sound('ret'); const got = learned(was); toast(`${fmt(e)} echoes went into the wood${got ? '. Remembered: ' + got : ''}`); beats(); save(); go('grafts'); }
 function winterNow(){ if (busy) return void setTimeout(guard, 50, winterNow);   // time away is being worked out: the report counts in this life, so the Eddy waits for its end
   if (!winterCan(S)) return; const f = groundGain(S), b = doWinter(S); if (S.autoEddy && homeSelf(S)) coreShare(S); toast(`${keeps(S, KEEP_FIRE) ? 'She is out where she went in.' : `Year ${year(S)}.`} The core has set ${b ? memories(b) : 'no new core memories'}${f ? ` and ${FOOT(f)}` : ''}`); beats(); save(); go('eddy'); }
@@ -1070,7 +1106,8 @@ const ACT = {
   useall:() => S.bank && say({h:'Use all stored time now?', x:`<p>Selene grows for ${hrs(S.bank)} at once, and the store is empty afterwards.${S.buy ? '' : ' Nothing buys itself meanwhile, because automatic buying is off.'}</p>`, b:[['Use it now', () => { useBank(S); catchUp(true, 'Stored time used'); }], ['Keep it stored']]}),
   post:id => sendTo(S, id), evenly:() => shareOut(S), anew:() => { if (moveCrew(S)) toast('Every K-7 is at its new post'); },
   // with large text on a small phone the header is higher than the room kept for it, so it scrolls back by what is hidden
-  newest(){ const e = document.querySelector('#v-log .beat:last-of-type h3'); if (e) { e.tabIndex = -1; e.focus({preventScroll:true}); e.scrollIntoView({block:'start'}); const d = document.querySelector('header').getBoundingClientRect().bottom + 8 - e.getBoundingClientRect().top; if (d > 0) scrollBy(0, -d); } },
+  tale:id => { if (dlgAct && dlgAct.pile && tales[id] === 1) { dlgQ.unshift(tale(id, true)); closeDlg(); } },
+  newest:() => toEntry('#v-log .beat:last-of-type h3'), firstnew:() => toEntry('#v-log .beat.new h3'),
   crewlike:v => { S.asLast = !!v; crewFlow(S); },
   automem:() => { S.autoMem = !S.autoMem; if (S.autoMem) { if (!resting(S)) ACT.spend(); } else if (!autoMemOpen(S)) toast(LATER); }, autoret:() => { S.autoRet = !S.autoRet; }, autobark:() => { S.autoBark = !S.autoBark; if (!resting(S)) autoSpend(S); },
   ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();

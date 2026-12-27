@@ -58,7 +58,7 @@ Older measurements that explain a number in the rules. Read them before changing
 - Room for the page at 390 x 866: 429 px large, 540 small (644 before); at 360 x 700 with large text 220 and 331.
 
 ## A player who returns only on the hint (to the Ember Crown)
-- `play(style, {hint:true})`, which returns only when the slow-ring hint shows, needs 3 returns and 6.93 h.
+- `play(style, {hint:true})`, which returns only when the hint shows, needed 3 returns and 6.93 h until 0.64.0; with the advice of 0.65.0 6.33 h.
 
 ## The fifth fire upgrade
 - The gardens' upgrade is no post on purpose: as a sixth post, sending everyone there by hand was much faster than sharing (measured for the options).
@@ -161,13 +161,13 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 The dot on the Growths tab shows only for a growth that doesn't buy itself yet.
 
 ## Her growing (moved from the handover with 0.46.0)
-- **Her growing** (`grownV`, full at `GROWN` 110 placed): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. Since 0.56.0 the four tips and both arms end in one spot of the ring. The arms' ends may move but never turn there, or the ring tears open. The painting has a gap at that spot (`wood`, `join` in `ship.js`): new wounds near it need a look at 0, 45, 61 and 80 closed. Scripts to draw it: `after-055/ship-trial/`. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
+- **Her growing** (`grownV`, full at `GROWN` 235 placed, 110 until 0.64.0): `ship-mesh.js` holds a second, closed form (`bend` in `tools/art/ship.py`), and `ship.js` moves between the two and makes her 8% larger. Since 0.56.0 the four tips and both arms end in one spot of the ring. The arms' ends may move but never turn there, or the ring tears open. The painting has a gap at that spot (`wood`, `join` in `ship.js`): new wounds near it need a look at 0, 45, 61 and 80 closed. Scripts to draw it: `after-055/ship-trial/`. `eddy` in her state: 1 from the Long Dark or a first touch on, 0.4 after Tessaly; it draws the neon Eddy behind her, tints the bubble and banks her flight.
 
 ## Older saves and one gap in the log (moved from the handover with 0.47.0)
 - Games from before 0.8.0 keep growths, memory, echoes and their Grafts page, where echoes can still be spent. Returns wait for ten K-7s, and the story tells of it again.
 - Known and left: who goes back from Tessaly before orbit gets no waking in the log, so moments first told then stand at year 480.
 - Growths and WARDEN are no longer bought with echoes: those memories have `open` and are never for sale.
-- **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule.
+- **The slow-ring hint** (`slowRings`): a return is open and the pulse ring now filling takes over 10 minutes (`SLOW_MS`). It changes no rule, and since 0.65.0 it shows in orbit alone. **The advice to return** (`goodReturn`) comes as soon as a return is open on the way there: faster in all five patterns than waiting for rings of 1, 3, 10 or 30 minutes. Letting waiting study points survive a return moved orbit by 1.3 h or less in 7 of 8 games. Scripts and numbers: `story-advice/` in the shared folder.
 
 ## Moved from the handover with 0.48.0
 - **Even steps:** Boughs cost 3e6, Burls 1e10 and open at 21 root points.
