@@ -13,19 +13,19 @@ const drop = k => { try { localStorage.removeItem(k); } catch (e) { storeOk = fa
 const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
 /* ----- settings (this device, all slots) ----- */
-const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], two:['no', 'yes'], husk:['no', 'yes'], own:['no', 'yes'], sound:['on', 'off']};
-const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', gone:'ask', ask:'on', upd:'on', two:'no', husk:'no', own:'no', sound:'off'};   // two, husk and own: has this device been told of the two switches under Grafts (twoTold), of the one for husks (huskTold), and of those of 0.57.0 (ownTold)?
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], two:['no', 'yes'], husk:['no', 'yes'], own:['no', 'yes'], sound:['on', 'off'], music:['on', 'off']};
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', gone:'ask', ask:'on', upd:'on', two:'no', husk:'no', own:'no', sound:'off', music:'off'};   // two, husk and own: has this device been told of the two switches under Grafts (twoTold), of the one for husks (huskTold), and of those of 0.57.0 (ownTold)?
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; if (/^\d+(\.\d+){1,2}$/.test(o.news)) SET.news = o.news; }   // news: the build whose news this device has seen (0.66.0)
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
 
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; the first line of the newest is for everyone, as the dot is
 const NEWS = [
+  {v:'0.68.0', x:[['Music, with a switch of its own under Options. It starts off.']]},
   {v:'0.67.0', x:[['With Sounds on, stories are easier to hear, and a ring sounds after ten quiet minutes.'], ['A return made by hand is easier to hear, and every tenth step of the fire has a sound.', 5], ['A time through the Eddy and every ground won on the Watch have a sound too.', 9]]},
   {v:'0.66.0', x:[['This list. After an update a dot on More leads here.'], ['Once the hull holds, the Shattered Bark shows healed wood, on its page and in the Log.', 2]]},
   {v:'0.65.0', x:[['Three or more stories at once come as one list, to read now or later.'], ['Stories nobody has read yet are kept when the game closes.'], ['The Grafts page names a good time to return.', 4]]},
   {v:'0.64.0', x:[['Many more stories show a picture.'], ['The Ember Crown has a picture in the Log, with a flame for each step of its fire.', 5]]},
-  {v:'0.63.0', x:[['Five new grafted memories, on a second storey of the Grafts page.', 6]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -63,6 +63,25 @@ function sound(k){
     if (playing) playing.disconnect();   // a call has cut it short
     const n = playing = AC.createBufferSource(); n.buffer = b; n.connect(AC.destination); n.onended = () => { if (playing === n) till = 0; hush(); }; quiet = till = performance.now() + b.duration * 1000; n.start();   // the end can come a little before till
   }).catch(() => { wish = ''; });
+}
+/* ----- music (0.68.0): one loop of 2 min 14, two rounds of it, then five quiet minutes ----- */
+// Off until switched on, and not fetched before that, so the offline list leaves it out. It has a sound part of its own: that one rests in the pauses and while the page is hidden, and is given back when the music is switched off
+const MUSIC = {f:'sounds/leaves.mp3', rounds:2, rest:300000, loud:.2, fade:4};
+let MC = null, tune = null, air = null, airAt = 0, missed = -1e9;   // tune: the loop, ready to play. air: what plays now. airAt: when the pause ends. missed: when the file last did not come
+function musicReady(){   // at a tap, like soundReady; a tap also wakes music that a call has stopped
+  if (SET.music !== 'on') return musicOff(); if (MC) return void musicStep(); if (!window.AudioContext || performance.now() - missed < 60000) return;
+  let c; try { c = MC = new AudioContext(); } catch (e) { return; }
+  airAt = 0; fetch(MUSIC.f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => c.decodeAudioData(b)).then(b => { if (MC === c) { tune = b; musicStep(); } }).catch(() => { if (MC === c) { musicOff(); missed = performance.now(); } });   // no music is no fault
+}
+function musicOff(){ if (!MC) return; const c = MC; MC = tune = air = null; c.close().catch(() => {}); }
+// Looks every second whether it should play or rest. A hidden page stops its clock, and it goes on from there
+function musicStep(){
+  if (!MC || !tune) return; const c = MC;
+  if (document.hidden || !air && performance.now() < airAt) { if (c.state === 'running') c.suspend().catch(() => {}); return; }
+  if (c.state !== 'running') c.resume().catch(() => {}); if (air) return;
+  const n = c.createBufferSource(), g = c.createGain(), t = c.currentTime + .05, end = t + MUSIC.rounds * tune.duration, v = g.gain;
+  v.setValueAtTime(0, t); v.linearRampToValueAtTime(MUSIC.loud, t + MUSIC.fade); v.setValueAtTime(MUSIC.loud, end - MUSIC.fade); v.linearRampToValueAtTime(0, end);
+  n.buffer = tune; n.loop = true; n.connect(g).connect(c.destination); n.onended = () => { if (air === n) { g.disconnect(); air = null; airAt = performance.now() + MUSIC.rest; musicStep(); } }; air = n; n.start(t); n.stop(end);
 }
 // The line under the switch: what is still closed stays unnamed
 function soundText(){
@@ -983,7 +1002,8 @@ function vMore(){
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
     ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
-    ${row('sound', 'Sounds', soundText())}</div>
+    ${row('sound', 'Sounds', soundText())}
+    ${row('music', 'Music', 'Calm and quiet, with leaves and drops. It plays for four and a half minutes, then rests for five. It stops while the game is out of sight.')}</div>
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without a yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy the save as text before closing the page.</p>'}
@@ -1168,7 +1188,7 @@ const ACT = {
     say({over:() => !winterCan(S), live:() => `${S.blaze} ${winterGain(S)} ${S.sec} ${arrived(S)} ${groundGain(S)}`, h:'Let the Eddy touch Selene?', x:() => { const b = winterGain(S), w = S.winters + 1, stay = keepsNext, back = stay(KEEP_FIRE); return `<p>${back ? `${keeps(S, FREE) ? 'Going in sets no new core memories now: she' : 'She'} is turned back and comes out where she went in, with the fire at its kindling again, and this cannot be undone.` : `She is thrown back to year ${YEAR_0}, and this cannot be undone.`}</p><p>${b ? `The core sets <b>${memories(b)}</b> for step ${S.blaze} of the kindled fire. ${stay(FREE) || S.autoEddy && homeSelf(S) ? 'They place themselves.' : 'They are placed on this page.'}` : winterPays(S) ? '' : 'The core sets no core memories this time, because it is not yet a good time.'}${onlyNew() && !keeps(S, FREE) ? (b ? ' ' : '') + newOnly() : ''}</p>
       <p><b>Starts over:</b> sap, growths, roots and rings. ${back ? '' : 'Every section beyond the first, and every page: each has to be earned and opened again. '}${w >= KEEP_HULL ? 'Deadwood' : 'The eighty wounds, deadwood'}${stay(KEEP_BARK) ? ' not yet used.' : ' and all it made on the Bark.'}${stay(KEEP_STUDY) ? ' Study points not yet used.' : ' WARDEN\u2019s studies.'}${stay(KEEP_CREW) ? '' : ' The gardens and every K-7.'} ${stay(KEEP_MEM) ? 'Echoes not yet spent.' : 'Echoes and grafted memory.'} ${back ? 'Every step of the fire since the kindling.' : 'The Hearth Tree\u2019s fire, its kindling and every step since.'}${!watchOpen(S) ? '' : stay(KEEP_HIVE) ? ' The Thorns and their husks.' : ' The Thorns, the fight and their husks. The hive comes back whole, as if it had never met her.'}${landed(S) ? ` The whole site on Tessaly: every building, all that was gathered and every fight won there.${groundGain(S) ? ` The core sets <b>${FOOT(groundGain(S))}</b> for it.` : ' It sets no new footholds.'}` : ''}</p>
       <p><b>Stays:</b> the Ship log, every feat, every core memory, stored time, and all that Selene has learned to do by herself: every switch earned. The core also keeps ${KEPT().filter(x => w >= x[1]).concat(GIFTS.filter(x => x[1] < FREE && stay(x[1]))).map(x => x[0].replace(/^The/, 'the')).join(', ')}.${arrived(S) ? ' The arrival in orbit stays made.' : ''}${S.lone.length ? ' So does what leaving things alone has brought.' : ''}${Object.keys(S.tries).length ? ' So do the rewards of the stray turnings.' : ''}${S.land.n ? ' So does what is attuned to Tessaly, and every foothold.' : ''}</p>${LONE.some(x => loneOn(S, x.id) && whole(S, x.id)) ? '<p>What is left alone in this time through can\u2019t be met any more once she goes in. The stray turnings have taken its place.</p>' : ''}`; }, b:[['Let it touch her', winterNow], ['Hold off']]}); },
-  set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; soundReady(); }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
+  set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; soundReady(); musicReady(); }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
   slot(i){ if (save() && open(+i)) go('grow'); }, copies(){ listCopies(); },   // not saved: the bar or the pop-up says why, and the game stays
   wipe(){ say({h:`Start slot ${slot} over?`, x:'<p>A new game begins in this slot. The one there now is kept under Safety copies. The other slots stay as they are.</p>', b:[['Keep playing'], ['Start over', () => { if (swap(null)) go('grow'); }, 'warn']]}); },
   updcheck(){ checkUpdate(true); }, updget(){ if (!APP || updBusy) return; if (newest && newest <= mine) return upd(`This is the latest build (${mine}).`); updBusy = true; save(); upd('Downloading\u2026'); APP.downloadUpdate(APK); },
@@ -1195,7 +1215,7 @@ document.addEventListener('keydown', e => {
   if (busy || halted || !sure() || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key >= '1' && e.key <= String(GROWTHS.length)) guard(() => { ACT.grow(+e.key - 1); beats(); draw(); }); else if (e.key === 'r' || e.key === 'R') guard(ACT.ret);
 });
-addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); next(0); } guard(tick); if (document.hidden) guard(save); });   // a hidden page rests: when it shows again, that was time away
+addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); next(0); } guard(tick); if (document.hidden) guard(save); musicStep(); });   // a hidden page rests: when it shows again, that was time away
 addEventListener('pagehide', () => guard(save));
 addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) elsewhere(); });
 wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab : tab));
@@ -1203,9 +1223,9 @@ wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab :
 applySet(); newsStart(); guard(open, slot); guard(go, 'grow');
 if (SET.upd === 'on') checkUpdate(false);
 if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});   // offline play on the web
-for (const e of ['click', 'keydown']) addEventListener(e, soundReady, {passive:true, capture:true});
+for (const e of ['click', 'keydown']) { addEventListener(e, soundReady, {passive:true, capture:true}); addEventListener(e, musicReady, {passive:true, capture:true}); }
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
-setInterval(step, TICK); setInterval(sure, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get asleep(){ return asleep; }, set halted(v){ halted = v; }};   // for the browser checks
+setInterval(step, TICK); setInterval(sure, 1000); setInterval(musicStep, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get asleep(){ return asleep; }, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, tune, air, missed, sounds:AC}; }};   // for the browser checks
 }
