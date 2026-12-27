@@ -267,6 +267,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **The report** (0.48.0): `mark` is where a game stood, `grew` what changed since, `since` what a won turning brought and what grew after it (in the next turning, or at home), `fell` why the Thorns fall, with `huskBest` spending the husks at hand on each upgrade in a copy of the fight. A new thing that grows in time away gets a line in `mark` and `grew`.
 - **It stops at something new** (0.70.0, owner's pick): `firsts` counts sections open for the first time ever and the first returns; `advance` and `flow` tell through `see` (`left`, `sec`). Only in the normal game, with buying on, and never for time away. `putBack` stores the rest again.
 - **Used at once:** `useStored`, with a slider by `HALF` 30 minutes (`drawUse`) and Pause (`drawUsing`, `pausing`). Meanwhile the save holds the rest as stored (`asStored`), so nothing in it has to tell stored time from time away. `useNext`: asked for while time away is played. Tests: `halts`. Scripts: `explained-numbers/`.
+- **Time away can be paused too** (0.72.0): `may` in `catchUp`, from `ASK_MIN` on and while the store has room. `storeTime` takes what fits (`put`), the rest is played on (`full`): time away was never stored, so the 48 hours hold for it, unlike for `putBack`. In `drawAw` the button `#awp` is Pause while the speeds are folded away. Trial, pictures: `anytime-volume/`.
 - A hidden page does not tick; it catches up when it shows again.
 
 ## The ground, years three to five (0.62.0), moved from the handover on 2026-12-27
@@ -285,6 +286,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## Automation, moved from the handover with 0.71.0
 - **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, `autoRetOpen`; never opened without the switch for echoes: returns alone took 51.0 h to orbit, both 31.2. `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy goes by itself only on the way to Tessaly (`homeSelf`, 0.57.0). Bots: `{ret:true}`.
+- Taking root points back, all or one (`ungraft`, 0.45.1), switches automatic Roots off, or they would be placed again on the next pulse.
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 
 ## The oldest finds of the cold reviews, moved from the checklist on 2026-12-27

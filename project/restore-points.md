@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.72.0:** nothing is lost. The save is the same; the volume is forgotten.
+
 **Going back past 0.71.0:** nothing is lost. The save is the same; the switches share evenly again.
 
 **Going back past 0.70.0:** nothing is lost, unless more than 72 hours are stored: older builds cut the store to 72.
@@ -155,7 +157,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.71.0 | the switches choose better |
+| 0.72.0 | stored time and Pause on every page, volume |
+| 0.71.0 (`6f4a6cc`) | the switches choose better |
 | 0.70.0 (`37a2073`) | stored time that stops, a pause button and a slider |
 | 0.69.0 (`0193b9f`) | the way ahead |
 | 0.68.0 (`4bd43cd`) | music |
