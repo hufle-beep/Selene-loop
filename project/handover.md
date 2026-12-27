@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.68.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): steps 4 to 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.69.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. No text says "you" any more. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): step 4's second half (options later), then 5 and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -99,6 +99,11 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - Owner's picks (2026-12-26, 2026-12-27). `sound(k)` in `app.js` plays one of `SOUND`, never two at once, by `RANK`; `SET.sound`, off at first. `soundReady` fetches them at a tap. Returns by themselves stay silent. Tests: `sounds` in `browser.js`.
 - `heed` (0.67.0) compares with its last look: the Eddy, a won ground, every tenth step of the fire, a ring after `QUIET` 10 minutes. Time away and another game only reset it (`heard0 = null`). How the files were made: `more-sound/make-sounds.md`.
 - **Music** (0.68.0): `MUSIC`, `musicReady`, `musicStep`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `sounds/leaves.mp3` stays out of the list in `sw.js` for its size. Tests: `music` in `browser.js`.
+
+## The way ahead (0.69.0)
+- Owner's pick "1. The way ahead" (2026-12-27). `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), and `short` when more than one thing can hold it up.
+- The time holds until a tap changes something: `changed`; taps that only look stand in `IDLE`. An error there takes the time alone (`way.off`).
+- `ready` (the dots), `waiting`, `switchesOff`: a new switch or a new thing to spend gets a line there. Tests: `ahead`.
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds, the oldest goes; a first look like every text). A line on a section names its number, so it waits until that has been reached.
@@ -201,7 +206,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Her wood hangs on the length of her best sap alone (`logSap`), so a player far ahead can't skip the ground.
 - On the ground the bottom bar is its own (`onGround`), `aboard` is the page the way back leads to. `TABS` in `browser.js` leaves both pages to the group `ground`.
 - **Save version 8** only once she has landed; version 9 only past the second year (`lateLand`); all other games are written as before.
-- **Years three to five** (0.62.0, owner's pick "The whole site, with the likeness"): `from` in `BUILDS` opens nurseries (`p` 20, building time) in year 3 and halls (`p` 40, materials) in year 4. Past `SITE_OLD` levels prices grow by `SITE_G2`, past `WILD_OLD` fights the wildlife by `WILD_G2`; the first two years are untouched. The whole site: 20.0 h always open, 28.2 with visits of 10 minutes.
+- **Years three to five** (0.62.0): `measured.md`.
 - **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookNow`). Texts, pictures and the brief: `act3-years/` in the shared folder.
 
 ## Automation (older rules: `measured.md`)
@@ -211,4 +216,4 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - All switches start off, and each game keeps its own (owner, 2026-12-22).
 - Taking root points back, all or one (`ungraft`, 0.45.1), switches automatic Roots off, or they would be placed again on the next pulse.
 - **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, `autoRetOpen`; never opened without the switch for echoes: returns alone took 51.0 h to orbit, both 31.2. `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy goes by itself only on the way to Tessaly (`homeSelf`, 0.57.0). Bots: `{ret:true}`.
-- **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.
+- **Spend echoes** (`spendEchoes`): `measured.md`.

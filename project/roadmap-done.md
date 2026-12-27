@@ -87,6 +87,7 @@ Then last updated: 2026-12-26 (0.64.0). **Order (owner, 2026-12-26):** everythin
 - 0.64.0 a picture for every section in the Log and for 14 more stories, and rewards that name their memories.
 - 0.65.0 the advice when to return, WARDEN's moments for who returns seldom, one pop-up for a pile of stories, none lost when the app closes.
 - 0.66.0 healed wood on the Bark once the hull holds, and a list of what is new after an update.
+- 0.69.0 the way ahead: the time to the next goal, what holds it up, what waits for a tap, also after time away.
 - 0.68.0 music: a loop with rests and a switch of its own.
 - 0.67.0 sounds for the Eddy, won grounds, the fire and a ring in the quiet; the return and the story easier to hear on a phone.
 

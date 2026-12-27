@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.69.0 (2026-12-27): the way ahead
+Pick: "1. The way ahead" of the options for step 4, https://claude.ai/artifact/G5BSYsWkWzup6D1s5ht6EP; the texts and the look after a first look.
+- **A time below the bar at the top:** how long the next goal takes if nothing is changed. The game plays a copy of itself ahead, up to 6 hours. In test games it was right within 20% in 319 of 352 looks. With no end in sight the line names the pages where something waits for a tap.
+- **A tap on the bar** shows the goal, its time, what takes longest or is still missing, what waits for a tap and which switches are off. A tap on a line opens its page.
+- **The report after time away** ends with the same.
+- **The bar is 23 to 27 px taller** on a phone held upright; beside the numbers the time stands in the goal's own line.
+- **What it costs:** 0.09 to 0.49 s of work for an hour ahead on Claude's machine, done once and then counted down. No phone was measured.
+- **Tests:** a new group, `ahead`. An older check, "nothing moves on at home", failed once in the full check: it counted the seconds at home before the turning began. It now counts from the moment the turning begins; the game was right.
+- **Rules, balance and saves:** no change.
+
 ## 0.68.0 (2026-12-27): music
 Pick: "A. A long loop with rests", with long loop 1, https://claude.ai/artifact/TCtgW2BkEsz8pXe5hEJGFg; the lines after a first look.
 - **Music** with a switch of its own under Options, off at first: one loop of 2 min 14, two rounds, then five quiet minutes. Calm minimal techno with plucked notes, leaves and drops. It fades in and out over 4 s, and stops while the game is out of sight. The music of other apps goes on beside it.
@@ -95,13 +105,3 @@ Pick: "The whole site, with the likeness", parts A, B, C, E and F of the options
 - **Save:** version 9 for a site past its second year; every other game is written as before. The same landed game takes 9,267 characters in place of 9,213, for the two new kinds. Every older fixture still loads as before.
 - **Planted faults:** 38, 37 caught, the other is the known harmless one in `logYears`.
 - **Tests:** six older browser checks failed by timing on a slow machine, four of them seen in 0.61.0 as well: the Eddy went by itself, a game was still working out its time away, or a pulse or a story came in between. All repaired, and the sounds are checked alone.
-
-## 0.61.0 (2026-12-26): nobody says "you"
-Pick: "Yes, all of them", after a first look at 211 texts. Story texts by Fable.
-- **The voice:** no text in the game speaks to a "you": 65 story moments, 37 feats, turnings and posts, 121 places in the help, pages and pop-ups. Selene feels, WARDEN thinks, the K-7s work, and after the kindling the one that remembers is Tally.
-- **Four new moments for Tally,** at home, after the first turning: "A stranger it knows", "It remembers lying down", "Cause found", "Said first". A game that is past one of them may not hear it.
-- **From the cold review of 0.60.0:** the last gift no longer says "nothing new", the second landing speaks of no homes that may not have stood, the help says that only steps past her furthest set footholds, and that stores and wells also bring wood.
-- **Rules, balance, saves:** nothing moved; four new story ids in the log.
-- **Cold review:** 3 medium and 7 low findings. Fixed: an entry of WARDEN’s that could open and close in the same look, moments told long after what they tell of, a page naming a button that was not there, two checks that could no longer fail, a gap in the new test, "Keep my game". Left: the Ship log can give "Said first" the year of the entry before it, as with the gifts; `README.md`.
-- **Planted faults:** 6, all caught.
-- **Tests:** two new ones, one of them over every text; the browser checks follow the new words.

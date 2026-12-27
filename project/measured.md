@@ -266,3 +266,14 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **Screen:** `gone(ms)` decides what becomes of time away by `SET.gone` (`ask`, `keep`, `now`; this device, all slots). A further absence joins an open question. "Keep it stored" also goes back to 1×. Escape does nothing while some of the time would be lost. Behind any pop-up the game runs at 1× and the store rests. `catchUp` plays `S.run` in slices; what passes meanwhile counts as time away afterwards. Under `ASK_MIN` (5 min) an absence counts as playing, with normal buying.
 - **The report** (0.48.0): `mark` is where a game stood, `grew` what changed since, `since` what a won turning brought and what grew after it (in the next turning, or at home), `fell` why the Thorns fall, with `huskBest` spending the husks at hand on each upgrade in a copy of the fight. A new thing that grows in time away gets a line in `mark` and `grew`.
 - A hidden page does not tick; it catches up when it shows again.
+
+## The ground, years three to five (0.62.0), moved from the handover on 2026-12-27
+- **Years three to five** (0.62.0, owner's pick "The whole site, with the likeness"): `from` in `BUILDS` opens nurseries (`p` 20, building time) in year 3 and halls (`p` 40, materials) in year 4. Past `SITE_OLD` levels prices grow by `SITE_G2`, past `WILD_OLD` fights the wildlife by `WILD_G2`; the first two years are untouched. The whole site: 20.0 h always open, 28.2 with visits of 10 minutes.
+
+## The way ahead (0.69.0), measured on 0.68.0
+- Options: https://claude.ai/artifact/G5BSYsWkWzup6D1s5ht6EP; scripts: `seeing-ahead/` in the shared folder. Goal found within 3 h ahead in 159 of 159 looks with returns and the Eddy by themselves, 192 of 200 by hand; right within 20% in 319 of 352. A guess from the last 5 minutes was right in 56 of 187, so there is none.
+- **Work for an hour ahead:** 0.09 to 0.49 s on Claude's machine, 0.2 to 1.2 s with the processor slowed to a quarter. An hour costs about as much as 10 s of the open page standing still. No phone was measured.
+- **Trying out each switch** took up to 8 s and once advised against the Eddy, so the page lists the switches that are off. Apart from the Eddy none made the next goal come later while the others were on (14 moments).
+
+## Spend echoes, moved from the handover on 2026-12-27
+- **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.
