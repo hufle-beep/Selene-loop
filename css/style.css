@@ -131,7 +131,7 @@ header .wrap{grid-template-columns:auto 1fr auto}.tools{display:grid;gap:0;align
 .gr .buy.ok{background:#4d3413;color:var(--fg);border-color:var(--amber)}.gr .buy.ok .gc b{color:var(--amber)}.gr .buy.ok .gc span{color:var(--fg)}.gr .buy .gc span{white-space:nowrap}
 .ga{padding:3px 12px 6px}.ga small{font-size:.8rem}
 /* the Bark: bowls in a living trunk. Everything scales with the picture. --l: how much of the ring of resin is filled */
-.trunk{position:relative;width:calc(100% + 32px);max-width:520px;aspect-ratio:390/500;margin:-14px -16px 0;justify-self:center;background:linear-gradient(#1a140c00 91%,var(--bg)),url(art/trunk.webp) 50% 0/100% 100%;container-type:inline-size}
+.trunk{position:relative;width:calc(100% + 32px);max-width:520px;aspect-ratio:390/500;margin:-14px -16px 0;justify-self:center;background:linear-gradient(#1a140c00 91%,var(--bg)),var(--trunk) 50% 0/100% 100%;container-type:inline-size}
 .kn,.wound{position:absolute;translate:-50% -50%;display:grid;place-content:center;justify-items:center;text-align:center;text-shadow:0 1px 2px #000,0 0 6px #000}
 .kn{width:17.2%;aspect-ratio:1;border-radius:50%;isolation:isolate}.kn b{font:600 3.6cqw/1.05 var(--disp);padding:0 13%}.kn span{font:500 3.2cqw/1.2 var(--mono);color:#dcc797;margin-top:.5cqw}
 .kn::before,.kn::after{content:"";position:absolute;inset:-5%;border-radius:50%;z-index:-1}

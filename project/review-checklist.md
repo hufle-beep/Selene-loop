@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.64.0 (cold review): a picture that shows a count, with the first it counts hidden behind the shade and title of its card; a check of "in sight" that asks only for overlap, and only when full.
 - 0.63.0 (cold review): a reward text that names things by what they do, once a second thing does the same; "above all it knows" told to games that already have what hangs higher; a page keyed to how many rows it has, though which ones can change.
 - 0.62.1 (cold review): an answer that is out of date by the time it arrives; a question left open when what it was about is replaced.
 - 0.61.0 (cold review): new wording leaves a negated check that can no longer fail; a story that answers another, told in the same look; a text that names a button only one state of the page has.

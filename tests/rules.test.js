@@ -1285,6 +1285,16 @@ test('the second storey is told of once, when the first of the five can be paid 
   assert.deepEqual([says(S => { S.echoes = 1e10 - 1e3; }), says(S => { S.echoes = 1e10; }), says(S => { S.mem.mdead = 1; }), says(S => { S.echoes = 1e10; S.returns = 0; }), says(S => { S.echoes = 1e10; S.sec = 5; })], [false, true, true, false, false]);
   const S = mk(S => { S.echoes = 1e10; }); R.tell(S); assert.ok(!R.tell(S).some(b => b.id === 'storey') && !R.tell(R.fromSave(all(S))).some(b => b.id === 'storey'), 'once');
 });
+test('the second storey is told of at home alone, so that nobody hears it twice', () => {
+  const S = C(S => { S.sec = 6; S.kindled = true; S.returns = 3; S.mem.sap = 1; S.echoes = 1e10; }); S.trial = 'bark1'; assert.ok(!R.tell(S).some(b => b.id === 'storey'), 'inside a turning'); S.trial = ''; assert.ok(R.tell(S).some(b => b.id === 'storey'), 'at home');
+});
+// 0.64.0: every text on the rewards for Grafts names the memories that get the levels, all of them and no other
+test('the rewards for Grafts name exactly the memories that get more levels', () => {
+  const more = R.MEMORY.filter(m => m.more).map(m => m.name), rest = R.MEMORY.filter(m => m.name && !m.more).map(m => m.name), gifts = [...R.LONE, ...R.TRIALS].filter(x => x.id === 'grafts' || x.page === 'grafts' || (x.pages || []).includes('grafts') && !x.round);
+  assert.equal(more.length, 4); assert.deepEqual(gifts.map(x => x.id), ['grafts', 'grafts1', 'grafts2', 'grafts3', 'graftsgardens', 'rootsgrafts']);
+  const told = R.STORY.filter(b => ['looking', ...gifts.slice(1).map(x => 'won_' + x.id)].includes(b.id)).map(b => b.x); assert.equal(told.length, 6);
+  for (const t of [...gifts.map(x => x.gift), ...told]) { for (const n of more) assert.ok(t.includes(n), n + ' in: ' + t); for (const n of rest) assert.ok(!t.includes(n), n + ' in: ' + t); assert.ok(!/memories of sap/.test(t)); }
+});
 test('the five go with the other memories: a return keeps them, the Eddy takes them until the core keeps grafted memory', () => {
   const keep = n => { const S = settled(S => { S.tries = {}; S.winters = n - 1; S.buds = 3 * n; S.blaze = 3 * n + 1; for (const id of FIVE) S.mem[id] = 5; }); assert.ok(R.doWinter(S) > 0); return FIVE.map(id => S.mem[id]).join(); }; assert.deepEqual([keep(R.KEEP_MEM - 1), keep(R.KEEP_MEM)], ['0,0,0,0,0', '5,5,5,5,5']);
   const S = settled(S => { for (const id of FIVE) S.mem[id] = 5; S.life.sr = 900; }); assert.ok(R.doReturn(S)); assert.deepEqual(FIVE.map(id => S.mem[id]), [5, 5, 5, 5, 5]);

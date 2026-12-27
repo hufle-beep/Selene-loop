@@ -6,6 +6,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
+**Going back past 0.64.0:** nothing is lost. The save is the same.
+
 **Going back past 0.63.0:** older builds load the save, but drop the levels of the five memories of Act II; the echoes in them are gone. Copy the save first.
 
 **Going back past 0.62.1:** nothing is lost. Older builds drop the mark in the save, and a second tab on the same slot is as risky as before.
