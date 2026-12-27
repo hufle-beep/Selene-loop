@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.69.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.70.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -1017,16 +1017,19 @@ function pulse(S, hold){
   if (!S.big && arrived(S)) bigSap(S);   // also a game that was in orbit before there was a larger unit
 }
 // Play ms milliseconds. Whole pulses only; the rest waits in S.acc.
-function advance(S, ms, hold){
+// see: an object for stored time, which stops at something new (owner's pick, 2026-12-27). Then see.left holds the time that was not played, and see.sec the section that opened, or 0 for returns
+function advance(S, ms, hold, see){
   ms = Math.max(0, Math.round(ms)); let left = ms, n = 0;
   if (S.pts > 0 || S.blaze > S.buds) setFree(S);   // a game that had been through often enough before 0.42.0
   for (;;) {
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
-    left -= want; S.ms += want; S.life.ms += want; S.acc = 0; pulse(S, hold); n++;
+    left -= want; S.ms += want; S.life.ms += want; S.acc = 0; const was = see && S.trial === '' ? firsts(S) : Infinity;   // a turning won brings the normal game back, and nothing in it is new
+    pulse(S, hold); n++;
     if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game, or to the next turning
     else if (!hold && eddyGoes(S)) { doWinter(S); coreShare(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
     else if (S.autoRet && !hold && S.lock !== 'grafts' && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). Under ward-lock echoes can't be spent, so a return would only throw a life away
+    if (S.trial === '' && firsts(S) > was) { see.left = left; see.sec = firsts(S) - was > 1 ? coreSeen(S) : 0; break; }
   }
   return n;
 }
@@ -1089,17 +1092,22 @@ function setPace(S, p){ if (!PACES.includes(p) || !paceOpen(S, p) || (p > 1 && !
 // While stored time runs, the buying switch decides whether anything buys itself.
 // slow: a pop-up is open, so nothing comes from the store; the switch still holds, or what was saved up would be spent meanwhile
 const resting = S => S.pace > 1 && !S.buy;
-function flow(S, ms, slow){
-  ms = Math.max(0, Math.round(ms)); const hold = resting(S), x = slow ? 0 : Math.min(S.bank, ms * (S.pace - 1)); S.bank -= x; if (!S.bank) S.pace = 1;
-  return advance(S, ms + x, hold);
+// Stored time stops when a section opens that never was open before, and when returns open for the first time: switches that come then would stay off for the rest of it.
+// Only in the normal game, and not while buying rests, when no switch does anything
+const firsts = S => coreSeen(S) * 2 + (S.winters > 0 || S.returns > 0 || retOpen(S) ? 1 : 0);
+function flow(S, ms, slow, see = {}){   // see: as in advance
+  ms = Math.max(0, Math.round(ms)); const hold = resting(S), fast = S.pace > 1, x = slow ? 0 : Math.min(S.bank, ms * (S.pace - 1)); S.bank -= x; if (!S.bank) S.pace = 1;
+  const n = advance(S, ms + x, hold, fast && !hold ? see : null); if (see.left === undefined) return n;
+  const back = Math.min(x, see.left); S.bank += back; S.pace = 1; return n + advance(S, see.left - back, hold);   // the extra part goes back into the store, and time that really passed is played
 }
 // Time away waits in S.due while the question about it is open, and in S.run while it is being played at once. Both are in the save,
 // so closing the game at any moment loses none of it and gives none twice.
 function keepDue(S){ const lost = storeTime(S, S.due); S.due = 0; S.pace = 1; return lost; }
 function useDue(S){ useTime(S, S.due); S.due = 0; }
 function useTime(S, ms){ S.run += Math.min(ms, AWAY_MAX); }
-function useBank(S){ S.run += S.bank; S.bank = 0; S.pace = 1; }
-function runTime(S, ms, hold){ const x = Math.min(S.run, ms); S.run -= x; advance(S, x, hold); }
+function useBank(S, ms = S.bank){ const x = Math.min(S.bank, Math.max(0, Math.round(ms))); S.run += x; S.bank -= x; S.pace = 1; }
+function putBack(S){ const x = S.run; S.bank += x; S.run = 0; return x; }   // stored time that stopped or was paused. Above BANK_MAX too: all of it was there before
+function runTime(S, ms, hold, see){ const x = Math.min(S.run, ms); S.run -= x; advance(S, x, hold, see); if (see && see.left) S.run += see.left; }
 
 /* ----- saves ----- */
 const num = (v, d = 0, max = 1e300) => typeof v === 'number' && isFinite(v) && v >= 0 ? Math.min(v, max) : d;
@@ -1148,7 +1156,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   S.early = S.kindled && (o.early === true || !Object.hasOwn(o, 'early'));
   if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= (SECTIONS[S.sec + 1].was || SECTIONS[S.sec + 1].at)) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
   S.high = int(o.high, 0, (VOYAGE - YEAR_0) / YEAR_STEP);
-  S.bank = int(o.bank, 0, BANK_WAS); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
+  S.bank = int(o.bank, 0, BANK_WAS + BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
   S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && (S.trial !== '' || autoHuskOpen(S));   // a turning may be read without its normal game beside it, which knows whether the switch is there
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x) && (!GB[x].orbit || farOpen(S))).slice(0, ORDER_MAX) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name

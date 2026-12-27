@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.70.0 (cold review): "new" judged by comparing before and after, across a moment where one game takes the other's place; a store filled from two sides past the limit loading allows; a run closed half way that comes back as another kind of time.
 - 0.65.0 (cold review): a mark with nothing to find behind it; a count that starts sooner now; a button acting on more than its list shows; "seen" behind a bar.
 - 0.64.0 (cold review): a picture that shows a count, with the first it counts hidden behind the shade and title of its card; a check of "in sight" that asks only for overlap, and only when full.
 - 0.63.0 (cold review): a reward text that names things by what they do, once a second thing does the same; "above all it knows" told to games that already have what hangs higher; a page keyed to how many rows it has, though which ones can change.
@@ -67,6 +68,3 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.4.1 (cold review): medians that hide new outliers; a check that something is absent, made on a page where it could never show; a floor that stronger bonuses reach sooner.
 - 0.4.0 (cold review): a word on the page that only a rebuild changes; two changes in one push whose numbers were credited to one of them; what an older build does with a newer save.
 - 0.3.5 (cold review): a time on the screen that doesn't say whether it is the whole or what is left; a bot number that only holds for one early choice (Boughs or none).
-- 0.2.0 (planted faults): effect texts and a return at exactly the rings needed had no test.
-- 0.3.0 (cold review): inherited names such as `constructor` in id lists of a tampered save, "off by default" against "chosen off" in old saves, and the root `README.md` when a rule changes.
-- 0.3.1 (cold review): lives saved under older amounts can show an overfull ring until the next pulse; `tools/bot.js` must still play older rules (`JS=<folder>`).

@@ -115,7 +115,7 @@ test('a tampered kindling comes back clean: never before the lit tree, and the c
 test('a very long life keeps its pulses through a save', () => { const o = JSON.parse(R.toSave(R.newGame(0))); o.life.pulses = 5e9; assert.equal(R.fromSave(o).life.pulses, 5e9); });
 test('more than 48 hours stored in 0.39.0 or before stays until it is used, also what a challenge brings home, and nothing is added past the limit', () => {
   const H = 3600e3, o = JSON.parse(R.toSave(R.newGame(0))), at = bank => R.fromSave({...o, bank}); for (const h of [48, 49, 60, 72]) { const S = rt(at(h * H)); assert.equal(S.bank, h * H); assert.equal(R.storeTime(S, 5 * H), 5 * H); assert.equal(S.bank, h * H, 'neither cut nor filled'); S.due = 3 * H; assert.equal(R.keepDue(S), 3 * H); assert.equal(S.bank, h * H); }
-  { const S = at(60 * H); S.pace = 5; R.flow(S, 3 * H); assert.equal(S.bank, 48 * H, 'used like any other'); R.flow(S, H); assert.equal(R.storeTime(S, 9 * H), 5 * H); assert.equal(S.bank, 48 * H); } assert.equal(R.fromSave({...o, run:200 * H}).run, 200 * H, 'time that was being played goes on');
+  { const S = at(60 * H); S.coreSec = 9; S.returns = 1; S.pace = 5; R.flow(S, 3 * H); assert.equal(S.bank, 48 * H, 'used like any other'); R.flow(S, H); assert.equal(R.storeTime(S, 9 * H), 5 * H); assert.equal(S.bank, 48 * H); } assert.equal(R.fromSave({...o, run:200 * H}).run, 200 * H, 'time that was being played goes on');
   const two = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v4-turning.json'), 'utf8')); for (const [c, h, sum] of [[60, 0, 60], [0, 60, 60], [60, 10, 60], [10, 70, 70], [20, 10, 30], [30, 30, 48], [60, 55, 60]]) for (const inside of [true, false]) { const S = R.fromSave(two); S.bank = c * H; S.beside[0].bank = h * H; if (!inside) R.changeGame(S); assert.ok(R.giveUp(S)); assert.equal(S.bank, sum * H, [c, h, inside].join()); }
 });
 test('stored time comes through a save; saves from before it start with none, at normal speed, with automatic buying on', () => {
@@ -124,7 +124,7 @@ test('stored time comes through a save; saves from before it start with none, at
 });
 test('a tampered store comes back clean', () => {
   const o = JSON.parse(R.toSave(R.newGame(0))), at = (bank, pace) => { Object.assign(o, {bank, pace}); const S = R.fromSave(o); return [S.bank, S.pace]; };
-  assert.deepEqual([at(1e15, 10), at(-5, 5), at('x', 2), at(99.9, 3), at(0, 10), at(5, '10'), at(NaN, null)], [[72 * 3600e3, 10], [0, 1], [0, 1], [99, 1], [0, 1], [5, 1], [0, 1]]);
+  assert.deepEqual([at(1e15, 10), at(-5, 5), at('x', 2), at(99.9, 3), at(0, 10), at(5, '10'), at(NaN, null)], [[120 * 3600e3, 10], [0, 1], [0, 1], [99, 1], [0, 1], [5, 1], [0, 1]]);
   Object.assign(o, {due:-1, run:'x', buy:0}); { const S = R.fromSave(o); assert.deepEqual([S.due, S.run, S.buy], [0, 0, true]); } Object.assign(o, {due:7.5, run:1e300}); { const S = R.fromSave(o); assert.deepEqual([S.due, S.run], [7, 28 * 86400000]); } delete o.due; delete o.run; assert.deepEqual([R.fromSave(o).due, R.fromSave(o).run], [0, 0]);
 });
 test('the last life\u2019s roots and the choice come through a save; older saves share evenly and have none to follow', () => {

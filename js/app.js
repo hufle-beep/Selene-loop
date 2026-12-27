@@ -21,11 +21,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; the first line of the newest is for everyone, as the dot is
 const NEWS = [
+  {v:'0.70.0', x:[['Stored time has a pause button and stops when a new section opens. The rest stays stored.'], ['It stops when returns open for the first time, too.', 4], ['A slider under More sets how much stored time is used at once, in steps of 30 minutes.']]},
   {v:'0.69.0', x:[['Below the bar at the top stands how long the next goal takes.'], ['A tap there shows what holds it up and what waits for a tap.'], ['The report after time away names the next goal too.']]},
   {v:'0.68.0', x:[['Music, with a switch of its own under Options. It starts off.']]},
   {v:'0.67.0', x:[['With Sounds on, stories are easier to hear, and a ring sounds after ten quiet minutes.'], ['A return made by hand is easier to hear, and every tenth step of the fire has a sound.', 5], ['A time through the Eddy and every ground won on the Watch have a sound too.', 9]]},
   {v:'0.66.0', x:[['This list. After an update a dot on More leads here.'], ['Once the hull holds, the Shattered Bark shows healed wood, on its page and in the Log.', 2]]},
-  {v:'0.65.0', x:[['Three or more stories at once come as one list, to read now or later.'], ['Stories nobody has read yet are kept when the game closes.'], ['The Grafts page names a good time to return.', 4]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -124,9 +124,11 @@ function save(){
   if (halted || !S || !sure()) return false; if (!late) { unread = false; const now = get(K.slot(slot)); if (unread) { noRoom(); return false; } if (now && now !== known) { elsewhere(); return false; } }   // another page has played this slot on, and its message never came: the newer game stays
   S.at = last; const bad = holes(S); if (bad.length) { stop(bad); return false; }
   let found = null; if (late) { unread = false; const w = get(K.slot(slot)); copies(slot); if (unread || w && !keepBefore(w)) { noRoom(); return false; } late = false; found = w; }   // begun without the save: nothing is written until it can be read again, and kept
-  const t = signed(S); storeOk = true; if (!put(K.slot(slot), t)) { noRoom(); return false; } known = t;
+  const t = spending && S.run ? asStored() : signed(S); storeOk = true; if (!put(K.slot(slot), t)) { noRoom(); return false; } known = t;
   FAULT.hide('store'); put(K.cur, String(slot)); keepCopy(t); if (found) lookAt(read(found, 'Before a change of game'), null); return true;
 }
+// While stored time is used at once, the save holds what is left of it as stored: closed in between, the rest waits there. Taken for time away, it would run on without a stop
+function asStored(){ const r = S.run, b = S.bank; S.bank += r; S.run = 0; try { return signed(S); } finally { S.run = r; S.bank = b; } }
 function noRoom(){ FAULT.show('store', 'The game can\u2019t save on this device right now. Copy the save and keep the text before closing the game.', [['Copy the save', () => signed(S)]]); }
 // The safety copies, one after the other from the oldest, so that a write that fails loses nothing.
 function keepCopy(t){
@@ -166,7 +168,7 @@ function open(i, fresh, anyway){   // false when the slot can't be opened by thi
   if (r.S) put(K.bak(i), r.raw || signed(r.S));   // as it was read, before this build changes anything in it
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
   if (!r.S && !late) drop(K.bak(i));
-  key = {}; busy = false; dlgAct = null; dlgQ.length = 0; trialWas = S.trial; if ($('dlg').open) $('dlg').close(); readTales();
+  key = {}; busy = false; usedUp(); useNext = 0; dlgAct = null; dlgQ.length = 0; trialWas = S.trial; if ($('dlg').open) $('dlg').close(); readTales();
   if (note) say({h:'About this save', x:`<p>${esc(note)}</p>`});
   if (away > 0 || S.due || S.run) gone(away); else { S.at = Date.now(); save(); }
   return true;
@@ -320,12 +322,14 @@ function askDue(){
     b:[['Keep it stored', () => { keepDue(S); save(); draw(); }], ['Let Selene grow for it now', () => { const over = S.due > AWAY_MAX; useDue(S); catchUp(true, '', over); }]]});
 }
 let awOpen = false;
+let using = false, spending = false, useNext = 0, pausing = false;   // stored time is being used at once; Pause was tapped (data-act hold, taken while busy)
 function drawAw(){   // the speeds over her picture, there as long as time is stored
-  const e = $('aw'), on = S.bank > 0; if (e.hidden === on) e.hidden = !on; if (!on) { awOpen = false; return; }
-  const open = PACES.filter(p => paceOpen(S, p)); if (e.dataset.n !== String(open.length)) { e.dataset.n = open.length; cache.delete('awt'); cache.delete('awc'); e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><p>Stored<b id="awt"></b></p><div class="ps" role="group" aria-label="Speed">${open.map(p => `<button data-act="pace" data-id="${p}">${p}\u00d7</button>`).join('')}</div>`; }
+  if (using) return; const e = $('aw'), on = S.bank > 0; if (e.hidden === on) e.hidden = !on; if (!on) { awOpen = false; return; }
+  const open = PACES.filter(p => paceOpen(S, p)); if (e.dataset.n !== String(open.length)) { e.dataset.n = open.length; cache.delete('awt'); cache.delete('awc'); e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><p>Stored<b id="awt"></b></p><div class="ps" role="group" aria-label="Speed">${open.map(p => `<button data-act="pace" data-id="${p}">${p > 1 ? `${p}\u00d7` : '<span id="aw1"></span>'}</button>`).join('')}</div>`; }
   const small = beside.matches || (!SHIP.dead && scrollY > 40); if (!small) awOpen = false;
   e.classList.toggle('small', small); e.classList.toggle('open', awOpen); $('awc').classList.toggle('on', S.pace > 1);
   T('awt', hrs(S.bank)); T('awc', `${S.pace}\u00d7 \u00b7 ${S.bank >= 3600000 ? Math.floor(S.bank / 3600000) + ' h' : hrs(S.bank)}`);
+  T('aw1', S.pace > 1 ? '\u275a\u275a' : '1\u00d7'); { const b = e.querySelector('[data-id="1"]'), l = S.pace > 1 ? 'Pause stored time' : '1\u00d7, stored time rests'; if (b.getAttribute('aria-label') !== l) b.setAttribute('aria-label', l); }
   const t = `Speed ${S.pace}, ${hrs(S.bank)} stored. Choose a speed`; if (S.bank >= 60000 && $('awc').getAttribute('aria-label') !== t) $('awc').setAttribute('aria-label', t);
   e.querySelectorAll('[data-act=pace]').forEach(b => { const v = String(+b.dataset.id === S.pace); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
 }
@@ -362,21 +366,36 @@ function fell(b, hit){
 // After a turning won: what it brought home, and what has grown since where the core is now. The next turning began with the win, so all of it counts, also what an earlier page played of it.
 // Without a start (home, won before this page opened) the table counts from now on: b
 const since = (done, from, b, hit) => { const t = mainOf(S).tries, set = done.reduce((a, x) => a + t[x.id].pay, 0), ms = from ? S.ms - from.ms : 0; return `${set ? tableOf([['Core memories carried home', fmt(set)]]) : ''}${ms >= 60000 ? `<p>${S.trial ? `Since then the core has spent ${dur(ms)} in ${esc(TI[S.trial].name)}, and this grew there:` : `Since then Selene has grown at home for ${dur(ms)}:`}</p>${tableOf(grew(from))}${fell(from, hit)}` : from ? '' : tableOf(grew(b)) + fell(b, hit)}`; };
+// Stored time used at once: what is left and a pause button stand where the speeds are
+function drawUsing(left){
+  const e = $('aw'); if (!using) { using = true; e.hidden = false; e.dataset.n = ''; e.classList.remove('open'); e.innerHTML = '<p>Still to use<b id="awl"></b></p><button class="chip stop on" data-act="hold">\u275a\u275a Pause</button>'; }
+  e.classList.toggle('small', beside.matches || (!SHIP.dead && scrollY > 40)); T('awl', hrs(left));
+}
+const usedUp = () => { spending = false; if (using) { using = false; cache.delete('awl'); } };
+const whatStopped = n => n ? `${esc(SECTIONS[n].name)} opened` : 'returns opened';   // n: the section, 0 for returns
+// How much of the store is used at once: half hours, and all of it as the last step
+const firstRet = () => S.sec >= 4 || S.winters ? ', and when returns open for the first time' : '';   // nothing names returns before the gardens
+const HALF = 1800000; let useN = 0;
+const useMax = () => Math.max(1, Math.ceil(S.bank / HALF)), useMs = () => Math.min(S.bank, useN * HALF);
+function drawUse(){ const e = $('usen'); if (!e) return; useN = Math.max(1, Math.min(useMax(), useN)); e.value = useN; const t = `${hrs(useMs())}${useN === useMax() ? ', all of it' : ''}`; e.setAttribute('aria-valuetext', t); $('useh').textContent = t; }
+function useStored(ms){ if (busy) { useNext = ms; return; } useBank(S, ms); catchUp(true, 'Stored time used'); }
 function catchUp(lg, title, over){   // plays S.run. last stays where it is, so what passes meanwhile counts afterwards
   long = lg || (busy && long); if (busy) return;   // one is running already: it takes the added time with it
-  const g = S; let total = S.run, was = total; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null; let hit = '';   // hit: the ground the Thorns last fell on, and whose
+  const g = S; let total = S.run, was = total; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null, see = title ? {} : null; let hit = ''; pausing = false; spending = !!title;   // hit: the ground the Thorns last fell on, and whose
   busy = true; save();
   (function slice(){ guard(() => {   // in slices, so a long absence never freezes the page
     if (S !== g || halted) return;   // another game was opened, or this one has stopped
     const t0 = Date.now(); if (S.run > was) total += S.run - was;
-    while (S.run > 0 && Date.now() - t0 < 40) { const W = S.fight, f = W.falls, at = S.trial + W.g; runTime(S, 600000, long && !S.buy || resting(S)); if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
-    const left = was = S.run; if (left > 0) { $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; $('goalwhen').textContent = ''; return void setTimeout(slice, 0); }
-    busy = false; if (!save() && halted) return;
-    const done = news(), names = done.map(x => esc(x.name)).join(', ').replace(/, ([^,]*)$/, ' and $1'), told = SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000;
-    if (done.length) say({h:title || 'In the time away', x:(S.trial ? `<p>${names} reached orbit in that time (${dur(total)} in all). The core did not wait in between: it is in ${esc(TI[S.trial].name)} now, and Selene at home has rested.</p>` : `<p>${names} reached orbit in that time (${dur(total)} in all), and the rest of the time went to Selene at home.</p>`) + (told ? since(done, S.trial ? mark(newGame(0)) : home, b, hit) : '')}), feats(true);
-    else if (told) { const r = grew(b); feats(true); say({way:true, h:title || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${tableOf(r)}${fell(b, hit)}${goal() ? `<h3>Next</h3><p><b id="wayn"></b><br><span id="wayt"></span></p>${wayLists()}` : ''}`}); }
+    while (S.run > 0 && Date.now() - t0 < 40 && !(see && (pausing || see.left !== undefined))) { const W = S.fight, f = W.falls, at = S.trial + W.g; { const hold = long && !S.buy || resting(S); runTime(S, 600000, hold, hold ? null : see); } if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
+    const cut = see && S.run > 0 && (see.left !== undefined ? 'new' : pausing ? 'pause' : ''), rest = cut ? putBack(S) : 0;   // stopped at something new, or paused: what is left is stored again
+    const left = was = S.run; if (left > 0) { if (see) drawUsing(left); $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; $('goalwhen').textContent = ''; return void setTimeout(slice, 0); }
+    busy = false; usedUp(); if (!save() && halted) return; total -= rest;
+    const cutP = cut ? `<p>${cut === 'new' ? `It stopped when <b>${whatStopped(see.sec)}</b>.` : 'It was paused.'} Still stored: ${hrs(S.bank)}.</p>` : '', head = cut === 'new' ? 'Stored time stopped' : cut ? 'Stored time paused' : title;
+    const done = news(), names = done.map(x => esc(x.name)).join(', ').replace(/, ([^,]*)$/, ' and $1'), told = !!cut || SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000;
+    if (done.length) say({h:head || 'In the time away', x:(S.trial ? `<p>${names} reached orbit in that time (${dur(total)} in all). The core did not wait in between: it is in ${esc(TI[S.trial].name)} now, and Selene at home has rested.</p>` : `<p>${names} reached orbit in that time (${dur(total)} in all), and the rest of the time went to Selene at home.</p>`) + cutP + (told ? since(done, S.trial ? mark(newGame(0)) : home, b, hit) : '')}), feats(true);
+    else if (told) { const r = grew(b); feats(true); say({way:true, h:head || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${cutP}${tableOf(r)}${fell(b, hit)}${goal() ? `<h3>Next</h3><p><b id="wayn"></b><br><span id="wayt"></span></p>${wayLists()}` : ''}`, ...(cut ? {b:[['Stay here'], [`Go on for ${hrs(Math.min(rest, S.bank))}`, () => useStored(rest)]]} : {})}); }
     else if (S.winters > b.x) byItself(b.y);   // too short for a report
-    heard0 = null; stay(); beats(); draw(true);
+    heard0 = null; stay(); beats(); draw(true); if (useNext) { const n = useNext; useNext = 0; useStored(n); }   // asked for while time away was being played
   }); })();
 }
 // A game kindled in 0.22.0 has had these sections' upgrades since then, so their story moments say so.
@@ -444,8 +463,9 @@ function tick(){
   const now = Date.now(); let dt = now - last;
   if (dt < 0) { last = now; return; }   // the device's clock was set back
   if (dt > 5000) { gone(dt); return; }
-  last = now; const q = S.trial, w = S.winters, m = eddyOn() ? coreSum(S) + S.pts : 0; flow(S, dt, $('dlg').open);   // behind a pop-up the store rests
+  last = now; const q = S.trial, w = S.winters, m = eddyOn() ? coreSum(S) + S.pts : 0, see = {}; flow(S, dt, $('dlg').open, see);   // behind a pop-up the store rests
   if (S.trial === q && S.winters > w) { stay(); byItself(m); save(); }
+  if (see.left !== undefined && S.bank > 0) { toast(`${whatStopped(see.sec).replace(/^r/, 'R')}. Stored time rests`); save(); }
   beats(); draw(); if (dlgAct && dlgAct.over && dlgAct.over()) closeDlg(); else if (dlgAct && dlgAct.live && dlgAct.live() !== dlgAct.was) refresh();
 }
 
@@ -961,7 +981,7 @@ const FAQ = [
   ['Can grafted memory spend itself?', 'Yes. The switch is under Grafts: at each return it spends the echoes on one level of each memory, from the dearest to the cheapest, again and again.', () => memSelf()],
   ['Can she return by herself?', () => `Yes. The switch is under Grafts${brings(S, 'grafts') ? '' : ' and starts off'}. On, each seedling returns as soon as it has the rings a return needs, also in time away or stored time is used. The next life goes on with every switch as it stands; study points still waiting are lost, as with any return. While automatic buying is off for time away or a speed above 1\u00d7, no return comes by itself.${winterOpen(S) && !eddyOn() ? ' The Eddy never touches her by itself.' : ''}${brings(S, 'grafts') ? ' This turning has the switch because the core brought it along, as it has done since Faint memory was won, on or off as at home.' : ''}`, () => autoRetOpen(S) && retOpen(S)],
   ['Does Selene grow in time away?', () => `Yes, if that is the answer picked. When the game opens again after 5 minutes or more, it asks: Selene can grow for that time at once, for up to ${AWAY_MAX / 3600000} hours, just as she would with the game open. Or the time is kept in the store. The store holds ${BANK_MAX / 3600000} hours, and only what goes past that is lost. Under More one answer can be set for every time.`],
-  ['What is stored time for?', () => `Playing faster. While time is stored, the speeds ${PACES.filter(p => paceOpen(S, p)).map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. All of it can also be used at once, under More.`],
+  ['What is stored time for?', () => `Playing faster. While time is stored, the speeds ${PACES.filter(p => paceOpen(S, p)).map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. It pauses by itself when a new section opens${firstRet()}, unless automatic buying is off. Under More a chosen part of it, or all, can be used at once; that stops at the same moments, and what is left stays stored.${S.trial || trialOpen(S) ? ' In a stray turning it runs on.' : ''}`],
   ['What does automatic buying do with stored time?', () => `It has a switch of its own, under More and in the question after time away. On, everything that buys itself goes on doing so. Off, no growth or root, nothing on the Bark${watchOpen(S) ? ', nothing made of husks' : ''} and no memory is bought by itself${S.land.att.some(x => x) ? ', nothing attuned plants itself on Tessaly' : ''}${autoRetOpen(S) && retOpen(S) ? eddyOn() ? ', and neither a return nor the Eddy comes by itself,' : ', and no return comes by itself,' : ''} while time away is used at once or a speed above 1\u00d7 is on, so Selene saves up. Buying by hand still works.`],
   ['What is the chart of the system?', () => `From the edge of the Tessaly system on, WARDEN scans it by itself, also in time away: ${SCANS.length} parts from the outside in, ${SCAN_ALL / 60000} minutes in all. Each finished scan stands on WARDEN\u2019s page. Selene settles into orbit once the last is done and she has made enough sap. It is made once and stays, also through the Eddy.`, () => chartShow(S)],
   ['How does the watch work?', () => `The Thorns fight the boarders by themselves, one blow a second, also in time away.${S.won ? ` Grounds they have won once, in any time through the Eddy, go ${PRACTISED} times as fast.` : ''} There are ${GROUNDS.length} grounds, ${HIVE} in Selene and ${GROUNDS.length - HIVE} in the hive. Each has ${WAVES} fights of ${PACK} boarders, and the last fight of a ground is against strong ones. A ground that is won stays won. When the Thorns fall, they rest for ${REST} seconds and begin the ground they stand on again, with everything they have gained. Every boarder beaten brings experience, for their own level, and husks. No return stops them or takes anything from them.${held(KEEP_HIVE) ? ' The Eddy starts the fight over, from the first ground.' : ''}`, () => watchOpen(S)],
@@ -1002,7 +1022,7 @@ function vMore(){
     ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and leaves a way back.') : ''}
     ${fld('gone', 'Time away', `Ask: after 5 minutes or more. Store: it waits, up to ${BANK_MAX / 3600000} hours. Grow: Selene grows for it at once, up to ${AWAY_MAX / 3600000} hours.`, [['ask', 'Ask'], ['keep', 'Store'], ['now', 'Grow']])}
     <div class="tr"><p>Automatic buying<small>While time away or stored time is used. Off, Selene saves up what she makes${autoRetOpen(S) && retOpen(S) ? ' and waits with returns' : ''}.</small></p>${togg('buying', S.buy, 'Automatic buying')}</div>
-    ${S.bank > 0 ? '<div class="tr"><p>Stored time<small id="bankt"></small></p><button class="btn" data-act="useall">Use it all now</button></div>' : ''}
+    ${S.bank > 0 ? '<div class="tr"><p>Stored time<small id="bankt"></small></p><button class="btn" data-act="useall">Use at once</button></div>' : ''}
     ${fld('away', 'Report after time away', 'What grew in that time.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
@@ -1065,7 +1085,7 @@ const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S)
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
 const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
 let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
-const IDLE = /^(node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|toward|tale|copy|copies|paste|share|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
+const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|toward|tale|copy|copies|paste|share|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
 const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
 function wayAhead(){
   if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
@@ -1236,7 +1256,8 @@ const ACT = {
   autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) layRoots(S, true); else if (!autoGraftOpen(S)) toast(LATER); },
   pace:id => { setPace(S, +id); awOpen = false; }, speeds:() => { awOpen = true; drawAw(); $('aw').querySelector('[aria-pressed=true]').focus({preventScroll:true}); },
   buying:() => { S.buy = !S.buy; document.querySelectorAll('[data-act=buying]').forEach(b => b.setAttribute('aria-pressed', S.buy)); },
-  useall:() => S.bank && say({h:'Use all stored time now?', x:`<p>Selene grows for ${hrs(S.bank)} at once, and the store is empty afterwards.${S.buy ? '' : ' Nothing buys itself meanwhile, because automatic buying is off.'}</p>`, b:[['Use it now', () => { useBank(S); catchUp(true, 'Stored time used'); }], ['Keep it stored']]}),
+  useall:() => { if (!S.bank) return; useN = useMax(); say({live:() => useMax(), h:'Use stored time at once', x:() => `<p>Stored: ${hrs(S.bank)}. How much of it is used now?</p><p class="use"><b id="useh" class="num">${hrs(useMs())}${useN === useMax() ? ', all of it' : ''}</b>${useMax() > 1 ? `<span><button class="btn" data-act="usestep" data-id="-1" aria-label="30 minutes less">\u2212</button><input type="range" id="usen" min="1" max="${useMax()}" step="1" value="${useN}" aria-label="Stored time to use" aria-valuetext="${hrs(useMs())}"><button class="btn" data-act="usestep" data-id="1" aria-label="30 minutes more">+</button></span>` : ''}</p><p>${S.buy ? S.trial ? '' : `It stops when a new section opens${firstRet()}. What is left stays stored.` : 'Nothing buys itself meanwhile, because automatic buying is off.'}</p>`, b:[['Use it now', () => useStored(useMs())], ['Keep it stored']]}); },
+  usestep:d => { useN += +d; drawUse(); },
   post:id => sendTo(S, id), evenly:() => shareOut(S), anew:() => { if (moveCrew(S)) toast('Every K-7 is at its new post'); },
   // with large text on a small phone the header is higher than the room kept for it, so it scrolls back by what is hidden
   way(){ if (goal()) say({way:true, live:() => goal() ? goal().t + wayText() + wayLists() : '', over:() => !goal(), h:'The way ahead', x:() => `<p><b>${goal().t}</b><br>${wayText()}</p>${wayLists()}`, b:[['Close']]}); }, toward:id => { if ($('dlg').open) closeDlg(); go(id); },
@@ -1277,10 +1298,12 @@ const ACT = {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !sure()) return;
   if (b.dataset.dlg != null) return void ((e.timeStamp - shown >= HOLD || performance.now() - shown >= 2000 + HOLD) && guard(closeDlg, +b.dataset.dlg));   // when the tap was made counts, also on a phone that is busy just then. The second half is for a browser whose events carry another clock
+  if (busy && !halted && b.dataset.act === 'hold') return void (pausing = true);
   if (halted || (busy && b.dataset.act !== 'buying')) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.act) guard(() => { ACT[b.dataset.act](b.dataset.id, b.dataset.v); changed(b.dataset.act); beats(); draw(); });
 });
+document.addEventListener('input', e => { if (e.target.id === 'usen') guard(() => { useN = +e.target.value; drawUse(); }); });
 $('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; guard(() => { const d = dlgAct, l = d && btns(d), i = l ? l.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= Math.max(0, BANK_MAX - S.bank)) closeDlg(0); } else closeDlg(i >= 0 ? i : null); }); });   // Escape keeps time away stored, and does nothing when some of it would be lost
 $('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
 document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && $('dlg').open && e.target.tagName !== 'TEXTAREA') e.preventDefault(); }, true);   // a held Enter that opened a pop-up doesn't answer it

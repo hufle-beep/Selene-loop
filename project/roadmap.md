@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-27 (0.69.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-27 (0.70.0). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -24,9 +24,11 @@ Done with 0.66.0. Open, options later:
 Done with 0.67.0 and 0.68.0 (music). Open, options later: a volume setting, a switch for each sound, a piece of music for each act, music that changes with the game.
 
 ### 4. Seeing ahead
-The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. Measured with it, options later (numbers: https://claude.ai/artifact/G5BSYsWkWzup6D1s5ht6EP):
-- **The numbers explained:** the 13 sources of sap on one page, and a list of the upgrades that are full (37 of 44 on first reaching orbit).
-- **Stored time that stops** at the next section, return or fall. It brings no more sap than the switch for returns.
+Stored time that stops is done with 0.70.0, with a pause button and a slider. The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. Still open (numbers: https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r):
+- **The numbers explained:** the 13 sources of sap on one page, and the upgrades that can still grow (7 of 44 on first reaching orbit).
+- **Switches that turn themselves on when they open:** 1e124 sap in place of 1e59 in 8 hours from the Heartwood, also in time away. It needs a new entry in the save.
+- **A trap:** returns by themselves without echoes by themselves made 1e51 sap from the Canopy Gardens, both off 1e61, both on 1e97.
+- **A stop in time away that is used at once.**
 - Not looked at yet: the finds Q11, Q12, Q17, Q18, Q20 and Q22.
 - **Battery** of the look ahead on a real phone.
 
