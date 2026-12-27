@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.70.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.71.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 const PULSE_MS = 5000, PULSE_MIN = 100;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
@@ -103,10 +103,10 @@ const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
 const LATE_MEM = MEMORY.filter(m => m.sec > 5 || m.orbit).map(m => m.id);   // came after 0.49.0: they are in a save only from their first level on, so a game without them is written as before
 
 // Roots (the ids and names in the code still say graft): one point for each ring this life; a return clears them.
-// Most levels multiply; with add, each adds the same amount; with esc, each adds more than the last.
+// Most levels multiply; with add, each adds the same amount; with esc, each adds more than the last. late: the switch fills it after the others (rootKey).
 const GRAFTS = [
-  {id:'sapwood', name:'Sapwood root',   max:50, end:120, what:'All sap',            txt:'Opens the old channels wider.'},
-  {id:'deep',    name:'Deep root',      max:50, end:5, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
+  {id:'sapwood', name:'Sapwood root',   max:50, end:120, late:true, what:'All sap',            txt:'Opens the old channels wider.'},
+  {id:'deep',    name:'Deep root',      max:50, end:5, late:true, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
   {id:'beat',    name:'Heartbeat root', max:10, end:2, add:true, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
   {id:'echo',    name:'Echo root',      max:10, end:2, add:true, what:'Echoes on return',   txt:'The wood listens harder.', ret:true},
   {id:'mend',    name:'Mender\u2019s root', max:20, end:7, what:'Deadwood', txt:'Loosens more dead wood at every cut.', sec:2},
@@ -229,14 +229,15 @@ const TEND_BY = [0, 2, 4, TEND_MORE, 9, 12];   // by gift
 const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_BY[gift(S, 'gardens')];
 const crewWork = S => S.trial === '' ? crewMax(S) : partOf(crewMax(S), shareOf(S, 'gardens'));   // so many may stand at posts
 const POSTS = [
-  {id:'sapline', name:'The sap lines',    per:2.5,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
-  {id:'beds',    name:'The root beds',    per:1.15, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck.'},
+  {id:'sapline', name:'The sap lines',    per:2.5, late:true,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
+  {id:'beds',    name:'The root beds',    per:1.15, late:true, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck.'},
   {id:'hush',    name:'The listening roots', per:1.3, what:'Echoes',                txt:'They sit still and help the wood remember.', ret:true},
   {id:'breach',  name:'The breaches',     per:2.2,  what:'Deadwood',                txt:'They work the Shattered Bark with hook and resin.'},
   {id:'desk',    name:'WARDEN\u2019s desk', per:1.3, what:'Study points',           txt:'They carry WARDEN what it asks for, and a few things it didn\u2019t.'},
 ];
 const PB = {}; POSTS.forEach(x => PB[x.id] = x);
 const AHEAD = 5;   // a post holds at most this many K-7s more than the emptiest one, so that sending all to one place gains little over sharing (owner's pick, 2026-12-23)
+const BEHIND = 4;  // shared out by themselves, the posts that bring sap (late) stay this many K-7s behind the others: K-7s, study points and deadwood hold her up, and sap does not (owner's pick, 2026-12-27)
 
 // The Ember Crown: the Hearth Tree's fire grows on every pulse, by itself. Each step makes every pulse count once more, up to 11 times after ten.
 // Its upgrade in the gardens has no post of its own: every tended K-7 warms the fire, wherever it works, so placing them by hand gains little.
@@ -689,7 +690,9 @@ function barkNext(S){   // this runs at every wound, so the quick questions come
 }
 function spendDead(S){ for (let x; (x = barkNext(S)) && mendBuy(S, x.id);); }
 // Husks in the other order, the cheapest first: that keeps the three strengths of the Thorns level (measured so for the pick)
-const huskNext = S => HUSKS.reduce((a, x) => S.fight.up[x.id] < x.max && huskOpen(S) && (!a || huskCost(S, x.id) < huskCost(S, a.id)) ? x : a, null);
+// But hooks count as if they cost HOOK_FIRST of their price, so they run about nine levels ahead: the strike is what a won ground waits for (owner's pick, 2026-12-27)
+const HOOK_FIRST = .2, huskWeight = (S, id) => huskCost(S, id) * (id === 'hook' ? HOOK_FIRST : 1);
+const huskNext = S => HUSKS.reduce((a, x) => S.fight.up[x.id] < x.max && huskOpen(S) && (!a || huskWeight(S, x.id) < huskWeight(S, a.id)) ? x : a, null);
 function huskBuy(S, id){
   if (!Object.hasOwn(HB, id) || !huskOpen(S) || S.fight.up[id] >= HB[id].max || S.fight.husk < huskCost(S, id)) return false;
   const W = S.fight, was = thorn(S, 'hp'); W.husk -= huskCost(S, id); W.up[id]++; if (W.hp > 0) W.hp += thorn(S, 'hp') - was; return true;   // new plates bring their strength with them (hp 0 is whole, or resting)
@@ -727,15 +730,15 @@ const codesOpen = S => S.sec >= 5 && S.codes < CODES_P && !studySort(S).length; 
 function studyNext(S){ const x = studySort(S)[0]; if (x) S.desk = x.id; }                       // the move-on switch: the cheapest level next
 function choose(S, id){ if (!Object.hasOwn(SB, id) || S.lock === 'mind' || !studyOpen(S) || !added(S, SB[id]) || studyLast(S, id)) return false; if (S.desk === id) { S.desk = ''; S.move = false; } else S.desk = id; studyFlow(S); return true; }   // a second tap rests it, and moving on by itself with it
 const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listening roots come with returns
-// Seedlings that are grown go to the chosen post, or evenly to all when sharing is on; without either they wait, and none is lost.
+// Seedlings that are grown go to the chosen post, or to all when sharing is on, evenly but for BEHIND; without either they wait, and none is lost.
 // The chosen post takes them until it is AHEAD of the emptiest one, sharing by the last return likewise; then they go where the fewest are.
 const crewLast = S => POSTS.some(x => S.crewWas[x.id] > 0);      // has there been a return with K-7s at work?
 function crewFlow(S){
   if (S.lock === 'gardens' || S.sec < 4) return;   // K-7s that stayed through the Eddy may wait before the Gardens are open again
   while (S.free > 0 && crewAll(S) - S.free < crewWork(S)) {
     if (!S.share && !(S.post && postOpen(S, S.post))) return;
-    const open = POSTS.filter(x => postOpen(S, x.id)), few = open.reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id, room = id => S.crew[id] < S.crew[few] + AHEAD;
-    const id = S.share ? S.asLast && crewLast(S) ? crewNext(S, open.filter(x => room(x.id))) : few : room(S.post) ? S.post : few;
+    const open = POSTS.filter(x => postOpen(S, x.id)), few = open.reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id, lag = x => S.crew[x.id] + (x.late ? BEHIND : 0), room = id => S.crew[id] < S.crew[few] + AHEAD;
+    const id = S.share ? S.asLast && crewLast(S) ? crewNext(S, open.filter(x => room(x.id))) : open.reduce((a, x) => lag(x) < lag(a) ? x : a).id : room(S.post) ? S.post : few;
     S.free--; S.crew[id]++;
   }
 }
@@ -813,10 +816,12 @@ function autoGrow(S){
     if (at < 0) return; grow(S, at);
   }
 }
-// Roots that place themselves share evenly: the lowest level next, the first in the list when equal.
+// Roots that place themselves share evenly: the lowest level next, the first in the list when equal. The two that bring sap (late) begin once the others are full:
+// sharing with them from the start took points from the Heartbeat and Listening roots, and orbit came 4 hours later (owner's pick, 2026-12-27).
 const graftAuto = (S, id) => graftOpen(S, id) && !(id === 'coal' && fireRests(S));   // the Ember root does nothing on the lit tree until it is kindled
-// The root without a last level takes only what the others have no room for: shared evenly with them it made a life of 100 to 260 points weaker (cold review of 0.51.0). It stands last in the list.
-const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || (!x.last && S.life.graft[x.id] < S.life.graft[a.id])) ? x : a, null);
+// The root without a last level takes only what the others have no room for: shared evenly with them it made a life of 100 to 260 points weaker (cold review of 0.51.0). It comes after the late ones.
+const rootKey = (x, l) => (x.last ? 2000 : x.late ? 1000 : 0) + l;   // the lowest is next; no root has 1000 levels
+const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || rootKey(x, S.life.graft[x.id]) < rootKey(a, S.life.graft[a.id])) ? x : a, null);
 // When a root lies more than one level above the lowest (a new section brought one, or they were placed by hand), all points are shared out again,
 // so taking them back and placing them again by hand gains nothing.
 // Or they follow the last life (owner's pick, 2026-12-23): its points in the same order, each one that this life does not have yet.
@@ -871,7 +876,7 @@ function shareRoots(S){
   if (S.lock === 'roots') return;
   if (S.follow && S.plan.length) { followPlan(S, Infinity); plumbRest(S, Infinity); return; }
   let low = Infinity, top = 0, stray = false;   // one round over the list: this runs on every pulse
-  for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (y.last) { if (l && low < Infinity) stray = true; continue; } if (l > top) top = l; if (!graftAuto(S, y.id)) { if (l) stray = true; } else if (l < y.max && l < low) low = l; }
+  for (const y of GRAFTS) { const l = S.life.graft[y.id]; if (l && rootKey(y, l) > top) top = rootKey(y, l); if (!graftAuto(S, y.id)) { if (l) stray = true; } else if (l < y.max && rootKey(y, l) < low) low = rootKey(y, l); }
   if (low < Infinity && (top > low + 1 || stray)) clearGrafts(S);
   for (let x; graftPts(S) >= 1 && (x = graftNext(S));) graft(S, x.id);
 }

@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.71.0 (cold review): a switch that now saves up leaves something affordable, so a light that means "can be bought" stays on; a news line whose gain comes later than the line.
 - 0.70.0 (cold review): "new" judged by comparing before and after, across a moment where one game takes the other's place; a store filled from two sides past the limit loading allows; a run closed half way that comes back as another kind of time.
 - 0.65.0 (cold review): a mark with nothing to find behind it; a count that starts sooner now; a button acting on more than its list shows; "seen" behind a bar.
 - 0.64.0 (cold review): a picture that shows a count, with the first it counts hidden behind the shade and title of its card; a check of "in sight" that asks only for overlap, and only when full.
