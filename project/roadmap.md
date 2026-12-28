@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.80.0). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.81.0). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -38,9 +38,9 @@ Switches that turn themselves on, and the trap of returns without echoes, are do
 ### 5. Upgrades that do too little
 The first part is done with 0.71.0: the switches choose better. All upgrades were measured on 0.70.0: https://claude.ai/artifact/3SWxzXY7FrDTvfJMHpoiDq; scripts: `weak-upgrades/` in the shared folder. Still open, options later:
 - **Done with 0.79.0:** a use for idle upgrades, the two garden posts, and a new order for the first three rounds of the turnings. All parts measured on 0.78.0: https://claude.ai/artifact/C9fUkvAgRwMzWBjqGceCfd; scripts: `idle-weak-dips/`.
-- **Weak places in the core:** Turnover and Heartwood.
-- **Still slower with than without, before orbit:** the Taproot Galleries and Close planting. Resin salve adds almost nothing of its own beside the strike.
-- **The fall within round 3** of the turnings.
+- **Done with 0.81.0:** the weak places of the core later, and the last two turnings of round 3 harder. Close planting and Resin salve are closed: since 0.79.0 both do their work. All parts: https://claude.ai/artifact/95hR3twyEDcWrpCATHzTBn; scripts: `step5-rest/`.
+- **The fall within round 3** is smaller, 8.2 to 4.1 h (8.4 to 3.3 before).
+- **The Ember Crown's page in No studies** says "Every study is finished", though none can be begun there (0.81.0).
 - **The Eddy's switch turning itself on:** orbit after 5.9 h at any start time, in place of 12.9 h with visits from 22:00 (0.79.0; the owner left it off).
 
 ### 6. Checks to trust before the next big save change

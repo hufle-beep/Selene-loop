@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.81.0:** nothing is lost. The save is the same; the core’s button fills every place evenly again, and the last two turnings of round 3 leave a tenth.
+
 **Going back past 0.80.0:** nothing is lost. The save is the same; older builds can't read a packed save (it begins with `SEL1:`), and show everything at full size.
 
 **Going back past 0.79.0:** nothing is lost. The save is the same; the bonuses go, and the next turning comes in the old order.
@@ -74,11 +76,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.42.0:** nothing is lost. The Eddy takes all it took before, and core memories have to be placed by hand again.
 
-**Going back past 0.41.0:** a game that has never begun one of the eight new turnings loads as ever. One that has is saved in a new format: 0.40.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that turning there, or stay on 0.41.0.
-
-**Going back past 0.40.0:** nothing is lost. Older builds load the save, rounds won give only their page's reward there, and time away counts up to seven days again.
-
-**Going back past 0.39.0 or anything older:** `restore-points-2.md`.
+**Going back past 0.41.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
