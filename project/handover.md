@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.83.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4, 5 and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.84.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4, 5 and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -36,7 +36,7 @@
 - **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. Damaged ones: `damaged.N`, the one before it `damaged2.N`.
 - **`swap(text)` is the only way to put another game into a slot**; it keeps the old one first, or changes nothing. `save()` says whether the game is saved: ask it before leaving a slot.
 - **Broken numbers:** `holes` finds NaN and null. `save` never writes one: `stop` halts the game, and its time counts as time away once it goes on. A slot with one gives way to the newest good copy; without a copy it loads with 0 and says so. So a save must never hold null.
-- **Two tabs** (0.62.1): `hold` takes a lock on the slot, `sure` asks for it after 3 s of standstill, before playing or saving. The last tap made meanwhile waits in `tapped` and counts once the answer is there (`answered`, 0.76.0). When one tab saves just as another opens, both stop; nothing is lost. Tests: `tabs`.
+- **Two tabs** (0.62.1): `hold` takes a lock on the slot, `sure` asks for it after 3 s of standstill, before playing or saving. The last tap or key (0.84.0) made meanwhile waits in `tapped` and counts once the answer is there (`answered`). When one tab saves just as another opens, both stop; nothing is lost. Tests: `tabs`.
 - **The mark:** the screen writes with `signed`: `by` is the build. Loading drops it.
 - **A later save version** (`newerSave`) is never written over; at the start the game waits (`wait`, `halted`). Builds before 0.31.0 still call it damaged. A read that fails (`unread`) waits the same way; `late`: a game begun without its save writes nothing until that can be read and kept.
 
@@ -117,11 +117,11 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.
-2. `bash tools/check.sh` (`quick` leaves out the browser, only for use while building). The speed test plays the 48 h that count at once: 3.3 to 4.2 s, 20 s allowed.
+2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 33 s, 40 allowed.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
    `node tools/oldsaves.js <last push>` lists the test saves that come out different: look at each, above all at one marked BEHIND.
-5. Push the branch, open a pull request, wait until the check `tests` is green there (`.github/workflows/tests.yml`: the quick tests and, when the rules changed, the old saves; no browser), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
+5. Push the branch, open a pull request, wait until the check `tests` is green there (`tests.yml`: the quick tests and, when the rules changed, the old saves in four parts, side by side; no browser), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
 
 ## The app
 - Id `io.github.hufle.seleneloop`; neither the id nor the key may change once it is installed anywhere.
@@ -137,7 +137,7 @@ How it works: `measured.md`. Every bowl of its picture is taken.
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `graftAuto` is what the switch may place: every open root, without the Ember root while the lit tree waits for the codes (`fireRests`).
-- The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`), the two marked `late` (Sapwood, Deep) once the others are full and the Plumb root after them (`rootKey`, 0.71.0). When one lies more than a level above the lowest, because a section brought a new root or the player placed them so, it shares all points out again. 
+- The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`), the two marked `late` (Sapwood, Deep) once the others are full and the Plumb root after them (`rootKey`, 0.71.0). When one lies more than a level above the lowest, it shares all points out again.
 - **Like last life** (0.21.0): `S.follow`, `S.plan`; how the order is kept and what waits for the player: `measured.md`.
 
 ## Without a last level, after orbit (0.51.0, 0.52.0)
@@ -147,7 +147,7 @@ Plumb root `below`, study `sum`: `measured.md`.
 - `retOpen`: `RET_AT` = 10 tended K-7s. Only the Eddy closes it again. `needRings` is `needAt(S.rise)`: 60, then +1, +1, +2, +2, +3, +3 ... (0.26.0). `S.rise` counts returns since the Eddy last touched her. `echoGain` counts `ECHO_K7` (2) for each tended K-7, waiting ones included.
 - `added(S, x)` decides whether an upgrade is there: `sec` is the section that brings it, `ret:true` means returns do. Every list uses it. An upgrade a player of an older build already has keeps working while it is hidden; points and K-7s sent to a hidden one wait.
 
-**The pulse:** `pulseMs` is `PULSE_MS` (5 s / `FAST`) divided by `pulseSpeed`, never under `PULSE_MIN` (0.1 s / `FAST`). The Watch and the chart run on real seconds; the ground takes `FAST` steps a second. `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). `milestones` counts opened growths. Always open: at its shortest from the Ember Crown on.
+**The pulse:** `pulseMs` is `PULSE_MS` (5 s / `FAST`) divided by `pulseSpeed`, never under `PULSE_MIN` (0.1 s / `FAST`). The Watch and the chart run on real seconds; the ground takes `FAST` steps a second. `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). Always open: at its shortest from the Ember Crown on.
 
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.

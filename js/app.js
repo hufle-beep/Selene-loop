@@ -26,11 +26,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.84.0', x:[['In the browser, keys 1 to 6 and R now count right after the page had stood still.'], ['No studies: the Ember Crown\u2019s page no longer says that every study is finished.', 11]]},
   {v:'0.83.0', x:[['Won stray turnings are grey now, with a check mark.', 11], ['Steering in again can still bring core memories.', 11]]},
   {v:'0.82.0', x:[['The stray turnings of a part now share one card on the Eddy\u2019s page, with a tab for each.', 11], ['Many stray turnings have clearer names, such as Half the roots. Nothing won is lost.', 11]]},
   {v:'0.81.0', x:[['Share out now keeps the Taproot Galleries, the Heartwood and Turnover 4 levels behind.', 8], ['WARDEN and Grafts, third turning: no study or grafted memory takes a level. Won stays won.', 11]]},
   {v:'0.80.0', x:[['A save can be loaded straight from its file. In the browser it can also be saved as one.'], ['Upload to GitHub, under More: opens a page there with the save filled in.'], ['Display size, under More: everything smaller, down to 60%, so that more fits.']]},
-  {v:'0.79.0', x:[['Each level of Bark plates and Resin salve also makes the Thorns\u2019 strike 4% stronger.', 9], ['Pod reserve: K-7s grow 5% faster a level. Sap lines and root beds: 4% faster for each K-7.', 5], ['The core now takes the stray turnings in the order Gardens, Roots, Bark, Grafts, WARDEN.', 11]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -217,7 +217,7 @@ function stood(){ const now = Date.now(), gap = Math.abs(now - beat); beat = now
 function sure(){   // false while it is not known whose the slot is: nothing is played or saved then
   if (APP || halted) return true; if (stood()) ask(); return !asking;
 }
-let asked = 0, tapped = null;   // tapped: the last tap made while the question was open. It counts once the answer is there (0.76.0)
+let asked = 0, tapped = null;   // tapped: the last tap or key while the question was open. It counts once the answer is there (0.76.0)
 function answered(){ if (asking || !tapped || !sure()) return; const f = tapped; tapped = null; f(); }
 function ask(){   // whoever stands still again meanwhile asks anew, and the older answer no longer counts: see sure
   const n = asking = ++asked, c = claim, on = () => { if (asking === n) asking = 0; }, done = () => { on(); answered(); }, later = () => setTimeout(done, WAIT);
@@ -822,12 +822,12 @@ const feeds = () => [['Ember root', 'roots', 'Roots', graftV(S, 'coal'), S.life.
   .concat(allV(S) > 1 && tabOpen[allFrom()]() ? [['Everything', allFrom(), allFrom() === 'eddy' ? 'the Eddy' : 'Grafts', allV(S), Math.log(allV(S) / roundV(roundsWon(S)) / memV(S, 'lasting') / graftV(S, 'below') / studyV(S, 'sum')) / Math.log(243), allFrom() === 'eddy' ? 'all' : 'keep']] : []);   // what makes everything stronger, the fire too: 243 is all five of its upgrades full, without the rounds won and what has no last level: a memory, a root and a study
 const codesLeft = () => { const g = studyGain(S) / STUDY_P * pulseN(S); return Math.ceil((CODES_P - S.codes) / g) * pulseMs(S); };   // how long at the pace of now
 function vEmber(){
-  const n = S.fire, lit = fireLit(S), rests = fireRests(S), f = feeds(), full = S.blaze >= BLAZE_MAX;
-  build('v-ember', [n, pulseM(), f.map(x => x[0]), allFrom(), S.kindled, full, codesOpen(S), winterOpen(S), hasCrossed(S)].join('|'), () => `<div class="head pic p-ember"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>${S.kindled ? 'kindled steps' : 'steps of the fire'}</small></div></div>
+  const n = S.fire, lit = fireLit(S), rests = fireRests(S), f = feeds(), full = S.blaze >= BLAZE_MAX, none = codesOpen(S) && studyList().every(noLv);
+  build('v-ember', [n, pulseM(), f.map(x => x[0]), allFrom(), S.kindled, full, codesOpen(S), none, winterOpen(S), hasCrossed(S)].join('|'), () => `<div class="head pic p-ember"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>${S.kindled ? 'kindled steps' : 'steps of the fire'}</small></div></div>
       <div class="hearth" role="img" aria-label="The Hearth Tree, ${S.kindled ? 'kindled' : `${n} of ${FIRE_MAX} branches burning`}"><i class="on coal" style="left:50.8%;top:91%;--n:0"></i>${TIPS.slice(0, n).map(([x, y], i) => `<i class="on" style="left:${x}%;top:${y}%;--n:${i + 1}"></i>`).join('')}</div></div>
     <div class="panel">
       <p id="fk"></p>${S.kindled ? '<p id="fb"></p>' : ''}${rests ? '<div class="prog"><p><span>WARDEN\u2019s kindling codes</span><span class="num" id="fr"></span></p><div class="bar c"><i id="ff"></i></div><p><span id="fg"></span><span class="num" id="ft"></span></p></div>' : full ? '' : '<div class="prog"><p><span id="fn"></span><span class="num" id="fr"></span></p><div class="bar"><i id="ff"></i></div><p><span id="fg"></span><span class="num" id="ft"></span></p></div>'}</div>
-    <small>${rests ? `The whole tree is lit. WARDEN releases the codes for ${fmt(CODES_P)} study points, and then the tree kindles by itself. ${codesOpen(S) ? 'Every study is finished, so all points go there.' : 'Points go there once every study is finished.'} A return keeps what is already there.`
+    <small>${rests ? `The whole tree is lit. WARDEN releases the codes for ${fmt(CODES_P)} study points, and then the tree kindles by itself. ${none ? 'No study can take a level in this turning, so all points go there.' : codesOpen(S) ? 'Every study is finished, so all points go there.' : 'Points go there once every study is finished.'} A return keeps what is already there.`
       : S.kindled ? `The fire has no last step now. Each one makes all sap \u00d7${BLAZE}. A return leaves it burning${winterOpen(S) ? `; ${keeps(S, FREE) ? 'each new step sets core memories at once' : `the Eddy takes ${keeps(S, KEEP_FIRE) ? 'every step since the kindling' : 'the whole fire'} and sets core memories for ${hasCrossed(S) ? 'its new steps' : S.winters ? 'it at a good time' : 'it'}`}` : ''}.`
       : `The fire grows on every pulse, by itself. Each step makes every pulse count ${pulseM() > 1 ? pulseM() : 'once'} more: for sap, growths, rings, the Bark, studies, K-7s and the fire itself. A return leaves it burning.`}</small>
     ${rests ? '' : `<h2>What feeds it</h2><div class="coals${f.length > 5 ? ' two' : ''}">${f.map((x, i) => `<button class="coal" id="coal-${i}" data-act="visit" data-id="${x[1]}" data-v="${x[5]}"><i></i><b>${x[0]}</b><span id="fv-${i}"></span></button>`).join('')}</div>`}`);
@@ -1369,9 +1369,11 @@ $('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) retur
 $('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
 document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && $('dlg').open && e.target.tagName !== 'TEXTAREA') e.preventDefault(); }, true);   // a held Enter that opened a pop-up doesn't answer it
 document.addEventListener('keydown', e => {
-  if (busy || halted || !sure() || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if (e.key >= '1' && e.key <= String(GROWTHS.length)) guard(() => { ACT.grow(+e.key - 1); changed(''); beats(); draw(); }); else if (e.key === 'r' || e.key === 'R') guard(ACT.ret);
+  if (busy || halted || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const k = String(e.key).toLowerCase(); if (k !== 'r' && !(k >= '1' && k <= String(GROWTHS.length))) return;
+  if (sure()) pressed(k); else tapped = () => pressed(k);   // after a standstill it waits for the answer like a tap (0.84.0)
 });
+function pressed(k){ if (busy || halted || $('dlg').open) return; if (k === 'r') guard(ACT.ret); else guard(() => { ACT.grow(+k - 1); changed(''); beats(); draw(); }); }
 addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); next(0); } guard(tick); if (document.hidden) guard(save); musicStep(); });   // a hidden page rests: when it shows again, that was time away
 addEventListener('pagehide', () => guard(save));
 addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) elsewhere(); });

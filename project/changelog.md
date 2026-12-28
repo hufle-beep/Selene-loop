@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.84.0 (2026-12-28): faster checks, safer saves
+Picks: "1. Faster checks, safer saves" of https://claude.ai/artifact/L59BXdbhyHcT6h54jyQPcT; the two new lines after a first look ("Yes, the starred versions").
+- **The full check runs side by side:** the four quick test files at once, then 55 groups of browser checks, four at once, each in a process of its own. It took 594 and 658 s here, against 18 to 20 minutes in a row (8 minutes were expected). A group that breaks off, hangs or checks nothing fails the check, and so does one missing from the list.
+- **GitHub's tests** run in five jobs side by side, the old saves in four parts. The last job, `tests`, is green only when all of them are, also when one is skipped or cancelled.
+- **Keys 1 to 6 and R** right after a standstill of 3 seconds count in the browser, like taps since 0.76.0. Before, 0 of 5 did.
+- **The Ember Crown in No studies** says that no study can take a level there.
+- **Tests for the code that saves:** a save set aside twice leaves the older damaged one alone; the second safety copy keeps its half hour; a kept game of a later version, or one the rules fail on, is never pushed out. Each planted fault is now caught. The fourth place, `known` when a slot opens, turned out harmless: both ways give the same. A test for a false "Open somewhere else" there is in all the same.
+- **Tests:** 410 and 3,157 browser checks. The full check ran twice; one group failed in each run, and each time only the test was at fault: one leaned on old lines of What is new, one tapped before a story pop-up had come, which can take a second. Both were mended, and those groups pass (the second 8 times out of 8).
+- **Saves and rules:** unchanged, so there was no place to plant a fault in the rules and no cold review.
+
 ## 0.83.0 (2026-12-28): won stray turnings are grey
 Owner: "can we grey out or indicated on the challenge buttons too once they grant no more rewards? still clickable, but indicated somehow". Picks: "A. Grey with a check mark" after a first look, and line B for What is new.
 - **A turning won** has a grey tab that says "✓ won", "✓ Reward earned" before its reward, and a grey button "Steer in again". The turnings with two parts say "✓ won" beside their name. How often it was won stays on the card.
@@ -91,17 +101,3 @@ Pick: "2. Checks to trust" of the options after 0.75.0, https://claude.ai/artifa
 - **Saves, rules, balance:** nothing changed but the build number; no pinned time moved.
 - **Tests:** 399 and 2,644 browser checks. The complete run had 2 browser checks red, in `whatsNew`: they still expected the news of 0.71.0, which has left the list, and no open line in this build. Corrected, and that group alone run again, green.
 - **Planted faults:** the rules have no new place for one. In the code of the tap, 4 were planted by hand: 3 caught, and the fourth was a question asked twice, which is gone.
-
-## 0.75.0 (2026-12-27): switches that turn themselves on
-Pick: "1. Switches turn themselves on" of the options for what is left of steps 4 to 6, https://claude.ai/artifact/Ffvi5X2g54Kpk8joyoZKa7; the words after a first look.
-- **Seven switches turn themselves on in the pulse they open in:** Roots, deadwood, moving on from study to study, sharing out K-7s, returns, echoes, husks. Once for each game: one turned off stays off, through returns, the Eddy and a reload. In a stray turning those the core brings along stand as at home, and the others turn themselves on there. The Eddy's switch and the one for the next turning start off as before.
-- **"Return by itself" turned on by hand** turns on "Spend by itself" for echoes as well. Returns without echoes made less sap than no returns.
-- **The four pop-ups about new switches are gone;** What is new says it. Nine story texts have new words by Fable (the starred mix).
-- **Measured,** visits of 10 minutes every 3 hours, six start times: orbit after 15.4 h on average in place of 20.1. Always open 11.2 h as before. A visitor of 3 minutes reaches orbit after 13.35 h in place of 27.87.
-- **Found while building:** a return in the very pulse its switch came left the Echo root empty, so the first return brought less and the kindling came 0.15 h later. It waits a pulse now.
-- **Good to know:** a game always open has enough rings at the tenth K-7, so the first return follows its story at once.
-- **Saves:** no new entry, the same format and version. Games under way keep their switches as they were.
-- **Balance:** no number changed. The pinned times with visits moved with the pick, listed in `pacing.test.js`; no pinned time always open moved.
-- **Tests:** new ones for every switch, for older saves, the Eddy, the turnings and the pages; 394 and 2,629 browser checks, green in the second complete run. The first stopped because three groups (`fresh`, `grafts`, `chart`) still expected switches that start off.
-- **Planted faults:** 9 possible, all caught.
-- **Cold review:** no wrong rule. Fixed: the news forgot that the switch for the next turning starts off; a very old game with the echo switch turned off early gets it back turned on, and the note says so now.

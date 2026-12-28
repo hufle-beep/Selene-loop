@@ -15,10 +15,31 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
+# Two jobs do the work side by side, the old saves in four parts (0.84.0). "tests" comes last and is green only when every one of them is:
+# it runs always, because GitHub takes a required job that was skipped for a passed one.
 jobs:
-  tests:
+  quick:
+    name: The quick tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The quick tests (rules, saves, pacing, project files)
+        run: bash tools/check.sh quick
+
+  saves:
+    name: Old saves, part ${{ matrix.part }} of 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,15 +49,27 @@ jobs:
         with:
           node-version: '22'
 
-      - name: The quick tests (rules, saves, pacing, project files)
-        run: bash tools/check.sh quick
-
       # Only when the rules changed. A difference is shown and stops nothing; a save that no longer loads does
       - name: Old saves under the old and the new rules
         if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
+          PART: ${{ matrix.part }}
         run: |
           if git diff --quiet "$BASE" HEAD -- js/rules.js js/story.js; then echo "The rules did not change."; exit 0; fi
           set -o pipefail
-          node tools/oldsaves.js "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
+          node tools/oldsaves.js "$BASE" 8 "$PART/4" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  tests:
+    runs-on: ubuntu-latest
+    needs: [quick, saves]
+    if: always()
+    timeout-minutes: 5
+    steps:
+      - name: Every part is green
+        env:
+          QUICK: ${{ needs.quick.result }}
+          SAVES: ${{ needs.saves.result }}
+        run: |
+          echo "quick tests: $QUICK, old saves: $SAVES"
+          [ "$QUICK" = success ] && [ "$SAVES" = success ]

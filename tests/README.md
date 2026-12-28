@@ -1,6 +1,6 @@
 # Tests
 
-`bash tools/check.sh` runs everything at the same time. One alone: `node --test tests/rules.test.js`, `node tests/browser.js [folder for screenshots]`, one group of it `ONLY=safety node tests/browser.js`.
+`bash tools/check.sh` runs everything: the four quick files side by side, then the browser groups, four at once, each in a process of its own (0.84.0). A new group goes into `GROUPS` at the top of `browser.js`; a test fails when one is missing there. One alone: `node --test tests/rules.test.js`, `node tests/browser.js [folder for screenshots]`, one group of it `ONLY=safety node tests/browser.js`.
 
 | File | What it checks |
 |---|---|
@@ -10,7 +10,7 @@
 | `project.test.js` | the offline list, one version everywhere, ids and storage keys, the app's id and key, no secrets or e-mail addresses, outside addresses and app permissions, the history rule, doc sizes, one app file for the game and for the page that stands in for it, Selene's grown shape |
 | `browser.js` | real taps in Chrome over http: saves from files and to one, the upload to GitHub up to the link, every display size on every page (0.80.0); stored time that stops, its slider and pause on every page, time away paused, the volume sliders; the sources of sap against the game itself; the way ahead (its time against the game itself, what waits, an error in it), the turning ship and the drifting rooms (healing, resting, coming back, no WebGL), her place in the header (large, small while a page scrolls, beside the numbers where it is wide or low; pages stand still unless a check asks for motion), every page at 360, 390 and 1280 px, options, slots, damaged saves, saves safe from loss (`tabs`: two tabs on one slot, with and without locks; `safety`: what replaces a game, a later version, the copies, broken numbers, a full device, the bar for faults), a second tab, Roots, the Bark's mending and pruning line, every bowl of every menu (dark under its button, none overlap, names fit, the panel comes into view), the light that follows the level, returns from the tenth K-7 on, the Ember Crown, WARDEN's codes and the kindling, the app's side with a stand-in bridge, offline play, the feats under Growths, stored time (the question on return, the store, the speeds, the buying switch, a hidden page), the choice how Roots place themselves, the Eddy with its places, her growing form and flight, the Watch and the end of Act II, the things left alone (`leaving`), the challenges (`turning`), the study after orbit (`lens`), the sounds: which one plays when, never two at once, silent when off (`sounds`) |
 
-On GitHub `.github/workflows/tests.yml` runs all but `browser.js` for every pull request (0.76.0), and `node tools/oldsaves.js <commit>` when the rules changed: every fixture played on under both sets of rules, and what comes out different.
+On GitHub `.github/workflows/tests.yml` runs all but `browser.js` for every pull request (0.76.0), side by side since 0.84.0, and `node tools/oldsaves.js <commit>` in four parts when the rules changed: every fixture played on under both sets of rules, and what comes out different.
 
 `fixtures/` holds one save for each stage and each save version, and `ids.txt`, the ids that may never go.
 `node tools/mutate.js` plants faults in the rules and lists those no test caught. Known harmless ones:
@@ -55,5 +55,12 @@ On GitHub `.github/workflows/tests.yml` runs all but `browser.js` for every pull
 - in `huskBest`, `<` against `<=` for a full upgrade: it can't be bought, so it is passed over all the same, and the 300 states tried name the same one; `n < TRY_MAX` or one second more; `+ 1` against `+ 2`: all three count one more alike; `>` against `>=`: which of two that carry equally far is named.
 - in `freeCoal`, `more > 0` against `>= 0`: with 0 the plan is copied and nothing added;
 - in `shareRoots`, `low < Infinity` against `<=` for the root without a last level (the line below asks again), `rootKey(y, l) > top` against `>=` and `rootKey(y, l) < low` against `<=`: the highest and the lowest stay the same.
+
+Faults planted by hand in the part of `js/app.js` that keeps saves (36 of 201 possible, 0.81.0; `after-081/mapp2.js` in the shared folder): 24 caught at once, three more by the tests of 0.84.0. Known harmless ones:
+- in `open`, `&&` against `||` for `known`: only a slot read as `ok` hands its text on there, so both give the same;
+- in `swap`, `&&` against `||` before the marks of unread stories go: only whether a story still counts as unread;
+- in `stop` and `broke`, `||` against `&&`: the words of an error, no save;
+- in `stood`, `>=` against `>`: a standstill of exactly 3 seconds;
+- in `wait`, `listCopies` and the comparison of two games, `&&` against `||` and `===` against `!==`: wording alone.
 
 Not covered: a real phone, and the app's own Java code, which only GitHub's build compiles.
