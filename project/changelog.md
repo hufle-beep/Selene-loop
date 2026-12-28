@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Notes alone, still 0.85.0 (2026-12-28): new places for the open items
+Pick: "Yes, but close nothing", after https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk.
+- **The roadmap:** steps 1 to 6 hold what is really left, in a new order: new things are seen, the app and the screen, the rest of story and advice, the other numbers explained, upgrades after orbit, checks. Steps 7 to 11 keep their order and get what was missing there. The old steps stand word for word in `roadmap-done.md`.
+- **New on it:** nine loose notes, such as no tests for the app's own code, no room for an eleventh page in the bar, and the trial of Act III from 2026-12-24.
+- **The 169 finds:** none is without a step any more; 13 more count as built. Nothing was closed.
+- **The handover:** feats and the larger unit for sap moved word for word to `measured.md`, so it has room again.
+- **Tests:** the one for the finds also refuses a find without a step. The game, its balance and its saves are untouched.
+
 ## 0.85.0 (2026-12-28): More becomes a menu
 Picks: "1. All behind tiles" of https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; the two new lines after a first look ("Version A").
 - **More is a menu of tiles:** Saves, Time, FAQ, Settings, What is new, and App in the app. Late in the game it was 4,000 px long on a phone of 390 px and is 389 now. The tiles say which slot is open, how much time is stored, how many questions are new. Every switch and button of the old page is still there, one tap further in. If the game can't save, the menu itself says so.

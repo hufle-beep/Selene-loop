@@ -13,6 +13,49 @@ The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got 
 - 0.76.0: checks to trust (step 6), and no tap is lost in the browser (step 4).
 - 0.75.0: switches turn themselves on when they open, and returns bring echoes along (step 4). The steps before it since 0.64.0 stand in `changelog.md`.
 
+## Steps 1 to 6 as they stood until 2026-12-28 (0.85.0)
+Moved here word for word when the open items got new places (owner's pick "Yes, but close nothing"). What is still open there stands in `roadmap.md`.
+
+### 1. Story and advice that fit how the game is played
+Done with 0.65.0. Open, options later:
+- **Moments missed while away:** with returns by themselves "A stranger it knows" was told in 1 of 4 games with visits, "It remembers lying down" in 3 of 4 (0.64.0). Both are told only while they are fresh.
+- **Returning at once** is measured up to orbit only; after orbit it is not.
+
+### 2. Small leftovers from earlier pushes
+Done with 0.66.0. Open, options later:
+- **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
+
+- **More** (0.85.0), open, options later: the phone's back button leads to the background from every page, also from those under More; headings inside the FAQ. Measured: https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; scripts: `more-tab/`.
+- **Save files and sizes** (0.80.0), open, options later: opening a save straight from the phone's file list, the empty sides of a wide screen.
+
+### 3. More sound
+Done with 0.67.0, 0.68.0 (music) and 0.72.0 (a volume slider each). Open, options later: a switch for each sound, a piece of music for each act, music that changes with the game.
+
+### 4. Seeing ahead
+Stored time that stops is done with 0.70.0, with a pause button and a slider; both are in reach on every page since 0.72.0, and Pause also stops time away used at once. The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. The numbers explained are done with 0.73.0, for sap; echoes, deadwood, study points, K-7s and the fire could follow in the same form (39 more lines in orbit). Still open (numbers: https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r):
+Switches that turn themselves on, and the trap of returns without echoes, are done with 0.75.0. The Eddy's switch would do it too: orbit with visits after 12.5 h in place of 15.4. Everything left of steps 4 to 6, measured on 0.74.0: https://claude.ai/artifact/Ffvi5X2g54Kpk8joyoZKa7; scripts: `after-074/`.
+- **A stop in time away that is used at once.**
+- Not looked at yet: the finds Q11, Q12, Q17, Q18, Q20 and Q22.
+- **Battery** of the look ahead on a real phone.
+
+### 5. Upgrades that do too little
+The first part is done with 0.71.0: the switches choose better. All upgrades were measured on 0.70.0: https://claude.ai/artifact/3SWxzXY7FrDTvfJMHpoiDq; scripts: `weak-upgrades/` in the shared folder. Still open, options later:
+- **Done with 0.79.0:** a use for idle upgrades, the two garden posts, and a new order for the first three rounds of the turnings. All parts measured on 0.78.0: https://claude.ai/artifact/C9fUkvAgRwMzWBjqGceCfd; scripts: `idle-weak-dips/`.
+- **Done with 0.81.0:** the weak places of the core later, and the last two turnings of round 3 harder. Close planting and Resin salve are closed: since 0.79.0 both do their work. All parts: https://claude.ai/artifact/95hR3twyEDcWrpCATHzTBn; scripts: `step5-rest/`.
+- **The fall within round 3** is smaller, 8.2 to 4.1 h (8.4 to 3.3 before).
+- **The Eddy's switch turning itself on:** orbit after 5.9 h at any start time, in place of 12.9 h with visits from 22:00 (0.79.0; the owner left it off).
+
+### 6. Checks to trust before the next big save change
+Done with 0.84.0: the full check and GitHub's tests run side by side, and four gaps in the tests of the code that saves are looked at. Done with 0.76.0: the quick tests run on GitHub before every merge, old saves are compared under the old and the new rules, 2 h is the limit for a wait with nothing new, two gaps in the tests about saves are closed. The rule on GitHub that refuses a merge without green tests is active on `main` since 2026-12-27. Still open, options later:
+- **The browser checks on GitHub:** only the quick tests run there.
+- **48 hours away worked out at once** take 29 s here and 23 s on GitHub, 40 allowed (0.83.0 the same; 18 s at 0.77.0, before the double speed).
+- **Two tabs opened in the same moment** can both stop, and one has to be told "Play here instead" (0.76.0). Nothing is lost.
+- **Two halts of the full check** at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs, and at 0.72.0 a page that was not there after a reload, in `saves`.
+- **Planted faults for the code that saves the game:** done by hand twice (18 of 188 possible, 0.74.0, `after-074/`; 36 of 201, 0.81.0, `after-081/`); `tools/mutate.js` covers the rules alone.
+- A check for upgrades that do nothing (measured for 0.75.0: 11, `after-075/`).
+- Settings and pop-ups that do nearly the same, merged before Act IV adds more.
+
+## The roadmap of 0.64.0
 Then last updated: 2026-12-26 (0.64.0). **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. Every step starts with its own options and is built only after a pick. Hours are from the rough pacing model (`project/options-core.md`), game always open.
 
 ### Done
