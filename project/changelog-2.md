@@ -2,6 +2,24 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.69.0 (2026-12-27): the way ahead
+Pick: "1. The way ahead" of the options for step 4, https://claude.ai/artifact/G5BSYsWkWzup6D1s5ht6EP; the texts and the look after a first look.
+- **A time below the bar at the top:** how long the next goal takes if nothing is changed. The game plays a copy of itself ahead, up to 6 hours. In test games it was right within 20% in 319 of 352 looks. With no end in sight the line names the pages where something waits for a tap.
+- **A tap on the bar** shows the goal, its time, what takes longest or is still missing, what waits for a tap and which switches are off. A tap on a line opens its page.
+- **The report after time away** ends with the same.
+- **The bar is 23 to 27 px taller** on a phone held upright; beside the numbers the time stands in the goal's own line.
+- **What it costs:** 0.09 to 0.49 s of work for an hour ahead on Claude's machine, done once and then counted down. No phone was measured.
+- **Tests:** a new group, `ahead`. An older check, "nothing moves on at home", failed once in the full check: it counted the seconds at home before the turning began. It now counts from the moment the turning begins; the game was right.
+- **Rules, balance and saves:** no change.
+
+## 0.68.0 (2026-12-27): music
+Pick: "A. A long loop with rests", with long loop 1, https://claude.ai/artifact/TCtgW2BkEsz8pXe5hEJGFg; the lines after a first look.
+- **Music** with a switch of its own under Options, off at first: one loop of 2 min 14, two rounds, then five quiet minutes. Calm minimal techno with plucked notes, leaves and drops. It fades in and out over 4 s, and stops while the game is out of sight. The music of other apps goes on beside it.
+- **How loud:** in its loudest moment 12 dB under the sounds on a small speaker, about 5 dB on headphones. Worked out; no phone was measured.
+- **What it costs:** 1.6 MB, fetched only once it is switched on (the Android app carries it), 47 MB of memory while on, 1.7% of a processor core on Claude's machine while it plays. It plays 47% of the time.
+- **Made** on the owner's PC with Stable Audio 3.0 Medium.
+- **Rules, balance and saves:** no change. The device settings hold one new entry, `music`.
+
 ## 0.67.0 (2026-12-27): more sound
 Pick: "A. Great moments and quiet rings" of the options for step 3, with other sounds, https://claude.ai/artifact/UDTGcz4iG7M5LJZizD7RkH; the lines after a first look.
 - **Four new sounds:** a ground won on the Watch, every tenth step of the fire, a time through the Eddy, and a ring that closes once nothing has sounded for ten minutes. A story pop-up or a return by hand in the same moment is heard in their place. What came in time away stays silent, and so do returns she makes by herself.

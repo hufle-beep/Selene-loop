@@ -45,3 +45,9 @@ Moved word for word from `restore-points.md` with 0.60.0, 0.73.0 and 0.75.0: wha
 **Going back past 0.34.0:** older builds load the save, but a game that has gone back into the Eddy from Tessaly has to arrive in orbit again there, and its switch for husks starts off.
 
 **Going back past 0.29.4, 0.29.3 or 0.29.2:** nothing is lost: pictures draw power as before, echoes and extra root points are spent in the old order, Tessaly no longer waits.
+
+**Going back past 0.70.0:** nothing is lost, unless more than 72 hours are stored: older builds cut the store to 72.
+
+**Going back past 0.69.0:** nothing is lost. The save is the same.
+
+**Going back past 0.68.0:** nothing is lost. The save is the same.

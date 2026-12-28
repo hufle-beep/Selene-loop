@@ -22,11 +22,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.78.0', x:[['Pulses come twice as often from the start, and the shortest is half as long.'], ['Tessaly goes twice as fast too: buildings, gathering, the fights and the wait before.', 11]]},
   {v:'0.77.0', x:[['The last eight stray turnings are harder: less of each struck part is left. Won stays won.', 11], ['The study The remainder and the memory All hands cost less.', 11]]},
   {v:'0.76.0', x:[['In the browser, the first tap after a standstill now counts. It used to do nothing.']]},
   {v:'0.75.0', x:[['Each switch now turns itself on when it opens. Games under way keep theirs as they were.'], ['Turning on \u201cReturn by itself\u201d also turns on \u201cSpend by itself\u201d for echoes.', 4], ['The switches for the way ahead, on the Eddy\u2019s page, still start off.', 7]]},
   {v:'0.74.0', x:[['Fresh in orbit, the bar at the top counts down to the way down to Tessaly.', 10], ['Tessaly is now the last button in the row of pages.', 10], ['Stray turnings can no longer wait. Stored time goes along and comes home with the core.', 10]]},
-  {v:'0.73.0', x:[['A tap on the sap number at the top shows everything that makes sap, line by line.'], ['It also names the upgrades that can still grow.']]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -871,14 +871,14 @@ function vSite(){
       <small>${done ? 'Everything stands, and every fight is won. The site runs by itself.' : W.y < GROUND_YEARS ? 'The year ends once every place is grown and every fight is won. The next one brings more room.' : 'The year ends once every place is grown and every fight is won.'}</small></div>
     ${list.map(i => { const x = BUILDS[i], shut = i > 0 && !tree; return `<div class="row plain hk${shut ? ' off' : ''}" id="gb-${x.id}"><div><h3>${x.name} <span class="num lv" id="gl-${x.id}"></span></h3><small>${shut ? 'Nothing is planted here until the hearth tree stands.' : x.txt}</small>${shut ? '' : `<span class="num" id="gd-${x.id}"></span><span class="num nx" id="gx-${x.id}"></span>`}<small id="ga-${x.id}"></small></div>${shut ? '' : buyBtn('plant', x.id, 'Plant')}</div>`; }).join('')}`);
   if (!on) { T('gy', S.land.n); T('gback', backSay()); return; }
-  const r = siteRates(S); T('gy', grownNow()); MAT.forEach((k, i) => { T('gm-' + k, some(W[k])); T('gr-' + k, done ? '' : `+${rate(r[i])} a second`); });
+  const r = siteRates(S); T('gy', grownNow()); MAT.forEach((k, i) => { T('gm-' + k, some(W[k])); T('gr-' + k, done ? '' : `+${rate(r[i] * FAST)} a second`); });
   T('gyr', `${foughtNow()} of ${WILD} fights won`); X('gyf', (grownNow() / roomNow() + foughtNow() / WILD) / 2);
   list.forEach(i => {
     const x = BUILDS[i], l = W.lv[x.id], mx = l >= buildMax(S), c = buildCost(S, i), left = W.left[x.id], have = Math.min(...MAT.map((k, n) => c[n] > 0 ? W[k] / c[n] : 1)), ok = !mx && !left && have >= 1;
     T('gl-' + x.id, `${l} of ${buildMax(S)}`); setG($('gb-' + x.id), l / buildMax(S)); if (i > 0 && !tree) return;
     T('gd-' + x.id, buildDoes(x.id, l)); T('gx-' + x.id, mx || !buildDoes(x.id, l) ? '' : 'Next: ' + buildDoes(x.id, l + 1));
     T('ga-' + x.id, mx ? 'No more room this year.' : `${attuned(S, i) ? resting(S) ? 'Attuned, and waits: automatic buying is off. ' : i ? 'Attuned: it plants itself. ' : 'Attuned: it grows by itself. ' : l ? `Attuned after ${ATTUNE - l} more. ` : ''}Costs ${costSay(c)}.`);
-    btnState('plant', x.id, ok, mx, left ? 1 - left / buildSecs(S, i) : have, mx ? 'Full' : left ? 'Growing' : i || !l ? 'Plant' : 'Grow', mx ? '' : `${left || buildSecs(S, i)} s`);
+    btnState('plant', x.id, ok, mx, left ? 1 - left / buildSecs(S, i) : have, mx ? 'Full' : left ? 'Growing' : i || !l ? 'Plant' : 'Grow', mx ? '' : `${Math.ceil((left || buildSecs(S, i)) / FAST)} s`);
   });
 }
 // What the wildlife has learned: how much of each way to stand guard it shrugs off, and how it looks by the one it knows best
@@ -894,7 +894,7 @@ function vGuard(){
     ${pick ? `<div class="fld"><p>How the Thorns stand<small>Shared out evenly works best over a long watch: no way is met often enough to be learned well.</small></p><div class="seg stands" role="group" aria-label="How the Thorns stand">${[['', 'Evenly'], ...STANDS.map(x => [x.id, x.name])].map(([v, t]) => `<button data-act="stand" data-id="${v}" aria-pressed="${S.land.stand === v}">${t}</button>`).join('')}</div></div>
     <div class="panel learnt"><h3>What the forest has learned</h3>${STANDS.map(x => `<div class="prog"><p><span><b>${x.name}</b><br><small>${x.txt}</small></span><span class="num" id="uk-${x.id}"></span></p><div class="bar c"><i id="ub-${x.id}"></i></div></div>`).join('')}<small>The more it meets a way, the less that way does to it. What it stops meeting, it forgets.</small></div>` : ''}`);
   if (!on) return; const p = guardPow(S), hp = wildHp(S);
-  T('uw', foughtNow()); T('up', `strength ${rate(p)}`); T('un', rests ? 'The forest' : `Fight ${foughtNow() + 1} of ${WILD}`); T('uh', rests ? 'quiet' : `${dur(Math.ceil((hp - W.hit) / p) * 1000)} left`); X('uf', rests ? 0 : 1 - W.hit / hp); { const k = lookNow(), w = Object.keys(LOOKS).find(x => LOOKS[x] === k), src = `css/art/wild${w === 'none' ? '' : '-' + w}.webp`; if ($('ui').getAttribute('src') !== src) $('ui').src = src; T('ul', `${k.name}.${k === LOOKS.none && S.site.wild > 0 ? '' : ' ' + k.txt}`); }
+  T('uw', foughtNow()); T('up', `strength ${rate(p)}`); T('un', rests ? 'The forest' : `Fight ${foughtNow() + 1} of ${WILD}`); T('uh', rests ? 'quiet' : `${dur(Math.ceil((hp - W.hit) / p / FAST) * 1000)} left`); X('uf', rests ? 0 : 1 - W.hit / hp); { const k = lookNow(), w = Object.keys(LOOKS).find(x => LOOKS[x] === k), src = `css/art/wild${w === 'none' ? '' : '-' + w}.webp`; if ($('ui').getAttribute('src') !== src) $('ui').src = src; T('ul', `${k.name}.${k === LOOKS.none && S.site.wild > 0 ? '' : ' ' + k.txt}`); }
   if (pick) STANDS.forEach((x, i) => { T('uk-' + x.id, `keeps ${Math.round((1 - LEARN * W.met[i]) * 100)}%`); X('ub-' + x.id, W.met[i]); });
 }
 // The Eddy's second tab: what Selene has learned of the ground, bought with the points a time through sets for a site that came further than any before
@@ -1034,6 +1034,7 @@ function vMore(){
 
 /* ----- the trunk: a cross-section with one line for each ring this life ----- */
 const SLICE = new Image(); SLICE.src = 'css/art/slice.webp';
+const BEAT_MIN = 100;   // ms: the drawn beat is never quicker than this, however short the pulse
 function trunk(cv, now){
   if (!cv || !cv.clientWidth) return;
   const w = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1), big = w > 150;
@@ -1043,7 +1044,7 @@ function trunk(cv, now){
   const loop = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, d = q * wob(a); c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); };
   if (SLICE.naturalWidth) { const q = r * 1.06; c.drawImage(SLICE, -q, -q, q * 2, q * 2); c.globalAlpha = .5; loop(r * .97); c.fillStyle = '#1f1208'; c.fill(); c.globalAlpha = 1; }
   else { loop(r); c.fillStyle = '#4b3417'; c.fill(); }   // the picture is not here yet
-  const fast = busy || $('dlg').open ? 1 : S.pace, every = pulseMs(S) / fast, f = every < PULSE_MIN ? now % PULSE_MIN / PULSE_MIN : (S.acc / fast + (busy ? 0 : Math.max(0, now - last))) / every % 1, beat = SET.motion === 'on' && !still.matches && !asleep && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
+  const fast = busy || $('dlg').open ? 1 : S.pace, every = pulseMs(S) / fast, f = every < BEAT_MIN ? now % BEAT_MIN / BEAT_MIN : (S.acc / fast + (busy ? 0 : Math.max(0, now - last))) / every % 1, beat = SET.motion === 'on' && !still.matches && !asleep && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
     // The lines keep 2 px each, or many rings run together into one brown disc: then each line stands for several, and the newest ring is always one
   const each = Math.max(1, total * 2 / (r * span)); let s = 0, p = 0;
   for (let i = 0; i < n; i++) {
