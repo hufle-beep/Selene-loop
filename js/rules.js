@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.78.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.80.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // While the game is in development everything on the Heartwood's beat and on Tessaly goes FAST times as fast (owner, 2026-12-28), so that a test play takes days. Back to 1 when the game is finished: roadmap.md, at its end
 const FAST = 2, PULSE_MS = 5000 / FAST, PULSE_MIN = 100 / FAST;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -86,7 +86,7 @@ const MEMORY = [
   {id:'pulse', name:'Quicker Heartwood', base:4,   g:2.6,  max:20, end:2, eff:l => `Pulses \u00d7${fx(lvl('pulse', l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
   {id:'ring',  name:'Softer grain',      base:8,   g:2.8,  max:18, end:4, mid:[12, 5], from:8, eff:l => `Base step between sap rings \u00d7${fx(lvl('ring', l))}${l ? ', \u00d78 without it' : ''}`, txt:'Sap rings close sooner.', req:['pulse', 1]},
   {id:'gain',  name:'Louder echoes',     base:10,  g:2.6,  max:30, end:2000, mid:[20, 500], more:3, far:3000, top:4500, eff:l => `Echoes \u00d7${fx(lvl('gain', l))}`,            txt:'More of each seedling seeps back.', req:['sap', 2]},
-  {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6, end:3e7, from:10,  eff:l => `Start each life with ${fx(startSap(l))} sap`,      txt:'The next pod is left with something to drink.', req:['sap', 1]},
+  {id:'store', name:'Pod reserve',       base:6,   g:4,    max:6, end:3e7, from:10,  eff:l => `Start each life with ${fx(startSap(l))} sap`,      txt:'The next pod is left with something to drink, and seedlings raised on it stand up sooner.', req:['sap', 1]},
   {id:'tier1', max:1, open:'roots'}, {id:'tier2', max:1, open:'roots'}, {id:'tier3', max:1, open:'roots'}, {id:'tier4', max:1, open:'roots'}, {id:'warden', max:1, open:'heartwood'},   // in saves since the first builds
   {id:'study',  name:'Shared thought',    base:300, g:2.6, max:30, end:2000, mid:[20, 1000], more:3, far:2500, top:3100, eff:l => `Study points \u00d7${fx(lvl('study', l))}`, txt:'WARDEN and the line think side by side.', req:['sap', 1], sec:3},
   {id:'warm',  name:'Warm hands',        base:1e10, g:3, max:12, end:9, more:3, far:16, top:28, eff:l => `The fire grows \u00d7${fx(lvl('warm', l))} as fast`, txt:'Each new seedling remembers how to hold a coal.', req:['sap', 1], sec:5},
@@ -231,8 +231,8 @@ const TEND_BY = [0, 2, 4, TEND_MORE, 9, 12];   // by gift
 const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_BY[gift(S, 'gardens')];
 const crewWork = S => S.trial === '' ? crewMax(S) : partOf(crewMax(S), shareOf(S, 'gardens'));   // so many may stand at posts
 const POSTS = [
-  {id:'sapline', name:'The sap lines',    per:2.5, late:true,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear.'},
-  {id:'beds',    name:'The root beds',    per:1.15, late:true, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck.'},
+  {id:'sapline', name:'The sap lines',    per:2.5, late:true,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear. Clear channels carry more to the garden beds, and the next K-7 grows sooner.'},
+  {id:'beds',    name:'The root beds',    per:1.15, late:true, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck. The trained roots reach the garden beds too, and the next K-7 grows sooner.'},
   {id:'hush',    name:'The listening roots', per:1.3, what:'Echoes',                txt:'They sit still and help the wood remember.', ret:true},
   {id:'breach',  name:'The breaches',     per:2.2,  what:'Deadwood',                txt:'They work the Shattered Bark with hook and resin.'},
   {id:'desk',    name:'WARDEN\u2019s desk', per:1.3, what:'Study points',           txt:'They carry WARDEN what it asks for, and a few things it didn\u2019t.'},
@@ -302,8 +302,8 @@ const THORN = {atk:10, hp:200, mend:1, lv:1.06, xp:20, xpG:1.3};   // what the T
 // Husks buy these, strength for the Thorns alone, and they are kept until the Eddy (max only keeps the numbers finite). Until 0.29.0 four more helped Selene; what they gave is in CORE now (owner, 2026-12-23).
 const HUSKS = [
   {id:'hook',    name:'Thorn hooks',  base:10,  g:1.2, per:1.12, max:300, eff:l => `Strike \u00d7${fx(lvl('hook', l))}`,    txt:'A longer hook lands harder on anything that boards her.'},
-  {id:'plate',   name:'Bark plates',  base:10,  g:1.2, per:1.12, max:300, eff:l => `Strength \u00d7${fx(lvl('plate', l))}`, txt:'Thicker bark takes more claws before a Thorn goes down.'},
-  {id:'salve',   name:'Resin salve',  base:10,  g:1.2, per:1.12, max:300, eff:l => `Mending \u00d7${fx(lvl('salve', l))}`,  txt:'Resin worked into a wound closes it while the Thorn fights on.'},
+  {id:'plate',   name:'Bark plates',  base:10,  g:1.2, per:1.12, max:300, eff:l => `Strength \u00d7${fx(lvl('plate', l))}, strike \u00d7${fx(SPUR(l))}`, txt:'Thicker bark takes more claws before a Thorn goes down, and a Thorn that stands longer puts more weight behind its hook.'},
+  {id:'salve',   name:'Resin salve',  base:10,  g:1.2, per:1.12, max:300, eff:l => `Mending \u00d7${fx(lvl('salve', l))}, strike \u00d7${fx(SPUR(l))}`,  txt:'Resin worked into a wound closes it while the Thorn fights on, and a Thorn with nothing to nurse strikes harder.'},
 ];
 const OLD_HUSKS = [{id:'husk', max:10}, {id:'gland', max:10}, {id:'lantern', max:10}, {id:'nerve', max:5}];   // those four: their ids and levels stay in the save, and nothing in the rules reads them but oldCore
 const HB = {}; HUSKS.forEach(x => HB[x.id] = x); ups(HUSKS);
@@ -529,7 +529,9 @@ function allV(S){
 const sapMult = S => Math.min(1e300, featV(S) / sapU(S) * allV(S) * coreV(S, 'sap') * memV(S, 'sap') * memV(S, 'msap') * barkV(S, 'resin') * graftV(S, 'sapwood') * studyV(S, 'flow') * crewV(S, 'sapline') * barkV(S, 'newbark') * blazeV(S));   // steps and the core together could pass what a number holds
 const crewHeard = S => S.crew.hush - S.late;                       // late: K-7s moved to the listening roots in this life, which bring echoes only once it has ended
 const crewV = (S, id) => Math.pow(PB[id].per, id === 'hush' ? crewHeard(S) : S.crew[id]);
-const tendSpeed = S => allV(S) * coreV(S, 'tend') * memV(S, 'mtend') * graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
+// Pod reserve, and every K-7 at the two posts that bring sap (late), also make K-7s grow faster (owner's pick, 2026-12-28): without them the way to orbit was as long or shorter
+const podV = powers(1.05), bedV = powers(1.04), tendHelp = S => podV(S.mem.store) * bedV(S.crew.sapline + S.crew.beds);
+const tendSpeed = S => tendHelp(S) * allV(S) * coreV(S, 'tend') * memV(S, 'mtend') * graftV(S, 'tend') * barkV(S, 'cradle') * studyV(S, 'nurse') * barkV(S, 'log');
 const tendReq = S => Math.round(TEND_P * Math.pow(TEND_G, crewAll(S)) / tendSpeed(S));                          // pulses for the next K-7
 const milesOf = S => SECTIONS.reduce((a, x, i) => i <= S.sec && x.quick ? a * x.quick : a, 1) * GROWTHS.reduce((a, x) => x.quick && S.mem[x.mem] ? a * x.quick : a, 1);
 const milesWas = [];   // asked for before every pulse, and it hangs on the sections and the later growths alone, so each answer is kept
@@ -540,7 +542,8 @@ const pulseMs = S => Math.max(PULSE_MIN, Math.round(PULSE_MS / pulseSpeed(S)));
 // A page's reward won whole as a thing left alone finishes no group, and what does not count inside a challenge finishes none there.
 const groupsWon = S => { const t = S.tries; let n = 0; for (const g of GROUPS) { let k = 0; while (k < g.length && t[g[k]] !== undefined) k++; if (k === g.length) n++; } return n; };
 const pulseN = S => (1 + S.fire + coreV(S, 'nerve')) * (1 + groupsWon(S));             // how many times a pulse counts: one more for each step of the fire, and for each level of the Contested Boughs in the core; all of it as often as the finished groups say
-const huskV = (S, id) => lvl(id, S.fight.up[id]);
+const SPUR = powers(1.04);   // the strike, by the levels of plates and salve together (owner's pick, 2026-12-28): until then plates and salve took husks from the hooks and brought next to nothing
+const huskV = (S, id) => id === 'hook' ? lvl(id, S.fight.up[id]) * SPUR(S.fight.up.plate + S.fight.up.salve) : lvl(id, S.fight.up[id]);
 const k7Twice = S => S.sec >= TWICE || S.early;               // early: a game kindled in 0.22.0, where the kindling itself brought all five upgrades of Act II, keeps them open
 const fireK7 = S => Math.pow(FIRE_K7, crewAll(S));
 const fireGain = S => allV(S) * coreV(S, 'fire') * graftV(S, 'coal') * barkV(S, 'kiln') * studyV(S, 'hearth') * memV(S, 'warm') * memV(S, 'mfire') * fireK7(S);   // heat each time a pulse counts
@@ -692,7 +695,7 @@ function barkNext(S){   // this runs at every wound, so the quick questions come
 }
 function spendDead(S){ for (let x; (x = barkNext(S)) && mendBuy(S, x.id);); }
 // Husks in the other order, the cheapest first: that keeps the three strengths of the Thorns level (measured so for the pick)
-// But hooks count as if they cost HOOK_FIRST of their price, so they run about nine levels ahead: the strike is what a won ground waits for (owner's pick, 2026-12-27)
+// But hooks count as if they cost HOOK_FIRST of their price, so they run about nine levels ahead: the strike is what a won ground waits for (owner's pick, 2026-12-27). Since 0.79.0 plates and salve strengthen it too, and the way to orbit is as long with any share from .1 to 1
 const HOOK_FIRST = .2, huskWeight = (S, id) => huskCost(S, id) * (id === 'hook' ? HOOK_FIRST : 1);
 const huskNext = S => HUSKS.reduce((a, x) => S.fight.up[x.id] < x.max && huskOpen(S) && (!a || huskWeight(S, x.id) < huskWeight(S, a.id)) ? x : a, null);
 function huskBuy(S, id){
@@ -749,12 +752,13 @@ function crewNext(S, list){ const want = x => S.crewWas[x.id] / (S.crew[x.id] + 
 function sendTo(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id) || (S.lock === 'gardens' && S.post !== id)) return false; S.post = S.post === id ? '' : id; S.share = false; crewFlow(S); return true; }   // a second tap: new ones wait, also under ward-lock
 function shareOut(S){ if (S.sec < 4) return false; S.share = !S.share; S.post = ''; crewFlow(S); return true; }
 // All K-7s laid out anew by the choice that stands: the chosen post, evenly, or like the last return (owner's pick, 2026-12-23). null without a choice.
+// The next K-7 keeps its share of the way (0.79.0): moved to the sap lines or the root beds just before it stands up, all would else hurry it for nothing but taps.
 // Moved to the listening roots just before a return and back after it they would bring more echoes for nothing but taps. So whoever is new there after a move counts from the return after next.
 function crewPlan(S){ if (S.sec < 4 || !(S.share || S.post)) return null; const T = Object.assign({}, S, {crew:zero(POSTS), free:crewAll(S)}); crewFlow(T); return T.free > Math.max(0, crewAll(S) - crewWork(S)) ? null : T.crew; }
 const crewMoves = (S, to) => !!to && POSTS.some(x => to[x.id] !== S.crew[x.id]);      // would laying them out anew change anything?
 function moveCrew(S){
-  const to = crewPlan(S), was = crewHeard(S), n = crewAll(S); if (!crewMoves(S, to)) return false;
-  S.crew = to; S.free = 0; S.free = n - crewAll(S); S.late = Math.max(0, to.hush - was); return true;
+  const to = crewPlan(S), was = crewHeard(S), n = crewAll(S), need = tendReq(S); if (!crewMoves(S, to)) return false;
+  S.crew = to; S.free = 0; S.free = n - crewAll(S); S.tp = Math.floor(S.tp * tendReq(S) / need); S.late = Math.max(0, to.hush - was); return true;
 }
 function mendBuy(S, id){
   if (!BB[id] || S.lock === 'bark' || !barkOpen(S, id) || barkDone(S, id) || S.dead < barkCost(S, id)) return false;
@@ -1061,7 +1065,10 @@ const homeSelf = S => S.trial === '' && !hasCrossed(S) && (winterOpen(S) || S.wi
 // A part's first round won brings its switch along into every later turning, on or off as it stands at home (owner's pick, 2026-12-25). With the one for Roots all growths buy themselves from the first Rootlet on
 const BRINGS = {roots:'autoGraft', bark:'autoBark', mind:'move', grafts:'autoMem', gardens:'share'};
 const brings = (S, page) => S.trial !== '' && !!(mainOf(S).tries || {})[page + '1'];
-const nextTurn = S => TRIALS.find(x => !S.tries[x.id] && roundOpen(S, x.id));   // the first in the list that is open and not won yet: where the core goes on to by itself (S.autoNext)
+// Where the core goes on to by itself (S.autoNext): the first of NEXT that is open and not won yet. In each round the Gardens come first and WARDEN last (owner's pick, 2026-12-28), one order for all three: of all 120
+// it takes the least time in the last two rounds. By the order of the page the last of a round took 1.7 h where the first took 15.6. The list on the page stays by parts
+const NEXT_PAGES = ['gardens', 'roots', 'bark', 'grafts', 'mind'], NEXT = [1, 2, 3].flatMap(r => NEXT_PAGES.map(p => TRIALS.find(x => x.page === p && x.round === r))).concat(TRIALS.filter(x => !x.page));
+const nextTurn = S => NEXT.find(x => !S.tries[x.id] && roundOpen(S, x.id));
 const eddyGoes = S => S.autoEddy && eddySelf(S) && winterDue(S) && winterGain(S) > 0;
 function turnSwitch(S, k, on){ S[k] = on; if (S.beside.length && turnWon(S)) S.beside[0][k] = on; }
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open

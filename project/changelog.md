@@ -2,6 +2,25 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.80.0 (2026-12-28): save files, up to GitHub, display sizes
+Owner's asks: import save files directly, an option to upload to GitHub as in Bone and Ash, and "various resolution options in browser. it's too large now". Pick: "1. Files, GitHub branch, sizes"; the words after a first look ("yes").
+- **Load from a file**, with the same comparison as before. All 46 test saves open; a cut-off file, a picture, an empty or too large file and a save from a later version are refused. In the browser **Save as a file**; the app shares one as before.
+- **Upload to GitHub** opens GitHub's page for a new file with the save filled in, after a question that says it is public. No token, nothing sent before "Commit changes" there. It goes to the branch `saves`: `main` takes nothing without green tests, and the jobs on GitHub run for `main` alone. Too long a save is copied for pasting. Not tried on GitHub itself.
+- **Display size** from 100% to 60%: the Roots page is 1,600 long at 100%, 1,283 at 80%, 966 at 60%. The small text size alone gives 1,562.
+- **Cold review:** no way found to lose a save. Done: the size button jumped off the screen when tapped, Selene's picture was cut while scrolling under 100%, the safe edges of phones shrank along, old browsers without zoom, a file chosen while the game stops, two choosers at once, room in the address for signing in, five gaps in the tests.
+- **Saves:** same format and version; the rules are the same.
+
+## 0.79.0 (2026-12-28): a use for idle upgrades
+Pick: "1. Idle upgrades and new order" of https://claude.ai/artifact/C9fUkvAgRwMzWBjqGceCfd; the words after a first look ("Yes, the starred versions").
+- **Bark plates and Resin salve** also make the Thorns strike 4% harder a level. **Pod reserve** also makes K-7s grow 5% faster a level, and each K-7 at **the sap lines and the root beds** 4% faster.
+- **The switch for the next turning** goes Gardens, Roots, Bark, Grafts, WARDEN in each of the first three rounds.
+- **Measured:** all 23 turnings 6.0 days always open (7.8), with visits 7.0, 7.2 and 7.1 (8.8, 9.1, 8.8). Orbit after 5.2 h always open (6.5), 6.9 h with visits from 8:00 (7.4), 12.9 h from 22:00 (12.9). At normal speed all 23 would take 11.7 days (14.9). Sap after orbit at home is the same as before.
+- **A longer night:** with visits from 22:00 the hive is won at 3:00, and the first time through the Eddy waits 7.0 h for the next visit. Owner's pick "Allow it when nobody looks in": the limit of 2.1 h counts only waits in which a visit falls, the others may take 7.3 h.
+- **Cold review:** nothing high. Done: Move all just before a K-7 stood up gave the faster growth for nothing but taps, so the next one keeps its share of the way; the lines on growing K-7s go once all have grown up; the news waits for the tenth K-7; the check for waits counts a visit that is cut short. Left: progress an old save has beyond the smaller need is dropped once.
+- **Planted faults:** 16 of 16 places, 15 caught; the other one, a rounding in Move all, is caught by a new test.
+- **Saves:** same format and version. All 46 test saves load, 32 of them come out different after 8 hours, and one is behind then (`v2-tenth`: 1e192.2 in place of 1e192.5). It is ahead after 2 and 6 hours and again from 12 on; its returns fall at other times.
+- **Tests:** 403 and 2,678 browser checks. In the full run 8 browser checks failed, and only the tests were at fault: six in `selfRet`, where ten K-7s could grow up before the page was read (the game is halted there now), and one, at both sizes, in `eddy`, which took a line of What is new for the help. Both parts were run again and pass. **Pinned times** moved with the pick.
+
 ## 0.78.0 (2026-12-28): twice as fast while in development
 Owner's ask: "Cut both the starting and the minimum tick time in half, and note at the end of the roadmap, that it's to be set back to normal when the game is finished", and "apply the same speedup to tessaly too". Long test plays would stall the development.
 - **One number, `FAST` = 2** in `rules.js`: the first pulse takes 2.5 s in place of 5, the shortest 0.05 in place of 0.1. On Tessaly buildings, gathering and the fights take half the time, and so does the wait before the landing (5 minutes). Back to 1 at the end: `roadmap.md`, last section.
@@ -81,25 +100,3 @@ Picks: "1. Both over Selene, on every page", a volume slider each for sounds and
 - **Volume** under More, from 10 to 100% in steps of 10, shown while Sounds or Music is on. Sounds start at 100, their loudness until now, and can only get quieter, as louder would distort. Music starts at 50, its loudness until now. Letting go of the slider for sounds plays one. Nobody has listened to it yet.
 - **Tests:** new ones in `halts`, `sounds` and `music`; 386 and 2,570 browser checks, green in one complete run. The three complete runs before it stopped: a check looked for the old label; a page was not there after a reload (not seen again in over 100 reloads, cause open); a tap left out after a standstill of 3 s, which `panels` now repeats.
 - **Rules, balance, saves:** no change, so no planted faults and no cold review. The volume is kept with the options of the device.
-
-## 0.71.0 (2026-12-27): the switches choose better
-Pick: "1. The switches choose better" of the options for step 5, https://claude.ai/artifact/3SWxzXY7FrDTvfJMHpoiDq; the words after a first look.
-- **Roots that place themselves** fill the Sapwood and Deep root last (`late`, `rootKey`). **K-7s that share themselves out** keep the sap lines and the root beds 4 behind the other posts (`BEHIND`). **Husks that spend themselves** go to Thorn hooks first, about nine levels ahead (`HOOK_FIRST`). A chosen post, Like last return and Like last life are as before. Anyone who follows the last life or has all K-7s at posts keeps that layout; Move all lays the K-7s out anew.
-- **Measured,** orbit from the start: always open 16.45 to 11.21 h, by hand 18.67 to 15.11, over six start times with looks 6.5 h sooner on average.
-- **What got slower:** the Heartwood, by 0.06 to 0.08 h with looks of 3 and 10 minutes and 0.25 h with 2. Sap a day after orbit is 1e255 in place of 1e257, as the sap posts end with 18 K-7s in place of 20. By hand and always open she goes through the Eddy four times in place of three.
-- **Cold review:** no wrong rule. Fixed: the dot on Watch stayed lit 56% of the time, as husks are now kept for the next hook; the first news line promised a shorter way, untrue before the Heartwood; three texts still told the old order.
-- **Tests:** 386 and 2,555 browser checks. Three of them asked for old wording and were set to the new texts. "At normal speed nothing is used" failed twice on a slow machine: it counted the seconds its own pictures took. It now starts its clock after them.
-- **Rules and balance:** the three orders alone. Nearly every pinned time from the Bark on moved with the pick, listed in `pacing.test.js`. **Saves:** no change.
-- **Planted faults:** 18, 15 caught. One has a new test (two strengths at the same price), two change nothing (`tests/README.md`, known).
-
-## 0.70.0 (2026-12-27): stored time that stops
-Pick: "1. Stop at something new", https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r, with a pause button and a slider (owner, same day); the texts and the look after a first look.
-- **Stored time stops** when a section opens for the first time ever, and when returns open for the first time, at once and at a speed. What is left stays stored. Switches that come then would stay off for the rest of it.
-- **Measured,** most sap in one life after 8 stored hours, all at once / as built: from the Heartwood 1e59 / 1e125, the Ember Crown 1e176 / 1e217, the Long Current 1e181 / 1e238, with 4 or 5 stops. From the Long Dark on at most 50 times more, with 1 to 3 stops. Starting as returns open it is less, 1e164 / 1e142: the Eddy comes sooner. After the Eddy a section stops nothing again: 2 stops in place of 8 for nearly the same sap.
-- **It runs on** in a stray turning, while automatic buying is off, and for time away used at once.
-- **A slider** under More: how much is used at once, by 30 minutes. **Pause:** a button while stored time is used at once; at a speed the button for 1x turns into it.
-- **Closed while stored time is used at once,** the rest is stored again. Before, it ran on at the next start.
-- **Cold review:** 1 high, 3 middling and 3 small findings, all fixed: a turning won stopped stored time at home as if something had opened; stopping with a very full store lost what was over 72 hours; closing in between lost the stop; stored time asked for while time away is played now waits its turn.
-- **Rules:** stored time alone. **Balance:** no change, no pinned time moved. **Saves:** the same format and ids; loading allows up to 120 stored hours in place of 72, so that nothing put back is lost. New time still stops at 48.
-- **Planted faults:** 18, 17 caught; the last one, a stop told at normal speed, has a new test.
-- **Tests:** a new group, `halts`. The check of the list of what is new takes the oldest build from the list itself. "The return switch" failed once on a busy machine and passed alone and in the next full run.

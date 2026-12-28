@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.79.0 (cold review): a need worked out anew each pulse, which a move just before the end makes smaller for free.
 - 0.78.0 (cold review): a time cut in half that now rounds to 0; a drawn movement tied to a rule’s limit; best times made under easier rules.
 - 0.77.0 (cold review): news of something known only in orbit, shown from the section before it. Found while building: a price that falls cuts what older saves have paid towards it; two prices that look harmless with nothing won reach the ceiling with everything won.
 - 0.75.0 (cold review): "all but one" said of switches while a second exception stands; a rule that opens on its own switch (`autoMemOpen` holds while `S.autoMem` is on), so turning it off closes it and a later opening counts as new. Found while building: something set in a pulse acts in that same pulse, before what came with it is ready.

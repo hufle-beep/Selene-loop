@@ -8,6 +8,10 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.80.0:** nothing is lost. The save is the same; older builds can't read a packed save (it begins with `SEL1:`), and show everything at full size.
+
+**Going back past 0.79.0:** nothing is lost. The save is the same; the bonuses go, and the next turning comes in the old order.
+
 **Going back past 0.78.0:** nothing is lost. The save is the same; everything goes at normal speed again.
 
 **Going back past 0.77.0:** nothing is lost. The save is the same; the last eight turnings are easier again, and levels of The remainder and All hands stay.
@@ -17,12 +21,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.75.0:** nothing is lost. The save is the same; switches that turned themselves on stay on. One of the old pop-ups about a new switch can come once more.
 
 **Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
-
-**Going back past 0.73.0:** nothing is lost. The save is the same.
-
-**Going back past 0.72.0:** nothing is lost. The save is the same; the volume is forgotten.
-
-**Going back past 0.71.0:** nothing is lost. The save is the same; the switches share evenly again.
 
 **Going back past 0.67.0:** nothing is lost. The save is the same.
 
@@ -80,13 +78,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.40.0:** nothing is lost. Older builds load the save, rounds won give only their page's reward there, and time away counts up to seven days again.
 
-**Going back past 0.39.0:** a game that has never begun a second or third round loads as ever. One that has is saved in a new format: 0.38.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that round there, or stay on 0.39.0.
-
-**Going back past 0.38.0:** a game that has never begun a challenge loads as ever. One that has is saved in a new format: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the first challenge there, or stay on 0.38.0.
-
-**Going back past 0.37.0:** a game that has not been in orbit loads as ever. One that has been there is saved in a new format: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.37.0 there, or stay on 0.37.0.
-
-**Going back past 0.36.0 or anything older:** `restore-points-2.md`.
+**Going back past 0.39.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |

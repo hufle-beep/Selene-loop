@@ -320,3 +320,12 @@ Best life / levels of The remainder and All hands after 72 h at home from orbit,
 | Tessaly from orbit: landed, years 2 to 5 begun, finished | 10 min; 2.0, 4.2, 8.3, 13.3, 19.6 h | 5 min; 1.0, 2.1, 4.2, 6.7, 9.8 h |
 
 Visits that begin in the evening gain least on the way to orbit: the nights without a look stay as long as they are. Scripts: `double-speed/` in the shared folder.
+
+## How Act II ends (from the handover, 0.80.0)
+- **How Act II ends** (0.55.0, owner): `homes`, in orbit. Selene starts to grow the houses and prepares to pick the first site; none is picked, nobody has gone down. **The sleepers sleep until everything stands**, so no text may have them waking. `far` (Long Dark, step 5) finds the stock the houses grow from. Texts, drafts: `act2-ending/`.
+
+## Save files and display size (0.80.0)
+- All 46 test saves, packed: the longest address to GitHub has about 5,700 characters (v6-pair), the limit in the game is 6,800. Unpacked only 19 would fit 7,500.
+- Length of the Roots page at 1366 wide: 1,600 at 100%, 1,441 at 90%, 1,283 at 80%, 1,125 at 70%, 966 at 60%. The small text size alone: 1,562.
+- Scripts and pictures: `save-files/` in the shared folder.
+- Help about closed pages: `glowLast` lists what the lights name.
