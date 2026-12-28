@@ -55,6 +55,10 @@ test('the last job on GitHub is green only when every other one is', () => {   /
 test('the old saves in four parts are all of them, each once', () => {   // 0.84.0
   const {part} = require('../tools/oldsaves.js'), all = fs.readdirSync(path.join(root, 'tests/fixtures')).filter(f => f.endsWith('.json')).sort(), got = [1, 2, 3, 4].map(k => part(all, k, 4)); assert.deepEqual(got.flat().sort(), all); assert.ok(got.every(x => x.length >= 11)); assert.deepEqual(part(all, 1, 1), all);
 });
+test('the comparison of old saves names the memories bought differently, and none that are the same', () => {   // after 0.90.0
+  const {memories} = require('../tools/oldsaves.js'), a = R.fromSave(JSON.parse(read('tests/fixtures/v2-full-bark.json'))).mem;
+  assert.equal(memories(R.MEMORY, a, {...a}), ''); assert.equal(memories(R.MEMORY, {...a, mdead:3, mgrow:2}, {...a, mdead:4, mgrow:1}), 'Clean cuts 3 to 4, Close planting 2 to 1'); const {mdead, ...old} = a; assert.equal(memories(R.MEMORY, old, {...a, mdead:2}), 'Clean cuts 0 to 2');
+});
 test('the full check runs every group of browser checks', () => {   // 0.84.0: each runs by its name in GROUPS, so one that is missing there would never run
   const s = read('tests/browser.js'), list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), tools = ['page', 'beat', 'clear', 'shot', 'layout', 'BOWLS', 'flawed', 'cardOf', 'go'];   // tools: what the groups share, no group itself
   const made = [...s.matchAll(/^  (?:const|let) (\w+) = async\b|^  (?:async )?function (\w+)/gm)].map(m => m[1] || m[2]).filter(x => !tools.includes(x)); assert.ok(made.length > 50, made.length);

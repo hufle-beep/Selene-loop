@@ -279,7 +279,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **Trying out each switch** took up to 8 s and once advised against the Eddy, so the page lists the switches that are off. Apart from the Eddy none made the next goal come later while the others were on (14 moments).
 
 ## Spend echoes, moved from the handover on 2026-12-27
-- **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.
+- **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order. So a section or a return a few seconds sooner can bring other memories, and an old save up to a power of ten more or less for hours (0.90.0, numbers: `changelog.md`).
 
 ## The Ship log's years, moved from the handover on 2026-12-27
 - **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on. Since 0.88.0 this is only for entries without a year in `S.years`.
