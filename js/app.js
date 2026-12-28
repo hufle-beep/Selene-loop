@@ -14,19 +14,23 @@ const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
 /* ----- settings (this device, all slots) ----- */
 const VOLS = Array.from({length:10}, (_, i) => String(i * 10 + 10));   // how loud, in percent: svol for the sounds, mvol for the music. Off is the switch
-const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], sound:['on', 'off'], music:['on', 'off'], svol:VOLS, mvol:VOLS};
-const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', motion:'on', gone:'ask', ask:'on', upd:'on', sound:'off', music:'off', svol:'100', mvol:'50'};
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], view:['100', '90', '80', '70', '60'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], sound:['on', 'off'], music:['on', 'off'], svol:VOLS, mvol:VOLS};
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', view:'100', motion:'on', gone:'ask', ask:'on', upd:'on', sound:'off', music:'off', svol:'100', mvol:'50'};
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; if (/^\d+(\.\d+){1,2}$/.test(o.news)) SET.news = o.news; }   // news: the build whose news this device has seen (0.66.0)
-function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; }
+// How large everything shows, pictures too (0.80.0). --z is for the few lengths in the style sheets that go by the window, which zoom would shrink a second time
+const ZOOMS = CSS.supports('zoom', '0.6'), scale = () => ZOOMS ? SET.view / 100 : 1, scrolledBy = () => scrollY / scale();   // an old browser that can't gets no choice. scrolledBy: in the lengths of the page, like its styles
+function showSize(){ const e = document.documentElement.style, z = scale(); if (z === 1) { e.zoom = ''; e.removeProperty('--z'); } else { e.zoom = z; e.setProperty('--z', z); } }
+function resized(v){ const at = () => { const b = document.querySelector(`[data-act=set][data-id=view][data-v="${v}"]`); return b ? b.getBoundingClientRect().top : 0; }, was = at(); return () => { draw(); scrollBy(0, at() - was); }; }   // the button just tapped stays under the finger
+function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; showSize(); }
 
 /* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.80.0', x:[['A save can be loaded straight from its file. In the browser it can also be saved as one.'], ['Upload to GitHub, under More: opens a page there with the save filled in.'], ['Display size, under More: everything smaller, down to 60%, so that more fits.']]},
   {v:'0.79.0', x:[['Each level of Bark plates and Resin salve also makes the Thorns\u2019 strike 4% stronger.', 9], ['Pod reserve: K-7s grow 5% faster a level. Sap lines and root beds: 4% faster for each K-7.', 5], ['The core now takes each round of stray turnings Gardens, Roots, Bark, Grafts, WARDEN.', 11]]},
   {v:'0.78.0', x:[['Pulses come twice as often from the start, and the shortest is half as long.'], ['Tessaly goes twice as fast too: buildings, gathering, the fights and the wait before.', 11]]},
   {v:'0.77.0', x:[['The last eight stray turnings are harder: less of each struck part is left. Won stays won.', 11], ['The study The remainder and the memory All hands cost less.', 11]]},
   {v:'0.76.0', x:[['In the browser, the first tap after a standstill now counts. It used to do nothing.']]},
-  {v:'0.75.0', x:[['Each switch now turns itself on when it opens. Games under way keep theirs as they were.'], ['Turning on \u201cReturn by itself\u201d also turns on \u201cSpend by itself\u201d for echoes.', 4], ['The switches for the way ahead, on the Eddy\u2019s page, still start off.', 7]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
@@ -335,7 +339,7 @@ let using = false, spending = false, useNext = 0, pausing = false;   // stored t
 function drawAw(){   // the speeds over her picture, there as long as time is stored
   if (using) return; const e = $('aw'), on = S.bank > 0; if (e.hidden === on) e.hidden = !on; if (!on) { awOpen = false; return; }
   const open = PACES.filter(p => paceOpen(S, p)); if (e.dataset.n !== String(open.length)) { e.dataset.n = open.length; cache.delete('awt'); cache.delete('awc'); e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><button class="chip stop" id="awp" data-act="pace" data-id="1" aria-label="Pause stored time">\u275a\u275a</button><button class="st" data-act="useall" aria-label="Use stored time at once"><span>Use stored</span><b id="awt"></b></button><div class="ps" role="group" aria-label="Speed">${open.map(p => `<button data-act="pace" data-id="${p}">${p > 1 ? `${p}\u00d7` : '<span id="aw1"></span>'}</button>`).join('')}</div>`; }
-  const small = beside.matches || (!SHIP.dead && scrollY > 40); if (!small) awOpen = false;
+  const small = beside.matches || (!SHIP.dead && scrolledBy() > 40); if (!small) awOpen = false;
   e.classList.toggle('small', small); e.classList.toggle('open', awOpen); $('awc').classList.toggle('on', S.pace > 1); { const h = !(small && !awOpen && S.pace > 1); if ($('awp').hidden !== h) $('awp').hidden = h; }   // scrolled, the speeds are folded away and Pause stands alone
   T('awt', hrs(S.bank)); T('awc', `${S.pace}\u00d7 \u00b7 ${S.bank >= 3600000 ? Math.floor(S.bank / 3600000) + ' h' : hrs(S.bank)}`);
   T('aw1', S.pace > 1 ? '\u275a\u275a' : '1\u00d7'); { const b = e.querySelector('.ps [data-id="1"]'), l = S.pace > 1 ? 'Pause stored time' : '1\u00d7, stored time rests'; if (b.getAttribute('aria-label') !== l) b.setAttribute('aria-label', l); }
@@ -378,7 +382,7 @@ const since = (done, from, b, hit) => { const t = mainOf(S).tries, set = done.re
 // Stored time used at once: what is left and a pause button stand where the speeds are
 function drawUsing(left){
   const e = $('aw'); if (!using) { using = true; e.hidden = false; e.dataset.n = ''; e.classList.remove('open'); e.innerHTML = '<p>Still to use<b id="awl"></b></p><button class="chip stop on" data-act="hold">\u275a\u275a Pause</button>'; }
-  e.classList.toggle('small', beside.matches || (!SHIP.dead && scrollY > 40)); T('awl', hrs(left));
+  e.classList.toggle('small', beside.matches || (!SHIP.dead && scrolledBy() > 40)); T('awl', hrs(left));
 }
 const usedUp = () => { spending = false; if (using) { using = false; cache.delete('awl'); } };
 const whatStopped = n => n ? `${esc(SECTIONS[n].name)} opened` : 'returns opened';   // n: the section, 0 for returns
@@ -1018,15 +1022,16 @@ function vMore(){
     ${fld('away', 'Report after time away', 'What grew in that time.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
     ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
     ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
+    ${ZOOMS ? fld('view', 'Display size', 'Everything smaller, pictures and buttons too, so that more fits. On this device.', OPT.view.map(v => [v, v + '%'])) : ''}
     ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
     ${row('sound', 'Sounds', soundText())}${loud('svol', 'sound', 'Volume of sounds')}
     ${row('music', 'Music', 'Calm and quiet, with leaves and drops. It plays for four and a half minutes, then rests for five. It stops while the game is out of sight.')}${loud('mvol', 'music', 'Volume of music')}</div>
     ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without a yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
     <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy the save as text before closing the page.</p>'}
-      <small>The game saves by itself every 15 seconds, ${APP ? 'in this app' : 'in this browser'} only. Copy the save as text to move it or keep it safe.${copyOk ? '' : ' There was no room for the newest safety copy; the older ones are still there.'}</small>
+      <small>The game saves by itself every 15 seconds, ${APP ? 'in this app' : 'in this browser'} only. Save it as a file or copy it as text to move it or keep it safe.${copyOk ? '' : ' There was no room for the newest safety copy; the older ones are still there.'}</small>
       <div>${[1, 2, 3].map(i => `<div class="slot"><div><b>Slot ${i}${i === slot ? ', playing now' : ''}</b><small>${info[i - 1]}</small></div>${i === slot ? '' : `<button class="btn" data-act="slot" data-id="${i}">${info[i - 1] === 'Empty' ? 'New game' : 'Play'}</button>`}</div>`).join('')}</div>
-      <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button><button class="btn" data-act="copies">Safety copies</button>${APP ? '<button class="btn" data-act="share">Share as a file</button>' : ''}<button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>
+      <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button><button class="btn" data-act="share">${APP ? 'Share' : 'Save'} as a file</button><button class="btn" data-act="file">Load from a file</button><button class="btn" data-act="copies">Safety copies</button><button class="btn" data-act="upload">Upload to GitHub</button><button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>
     <h2>Help</h2><div>${FAQ.filter(f => !f[2] || f[2]()).map(f => `<details><summary>${f[0]}</summary><p>${typeof f[1] === 'function' ? f[1]() : f[1]}</p></details>`).join('')}
       <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts were written with Claude too, and the pictures and sounds were made with an image model and a sound model on the maker\u2019s computer. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details></div>
     <small>Build ${BUILD}</small>`);
@@ -1078,7 +1083,7 @@ const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S)
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
 const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
 let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
-const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|toward|tale|copy|copies|paste|share|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
+const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|toward|tale|copy|copies|paste|share|file|upload|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
 const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
 function wayAhead(){
   if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
@@ -1194,7 +1199,7 @@ function pictures(now){
   const e = document.querySelector('canvas[data-ship]'), h = e.closest('header');
   if (SHIP.dead) h.classList.add('flat');   // no WebGL: the numbers alone
   else {
-    const s = shipState(S), up = Math.max(0, Math.min(scrollY, -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && !asleep && box === document;   // up: how far the header has slid. She stands still behind a pop-up
+    const s = shipState(S), up = Math.max(0, Math.min(scrolledBy(), -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && !asleep && box === document;   // up: how far the header has slid. She stands still behind a pop-up
     if (up !== shipUp) { shipUp = up; shipNext = 0; h.style.setProperty('--s', up + 'px'); e.style.height = up ? `calc(100% - ${up}px)` : ''; }
     const key = () => [Object.values(s).join(), e.clientWidth, e.clientHeight, e.width].join('|');   // standing still she is drawn again only when something changed
     if (turns) shipT += Math.min(100, now - pictT) / 1000;
@@ -1249,6 +1254,39 @@ const calm = f => { const g = S; (function wait(){ if (S !== g) return; if (busy
 function moved(t){ turned(); beats(); save(); go(t); }   // another game has been opened by hand
 const LATER = 'This switch comes back later in the game and turns itself on';   // an older game had it earlier
 const rootsByHand = () => { if (!S.autoGraft) return; S.autoGraft = false; toast(autoGraftOpen(S) ? 'Roots no longer place themselves' : 'Roots no longer place themselves. ' + LATER); };   // points taken back would be placed again on the next pulse
+/* ----- saves as files, and up to GitHub (0.80.0) ----- */
+// A packed save is PACKED and the save, gzipped, in base64. An uploaded one is packed, or it would not fit into the address; whatever is loaded may be either
+const PACKED = 'SEL1:', FILE_MAX = 5e6, URL_MAX = 6800;   // URL_MAX: GitHub refuses an address of about 8,000 characters, and signing in first makes it longer
+const through = async (b, s) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function packed(t){ try { let s = ''; for (const x of await through(t, new CompressionStream('gzip'))) s += String.fromCharCode(x); return PACKED + btoa(s); } catch (e) { return t; } }   // an old browser can't: then it goes as it is
+function unpacked(t, then){   // then: with the save as text, or with nothing readable. One that isn't packed goes on at once
+  t = t.replace(/^\uFEFF/, '').trim(); if (!t.startsWith(PACKED)) return then(t);
+  (async () => { let r = ''; try { r = new TextDecoder().decode(await through(Uint8Array.from(atob(t.slice(PACKED.length)), c => c.charCodeAt(0)), new DecompressionStream('gzip'))); } catch (e) {} guard(then, r); })();
+}
+function lookIn(raw, name, hint){
+  const c = read(raw, ''); if (c.newer) return say({h:'This save needs a newer version', x:`<p>It was written by a later version of the game (save format ${esc(c.v)}, this one reads up to ${VERSION}). Nothing was changed. ${APP ? 'Get the update under More first.' : 'Load this page again to get the newest version.'}</p>`});
+  if (c.err) return say({h:'This save can\u2019t be opened', x:`<p>This version of the game can\u2019t open it. Nothing was changed.</p>`});
+  if (!c.s) return say({h:'That isn\u2019t a save', x:`<p>${name} couldn\u2019t be read as a saved game. Nothing was changed. ${hint}</p>`});
+  say({h:`Load it into slot ${slot}?`, x:versus(c, name), b:[['Load it', () => load(c)], ['Keep this game']]});
+}
+function download(name, text){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'application/json'})); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+let picker = null;   // kept, or the browser may drop it while the file is being chosen
+function pickFile(){
+  const p = picker = document.createElement('input'); p.type = 'file';   // no kinds named: phones grey out files whose kind they don't know
+  p.onchange = async () => { const f = p.files[0]; let t = ''; if (!f) return; try { if (f.size <= FILE_MAX) t = await f.text(); } catch (e) {}
+    guard(unpacked, t, x => calm(() => { if (!halted) lookIn(x, 'The file', 'Check that it is the right one.'); })); };   // a game that has stopped meanwhile shows its own way on
+  p.click();
+}
+// GitHub's own page for a new file, with the save filled in: no token here, and nothing is sent before "Commit changes" there. It goes to the branch `saves`, which holds nothing but saves: main takes nothing without green tests
+async function upload(text){
+  const t = await packed(text), d = new Date(), two = n => String(n).padStart(2, '0'), name = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}-slot${slot}-seedling${S.returns + 1}.${t.startsWith(PACKED) ? 'txt' : 'json'}`;
+  const page = `https://github.com/${REPO}/new/saves?filename=${encodeURIComponent('saves/' + name)}`, full = `${page}&value=${encodeURIComponent(t)}`, fits = full.length <= URL_MAX;
+  const out = u => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); };
+  const byHand = () => say({h:'The save as text', x:`<p>Copy all of this, then paste it into the empty file on GitHub.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Open GitHub', () => out(page)], ['Cancel']]});
+  guard(say, {h:'Upload to GitHub?', x:`<p>GitHub opens with ${fits ? 'the save filled in' : 'an empty file. The save is too long for the address, so it is copied: paste it there'}. Sign in if it asks, then choose \u201cCommit changes\u201d.</p><p>Everyone can see an uploaded save. It holds the game and the time it was saved, and no name.</p>`,
+    b:[['Open GitHub', () => { if (fits) return out(full); try { navigator.clipboard.writeText(t).then(() => out(page), byHand); } catch (e) { byHand(); } }], ['Cancel']]});
+}
+
 const ACT = {
   grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), spend:() => { const was = {...S.mem}; spendEchoes(S); const got = learned(was); if (got) toast('Remembered: ' + got); }, bark:id => mendBuy(S, id), husk:id => huskBuy(S, id), autoeddy:() => { turnSwitch(S, 'autoEddy', !S.autoEddy); if (S.autoEddy && homeSelf(S)) coreShare(S); },   // the page says that they place themselves, so those already waiting do too
   autonext:() => turnSwitch(S, 'autoNext', !S.autoNext), autohusk:() => { turnSwitch(S, 'autoHusk', !S.autoHusk); if (S.autoHusk && autoHuskOpen(S) && !resting(S)) spendHusks(S); }, graft:id => graft(S, id), untake:id => { if (ungraft(S, id)) rootsByHand(); }, clear:() => { if (clearGrafts(S)) rootsByHand(); },
@@ -1290,18 +1328,15 @@ const ACT = {
     say({over:() => !winterCan(S), live:() => `${S.blaze} ${winterGain(S)} ${S.sec} ${arrived(S)} ${groundGain(S)}`, h:'Let the Eddy touch Selene?', x:() => { const b = winterGain(S), w = S.winters + 1, stay = keepsNext, back = stay(KEEP_FIRE); return `<p>${back ? `${keeps(S, FREE) ? 'Going in sets no new core memories now: she' : 'She'} is turned back and comes out where she went in, with the fire at its kindling again, and this cannot be undone.` : `She is thrown back to year ${YEAR_0}, and this cannot be undone.`}</p><p>${b ? `The core sets <b>${memories(b)}</b> for step ${S.blaze} of the kindled fire. ${stay(FREE) || S.autoEddy && homeSelf(S) ? 'They place themselves.' : 'They are placed on this page.'}` : winterPays(S) ? '' : 'The core sets no core memories this time, because it is not yet a good time.'}${onlyNew() && !keeps(S, FREE) ? (b ? ' ' : '') + newOnly() : ''}</p>
       <p><b>Starts over:</b> sap, growths, roots and rings. ${back ? '' : 'Every section beyond the first, and every page: each has to be earned and opened again. '}${w >= KEEP_HULL ? 'Deadwood' : 'The eighty wounds, deadwood'}${stay(KEEP_BARK) ? ' not yet used.' : ' and all it made on the Bark.'}${stay(KEEP_STUDY) ? ' Study points not yet used.' : ' WARDEN\u2019s studies.'}${stay(KEEP_CREW) ? '' : ' The gardens and every K-7.'} ${stay(KEEP_MEM) ? 'Echoes not yet spent.' : 'Echoes and grafted memory.'} ${back ? 'Every step of the fire since the kindling.' : 'The Hearth Tree\u2019s fire, its kindling and every step since.'}${!watchOpen(S) ? '' : stay(KEEP_HIVE) ? ' The Thorns and their husks.' : ' The Thorns, the fight and their husks. The hive comes back whole, as if it had never met her.'}${landed(S) ? ` The whole site on Tessaly: every building, all that was gathered and every fight won there.${groundGain(S) ? ` The core sets <b>${FOOT(groundGain(S))}</b> for it.` : ' It sets no new footholds.'}` : ''}</p>
       <p><b>Stays:</b> the Ship log, every feat, every core memory, stored time, and all that Selene has learned to do by herself: every switch earned. The core also keeps ${KEPT().filter(x => w >= x[1]).concat(GIFTS.filter(x => x[1] < FREE && stay(x[1]))).map(x => x[0].replace(/^The/, 'the')).join(', ')}.${arrived(S) ? ' The arrival in orbit stays made.' : ''}${S.lone.length ? ' So does what leaving things alone has brought.' : ''}${Object.keys(S.tries).length ? ' So do the rewards of the stray turnings.' : ''}${S.land.n ? ' So does what is attuned to Tessaly, and every foothold.' : ''}</p>${LONE.some(x => loneOn(S, x.id) && whole(S, x.id)) ? '<p>What is left alone in this time through can\u2019t be met any more once she goes in. The stray turnings have taken its place.</p>' : ''}`; }, b:[['Let it touch her', winterNow], ['Hold off']]}); },
-  set(id, v){ SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; soundReady(); musicReady(); }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
+  set(id, v){ const stay = id === 'view' && resized(v); SET[id] = v; put(K.set, JSON.stringify(SET)); applySet(); key = {}; soundReady(); musicReady(); if (stay) stay(); }, flip(id){ ACT.set(id, SET[id] === 'on' ? 'off' : 'on'); },
   slot(i){ if (save() && open(+i)) go('grow'); }, copies(){ listCopies(); },   // not saved: the bar or the pop-up says why, and the game stays
   wipe(){ say({h:`Start slot ${slot} over?`, x:'<p>A new game begins in this slot. The one there now is kept under Safety copies. The other slots stay as they are.</p>', b:[['Keep playing'], ['Start over', () => { if (swap(null)) go('grow'); }, 'warn']]}); },
   updcheck(){ checkUpdate(true); }, updget(){ if (!APP || updBusy) return; if (newest && newest <= mine) return upd(`This is the latest build (${mine}).`); updBusy = true; save(); upd('Downloading\u2026'); APP.downloadUpdate(APK); },
-  share(){ if (!save() && halted) return; APP.shareFile(`selene-loop-slot${slot}-seedling${S.returns + 1}.json`, signed(S)); },
+  share(){ if (!save() && halted) return; const n = `selene-loop-slot${slot}-seedling${S.returns + 1}.json`; if (APP) APP.shareFile(n, signed(S)); else download(n, signed(S)); },
+  file(){ pickFile(); }, upload(){ if (!save() && halted) return; upload(signed(S)); },
   copy(){ if (!save() && halted) return; const t = signed(S), show = () => say({h:'The save as text', x:`<p>Copy all of this and keep it somewhere safe.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Done']]});
     try { navigator.clipboard.writeText(t).then(() => toast('Save copied'), show); } catch (e) { show(); } },
-  paste(){ say({h:'Load from text', x:`<p>Paste a saved game. Both games are shown side by side before anything is loaded into slot ${slot}.</p><textarea id="in" aria-label="Saved game text"></textarea>`, b:[['Look at it', () => {
-      const c = read($('in').value.trim(), ''); if (c.newer) return say({h:'This save needs a newer version', x:`<p>It was written by a later version of the game (save format ${esc(c.v)}, this one reads up to ${VERSION}). Nothing was changed. ${APP ? 'Get the update under More first.' : 'Load this page again to get the newest version.'}</p>`});
-      if (c.err) return say({h:'This save can\u2019t be opened', x:`<p>This version of the game can\u2019t open it. Nothing was changed.</p>`});
-      if (!c.s) return say({h:'That isn\u2019t a save', x:'<p>The text couldn\u2019t be read as a saved game. Nothing was changed. Check that all of it was copied.</p>'});
-      say({h:`Load it into slot ${slot}?`, x:versus(c, 'The text'), b:[['Load it', () => load(c)], ['Keep this game']]}); }], ['Cancel']]}); },
+  paste(){ say({h:'Load from text', x:`<p>Paste a saved game. Both games are shown side by side before anything is loaded into slot ${slot}.</p><textarea id="in" aria-label="Saved game text"></textarea>`, b:[['Look at it', () => { unpacked($('in').value, x => lookIn(x, 'The text', 'Check that all of it was copied.')); }], ['Cancel']]}); },
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;

@@ -1,6 +1,6 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0 and 0.79.0: what older builds up to 0.36.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0 and 0.80.0: what older builds up to 0.39.0 do with a newer save.
 
 **Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
 
@@ -57,3 +57,9 @@ Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0 and 0.7
 **Going back past 0.72.0:** nothing is lost. The save is the same; the volume is forgotten.
 
 **Going back past 0.71.0:** nothing is lost. The save is the same; the switches share evenly again.
+
+**Going back past 0.37.0:** a game that has not been in orbit loads as ever. One that has been there is saved in a new format: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.37.0 there, or stay on 0.37.0.
+
+**Going back past 0.38.0:** a game that has never begun a challenge loads as ever. One that has is saved in a new format: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the first challenge there, or stay on 0.38.0.
+
+**Going back past 0.39.0:** a game that has never begun a second or third round loads as ever. One that has is saved in a new format: 0.38.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that round there, or stay on 0.39.0.

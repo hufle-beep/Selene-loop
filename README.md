@@ -11,7 +11,7 @@ A K-7 is a seedling grown for a single task. Year 120 of 480: a meteor shower ha
 - **In the browser:** https://hufle-beep.github.io/Selene-loop/ (on a phone or a PC; after the first visit it also works offline).
 - **Android app:** [SeleneLoop.apk](https://github.com/hufle-beep/Selene-loop/releases/download/android-latest/SeleneLoop.apk). Open the file on the phone to install it. The app finds its own updates under **More**.
 
-The game saves by itself, in the browser or in the app. The two don't share saves; **More → Copy this save** moves one or keeps it safe. Older states are under **More → Safety copies**. Soft sounds and calm music can be switched on under **More → Sounds** and **Music**, each with a volume slider; both start off.
+The game saves by itself, in the browser or in the app. The two don't share saves; **More → Saves** writes one to a file or copies it as text, and loads it again on the other side. **Upload to GitHub** there puts one, open to everyone, into this repository's branch `saves`. **More → Display size** makes everything smaller. Older states are under **More → Safety copies**. Soft sounds and calm music can be switched on under **More → Sounds** and **Music**, each with a volume slider; both start off.
 
 ## How it works
 

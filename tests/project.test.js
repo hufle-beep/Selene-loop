@@ -74,3 +74,20 @@ test('the app gets every folder the offline list names, or it would miss files',
   assert.deepEqual(/cp -r ([\w ]+) "\$A\/"/.exec(y)[1].split(' ').sort(), dirs); assert.deepEqual(/\(\?:([\w|]+)\)/.exec(y)[1].split('|').sort(), dirs); for (const d of dirs) assert.ok(y.includes(`- '${d}/**'`), d);
 });
 test('the seven sounds and the music are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(); assert.deepEqual(f, walk('sounds').sort()); const m = f.splice(f.indexOf('sounds/leaves.mp3'), 1); assert.ok(m[0] === 'sounds/leaves.mp3' && fs.statSync(path.join(root, m[0])).size < 1700000 && !read('sw.js').includes(`'${m[0]}'`), 'the music is there, and not in the offline list'); assert.ok(f.length === 7 && f.reduce((a, x) => a + fs.statSync(path.join(root, x)).size, 0) < 110000); });
+
+// 0.80.0
+test('an uploaded save can be read again, and no job on GitHub runs for the branch it goes to', () => {
+  const f = path.join(fs.mkdtempSync(path.join(require('os').tmpdir(), 'sl-')), 'x.txt'), raw = read('tests/fixtures/v9-halls.json').trim(), get = t => { fs.writeFileSync(f, t); return execSync(`node tools/unpack.js "${f}"`, {cwd:root}).toString().trim(); };
+  assert.equal(get('SEL1:' + require('zlib').gzipSync(raw).toString('base64') + '\n'), raw); assert.equal(get(raw), raw); assert.throws(() => execSync(`node tools/unpack.js "${f}"`, {cwd:root, stdio:'pipe', input:''}) && get('hello'));
+  assert.ok(read('js/app.js').includes("const PACKED = 'SEL1:'") && read('js/app.js').includes('/new/saves?filename='));
+  for (const y of fs.readdirSync(path.join(root, '.github/workflows'))) { const on = /^on:\n([\s\S]*?)\n(?=\w)/m.exec(read('.github/workflows/' + y))[1]; assert.ok(/branches: \[main\]/.test(on) && !/saves/.test(on), y); }
+});
+test('a length that goes by the window is divided by the display size, or zoom would shrink it twice', () => {
+  for (const f of ['css/style.css', 'css/art.css']) for (const [m] of read(f).matchAll(/(?:[\d.]+d?v[wh]\b|env\([^)]*\))(?!\/var\(--z,1\)).{0,20}/g)) assert.fail(`${f}: ${m}`);
+  assert.equal([...read('js/app.js').matchAll(/scrollY/g)].length, 1, 'only scrolledBy reads scrollY');
+});
+test('no name of the rules is taken again on the screen: it would hide the one the screen means', () => {   // 0.80.0: a second PACK named the boarders of a ground "6 of SEL1:"
+  const flat = x => { let d = 0, q = '', o = ''; for (let i = 0; i < x.length; i++) { const c = x[i]; if (q) { if (c === '\\') i++; else if (c === q) q = ''; } else if (/['"`]/.test(c)) q = c; else if (/[([{]/.test(c)) d++; else if (/[)\]}]/.test(c)) d--; else if (c === ';' && !d) break; else if (!d) o += c; } return o; };   // what stands outside brackets, up to the end of the statement
+  const names = f => [...read(f).matchAll(/^(?:async )?(const|let|var|function)\*? ([^\n]*)/gm)].flatMap(([, k, x]) => k === 'function' ? [/^\w+/.exec(x)[0]] : [...flat(x).matchAll(/(?:^|, )(\w+)(?= =|,|$)/g)].map(m => m[1])), mine = new Set(names('js/app.js'));
+  assert.ok(mine.size > 200 && mine.has('PACKED'), mine.size); assert.deepEqual(['js/rules.js', 'js/story.js', 'js/ship-mesh.js'].flatMap(names).filter(n => mine.has(n)), []);
+});
