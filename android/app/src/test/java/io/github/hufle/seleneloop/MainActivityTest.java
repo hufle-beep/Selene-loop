@@ -16,6 +16,9 @@ import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 
+import androidx.core.content.FileProvider;
+
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -35,7 +38,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -96,6 +101,15 @@ public class MainActivityTest {
                 }
             });
         } catch (Error alreadyThere) { }
+    }
+
+    /** FileProvider keeps the app's folder for as long as the program runs. On a phone it never changes; here every test has a new one. */
+    @Before public void newFolder() throws Exception {
+        for (Field f : FileProvider.class.getDeclaredFields()) {
+            if (!Modifier.isStatic(f.getModifiers()) || !Map.class.isAssignableFrom(f.getType())) continue;
+            f.setAccessible(true);
+            ((Map<?, ?>) f.get(null)).clear();
+        }
     }
 
     private ActivityController<Watched> c;
@@ -291,7 +305,9 @@ public class MainActivityTest {
     @Test public void onlyTheNewestSharedFileIsKept() throws Exception {
         start(null);
         bridge("shareFile", "a.json", "1");
+        assertEquals(Intent.ACTION_CHOOSER, shadowOf(a).getNextStartedActivity().getAction());
         bridge("shareFile", "b/../c.json", "2");
+        assertEquals(Intent.ACTION_CHOOSER, shadowOf(a).getNextStartedActivity().getAction());
         File[] f = new File(a.getCacheDir(), "shares").listFiles();
         assertNotNull(f);
         assertEquals(1, f.length);
