@@ -329,3 +329,16 @@ Visits that begin in the evening gain least on the way to orbit: the nights with
 - Length of the Roots page at 1366 wide: 1,600 at 100%, 1,441 at 90%, 1,283 at 80%, 1,125 at 70%, 966 at 60%. The small text size alone: 1,562.
 - Scripts and pictures: `save-files/` in the shared folder.
 - Help about closed pages: `glowLast` lists what the lights name.
+
+## Feats, and the larger unit for sap, moved word for word from the handover on 2026-12-28
+### Feats and the first hour (0.33.0, 0.44.0, 0.45.0)
+- Tests: `feats`.
+- **Feats:** `FEATS` in `rules.js`, 72 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV`: ×10 for every `FEAT_TEN` 24. **More feats:** at the end of the list. `far`: met in the normal game from orbit on (`farOpen`); `unit`: counted in `SAP_BIG`.
+- `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and the 24 of 0.33.0 once through the Eddy (`fromSave`).
+- Growths shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones once no pop-up or other word shows.
+
+### The larger unit for sap (0.37.0, raised in 0.52.0)
+- Tests: the end of `rules.test.js` and `saves.test.js`, `leaving` in `browser.js`. Script: `bigger-sap/`.
+- **`S.big`:** from orbit on, for good, `life.sap`, `life.made`, `best`, `sapAll`, `hist[].sap`, `trip.best` and `trips[].s.best` count in units of `SAP_BIG` (2^997, about 1.34e300; 2^665 until 0.51.0, `BIG_WAS`). `bigSap` turns them over once, at the end of the pulse in which `arrived` is true. The ceiling is about 1.3e600. **A number holds no more than 1.8e308, so a third step needs another way to count.** A power of two never rounds, so play stays the same to the last digit.
+- **Every price or goal in sap is divided by `sapU(S)`, and sap is shown by `fmtSap(S, x)`, never `fmt`.** Bars use `logSap`. A new entry that holds sap goes into `bigSap`, and one kept across the change (as in `catchUp`) needs its unit beside it.
+- Saves: version 7 with `big` when either of its games counts so; all others are written as before. `widen` turns versions 3 to 6 with `big` over on loading. Older builds call a version 7 save newer and leave it alone.

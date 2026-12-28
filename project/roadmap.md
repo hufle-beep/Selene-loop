@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.85.0). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.85.0, new places for the open items). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -8,53 +8,54 @@ Last updated: 2026-12-28 (0.85.0). **The game runs at double speed for now: see 
 
 ## For the owner, at any time
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
+- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most, and it comes best before step 2. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## Before the story goes on
-### 1. Story and advice that fit how the game is played
-Done with 0.65.0. Open, options later:
+### 1. New things are seen
+- **A light on anything new** until its page is opened (Q17): with visits, 37 of 41 upgrades and 7 of 8 switches open while nobody looks (0.81.0).
+- **Headings inside the FAQ:** "What are husks for?" would move up from 1,765 to 1,072 px, the page gets 290 px longer. Measured: https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; scripts: `more-tab/`.
+- **Filters in the Ship log** (Q31), and one line about a word such as "echoes" at a tap (V10). Not measured.
+- **A stop in time away that is used at once:** 6 to 14 taps in 8 hours; most of its gain came without taps in 0.75.0 (0.74.0).
+- **What closed things ask for** (Q22): goes against the owner's wish that closed things stay out of sight.
+
+### 2. The app and the screen
+- **The phone's back button** leads to the background from every page, also from those under More. Needs a change to the app itself.
+- **Opening a save from the phone's file list:** the app doesn't offer itself for files.
+- **The empty sides of a wide screen:** 42% at 1,920 wide, 18% at 1,366 (0.81.0).
+- **Tests for the app's own code:** there are none, GitHub only compiles it.
+- **A choice between smooth and saving** (Q34): waits for the battery test on the owner's phone.
+- **Settings and pop-ups that do nearly the same:** the four pop-ups went with 0.75.0, and 0.85.0 sorted the settings.
+- **A switch for each sound:** sounds and music each have a switch and a volume slider.
+
+### 3. Story and advice, the rest
 - **Moments missed while away:** with returns by themselves "A stranger it knows" was told in 1 of 4 games with visits, "It remembers lying down" in 3 of 4 (0.64.0). Both are told only while they are fresh.
 - **Returning at once** is measured up to orbit only; after orbit it is not.
-
-### 2. Small leftovers from earlier pushes
-Done with 0.66.0. Open, options later:
 - **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
-- **More** (0.85.0), open, options later: the phone's back button leads to the background from every page, also from those under More; headings inside the FAQ. Measured: https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; scripts: `more-tab/`.
-- **Save files and sizes** (0.80.0), open, options later: opening a save straight from the phone's file list, the empty sides of a wide screen.
+### 4. The other numbers explained
+Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.0 (Q10): 39 more lines in orbit. Numbers: https://claude.ai/artifact/3wshF7K7RoNCGymkPVf4zU.
 
-### 3. More sound
-Done with 0.67.0, 0.68.0 (music) and 0.72.0 (a volume slider each). Open, options later: a switch for each sound, a piece of music for each act, music that changes with the game.
+### 5. Upgrades after orbit
+- **What the idle ones do after orbit:** leaving one out moves orbit by 0.05 h or less for 18 of 63, and three of the 18 open only in orbit (0.81.0, `after-081/ban.txt`). The other 15 have to be measured after orbit.
+- **The fall within the third turnings:** 8.2 to 4.1 h. The order was the best of all 120 (0.79.0), and none of the five leaves anything of its part.
+- **Buying by hand in steps** (Q32), **a bonus for unspent points** (N52): both work against the switches.
 
-### 4. Seeing ahead
-Stored time that stops is done with 0.70.0, with a pause button and a slider; both are in reach on every page since 0.72.0, and Pause also stops time away used at once. The first half is done with 0.69.0: the time to the next goal, what holds it up, the switches that are off, and the same after a long break. The numbers explained are done with 0.73.0, for sap; echoes, deadwood, study points, K-7s and the fire could follow in the same form (39 more lines in orbit). Still open (numbers: https://claude.ai/artifact/D4KW4F6uHKs2inNEpJgc4r):
-Switches that turn themselves on, and the trap of returns without echoes, are done with 0.75.0. The Eddy's switch would do it too: orbit with visits after 12.5 h in place of 15.4. Everything left of steps 4 to 6, measured on 0.74.0: https://claude.ai/artifact/Ffvi5X2g54Kpk8joyoZKa7; scripts: `after-074/`.
-- **A stop in time away that is used at once.**
-- Not looked at yet: the finds Q11, Q12, Q17, Q18, Q20 and Q22.
-- **Battery** of the look ahead on a real phone.
-
-### 5. Upgrades that do too little
-The first part is done with 0.71.0: the switches choose better. All upgrades were measured on 0.70.0: https://claude.ai/artifact/3SWxzXY7FrDTvfJMHpoiDq; scripts: `weak-upgrades/` in the shared folder. Still open, options later:
-- **Done with 0.79.0:** a use for idle upgrades, the two garden posts, and a new order for the first three rounds of the turnings. All parts measured on 0.78.0: https://claude.ai/artifact/C9fUkvAgRwMzWBjqGceCfd; scripts: `idle-weak-dips/`.
-- **Done with 0.81.0:** the weak places of the core later, and the last two turnings of round 3 harder. Close planting and Resin salve are closed: since 0.79.0 both do their work. All parts: https://claude.ai/artifact/95hR3twyEDcWrpCATHzTBn; scripts: `step5-rest/`.
-- **The fall within round 3** is smaller, 8.2 to 4.1 h (8.4 to 3.3 before).
-- **The Eddy's switch turning itself on:** orbit after 5.9 h at any start time, in place of 12.9 h with visits from 22:00 (0.79.0; the owner left it off).
-
-### 6. Checks to trust before the next big save change
-Done with 0.84.0: the full check and GitHub's tests run side by side, and four gaps in the tests of the code that saves are looked at. Done with 0.76.0: the quick tests run on GitHub before every merge, old saves are compared under the old and the new rules, 2 h is the limit for a wait with nothing new, two gaps in the tests about saves are closed. The rule on GitHub that refuses a merge without green tests is active on `main` since 2026-12-27. Still open, options later:
-- **The browser checks on GitHub:** only the quick tests run there.
-- **48 hours away worked out at once** take 29 s here and 23 s on GitHub, 40 allowed (0.83.0 the same; 18 s at 0.77.0, before the double speed).
-- **Two tabs opened in the same moment** can both stop, and one has to be told "Play here instead" (0.76.0). Nothing is lost.
-- **Two halts of the full check** at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs, and at 0.72.0 a page that was not there after a reload, in `saves`.
-- **Planted faults for the code that saves the game:** done by hand twice (18 of 188 possible, 0.74.0, `after-074/`; 36 of 201, 0.81.0, `after-081/`); `tools/mutate.js` covers the rules alone.
-- A check for upgrades that do nothing (measured for 0.75.0: 11, `after-075/`).
-- Settings and pop-ups that do nearly the same, merged before Act IV adds more.
+### 6. Checks before the next big save change
+- **The browser checks on GitHub:** only the quick tests run there. The time they would take is unknown.
+- **48 hours away worked out at once** take 29 s here and 23 s on GitHub, 40 allowed (0.83.0; 18 s at 0.77.0, before the double speed).
+- **Two tabs opened in the same moment** both stop 9 of 10 times, never when 0.1 s apart, and one has to be told "Play here instead" (0.81.0). Nothing is lost.
+- **Rare halts of the full check:** two at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs; at 0.72.0 a page that was not there after a reload, in `saves`; at 0.78.0 a pop-up in `act2` that never stood still, not seen again in 7 runs.
+- **Planted faults for the code that saves the game:** done by hand twice (`after-074/`, `after-081/`); `tools/mutate.js` covers the rules alone.
+- **Checks for balance** (U2-U4, U6): a table of first times (script: `after-081/firsts.js`), a check for idle upgrades (`after-081/ban.js`), the way without each system, prices worked back from hours.
 
 ## The end of Act III and the start of Act IV
 Act III so far (0.60.0 to 0.62.0): owner's pick "One site, five years"; plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder. The voyage's 480 years are used up at Tessaly, and all 3,112 sleep until everything stands (owner, 2026-12-26).
 
 ### 7. The colonists wake
 Now that the site can stand whole. To look at there: their own small stories, a calendar for the years after landing, one great work that takes a long time.
+- **Room for a new page:** Selene's bar has ten buttons of 36 to 39 px on a phone (0.74.0), so an eleventh needs another way.
+- **Music for each act,** and music that changes with the game.
+- Finds: names that change with mastery (V9), one trait that never starts over (N50), a garden that asks when to pick (N33), strands that need care (N34). The last two reward playing by hand, against the direction above.
 
 ### 8. What the likeness means
 The likeness of the wildlife to the boarders is an open question since 0.62.0. To look at there: a page of what is known and what is still a question.
@@ -63,30 +64,36 @@ The likeness of the wildlife to the boarders is an open question since 0.62.0. T
 - **Farming the Eddy, for later chapters (owner, 2026-12-23; the owner decides the structure of Act III first):** once the colony stands, Selene farms the Eddy and grows into its mothership and warship. Its bonuses: more levels to unlock in every upgrade category, one more growth, and maybe a category for weapon systems and a starfighter bay. Husk upgrades should also reach the growths somehow, maybe through a central node that makes everything else more efficient (Act III).
 - **Sap past 1.3e600 first:** it needs a new save version. The ceiling matters only with all 23 turnings won, after about five days at home (0.63.0).
 - To look at there: depths with a rule each, the hull with places for weapons, patrols, standing orders for WARDEN.
+- **The trial of 2026-12-24:** eight depths, each harder than the last. The easiest setting mapped all in 1.6 h, a harder one took 44 h (0.29.3, always open); the next try lies between. Numbers and scripts: `act3-structure/`.
+- Finds new here: N16, N17, N29, N35, N37, N39, N43, N49, N51, N54, N68, and a clock that wears down (N46), which would punish time away.
 
 ### 10. Husks for all of Selene
 - **Waits for Act III: husks for all of Selene** (owner's pick, 2026-12-24; measurements in the shared folder, `husks-selene/`): a category for each tab and resource, with several levels each. Since 0.29.0 husks strengthen the Thorns alone until Tessaly, and the core holds what they gave Selene; upgrades for all of her would come after Tessaly.
+- **Pictures first:** every painted place in the menus is taken, so new upgrades need new pictures, drawn on the owner's computer. Core memories that let an old upgrade work twice (N72) need none.
+- Categories for pulse speed, K-7 growth, study points and echoes did almost nothing after Tessaly (0.29.3).
 
 ### 11. The boarders
 - **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
 - The boarders can't leave the Eddy, and the anomaly on the chart of the system is unexplained (0.54.0).
 - To look at there: traits, warnings, regions to guard.
+- **To settle there:** an early idea of the owner's (2026-12-23) had invaders reach the planet from a direction the Eddy does not touch. Later the same day the owner decided that boarders can't leave the Eddy.
 
 ## The 169 finds from other games
 The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm9bRTYu1zb87CusqaZj9j. A place at a step means the find is looked at there, and says nothing about building it. A test holds that none gets lost: a find that is built or closed moves to that line.
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q4, Q8, Q9, Q21, Q41, U7, N5-N7, N21, N23, N25, N38, N45, N67, W1, W13 |
-| Step 1 | V2 |
-| Step 4 | Q7, Q10-Q12, Q15, Q17, Q18, Q20, Q22 |
-| Step 6 | U2-U6, U8 |
-| Step 7 | N41, N53, V6, V11, V12, W36 |
+| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q18, Q20, Q21, Q29, Q41, U5, U7, U8, V2, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13 |
+| Step 1 | Q17, Q22, Q31, V10 |
+| Step 2 | Q34 |
+| Step 4 | Q10 |
+| Step 5 | Q32, N52 |
+| Step 6 | U2-U4, U6 |
+| Step 7 | N33, N34, N41, N50, N53, V6, V9, V11, V12, W36 |
 | Step 8 | V5, W11 |
-| Step 9 | Q2, Q5, Q6, Q16, Q19, Q23-Q28, Q30, Q33, N4, N14, N15, N18, N22, N24, N26, N27, N31, N36, N40, N47, N70, W2, W3, W5, W7, W10, W16, W18-W20, W26, W27, W29, W30, W33, W35, V1, V3, V4, V7, V8, U1 |
-| Step 10 | N19, N20, W14, W17 |
+| Step 9 | Q2, Q5, Q6, Q16, Q19, Q23-Q28, Q30, Q33, N4, N14-N18, N22, N24, N26, N27, N29, N31, N35-N37, N39, N40, N43, N46, N47, N49, N51, N54, N68, N70, W2, W3, W5, W7, W10, W16, W18-W20, W26, W27, W29, W30, W33, W35, V1, V3, V4, V7, V8, U1 |
+| Step 10 | N19, N20, N72, W14, W17 |
 | Step 11 | Q14, N8-N13, N42, N48, N71, W4, W6, W8, W9, W12, W15, W21-W25, W28, W31, W32, W34 |
-| Open, no step yet | Q29, Q31, Q32, Q34, N16, N17, N28, N29, N33-N35, N37, N39, N43, N44, N46, N49-N52, N54, N68, N69, N72, V9, V10 |
 | Closed | Q35-Q40, N30, N32, N55-N66, W37-W41 |
 
 ## Looked at and dropped
@@ -113,3 +120,6 @@ Owner, 2026-12-28: everything goes twice as fast while the game is in developmen
 2. In the tests: the line in `rules.test.js` that holds `FAST`, the pulse lengths in `browser.js`, and the times in `pacing.test.js` (at normal speed as of 0.77.0: commit `47f120f`; measure what was built since).
 3. "Quickest" and the times of turnings won keep what was reached at double speed. Whether they are cleared is a question for then.
 4. Numbers in the notes from 0.78.0 on are at double speed, older ones at normal speed.
+5. The Eddy's switch turning itself on: the owner left it off (0.79.0). At double speed, orbit with visits from 22:00 comes after 12.9 h, and after 5.8 h with it (0.81.0). Nights weigh differently at normal speed, so ask again then.
+6. The Watch and the chart of the system were never doubled, so their share of the way changes again.
+7. "Quickest" also keeps times won before 0.77.0, when eight turnings were easier.
