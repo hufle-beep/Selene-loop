@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.83.0:** nothing is lost. The save is the same; won stray turnings look like the others again.
+
 **Going back past 0.82.0:** nothing is lost. The save is the same; the stray turnings have their old names and a card each.
 
 **Going back past 0.81.0:** nothing is lost. The save is the same; the core’s button fills every place evenly again, and the last two turnings of round 3 leave a tenth.

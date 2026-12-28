@@ -3,6 +3,7 @@
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
 ## Done since
+- 0.83.0: stray turnings already won are grey, with a check mark.
 - 0.81.0: weak places of the core later, round 3 harder; Close planting and Resin salve closed (step 5).
 - 0.79.0: a use for idle upgrades, and a new order for the turnings (step 5).
 - 0.78.0: everything at double speed while in development.
