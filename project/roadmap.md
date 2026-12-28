@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.85.0, new places for the open items). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.86.0, new things are seen). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -12,10 +12,11 @@ Last updated: 2026-12-28 (0.85.0, new places for the open items). **The game run
 
 ## Before the story goes on
 ### 1. New things are seen
-- **A light on anything new** until its page is opened (Q17): with visits, 37 of 41 upgrades and 7 of 8 switches open while nobody looks (0.81.0).
-- **Headings inside the FAQ:** "What are husks for?" would move up from 1,765 to 1,072 px, the page gets 290 px longer. Measured: https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; scripts: `more-tab/`.
-- **Filters in the Ship log** (Q31), and one line about a word such as "echoes" at a tap (V10). Not measured.
-- **A stop in time away that is used at once:** 6 to 14 taps in 8 hours; most of its gain came without taps in 0.75.0 (0.74.0).
+Done with 0.86.0 but for what the owner did not pick (numbers: https://claude.ai/artifact/Woo9T9WuY86nYHiC4T4oC6):
+- **Chapters in the Ship log** (Q31): 80 stories are 39,311 px; a chapter would be 4,404 to 9,543.
+- **Headings inside the FAQ:** 35 of 39 questions would move down.
+- **One line about a word at a tap** (V10): the FAQ's search finds each of 13 words; four have no question of their own.
+- **More stops in time away:** nine more gain 0.16 h.
 - **What closed things ask for** (Q22): goes against the owner's wish that closed things stay out of sight.
 
 ### 2. The app and the screen
@@ -83,8 +84,8 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q18, Q20, Q21, Q29, Q41, U5, U7, U8, V2, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13 |
-| Step 1 | Q17, Q22, Q31, V10 |
+| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q17, Q18, Q20, Q21, Q29, Q41, U5, U7, U8, V2, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13 |
+| Step 1 | Q22, Q31, V10 |
 | Step 2 | Q34 |
 | Step 4 | Q10 |
 | Step 5 | Q32, N52 |
