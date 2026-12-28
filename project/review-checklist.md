@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.90.0 (cold review and the full check): a limit lowered by an update cuts levels for good on loading, while the note on going back promises them again.
 - 0.88.0 (cold review): notes that keep telling the old rule; a clean-up for one way only.
 - 0.81.0 (cold review): a share set to 0 makes a helpful switch and its advice harmful; a page with nothing left to buy still says how.
 - 0.79.0 (cold review): a need worked out anew each pulse, which a move just before the end makes smaller for free.
@@ -68,4 +69,3 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.12.0 (cold review): a new use for something one post brings makes a loop that sharing out hides, so measure every post; a panel that opens half behind the bottom bar, which a check for sideways overflow lets pass.
 - 0.11.0 (cold review): a longer line in the fixed top bar that wraps on phones, which the layout check lets pass; a help line missing from its page key.
 - 0.10.0 (cold review): averages that hide a jump at the evening's edge; players who do almost nothing at the start.
-- 0.9.0 (cold review): automation that goes on paying for something that has stopped working; a story text that names a switch some players don't have yet; a new factor shown in one place and tested only there.

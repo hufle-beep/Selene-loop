@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.89.0, the other numbers explained). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.90.0, upgrades after orbit). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -37,9 +37,10 @@ Done with 0.89.0 but for what the owner did not pick (numbers: https://claude.ai
 - **What is behind the length of a pulse and its counts, husks, and the materials on Tessaly:** not measured, open, options later.
 
 ### 5. Upgrades after orbit
-- **What the idle ones do after orbit:** leaving one out moves orbit by 0.05 h or less for 18 of 63, and three of the 18 open only in orbit (0.81.0, `after-081/ban.txt`). The other 15 have to be measured after orbit.
-- **The fall within the third turnings:** 8.2 to 4.1 h. The order was the best of all 120 (0.79.0), and none of the five leaves anything of its part.
-- **Buying by hand in steps** (Q32), **a bonus for unspent points** (N52): both work against the switches.
+Done with 0.90.0 but for what the owner did not pick (numbers: https://claude.ai/artifact/T127TSA6p95WsESDrhLGJq):
+- **Level decks that strengthen everything:** a day at home would reach 1e283 sap in place of 1e275.
+- **The pairs** take less from one to the next, 4.6 to 2.3 h: open, options later.
+- **Half the roots,** the second turning, takes 7.3 or 10.4 h, always open, depending on when she goes through the Eddy (7.8 until 0.89.0): open, options later.
 
 ### 6. Checks before the next big save change
 - **The browser checks on GitHub:** only the quick tests run there. The time they would take is unknown.
@@ -85,18 +86,17 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q17, Q18, Q20, Q21, Q29, Q41, U5, U7, U8, V2, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13 |
+| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q17, Q18, Q20, Q21, Q29, Q32, Q41, U5, U7, U8, V2, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13 |
 | Step 1 | Q22, Q31, V10 |
 | Step 2 | Q34 |
 | Step 4 | Q10 |
-| Step 5 | Q32, N52 |
 | Step 6 | U2-U4, U6 |
 | Step 7 | N33, N34, N41, N50, N53, V6, V9, V11, V12, W36 |
 | Step 8 | V5, W11 |
 | Step 9 | Q2, Q5, Q6, Q16, Q19, Q23-Q28, Q30, Q33, N4, N14-N18, N22, N24, N26, N27, N29, N31, N35-N37, N39, N40, N43, N46, N47, N49, N51, N54, N68, N70, W2, W3, W5, W7, W10, W16, W18-W20, W26, W27, W29, W30, W33, W35, V1, V3, V4, V7, V8, U1 |
 | Step 10 | N19, N20, N72, W14, W17 |
 | Step 11 | Q14, N8-N13, N42, N48, N71, W4, W6, W8, W9, W12, W15, W21-W25, W28, W31, W32, W34 |
-| Closed | Q35-Q40, N30, N32, N55-N66, W37-W41 |
+| Closed | Q35-Q40, N30, N32, N52, N55-N66, W37-W41 |
 
 ## Looked at and dropped
 Closed on 2026-12-27 (owner), numbers from 0.63.0, https://claude.ai/artifact/5GwDCb1i9PcUsp6xUVV3Uu:

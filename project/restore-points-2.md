@@ -1,6 +1,14 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0 and 0.81.0: what older builds up to 0.41.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0 and 0.90.0: what older builds up to 0.45.1 do with a newer save.
+
+**Going back past 0.45.1:** nothing is lost. Older builds take root points back all at once only.
+
+**Going back past 0.45.0:** older builds load the save, but drop the 24 feats after orbit, so all sap at home is up to ten times less. Back in 0.45.0 they are met again as their goals are reached.
+
+**Going back past 0.43.0:** nothing is lost. A pulse counts as often as before again.
+
+**Going back past 0.42.0:** nothing is lost. The Eddy takes all it took before, and core memories have to be placed by hand again.
 
 **Going back past 0.41.0:** a game that has never begun one of the eight new turnings loads as ever. One that has is saved in a new format: 0.40.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that turning there, or stay on 0.41.0.
 
