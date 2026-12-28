@@ -302,8 +302,8 @@ const TABS = ['grow', 'roots', 'grafts', 'bark', 'mind', 'gardens', 'log', 'more
     }
   };
   const views = async list => {   // 0.80.0: the display size
-    for (const [w, h, f] of list || [[390, 844, 'v9-halls'], [360, 700, 'v2-storey'], [1366, 650, 'v9-halls'], [1920, 950, 'v9-halls'], [844, 390, 'v2-storey']]) {   // every display size, on every page
-      const p = await page(w, h, fix(f), {story:'log', gone:'keep'}); await clear(p); await p.evaluate(() => { K7.halted = true; K7.go('more'); }); const full = await p.evaluate(() => document.documentElement.scrollHeight);
+    for (const [w, h, f] of list || [[390, 844, 'v9-halls'], [360, 700, 'v2-storey'], [1366, 650, 'v9-halls'], [1920, 950, 'v9-halls'], [844, 390, 'v2-storey']]) {   // every display size, on every page. Some time is stored from the start: on a slow machine a standstill is stored on the way, and its line makes the page longer
+      const p = await page(w, h, fix(f), {story:'log', gone:'keep'}); await clear(p); await p.evaluate(() => { K7.S.bank = Math.max(K7.S.bank, 1000); K7.halted = true; K7.go('more'); }); const full = await p.evaluate(() => document.documentElement.scrollHeight);
       for (const v of ['90', '80', '70', '60', '100']) {
         await p.evaluate(v => { K7.halted = false; const e = document.querySelector(`[data-act=set][data-id=view][data-v="${v}"]`); e.scrollIntoView({block:'center'}); window.top_ = e.getBoundingClientRect().top; }, v); await p.click(`[data-act=set][data-id=view][data-v="${v}"]`); await p.evaluate(() => { K7.halted = true; });
         const near = await p.evaluate(v => { const r = document.querySelector(`[data-act=set][data-id=view][data-v="${v}"]`).getBoundingClientRect(); return [r.top, window.top_]; }, v); ok(Math.abs(near[0] - near[1]) < 3, `${w} wide: the button tapped for ${v}% stays where it was: ${near}`);
