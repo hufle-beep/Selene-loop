@@ -1,8 +1,9 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.77.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
-const PULSE_MS = 5000, PULSE_MIN = 100;
+const VERSION = 9, BUILD = '0.78.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+// While the game is in development everything on the Heartwood's beat and on Tessaly goes FAST times as fast (owner, 2026-12-28), so that a test play takes days. Back to 1 when the game is finished: roadmap.md, at its end
+const FAST = 2, PULSE_MS = 5000 / FAST, PULSE_MIN = 100 / FAST;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
 const BANK_MAX = 48 * 3600000, BANK_WAS = 72 * 3600000, PACES = [1, 2, 5, 10, 20, 50];     // stored time: at most 48 hours, BANK_WAS until 0.39.0 (who had more keeps it until it is used), and the speeds that use it: see paceOpen
 const RING_GROW = 1.14;                 // each ring this life makes every growth this much stronger
@@ -10,7 +11,7 @@ const RET_AT = 10;                      // returns, the last part of Act I's cor
 const NEED_BASE = 60;                   // rings needed to return: 60, then more and more after each return: +1, +1, +2, +2, +3, +3 ... (owner, 2026-12-23)
 const needAt = n => NEED_BASE + Math.floor((n + 1) * (n + 1) / 4);   // after n returns; the Eddy starts the count over
 const ECHO_K7 = 2;                      // each tended K-7 brings this many times the echoes of the rings
-const SLOW_MS = 600000;                 // in orbit, a pulse ring that takes longer than this brings up the hint to return
+const SLOW_MS = 600000;                 // real time, also while FAST is 2: in orbit, a pulse ring that takes longer than this brings up the hint to return
 const HULL = 80;                        // meteor wounds to mend before the ward-lock lifts; after them the same work is called pruning, cut by cut (texts only)
 
 // Each growth makes the one before it; the first makes sap. Ids never change: saves use them.
@@ -476,7 +477,7 @@ const STANDS = [{id:'reach', name:'Long reach', txt:'The Thorns strike first, fr
 // Ground memories (owner, 2026-12-26: "The site doesn't stay, since time resets, though Selene learns"). The Eddy takes the site and pays for its steps, STEPS a year: 1 for the first, 2 for the second and so on, only for steps past her furthest.
 // They are placed like core memories, the next level one dearer than the last. Paid in full each time, eight quick trips halved the way to the fifth year (measured).
 const GROUND = [{id:'grow', name:'Quick grain', txt:'Her seeds have grown here before. Every building grows faster.'}, {id:'forage', name:'Forest paths', txt:'The K-7s know where the forest keeps things. More forage.'}, {id:'crystal', name:'Crystal sense', txt:'They know which roots the crystals grow under. More crystals.'}, {id:'wood', name:'Ready billets', txt:'The wood is cut before it is asked for. More wood.'}, {id:'guard', name:'Old watch', txt:'The Thorns have stood on this ground before. A stronger guard.'}], GROUND_V = 1.3, STEPS = 4;
-const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), forage:y ? 60 : 0, crystal:0, wood:y ? 40 : 0, wild:0, hit:0, xp:0, met:STANDS.map(() => 0), s});   // y: the year, 0 without a site. left: seconds until the one under way stands. met: how far each way to stand guard is known to the wild
+const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), forage:y ? 60 : 0, crystal:0, wood:y ? 40 : 0, wild:0, hit:0, xp:0, met:STANDS.map(() => 0), s});   // y: the year, 0 without a site. left: steps of the ground (FAST a second) until the one under way stands. met: how far each way to stand guard is known to the wild
 const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false)});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
@@ -902,7 +903,7 @@ function watchTick(S, auto){
 }
 // ----- the ground -----
 // Its pages are there at home, once the houses have been folded into seeds: SEEDS_MS after this time through came to orbit, so that `homes`, where they begin to grow, is behind her
-const SEEDS_MS = 600000, seedsReady = S => S.trip.from < 0 || (S.trip.t[MARKS - 1] > 0 && S.ms - S.trip.from - S.trip.t[MARKS - 1] >= SEEDS_MS);
+const SEEDS_MS = 600000 / FAST, seedsReady = S => S.trip.from < 0 || (S.trip.t[MARKS - 1] > 0 && S.ms - S.trip.from - S.trip.t[MARKS - 1] >= SEEDS_MS);
 const seedsLeft = S => S.trial !== '' || S.told.seeds || !crossed(S) || !arrived(S) || S.trip.from < 0 || !S.trip.t[MARKS - 1] ? 0 : Math.max(0, S.trip.from + S.trip.t[MARKS - 1] + SEEDS_MS - S.ms);   // how long until the way down opens: the bar at the top counts it down (0.74.0)
 const groundOpen = S => farOpen(S) && (S.land.n > 0 || !!S.told.seeds);
 const landed = S => S.site.y > 0;
@@ -920,7 +921,7 @@ const buildCost = (S, i) => { const {id, a, p} = BUILDS[i], l = S.site.lv[id], c
 const buildSecs = (S, i, v = gV(S, 'grow') * moreV(S.site.lv.nursery)) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
 const attuned = (S, i) => S.land.att[i];
 const siteWork = S => 8 + 4 * S.site.y;                                            // K-7s who gather
-// Forage, crystals and wood a second. Her wood hangs on the length of her best sap alone, so a player far ahead can't skip the ground
+// Forage, crystals and wood a step, FAST steps a second. Her wood hangs on the length of her best sap alone, so a player far ahead can't skip the ground
 function siteRates(S){
   const W = S.site, h = siteWork(S), two = W.y > 1, all = treeV(W.lv.tree) * moreV(W.lv.hall);
   return [all * gV(S, 'forage') * h / (two ? 3 : 2) * .12 * upV(W.lv.store), two ? all * gV(S, 'crystal') * h / 3 * .05 * upV(W.lv.well) : 0, all * gV(S, 'wood') * .35 * logSap(S, S.best) / 234 * upHalf(W.lv.store + W.lv.well)];
@@ -937,7 +938,7 @@ const wildHp = S => WILD_HP * wildG(Math.min(S.site.wild, WILD_OLD)) * wildG2(Ma
 const guardV = S => { const m = S.site.met, i = STANDS.findIndex(x => x.id === S.land.stand); return 1 - LEARN * (i < 0 ? (m[0] + m[1] + m[2]) / 3 : m[i]); };   // what the wild has left of the Thorns' strength
 const guardPow = S => gV(S, 'guard') * treeV(S.site.lv.tree) * upV(S.site.lv.hedge) * Math.pow(1 + S.site.xp, THORN_XP) * guardV(S);
 function setStand(S, id){ if (id && !STANDS.some(x => x.id === id)) return false; S.land.stand = id; return true; }
-// One second on the ground; rate as siteRates says, worked out anew when something has grown
+// One step on the ground, a second at normal speed; rate as siteRates says, worked out anew when something has grown
 function siteTick(S, auto){
   const W = S.site, r = siteRates(S); W.forage += r[0]; W.crystal += r[1]; W.wood += r[2];
   for (let i = 0; i < BUILDS.length; i++) {
@@ -951,11 +952,11 @@ function siteTick(S, auto){
   }
   if (W.y < GROUND_YEARS && wildLeft(S) <= 0 && siteFull(S)) W.y++;
 }
-// Every whole second since the last pulse, as at the Watch. In a stray turning the normal game rests, and so does the ground
+// Every whole second since the last pulse, as at the Watch, and FAST steps of the ground in each. In a stray turning the normal game rests, and so does the ground
 function siteRun(S, hold){
   if (S.land.n > 0 && !landed(S) && canLand(S)) land(S, S.land.place);
   if (!landed(S)) return; const W = S.site, now = Math.floor(S.ms / 1000); let n = now - W.s; W.s = now;
-  for (; n > 0 && !siteDone(S); n--) siteTick(S, !hold);
+  for (n *= FAST; n > 0 && !siteDone(S); n--) siteTick(S, !hold);
 }
 // How far the site has come, in steps: STEPS for every year behind it, and of this year by what has been planted and stands
 function siteSteps(S){

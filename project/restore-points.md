@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.78.0:** nothing is lost. The save is the same; everything goes at normal speed again.
+
 **Going back past 0.77.0:** nothing is lost. The save is the same; the last eight turnings are easier again, and levels of The remainder and All hands stay.
 
 **Going back past 0.76.0:** nothing is lost. The save is the same.
@@ -21,12 +23,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.72.0:** nothing is lost. The save is the same; the volume is forgotten.
 
 **Going back past 0.71.0:** nothing is lost. The save is the same; the switches share evenly again.
-
-**Going back past 0.70.0:** nothing is lost, unless more than 72 hours are stored: older builds cut the store to 72.
-
-**Going back past 0.69.0:** nothing is lost. The save is the same.
-
-**Going back past 0.68.0:** nothing is lost. The save is the same.
 
 **Going back past 0.67.0:** nothing is lost. The save is the same.
 
@@ -152,6 +148,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-26-before-tab-repair` | 0.62.0 (`bbc7890`), before a tab asks whose the slot is and the mark in each save |
 | `fallback/2026-12-26-before-five-memories` | 0.62.1 (`37630fb`), before the five memories of Act II and their new entries in the save |
 | `fallback/2026-12-28-before-rising-ladder` | 0.76.0 (`52687f0`), before the harder turnings, the cheaper upgrades after orbit and what loading makes of older saves |
+| `fallback/2026-12-28-before-double-speed` | 0.77.0 (`47f120f`), before everything went twice as fast |
 
 ## Known-good versions, newest first
 All with the full check, unless it says otherwise.

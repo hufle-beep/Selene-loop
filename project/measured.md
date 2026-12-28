@@ -290,6 +290,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 
 ## The oldest finds of the cold reviews, moved from the checklist on 2026-12-27
+- 0.8.0 (cold review): a switch that only adds and never moves is beaten by taking all back by hand; a rule that only runs on an action misses saves that already meet it; a goal tied to one section number when a game can skip past it.
 - 0.2.0 (planted faults): effect texts and a return at exactly the rings needed had no test.
 - 0.3.0 (cold review): inherited names such as `constructor` in id lists of a tampered save, "off by default" against "chosen off" in old saves, and the root `README.md` when a rule changes.
 - 0.3.1 (cold review): lives saved under older amounts can show an overfull ring until the next pulse; `tools/bot.js` must still play older rules (`JS=<folder>`).
@@ -304,3 +305,18 @@ Best life / levels of The remainder and All hands after 72 h at home from orbit,
 | 1e20 and 1e20, x10 (until 0.76.0) | 1e264 / 0, 1 | 1e484 / 15, 20 | 1e552 / 19, 26 |
 | 1e15 and 1e17, x10 (as built) | 1e267 / 5, 4 | 1e492 / 20, 23 | 1e555 / 25, 30 |
 | 1e17 and 1e19, x3 | 1e267 / 4, 4 | 1e522 / 42, 50 | 1e600, the ceiling / 54, 64 |
+
+## Footholds (0.60.0), moved from the handover on 2026-12-28
+- **Footholds** (`GROUND`) are paid only for steps past `S.land.best`. Always open, hours to the end of year two: 4.07 without a trip, 4.41 to 5.44 with one, so quick trips gain nothing.
+
+## Act II, the pick it began with, moved from the handover on 2026-12-28
+- Owner's pick "A: five sections with wintering" (2026-12-23); its steps are in `roadmap-done.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
+
+## Double speed (0.78.0)
+| | normal speed (0.77.0) | `FAST` 2 |
+|---|---|---|
+| Orbit, always open / visits from 8:00, 14:00, 22:00 | 11.2 / 12.5, 19.0, 13.4 h | 6.5 / 7.4, 7.4, 12.9 h |
+| All 23 turnings, always open / visits from 8:00, 14:00, 22:00 | 14.9 / 15.4, 16.0, 15.7 days | 7.8 / 8.8, 9.1, 8.8 days |
+| Tessaly from orbit: landed, years 2 to 5 begun, finished | 10 min; 2.0, 4.2, 8.3, 13.3, 19.6 h | 5 min; 1.0, 2.1, 4.2, 6.7, 9.8 h |
+
+Visits that begin in the evening gain least on the way to orbit: the nights without a look stay as long as they are. Scripts: `double-speed/` in the shared folder.
