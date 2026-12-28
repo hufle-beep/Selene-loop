@@ -1,6 +1,10 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0 and 0.80.0: what older builds up to 0.39.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0 and 0.81.0: what older builds up to 0.41.0 do with a newer save.
+
+**Going back past 0.41.0:** a game that has never begun one of the eight new turnings loads as ever. One that has is saved in a new format: 0.40.0 says that it needs a newer version and leaves it untouched. Use a safety copy from before that turning there, or stay on 0.41.0.
+
+**Going back past 0.40.0:** nothing is lost. Older builds load the save, rounds won give only their page's reward there, and time away counts up to seven days again.
 
 **Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
 
