@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.87.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.88.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // While the game is in development everything on the Heartwood's beat and on Tessaly goes FAST times as fast (owner, 2026-12-28), so that a test play takes days. Back to 1 when the game is finished: roadmap.md, at its end
 const FAST = 2, PULSE_MS = 5000 / FAST, PULSE_MIN = 100 / FAST;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -482,7 +482,7 @@ const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), forag
 const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false)});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], years:{}, told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -783,7 +783,7 @@ function endLife(S){
   S.life = newLife(S); S.acc = 0;
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
-const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
+const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'years', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
   'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'scan', 'land'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock', 'site'];
@@ -1201,6 +1201,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   const old = !Object.hasOwn(o.bark || {}, 'ledger');   // from before 0.8.0
   if (old && !retOpen(S)) S.log = S.log.filter(k => k !== 'ready');   // returns came first then: that they open is told again
   S.log.forEach(k => S.told[k] = 1);
+  if (o.years && typeof o.years === 'object') for (const k of S.log) if (Object.hasOwn(o.years, k) && Number.isInteger(o.years[k]) && o.years[k] >= 0 && o.years[k] <= (VOYAGE - YEAR_0) / YEAR_STEP) S.years[k] = o.years[k];   // before 0.88.0 there were none: logYears works those out
   S.scan = S.told.orbit || S.big || (!Object.hasOwn(o, 'scan') && crossed(S) && hiveLoose(S) && S.best >= ORBIT / sapU(S)) ? SCAN_ALL : Math.min(num(o.scan), SCAN_ALL);   // who was in orbit before there was a chart has been past all of it, also before the story told so
   if (old && !S.returns && !S.told.auto) S.autoGraft = false;   // 0.3.0 and 0.3.1 saved it on before anyone could see a switch
   S.hist = Array.isArray(o.hist) ? o.hist.slice(0, 20).filter(h => h && typeof h === 'object').map(h => ({n:int(h.n), e:num(h.e), r:int(h.r), ms:num(h.ms), sap:num(h.sap)})) : [];
@@ -1271,22 +1272,37 @@ const hasLand = S => !!S.land && S.land.n > 0;
 const lateLand = S => hasLand(S) && (S.site.y > 2 || S.land.best > 2 * STEPS || BUILDS.some((x, i) => x.from > 2 && S.land.att[i]));   // past the second year: 0.61.0 would cut such a site back to its second year without a word, so it must see a later version
 function plain(S){
   const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:lateLand(S) || S.beside.some(lateLand) ? 9 : hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
-  if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
+  if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 function signed(S){ return JSON.stringify({...plain(S), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. No rule reads it, and loading drops it: it only says where a save has come from
-// Beats that are due now and not told yet; marks them told
+// The steps at which the moments of one look are told, kept in S.years. y: the step of the entry before them
+// at stands for when it happened, as long as that isn't past now. A moment without at takes this step, or that of the entry before it when a later step was first reached in the same look: then nothing says on which side of it it came.
+// What comes before a waking in the same look was still told in the life before it, so there the furthest step ever is the limit
+function keepYears(S, out, y){
+  const now = Math.min((VOYAGE - YEAR_0) / YEAR_STEP, yearSteps(S)); let fire = S.told.gift45 && !out.some(b => b.id === 'gift45');
+  out.forEach((b, i) => {
+    if (b.id === 'gift45') fire = true;
+    const later = out.slice(i + 1), wakes = !fire && later.some(x => x.back);
+    if (b.back && !fire) y = 0;
+    else if (b.at) y = Math.min(wakes ? Math.max(S.high, now) : now, Math.max(b.at, y));
+    else if (!wakes && !later.some(x => x.at > y)) y = now;
+    S.years[b.id] = y;
+  });
+}
 // The year of each entry in the Ship log, in the log's order. at on a story moment is the number of steps it is told at; a moment told later
 // (a return after the fire has begun) takes the year of the entry before it, so the years never run backwards. One told before its step, as a return
 // in a game from before 0.8.0, takes the year of the entry before it too: so no year lies past this one, and none moves once it is shown (cold review).
 // Waking from the Eddy (back on a moment) is told in year 240 again, and the entries after it go on from there.
+// All this is only for entries told before 0.88.0 (owner's pick, 2026-12-28): since then S.years keeps the step of each as it is told.
 function logYears(S){
   let y = YEAR_0; const now = Math.min(VOYAGE, YEAR_0 + YEAR_STEP * Math.max(S.high, yearSteps(S)));
   let fire = false;   // once the core keeps the fire as well (gift45), a turning stays in year 480, and back leads nowhere
-  return S.log.map(id => { if (id === 'gift45') fire = true; const b = STORY.find(x => x.id === id), at = b ? YEAR_0 + YEAR_STEP * (b.at || 0) : 0; if (b && b.back && !fire) y = YEAR_0; else if (at > y && at <= now) y = at; return y; });
+  return S.log.map(id => { if (id === 'gift45') fire = true; if (Object.hasOwn(S.years, id)) return y = YEAR_0 + YEAR_STEP * S.years[id]; const b = STORY.find(x => x.id === id), at = b ? YEAR_0 + YEAR_STEP * (b.at || 0) : 0; if (b && b.back && !fire) y = YEAR_0; else if (at > y && at <= now) y = at; return y; });
 }
+// Beats that are due now and not told yet; marks them told
 function tell(S){
   const out = [], was = S.log.length;   // was: how many entries there were before this look
   STORY.forEach(b => { if (!S.told[b.id] && b.when(S, was)) { S.told[b.id] = 1; S.log.push(b.id); out.push(b); } });
-  return out;
+  if (out.length) keepYears(S, out, ((logYears({...S, log:S.log.slice(0, was)}).at(-1) || YEAR_0) - YEAR_0) / YEAR_STEP); return out;
 }

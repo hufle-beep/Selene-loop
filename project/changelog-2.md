@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.78.0 (2026-12-28): twice as fast while in development
+Owner's ask: "Cut both the starting and the minimum tick time in half, and note at the end of the roadmap, that it's to be set back to normal when the game is finished", and "apply the same speedup to tessaly too". Long test plays would stall the development.
+- **One number, `FAST` = 2** in `rules.js`: the first pulse takes 2.5 s in place of 5, the shortest 0.05 in place of 0.1. On Tessaly buildings, gathering and the fights take half the time, and so does the wait before the landing (5 minutes). Back to 1 at the end: `roadmap.md`, last section.
+- **Measured:** orbit after 6.5 h always open (11.2) and 7.4 h with visits from 8:00 (12.5). All 23 stray turnings 7.8 days always open (14.9), with visits 8.8, 9.1 and 8.8 (15.4, 16.0, 15.7). Tessaly from orbit to the finished fifth year 9.8 h (19.6).
+- **Not faster, as not picked:** the Watch, the 45 minutes of the chart, and the hint to return in orbit, which still waits for a ring of 10 minutes. The Watch and the chart are why orbit takes a little more than half.
+- **The price:** twice as many pulses to work out. Two days away take 22 s here in place of 10 to 12; the limit in the test went from 20 to 40 s with `FAST`.
+- **Saves:** same format and version. A building under way keeps its steps left and is done in half the time. All 46 test saves load, and after 8 hours each is further than under 0.77.0.
+- **Cold review:** nothing high. Done: a fight on Tessaly could say "0 s left", the drawn beat of the trunk keeps its old limit of 0.1 s, a test for what the ground shows a second. Left: "Quickest" keeps times made at double speed.
+- **Planted faults:** 10 of 10 places, 9 caught; the other one, in the wait before the landing, is caught by a new test.
+- **Tests:** 400 and 2,664 browser checks. Two earlier runs stopped: once in `act2` at a pop-up that never stood still (not seen again in 7 runs of that part, cause unknown), once in `leaving`, where the page was made anew while the test scrolled; it scrolls in one step now. Four checks in `whatsNew` still expected the old list.
+- **Pinned times** moved with the pick, all to about half. The longest wait with visits from 22:00 is 2.03 h, between the hive and the first time through the Eddy, which falls between two visits; the limit is 2.1 h now.
+
 ## 0.77.0 (2026-12-28): a ladder that rises
 Pick: "3B. Ladder rises, all eight" of https://claude.ai/artifact/5TBUhE2zqsUy1PXN8krDiF; the words after a first look ("Yes, the starred mix").
 - **The last eight stray turnings are harder.** Faint hands and Thin findings leave a quarter, Few answers, Faint roots and Sparse wood a fifth, in place of a third. The three with all five parts leave 50, 45 and 40%, in place of 70, 60 and 50%. Rewards are the same. "Half of everything" is called "Struck hardest" now; its id stays `all3`.

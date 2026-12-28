@@ -2,6 +2,12 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Story and advice, the rest (0.88.0, 2026-12-28)
+The step as it stood before; the first and the last are done, the second is measured.
+- **Moments missed while away:** with returns by themselves "A stranger it knows" was told in 1 of 4 games with visits, "It remembers lying down" in 3 of 4 (0.64.0). Both are told only while they are fresh.
+- **Returning at once** is measured up to orbit only; after orbit it is not.
+- **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
+
 ## The app and the screen (0.87.0, 2026-12-28)
 The step as it stood before; the back button, opening a save, the wide screen and the tests are done, the rest stays in the roadmap.
 - **The phone's back button** leads to the background from every page, also from those under More. Needs a change to the app itself.
