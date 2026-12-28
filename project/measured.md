@@ -290,6 +290,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 
 ## The oldest finds of the cold reviews, moved from the checklist on 2026-12-27
+- 0.9.0 (cold review): automation that goes on paying for something that has stopped working; a story text that names a switch some players don't have yet; a new factor shown in one place and tested only there.
 - 0.8.0 (cold review): a switch that only adds and never moves is beaten by taking all back by hand; a rule that only runs on an action misses saves that already meet it; a goal tied to one section number when a game can skip past it.
 - 0.2.0 (planted faults): effect texts and a return at exactly the rings needed had no test.
 - 0.3.0 (cold review): inherited names such as `constructor` in id lists of a tampered save, "off by default" against "chosen off" in old saves, and the root `README.md` when a rule changes.
@@ -346,3 +347,9 @@ Visits that begin in the evening gain least on the way to orbit: the nights with
 ## Volume and music (from the handover, 0.89.0)
 - **Volume** (0.72.0): `SET.svol`, `SET.mvol`, `setVol`; the square of the share is the loudness.
 - **Music** (0.68.0): `MUSIC`, `musicReady`, `musicStep`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `sounds/leaves.mp3` stays out of the list in `sw.js` for its size. Tests: `music`.
+
+## The Eddy, paid at a good time alone (from the handover, 0.90.0)
+- **Paid at a good time alone** (0.59.0, owner's pick): `winterPays`. Before Tessaly only the first time through sets core memories at any step, later ones when `winterDue` holds; a time that sets none leaves `S.buds`. So `winterDue` is a rule there, and `winterGain` can be 0.
+
+## The fight, the pick it began with (from the handover, 0.90.0)
+Owner's pick "A. Whole fight and arrival" (2026-12-23).

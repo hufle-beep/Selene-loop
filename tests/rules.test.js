@@ -720,7 +720,7 @@ test('when the store runs dry in the middle of a step, only what was there is pl
   S.bank = 900; const c = twin(S); R.flow(c, 100); assert.deepEqual([c.bank, c.pace], [0, 1]); S.bank = 901; const d = twin(S); R.flow(d, 100); assert.deepEqual([d.bank, d.pace], [1, 10]);
 });
 test('automatic buying off: nothing buys itself while stored time runs, sap and deadwood pile up, and at normal speed all goes on', () => {
-  const S = play('open', {goal:5, button:true}).state; S.autoGraft = S.autoMem = S.autoBark = true; S.echoes = 1e9; S.dead = 1e9; for (const k in S.bark) S.bark[k] = 0; S.bank = 10 * HOUR; S.pace = 5; S.life.sr += 5; S.fire = 0;
+  const S = play('open', {goal:5, button:true}).state; S.autoGraft = S.autoMem = S.autoBark = true; S.echoes = 1e9; S.dead = 1e9; for (const k in S.bark) S.bark[k] = 0; S.bank = 10 * HOUR; S.pace = 5; S.life.sr += 5; S.fire = 0; S.life.n[0] += 100;   // grown Rootlets, because the bot may stop right after a return
   const has = x => JSON.stringify([x.life.b, x.life.order, x.bark, x.mem]), off = twin(S), on = twin(S); off.buy = false; const was = has(off), dead = off.dead;
   R.flow(off, 60000); assert.equal(has(off), was); assert.ok(off.dead > dead && off.life.sap > S.life.sap); R.flow(on, 60000); assert.notEqual(JSON.stringify(on.life.b), JSON.stringify(S.life.b)); assert.notEqual(JSON.stringify(on.bark), JSON.stringify(S.bark)); assert.ok(on.life.order.length > S.life.order.length);
   off.life.sap = Math.max(off.life.sap, 2 * R.growCost(off, 0)); assert.ok(R.grow(off, 0, 1), 'by hand still works'); R.setPace(off, 1); const b0 = JSON.stringify([off.life.b, off.bark]); R.flow(off, 5000); assert.notEqual(JSON.stringify([off.life.b, off.bark]), b0); assert.equal(off.bank, 10 * HOUR - 4 * 60000);
@@ -1168,9 +1168,9 @@ test('Bark plates and Resin salve each make the strike 4% stronger a level, and 
   near(at({plate:5}), [n[0] * 1.04 ** 5, n[1] * 1.12 ** 5, n[2]]); near(at({salve:7}), [n[0] * 1.04 ** 7, n[1], n[2] * 1.12 ** 7]); near(at({hook:4, plate:2, salve:3}), [n[0] * 1.12 ** 4 * 1.04 ** 5, n[1] * 1.12 ** 2, n[2] * 1.12 ** 3]);
   assert.ok(at({hook:300, plate:300, salve:300}).every(isFinite));
 });
-test('Pod reserve and the K-7s at the sap lines and the root beds make K-7s grow faster, those at the other posts do not', () => {
+test('Pod reserve and the K-7s at the sap lines, the root beds and the listening roots make K-7s grow faster, those at the other posts do not', () => {
   const v = f => R.tendSpeed(D(f)), n = v(), is = (f, x) => assert.ok(Math.abs(v(f) / n / x - 1) < 1e-9, String(f)); is(S => { S.mem.store = 1; }, 1.05); is(S => { S.mem.store = 6; }, 1.05 ** 6);
-  is(S => { S.crew.sapline = 3; }, 1.04 ** 3); is(S => { S.crew.beds = 4; }, 1.04 ** 4); is(S => { Object.assign(S.crew, {sapline:3, beds:4}); S.mem.store = 2; }, 1.04 ** 7 * 1.05 ** 2); is(S => { Object.assign(S.crew, {hush:5, breach:5, desk:5}); S.free = 3; }, 1);
+  is(S => { S.crew.sapline = 3; }, 1.04 ** 3); is(S => { S.crew.beds = 4; }, 1.04 ** 4); is(S => { Object.assign(S.crew, {sapline:3, beds:4}); S.mem.store = 2; }, 1.04 ** 7 * 1.05 ** 2); is(S => { S.crew.hush = 5; }, 1.04 ** 5); is(S => { S.crew.hush = 5; S.late = 5; }, 1.04 ** 5); is(S => { Object.assign(S.crew, {breach:5, desk:5}); S.free = 3; }, 1); assert.equal(R.POSTS.filter(x => x.tends).map(x => x.id).join(), 'sapline,beds,hush', 'the pages name these three');
 });
 test('Move all hurries no K-7: the next one keeps its share of the way, wherever all are sent', () => {
   const S = D(S => { Object.assign(S.crew, {sapline:4, beds:4, hush:0, breach:9, desk:9}); S.post = 'desk'; }), need = R.tendReq(S); S.tp = Math.floor(need * .8);
@@ -1212,7 +1212,7 @@ test('of what has been won, only the rewards of the other pages count in a chall
 });
 test('a page at half: every second ring, half the levels, 49 at posts, and only on the page it is about', () => {
   const T = p => begun(p + '1'), N = orbiter(), tops = S => [...R.BARK, ...R.STUDIES, ...R.MEMORY].map(x => R.topLv(S, x)), full = tops(N);
-  for (const x of R.TRIALS.filter(x => x.page)) { const S = begun(x.id), part = x.round < 3 ? 1 / 2 ** x.round : 0; assert.deepEqual(R.LONE.map(l => R.shareOf(S, l.id)), R.LONE.map(l => l.id === x.page ? part : 1)); tops(S).forEach((m, i) => { const it = [...R.BARK, ...R.STUDIES, ...R.MEMORY][i]; assert.equal(m, it.lone === x.page && !it.open ? Math.floor(full[i] * part) : full[i], x.id + ' ' + it.id); }); }
+  for (const x of R.TRIALS.filter(x => x.page)) { const S = begun(x.id), part = x.round < 3 ? 1 / 2 ** x.round : 0, left = p => p === x.page ? part : ({bark3:{roots:.75}, grafts3:{mind:.5}, mind3:{grafts:.5}}[x.id] || {})[p] || 1; assert.deepEqual(R.LONE.map(l => R.shareOf(S, l.id)), R.LONE.map(l => left(l.id))); tops(S).forEach((m, i) => { const it = [...R.BARK, ...R.STUDIES, ...R.MEMORY][i]; assert.equal(m, it.lone && !it.open ? Math.floor(full[i] * left(it.lone)) : full[i], x.id + ' ' + it.id); }); }
   const S = T('roots'); S.sec = 2; for (const [r, p] of [[0, 0], [1, 0], [2, 1], [41, 20], [42, 21]]) { S.life.sr = r; S.life.pr = 0; S.life.order = []; for (const k in S.life.graft) S.life.graft[k] = 0; assert.equal(R.graftPts(S), p, r + ' rings'); }
   S.life.pulses = 0; S.life.sr = 10; R.pulse(S); assert.equal(S.mem.tier1, 0); S.life.sr = 11; R.pulse(S); assert.equal(S.mem.tier1, 1, 'Boughs by eleven rings, five points of them'); const O = G(S => { S.sec = 2; S.life.sr = 11; }); R.pulse(O); assert.equal(O.mem.tier1, 0, 'elsewhere by the points placed');
 });
@@ -1317,6 +1317,17 @@ test('the last round of WARDEN and of Grafts leaves nothing: no study, then the 
   const Q = id => { const S = begun(id); lateIn(S); S.autoRet = true; S.crew.beds = 12; S.life.sr = 200; return S; }, q = Q('grafts3'), z = Q('grafts2'); assert.deepEqual([q, z].map(S => [R.canReturn(S), R.goodReturn(S)]), [[true, false], [true, true]]); for (const S of [q, z]) R.advance(S, 3 * R.pulseMs(S)); assert.deepEqual([q.returns, z.returns > 3], [3, true]); assert.ok(q.autoRet, 'the switch stays as it was'); R.doReturn(q); assert.equal(q.returns, 4, 'by hand it still works');
   // a turning under way since before loses the levels it had, and nothing else of the save goes
   for (const [id, k, l] of [['mind3', 'study', 'flow'], ['grafts3', 'mem', 'sap']]) { const O = begun(id); lateIn(O); O[k][l] = 1; O.put.form = id === 'mind3' ? 50 : 0; O.dead = 777; const N = R.fromSave(JSON.parse(R.toSave(O))); assert.deepEqual([N.trial, N[k][l], N.put.form, N.dead], [id, 0, 0, 777]); }
+});
+// 0.90.0: the last three of the third turnings hold a second part back as well
+test('Bare trunk leaves 75% of the root points, No memory half of each study, No studies half of each memory; rewards and what counts inside stay', () => {
+  const B = begun('bark3'); B.sec = 2; [[0, 0], [1, 0], [2, 1], [3, 2], [4, 3], [41, 30]].forEach(([r, p]) => { B.life.sr = r; assert.equal(R.graftPts(B), p, r + ' rings'); }); B.life.sr = 11; B.autoGraft = true; R.pulse(B); assert.deepEqual([B.mem.tier1, R.graftAll(B)], [1, 8], 'Boughs by the rings');
+  const rich = id => { const S = begun(id); Object.assign(S, {autoMem:true, move:true}); lateIn(S); S.crew.beds = 12; for (let i = 0; i < 90; i++) { S.echoes = S.life.pts = 1e30; R.pulse(S); } R.spendEchoes(S); return S; }, M = rich('grafts3'), W = rich('mind3');
+  for (const x of R.STUDIES) if (!x.orbit) assert.equal(M.study[x.id], Math.floor(x.max / 2), x.id); for (const x of R.MEMORY) if (!x.open && R.added(W, x)) assert.equal(W.mem[x.id], Math.floor(x.max / 2), x.id); assert.ok(W.mem.sap === 30 && W.mem.warm === 6);
+  // the second part's own reward counts there, and winning pays for the turning's own part alone
+  const T = begun('bark3', S => { for (const k of ['roots1', 'roots2', 'roots3']) S.tries[k] = won(); }); assert.deepEqual([R.thirds(T, 'roots'), R.thirds(T, 'bark')], [3, 0]); const N = begun('mind3'); finish(N); assert.ok(R.thirds(N, 'mind') === 3 && R.thirds(N, 'grafts') === 0);
+  // under way since before: what goes past the second share is cut on loading, and the rest of the save stays
+  for (const [id, k, l, max] of [['grafts3', 'study', 'flow', 15], ['mind3', 'mem', 'sap', 60]]) { const O = begun(id); lateIn(O); O[k][l] = max; O.dead = 777; const Z = R.fromSave(JSON.parse(R.toSave(O))); assert.deepEqual([Z.trial, Z[k][l], Z.dead], [id, Math.floor(max / 2), 777]); }
+  const O = begun('bark3'); O.sec = 2; O.life.sr = 40; O.life.order = Array(40).fill('sapwood'); O.life.graft.sapwood = 40; const Z = R.fromSave(JSON.parse(R.toSave(O))); assert.deepEqual([Z.life.order.length, Z.life.graft.sapwood, R.graftPts(Z)], [30, 30, 0]);
 });
 // 0.42.0: seven more gifts, with which she outgrows the Eddy. A game about to go through for the time that makes n of them count
 const nearly = (n, f) => orbiter(S => { S.told.orbit = 1; S.won = R.GROUNDS.length; S.winters = n - 1; S.buds = 3 * n; S.blaze = 3 * n + 1; for (const x of R.MEMORY) if (!x.open && !x.orbit) S.mem[x.id] = 2; for (const x of R.BARK) S.bark[x.id] = 2; for (const x of R.STUDIES) if (!x.orbit) S.study[x.id] = 2; S.crew.beds = 30; S.crew.hush = 12; S.free = 3; S.echoes = 77; S.dead = 88; f && f(S); });

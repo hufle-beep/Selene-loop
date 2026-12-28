@@ -2,6 +2,12 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Upgrades after orbit (0.90.0, 2026-12-28)
+The step as it stood before; the idle upgrades are measured, the listening roots and three third turnings changed, Q32 and N52 closed.
+- **What the idle ones do after orbit:** leaving one out moves orbit by 0.05 h or less for 18 of 63, and three of the 18 open only in orbit (0.81.0, `after-081/ban.txt`). The other 15 have to be measured after orbit.
+- **The fall within the third turnings:** 8.2 to 4.1 h. The order was the best of all 120 (0.79.0), and none of the five leaves anything of its part.
+- **Buying by hand in steps** (Q32), **a bonus for unspent points** (N52): both work against the switches.
+
 ## The other numbers explained (0.89.0, 2026-12-28)
 The step as it stood before; echoes, deadwood, study points and K-7s are done, and Everything stronger with them. The fire already stands on the Ember page.
 - Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.0 (Q10): 39 more lines in orbit. Numbers: https://claude.ai/artifact/3wshF7K7RoNCGymkPVf4zU.
