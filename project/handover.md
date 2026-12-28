@@ -42,7 +42,7 @@
 
 ## Save files, GitHub, display size (0.80.0)
 - Tests: `files`, `upload`, `views`. `lookIn` is the one way in for text and files, `pickFile` waits for time away (`calm`).
-- **Upload:** `upload` opens GitHub's new-file page in the branch `saves` (saves only, not covered by a rule, never merged). The save goes packed (`PACK`), copied when the address would pass `URL_MAX`.
+- **Upload:** `upload` opens GitHub's new-file page in the branch `saves` (saves only, not covered by a rule, never merged). The save goes packed (`PACKED`), copied when the address would pass `URL_MAX`.
 - **Display size:** `SET.view`, zoom on the root. **A length in `vw`, `vh` or `env()` is divided by `var(--z,1)`; in scripts `scrolledBy()` in place of `scrollY`.**
 
 ## The game survives its own errors (0.32.0)

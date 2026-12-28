@@ -1255,13 +1255,13 @@ function moved(t){ turned(); beats(); save(); go(t); }   // another game has bee
 const LATER = 'This switch comes back later in the game and turns itself on';   // an older game had it earlier
 const rootsByHand = () => { if (!S.autoGraft) return; S.autoGraft = false; toast(autoGraftOpen(S) ? 'Roots no longer place themselves' : 'Roots no longer place themselves. ' + LATER); };   // points taken back would be placed again on the next pulse
 /* ----- saves as files, and up to GitHub (0.80.0) ----- */
-// A packed save is PACK and the save, gzipped, in base64. An uploaded one is packed, or it would not fit into the address; whatever is loaded may be either
-const PACK = 'SEL1:', FILE_MAX = 5e6, URL_MAX = 6800;   // URL_MAX: GitHub refuses an address of about 8,000 characters, and signing in first makes it longer
+// A packed save is PACKED and the save, gzipped, in base64. An uploaded one is packed, or it would not fit into the address; whatever is loaded may be either
+const PACKED = 'SEL1:', FILE_MAX = 5e6, URL_MAX = 6800;   // URL_MAX: GitHub refuses an address of about 8,000 characters, and signing in first makes it longer
 const through = async (b, s) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
-async function packed(t){ try { let s = ''; for (const x of await through(t, new CompressionStream('gzip'))) s += String.fromCharCode(x); return PACK + btoa(s); } catch (e) { return t; } }   // an old browser can't: then it goes as it is
+async function packed(t){ try { let s = ''; for (const x of await through(t, new CompressionStream('gzip'))) s += String.fromCharCode(x); return PACKED + btoa(s); } catch (e) { return t; } }   // an old browser can't: then it goes as it is
 function unpacked(t, then){   // then: with the save as text, or with nothing readable. One that isn't packed goes on at once
-  t = t.replace(/^\uFEFF/, '').trim(); if (!t.startsWith(PACK)) return then(t);
-  (async () => { let r = ''; try { r = new TextDecoder().decode(await through(Uint8Array.from(atob(t.slice(PACK.length)), c => c.charCodeAt(0)), new DecompressionStream('gzip'))); } catch (e) {} guard(then, r); })();
+  t = t.replace(/^\uFEFF/, '').trim(); if (!t.startsWith(PACKED)) return then(t);
+  (async () => { let r = ''; try { r = new TextDecoder().decode(await through(Uint8Array.from(atob(t.slice(PACKED.length)), c => c.charCodeAt(0)), new DecompressionStream('gzip'))); } catch (e) {} guard(then, r); })();
 }
 function lookIn(raw, name, hint){
   const c = read(raw, ''); if (c.newer) return say({h:'This save needs a newer version', x:`<p>It was written by a later version of the game (save format ${esc(c.v)}, this one reads up to ${VERSION}). Nothing was changed. ${APP ? 'Get the update under More first.' : 'Load this page again to get the newest version.'}</p>`});
@@ -1279,7 +1279,7 @@ function pickFile(){
 }
 // GitHub's own page for a new file, with the save filled in: no token here, and nothing is sent before "Commit changes" there. It goes to the branch `saves`, which holds nothing but saves: main takes nothing without green tests
 async function upload(text){
-  const t = await packed(text), d = new Date(), two = n => String(n).padStart(2, '0'), name = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}-slot${slot}-seedling${S.returns + 1}.${t.startsWith(PACK) ? 'txt' : 'json'}`;
+  const t = await packed(text), d = new Date(), two = n => String(n).padStart(2, '0'), name = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}-slot${slot}-seedling${S.returns + 1}.${t.startsWith(PACKED) ? 'txt' : 'json'}`;
   const page = `https://github.com/${REPO}/new/saves?filename=${encodeURIComponent('saves/' + name)}`, full = `${page}&value=${encodeURIComponent(t)}`, fits = full.length <= URL_MAX;
   const out = u => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); };
   const byHand = () => say({h:'The save as text', x:`<p>Copy all of this, then paste it into the empty file on GitHub.</p><textarea id="out" readonly>${esc(t)}</textarea>`, b:[['Open GitHub', () => out(page)], ['Cancel']]});
