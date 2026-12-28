@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.86.0, new things are seen). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.87.0, the app and the wide screen). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-28 (0.86.0, new things are seen). **The game runs at doubl
 
 ## For the owner, at any time
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.29.4, the back button, how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most, and it comes best before step 2. Until 0.29.4 everything was visible and nothing stuttered.
+- **The test on a real phone:** battery and heat after 0.29.4, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## Before the story goes on
 ### 1. New things are seen
@@ -20,13 +20,10 @@ Done with 0.86.0 but for what the owner did not pick (numbers: https://claude.ai
 - **What closed things ask for** (Q22): goes against the owner's wish that closed things stay out of sight.
 
 ### 2. The app and the screen
-- **The phone's back button** leads to the background from every page, also from those under More. Needs a change to the app itself.
-- **Opening a save from the phone's file list:** the app doesn't offer itself for files.
-- **The empty sides of a wide screen:** 42% at 1,920 wide, 18% at 1,366 (0.81.0).
-- **Tests for the app's own code:** there are none, GitHub only compiles it.
+Done with 0.87.0 but for what the owner did not pick (numbers: https://claude.ai/artifact/RLuVbPpS2UMEikbGfwHbWV):
 - **A choice between smooth and saving** (Q34): waits for the battery test on the owner's phone.
-- **Settings and pop-ups that do nearly the same:** the four pop-ups went with 0.75.0, and 0.85.0 sorted the settings.
-- **A switch for each sound:** sounds and music each have a switch and a volume slider.
+- **A switch for each sound:** seven more switches; with the choice above Settings gets over 400 px longer.
+- **Android 16 and the back button:** once the app names Android 16 (`targetSdk` 36) as its own, Android stops asking it at Back (`onBackPressed`), so that step needs the newer way. A test holds the number until then.
 
 ### 3. Story and advice, the rest
 - **Moments missed while away:** with returns by themselves "A stranger it knows" was told in 1 of 4 games with visits, "It remembers lying down" in 3 of 4 (0.64.0). Both are told only while they are fresh.
@@ -43,9 +40,9 @@ Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.
 
 ### 6. Checks before the next big save change
 - **The browser checks on GitHub:** only the quick tests run there. The time they would take is unknown.
-- **48 hours away worked out at once** take 29 s here and 23 s on GitHub, 40 allowed (0.83.0; 18 s at 0.77.0, before the double speed).
+- **48 hours away worked out at once** take 23 to 36 s here (40 allowed) and 22 to 52 s on GitHub (80 allowed, owner's pick; 0.87.0; 18 s at 0.77.0, before the double speed).
 - **Two tabs opened in the same moment** both stop 9 of 10 times, never when 0.1 s apart, and one has to be told "Play here instead" (0.81.0). Nothing is lost.
-- **Rare halts of the full check:** two at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs; at 0.72.0 a page that was not there after a reload, in `saves`; at 0.78.0 a pop-up in `act2` that never stood still, not seen again in 7 runs.
+- **Rare halts of the full check:** two at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs; at 0.72.0 a page that was not there after a reload, in `saves`; at 0.78.0 a pop-up in `act2` that never stood still, not seen again in 7 runs. With the group `tabs` five times at once, 0.86.0 fails in 2 of 15 runs (the newer game goes on; R after a standstill).
 - **Planted faults for the code that saves the game:** done by hand twice (`after-074/`, `after-081/`); `tools/mutate.js` covers the rules alone.
 - **Checks for balance** (U2-U4, U6): a table of first times (script: `after-081/firsts.js`), a check for idle upgrades (`after-081/ban.js`), the way without each system, prices worked back from hours.
 

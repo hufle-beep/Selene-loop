@@ -28,11 +28,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.87.0', x:[['On a wide screen most pages have two columns of their own beside the growths.'], ['In the app, Back goes one step up: out of a pop-up, or from More to the page before.'], ['In the app, a save tapped in the phone\u2019s files opens in the game.']]},
   {v:'0.86.0', x:[['Pages with something new carry a ring in the menu, and what is new there is marked.'], ['A yellow outline marks what can be had now, in place of the amber drop.']]},
   {v:'0.85.0', x:[['More is a menu now, with a page each for Saves, Time, FAQ, Settings and What is new.'], ['The FAQ can be searched, and new questions in it are marked.']]},
   {v:'0.84.0', x:[['In the browser, keys 1 to 6 and R now count right after the page had stood still.'], ['No studies: the Ember Crown\u2019s page no longer says that every study is finished.', 11]]},
   {v:'0.83.0', x:[['Won stray turnings are grey now, with a check mark.', 11], ['Steering in again can still bring core memories.', 11]]},
-  {v:'0.82.0', x:[['The stray turnings of a part now share one card on the Eddy\u2019s page, with a tab for each.', 11], ['Many stray turnings have clearer names, such as Half the roots. Nothing won is lost.', 11]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -470,8 +470,11 @@ const wide = matchMedia('(min-width:900px)');
 const cache = new Map();
 function T(id, v){ v = String(v); const e = $(id); if (e && (cache.get(id) !== v || e.textContent !== v)) { e.textContent = v; cache.set(id, v); } }
 function X(id, f){ const e = $(id); if (e) { const v = `scaleX(${Math.max(0, Math.min(1, f)).toFixed(3)})`; if (e.style.transform !== v) e.style.transform = v; } }
+// Three columns from 1,200 px on (0.87.0): a page in parts, with BREAK or WHOLE between them, has two of its own beside the growths. The parts fill them row by row, and one begun with WHOLE takes both. On a narrower screen they show one below the other, as if there were none
+const BREAK = '<!--next-->', WHOLE = '<!--whole-->';
+const inParts = h => { const a = h.split(/<!--(next|whole)-->/); return a.length < 2 ? h : a.reduce((o, x, i) => i % 2 ? o : o + `<div class="co${i && a[i - 1] === 'whole' ? ' all' : ''}">${x}</div>`, ''); };
 // What is folded open stays open: a page can be rebuilt while it is read, when a return comes by itself
-function build(id, k, html){ if (key[id] === k) return false; key[id] = k; const f = document.activeElement && $(id).contains(document.activeElement) && document.activeElement.id, open = [...$(id).querySelectorAll('details[open]>summary')].map(e => e.textContent); $(id).innerHTML = html(); if (open.length) $(id).querySelectorAll('details>summary').forEach(e => { if (open.includes(e.textContent)) e.parentNode.open = true; }); if (f && $(f)) $(f).focus({preventScroll:true}); return true; }
+function build(id, k, html){ if (key[id] === k) return false; key[id] = k; const f = document.activeElement && $(id).contains(document.activeElement) && document.activeElement.id, open = [...$(id).querySelectorAll('details[open]>summary')].map(e => e.textContent); $(id).innerHTML = inParts(html()); $(id).classList.toggle('cols', !!$(id).querySelector(':scope>.co')); if (open.length) $(id).querySelectorAll('details>summary').forEach(e => { if (open.includes(e.textContent)) e.parentNode.open = true; }); if (f && $(f)) $(f).focus({preventScroll:true}); return true; }
 const buyBtn = (act, id, label) => `<button class="buy" id="${act}-${id}" data-act="${act}" data-id="${id}"><i id="${act}f-${id}"></i><b id="${act}l-${id}">${label}</b><span id="${act}c-${id}"></span></button>`;
 const SHUT = 'Rests under ward-lock';
 const PAUSED = 'Paused: automatic buying is off while stored time runs';
@@ -568,7 +571,7 @@ function vRoots(){
   build('v-roots', [page, loneKey('roots'), dug(S), GRAFTS.map(x => +graftOpen(S, x.id)).join(''), selG, autoGraftOpen(S), S.autoGraft, L.order.length > 0, fireRests(S), resting(S), S.follow, lived(S), S.autoRet && autoRetOpen(S), S.plan.join()].join('|'), () => {
     if (!graftOpen(S, selG)) selG = 'sapwood';
     const x = GB[selG];
-    return `${loneNote('roots')}${spots(page, 'comb', GRAFTS.filter(g => graftOpen(S, g.id)), selG, '<canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas><p class="hub"><b id="gp"></b><small>to place</small></p>')}
+    return `${loneNote('roots')}${spots(page, 'comb', GRAFTS.filter(g => graftOpen(S, g.id)), selG, '<canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas><p class="hub"><b id="gp"></b><small>to place</small></p>')}${BREAK}
     ${panel('graft', x.id, x.name, x.txt, 'Place', `<button class="btn" id="untake" data-act="untake" data-id="${x.id}" aria-label="Take 1 back: ${x.name}">Take 1 back</button>`)}
     <h2>Roots</h2>
     <div class="con"><div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
@@ -593,7 +596,7 @@ const lived = S => S.returns > 0 || S.winters > 0;   // there was a life before 
 function vGrafts(){
   const L = S.life, on = retOpen(S);
   const page = farOpen(S) ? 'crown' : coreSeen(S) > ACT1 || S.early ? 'bough' : 'grafts';
-  build('v-grafts', [page, loneKey('grafts'), on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem, autoRetOpen(S) && on, S.autoRet, lived(S), resting(S), eddyOn()].join('|'), () => { if (!memOpen(S, selM)) selM = 'sap'; const m = MB[selM]; return `${loneNote('grafts')}${S.returns ? `${spots(page, 'node', MEMORY.filter(x => memOpen(S, x.id)), selM, '<p class="purse"><b id="ech"></b><small>echoes to spend</small></p>')}
+  build('v-grafts', [page, loneKey('grafts'), on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem, autoRetOpen(S) && on, S.autoRet, lived(S), resting(S), eddyOn()].join('|'), () => { if (!memOpen(S, selM)) selM = 'sap'; const m = MB[selM]; return `${loneNote('grafts')}${S.returns ? `${spots(page, 'node', MEMORY.filter(x => memOpen(S, x.id)), selM, '<p class="purse"><b id="ech"></b><small>echoes to spend</small></p>')}${BREAK}
     ${panel('mem', m.id, m.name, m.txt, 'Graft')}` : ''}<h2>Grafts</h2>
     <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
       <p id="slow" hidden></p>
@@ -696,7 +699,7 @@ function vEddy(){
   if (!footTab()) selE = 'core'; if (selE === 'foot') return void vFoot();
   const open = winterOpen(S), past = crossed(S), been = hasCrossed(S), list = CORE.filter(x => coreOpen(S, x.id));
   build('v-eddy', [JSON.stringify(selR), open, past, been, S.winters, year(S), list.length, selC, loneOpen(S), S.lock, S.lone.join(), trialOpen(S), JSON.stringify(S.tries), S.beside.length, LONE.map(x => +whole(S, x.id)).join(''), S.trip.t.join(), selT, outgrows(S), passes(S), keepsNext(KEEP_HIVE), keepsNext(KEEP_FIRE), turnWon(S), S.autoEddy, S.autoHusk, S.autoNext, resting(S), footTab(), coreOpen(S, 'root')].join('|'), () => { if (!coreOpen(S, selC)) selC = 'sap'; const x = CB[selC]; return `<h2 class="edh">The Eddy</h2><p class="edy"><small>${past ? 'crossed in' : 'she is in'}</small><b>year ${year(S)}</b><small>${S.winters ? `turned back ${S.winters === 1 ? 'once' : S.winters + ' times'}` : 'never turned back'}</small></p>${eddyTabs()}
-    <div class="edw"><i class="ed1"></i><i class="ed2"></i>${spots('eddy', 'core8', list, selC, '<p class="purse"><b id="cpt"></b><small>core memories<br>to place</small></p>')}</div>
+    <div class="edw"><i class="ed1"></i><i class="ed2"></i>${spots('eddy', 'core8', list, selC, '<p class="purse"><b id="cpt"></b><small>core memories<br>to place</small></p>')}</div>${BREAK}
     ${past ? '' : '<small>Every core memory placed makes Selene grow back bigger and sturdier, and a bigger ship drinks more: that is why the sections ahead need more sap.</small>'}
     ${panel('core', x.id, x.name, x.txt, 'Place')}
     <div class="tr"><p>Place what is left<small>The lowest place first, with the Galleries${coreOpen(S, 'root') ? ', the Heartwood and Turnover' : ' and the Heartwood'} ${CORE_LATE} levels behind</small></p><button class="btn" id="coreall" data-act="coreall">Share out</button></div>
@@ -705,8 +708,8 @@ function vEddy(){
       <p id="wdue" hidden></p><small id="wnext"></small></div>` : keeps(S, FREE) ? '' : `<div class="panel"><p id="wfar">The Eddy lies ahead, across the way to Tessaly. Once Selene is back in the Long Dark, it can touch her again.</p></div>`}
     ${turnSelf(S) ? `<div class="panel">${eddyRow()}${nextRow()}</div>` : homeSelf(S) ? `<div class="panel" id="home">${homeRow()}</div>` : ''}
     ${been || S.winters >= TIMES ? '' : '<small id="wneed">Tessaly opens once Selene has the sap for it, has been through the Eddy three times and has cut the hive loose. She needs more fire than one building gives her.</small>'}
-    ${loneOpen(S) ? loneHtml() : ''}${trialOpen(S) ? trialsHtml() : ''}
-    ${S.winters > 0 ? tallyHtml() : ''}
+    ${loneOpen(S) || trialOpen(S) ? WHOLE : ''}${loneOpen(S) ? loneHtml() : ''}${trialOpen(S) ? trialsHtml() : ''}
+    ${S.winters > 0 ? BREAK + tallyHtml() : ''}${BREAK}
     <h2>The memory core</h2><div class="panel"><table>${KEPT().filter(([, n]) => n < KEEP_LAST || S.winters > 0).map(([t, n]) => `<tr><td>${t}</td><td class="num">${S.winters >= n ? 'kept' : `after ${['the first time', 'the second', 'the third', 'the fourth'][n - 1]}`}</td></tr>`).join('')}</table>${giftsHtml()}</div>
     ${past || keeps(S, FREE) ? '' : keeps(S, KEEP_HIVE) ? `<small>The Eddy never touches her by itself${open ? ': the button on this page sends her in' : ''}. ${keepsNext(KEEP_FIRE) ? 'Then she comes out where she went in.' : `Then she is thrown back to year ${YEAR_0} and has to be rebuilt from the first Rootlet. Everything is earned again but for what the core keeps.`} It also keeps the Ship log, the feats, all that Selene has learned to do by herself, and the core memories.</small>` : `<small>The Eddy lies across the way to Tessaly, and where one of its turnings touches Selene, time runs back.${homeSelf(S) ? S.autoEddy ? ' WARDEN steers her in once the time is good, also in time away.' : (open ? ' The button on this page sends her in.' : ' It does not touch her by itself.') + ' The switch leaves that to WARDEN.' : eddyOn() ? '' : ` It never touches her by itself${open ? ': the button on this page sends her in' : ''}.`} Then she is thrown back to year ${YEAR_0} and has to be rebuilt from the first Rootlet. Every page is earned again. Only the memory core is shielded. It keeps the Ship log, the feats, all that Selene has learned to do by herself, and the core memories.<br><br>Something lives in here and hunts what the Eddy holds. It is turned back as she is, and it starts over when she does.<br><br>At Tessaly the Eddy is crossed, and it never comes for her. The way back to it stays open.</small>`}`; });
   tripNow(); T('cpt', fmt(S.pts));
@@ -724,7 +727,7 @@ const studyList = () => STUDIES.filter(x => added(S, x));
 const codesShow = () => !S.kindled && S.codes < CODES_P && (codesOpen(S) || S.codes > 0);   // every study is full, or was: the points go to the codes
 function studyHtml(){
   const x = SB[selW];
-  return `${loneNote('mind')}${spots(farOpen(S) ? 'lens' : 'mind', 'lens', studyList(), selW, '<p class="hub"><b id="sp"></b><small>waiting</small></p>')}
+  return `${loneNote('mind')}${spots(farOpen(S) ? 'lens' : 'mind', 'lens', studyList(), selW, '<p class="hub"><b id="sp"></b><small>waiting</small></p>')}${BREAK}
     <div class="pick" id="mind-panel"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="se-now"></span><span class="num nx" id="se-next"></span></div>${chosen('desk', x.id, S.desk === x.id, S.lock !== 'mind' && !studyLast(S, x.id) && (!studyFull(S, x.id) || S.desk === x.id), 'Study', 'Rest', noLv(x) ? 'Shut' : studyFull(S, x.id) ? 'Complete' : studyLast(S, x.id) && S.lock !== 'mind' ? 'Others first' : 'Study')}
       <div class="prog wide"><p><span>${S.desk !== x.id || S.lock === 'mind' ? 'Resting' : studyFull(S, x.id) ? codesOpen(S) ? 'Points go to the codes' : 'Points wait here' : 'Studying'}</span><span class="num" id="sc"></span></p><div class="bar c"><i id="sb"></i></div></div></div>
     <h2>WARDEN\u2019s studies</h2>
@@ -745,7 +748,7 @@ function vBark(){
   const list = BARK.filter(x => barkOpen(S, x.id)); if (!list.some(x => x.id === selB)) selB = 'resin';
   const b = BB[selB];
   build('v-bark', [loneKey('bark'), list.map(x => x.id).join(), selB, hullOk(S), autoBarkOpen(S), S.autoBark, resting(S)].join('|'), () => `${loneNote('bark')}<div class="trunk${hullOk(S) ? ' whole' : ''}">
-      ${list.map(x => `<button class="kn" id="knot-${x.id}" data-act="knot" data-id="${x.id}" aria-pressed="${x.id === selB}" style="left:${(KNOT[x.id][0] / 3.9).toFixed(2)}%;top:${(KNOT[x.id][1] / 5).toFixed(2)}%"><b>${x.name}</b><span id="knots-${x.id}"></span></button>`).join('')}<p class="wound" aria-hidden="true"><small id="wl"></small><b id="wk"></b></p></div>
+      ${list.map(x => `<button class="kn" id="knot-${x.id}" data-act="knot" data-id="${x.id}" aria-pressed="${x.id === selB}" style="left:${(KNOT[x.id][0] / 3.9).toFixed(2)}%;top:${(KNOT[x.id][1] / 5).toFixed(2)}%"><b>${x.name}</b><span id="knots-${x.id}"></span></button>`).join('')}<p class="wound" aria-hidden="true"><small id="wl"></small><b id="wk"></b></p></div>${BREAK}
     <div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
     ${panel('bark', b.id, b.name, b.txt, 'Make')}
     <div class="panel"><div class="prog"><p><span id="wn"></span><span class="num" id="wy"></span></p><div class="bar g"><i id="wf"></i></div>${hullOk(S) ? '' : `<p><span>Hull mended</span><span class="num" id="hu"></span></p><div class="bar"><i id="huf"></i></div>`}</div>
@@ -798,12 +801,12 @@ function vMind(){
 const postsFull = S => S.free > 0 && crewAll(S) - S.free >= crewWork(S);
 function vGardens(){
   if (!postOpen(S, selP)) selP = 'sapline';
-  build('v-gardens', [loneKey('gardens'), selP, S.post, S.share, S.asLast, retOpen(S), S.sec, lived(S), POSTS.map(x => S.crewWas[x.id]).join()].join('|'), () => { const x = PB[selP]; return `${loneNote('gardens')}${spots('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)), selP)}
+  build('v-gardens', [loneKey('gardens'), selP, S.post, S.share, S.asLast, retOpen(S), S.sec, lived(S), POSTS.map(x => S.crewWas[x.id]).join()].join('|'), () => { const x = PB[selP]; return `${loneNote('gardens')}${spots('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)), selP)}${BREAK}
     <div class="pick" id="gardens-panel"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="ce-now"></span><span class="num nx" id="ce-next"></span></div>${chosen('post', x.id, S.post === x.id, (S.lock !== 'gardens' && shareOf(S, 'gardens') > 0) || S.post === x.id, 'Send here', 'Let them wait', shareOf(S, 'gardens') > 0 ? 'Send here' : 'Shut')}</div>
     <div class="head"><h2>The Canopy Gardens</h2><div class="stat"><div class="c"><b id="ca"></b><small>K-7s</small></div></div></div>
     <div class="panel"><div class="prog"><p><span id="cw"></span><span class="num" id="cr"></span></p><div class="bar g"><i id="cf"></i></div></div>
       <div class="tr"><p>Share out by themselves<small>${S.lock === 'gardens' ? SHUT : shareOf(S, 'gardens') === 0 ? 'No post is left to send them to' : S.asLast && crewLast(S) ? 'New K-7s keep the shares named below' : `New K-7s go where the fewest are, with the sap lines and the root beds ${BEHIND} behind`}</small></p>${togg('evenly" id="evenly', S.share, 'Share new K-7s out by themselves')}</div>
-      <div class="tr"><p>Lay all out anew<small id="cm"></small></p><button class="btn" id="anew" data-act="anew">Move all</button></div></div>
+      <div class="tr"><p>Lay all out anew<small id="cm"></small></p><button class="btn" id="anew" data-act="anew">Move all</button></div></div>${BREAK}
     ${lived(S) ? `<div class="fld"><p>How they share out<small>${crewLast(S) ? (S.asLast ? S.share ? 'They keep the shares of this return: ' : 'Once the switch above is on, they keep the shares of this return: ' : 'The last return: ') + POSTS.filter(x => S.crewWas[x.id]).map(x => `${x.name.replace(/^The /, '').replace(/^./, c => c.toUpperCase())} ${S.crewWas[x.id]}`).join(', ') : S.asLast ? 'Evenly until the next return, then by the shares of that moment.' : 'The first return to follow is the next one.'}</small></p><div class="seg" role="group" aria-label="How new K-7s share out">${[['', 'Share evenly'], ['1', 'Like last return']].map(([v, t]) => `<button data-act="crewlike" data-id="${v}" aria-pressed="${S.asLast === !!v}">${t}</button>`).join('')}</div></div>` : ''}
     <small id="cn"></small>${S.sec >= 5 ? '<small id="cx"></small>' : ''}`; });
   const n = crewAll(S), full = n >= crewMax(S), q = tendReq(S);
@@ -826,7 +829,7 @@ const codesLeft = () => { const g = studyGain(S) / STUDY_P * pulseN(S); return M
 function vEmber(){
   const n = S.fire, lit = fireLit(S), rests = fireRests(S), f = feeds(), full = S.blaze >= BLAZE_MAX, none = codesOpen(S) && studyList().every(noLv);
   build('v-ember', [n, pulseM(), f.map(x => x[0]), allFrom(), S.kindled, full, codesOpen(S), none, winterOpen(S), hasCrossed(S)].join('|'), () => `<div class="head pic p-ember"><h2>The Ember Crown</h2><div class="stat"><div><b id="fs"></b><small>${S.kindled ? 'kindled steps' : 'steps of the fire'}</small></div></div>
-      <div class="hearth" role="img" aria-label="The Hearth Tree, ${S.kindled ? 'kindled' : `${n} of ${FIRE_MAX} branches burning`}"><i class="on coal" style="left:50.8%;top:91%;--n:0"></i>${TIPS.slice(0, n).map(([x, y], i) => `<i class="on" style="left:${x}%;top:${y}%;--n:${i + 1}"></i>`).join('')}</div></div>
+      <div class="hearth" role="img" aria-label="The Hearth Tree, ${S.kindled ? 'kindled' : `${n} of ${FIRE_MAX} branches burning`}"><i class="on coal" style="left:50.8%;top:91%;--n:0"></i>${TIPS.slice(0, n).map(([x, y], i) => `<i class="on" style="left:${x}%;top:${y}%;--n:${i + 1}"></i>`).join('')}</div></div>${BREAK}
     <div class="panel">
       <p id="fk"></p>${S.kindled ? '<p id="fb"></p>' : ''}${rests ? '<div class="prog"><p><span>WARDEN\u2019s kindling codes</span><span class="num" id="fr"></span></p><div class="bar c"><i id="ff"></i></div><p><span id="fg"></span><span class="num" id="ft"></span></p></div>' : full ? '' : '<div class="prog"><p><span id="fn"></span><span class="num" id="fr"></span></p><div class="bar"><i id="ff"></i></div><p><span id="fg"></span><span class="num" id="ft"></span></p></div>'}</div>
     <small>${rests ? `The whole tree is lit. WARDEN releases the codes for ${fmt(CODES_P)} study points, and then the tree kindles by itself. ${none ? 'No study can take a level in this turning, so all points go there.' : codesOpen(S) ? 'Every study is finished, so all points go there.' : 'Points go there once every study is finished.'} A return keeps what is already there.`
@@ -851,7 +854,7 @@ function vWatch(){
     <div class="panel">${over ? '' : `<div class="side"><img src="css/art/thorn.webp" alt="" width="48" height="48"><div class="prog"><p><span id="wtn"></span><span class="num" id="wth"></span></p><div class="bar g"><i id="wtf"></i></div></div></div>
       <div class="side"><img src="css/art/boarder.webp" alt="" width="48" height="48"><div class="prog"><p><span id="wbn"></span><span class="num" id="wbh"></span></p><div class="bar c"><i id="wbf"></i></div></div></div>`}
       <p id="wsay"></p>${practised(S) ? `<p id="wprac">The core remembers this ground: the Thorns have won it once, and take it ${PRACTISED} times as fast.</p>` : ''}${over ? '' : '<small>They fight by themselves, also in time away. When they fall they rest, then begin this ground again. A ground that is won stays won.</small>'}</div>
-    ${over ? '' : `<div class="head"><h2>Husks</h2><div class="stat"><div><b id="hkn"></b><small id="hkr"></small></div></div></div>`}
+    ${over ? '' : `${BREAK}<div class="head"><h2>Husks</h2><div class="stat"><div><b id="hkn"></b><small id="hkr"></small></div></div></div>`}
     ${autoHuskOpen(S) && !over ? `<div class="panel"><div class="tr"><p>Spend by themselves<small>${resting(S) ? PAUSED : 'Thorn hooks run ahead, the other two follow, the cheapest first'}</small></p>${togg('autohusk" id="autohusk', S.autoHusk, 'Spend husks automatically')}</div></div>` : ''}
     ${list.map(x => `<div class="row plain hk" id="hk-${x.id}"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="hkl-${x.id}"></span><span class="num nx" id="hkx-${x.id}"></span></div>${buyBtn('husk', x.id, 'Make')}</div>`).join('')}`);
   T('wst', over ? GROUNDS.length : W.st); GROUNDS.forEach((x, i) => X('wm-' + i, i < W.g ? 1 : i > W.g ? 0 : (W.st + W.k / PACK) / WAVES));
@@ -868,7 +871,7 @@ function vWatch(){
 }
 /* The ground (0.60.0): the site on Tessaly, with a menu of its own. Site: what is planted. Guard: how the Thorns stand. Every number comes from the rules; the page only plants and chooses */
 const onGround = () => tab === 'site' || tab === 'guard', placeIs = () => PLACES.find(x => x.id === S.land.place) || PLACES[0], YEARS = ['', 'The first year', 'The second year', 'The third year', 'The fourth year', 'The fifth year'];
-let aboard = 'grow', selE = 'core';   // the page to go back to on Selene; which of the Eddy's two tabs is open
+let aboard = 'grow', before = 'grow', selE = 'core';   // the page to go back to on Selene; the one More or the Log was opened from; which of the Eddy's two tabs is open
 const kindsNow = () => BUILDS.map((x, i) => i).filter(i => BUILDS[i].from <= S.site.y);
 const grownNow = () => kindsNow().reduce((a, i) => a + S.site.lv[BUILDS[i].id], 0), roomNow = () => kindsNow().length * buildMax(S), foughtNow = () => WILD - wildLeft(S);   // of this year's room, and of this year's fights
 const some = n => n < 100 ? fmt(Math.floor(n)) : fmt(n), rate = n => n < 10 ? n.toFixed(2) : fmt(n);
@@ -886,7 +889,7 @@ function vSite(){
     <div class="panel"><div class="mats">${MAT.map((k, i) => k === 'crystal' && W.y < 2 ? '' : `<div><small>${k === 'wood' ? 'Her wood' : MAT_SAY[i].replace(/^./, c => c.toUpperCase())}</small><b class="num" id="gm-${k}"></b><span class="num" id="gr-${k}"></span></div>`).join('')}</div>
       <div class="prog"><p><span>${YEARS[W.y]}</span><span class="num" id="gyr"></span></p><div class="bar g"><i id="gyf"></i></div></div>
       <small>${done ? 'Everything stands, and every fight is won. The site runs by itself.' : W.y < GROUND_YEARS ? 'The year ends once every place is grown and every fight is won. The next one brings more room.' : 'The year ends once every place is grown and every fight is won.'}</small></div>
-    ${list.map(i => { const x = BUILDS[i], shut = i > 0 && !tree; return `<div class="row plain hk${shut ? ' off' : ''}" id="gb-${x.id}"><div><h3>${x.name} <span class="num lv" id="gl-${x.id}"></span></h3><small>${shut ? 'Nothing is planted here until the hearth tree stands.' : x.txt}</small>${shut ? '' : `<span class="num" id="gd-${x.id}"></span><span class="num nx" id="gx-${x.id}"></span>`}<small id="ga-${x.id}"></small></div>${shut ? '' : buyBtn('plant', x.id, 'Plant')}</div>`; }).join('')}`);
+    ${list.map((i, n) => { const x = BUILDS[i], shut = i > 0 && !tree; return `${n === 2 ? BREAK : ''}<div class="row plain hk${shut ? ' off' : ''}" id="gb-${x.id}"><div><h3>${x.name} <span class="num lv" id="gl-${x.id}"></span></h3><small>${shut ? 'Nothing is planted here until the hearth tree stands.' : x.txt}</small>${shut ? '' : `<span class="num" id="gd-${x.id}"></span><span class="num nx" id="gx-${x.id}"></span>`}<small id="ga-${x.id}"></small></div>${shut ? '' : buyBtn('plant', x.id, 'Plant')}</div>`; }).join('')}`);
   if (!on) { T('gy', S.land.n); T('gback', backSay()); return; }
   const r = siteRates(S); T('gy', grownNow()); MAT.forEach((k, i) => { T('gm-' + k, some(W[k])); T('gr-' + k, done ? '' : `+${rate(r[i] * FAST)} a second`); });
   T('gyr', `${foughtNow()} of ${WILD} fights won`); X('gyf', (grownNow() / roomNow() + foughtNow() / WILD) / 2);
@@ -908,7 +911,7 @@ function vGuard(){
     <div class="panel"><div class="side"><img src="css/art/thorn.webp" alt="" width="48" height="48"><div class="prog"><p><span>The Thorns</span><span class="num" id="up"></span></p></div></div>
       <div class="side"><img id="ui" src="css/art/wild.webp" alt="" width="48" height="48"><div class="prog"><p><span id="un"></span><span class="num" id="uh"></span></p><div class="bar c"><i id="uf"></i></div><small id="ul"></small></div></div>
       <small>${rests ? siteDone(S) ? 'The forest has gone quiet, and the Thorns keep watch.' : 'This year\u2019s fights are won. The forest comes again once the site has grown its fill.' : 'The Thorns hold every time, also while the game is closed. A harder fight takes longer. Nothing that stands is ever lost.'}</small></div>
-    ${pick ? `<div class="fld"><p>How the Thorns stand<small>Shared out evenly works best over a long watch: no way is met often enough to be learned well.</small></p><div class="seg stands" role="group" aria-label="How the Thorns stand">${[['', 'Evenly'], ...STANDS.map(x => [x.id, x.name])].map(([v, t]) => `<button data-act="stand" data-id="${v}" aria-pressed="${S.land.stand === v}">${t}</button>`).join('')}</div></div>
+    ${pick ? `${BREAK}<div class="fld"><p>How the Thorns stand<small>Shared out evenly works best over a long watch: no way is met often enough to be learned well.</small></p><div class="seg stands" role="group" aria-label="How the Thorns stand">${[['', 'Evenly'], ...STANDS.map(x => [x.id, x.name])].map(([v, t]) => `<button data-act="stand" data-id="${v}" aria-pressed="${S.land.stand === v}">${t}</button>`).join('')}</div></div>
     <div class="panel learnt"><h3>What the forest has learned</h3>${STANDS.map(x => `<div class="prog"><p><span><b>${x.name}</b><br><small>${x.txt}</small></span><span class="num" id="uk-${x.id}"></span></p><div class="bar c"><i id="ub-${x.id}"></i></div></div>`).join('')}<small>The more it meets a way, the less that way does to it. What it stops meeting, it forgets.</small></div>` : ''}`);
   if (!on) return; const p = guardPow(S), hp = wildHp(S);
   T('uw', foughtNow()); T('up', `strength ${rate(p)}`); T('un', rests ? 'The forest' : `Fight ${foughtNow() + 1} of ${WILD}`); T('uh', rests ? 'quiet' : `${dur(Math.ceil((hp - W.hit) / p / FAST) * 1000)} left`); X('uf', rests ? 0 : 1 - W.hit / hp); { const k = lookNow(), w = Object.keys(LOOKS).find(x => LOOKS[x] === k), src = `css/art/wild${w === 'none' ? '' : '-' + w}.webp`; if ($('ui').getAttribute('src') !== src) $('ui').src = src; T('ul', `${k.name}.${k === LOOKS.none && S.site.wild > 0 ? '' : ' ' + k.txt}`); }
@@ -924,7 +927,7 @@ function vFoot(){
   build('v-eddy', ['foot', L.n, L.best].join('|'), () => `<h2 class="edh">The Eddy</h2><p class="edy"><small>furthest site</small><b>step ${L.best}</b><small>of ${stepsAll}</small></p>${eddyTabs()}
     <div class="panel foot"><p class="purse2"><b id="fp"></b> <small>to place</small></p><small>What Selene keeps of the ground when the Eddy takes the site back.</small><p id="fg2"></p><div class="bar c"><i id="fgf"></i></div>
       <small>Every quarter of a year\u2019s buildings is a step. A time through the Eddy sets footholds for the steps past her furthest: 1 for the first step, 2 for the second, and so on.</small></div>
-    <div class="tr"><p>Place what is left<small>The lowest place first, until nothing more can be placed</small></p><button class="btn" id="footall" data-act="footall">Share out</button></div>
+    <div class="tr"><p>Place what is left<small>The lowest place first, until nothing more can be placed</small></p><button class="btn" id="footall" data-act="footall">Share out</button></div>${BREAK}
     ${GROUND.map(x => `<div class="row plain hk" id="fr-${x.id}"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="fl-${x.id}"></span><span class="num nx" id="fx-${x.id}"></span></div>${buyBtn('foot', x.id, 'Place')}</div>`).join('')}`);
   const n = siteSteps(S), g = groundGain(S), none = !footNext(); T('fp', fmt(L.pts)); T('fg2', !landed(S) ? 'She has not landed again yet. No site, no footholds.' : `The site stands at step ${n} of ${stepsAll}. ${g ? `Going in now sets ${FOOT(g)}.` : L.best >= stepsAll ? 'Every step there is so far has set its footholds.' : 'Going in now sets none.'}`); X('fgf', n / stepsAll); if ($('footall').disabled !== none) $('footall').disabled = none;
   GROUND.forEach(x => { const l = L.core[x.id], mx = l >= CORE_MAX, c = groundCost(S, x.id); setG($('fr-' + x.id), l / GLOW_CORE); T('fl-' + x.id, `Level ${l}. ${footSay(x.id, l)}`); T('fx-' + x.id, mx ? '' : `Next: ${footSay(x.id, l + 1)}`); btnState('foot', x.id, !mx && L.pts >= c, mx, L.pts / c, mx ? 'Full' : 'Place', mx ? '' : `for ${c}`); });
@@ -1308,7 +1311,7 @@ function go(t, page){   // page: which one of More
   if (t === 'more' && tab !== 'more') faqFrom = tab;
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left
-  if (t !== 'site' && t !== 'guard' && t !== 'log' && t !== 'more') aboard = t;
+  if (t !== 'site' && t !== 'guard' && t !== 'log' && t !== 'more') aboard = t; if (t !== 'log' && t !== 'more') before = t;
   tab = t; marked.clear(); delete fresh[t]; if (t === 'log') delete key['v-log']; sub = t === 'more' && PAGES[page] ? page : ''; if (sub === 'news') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
   document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (sub === 'faq') { faqQ = ''; delete key['v-more']; }
@@ -1430,7 +1433,18 @@ function tap(b, due){
 document.addEventListener('input', e => { const i = e.target.id; if (i === 'usen') guard(() => { useN = +e.target.value; drawUse(); }); else if (i === 'svol' || i === 'mvol') guard(setVol, i, e.target.value); else if (i === 'faqq') { faqQ = e.target.value; part(faqFind); } });
 $('v-more').addEventListener('toggle', e => { if (e.target.open && e.target.dataset.q) part(faqRead, e.target); }, true);
 document.addEventListener('change', e => { if (e.target.id === 'svol') guard(sound, 'feat'); });   // let go: this is how loud it is now
-$('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; guard(() => { const d = dlgAct, l = d && btns(d), i = l ? l.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= Math.max(0, BANK_MAX - S.bank)) closeDlg(0); } else closeDlg(i >= 0 ? i : null); }); });   // Escape keeps time away stored, and does nothing when some of it would be lost
+// Escape and the phone's back button: the pop-up goes with the answer that changes nothing. It keeps time away stored, and does nothing when some of it would be lost
+function leaveDlg(){ if (halted) return; const d = dlgAct, l = d && btns(d), i = l ? l.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= Math.max(0, BANK_MAX - S.bank)) closeDlg(0); } else closeDlg(i >= 0 ? i : null); }
+$('dlg').addEventListener('cancel', e => { e.preventDefault(); guard(leaveDlg); });
+/* ----- what the app asks of the page (0.87.0) ----- */
+// The phone's back button goes one step up: out of a pop-up, from a page of More to More, from More and the Log to the page before. true says that a step was taken; anything else, and the app goes to the background
+window.onBack = () => guard(() => {
+  if (halted) return false; if ($('dlg').open) { const d = dlgAct; leaveDlg(); return dlgAct !== d; }
+  if (busy || tab !== 'more' && tab !== 'log') return false; if (sub) { ACT.sub(''); return true; }
+  const was = tab; go(before); return tab !== was;   // a new game on a wide screen has no other page than the Log
+});
+// A save opened from the phone's files, or shared to the game. It waits until the game runs, and then the same question comes as for a file chosen under More. '': the app could not read it
+window.onOpenFile = t => guard(unpacked, t, x => (function wait(){ if (halted || busy || !S) return void setTimeout(guard, 300, wait); lookIn(x, 'The file', 'Check that it is the right one.'); })());
 $('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
 document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && $('dlg').open && e.target.tagName !== 'TEXTAREA') e.preventDefault(); }, true);   // a held Enter that opened a pop-up doesn't answer it
 document.addEventListener('keydown', e => {

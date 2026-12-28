@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 and 2026-12-28** (new roadmaps, still 0.64.0 and 0.85.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.87.0:** nothing is lost. The save is the same; a wide screen has two columns again, Back leaves from everywhere, and the app is no longer offered for save files.
+
 **Going back past 0.86.0:** nothing is lost. The save is the same; the list of what has been seen stays on the device unused.
 
 **Going back past 0.85.0:** nothing is lost. The save is the same; the list of questions already read stays on the device unused.
@@ -83,6 +85,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-28-before-three-columns` | 0.86.0 (`04cbee3`), before the third column, Back and opening saves |
 | `fallback/2026-12-27-before-switches` | 0.74.0 (`059a2a3`), before the switches turn themselves on |
 | `fallback/2026-12-27-before-one-store` | 0.73.0 (`55aeb6a`), before the one store of stored time and the end of held turnings |
 | `fallback/2026-12-22-before-folders` | 0.1.0 (`6c16342`), the game as one file, before it was split into folders |

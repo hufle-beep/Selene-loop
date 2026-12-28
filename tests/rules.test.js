@@ -153,7 +153,8 @@ test('what is kept between pulses follows every change', () => {
 });
 test('two days away, the most that counts, stay finite and quick', () => {
   const S = require('../tools/bot.js').play('open').state, t = Date.now(); R.advance(S, R.AWAY_MAX); const ms = Date.now() - t;
-  const bad = JSON.stringify(all(S), (k, v) => typeof v === 'number' && !isFinite(v) ? 'BAD' : v); assert.ok(!bad.includes('BAD') && !bad.includes('null')); assert.ok(ms < 20000 * R.FAST, ms + ' ms'); console.log('away: ' + ms + ' ms, made ' + S.life.made.toExponential(1));
+  const bad = JSON.stringify(all(S), (k, v) => typeof v === 'number' && !isFinite(v) ? 'BAD' : v); assert.ok(!bad.includes('BAD') && !bad.includes('null')); assert.ok(ms < 20000 * R.FAST * (process.env.GITHUB_ACTIONS ? 2 : 1), ms + ' ms');   // twice as long on GitHub, whose machines differ by more than double (owner, 2026-12-28)
+  console.log('away: ' + ms + ' ms, made ' + S.life.made.toExponential(1));
 });
 test('numbers read well', () => {
   assert.deepEqual([0, 9.96, 12.5, 999.9, 1000, 1e6, 999999, 1.5e15].map(R.fmt).map(x => x.replace('\u00a0', ' ')), ['0', '9.9', '12.5', '999', '1.00 K', '1.00 M', '999 K', '1.50 Qa']);

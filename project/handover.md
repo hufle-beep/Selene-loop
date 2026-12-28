@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.86.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-28), now step 2, the app and the screen; the story beats wait until steps 1 to 6 are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.87.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-28), now step 3, the rest of story and advice; the story beats wait until steps 1 to 6 are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -19,10 +19,10 @@
 | `css/`, `icons/` | look, fonts (with their licences), pictures (`css/art/`), icon |
 | `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them; rules for new ones: `tools/art/README.md` |
 | `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
-| `android/` | the app: a WebView around the same files |
+| `android/` | the app: a WebView around the same files; its tests |
 | `.github/workflows/` | builds the app, tags restore points |
 | `tools/`, `tests/` | bots, the full check, the single-file copy, `unpack.js` for uploaded saves; every test (`tests/README.md`) |
-| `project/` | this file, roadmap (what is open; `roadmap-done.md`: what is finished), changelog, restore points, options; `measured.md`: why, with numbers |
+| `project/` | this file, roadmap (what is open; `roadmap-done.md`: what is finished), changelog, restore points, options; `measured.md`: why, with numbers, also the bots' hours to each step |
 
 ## How it works
 - The scripts are plain ones, loaded in order: fault, rules, story, ship-mesh, ship, app.
@@ -80,6 +80,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Names since 0.8.0:** Roots are the points for rings, Grafts the returns with echoes and grafted memory. In the rules and in saves the points still carry their old name (`GRAFTS`, `life.graft`, `graft`, `graftPts`, `autoGraft`), because ids never change; the memory is `MEMORY` and `S.mem`.
 - `tabOpen` says when a page is there: Roots with the Galleries, Bark with the Shattered Bark, WARDEN with the Heartwood, Gardens with their section, Grafts with the tenth K-7 (or at once in a game that has returned before 0.8.0), Ember with the Ember Crown. A page that is not open can't be reached (`go`).
 - Everything still closed stays out of sight (owner, 2026-12-22): memories whose need is not met, roots, bark upgrades, studies and posts of later sections, later sections (the Log lists the open ones), help about closed things. Only the bar at the top names what comes next (`goal`): the Galleries, the Bark, the Heartwood, the gardens, ten K-7s, the Ember Crown, then each step of its fire.
+- **Wide screens** (0.87.0): from 1,200 px on a page has two columns of its own. Put `BREAK` between its parts in the `v...` function, `WHOLE` before one that takes both; `inParts` makes them `.co`, which do nothing on a narrower screen. Tests: `columns`.
 - A growth is one whole-card button; a line below says when it grows by itself.
 
 ## Stored time (0.20.0)
@@ -119,19 +120,17 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.
-2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 33 s, 40 allowed.
+2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 36 s, 40 allowed, 80 on GitHub.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
    `node tools/oldsaves.js <last push>` lists the test saves that come out different: look at each, above all at one marked BEHIND.
-5. Push the branch, open a pull request, wait until the check `tests` is green there (`tests.yml`: the quick tests and, when the rules changed, the old saves in four parts, side by side; no browser), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
+5. Push the branch, open a pull request, wait until the check `tests` is green there (`tests.yml`: the quick tests, the app's own and, when the rules changed, the old saves in four parts, side by side; no browser), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
 
 ## The app
-- Id `io.github.hufle.seleneloop`; neither the id nor the key may change once it is installed anywhere.
-- The key `android/seleneloop.keystore` is in this public repository, as in Bone and Ash. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
+- Id `io.github.hufle.seleneloop`; neither the id nor the key may ever change.
+- The key `android/seleneloop.keystore` is in this public repository. The secrets `SL_KEYSTORE_B64`, `SL_STORE_PASS`, `SL_KEY_ALIAS` and `SL_KEY_PASS` replace it if they are set.
+- **Back** (0.87.0): the app asks `window.onBack`; true: a step was taken. No answer in 700 ms, and it leaves. `leaveDlg` closes a pop-up for Escape and for Back. **A save from the phone's files** comes through `window.onOpenFile`, which waits until the game runs. Tests: `back`, `opened`; `MainActivityTest.java` on GitHub alone (job `app`).
 - The web address comes from GitHub Pages: `main`, `/ (root)`.
-
-## Bot numbers
-Hours to each step, always open and with looks of 10 and 3 minutes: `measured.md`.
 
 ## The Bark
 How it works: `measured.md`. Every bowl of its picture is taken.
