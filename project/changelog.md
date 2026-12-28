@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Notes and a tool alone, still 0.90.0 (2026-12-28): why three old saves are behind
+Pick: "Write the cause down". The game is the same.
+- **The cause:** K-7s come sooner, so sections open and returns come at slightly other moments, and the switch for echoes then buys other memories. No fault was found in the rules.
+- **`v2-full-bark`:** the first section of Act II opens 20 s before the second, in place of both within 5 s. Clean cuts gets 4 levels (3 before) and Close planting 1 (2). Its returns are off, so that stays. With them on the lead changes hands, and 0.90.0 is ahead after 12 h.
+- **`v4-turning`:** at the return after 6.2 h Close planting gets a level more, Sweeter sap and Warm hands one less each. **`v1-door`:** at the return after 4.6 h Louder echoes gets one more, Sweeter sap and Shared thought one less each.
+- **Checked by exchange:** with the memories of 0.89.0 put in, 0.90.0 reaches 1e185.29, 1e172.68 and 1e53.51 sap after 8 h, where 0.89.0 has 1e185.22, 1e172.66 and 1e53.51.
+- **It goes both ways:** in 0.89.0 itself, K-7s 0.5% slower bring `v4-turning` 0.95 powers of ten further after 8 h.
+- **Not built:** buying the cheapest memory first. After 12 h `v1-door` and `v4-turning` have 1.2 and 3.0 powers of ten more, `v2-full-bark` the same; orbit comes after 6.23 h in place of 6.16 always open, and at the same time with looks of 10 minutes (one run each; the 23 turnings not measured).
+- **`tools/oldsaves.js`** names the memories that differ, with a test.
+
 ## 0.90.0 (2026-12-28): upgrades after orbit
 Pick: "1. Listening roots, even third row" of https://claude.ai/artifact/T127TSA6p95WsESDrhLGJq; the words after a first look.
 - **The listening roots** also make the next K-7 grow 4% faster with each K-7 there, as the sap lines and the root beds do since 0.79.0.
@@ -10,7 +20,7 @@ Pick: "1. Listening roots, even third row" of https://claude.ai/artifact/T127TSA
 - **Closed:** a bonus for unspent points (N52), because spending stayed better in every case, and buying in steps (Q32), which the growths have.
 - **Pinned bot times** moved with the pick, all in `tests/pacing.test.js` with old and new. By hand and always open, three times through the Eddy now reach orbit in place of four, after 6.16 h in place of 6.42. Without a return the Ember Crown opens after 5.37 h in place of 5.67.
 - **Saves:** same version and format.
-- **Old test saves,** 8 hours on: all 47 load, 33 come out different, as K-7s come sooner. Three are behind, by up to a factor of six: `v1-door` is ahead again after 9 hours, `v2-full-bark` and `v4-turning` stay behind by 0.1 to 1.1 powers of ten up to 14 hours, with as many returns and K-7s; the cause was not traced.
+- **Old test saves,** 8 hours on: all 47 load, 33 come out different, as K-7s come sooner. Three are behind, by up to a factor of six: `v1-door` is ahead again after 9 hours, `v2-full-bark` and `v4-turning` stay behind by 0.1 to 1.1 powers of ten up to 14 hours, with as many returns and K-7s. The cause, traced afterwards: the entry above.
 - **Tests:** the shares, switches, rewards and the cut on loading of the three turnings, the listening roots, both pages in the browser. Planted faults: 2 of 2 caught. The full check (660 s) failed on four tests alone: two expected old words, one of them at two widths, and one a shorter `restore-points.md`; corrected and run again, all green: 415 quick checks, 3,815 in the browser.
 - **Cold review:** no fault in the rules, seven small findings. Done: notes that said too much or too little. Left: the line in What is new shows from the Gardens on, a little before the tenth K-7 brings the post; and "Quickest" on the three cards keeps times won under the easier rules.
 
@@ -95,15 +105,3 @@ Owner: "disambiguate the names, or make them Share a card, please", and "it says
 - **Planted faults:** 2 of 2 places, both caught.
 - **Tests:** 407 and 3,136 browser checks, all green in one run, 0.81.0 included. New: tabs, their focus, another slot, and that no text there says "round".
 - **Saves:** same format and version; the rules are the same.
-
-## 0.81.0 (2026-12-28): weak places later, round 3 harder
-Picks: "1. Weak places later, round 3 harder" of https://claude.ai/artifact/95hR3twyEDcWrpCATHzTBn; the words after a first look ("Yes, the starred versions"); "Returns rest there, the button stays" for the turning No memory.
-- **The core's button,** and the core that fills itself, keep the Taproot Galleries, the Heartwood and Turnover 4 levels behind the other places. By hand every place is open as before.
-- **The last two turnings of round 3,** No studies and No memory, leave nothing of their part (a tenth before).
-- **In No memory** a return brings no echoes, so returns by themselves rest there and the hint doesn't advise one. The button stays.
-- **Measured:** all 23 turnings 5.85 days always open (6.04), with visits from 8:00, 14:00 and 22:00 6.84, 6.92 and 6.77 (7.03, 7.16, 7.08). Orbit after 5.08 h always open (5.20). Round 3 takes 8.2, 6.2, 4.9, 4.2 and 4.1 h (8.4, 6.4, 5.1, 3.3, 3.3).
-- **Close planting and Resin salve** need no change since 0.79.0: without Close planting orbit comes 0.13 h later, and the fight without Resin salve takes 1.10 h in place of 0.58.
-- **Cold review:** returns by themselves only cost time in No memory (put to the owner, see the picks); WARDEN's page contradicted itself with no study open (fixed). Left: the Ember Crown's page still says "Every study is finished" in No studies.
-- **Planted faults:** 13 of 13 places, 12 caught; the other one, the core's button stopping at a full place, is caught by a new test.
-- **Saves:** same format and version. All 46 test saves load; after 8 hours 42 come out the same and 4 are ahead. A game saved inside No studies loses the study levels above 0 there, and what was paid towards the next; at home nothing changes.
-- **Tests:** 407 and 3,130 browser checks. In the full run 4 browser checks failed, and only the tests were at fault: three looked for a line of 0.76.0 that What is new no longer shows, and one read the height of Selene's picture 0.15 s after scrolling, before it was drawn (it now waits up to 2 s). Both groups were run again and pass. **Pinned times** moved with the pick.

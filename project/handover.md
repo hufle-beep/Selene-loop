@@ -122,7 +122,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 36 s, 40 allowed, 80 on GitHub.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
-   `node tools/oldsaves.js <last push>` lists the test saves that come out different: look at each, above all at one marked BEHIND.
+   `node tools/oldsaves.js <last push>` lists the test saves that come out different: look at each, above all at one BEHIND; other memories bought are a cause ("Spend echoes", `measured.md`).
 5. Push the branch, open a pull request, wait until the check `tests` is green there (`tests.yml`: the quick tests, the app's own and, when the rules changed, the old saves in four parts, side by side; no browser), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
 
 ## The app
@@ -205,7 +205,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **The chart of the system** (0.54.0): `SCANS`, `S.scan` in ms, counted in `pulse` from Tessaly on (`scanning`); `mapped` is part of `arrived` and of the last mark, `chartHtml` draws it (`CHART_X`, `CHART_PIC`). Not in the turnings. Story moments met while away: ask for what is done and never for what is under way (`scanTold`). **Lore (owner):** she left from 500 light-years away at relativistic speed; about 700 years passed outside, so the Root-Kin's chart is 1,200 years old. The anomaly is unexplained. Scripts, texts: `hive-first/`.
 - **Arrival:** `ORBIT` 1e205 sap in one life (1e173 before 0.29.0, 1e160 before 0.26.0; an older save that had made that keeps it) with the hive cut loose and the chart done (`arrived`); it stays made in the Eddy, and the story ends Act II there. The game runs on.
 - After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
-- Bots: `{orbit:true}`.
+- Bots: `orbit`.
 
 ## The ground (0.60.0)
 - Owner's picks (2026-12-26): "One site, five years", "First two years, guard and learning", a hearth tree as the core, "Tally, landing first". Rules: "the ground" in `rules.js`; pages `vSite`, `vGuard`, `vFoot`; tests: `ground` in `browser.js`, the end of `rules.test.js` and `saves.test.js`. Design, tuning, pictures: `act3-landing/`, `act3-plan/` in the shared folder.
@@ -220,7 +220,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookNow`). Texts, pictures and the brief: `act3-years/` in the shared folder.
 
 ## Automation (older rules: `measured.md`)
-- Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. No switch (owner). `S.auto`: for older builds.
+- Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. No switch (owner).
 - Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), and since 0.57.0 (owner's pick, an exception) the switch for Roots comes with them (`autoGraftOpen`; in a turning with the Bark), then come those with the Heartwood for deadwood (`autoBarkOpen`) and studies, and with the first possible return both switches of the Grafts page (`graftSelf`, 0.49.0, owner's pick), for grafted memory (`autoMemOpen`) and returns. In a turning those two still come with the Ember Crown and the Long Current, or along with Faint memory won.
 - **Switches turn themselves on** in the pulse they open in (`switchesOpen`, `switchOn`, 0.75.0, owner), once a game, so no save entry. `autoEddy`, `autoNext` start off. Returns wait a pulse (`ret`).
 - **Returns by themselves** (`S.autoRet`, `homeSelf`): `measured.md`.
