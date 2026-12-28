@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.85.0 (2026-12-28): More becomes a menu
+Picks: "1. All behind tiles" of https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; the two new lines after a first look ("Version A").
+- **More is a menu of tiles:** Saves, Time, FAQ, Settings, What is new, and App in the app. Late in the game it was 4,000 px long on a phone of 390 px and is 389 now. The tiles say which slot is open, how much time is stored, how many questions are new. Every switch and button of the old page is still there, one tap further in. If the game can't save, the menu itself says so.
+- **The FAQ** has a search, and marks what has come during play as New until it is opened, as in Bone and Ash; the tile counts them, and More gets its dot. The first new one opens by itself, and so does the question for the page More was opened from. What is known and read is kept on the device (`seleneloop.faq`), outside the saves. A game already under way, and one that is loaded, brings nothing marked.
+- **What is new** no longer unfolds by itself: a dot leads to More, a mark to its tile. Its dot goes once that page is opened.
+- **Seven lines** that said "under More" name the page now.
+- **Display size:** on the shorter page the button tapped can move when the page ends there.
+- **Saves, rules, balance:** nothing changed but the build number.
+- **Tests:** 410 and 3,285 browser checks; the new group `pages` has 114. The full check took 518 s; four groups failed in it, each because it still looked for the old page (three for help or saves behind a tile, one for a page long enough to scroll). They were mended and pass; the game's code did not change after that run.
+
 ## 0.84.0 (2026-12-28): faster checks, safer saves
 Picks: "1. Faster checks, safer saves" of https://claude.ai/artifact/L59BXdbhyHcT6h54jyQPcT; the two new lines after a first look ("Yes, the starred versions").
 - **The full check runs side by side:** the four quick test files at once, then 55 groups of browser checks, four at once, each in a process of its own. It took 594 and 658 s here, against 18 to 20 minutes in a row (8 minutes were expected). A group that breaks off, hangs or checks nothing fails the check, and so does one missing from the list.
@@ -89,15 +99,3 @@ Pick: "3B. Ladder rises, all eight" of https://claude.ai/artifact/5TBUhE2zqsUy1P
 - **Planted faults:** 13 of 13 places, 9 caught; the other 4 are caught by a new test. **Cold review:** nothing high; its points on the news and on three untested guards are done. Known and left: "Quickest" keeps times won at the old shares, and the K-7s sent to the beds leave the fullest post first.
 - **Tests:** 400 and 2,656 browser checks. The first complete run caught a real fault: inside a turning the new rule for the news read an entry the laid-away game does not have, and the fault bar covered the page. It reads the log now, with a test. Later runs had one check red in `fresh`: on a busy machine the first rings close before it looks, and since 0.75.0 Roots place themselves, so the pulse was at 2.35 s in place of 4.00. It looks without the Heartbeat root now.
 - **Pinned times** moved with the pick: Faint hands 3.2 to 9.05 h, Struck all over 1.37 to 6.85; the last one is pinned now, 30.95.
-
-## 0.76.0 (2026-12-27): checks to trust
-Pick: "2. Checks to trust" of the options after 0.75.0, https://claude.ai/artifact/UAoPnc9JmLTfMBDCeemb4W.
-- **No tap is lost in the browser.** After a standstill of 3 s the game asks whose the slot is, and the first tap did nothing meanwhile (0 of 5 tries opened a page). It now counts once the answer is there. Several taps meanwhile count as the last one alone, none reaches under a pop-up that has come since, and none acts once another tab has the slot. The Android app never had the fault.
-- **Tests before a merge:** `.github/workflows/tests.yml` runs the quick tests for every pull request; until now a merge published the game within 75 s without one. The rule that makes GitHub refuse a merge without them is `.github/rulesets/tests-before-merge.json`; the owner sets it.
-- **Old saves, compared:** `tools/oldsaves.js <commit>` plays all 46 test saves on for 8 hours under two sets of rules and lists each that differs. GitHub runs it when the rules changed. It fails only when a save no longer loads.
-- **The longest wait:** a test holds that on the way to orbit something new comes at least every 2 h, feats left out, for four ways of playing. Measured 1.4 to 1.9 h. Under the rules of 0.74.0 it fails, as it should: 9.18 h for visits from 22:00.
-- **Two gaps in the tests about saves** are closed: what was set aside before can't be read, and another slot that can't be read. Both planted faults are caught now.
-- **The group about two tabs** no longer hangs on fixed waits. Its 30 s halt is explained: when one tab saves in the moment another opens, both stop and say "Play here instead". Nothing is lost by it.
-- **Saves, rules, balance:** nothing changed but the build number; no pinned time moved.
-- **Tests:** 399 and 2,644 browser checks. The complete run had 2 browser checks red, in `whatsNew`: they still expected the news of 0.71.0, which has left the list, and no open line in this build. Corrected, and that group alone run again, green.
-- **Planted faults:** the rules have no new place for one. In the code of the tap, 4 were planted by hand: 3 caught, and the fourth was a question asked twice, which is gone.

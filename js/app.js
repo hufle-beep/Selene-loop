@@ -5,7 +5,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad:i => 'seleneloop.damaged.' + i, cur:'seleneloop.cur', set:'seleneloop.set',
   copy:(i, n) => 'seleneloop.copy.' + i + '.' + n, before:(i, n) => 'seleneloop.before.' + i + '.' + n, bad2:i => 'seleneloop.damaged2.' + i,   // since 0.31.0
-  tales:i => 'seleneloop.tales.' + i};   // since 0.65.0: the stories of a slot that nobody has read yet
+  tales:i => 'seleneloop.tales.' + i,   // since 0.65.0: the stories of a slot that nobody has read yet
+  faq:'seleneloop.faq'};   // since 0.85.0: which questions of the FAQ this device knows, and which of them nobody has opened yet
 let storeOk = true, unread = false;   // unread: a read has failed since this was last set to false, which is something else than nothing being there
 const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; unread = true; return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, put = (k, v) => { const ok = write(k, v); if (!ok) storeOk = false; return ok; };
@@ -23,30 +24,29 @@ function showSize(){ const e = document.documentElement.style, z = scale(); if (
 function resized(v){ const at = () => { const b = document.querySelector(`[data-act=set][data-id=view][data-v="${v}"]`); return b ? b.getBoundingClientRect().top : 0; }, was = at(); return () => { draw(); scrollBy(0, at() - was); }; }   // the button just tapped stays under the finger
 function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; showSize(); }
 
-/* ----- what is new (0.66.0): the newest five builds under More, and a dot there until it has been opened ----- */
+/* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.85.0', x:[['More is a menu now, with a page each for Saves, Time, FAQ, Settings and What is new.'], ['The FAQ can be searched, and new questions in it are marked.']]},
   {v:'0.84.0', x:[['In the browser, keys 1 to 6 and R now count right after the page had stood still.'], ['No studies: the Ember Crown\u2019s page no longer says that every study is finished.', 11]]},
   {v:'0.83.0', x:[['Won stray turnings are grey now, with a check mark.', 11], ['Steering in again can still bring core memories.', 11]]},
   {v:'0.82.0', x:[['The stray turnings of a part now share one card on the Eddy\u2019s page, with a tab for each.', 11], ['Many stray turnings have clearer names, such as Half the roots. Nothing won is lost.', 11]]},
   {v:'0.81.0', x:[['Share out now keeps the Taproot Galleries, the Heartwood and Turnover 4 levels behind.', 8], ['WARDEN and Grafts, third turning: no study or grafted memory takes a level. Won stays won.', 11]]},
-  {v:'0.80.0', x:[['A save can be loaded straight from its file. In the browser it can also be saved as one.'], ['Upload to GitHub, under More: opens a page there with the save filled in.'], ['Display size, under More: everything smaller, down to 60%, so that more fits.']]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
-let newsOpen = false;   // unfolded the first time it is drawn after an update; from then on build() keeps it as it was left
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
 // Asked once at the start, before the game is opened and saved again. A device that has not kept a mark yet goes by the build that wrote its save (none before 0.62.1); with no game at all there is nothing to compare with
 function newsStart(){
   const raw = SET.news ? '' : get(K.slot(slot)), by = raw && (parse(raw) || {}).by;
   newsFrom = SET.news || (raw ? /^\d+(\.\d+){1,2}$/.test(by) ? by : '0' : BUILD);
-  newsOpen = laterThan(BUILD, newsFrom); if (!SET.news && !unread) { SET.news = newsFrom; put(K.set, JSON.stringify(SET)); }
+  if (!SET.news && !unread) { SET.news = newsFrom; put(K.set, JSON.stringify(SET)); }
 }
 const newsLines = b => { const m = mainOf(S), far = coreSeen(m) + (m.log.includes('orbit') ? 1 : 0); return b.x.filter(l => !(l[1] > far)); };   // a line on something not reached yet waits, one numbered 11 for orbit (the log, because a game laid away has no `told`)
 const newsSince = v => NEWS.some(b => laterThan(b.v, v) && newsLines(b).length), newsDot = () => newsSince(SET.news || BUILD);   // no dot for a list that would show nothing new (0.74.0)
 function newsSeen(){ if (laterThan(BUILD, SET.news || BUILD)) { SET.news = BUILD; put(K.set, JSON.stringify(SET)); } }
 function newsHtml(){
-  const late = b => laterThan(b.v, newsFrom), open = newsOpen && newsSince(newsFrom); newsOpen = false;
-  return `<details id="news"${open ? ' open' : ''}><summary>What is new</summary>${NEWS.map(b => [b, newsLines(b)]).filter(([, x]) => x.length).map(([b, x]) => `<h3>Build ${b.v}${late(b) ? ' <i>New</i>' : ''}</h3><ul>${x.map(l => `<li>${l[0]}</li>`).join('')}</ul>`).join('')}</details>`;
+  const late = b => laterThan(b.v, newsFrom);
+  return `<div id="news">${NEWS.map(b => [b, newsLines(b)]).filter(([, x]) => x.length).map(([b, x]) => `<h3>Build ${b.v}${late(b) ? ' <i>New</i>' : ''}</h3><ul>${x.map(l => `<li>${l[0]}</li>`).join('')}</ul>`).join('')}</div>`;
 }
 
 /* ----- sounds (0.58.0): a return made by hand, a story moment that stops the game, a feat. Since 0.67.0 also a time through the Eddy, a won ground of the Watch, every tenth step of the fire, and a ring once it has been quiet for long ----- */
@@ -182,6 +182,7 @@ function open(i, fresh, anyway){   // false when the slot can't be opened by thi
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
   if (!r.S && !late) drop(K.bak(i));
   key = {}; busy = false; usedUp(); useNext = 0; dlgAct = null; dlgQ.length = 0; trialWas = S.trial; if ($('dlg').open) $('dlg').close(); readTales();
+  part(faqLook, true);
   if (note) say({h:'About this save', x:`<p>${esc(note)}</p>`});
   if (away > 0 || S.due || S.run) gone(away); else { S.at = Date.now(); save(); }
   return true;
@@ -985,9 +986,9 @@ const FAQ = [
   ['Can deadwood spend itself?', 'Yes. The switch is under Bark: it makes the dearest thing there is deadwood for, and looks again after each.', () => S.sec >= 2 && autoBarkOpen(S)],
   ['Can grafted memory spend itself?', 'Yes. The switch is under Grafts: at each return it spends the echoes on one level of each memory, from the dearest to the cheapest, again and again.', () => memSelf()],
   ['Can she return by herself?', () => `Yes. The switch is under Grafts${brings(S, 'grafts') ? '' : ' and turns itself on when it opens'}. On, each seedling returns as soon as it has the rings a return needs, also in time away or stored time is used. The next life goes on with every switch as it stands; study points still waiting are lost, as with any return. While automatic buying is off for time away or a speed above 1\u00d7, no return comes by itself.${winterOpen(S) && !eddyOn() ? ' The Eddy never touches her by itself.' : ''}${brings(S, 'grafts') ? ' This turning has the switch because the core brought it along, as it has done since the turning Half of each memory was won, on or off as at home.' : ''}`, () => autoRetOpen(S) && retOpen(S)],
-  ['Does Selene grow in time away?', () => `Yes, if that is the answer picked. When the game opens again after 5 minutes or more, it asks: Selene can grow for that time at once, for up to ${AWAY_MAX / 3600000} hours, just as she would with the game open. Or the time is kept in the store. The store holds ${BANK_MAX / 3600000} hours, and only what goes past that is lost. While she grows for it at once, Pause over Selene puts the rest into the store, as far as there is room. Under More one answer can be set for every time.`],
-  ['What is stored time for?', () => `Playing faster. While time is stored, the speeds ${PACES.filter(p => paceOpen(S, p)).map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. It pauses by itself when a new section opens${firstRet()}, unless automatic buying is off. With \u201cUse stored\u201d, next to the speeds or under More, a chosen part of it, or all, can be used at once; that stops at the same moments, and what is left stays stored. Pause over Selene stops either at any time.${S.trial || trialOpen(S) ? ' In a stray turning it runs on.' : ''}`],
-  ['What does automatic buying do with stored time?', () => `It has a switch of its own, under More and in the question after time away. On, everything that buys itself goes on doing so. Off, no growth or root, nothing on the Bark${watchOpen(S) ? ', nothing made of husks' : ''} and no memory is bought by itself${S.land.att.some(x => x) ? ', nothing attuned plants itself on Tessaly' : ''}${autoRetOpen(S) && retOpen(S) ? eddyOn() ? ', and neither a return nor the Eddy comes by itself,' : ', and no return comes by itself,' : ''} while time away is used at once or a speed above 1\u00d7 is on, so Selene saves up. Buying by hand still works.`],
+  ['Does Selene grow in time away?', () => `Yes, if that is the answer picked. When the game opens again after 5 minutes or more, it asks: Selene can grow for that time at once, for up to ${AWAY_MAX / 3600000} hours, just as she would with the game open. Or the time is kept in the store. The store holds ${BANK_MAX / 3600000} hours, and only what goes past that is lost. While she grows for it at once, Pause over Selene puts the rest into the store, as far as there is room. Under More, Time, one answer can be set for every time.`],
+  ['What is stored time for?', () => `Playing faster. While time is stored, the speeds ${PACES.filter(p => paceOpen(S, p)).map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. It pauses by itself when a new section opens${firstRet()}, unless automatic buying is off. With \u201cUse stored\u201d, next to the speeds or under More, Time, a chosen part of it, or all, can be used at once; that stops at the same moments, and what is left stays stored. Pause over Selene stops either at any time.${S.trial || trialOpen(S) ? ' In a stray turning it runs on.' : ''}`],
+  ['What does automatic buying do with stored time?', () => `It has a switch of its own, under More, Time, and in the question after time away. On, everything that buys itself goes on doing so. Off, no growth or root, nothing on the Bark${watchOpen(S) ? ', nothing made of husks' : ''} and no memory is bought by itself${S.land.att.some(x => x) ? ', nothing attuned plants itself on Tessaly' : ''}${autoRetOpen(S) && retOpen(S) ? eddyOn() ? ', and neither a return nor the Eddy comes by itself,' : ', and no return comes by itself,' : ''} while time away is used at once or a speed above 1\u00d7 is on, so Selene saves up. Buying by hand still works.`],
   ['What is the chart of the system?', () => `From the edge of the Tessaly system on, WARDEN scans it by itself, also in time away: ${SCANS.length} parts from the outside in, ${SCAN_ALL / 60000} minutes in all. Each finished scan stands on WARDEN\u2019s page. Selene settles into orbit once the last is done and she has made enough sap. It is made once and stays, also through the Eddy.`, () => chartShow(S)],
   ['How does the watch work?', () => `The Thorns fight the boarders by themselves, one blow a second, also in time away.${S.won ? ` Grounds they have won once, in any time through the Eddy, go ${PRACTISED} times as fast.` : ''} There are ${GROUNDS.length} grounds, ${HIVE} in Selene and ${GROUNDS.length - HIVE} in the hive. Each has ${WAVES} fights of ${PACK} boarders, and the last fight of a ground is against strong ones. A ground that is won stays won. When the Thorns fall, they rest for ${REST} seconds and begin the ground they stand on again, with everything they have gained. Every boarder beaten brings experience, for their own level, and husks. No return stops them or takes anything from them.${held(KEEP_HIVE) ? ' The Eddy starts the fight over, from the first ground.' : ''}`, () => watchOpen(S)],
   ['How does the site grow?', 'K-7s gather forage, from year two crystals too. Selene sends down her own wood. On the page Site the K-7s plant by hand. First the one hearth tree: nothing else can be planted until it stands. Each time it grows, forage, crystals, wood and the guard get 3% stronger. Then homes, stores (more forage and wood) and hedges (stronger guard). Year two brings wells (more crystals and wood), year three nurseries (every building grows faster), year four halls (more forage, crystals and wood). Each of the five years has room for 10 more of every kind. Five of a kind, or five growths of the tree, attune it: it grows by itself, for good.', () => S.land.n > 0],
@@ -995,7 +996,7 @@ const FAQ = [
   ['What does the Eddy do to the site?', 'If Selene goes back into the Eddy, time resets. The hearth tree, every building, all forage, crystals and wood, and every fight won are gone. Two things stay: which kinds are attuned, and the footholds. Going in sets new ones only for steps of the site past her furthest. They go into five places: how fast buildings grow, forage, crystals, wood and the guard. Each level makes its place 30% stronger. She lands at the same place by herself. An attuned hearth tree plants itself first, and the site is built round it again, quicker.', () => S.land.n > 0],
   ['What are husks for?', () => `They are spent under Watch. Three things make the Thorns stronger, and they have no last level. Each level of Bark plates and of Resin salve also makes their strike 4% stronger.${autoHuskOpen(S) && !hiveLoose(S) ? ' A switch there spends husks by itself. Thorn hooks run ahead, the other two follow, the cheapest first.' : ''}${hiveLoose(S) ? ' Since the hive is cut loose the Thorns need nothing more.' : ''}`, () => watchOpen(S)],
   ['What year is it?', () => `The Ship log says. Selene\u2019s voyage takes ${VOYAGE} years, and the year moves on by ${YEAR_STEP} with each step forward${S.kindled ? `, and by ${YEAR_STEP * LEG} with each section after the kindling` : ''}. It follows what is done, however long that takes.`],
-  ['What are safety copies?', () => `Older states of the game in a slot, kept by themselves beside the save: from the last few minutes, from about half an hour and about two hours ago, and from when the slot was last opened. The last three games that were replaced are kept too, by loading another one or starting over; when a fourth comes, the one that has grown for the least time makes room. They are under More, Safety copies. If a save is ever damaged, the newest good copy takes its place. They are kept ${APP ? 'in this app' : 'in this browser'} only, so a save copied as text is still the safest.`],
+  ['What are safety copies?', () => `Older states of the game in a slot, kept by themselves beside the save: from the last few minutes, from about half an hour and about two hours ago, and from when the slot was last opened. The last three games that were replaced are kept too, by loading another one or starting over; when a fourth comes, the one that has grown for the least time makes room. They are under More, Saves, Safety copies. If a save is ever damaged, the newest good copy takes its place. They are kept ${APP ? 'in this app' : 'in this browser'} only, so a save copied as text is still the safest.`],
   ['Are there keyboard shortcuts?', () => `Keys 1 to ${GROWTHS.length} grow each growth${retOpen(S) ? ' and R returns to Selene' : ''}.`],
 ];
 /* ----- the Android app: its own updates and save files (the page itself is the same everywhere) ----- */
@@ -1007,7 +1008,7 @@ function checkUpdate(manual){
   if (!APP || updBusy) return; if (manual) upd('Checking GitHub\u2026');
   fetch(`https://api.github.com/repos/${REPO}/releases/tags/android-latest`, {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
     const m = /build (\d+)/.exec(j.name || ''); newest = m ? +m[1] : 0; if (!m) return Promise.reject(404);
-    if (newest > mine) { upd(`Build ${newest} is ready. ${have()}`); if (!manual) toast('An app update is ready, under More'); } else upd(`This is the latest build (${mine}).`);
+    if (newest > mine) { upd(`Build ${newest} is ready. ${have()}`); if (!manual) toast('An app update is ready, under More, App'); } else upd(`This is the latest build (${mine}).`);
   }).catch(e => { if (manual) upd(e === 403 || e === 429 ? 'GitHub limits update checks. Try again in an hour.' : e === 404 ? 'GitHub has no version to offer right now. Try again later.' : 'Couldn\u2019t reach GitHub. Check the connection.'); });
 }
 // The file is away for a moment while a new one is put up: then the download is tried again. While Android asks for the permission to install, the download is done and waits, so it is not begun anew
@@ -1017,35 +1018,65 @@ window.onAppUpdate = (state, msg) => {
   if (state !== 'progress' && state !== 'permission') { updBusy = false; again = 0; } upd(state === 'progress' ? `Downloading, ${msg}%` : String(msg));
 };
 window.onAndroidExport = (ok, msg) => toast(ok ? 'Save file written' : 'Not saved: ' + msg);
+/* ----- the FAQ (0.85.0): questions show up as Selene grows, as they always did. One that has come during play is marked New until it is opened, as in Bone and Ash ----- */
+let sub = '', faqFrom = 'grow', faqQ = '', faqs = null;   // sub: the page of More that shows, '' for the menu. faqFrom: the tab More was opened from. faqQ: what is searched for. faqs: what this device knows
+const FAQ_TAB = {grow:'What are the growths like?', roots:'How do Roots work?', bark:'What does the Shattered Bark do?', mind:'How do WARDEN\u2019s studies work?', gardens:'What do the tended K-7s do?', grafts:'When is a good time to return?', ember:'How does the Ember Crown work?', eddy:'What is the Eddy?', watch:'How does the watch work?', site:'How does the site grow?', guard:'How is the site guarded?', log:'What year is it?'};   // the question that belongs to a page
+const faqList = () => FAQ.filter(f => !f[2] || f[2]()), faqNew = () => faqs ? faqList().filter(f => faqs.fresh.has(f[0])) : [];
+function faqLook(opened){   // opened: a game has just been opened. What is open in it by then is not new, but at the start of the page only on a device that keeps no list yet: so a question a new build brings is marked
+  if (!faqs) { const r = parse(get(K.faq)), l = k => new Set(r && Array.isArray(r[k]) ? r[k] : []); if (r && Array.isArray(r.known)) opened = false; else opened = true; faqs = {known:l('known'), fresh:l('fresh')}; }
+  const add = faqList().map(f => f[0]).filter(q => !faqs.known.has(q)); if (!add.length) return;
+  for (const q of add) { faqs.known.add(q); if (!opened) faqs.fresh.add(q); } faqKeep();
+}
+const faqKeep = () => put(K.faq, JSON.stringify({known:[...faqs.known], fresh:[...faqs.fresh]}));
+function faqRead(d){ const n = d.querySelector('.new'); if (n) n.remove(); if (faqs.fresh.delete(d.dataset.q)) faqKeep(); }
+function faqFind(){   // every word has to stand in the question or its answer
+  const w = faqQ.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+  document.querySelectorAll('#faq details').forEach(d => { const t = (d.dataset.q + ' ' + d.querySelector('p').textContent).toLowerCase(), on = w.every(x => t.includes(x)); d.hidden = !on; if (on) n++; }); $('faqno').hidden = n > 0;
+}
+function faqOpen(){   // the first new question opens by itself, and so does the one for the page this was opened from
+  const l = [...document.querySelectorAll('#faq details')], a = l.find(d => d.querySelector('.new')), b = l.find(d => d.dataset.q === FAQ_TAB[faqFrom]);
+  for (const d of [a, b]) if (d) { d.open = true; faqRead(d); }
+  const d = b || a; if (d && d.getBoundingClientRect().top > innerHeight - 180) toEntry(`#faq details:nth-of-type(${l.indexOf(d) + 1})`);
+}
+/* ----- More (0.85.0): a menu of tiles, and a page behind each ----- */
+const PAGES = {saves:['Saves', 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6'], time:['Time', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2'], faq:['FAQ', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M9.700 9.500c0-3 4.600-3 4.600 0 0 2-2.300 1.800-2.300 4M12 16.200v.3'], set:['Settings', 'M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3M15 5v4M9 10v4M15 15v4'], news:['What is new', 'M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'], app:['App', 'M8 3h8v18H8zM11 18h2']};
+const tile = (id, small, mark) => `<button class="door" id="door-${id}" data-act="sub" data-id="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PAGES[id][1]}"/></svg><span><b>${PAGES[id][0]}${mark ? ` <i class="new">${mark}</i>` : ''}</b><small id="tile-${id}">${small}</small></span></button>`;
 function vMore(){
   const info = [1, 2, 3].map(i => { const raw = i !== slot && get(K.slot(i)), r = raw && read(raw), s = r ? r.s : i === slot && S; return s ? place(s).replace(/^./, c => c.toUpperCase()) : r && r.newer ? 'From a newer version' : r && r.err ? 'Can\u2019t be opened by this version' : i !== slot && copies(i).some(c => c.s) ? 'Damaged save, a safety copy is ready' : r ? 'Damaged save' : 'Empty'; });
   const row = (k, t, x) => `<div class="tr"><p>${t}<small>${x}</small></p>${togg('flip" data-id="' + k, SET[k] === 'on', t)}</div>`;
   const loud = (k, on, t) => SET[on] === 'on' ? `<label class="vol"><span>${t}</span><input type="range" id="${k}" min="10" max="100" step="10" value="${SET[k]}" aria-valuetext="${SET[k]}%"><b class="num" id="${k}t">${SET[k]}%</b></label>` : '';
   const fld = (k, t, x, o) => `<div class="fld"><p>${t}<small>${x}</small></p>${seg(k, o)}</div>`;
-  build('v-more', JSON.stringify({...SET, svol:0, mvol:0}) + info.join() + storeOk + copyOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + hasCrossed(S) + crossed(S) + atEdge(S) + chartShow(S) + arrived(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + '/' + (groupsWon(S) ? pulseN(S) : 0) + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g + S.trial + S.beside.length + (S.land.n > 0) + S.land.att.some(x => x) + trialOpen(S) + loneOpen(S) + outgrows(S) + passes(S) + turnWon(S) + eddyOn() + autoRetOpen(S) + coreSeen(mainOf(S)), () => `${newsHtml()}
-    <h2>Options</h2><div class="panel">
-    ${fld('story', 'Story moments', 'Pop-up: the important ones stop the game for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
-    ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and leaves a way back.') : ''}
-    ${fld('gone', 'Time away', `Ask: after 5 minutes or more. Store: it waits, up to ${BANK_MAX / 3600000} hours. Grow: Selene grows for it at once, up to ${AWAY_MAX / 3600000} hours.`, [['ask', 'Ask'], ['keep', 'Store'], ['now', 'Grow']])}
-    <div class="tr"><p>Automatic buying<small>While time away or stored time is used. Off, Selene saves up what she makes${autoRetOpen(S) && retOpen(S) ? ' and waits with returns' : ''}.</small></p>${togg('buying', S.buy, 'Automatic buying')}</div>
-    ${S.bank > 0 ? '<div class="tr"><p>Stored time<small id="bankt"></small></p><button class="btn" data-act="useall">Use at once</button></div>' : ''}
-    ${fld('away', 'Report after time away', 'What grew in that time.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}
-    ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
-    ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
-    ${ZOOMS ? fld('view', 'Display size', 'Everything smaller, pictures and buttons too, so that more fits. On this device.', OPT.view.map(v => [v, v + '%'])) : ''}
-    ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
-    ${row('sound', 'Sounds', soundText())}${loud('svol', 'sound', 'Volume of sounds')}
-    ${row('music', 'Music', 'Calm and quiet, with leaves and drops. It plays for four and a half minutes, then rests for five. It stops while the game is out of sight.')}${loud('mvol', 'music', 'Volume of music')}</div>
-    ${APP ? `<h2>App</h2><div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without a yes.')}
-      <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>` : ''}
-    <h2>Saves</h2><div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy the save as text before closing the page.</p>'}
+  const noSave = storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy the save as text before closing the page.</p>', news = faqNew().length;
+  const page = {
+    '': () => `<h2>More</h2>${noSave}<div class="doors">${tile('saves', `Slot ${slot} is open`)}${tile('time', '')}${tile('faq', `${faqList().length} questions`, news ? `${news} new` : '')}${tile('set', 'Stories, sizes, sound')}${tile('news', `Build ${BUILD}`, newsDot() ? 'New' : '')}${APP ? tile('app', newest > mine ? 'An update is ready' : 'Updates') : ''}</div>
+      <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts were written with Claude too, and the pictures and sounds were made with an image model and a sound model on the maker\u2019s computer. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details>`,
+    saves: () => `<div class="panel">${storeOk ? '' : '<p style="color:var(--red)">This browser isn\u2019t letting the game save. Copy the save as text before closing the page.</p>'}
       <small>The game saves by itself every 15 seconds, ${APP ? 'in this app' : 'in this browser'} only. Save it as a file or copy it as text to move it or keep it safe.${copyOk ? '' : ' There was no room for the newest safety copy; the older ones are still there.'}</small>
       <div>${[1, 2, 3].map(i => `<div class="slot"><div><b>Slot ${i}${i === slot ? ', playing now' : ''}</b><small>${info[i - 1]}</small></div>${i === slot ? '' : `<button class="btn" data-act="slot" data-id="${i}">${info[i - 1] === 'Empty' ? 'New game' : 'Play'}</button>`}</div>`).join('')}</div>
-      <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button><button class="btn" data-act="share">${APP ? 'Share' : 'Save'} as a file</button><button class="btn" data-act="file">Load from a file</button><button class="btn" data-act="copies">Safety copies</button><button class="btn" data-act="upload">Upload to GitHub</button><button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>
-    <h2>Help</h2><div>${FAQ.filter(f => !f[2] || f[2]()).map(f => `<details><summary>${f[0]}</summary><p>${typeof f[1] === 'function' ? f[1]() : f[1]}</p></details>`).join('')}
-      <details><summary>Credits</summary><p>Made with AI: programmed with the help of Claude by Anthropic, for the maker of Selene: Tidelocked (Long Patience), whose world and story this is. The texts were written with Claude too, and the pictures and sounds were made with an image model and a sound model on the maker\u2019s computer. Core mechanics inspired by CIFI (Cell: Idle Factory Incremental). Fonts, trimmed and renamed, under the SIL Open Font License 1.1: Saira Condensed (The Saira Project Authors), IBM Plex Sans and IBM Plex Mono (IBM Corp.).</p></details></div>
-    <small>Build ${BUILD}</small>`);
-  T('bankt', `${hrs(S.bank)} of ${BANK_MAX / 3600000} h`);
+      <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button><button class="btn" data-act="share">${APP ? 'Share' : 'Save'} as a file</button><button class="btn" data-act="file">Load from a file</button><button class="btn" data-act="copies">Safety copies</button><button class="btn" data-act="upload">Upload to GitHub</button><button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>`,
+    time: () => `<div class="panel">
+      ${S.bank > 0 ? '<div class="tr"><p>Stored time<small id="bankt"></small></p><button class="btn" data-act="useall">Use at once</button></div>' : ''}
+      ${fld('gone', 'Time away', `Ask: after 5 minutes or more. Store: it waits, up to ${BANK_MAX / 3600000} hours. Grow: Selene grows for it at once, up to ${AWAY_MAX / 3600000} hours.`, [['ask', 'Ask'], ['keep', 'Store'], ['now', 'Grow']])}
+      <div class="tr"><p>Automatic buying<small>While time away or stored time is used. Off, Selene saves up what she makes${autoRetOpen(S) && retOpen(S) ? ' and waits with returns' : ''}.</small></p>${togg('buying', S.buy, 'Automatic buying')}</div>
+      ${fld('away', 'Report after time away', 'What grew in that time.', [['no', 'Never'], ['five', 'After 5 min'], ['all', 'Always']])}</div>`,
+    faq: () => `<label class="find"><small>Search</small><input type="search" id="faqq" placeholder="A word, such as sap" autocomplete="off" value="${esc(faqQ)}"></label><p id="faqno" role="status" hidden>No question has that word.</p>
+      <div id="faq">${faqList().map(f => `<details data-q="${esc(f[0])}"><summary><span>${f[0]}${faqs && faqs.fresh.has(f[0]) ? ' <i class="new">New</i>' : ''}</span></summary><p>${typeof f[1] === 'function' ? f[1]() : f[1]}</p></details>`).join('')}</div>`,
+    set: () => `<div class="panel">
+      ${fld('story', 'Story moments', 'Pop-up: the important ones stop the game for a moment. Log only: everything goes quietly into the Ship log.', [['pop', 'Pop-up'], ['log', 'Log only']])}
+      ${retOpen(S) || S.returns ? row('ask', 'Ask before a return', 'Shows what this seedling leaves behind and leaves a way back.') : ''}
+      ${fld('num', 'Large numbers', `Names: 1.50 Qa. Powers: 1.50e15.`, [['names', 'Names'], ['sci', 'Powers']])}
+      ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
+      ${ZOOMS ? fld('view', 'Display size', 'Everything smaller, pictures and buttons too, so that more fits. On this device.', OPT.view.map(v => [v, v + '%'])) : ''}
+      ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
+      ${row('sound', 'Sounds', soundText())}${loud('svol', 'sound', 'Volume of sounds')}
+      ${row('music', 'Music', 'Calm and quiet, with leaves and drops. It plays for four and a half minutes, then rests for five. It stops while the game is out of sight.')}${loud('mvol', 'music', 'Volume of music')}</div>`,
+    news: newsHtml,
+    app: () => `<div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without a yes.')}
+      <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>`,
+  };
+  const drawn = build('v-more', sub + '|' + (sub ? '' : news + ' ' + newsDot() + ' ' + (newest > mine) + ' ') + faqList().length + JSON.stringify({...SET, svol:0, mvol:0}) + info.join() + storeOk + copyOk + S.sec + studyOpen(S) + S.returns + grown() + retOpen(S) + S.autoMem + autoGraftOpen(S) + autoOpen(S) + fireLit(S) + S.kindled + winterOpen(S) + hasCrossed(S) + crossed(S) + atEdge(S) + chartShow(S) + arrived(S) + S.winters + '/' + S.buds + '/' + S.core.nerve + '/' + (groupsWon(S) ? pulseN(S) : 0) + barkFull(S) + (S.bark.newbark + S.bark.log > 0) + (S.bank > 0) + S.buy + watchOpen(S) + S.fight.g + S.trial + S.beside.length + (S.land.n > 0) + S.land.att.some(x => x) + trialOpen(S) + loneOpen(S) + outgrows(S) + passes(S) + turnWon(S) + eddyOn() + autoRetOpen(S) + coreSeen(mainOf(S)), () => (sub ? `<div class="subh"><button class="btn" id="back" data-act="sub" data-id="" aria-label="Back to More">\u2039 More</button><h2>${PAGES[sub][0]}</h2></div>` : '') + page[sub]());
+  if (drawn && sub === 'faq') { faqFind(); const e = $('faqq'); if (document.activeElement === e) e.setSelectionRange(faqQ.length, faqQ.length); }
+  T('bankt', `${hrs(S.bank)} of ${BANK_MAX / 3600000} h`); T('tile-time', S.bank > 0 ? `${hrs(S.bank)} stored` : {ask:'Away: asks', keep:'Away: stored', now:'Away: grows'}[SET.gone]);
 }
 
 /* ----- the trunk: a cross-section with one line for each ring this life ----- */
@@ -1093,7 +1124,7 @@ const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S)
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
 const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
 let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
-const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|toward|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|updcheck|updget|chal)$/;   // taps that change nothing in the game
+const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|toward|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|updcheck|updget|chal|sub)$/;   // taps that change nothing in the game
 const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
 function wayAhead(){
   if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
@@ -1169,7 +1200,7 @@ function sapText(){
     + (c.length ? `<h3>What can still grow</h3>${tableOf(c.map(x => [wayPage(x[0]), x[1].join(', ')])).replace('<table>', '<table class="still">')}` : '');
 }
 function dots(){
-  const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), ...ready(), log:!!fresh.log || newHere(), more:newsDot()};
+  const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), ...ready(), log:!!fresh.log || newHere(), more:newsDot() || faqNew().length > 0};
   // On the ground the menu at the bottom is the ground's own, with the way back; aboard it has Selene's pages
   const G = onGround(), land = k => k === 'site' || k === 'guard';
   document.querySelectorAll('[data-tab]').forEach(b => { const k = b.dataset.tab; b.hidden = !tabOpen[k]() || (!!b.closest('nav') && land(k) !== G && k !== 'site'); }); T('sitename', G ? 'Site' : 'Tessaly'); document.querySelector('nav [data-act=aboard]').hidden = !G;
@@ -1178,7 +1209,7 @@ function dots(){
 }
 function draw(){
   if (!S || busy) return;
-  part(wayAhead); part(numbers); if (wide.matches && tab !== 'grow') part(vGrow); part(V[tab]); part(dots); part(drawAw);
+  part(faqLook); part(wayAhead); part(numbers); if (wide.matches && tab !== 'grow') part(vGrow); part(V[tab]); part(dots); part(drawAw);
 }
 function numbers(){
   T('sapn', fmtSap(S, S.life.sap)); T('rate', `+${fmtSap(S, pulseN(S) * makes(S, 0))} a pulse`); T('beat', `${pulseMs(S) === PULSE_MIN ? 'shortest pulse,' : 'a pulse every'} ${(pulseMs(S) / 1000).toFixed(2)} s${pulseN(S) > 1 ? `, \u00d7${pulseN(S)}` : ''}`);
@@ -1244,13 +1275,15 @@ function step(){   // every TICK
   if (asleep && now - last < 1000 && now >= last) return;
   guard(tick); if (asleep) look(performance.now());
 }
-function go(t){
+function go(t, page){   // page: which one of More
+  if (t === 'more' && tab !== 'more') faqFrom = tab;
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left
   if (t !== 'site' && t !== 'guard' && t !== 'log' && t !== 'more') aboard = t;
-  tab = t; delete fresh[t]; if (t === 'log') delete key['v-log']; if (t === 'more') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
+  tab = t; delete fresh[t]; if (t === 'log') delete key['v-log']; sub = t === 'more' && PAGES[page] ? page : ''; if (sub === 'news') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
   document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  scrollTo(0, 0); draw();
+  if (sub === 'faq') { faqQ = ''; delete key['v-more']; }
+  scrollTo(0, 0); draw(); if (sub === 'faq') part(faqOpen);
 }
 
 /* ----- input ----- */
@@ -1274,7 +1307,7 @@ function unpacked(t, then){   // then: with the save as text, or with nothing re
   (async () => { let r = ''; try { r = new TextDecoder().decode(await through(Uint8Array.from(atob(t.slice(PACKED.length)), c => c.charCodeAt(0)), new DecompressionStream('gzip'))); } catch (e) {} guard(then, r); })();
 }
 function lookIn(raw, name, hint){
-  const c = read(raw, ''); if (c.newer) return say({h:'This save needs a newer version', x:`<p>It was written by a later version of the game (save format ${esc(c.v)}, this one reads up to ${VERSION}). Nothing was changed. ${APP ? 'Get the update under More first.' : 'Load this page again to get the newest version.'}</p>`});
+  const c = read(raw, ''); if (c.newer) return say({h:'This save needs a newer version', x:`<p>It was written by a later version of the game (save format ${esc(c.v)}, this one reads up to ${VERSION}). Nothing was changed. ${APP ? 'Get the update first, under More, App.' : 'Load this page again to get the newest version.'}</p>`});
   if (c.err) return say({h:'This save can\u2019t be opened', x:`<p>This version of the game can\u2019t open it. Nothing was changed.</p>`});
   if (!c.s) return say({h:'That isn\u2019t a save', x:`<p>${name} couldn\u2019t be read as a saved game. Nothing was changed. ${hint}</p>`});
   say({h:`Load it into slot ${slot}?`, x:versus(c, name), b:[['Load it', () => load(c)], ['Keep this game']]});
@@ -1298,6 +1331,7 @@ async function upload(text){
 }
 
 const ACT = {
+  sub(id){ const was = sub; go('more', id); const e = $(id ? 'back' : 'door-' + was); if (e) e.focus({preventScroll:true}); },
   rnd:(id, v) => { selR = {...selR, [id]:v}; },
   grow:id => { if (!grow(S, +id, amtN())) return; }, mem:id => remember(S, id), spend:() => { const was = {...S.mem}; spendEchoes(S); const got = learned(was); if (got) toast('Remembered: ' + got); }, bark:id => mendBuy(S, id), husk:id => huskBuy(S, id), autoeddy:() => { turnSwitch(S, 'autoEddy', !S.autoEddy); if (S.autoEddy && homeSelf(S)) coreShare(S); },   // the page says that they place themselves, so those already waiting do too
   autonext:() => turnSwitch(S, 'autoNext', !S.autoNext), autohusk:() => { turnSwitch(S, 'autoHusk', !S.autoHusk); if (S.autoHusk && autoHuskOpen(S) && !resting(S)) spendHusks(S); }, graft:id => graft(S, id), untake:id => { if (ungraft(S, id)) rootsByHand(); }, clear:() => { if (clearGrafts(S)) rootsByHand(); },
@@ -1363,7 +1397,8 @@ function tap(b, due){
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.act) guard(() => { ACT[b.dataset.act](b.dataset.id, b.dataset.v); changed(b.dataset.act); beats(); draw(); });
 }
-document.addEventListener('input', e => { const i = e.target.id; if (i === 'usen') guard(() => { useN = +e.target.value; drawUse(); }); else if (i === 'svol' || i === 'mvol') guard(setVol, i, e.target.value); });
+document.addEventListener('input', e => { const i = e.target.id; if (i === 'usen') guard(() => { useN = +e.target.value; drawUse(); }); else if (i === 'svol' || i === 'mvol') guard(setVol, i, e.target.value); else if (i === 'faqq') { faqQ = e.target.value; part(faqFind); } });
+$('v-more').addEventListener('toggle', e => { if (e.target.open && e.target.dataset.q) part(faqRead, e.target); }, true);
 document.addEventListener('change', e => { if (e.target.id === 'svol') guard(sound, 'feat'); });   // let go: this is how loud it is now
 $('dlg').addEventListener('cancel', e => { e.preventDefault(); if (halted) return; guard(() => { const d = dlgAct, l = d && btns(d), i = l ? l.findIndex(b => !b[1]) : -1; if (d && d.away) { if (S.due <= Math.max(0, BANK_MAX - S.bank)) closeDlg(0); } else closeDlg(i >= 0 ? i : null); }); });   // Escape keeps time away stored, and does nothing when some of it would be lost
 $('dlg').addEventListener('close', () => { if (dlgAct && !$('dlg').open) $('dlg').showModal(); });   // a browser may close a pop-up on a second Escape without asking
