@@ -3,6 +3,8 @@
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
 ## Done since
+- 0.79.0: a use for idle upgrades, and a new order for the turnings (step 5).
+- 0.78.0: everything at double speed while in development.
 - 0.77.0: a ladder that rises, the last eight stray turnings harder and two upgrades after orbit cheaper (step 5).
 - 0.76.0: checks to trust (step 6), and no tap is lost in the browser (step 4).
 - 0.75.0: switches turn themselves on when they open, and returns bring echoes along (step 4). The steps before it since 0.64.0 stand in `changelog.md`.
