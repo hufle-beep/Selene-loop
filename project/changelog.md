@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.82.0 (2026-12-28): one card a part for the stray turnings
+Owner: "disambiguate the names, or make them Share a card, please", and "it says round 1, done 3 times... that is confusing too". Picks: "1. Tabs and plain names", "A. No rounds, say what is left"; the words and the look after a first look.
+- **One card for each part,** with a tab for each of its three turnings: Half, Quarter, None, and under it how often it was won. It opens on the first one not won yet. The three with all five parts share a card too (50, 45, 40%); the pairs keep one each.
+- **Twelve plain names,** such as Half the roots and Quarter of the roots. The ids are the same, so nothing won is lost.
+- **The word "round" is gone** from all texts about them: "Turnings won: 7 of 23", "Won 3 times".
+- **Measured,** list on a phone 411 wide: 2,478 long in place of 4,596 with six won, 5,376 in place of 9,799 with all 23.
+- **The first upload to GitHub** (0.80.0) worked on the owner's phone; the file holds the whole save.
+- **Cold review:** rules, rewards and saves unchanged. Fixed: the frame round a tab was cut off, a chosen tab went along into another save slot, three help texts were loose, heading levels.
+- **Planted faults:** 2 of 2 places, both caught.
+- **Tests:** 407 and 3,136 browser checks, all green in one run, 0.81.0 included. New: tabs, their focus, another slot, and that no text there says "round".
+- **Saves:** same format and version; the rules are the same.
+
 ## 0.81.0 (2026-12-28): weak places later, round 3 harder
 Picks: "1. Weak places later, round 3 harder" of https://claude.ai/artifact/95hR3twyEDcWrpCATHzTBn; the words after a first look ("Yes, the starred versions"); "Returns rest there, the button stays" for the turning No memory.
 - **The core's button,** and the core that fills itself, keep the Taproot Galleries, the Heartwood and Turnover 4 levels behind the other places. By hand every place is open as before.
@@ -86,15 +98,3 @@ Pick: "1. Switches turn themselves on" of the options for what is left of steps 
 - **Tests:** new ones for every switch, for older saves, the Eddy, the turnings and the pages; 394 and 2,629 browser checks, green in the second complete run. The first stopped because three groups (`fresh`, `grafts`, `chart`) still expected switches that start off.
 - **Planted faults:** 9 possible, all caught.
 - **Cold review:** no wrong rule. Fixed: the news forgot that the switch for the next turning starts off; a very old game with the echo switch turned off early gets it back turned on, and the note says so now.
-
-## 0.74.0 (2026-12-27): the wait shown, one store, no holding
-Pick: "1. All four" of the options for the owner's four points, https://claude.ai/artifact/UgygFsv6XH8nSCUjWoERZr; the words and the look after a first look.
-- **The wait before the landing** stands in the bar at the top, "Tessaly: the way down opens", with the minutes left (`seedsLeft`). It was there before, 10 minutes after orbit, and nothing said so.
-- **Tessaly** is the last button of the bottom bar, the tenth, once the way down is open. Buttons are then 36 to 39 pixels wide in place of 40 to 43, every name fits, and the bar keeps its height.
-- **One store of stored time** for the normal game and the turnings. It goes along into a turning, on into the next one, and home again. Before, each had its own: with 10 h at home and 5 in a turning, a held turning kept its 5, and the next turning by itself began with 0.
-- **No holding a turning.** The way out is orbit or giving it up. "Call the core home" and "Send the core again" are gone.
-- **Saves:** the same format, ids and version. A save with a turning on hold opens inside it, and the two stores become one, up to 48 hours; a store that is larger already is kept. All test saves load as before.
-- **Balance:** no number changed, no pinned time moved.
-- **Tests:** new ones for the one store, the wait and the ten buttons; 388 and 2,624 browser checks, green in the seventh complete run. The six before it failed on one or two browser checks or stopped halfway; no fault was found in the game. **Shown and repaired:** a test save with a turning on hold now opens inside it; "halls wait for the fourth year" looked after the site had gone on; "every picture is there", open since 0.73.0, failed once a picture had begun to move (15 of 15 on a loaded machine, 0 of 15 after); "at 5 four fifths come from the store", open since 0.73.0, and most likely "two wins" met a page that had stood still for 3 to 4 s (`awake`; both pass with such a pause now). **Open:** two halts, in `outgrown` and `autos`, perhaps a lost tap, which could not be brought about; a tap on a tab that opened nothing now comes again. The check for the width of a button counts the buttons there are.
-- **Planted faults:** 9 possible, all caught.
-- **Cold review:** no stored time lost or doubled, no old save that loads wrongly. Fixed: a dot led to a list with nothing new for whoever has not reached the section, so it now waits, and the list stays folded. WARDEN's "It can be called home at any pulse" in the story `trials` has new words by Fable (owner's pick).

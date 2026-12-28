@@ -1125,7 +1125,7 @@ test('a first round won brings its part\u2019s switch into every later turning, 
   const H = R.newGame(0); H.tries = {roots1:won(), bark1:won(), grafts1:won()}; assert.ok(!R.autoOpen(H) && !R.autoGraftOpen(H) && !R.autoBarkOpen(H) && !R.autoMemOpen(H) && !R.brings(H, 'roots'), 'never in the normal game');
   const grown = tries => { const S = begun('mind1', S => { S.tries = tries; }); R.grow(S, 0, 1); R.advance(S, 400e3 / R.FAST); return S.sec ? -1 : S.life.b[1]; }; assert.ok(grown({roots1:won()}) > 0 && grown({bark1:won()}) === 0, 'Runners buy themselves from the first Rootlet on');
 });
-test('Faint memory won brings the switch for returns along too: a later turning returns as soon as it can, long before the Long Current', () => {
+test('Half of each memory won brings the switch for returns along too: a later turning returns as soon as it can, long before the Long Current', () => {
   const go = (tries, on = true, f) => { const S = begun('mind1', S => { S.tries = tries; S.autoRet = on; }); Object.assign(S, {sec:4}); S.crew.beds = R.RET_AT; S.life.sr = 60; f && f(S); return S; }, ran = S => { R.advance(S, R.pulseMs(S)); return S.returns; }, G = () => ({grafts1:won()});
   assert.deepEqual([go(G()), go(G(), false), go({bark1:won()}), go({grafts2:won()})].map(S => [S.autoRet, R.autoRetOpen(S), ran(S)]), [[true, true, 1], [false, true, 0], [false, false, 0], [false, false, 0]], 'on, off at home, another part, not the first round');
   { const S = go({bark1:won()}); S.autoRet = true; assert.equal(ran(S), 0, 'the switch alone is not enough'); }
