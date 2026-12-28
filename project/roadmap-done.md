@@ -2,6 +2,9 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## New things are seen (0.86.0, 2026-12-28)
+A light on pages with something new, "New" on the thing itself, a yellow outline for what can be had now, and one stop in time away at the Long Dark. Numbers and what was not picked: https://claude.ai/artifact/Woo9T9WuY86nYHiC4T4oC6; scripts: `new-things-seen/` in the shared folder.
+
 ## Done since
 - 0.85.0: More is a menu of tiles, with a page each for saves, time, the FAQ, settings and what is new.
 - 0.84.0: the checks run side by side (step 6), a key right after a standstill counts (step 4), the Ember Crown's words in No studies (step 5).

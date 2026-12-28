@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.85.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-28), beginning with step 1, new things are seen; the story beats wait until steps 1 to 6 are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.86.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-28), now step 2, the app and the screen; the story beats wait until steps 1 to 6 are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -93,8 +93,12 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - Roots, WARDEN, Gardens and Grafts each have a picture (`.stage`) with their choices in it. `SPOT` in `app.js` holds the places: centres and half sizes in units of a 390-wide picture. A new picture keeps them; `tests/browser.js` checks that every bowl is dark and its rim lighter. **All places are taken (9 roots, 8 studies, 13 memories; one more of each from orbit on): another upgrade needs new pictures** (`tools/art/`). The five memories of Act II (0.63.0): `measured.md`.
 - Tap chooses (`comb`, `lens`, `pod`, `node`; `selG`, `selW`, `selP`, `selM`), the panel below acts. `desk` and `post` are the panels' buttons in WARDEN and the Gardens.
 - **`glow(f)` is the light for a share of the last level:** 0 at 0, 1 when full; `setG` puts it on a button as `--g`, its root or twig (`VEIN`) takes it too. Every new upgrade needs it. No last level: full at `GLOW_GROW` 100 bought this life, `GLOW_POST` 20 K-7s, `GLOW_LAST` 20 levels of New bark, Nurse logs and The remainder, `GLOW_ROOT` 100 points. Only a full one breathes, and not with "Moving trunk" off.
-- `.can` is the amber drop: affordable, or in WARDEN and the Gardens where points and new K-7s go.
+- `.can` is the yellow outline (0.86.0): affordable, or in WARDEN and the Gardens where points and new K-7s go.
 - Ember's coals (`feeds`, `visit`) open the page and choose what feeds the fire, the core and "Everything" too.
+
+## The light on what is new (0.86.0)
+- `things` lists what can be new, by page; **a new page or switch gets a line there**, a new upgrade comes by itself. `light` puts `lit` on the tabs and `data-new` on the thing. `everHad` is kept in `seleneloop.seen.N`, outside the save: `known`, and `fresh` until the page has been open before somebody's eyes. Tests: `lights`.
+- **Time away stops once**, at the Long Dark (`far` in `catchUp`): not with the Eddy's switch on, not when the store has no room for the rest. A test with a long absence in a young game needs `core:{}, coreSec:10`. Tests: `farStop`.
 
 ## The moving pictures
 `js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery). All of it: `measured.md`.

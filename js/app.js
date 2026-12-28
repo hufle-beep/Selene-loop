@@ -6,6 +6,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad:i => 'seleneloop.damaged.' + i, cur:'seleneloop.cur', set:'seleneloop.set',
   copy:(i, n) => 'seleneloop.copy.' + i + '.' + n, before:(i, n) => 'seleneloop.before.' + i + '.' + n, bad2:i => 'seleneloop.damaged2.' + i,   // since 0.31.0
   tales:i => 'seleneloop.tales.' + i,   // since 0.65.0: the stories of a slot that nobody has read yet
+  seen:i => 'seleneloop.seen.' + i,   // since 0.86.0: what a slot has ever had, and what of it nobody has looked at yet
   faq:'seleneloop.faq'};   // since 0.85.0: which questions of the FAQ this device knows, and which of them nobody has opened yet
 let storeOk = true, unread = false;   // unread: a read has failed since this was last set to false, which is something else than nothing being there
 const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; unread = true; return null; } };
@@ -27,11 +28,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.86.0', x:[['Pages with something new carry a ring in the menu, and what is new there is marked.'], ['A yellow outline marks what can be had now, in place of the amber drop.']]},
   {v:'0.85.0', x:[['More is a menu now, with a page each for Saves, Time, FAQ, Settings and What is new.'], ['The FAQ can be searched, and new questions in it are marked.']]},
   {v:'0.84.0', x:[['In the browser, keys 1 to 6 and R now count right after the page had stood still.'], ['No studies: the Ember Crown\u2019s page no longer says that every study is finished.', 11]]},
   {v:'0.83.0', x:[['Won stray turnings are grey now, with a check mark.', 11], ['Steering in again can still bring core memories.', 11]]},
   {v:'0.82.0', x:[['The stray turnings of a part now share one card on the Eddy\u2019s page, with a tab for each.', 11], ['Many stray turnings have clearer names, such as Half the roots. Nothing won is lost.', 11]]},
-  {v:'0.81.0', x:[['Share out now keeps the Taproot Galleries, the Heartwood and Turnover 4 levels behind.', 8], ['WARDEN and Grafts, third turning: no study or grafted memory takes a level. Won stays won.', 11]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -163,9 +164,9 @@ function keepBefore(t){
 function swap(text){
   const was = halted; if (!was && !save()) { if (!halted) noSwap(); return false; }   // a broken number has stopped the game: its last good save is what stays
   unread = false; const now = get(K.slot(slot)); if (unread || (now ? !keepBefore(now) : !was)) { noSwap(); return false; }
-  if (text == null) { drop(K.tales(slot)); open(slot, true); return true; }
+  if (text == null) { drop(K.tales(slot)); drop(K.seen(slot)); open(slot, true); return true; }
   if (!put(K.slot(slot), text)) { noSwap(); return false; }
-  { const x = read(text).s; if (!(x && S && sameGame(x, S))) drop(K.tales(slot)); }   // they belong to the game that was here, and stay for an earlier state of it
+  { const x = read(text).s; if (!(x && S && sameGame(x, S))) { drop(K.tales(slot)); drop(K.seen(slot)); } }   // they belong to the game that was here, and stay for an earlier state of it
   S = null; return open(slot);   // from here on the old game must not be saved over the new one
 }
 function noSwap(){ say({h:'Nothing was changed', x:'<p>A copy of the game in this slot couldn\u2019t be kept on this device, so it was left as it is.</p>', b:halted ? [['Back', stopped]] : null}); }   // a game that has stopped still needs its way on
@@ -182,7 +183,7 @@ function open(i, fresh, anyway){   // false when the slot can't be opened by thi
   const away = r.S && S.at ? Math.max(0, Date.now() - S.at) : 0;
   if (!r.S && !late) drop(K.bak(i));
   key = {}; busy = false; usedUp(); useNext = 0; dlgAct = null; dlgQ.length = 0; trialWas = S.trial; if ($('dlg').open) $('dlg').close(); readTales();
-  part(faqLook, true);
+  part(faqLook, true); part(readSeen, !r.S);
   if (note) say({h:'About this save', x:`<p>${esc(note)}</p>`});
   if (away > 0 || S.due || S.run) gone(away); else { S.at = Date.now(); save(); }
   return true;
@@ -396,17 +397,17 @@ function drawUse(){ const e = $('usen'); if (!e) return; useN = Math.max(1, Math
 function useStored(ms){ if (busy) { useNext = ms; return; } useBank(S, ms); catchUp(true, 'Stored time used'); }
 function catchUp(lg, title, over){   // plays S.run. last stays where it is, so what passes meanwhile counts afterwards
   long = lg || (busy && long); if (busy) return;   // one is running already: it takes the added time with it
-  const g = S; let total = S.run, was = total; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null, see = title ? {} : null; let may = title || total >= ASK_MIN && S.bank < BANK_MAX, put = 0, full = false, hit = ''; pausing = false; spending = !!title;   // hit: the ground the Thorns last fell on, and whose. put: what Pause has stored of time away. full: the store had no room for all of it, so the rest is played
+  const g = S; let total = S.run, was = total; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null, far = !title && total >= ASK_MIN && !q && !S.autoEddy && coreSeen(S) < WINTER; let see = title || far ? {} : null, may = title || total >= ASK_MIN && S.bank < BANK_MAX, put = 0, full = false, hit = ''; pausing = false; spending = !!title;   // far: time away stops once in a game, when the Long Dark opens, because the Eddy's switch comes with it and starts off (owner's pick, 2026-12-28). What the store has no room for is played on, and nothing is lost. hit: the ground the Thorns last fell on, and whose. put: what Pause has stored of time away. full: the store had no room for all of it, so the rest is played
   busy = true; save();
   (function slice(){ guard(() => {   // in slices, so a long absence never freezes the page
     if (S !== g || halted) return;   // another game was opened, or this one has stopped
     const t0 = Date.now(); if (S.run > was) total += S.run - was;
-    while (S.run > 0 && Date.now() - t0 < 40 && !pausing && !(see && see.left !== undefined)) { const W = S.fight, f = W.falls, at = S.trial + W.g; { const hold = long && !S.buy || resting(S); runTime(S, 600000, hold, hold ? null : see); } if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
+    while (S.run > 0 && Date.now() - t0 < 40 && !pausing && !(see && see.left !== undefined)) { const W = S.fight, f = W.falls, at = S.trial + W.g; { const hold = long && !S.buy || resting(S); runTime(S, 600000, hold, hold ? null : see); } if (far && see && see.left !== undefined && !(see.sec >= WINTER && S.bank + S.run <= BANK_MAX)) see = coreSeen(S) < WINTER ? {} : null; if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
     if (pausing && !title) { pausing = false; if (may && S.run > 0) { const more = storeTime(S, S.run); put = S.run - more; total -= put; S.run = more; full = more > 0; may = false; if (using) $('aw').querySelector('.stop').hidden = true; } }   // time away was never stored, so the limit of the store holds for it
     const cut = put ? 'pause' : S.run > 0 && (see && see.left !== undefined ? 'new' : pausing ? 'pause' : ''), rest = cut && !put ? putBack(S) : 0;   // stopped at something new, or paused: what is left is stored again
     const left = was = S.run; if (left > 0) { if (may || using) drawUsing(left); $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; $('goalwhen').textContent = ''; return void setTimeout(slice, 0); }
     busy = false; usedUp(); if (!save() && halted) return; total -= rest;
-    const cutP = cut ? `<p>${cut === 'new' ? `It stopped when <b>${whatStopped(see.sec)}</b>.` : full ? 'It was paused. The store is full now, and Selene grew for the time it had no room for.' : 'It was paused.'} Still stored: ${hrs(S.bank)}.</p>` : '', head = cut === 'new' ? 'Stored time stopped' : cut ? title ? 'Stored time paused' : 'Time away paused' : title;
+    const cutP = cut ? `<p>${cut === 'new' ? `It stopped when <b>${whatStopped(see.sec)}</b>.` : full ? 'It was paused. The store is full now, and Selene grew for the time it had no room for.' : 'It was paused.'} Still stored: ${hrs(S.bank)}.</p>` : '', head = cut === 'new' ? title ? 'Stored time stopped' : 'Time away stopped' : cut ? title ? 'Stored time paused' : 'Time away paused' : title;
     const done = news(), names = done.map(x => esc(x.name)).join(', ').replace(/, ([^,]*)$/, ' and $1'), told = !!cut || SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000;
     if (done.length) say({h:head || 'In the time away', x:(S.trial ? `<p>${names} reached orbit in that time (${dur(total)} in all). The core did not wait in between: it is in ${esc(TI[S.trial].name)} now, and Selene at home has rested.</p>` : `<p>${names} reached orbit in that time (${dur(total)} in all), and the rest of the time went to Selene at home.</p>`) + cutP + (told ? since(done, S.trial ? mark(newGame(0)) : home, b, hit) : '')}), feats(true);
     else if (told) { const r = grew(b); feats(true); say({way:true, h:head || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${cutP}${tableOf(r)}${fell(b, hit)}${goal() ? `<h3>Next</h3><p><b id="wayn"></b><br><span id="wayt"></span></p>${wayLists()}` : ''}`, ...(cut ? {b:[['Stay here'], [`Go on for ${hrs(Math.min(rest + put, S.bank))}`, () => useStored(rest + put)]]} : {})}); }
@@ -962,7 +963,7 @@ const FAQ = [
   ['What is a pulse?', `The beat of the Heartwood, and the only moment anything happens. It starts at one every ${PULSE_MS / 1000} seconds. It gets faster as more of Selene opens, and with every upgrade that says so. It never beats more often than ${1000 / PULSE_MIN} times a second. The amber heart of the small trunk swells with each one, and light runs outward through its rings.`],
   ['Where does the sap come from?', 'A tap on the sap number at the top shows every source and what the growths are fed by. Below stand the upgrades that can still grow, page by page.'],
   ['What are rings?', 'The progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
-  ['What do the lights mean?', () => `The blue-green glow shows how far something has come: dark at the start, brightest when it is full. What has no last level shines fully at ${GLOW_GROW} growths of a kind bought in this life${S.sec >= 4 ? `, ${GLOW_POST} K-7s at one post` : ''}${farOpen(S) && tabOpen.roots() ? `, ${GLOW_ROOT} points in the Plumb root` : ''}${glowLast().length ? ` or ${GLOW_LAST} levels of ${glowLast().join(', ').replace(/, (?=[^,]*$)/, ' and ')}` : ''}${tabOpen.eddy() ? `, and the places in the memory core at ${GLOW_CORE}` : ''}${watchOpen(S) ? `. What husks make for the Thorns does at ${GLOW_THORN} levels` : ''}.${S.sec >= 1 ? ' An amber drop marks what can be had now' + (studyOpen(S) ? ', and under WARDEN' + (S.sec >= 4 ? ' and Gardens' : '') + ' the chosen place' : '') + '.' : ''}`],
+  ['What do the lights mean?', () => `The blue-green glow shows how far something has come: dark at the start, brightest when it is full. What has no last level shines fully at ${GLOW_GROW} growths of a kind bought in this life${S.sec >= 4 ? `, ${GLOW_POST} K-7s at one post` : ''}${farOpen(S) && tabOpen.roots() ? `, ${GLOW_ROOT} points in the Plumb root` : ''}${glowLast().length ? ` or ${GLOW_LAST} levels of ${glowLast().join(', ').replace(/, (?=[^,]*$)/, ' and ')}` : ''}${tabOpen.eddy() ? `, and the places in the memory core at ${GLOW_CORE}` : ''}${watchOpen(S) ? `. What husks make for the Thorns does at ${GLOW_THORN} levels` : ''}.${S.sec >= 1 ? ' A yellow outline marks what can be had now' + (studyOpen(S) ? ', and under WARDEN' + (S.sec >= 4 ? ' and Gardens' : '') + ' the chosen place' : '') + '.' : ''} A ring at a page\u2019s name in the menu says that something new is there, and the page marks it as new.`],
   ['What are feats?', () => `Goals that are met once, such as growing a certain number of Rootlets or closing a certain number of rings. Each makes all sap \u00d7${fx(FEAT_V[1])} for good. ${retOpen(S) || S.returns ? 'No return' + (tabOpen.eddy() ? ' takes one back, and neither does the Eddy' : ' takes one back') + '. ' : ''}They are under Growths, and new ones show up as more of Selene opens.`],
   ['How do Roots work?', () => `${ringsGive()}${coreRoots(' gives ', ' more')}.${shareOf(S, 'roots') < 1 ? ' New growths open by the rings themselves, the core\u2019s points counted in.' : ''} ${S.sec >= 2 ? 'Most levels multiply' : 'Levels of sap and growths multiply'} what came before; the Heartbeat root${retOpen(S) ? ' and the Echo root add' : ' adds'} the same amount each time.${shareOf(S, 'roots') < 1 ? '' : ' Placing enough points opens new growths, also for later lives.'}${shareOf(S, 'roots') === 0 ? '' : ` The points can be taken back at any time, one by one or all at once, and placed again${autoGraftOpen(S) ? '; if they were placing themselves, that stops until it is switched on again' : ''}.`}${S.big ? ' After Selene reaches orbit, the Plumb root grows in every life at home from its first ring, and in no stray turning. Every point in it makes everything 1% stronger (up to 1.2% with stray turnings of Roots won), with no last level, and like the others it empties with each return.' : ''}`, () => S.sec >= 1],
   ['What does the Shattered Bark do?', `One wound is mended every ${WOUND_P} pulses at first, and each gives deadwood. More rings mean more deadwood. Eighty wounds close the hull. After that the old bark is pruned at the same pace, and every cut gives deadwood as before.`, () => S.sec >= 2],
@@ -1199,6 +1200,34 @@ function sapText(){
     + (g.length ? `<h3>What feeds the growths</h3><p>Each growth makes the one before it, down to the Rootlets. Rings and pulses speed them up as they do sap, and so does this:</p>${tableOf(g)}` : '')
     + (c.length ? `<h3>What can still grow</h3>${tableOf(c.map(x => [wayPage(x[0]), x[1].join(', ')])).replace('<table>', '<table class="still">')}` : '');
 }
+/* ----- the light on what is new (0.86.0): a ring at a page's tab until that page is opened, and New on the thing itself as long as the page stays open -----
+   The device keeps it for each slot, like the unread stories, so nothing of it is in the save. What the Eddy takes and brings again is not new. In a stray turning nothing is: all of it was there before at home */
+// [name, page, the element that stands for it]. A new upgrade is in its list by itself; a new page or a new switch gets a line here
+function things(){
+  if (S.trial) return []; const a = [], add = (page, act, l) => l.forEach(x => a.push([`${act}-${x.id}`, page, `${act}-${x.id}`])), sw = (page, id, on) => { if (on) a.push([id, page, id]); };
+  grown().forEach(i => a.push([`grow-${i}`, 'grow', `grow-${i}`]));
+  if (S.sec >= 1) add('roots', 'comb', GRAFTS.filter(x => graftOpen(S, x.id))); if (S.sec >= 2) add('bark', 'knot', BARK.filter(x => barkOpen(S, x.id))); if (studyOpen(S)) add('mind', 'lens', studyList()); add('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)));
+  if (S.returns > 0) add('grafts', 'node', MEMORY.filter(x => memOpen(S, x.id))); if (tabOpen.eddy()) add('eddy', 'core8', CORE.filter(x => coreOpen(S, x.id))); add('watch', 'hk', huskList()); if (groundOpen(S) && landed(S)) add('site', 'gb', kindsNow().map(i => BUILDS[i]));
+  sw('roots', 'autograft', S.sec >= 1 && autoGraftOpen(S)); sw('bark', 'autobark', S.sec >= 2 && autoBarkOpen(S)); sw('mind', 'move', studyOpen(S)); sw('gardens', 'evenly', S.sec >= 4); sw('grafts', 'autoret', autoRetOpen(S) && retOpen(S)); sw('grafts', 'automem', memSelf() && tabOpen.grafts()); sw('eddy', 'autoeddy', homeSelf(S) && tabOpen.eddy()); sw('watch', 'autohusk', huskOpen(S) && autoHuskOpen(S));
+  ['ember', 'watch', 'site', 'guard'].forEach(k => { if (tabOpen[k]()) a.push(['page-' + k, k, '']); });
+  return a;
+}
+let everHad = {known:new Set(), fresh:new Set()}; const marked = new Set();   // marked: on the open page, marked until another one is opened or it is tapped
+const keepSeen = () => { if (!late) write(K.seen(slot), JSON.stringify({known:[...everHad.known], fresh:[...everHad.fresh]})); };
+function readSeen(anew){   // of the slot that has just been opened, before its time away is played. A new game, or a device without a list yet: what is there by now is not new
+  const r = anew ? null : parse(get(K.seen(slot))), l = k => new Set(r && Array.isArray(r[k]) ? r[k].filter(x => typeof x === 'string') : []); marked.clear();
+  everHad = {known:l('known'), fresh:l('fresh')}; if (!r || !Array.isArray(r.known)) { everHad = {known:new Set(things().map(x => x[0])), fresh:new Set()}; keepSeen(); }
+}
+function light(){
+  const all = things(), n = everHad.fresh.size; let add = false; for (const [k] of all) if (!everHad.known.has(k)) { everHad.known.add(k); everHad.fresh.add(k); add = true; }
+  const here = p => p === tab || (p === 'grow' && wide.matches);
+  if (!document.hidden && !asleep && !$('dlg').open) for (const [k, p] of all) if (here(p) && everHad.fresh.delete(k)) marked.add(k);   // somebody is looking at it
+  if (add || everHad.fresh.size !== n) keepSeen();
+  const pages = new Set(all.filter(x => everHad.fresh.has(x[0]) && !here(x[1])).map(x => x[1])), marks = new Set(all.filter(x => x[2] && marked.has(x[0]) && here(x[1])).map(x => x[2]));
+  document.querySelectorAll('nav [data-tab]').forEach(b => { const on = pages.has(b.dataset.tab); if (b.classList.contains('lit') !== on) { b.classList.toggle('lit', on); if (on) b.setAttribute('aria-description', 'Something new'); else b.removeAttribute('aria-description'); } });
+  document.querySelectorAll('[data-new]').forEach(e => { if (!marks.has(e.id)) { delete e.dataset.new; e.removeAttribute('aria-description'); } });
+  marks.forEach(id => { const e = $(id); if (e && !('new' in e.dataset)) { e.dataset.new = ''; e.setAttribute('aria-description', 'New'); } });
+}
 function dots(){
   const on = {grow:tab !== 'grow' && !wide.matches && GROWTHS.some((g, i) => i < 3 && !growsSelf(S, i) && growPlan(S, i, 1).k), ...ready(), log:!!fresh.log || newHere(), more:newsDot() || faqNew().length > 0};
   // On the ground the menu at the bottom is the ground's own, with the way back; aboard it has Selene's pages
@@ -1209,7 +1238,7 @@ function dots(){
 }
 function draw(){
   if (!S || busy) return;
-  part(faqLook); part(wayAhead); part(numbers); if (wide.matches && tab !== 'grow') part(vGrow); part(V[tab]); part(dots); part(drawAw);
+  part(faqLook); part(wayAhead); part(numbers); if (wide.matches && tab !== 'grow') part(vGrow); part(V[tab]); part(dots); part(drawAw); part(light);
 }
 function numbers(){
   T('sapn', fmtSap(S, S.life.sap)); T('rate', `+${fmtSap(S, pulseN(S) * makes(S, 0))} a pulse`); T('beat', `${pulseMs(S) === PULSE_MIN ? 'shortest pulse,' : 'a pulse every'} ${(pulseMs(S) / 1000).toFixed(2)} s${pulseN(S) > 1 ? `, \u00d7${pulseN(S)}` : ''}`);
@@ -1280,7 +1309,7 @@ function go(t, page){   // page: which one of More
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left
   if (t !== 'site' && t !== 'guard' && t !== 'log' && t !== 'more') aboard = t;
-  tab = t; delete fresh[t]; if (t === 'log') delete key['v-log']; sub = t === 'more' && PAGES[page] ? page : ''; if (sub === 'news') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
+  tab = t; marked.clear(); delete fresh[t]; if (t === 'log') delete key['v-log']; sub = t === 'more' && PAGES[page] ? page : ''; if (sub === 'news') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
   document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (sub === 'faq') { faqQ = ''; delete key['v-more']; }
   scrollTo(0, 0); draw(); if (sub === 'faq') part(faqOpen);
@@ -1395,6 +1424,7 @@ function tap(b, due){
   if (busy && !halted && b.dataset.act === 'hold') return void (pausing = true);
   if (halted || (busy && b.dataset.act !== 'buying')) return;
   if (b.dataset.tab) return go(b.dataset.tab);
+  if (b.id) marked.delete(b.id);
   if (b.dataset.act) guard(() => { ACT[b.dataset.act](b.dataset.id, b.dataset.v); changed(b.dataset.act); beats(); draw(); });
 }
 document.addEventListener('input', e => { const i = e.target.id; if (i === 'usen') guard(() => { useN = +e.target.value; drawUse(); }); else if (i === 'svol' || i === 'mvol') guard(setVol, i, e.target.value); else if (i === 'faqq') { faqQ = e.target.value; part(faqFind); } });

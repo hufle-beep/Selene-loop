@@ -8,9 +8,11 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 and 2026-12-28** (new roadmaps, still 0.64.0 and 0.85.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.86.0:** nothing is lost. The save is the same; the list of what has been seen stays on the device unused.
+
 **Going back past 0.85.0:** nothing is lost. The save is the same; the list of questions already read stays on the device unused.
 
-**Going back past 0.84.0:** nothing is lost. The save is the same.
+**Going back past 0.84.0, 0.76.0, 0.67.0, 0.66.0 or 0.64.0:** nothing is lost. The save is the same.
 
 **Going back past 0.83.0:** nothing is lost. The save is the same; won stray turnings look like the others again.
 
@@ -26,19 +28,11 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.77.0:** nothing is lost. The save is the same; the last eight turnings are easier again, and levels of The remainder and All hands stay.
 
-**Going back past 0.76.0:** nothing is lost. The save is the same.
-
 **Going back past 0.75.0:** nothing is lost. The save is the same; switches that turned themselves on stay on. One of the old pop-ups about a new switch can come once more.
 
 **Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
 
-**Going back past 0.67.0:** nothing is lost. The save is the same.
-
-**Going back past 0.66.0:** nothing is lost. The save is the same.
-
 **Going back past 0.65.0:** nothing is lost. The save is the same. Older builds leave the list of unread stories alone; the Ship log has them all.
-
-**Going back past 0.64.0:** nothing is lost. The save is the same.
 
 **Going back past 0.63.0:** older builds load the save, but drop the levels of the five memories of Act II; the echoes in them are gone. Copy the save first.
 
