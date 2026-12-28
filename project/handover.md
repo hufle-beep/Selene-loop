@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.80.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4, 5 and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.80.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4, 5 and 6; the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -42,7 +42,7 @@
 
 ## Save files, GitHub, display size (0.80.0)
 - Tests: `files`, `upload`, `views`. `lookIn` is the one way in for text and files, `pickFile` waits for time away (`calm`).
-- **Upload:** `upload` opens GitHub's new-file page in the branch `saves` (saves only, not covered by a rule, never merged). The save goes packed (`PACK`, gzip and base64), copied when the address would pass `URL_MAX`.
+- **Upload:** `upload` opens GitHub's new-file page in the branch `saves` (saves only, not covered by a rule, never merged). The save goes packed (`PACK`), copied when the address would pass `URL_MAX`.
 - **Display size:** `SET.view`, zoom on the root. **A length in `vw`, `vh` or `env()` is divided by `var(--z,1)`; in scripts `scrolledBy()` in place of `scrollY`.**
 
 ## The game survives its own errors (0.32.0)
@@ -64,7 +64,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## The texts (0.14.0)
 - **There is no "you"** (owner, 2026-12-26; everywhere since 0.61.0, a test holds it): "Selene is not sapient, but sentient. The Warden AI is the brain. The K-7's are the player avatar". Selene feels and never thinks or decides, WARDEN thinks, the K-7s do the work. "She" is Selene alone, never the Hearth Tree; WARDEN and every K-7 are "it". The seedling has no name before `kindle`, and is **Tally** from there on: the one K-7 that remembers through returns and turnings and hands out the work. Thimble is the friend who forgets. Feats, posts and stray turnings can come at any time: "a K-7", never Tally. Help and pages address nobody ("also in time away", "waits for its button").
-- **Tally's four moments** (0.61.0), at home only: `named`, `lain`, `cause` after the first turning, `called` once the core keeps the K-7s. Each waits for a fresh state (`LAIN_MS`, `CALLED_MS`), or older saves would hear them at the wrong time. Texts, drafts: `voice-rest/`.
+- **Tally's four moments** (0.61.0), at home only: `named`, `lain`, `cause` after the first turning, `called` once the core keeps the K-7s. Each waits for a fresh state (`LAIN_MS`, `CALLED_MS`), or older saves would hear them at the wrong time. Drafts: `voice-rest/`.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
 - **Unread stories** (0.65.0): `tales` in `app.js`, kept in `seleneloop.tales.N`: 1 for a pop-up still to come, 0 for one put off. From `PILE` 3 on `offer` shows one list. Closing a pop-up or resting on its end in the Log makes it read.
