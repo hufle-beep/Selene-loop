@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.83.0 (2026-12-28): won stray turnings are grey
+Owner: "can we grey out or indicated on the challenge buttons too once they grant no more rewards? still clickable, but indicated somehow". Picks: "A. Grey with a check mark" after a first look, and line B for What is new.
+- **A turning won** has a grey tab that says "✓ won", "✓ Reward earned" before its reward, and a grey button "Steer in again". The turnings with two parts say "✓ won" beside their name. How often it was won stays on the card.
+- **Grey means the lasting reward is hers.** Core memories can still come. Measured with all 23 won, each repeated once: 19 brought 32 to 536 more, 4 brought none (script: `won-turnings/` in the shared folder).
+- **Tests:** the grey tab can be read (contrast 4.5 or more), tapped and steered into again. The group for What is new no longer hangs on lines of old builds.
+- **Saves and rules:** unchanged, so there was no place to plant a fault and no cold review.
+
 ## 0.82.0 (2026-12-28): one card a part for the stray turnings
 Owner: "disambiguate the names, or make them Share a card, please", and "it says round 1, done 3 times... that is confusing too". Picks: "1. Tabs and plain names", "A. No rounds, say what is left"; the words and the look after a first look.
 - **One card for each part,** with a tab for each of its three turnings: Half, Quarter, None, and under it how often it was won. It opens on the first one not won yet. The three with all five parts share a card too (50, 45, 40%); the pairs keep one each.
