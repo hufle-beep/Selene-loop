@@ -210,7 +210,7 @@ test('K-7s moved to the listening roots in this life (0.28.0) come through a sav
 test('a game of 0.30.0 with returns by themselves and 50 times the speed comes through a save whole; in every older game the switch is off', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-self-return.json'), S = R.fromSave(o); assert.ok(o.autoRet === true && o.pace === 50 && o.winters === 1); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o), held:false, fixed:[], feats:ALL});
   const b = rt(S), n = S.returns; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.returns > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/storey|self-return|held|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/storey|years|self-return|held|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
 });
 // Saves are safe from loss (0.31.0)
 test('no save there has been and no game that is played holds a broken number', () => {
@@ -251,7 +251,7 @@ test('sap enough for Tessaly in a life since the Eddy is remembered: older saves
 
 test('feats come through a save; an older game has those its sections prove, the rest shows on the next pulse, and tampered ones come back clean', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-feats.json'), S = R.fromSave(o); assert.ok(o.feats.length > 5 && o.feats.length < 20); assert.deepEqual(JSON.parse(R.toSave(S)), {...o, ...none(S, o)}); const b = rt(S), n = S.feats.length; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.feats.length > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/storey|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/storey|years|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
   const h = play('open', {maxH:4, goal:3}).state; assert.deepEqual([...h.feats].sort().join(), ALL.slice(0, 20).sort().join(), 'the Heartwood does prove the first twenty');
   const at = feats => R.fromSave({...o, feats}).feats; assert.deepEqual([at(['ring5', 'ring5', 'x', 'constructor', 3, null, 'runner']), at([]), at('ring5'), at({length:3})], [['ring5', 'runner'], [], [], []]);
 });
@@ -335,7 +335,7 @@ test('an outgrown game loads as it was, and nothing about the seven gifts is kep
   const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S)));
 });
 test('the switch of the Eddy is in the save only while it is on, and older games load with it off', () => {
-  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S && !['v6-self.json', 'v4-next.json', 'v8-ground.json', 'v9-halls.json'].includes(f)) { assert.equal(S.autoEddy, false, f); assert.ok(!R.toSave(S).includes('autoEddy'), f); } }
+  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))); if (S && !['v2-years.json', 'v6-self.json', 'v4-next.json', 'v8-ground.json', 'v9-halls.json'].includes(f)) { assert.equal(S.autoEddy, false, f); assert.ok(!R.toSave(S).includes('autoEddy'), f); } }
   const o = two('v6-self.json'), S = R.fromSave(o); assert.deepEqual([o.v, S.trial, S.autoEddy, S.autoHusk, S.beside[0].autoEddy, S.sec], [6, 'mind1', true, true, true, 2]); assert.deepEqual(JSON.parse(R.toSave(S)), now(o)); R.changeGame(S); assert.ok(S.autoEddy && S.beside[0].autoHusk);
   for (const x of [1, 'yes', {}, null]) assert.equal(R.fromSave({...o, autoEddy:x}).autoEddy, false, 'only a true switch is on');
 });
@@ -445,4 +445,14 @@ test('the text the screen writes names the version that wrote it, and the mark c
   for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))), {by, ...o} = JSON.parse(R.signed(S)); assert.equal(by, R.BUILD, f); assert.deepEqual(o, JSON.parse(R.toSave(S)), f); assert.equal(R.toSave(R.fromSave(JSON.parse(R.signed(S)))), R.toSave(R.fromSave(JSON.parse(R.toSave(S)))), f); n++; }
   assert.ok(n >= 45); for (const by of [null, 5, {}, '<b>']) { const o = JSON.parse(R.toSave(R.newGame(0))); assert.equal(R.toSave(R.fromSave({...o, by})), R.toSave(R.fromSave(o))); }
   assert.ok(!/toSave\(/.test(fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8')), 'the screen writes no save without it');
+});
+test('the year of each story (0.88.0): only a game that has told one since writes it, older builds and damaged entries take nothing else along', () => {
+  const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), S = R.fromSave(load('v2-tessaly.json')); assert.ok(!('years' in JSON.parse(R.toSave(S))), 'an old save stays as it was'); assert.deepEqual(S.years, {});
+  const N = R.newGame(0); R.tell(N); N.life.b[0] = 1; R.tell(N); assert.deepEqual(JSON.parse(R.toSave(N)).years, {wake:0, root:0}); assert.equal(JSON.parse(R.toSave(N)).v, 2, 'no new version: an older build only drops it'); assert.deepEqual(rt(N).years, N.years);
+  const o = load('v2-years.json'), Y = R.fromSave(o), ys = R.logYears(Y); assert.ok(Object.keys(o.years).length > 40); assert.deepEqual(Y.years, o.years); assert.deepEqual(ys, o.log.map(i => 240 + 5 * o.years[i])); assert.deepEqual(rt(Y).years, o.years); assert.equal(ys[o.log.indexOf('storey')], 360);
+  const bad = {...o, years:{...o.years, wake:-1, root:1.5, ring:49, galleries:'2', nothing:3, bark:null}}, B = R.fromSave(JSON.parse(JSON.stringify(bad))); for (const k of ['wake', 'root', 'ring', 'galleries', 'nothing', 'bark']) assert.ok(!(k in B.years), k); assert.equal(R.logYears(B).length, o.log.length); assert.ok(R.logYears(B).every(y => y >= 240 && y <= 480 && y % 5 === 0));
+  for (const years of [null, 7, 'x', [], [1, 2]]) assert.deepEqual(R.fromSave({...o, years}).years, {});
+  { const {years, ...before} = o, P = R.fromSave(before); assert.deepEqual(P.log, Y.log); assert.deepEqual({...P, years:0}, {...Y, years:0}, 'nothing but the years hangs on it'); }
+  // a turning has a log and years of its own, and home keeps its own beside it
+  { const T = R.fromSave(load('v4-turning.json')), H = {...T.beside[0]}; R.tell(T); const mine = {...T.years}; assert.ok(!T.beside[0].years); T.beside[0] = {...H, years:{wake:0}}; const U = rt(T); assert.deepEqual(U.years, mine); assert.deepEqual(U.beside[0].years, {wake:0}); R.giveUp(U); assert.equal(U.trial, ''); assert.deepEqual(U.years, {wake:0}); }
 });

@@ -28,11 +28,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.88.0', x:[['Stories that came and went in time away are no longer missed.'], ['The Ship log keeps the year of each new story.']]},
   {v:'0.87.0', x:[['On a wide screen most pages have two columns of their own beside the growths.'], ['In the app, Back goes one step up: out of a pop-up, or from More to the page before.'], ['In the app, a save tapped in the phone\u2019s files opens in the game.']]},
   {v:'0.86.0', x:[['Pages with something new carry a ring in the menu, and what is new there is marked.'], ['A yellow outline marks what can be had now, in place of the amber drop.']]},
   {v:'0.85.0', x:[['More is a menu now, with a page each for Saves, Time, FAQ, Settings and What is new.'], ['The FAQ can be searched, and new questions in it are marked.']]},
   {v:'0.84.0', x:[['In the browser, keys 1 to 6 and R now count right after the page had stood still.'], ['No studies: the Ember Crown\u2019s page no longer says that every study is finished.', 11]]},
-  {v:'0.83.0', x:[['Won stray turnings are grey now, with a check mark.', 11], ['Steering in again can still bring core memories.', 11]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -397,12 +397,12 @@ function drawUse(){ const e = $('usen'); if (!e) return; useN = Math.max(1, Math
 function useStored(ms){ if (busy) { useNext = ms; return; } useBank(S, ms); catchUp(true, 'Stored time used'); }
 function catchUp(lg, title, over){   // plays S.run. last stays where it is, so what passes meanwhile counts afterwards
   long = lg || (busy && long); if (busy) return;   // one is running already: it takes the added time with it
-  const g = S; let total = S.run, was = total; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null, far = !title && total >= ASK_MIN && !q && !S.autoEddy && coreSeen(S) < WINTER; let see = title || far ? {} : null, may = title || total >= ASK_MIN && S.bank < BANK_MAX, put = 0, full = false, hit = ''; pausing = false; spending = !!title;   // far: time away stops once in a game, when the Long Dark opens, because the Eddy's switch comes with it and starts off (owner's pick, 2026-12-28). What the store has no room for is played on, and nothing is lost. hit: the ground the Thorns last fell on, and whose. put: what Pause has stored of time away. full: the store had no room for all of it, so the rest is played
+  const g = S; let total = S.run, was = total; const early = []; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null, far = !title && total >= ASK_MIN && !q && !S.autoEddy && coreSeen(S) < WINTER; let see = title || far ? {} : null, may = title || total >= ASK_MIN && S.bank < BANK_MAX, put = 0, full = false, hit = ''; pausing = false; spending = !!title;   // far: time away stops once in a game, when the Long Dark opens, because the Eddy's switch comes with it and starts off (owner's pick, 2026-12-28). What the store has no room for is played on, and nothing is lost. hit: the ground the Thorns last fell on, and whose. put: what Pause has stored of time away. full: the store had no room for all of it, so the rest is played
   busy = true; save();
   (function slice(){ guard(() => {   // in slices, so a long absence never freezes the page
     if (S !== g || halted) return;   // another game was opened, or this one has stopped
     const t0 = Date.now(); if (S.run > was) total += S.run - was;
-    while (S.run > 0 && Date.now() - t0 < 40 && !pausing && !(see && see.left !== undefined)) { const W = S.fight, f = W.falls, at = S.trial + W.g; { const hold = long && !S.buy || resting(S); runTime(S, 600000, hold, hold ? null : see); } if (far && see && see.left !== undefined && !(see.sec >= WINTER && S.bank + S.run <= BANK_MAX)) see = coreSeen(S) < WINTER ? {} : null; if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
+    while (S.run > 0 && Date.now() - t0 < 40 && !pausing && !(see && see.left !== undefined)) { const W = S.fight, f = W.falls, at = S.trial + W.g; { const hold = long && !S.buy || resting(S); runTime(S, NOTE_MS, hold, hold ? null : see); } early.push(...note()); if (far && see && see.left !== undefined && !(see.sec >= WINTER && S.bank + S.run <= BANK_MAX)) see = coreSeen(S) < WINTER ? {} : null; if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
     if (pausing && !title) { pausing = false; if (may && S.run > 0) { const more = storeTime(S, S.run); put = S.run - more; total -= put; S.run = more; full = more > 0; may = false; if (using) $('aw').querySelector('.stop').hidden = true; } }   // time away was never stored, so the limit of the store holds for it
     const cut = put ? 'pause' : S.run > 0 && (see && see.left !== undefined ? 'new' : pausing ? 'pause' : ''), rest = cut && !put ? putBack(S) : 0;   // stopped at something new, or paused: what is left is stored again
     const left = was = S.run; if (left > 0) { if (may || using) drawUsing(left); $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; $('goalwhen').textContent = ''; return void setTimeout(slice, 0); }
@@ -412,7 +412,7 @@ function catchUp(lg, title, over){   // plays S.run. last stays where it is, so 
     if (done.length) say({h:head || 'In the time away', x:(S.trial ? `<p>${names} reached orbit in that time (${dur(total)} in all). The core did not wait in between: it is in ${esc(TI[S.trial].name)} now, and Selene at home has rested.</p>` : `<p>${names} reached orbit in that time (${dur(total)} in all), and the rest of the time went to Selene at home.</p>`) + cutP + (told ? since(done, S.trial ? mark(newGame(0)) : home, b, hit) : '')}), feats(true);
     else if (told) { const r = grew(b); feats(true); say({way:true, h:head || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${cutP}${tableOf(r)}${fell(b, hit)}${goal() ? `<h3>Next</h3><p><b id="wayn"></b><br><span id="wayt"></span></p>${wayLists()}` : ''}`, ...(cut ? {b:[['Stay here'], [`Go on for ${hrs(Math.min(rest + put, S.bank))}`, () => useStored(rest + put)]]} : {})}); }
     else if (S.winters > b.x) byItself(b.y);   // too short for a report
-    heard0 = null; stay(); beats(); draw(true); if (useNext) { const n = useNext; useNext = 0; useStored(n); }   // asked for while time away was being played
+    heard0 = null; stay(); beats(early); draw(true); if (useNext) { const n = useNext; useNext = 0; useStored(n); }   // asked for while time away was being played
   }); })();
 }
 // A game kindled in 0.22.0 has had these sections' upgrades since then, so their story moments say so.
@@ -443,12 +443,20 @@ function homeAgain(){
     say({h:'The core comes home', x:`<p>${f(!t.pay ? '{name} reached orbit again in {time}: nothing was set beyond the best so far, so nothing is added, and the best time is kept.' : t.n > 1 ? '{name} reached orbit again in {time}: beyond the best so far, {memories} are added here.' : whole ? '{name} reached orbit in {time}: the core memories set there, {memories}, are added here. This page\u2019s reward was hers already.' : '{name} reached orbit in {time}: the core memories set there, {memories}, are added here' + (gives(x) ? ', and the reward is hers for good.' : '.'))}${t.n === 1 ? ` Winning it also makes everything 5% stronger, for good: \u00d7${roundsX(M)} in all now.${groupOf(x).every(id => M.tries[id]) ? ` It also finishes its group: every pulse now counts ${pulseM(M)} times as often as before any group was finished, for good.` : ''}` : ''}</p>${t.n === 1 && x.round === 1 && x.page ? `<p>${ALONG[x.page].say}</p>` : ''}${same ? `<p>WARDEN has charted a further turning on the same part, struck harder still: ${same.name}.</p>` : ''}${more.length ? `<p>WARDEN has charted ${more.length > 1 ? '' : 'a '}further turning${more.length > 1 ? 's' : ''} that lead${more.length > 1 ? '' : 's'} astray: ${more.join(', ')}.</p>` : ''}${t.n === 1 && roundsWon(M) === 1 ? '<p>The core has kept the way through. In the turnings to come it can find the Eddy, spend the husks and steer on into the next turning by itself, once allowed to: the three switches are on the Eddy\u2019s page.</p>' : ''}${S.trial && i === l.length - 1 ? `<p>The core did not wait: it is in ${esc(TI[S.trial].name)} already, and Selene at home rests until it is back.</p>` : ''}`}); });
   save(); if (l.length) go(S.trial ? 'grow' : 'eddy');
 }
-function beats(){
-  homeAgain(); feats(); heed();
-  let due = []; part(() => { due = tell(S); }); if (!due.length) return offer();
-  if (tab !== 'log') fresh.log = true;
+// Story moments that are due are told and marked as still to be read. While time away is played this is asked every NOTE_MS (owner's pick, 2026-12-28), so none passes unheard; the pop-ups wait for its end
+const NOTE_MS = 10000;   // in a late game 240 years can pass within one minute, so a minute would still mix up some entries (measured)
+function note(){
+  let due = []; part(() => { due = tell(S); });
   const pop = due.filter(b => b.pop && SET.story === 'pop' && !(S.trial && mainOf(S).log.includes(b.id))); pop.forEach(b => { tales[b.id] = 1; taleX[b.id] = taleText(b); });
-  if (pop.length) { sound('story'); keepTales(); }   // before the save: closed in between, they are told again, and never lost
+  if (pop.length) keepTales();   // before the save: closed in between, they are told again, and never lost
+  return due;
+}
+function beats(early = []){   // early: told while time away was played. What belongs to a turning that is gone by now goes with it
+  homeAgain(); feats(); heed();
+  const due = early.filter(b => inLogs(b.id)).concat(note()); for (const b of early) if (!inLogs(b.id) && b.id in tales) { delete tales[b.id]; delete taleX[b.id]; keepTales(); }
+  if (!due.length) return offer();
+  if (tab !== 'log') fresh.log = true;
+  if (due.some(b => tales[b.id] === 1)) sound('story');
   offer(); save();
 }
 const stay = () => { if (!tabOpen[tab]()) go('grow'); };   // the Eddy has gone by itself, and the open page starts over with everything else

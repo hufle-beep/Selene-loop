@@ -31,7 +31,7 @@ Older measurements that explain a number in the rules. Read them before changing
 - Hours to the Long Dark, run by run: 11.0, 4.1, 2.1, 1.5, 0.8. Orbit without ever using the Eddy: 48.3 h, or 38.0 with returns only on the slow-ring hint (`{hint:true}`; with the Eddy 37.2). Going for 3 core memories at a time takes Act II to 39 h, for 2 to 58 h.
 - Automation stays open once `S.winters` > 0 (`autoOpen`, `autoGraftOpen`, `autoBarkOpen`, `autoMemOpen`), husks only with Tessaly.
 - `winterDue` is only the hint: `BUD_MIN` 4 and `BUD_SHARE` half of those there are. The question before it always shows, also with "Ask before a return" off.
-- **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there. The hull counts for the year only from the Bark on.
+- **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there. The hull counts for the year only from the Bark on. Since 0.88.0 this is only for entries without a year in `S.years`.
 - Saves from before 0.27.0 (no `high`): buds stay as core memories, winters don't count towards the gifts, their log entries go and the Eddy is told of.
 - `sapMult` stops at 1e300, what a number holds; from orbit on that is 1e300 of a larger unit (0.37.0).
 - Nine tabs: 43 px each at 390, 40 at 360, 36 at 320 (`nav.nine`).
@@ -114,7 +114,7 @@ Every switch on as soon as it appears, the Spend echoes button in between (`play
 ## The voyage's year (0.15.0), moved from the handover (2026-12-24)
 - `year(S)` = 240 + 5 x `yearSteps(S)`, never past `VOYAGE` (480). Steps: `S.sec`, the hull (`hullOk`, from the Bark on), returns (`retOpen`), `S.fire`, the kindling. Act I has 18, so the lit tree is year 325 and the kindling 330. It hangs on progress alone, like the pulse: nothing reads it (owner's picks, 2026-12-23).
 - **A new section must add its steps.** Act II's five sections add `LEG` = 6 steps each, so they stand at 360, 390, 420, 450 and Tessaly at 480: the voyage's years are used up. If steps are added before the lit tree, earlier years shift for everyone; say so in the options.
-- The log runs from oldest to newest, with a Newest button (0.28.0). `logYears(S)`: the year beside each Ship log entry. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. After the Eddy: see there. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
+- The log runs from oldest to newest, with a Newest button (0.28.0). `logYears(S)`: the year beside each Ship log entry, since 0.88.0 the one kept in `S.years`; what follows is for older entries. `at` on a story moment is the number of steps it is told at. A moment told later, or before its step, takes the year of the entry before it, so no shown year moves afterwards. After the Eddy: see there. The moments of returns carry no `at`: games from before 0.8.0 were told them early. A new story moment needs its `at`; `rules.test.js` plays a game and compares every entry with the year it was told in. The fire's moments count returns as open: a game that reaches the Crown with fewer than ten K-7s (no bot does) shows them 5 years early until then.
 - Shown on the Log page only (`#yr`, and `small` in each entry's heading).
 
 ## The kindling (0.22.0)
@@ -282,7 +282,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - **Spend echoes** (`spendEchoes`) on the Grafts page: rounds of one level of each affordable memory, dearest first by the prices at the round's start, until nothing is affordable (0.29.3, owner's pick; the switch does the same). Equal prices go in list order.
 
 ## The Ship log's years, moved from the handover on 2026-12-27
-- **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on.
+- **The Ship log:** `S.high` is the most year steps ever, the limit for `logYears`. Moments with `back:true` set the year to 240, and later ones go on from there; a moment without `at` takes the year of the entry before. The hull counts for the year only from the Bark on. Since 0.88.0 this is only for entries without a year in `S.years`.
 
 ## Automation, moved from the handover with 0.71.0
 - **Returns by themselves** (0.30.0, owner's pick): `S.autoRet`, `autoRetOpen`; never opened without the switch for echoes: returns alone took 51.0 h to orbit, both 31.2. `advance` returns after the first pulse with enough rings, never while `hold`. At home the Eddy goes by itself only on the way to Tessaly (`homeSelf`, 0.57.0). Bots: `{ret:true}`.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.87.0, the app and the wide screen). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.88.0, no story missed). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -26,9 +26,9 @@ Done with 0.87.0 but for what the owner did not pick (numbers: https://claude.ai
 - **Android 16 and the back button:** once the app names Android 16 (`targetSdk` 36) as its own, Android stops asking it at Back (`onBackPressed`), so that step needs the newer way. A test holds the number until then.
 
 ### 3. Story and advice, the rest
-- **Moments missed while away:** with returns by themselves "A stranger it knows" was told in 1 of 4 games with visits, "It remembers lying down" in 3 of 4 (0.64.0). Both are told only while they are fresh.
-- **Returning at once** is measured up to orbit only; after orbit it is not.
-- **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
+Done with 0.88.0 but for what the owner did not pick (numbers: https://claude.ai/artifact/T9xhWwsAdYWzUswUubLdsS):
+- **Advice to return at once in orbit too:** when to return hardly matters there; the fire differs by one step at most after 24 h, whatever is done.
+- **Moments missed while away after orbit** are not measured. They are noted in time away like all others.
 
 ### 4. The other numbers explained
 Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.0 (Q10): 39 more lines in orbit. Numbers: https://claude.ai/artifact/3wshF7K7RoNCGymkPVf4zU.
@@ -43,6 +43,7 @@ Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.
 - **48 hours away worked out at once** take 23 to 36 s here (40 allowed) and 22 to 52 s on GitHub (80 allowed, owner's pick; 0.87.0; 18 s at 0.77.0, before the double speed).
 - **Two tabs opened in the same moment** both stop 9 of 10 times, never when 0.1 s apart, and one has to be told "Play here instead" (0.81.0). Nothing is lost.
 - **Rare halts of the full check:** two at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs; at 0.72.0 a page that was not there after a reload, in `saves`; at 0.78.0 a pop-up in `act2` that never stood still, not seen again in 7 runs. With the group `tabs` five times at once, 0.86.0 fails in 2 of 15 runs (the newer game goes on; R after a standstill).
+- **A story of a turning that is gone:** one waiting to be read when the turning is won in time away is offered once more, and stands in no log (0.88.0, cold review; older than that build).
 - **Planted faults for the code that saves the game:** done by hand twice (`after-074/`, `after-081/`); `tools/mutate.js` covers the rules alone.
 - **Checks for balance** (U2-U4, U6): a table of first times (script: `after-081/firsts.js`), a check for idle upgrades (`after-081/ban.js`), the way without each system, prices worked back from hours.
 

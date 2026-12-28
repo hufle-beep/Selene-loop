@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.88.0 (cold review): notes that keep telling the old rule; a clean-up for one way only.
 - 0.81.0 (cold review): a share set to 0 makes a helpful switch and its advice harmful; a page with nothing left to buy still says how.
 - 0.79.0 (cold review): a need worked out anew each pulse, which a move just before the end makes smaller for free.
 - 0.78.0 (cold review): a time cut in half that now rounds to 0; a drawn movement tied to a rule’s limit; best times made under easier rules.
@@ -51,7 +52,6 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.31.0 (cold review): one safety copy that every change of game overwrites is gone after the second change; a pop-up that stops the game and closes without a way on; a test that moves the clock while the game's own tick puts it back; a read that fails taken for "nothing there", in every place that reads, and not only the first.
 - 0.29.3 (cold review): a rule that only copies the last life leaves out for good what that life could not have yet, or what was closed in it; points that used to be placed again at once and now wait: a tap that lays things out anew then loses the player's work, and a question asked at every pulse finds nothing for hours.
 - 0.29.2 (cold review): a gate put in front of a section lets what lies behind it be reached first, so look for every rule that took "past this number" to mean "past this section"; a state read from this life that a return wipes while its reason stands.
-- 0.29.1 (cold review): a help line that gives a rule and leaves out its lower limit.
 - 0.29.0 (cold review and the full check): a list that finds "the next one" and meets an entry not everyone can get; a value inside a built page that its key does not name; an old limit in the save that a raised goal now passes; story tied to a number that converting an old save fills at once (left: it tells such a player why Selene is suddenly larger and the goals are higher); a drawing that fails when a caller leaves out a new part of the state; a new factor asked for many times a pulse, which made a week away a third slower.
 - 0.30.0 (cold review): a page keyed to a count that only the player used to change is now rebuilt while it is read, folds shut and jumps to the button that had the focus; automation that ends lives early cuts a remembered order to its shortest life; a switch's text names what is still closed or already over.
 - 0.28.0 (cold review and the full check): again a comment that swallows the rest of its line, this time another button's handler; a new name in the rules that a browser check already used for its own.
