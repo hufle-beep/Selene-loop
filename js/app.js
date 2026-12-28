@@ -28,11 +28,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.89.0', x:[['A tap on deadwood, study points, K-7s or echoes on return shows where they come from.', 5], ['In those lists and the one for sap, a tap on Everything stronger opens what is behind it.', 6]]},
   {v:'0.88.0', x:[['Stories that came and went in time away are no longer missed.'], ['The Ship log keeps the year of each new story.']]},
   {v:'0.87.0', x:[['On a wide screen most pages have two columns of their own beside the growths.'], ['In the app, Back goes one step up: out of a pop-up, or from More to the page before.'], ['In the app, a save tapped in the phone\u2019s files opens in the game.']]},
   {v:'0.86.0', x:[['Pages with something new carry a ring in the menu, and what is new there is marked.'], ['A yellow outline marks what can be had now, in place of the amber drop.']]},
   {v:'0.85.0', x:[['More is a menu now, with a page each for Saves, Time, FAQ, Settings and What is new.'], ['The FAQ can be searched, and new questions in it are marked.']]},
-  {v:'0.84.0', x:[['In the browser, keys 1 to 6 and R now count right after the page had stood still.'], ['No studies: the Ember Crown\u2019s page no longer says that every study is finished.', 11]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -270,10 +270,16 @@ function fillDlg(){   // h and x may be functions: worked out when the pop-up sh
   const d = dlgAct, now = v => typeof v === 'function' ? v() : v; if (d.live) d.was = d.live();
   $('dlg').innerHTML = `<h2 id="dlg-h">${esc(now(d.h))}</h2><div>${now(d.x)}</div><div class="btns${d.col ? ' col' : ''}">${(btns(d) || [['Continue']]).map((b, i) => `<button class="btn${b[2] ? ' ' + b[2] : i === 0 ? ' pri' : ''}" data-dlg="${i}"${(d.col || d.way) && !i ? ' autofocus' : ''}>${esc(b[0])}</button>`).join('')}</div>`;
 }
+// The same lines with new numbers: only the words change, so a button among them stays where it is under a finger. false: the lines are others now
+function renew(e, html){
+  const n = document.createElement('div'), all = x => { const w = document.createTreeWalker(x, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode); return l; }; n.innerHTML = html;
+  const a = all(e), b = all(n); if (a.length !== b.length || a.some((x, i) => x.nodeName !== b[i].nodeName)) return false;
+  a.forEach((x, i) => { if (x.nodeType === 3 && x.data !== b[i].data) x.data = b[i].data; }); return true;
+}
 // New numbers in an open pop-up. The buttons stay as they are unless their words change, or a tap that lands meanwhile would find its button gone
 function refresh(){
   const d = dlgAct, g = $('dlg'), now = v => typeof v === 'function' ? v() : v, e = g.querySelectorAll('.btns [data-dlg]'), l = btns(d) || [['Continue']];
-  if (e.length === l.length && l.every((b, i) => e[i].textContent === b[0])) { d.was = d.live(); g.children[0].textContent = now(d.h); g.children[1].innerHTML = now(d.x); return; }
+  if (e.length === l.length && l.every((b, i) => e[i].textContent === b[0])) { d.was = d.live(); g.children[0].textContent = now(d.h); if (!d.still || !renew(g.children[1], d.was)) g.children[1].innerHTML = now(d.x); return; }
   const f = document.activeElement && document.activeElement.dataset.dlg; fillDlg(); const b = f != null && g.querySelector(`[data-dlg="${f}"]`); if (b) b.focus();
 }
 function closeDlg(i){ const d = dlgAct, b = d && i != null && (btns(d) || [])[i]; dlgAct = null; $('dlg').close(); if (d && d.tale) heard1(d.tale); if (d && d.pile && i === 1) putOff(d.was.split(',')); if (b && b[1]) { b[1](); changed(''); } nextDlg(); }
@@ -606,7 +612,7 @@ function vGrafts(){
   const page = farOpen(S) ? 'crown' : coreSeen(S) > ACT1 || S.early ? 'bough' : 'grafts';
   build('v-grafts', [page, loneKey('grafts'), on, S.returns, S.sec, selM, MEMORY.map(m => +memOpen(S, m.id)).join(''), autoMemOpen(S), S.autoMem, autoRetOpen(S) && on, S.autoRet, lived(S), resting(S), eddyOn()].join('|'), () => { if (!memOpen(S, selM)) selM = 'sap'; const m = MB[selM]; return `${loneNote('grafts')}${S.returns ? `${spots(page, 'node', MEMORY.filter(x => memOpen(S, x.id)), selM, '<p class="purse"><b id="ech"></b><small>echoes to spend</small></p>')}${BREAK}
     ${panel('mem', m.id, m.name, m.txt, 'Graft')}` : ''}<h2>Grafts</h2>
-    <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr"><b id="nxe"></b><small>echoes on return</small></div>
+    <div class="con"><button class="btn pri" id="ret" data-act="ret"></button><div class="cr">${aboutBtn('echoes', 'nxe', 'echoes on return')}</div>
       <p id="slow" hidden></p>
       <div><b id="nr"></b><small>rings this life</small></div><div class="cr"><b id="nk"></b><small>K-7s tended</small></div>
       <small id="rethint"></small></div>
@@ -735,7 +741,7 @@ const studyList = () => STUDIES.filter(x => added(S, x));
 const codesShow = () => !S.kindled && S.codes < CODES_P && (codesOpen(S) || S.codes > 0);   // every study is full, or was: the points go to the codes
 function studyHtml(){
   const x = SB[selW];
-  return `${loneNote('mind')}${spots(farOpen(S) ? 'lens' : 'mind', 'lens', studyList(), selW, '<p class="hub"><b id="sp"></b><small>waiting</small></p>')}${BREAK}
+  return `${loneNote('mind')}${spots(farOpen(S) ? 'lens' : 'mind', 'lens', studyList(), selW, `<div class="hub">${aboutBtn('study', 'sp', 'waiting')}</div>`)}${BREAK}
     <div class="pick" id="mind-panel"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="se-now"></span><span class="num nx" id="se-next"></span></div>${chosen('desk', x.id, S.desk === x.id, S.lock !== 'mind' && !studyLast(S, x.id) && (!studyFull(S, x.id) || S.desk === x.id), 'Study', 'Rest', noLv(x) ? 'Shut' : studyFull(S, x.id) ? 'Complete' : studyLast(S, x.id) && S.lock !== 'mind' ? 'Others first' : 'Study')}
       <div class="prog wide"><p><span>${S.desk !== x.id || S.lock === 'mind' ? 'Resting' : studyFull(S, x.id) ? codesOpen(S) ? 'Points go to the codes' : 'Points wait here' : 'Studying'}</span><span class="num" id="sc"></span></p><div class="bar c"><i id="sb"></i></div></div></div>
     <h2>WARDEN\u2019s studies</h2>
@@ -757,7 +763,7 @@ function vBark(){
   const b = BB[selB];
   build('v-bark', [loneKey('bark'), list.map(x => x.id).join(), selB, hullOk(S), autoBarkOpen(S), S.autoBark, resting(S)].join('|'), () => `${loneNote('bark')}<div class="trunk${hullOk(S) ? ' whole' : ''}">
       ${list.map(x => `<button class="kn" id="knot-${x.id}" data-act="knot" data-id="${x.id}" aria-pressed="${x.id === selB}" style="left:${(KNOT[x.id][0] / 3.9).toFixed(2)}%;top:${(KNOT[x.id][1] / 5).toFixed(2)}%"><b>${x.name}</b><span id="knots-${x.id}"></span></button>`).join('')}<p class="wound" aria-hidden="true"><small id="wl"></small><b id="wk"></b></p></div>${BREAK}
-    <div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w"><b id="dw"></b><small>deadwood</small></div></div></div>
+    <div class="head"><h2>The Shattered Bark</h2><div class="stat"><div class="w">${aboutBtn('dead', 'dw', 'deadwood')}</div></div></div>
     ${panel('bark', b.id, b.name, b.txt, 'Make')}
     <div class="panel"><div class="prog"><p><span id="wn"></span><span class="num" id="wy"></span></p><div class="bar g"><i id="wf"></i></div>${hullOk(S) ? '' : `<p><span>Hull mended</span><span class="num" id="hu"></span></p><div class="bar"><i id="huf"></i></div>`}</div>
       ${autoBarkOpen(S) ? `<div class="tr"><p>Spend by itself<small>${S.lock === 'bark' ? SHUT : resting(S) ? PAUSED : 'Dearest first, until nothing more can be made'}</small></p>${togg('autobark" id="autobark', S.autoBark, 'Spend deadwood automatically')}</div>` : ''}</div>`);
@@ -809,9 +815,9 @@ function vMind(){
 const postsFull = S => S.free > 0 && crewAll(S) - S.free >= crewWork(S);
 function vGardens(){
   if (!postOpen(S, selP)) selP = 'sapline';
-  build('v-gardens', [loneKey('gardens'), selP, S.post, S.share, S.asLast, retOpen(S), S.sec, lived(S), POSTS.map(x => S.crewWas[x.id]).join()].join('|'), () => { const x = PB[selP]; return `${loneNote('gardens')}${spots('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)), selP)}${BREAK}
+  build('v-gardens', [ABOUT.k7s.on(), loneKey('gardens'), selP, S.post, S.share, S.asLast, retOpen(S), S.sec, lived(S), POSTS.map(x => S.crewWas[x.id]).join()].join('|'), () => { const x = PB[selP]; return `${loneNote('gardens')}${spots('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)), selP)}${BREAK}
     <div class="pick" id="gardens-panel"><div><h3>${x.name}</h3><small>${x.txt}</small><span class="num" id="ce-now"></span><span class="num nx" id="ce-next"></span></div>${chosen('post', x.id, S.post === x.id, (S.lock !== 'gardens' && shareOf(S, 'gardens') > 0) || S.post === x.id, 'Send here', 'Let them wait', shareOf(S, 'gardens') > 0 ? 'Send here' : 'Shut')}</div>
-    <div class="head"><h2>The Canopy Gardens</h2><div class="stat"><div class="c"><b id="ca"></b><small>K-7s</small></div></div></div>
+    <div class="head"><h2>The Canopy Gardens</h2><div class="stat"><div class="c">${aboutBtn('k7s', 'ca', 'K-7s')}</div></div></div>
     <div class="panel"><div class="prog"><p><span id="cw"></span><span class="num" id="cr"></span></p><div class="bar g"><i id="cf"></i></div></div>
       <div class="tr"><p>Share out by themselves<small>${S.lock === 'gardens' ? SHUT : shareOf(S, 'gardens') === 0 ? 'No post is left to send them to' : S.asLast && crewLast(S) ? 'New K-7s keep the shares named below' : `New K-7s go where the fewest are, with the sap lines and the root beds ${BEHIND} behind`}</small></p>${togg('evenly" id="evenly', S.share, 'Share new K-7s out by themselves')}</div>
       <div class="tr"><p>Lay all out anew<small id="cm"></small></p><button class="btn" id="anew" data-act="anew">Move all</button></div></div>${BREAK}
@@ -983,6 +989,7 @@ const FAQ = [
   ['What do the tended K-7s do?', () => `They grow up one after another, each after more pulses than the last, and no return takes one away. Under Gardens, choose the post new ones go to, or let them share out by themselves. They go where the fewest are, with the sap lines and the root beds ${BEHIND} behind${lived(S) ? `, or, with Like last return, keep the shares the posts had at the last return before that choice, however many returns follow. To set new shares, choose a post, press Move all and return.` : '.'} A post takes new ones until it is ${AHEAD} ahead of the emptiest one; after that they go where the fewest are. Each makes the work at its post stronger and stays there until Move all is pressed: then every K-7 is laid out anew, by the choice that stands. ${retOpen(S) ? 'That can be done any number of times, but those new at the listening roots bring echoes only from the return after next. ' : 'That can be done any number of times. '}Without a choice new ones wait.${crewAll(S) < crewMax(S) ? ' Each K-7 at the sap lines or the root beds makes the next ones grow 4% faster.' : ''}${S.sec >= 5 ? ' Every one of them also warms the Hearth Tree\u2019s fire, wherever it works.' : ''}${k7Twice(S) ? ' Since the ' + (S.early ? 'kindling' : 'Contested Boughs') + ' each also makes everything stronger, by more than the one before.' : ''}`, () => S.sec >= 4],
   ['How does the Ember Crown work?', () => `The Hearth Tree\u2019s fire grows on every pulse, by itself, and there is nothing to press. After each of its ${FIRE_MAX} steps every pulse counts once more, so after all of them a pulse does the work of ${FIRE_MAX + 1}.${S.core.nerve ? ` The Contested Boughs in the memory core add ${S.core.nerve} more.` : ''}${groupsWon(S) ? ` The finished groups of stray turnings multiply all of that by ${pulseM()}, so a pulse now counts ${pulseN(S)} times.` : ''} Where a page asks for a number of pulses, each one counts that often too. The Ember page shows what makes the fire grow faster, and a tap there opens the page it comes from.`, () => S.sec >= 5],
   ['What is the kindling?', () => `What the lit tree is for. ${S.winters ? 'The memory core has kept WARDEN\u2019s codes, so the tree kindles as soon as it is lit.' : `WARDEN keeps its codes and releases them for ${fmt(CODES_P)} study points. Points go there by themselves once no study can take any more, and none that are there are lost in a return. With the last of them the tree kindles.`}${S.kindled ? ` Since then the fire has no last step: each one makes all sap \u00d7${BLAZE}, and Fire-keeping under Grafts makes everything stronger.` : ''}`, () => fireLit(S)],
+  ['Where do the other numbers come from?', () => `A tap on the number shows every source, as for sap: ${[['deadwood under Bark', true], ['study points under WARDEN', studyOpen(S)], ['K-7s under Gardens, until the last one is up', S.sec >= 4], ['the echoes a return brings under Grafts', retOpen(S)]].filter(x => x[1]).map(x => x[0]).join(', ')}.${S.sec >= 5 ? ' What feeds the fire stands on its own page, Ember.' : ''}${allV(S) > 1 ? ` In each list a tap on ${EVERY} opens what is behind that line.` : ''}`, () => S.sec >= 2],
   ['What does a new section change on the older pages?', () => `Each one${S.kindled ? ' up to the Ember Crown' : ''} adds an upgrade to every upgrade page before it, so each brings more than the last.${S.kindled && !S.early ? ' Each of the first four after the kindling brings one that makes everything stronger: sap, growths, echoes, deadwood, study points, K-7s and the fire.' : ''} They show up by themselves.`, () => S.sec >= 2],
   ['When is a good time to return?', () => `${S.lock === 'grafts' ? 'Under ward-lock echoes can\u2019t be spent, so a return brings nothing yet.' : echoRest(S) ? 'In this turning no memory takes echoes, so a return only costs time.' : arrived(S) ? 'In orbit, once the rings it needs are closed and new ones come slowly: when a pulse ring takes more than 10 minutes, a line under the return button says so.' : `On the way to orbit, as soon as the button is lit: waiting for more rings makes the way longer.${autoRetOpen(S) ? ' Return by itself, under Grafts, does that also in time away.' : ''}`} A return brings echoes: more with more rings, and more with every tended K-7. After each return the next one needs more rings, and the steps grow.${winterOpen(S) ? ' The Eddy sets them back to ' + NEED_BASE + '.' : ''}`, () => retOpen(S)],
   ['What stays after a return?', () => `Echoes, grafted memory, feats, open sections and growths, deadwood and what was made with it, the work done at the Bark, WARDEN\u2019s studies with the points already in them, tended K-7s, ${S.sec >= 5 ? 'the Hearth Tree\u2019s fire, ' : ''}${fireLit(S) ? 'WARDEN\u2019s codes, ' : ''}${S.buds ? 'the core memories, ' : ''}${watchOpen(S) ? 'the Thorns with their husks and all that was made of them, ' : ''}and the Ship log. Sap, growths, roots, study points still waiting and rings start over.`, () => retOpen(S)],
@@ -1136,7 +1143,7 @@ const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S)
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
 const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
 let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
-const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|toward|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|updcheck|updget|chal|sub)$/;   // taps that change nothing in the game
+const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|about|toward|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|updcheck|updget|chal|sub)$/;   // taps that change nothing in the game
 const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
 function wayAhead(){
   if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
@@ -1200,17 +1207,49 @@ const wayLists = () => { const off = switchesOff(); return wayList('Waiting for 
 // What does nothing yet stays out, so nothing closed is named.
 const sapFrom = () => [['Growth rings', ringMult(S)], ['Feats', featV(S)], ['Roots', graftV(S, 'sapwood')], ['Bark', barkV(S, 'resin') * barkV(S, 'newbark')], ['WARDEN', studyV(S, 'flow')], ['K-7s', crewV(S, 'sapline')], ['Grafted memory', memV(S, 'sap') * memV(S, 'msap')], ['Core memories', coreV(S, 'sap')], ['Everything stronger', allV(S)], ['The kindled fire', blazeV(S)], ['Counts of each pulse', pulseN(S)], ['Pulses a second', 1000 / pulseMs(S)]];
 const growFrom = () => [['Roots', graftV(S, 'deep')], ['WARDEN', studyV(S, 'form')], ['K-7s', crewV(S, 'beds')], ['Grafted memory', memV(S, 'mgrow')], ['Core memories', coreV(S, 'grow')], ['Everything stronger', allV(S)]];
-function canGrow(){   // upgrades below their last level, page by page. A page under ward-lock or struck whole has none
-  const on = (id, a, full) => S.lock !== id && tabOpen[id]() ? [[id, a.filter(x => !full(x)).map(x => x.name)]] : [];
+function canGrow(helps = () => true){   // upgrades below their last level, page by page. A page under ward-lock or struck whole has none. helps(page, upgrade): only those
+  const on = (id, a, full) => S.lock !== id && tabOpen[id]() ? [[id, a.filter(x => !full(x) && helps(id, x)).map(x => x.name)]] : [];
   return [...on('roots', GRAFTS.filter(g => graftOpen(S, g.id)), g => S.life.graft[g.id] >= topLv(S, g)), ...on('bark', BARK.filter(x => barkOpen(S, x.id)), x => barkDone(S, x.id)),
     ...on('mind', studyOpen(S) ? STUDIES.filter(x => added(S, x)) : [], x => studyFull(S, x.id)), ...on('grafts', MEMORY.filter(m => memOpen(S, m.id)), m => S.mem[m.id] >= topLv(S, m))].filter(x => x[1].length);
 }
+const factors = a => a.filter(x => Math.abs(x[1] - 1) > 1e-9).map(x => [x[0] === EVERY ? `<button class="src" data-act="about" data-id="all" aria-haspopup="dialog">${EVERY}</button>` : x[0], '\u00d7' + fx(x[1])]);
+const EVERY = 'Everything stronger', total = (a, b) => [`<b>${a}</b>`, `<b>${b}</b>`], TIMES_ALL = '<p>All of these are multiplied together.</p>';
+const stillList = c => c.length ? `<h3>What can still grow</h3>${tableOf(c.map(x => [wayPage(x[0]), x[1].join(', ')])).replace('<table>', '<table class="still">')}` : '';
 function sapText(){
-  const full = sapMult(S) >= 1e300, rows = a => a.filter(x => Math.abs(x[1] - 1) > 1e-9).map(x => [x[0], '\u00d7' + fx(x[1])]), g = rows(growFrom()), c = canGrow();
-  return `<p>All of these are multiplied together.</p>${tableOf([['Sap from the Rootlets alone', fmt(S.life.n[0] * GROWTHS[0].rate)], ...rows(sapFrom()), ['<b>Sap a second</b>', `<b>${fmtSap(S, pulseN(S) * makes(S, 0) * 1000 / pulseMs(S))}</b>`]])}${full ? '<p>Sap has reached the most that can be counted, so more strength adds nothing now.</p>' : ''}`
-    + (g.length ? `<h3>What feeds the growths</h3><p>Each growth makes the one before it, down to the Rootlets. Rings and pulses speed them up as they do sap, and so does this:</p>${tableOf(g)}` : '')
-    + (c.length ? `<h3>What can still grow</h3>${tableOf(c.map(x => [wayPage(x[0]), x[1].join(', ')])).replace('<table>', '<table class="still">')}` : '');
+  const full = sapMult(S) >= 1e300, g = factors(growFrom());
+  return `${TIMES_ALL}${tableOf([['Sap from the Rootlets alone', fmt(S.life.n[0] * GROWTHS[0].rate)], ...factors(sapFrom()), total('Sap a second', fmtSap(S, pulseN(S) * makes(S, 0) * 1000 / pulseMs(S)))])}${full ? '<p>Sap has reached the most that can be counted, so more strength adds nothing now.</p>' : ''}`
+    + (g.length ? `<h3>What feeds the growths</h3><p>Each growth makes the one before it, down to the Rootlets. Rings and pulses speed them up as they do sap, and so does this:</p>${tableOf(g)}` : '') + stillList(canGrow());
 }
+// The other numbers in the same form (0.89.0): a tap on each on its own page opens its list, and Everything stronger, a line in all of them, opens what is behind it. The fire's sources stand on the Ember page (feeds).
+// from: the sources, for the game S or for a copy with one more level of something. Multiplied together they give what the rules say: a new factor in echoGain, woundYield, woundPulses, studyGain, tendSpeed or allV gets a line here, or a test fails.
+// ends: the lines below. on: while there is something to explain; more: what else an upgrade can quicken
+const aSecond = n => n * pulseN(S) * 1000 / pulseMs(S);
+const ABOUT = {
+  echoes:{h:'All about echoes', on:() => retOpen(S), real:echoGain,
+    from:S => [['Echoes for each K-7', ECHO_K7], ['Tended K-7s', crewAll(S)], ['Growth rings', Math.pow(rings(S), 1.35)], ['Returns so far', 1 + 0.05 * S.returns], ['Roots', graftV(S, 'echo')], ['Bark', barkV(S, 'marrow')], ['WARDEN', studyV(S, 'recall')], ['K-7s at the listening roots', crewV(S, 'hush')], ['Grafted memory', memV(S, 'gain')], ['Core memories', coreV(S, 'echo')], [EVERY, allV(S)]],
+    ends:() => [total('Echoes on return', fmt(echoGain(S)))]},
+  dead:{h:'All about deadwood', on:() => S.sec >= 2, real:woundYield, more:S => 1 / woundPulses(S.bark.hands),
+    from:S => [['Growth rings', 1 + 0.1 * rings(S)], ['Roots', graftV(S, 'mend')], ['Bark', barkV(S, 'knife')], ['WARDEN', studyV(S, 'grain')], ['K-7s', crewV(S, 'breach')], ['Grafted memory', memV(S, 'mdead')], ['Core memories', coreV(S, 'dead')], [EVERY, allV(S)]],
+    ends:() => { const n = aSecond(1 / woundPulses(S.bark.hands)), w = hullOk(S) ? 'cut' : 'wound'; return [total(`Deadwood from each ${w}`, fmt(woundYield(S))), [`${w === 'cut' ? 'Cuts' : 'Wounds'} a second`, '\u00d7' + fx(n)], total('Deadwood a second', fmt(woundYield(S) * n))]; }},
+  study:{h:'All about study points', on:() => studyOpen(S), real:studyGain,
+    from:S => [['Growth rings', 1 + 0.1 * rings(S)], ['Roots', graftV(S, 'listen')], ['Bark', barkV(S, 'ledger')], ['K-7s', crewV(S, 'desk')], ['Grafted memory', memV(S, 'study')], ['Core memories', coreV(S, 'study')], [EVERY, allV(S)]],
+    ends:() => { const n = aSecond(1 / STUDY_P); return [total(`Points every ${STUDY_P} pulses`, fmt(studyGain(S))), ['Times a second', '\u00d7' + fx(n)], total('Study points a second', fmt(studyGain(S) * n))]; }},
+  k7s:{h:'How fast K-7s grow', on:() => S.sec >= 4 && crewAll(S) < crewMax(S), real:tendSpeed,
+    from:S => [['Roots', graftV(S, 'tend')], ['Bark', barkV(S, 'cradle') * barkV(S, 'log')], ['WARDEN', studyV(S, 'nurse')], ['K-7s at the sap lines and the root beds', bedV(S.crew.sapline + S.crew.beds)], ['Grafted memory', podV(S.mem.store) * memV(S, 'mtend')], ['Core memories', coreV(S, 'tend')], [EVERY, allV(S)]],
+    ends:() => [total('Faster in all', '\u00d7' + fx(tendSpeed(S))), [`Pulses for number ${crewAll(S) + 1} without them`, fmt(TEND_P * Math.pow(TEND_G, crewAll(S)))], total('Pulses for it now', fmt(tendReq(S)))]},
+  all:{h:EVERY, on:() => allV(S) > 1, real:allV, x:'<p>All of these are multiplied together. They count in every list that has this line.</p>',
+    from:S => [[GB.draught.name, graftV(S, 'draught')], [GB.below.name, graftV(S, 'below')], [BB.ash.name, lvl('ash', S.bark.ash)], [SB.steady.name, lvl('steady', S.study.steady)], [SB.sum.name, lvl('sum', S.study.sum)], [MB.keep.name, lvl('keep', S.mem.keep)], [MB.lasting.name, lvl('lasting', S.mem.lasting)], ['Tended K-7s', k7All(S)], ['Core memories', coreV(S, 'all')], ['Turnings won', roundV(roundsWon(S))]],
+    ends:() => [total('In all', '\u00d7' + fx(allV(S)))]}};
+const aboutV = (id, S) => ABOUT[id].from(S).reduce((a, x) => a * x[1], ABOUT[id].more ? ABOUT[id].more(S) : 1);
+// what would raise this number at once with one more level, tried on a copy
+function helpsTo(id){
+  const now = aboutV(id, S), up = (o, k) => ({...o, [k]:o[k] + 1});
+  return (page, x) => aboutV(id, page === 'roots' ? {...S, life:{...S.life, graft:up(S.life.graft, x.id)}} : page === 'bark' ? {...S, bark:up(S.bark, x.id)} : page === 'mind' ? {...S, study:up(S.study, x.id)} : {...S, mem:up(S.mem, x.id)}) > now * (1 + 1e-9);
+}
+const aboutText = id => { const a = ABOUT[id], c = canGrow(helpsTo(id)).flatMap(x => x[1]); return `${a.x || TIMES_ALL}${tableOf([...factors(a.from(S)), ...a.ends()])}${c.length ? `<h3>What can still grow</h3><p>${c.join(', ')}</p>` : ''}`; };
+const aboutDlg = (id, from) => ({still:true, live:() => aboutText(id), over:() => !ABOUT[id].on(), h:ABOUT[id].h, x:() => aboutText(id), b:from ? [['Back', () => dlgQ.unshift(from)], ['Close']] : [['Close']]});
+// a number that opens its list; plain while there is nothing to explain
+const aboutBtn = (id, e, label) => ABOUT[id].on() ? `<button class="tapn" data-act="about" data-id="${id}" aria-haspopup="dialog"><b id="${e}"></b><small>${label}</small></button>` : `<b id="${e}"></b><small>${label}</small>`;
 /* ----- the light on what is new (0.86.0): a ring at a page's tab until that page is opened, and New on the thing itself as long as the page stays open -----
    The device keeps it for each slot, like the unread stories, so nothing of it is in the save. What the Eddy takes and brings again is not new. In a stray turning nothing is: all of it was there before at home */
 // [name, page, the element that stands for it]. A new upgrade is in its list by itself; a new page or a new switch gets a line here
@@ -1391,7 +1430,8 @@ const ACT = {
   usestep:d => { useN += +d; drawUse(); },
   post:id => sendTo(S, id), evenly:() => shareOut(S), anew:() => { if (moveCrew(S)) toast('Every K-7 is at its new post'); },
   // with large text on a small phone the header is higher than the room kept for it, so it scrolls back by what is hidden
-  sap(){ say({live:sapText, h:'All about sap', x:sapText, b:[['Close']]}); },
+  sap(){ say({still:true, live:sapText, h:'All about sap', x:sapText, b:[['Close']]}); },
+  about(id){ const from = $('dlg').open ? dlgAct : null; if (from) { dlgQ.unshift(aboutDlg(id, from)); closeDlg(); } else say(aboutDlg(id)); },
   way(){ if (goal()) say({way:true, live:() => goal() ? goal().t + wayText() + wayLists() : '', over:() => !goal(), h:'The way ahead', x:() => `<p><b>${goal().t}</b><br>${wayText()}</p>${wayLists()}`, b:[['Close']]}); }, toward:id => { if ($('dlg').open) closeDlg(); go(id); },
   tale:id => { if (dlgAct && dlgAct.pile && tales[id] === 1) { dlgQ.unshift(tale(id, true)); closeDlg(); } },
   newest:() => toEntry('#v-log .beat:last-of-type h3'), firstnew:() => toEntry('#v-log .beat.new h3'),
@@ -1473,5 +1513,5 @@ for (const e of ['click', 'keydown']) { addEventListener(e, soundReady, {passive
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
 setInterval(step, TICK); setInterval(sure, 1000); setInterval(musicStep, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, goal, wayAhead, sapFrom, growFrom, canGrow, sapText, get asleep(){ return asleep; }, get asks(){ return {open:!!asking, tapped:!!tapped, late}; }, say, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC}; }};   // for the browser checks
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, goal, wayAhead, sapFrom, growFrom, canGrow, sapText, ABOUT, aboutText, helpsTo, get asleep(){ return asleep; }, get asks(){ return {open:!!asking, tapped:!!tapped, late}; }, say, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC}; }};   // for the browser checks
 }
