@@ -40,7 +40,10 @@ header.flat{--up:0px}.flat #ship{display:none}
 dialog .btns.col{display:grid}dialog .tr{margin-top:4px}
 #disc{width:84px;height:84px;display:block;border-radius:50%}
 #sap{font-family:var(--disp);font-weight:600;font-size:2.35rem;line-height:1;color:var(--amber);display:block;white-space:nowrap}
-#sap button{display:block;padding:5px 0;margin:-5px 0;min-width:64px;min-height:44px;font:inherit;line-height:1;text-align:left;white-space:nowrap}#sap button small{text-decoration:underline dotted 1px;text-underline-offset:4px}.still td{text-align:left;vertical-align:top}.still td+td{padding-left:14px;font-family:inherit}
+#sap button{display:block;padding:5px 0;margin:-5px 0;min-width:64px;min-height:44px;font:inherit;line-height:1;text-align:left;white-space:nowrap}#sap button small{text-decoration:underline dotted 1px;text-underline-offset:4px}
+/* a number that opens its list, and the line in a list that opens another (0.89.0) */
+.tapn{display:inline-block;min-width:64px;min-height:44px;padding:0;font:inherit;color:inherit;text-align:inherit}.tapn small,.src{text-decoration:underline dotted 1px;text-underline-offset:4px}.src{min-height:44px;margin:-11px 0;padding:0;font:inherit;color:inherit;text-align:left}.hub .tapn{pointer-events:auto}
+.still td{text-align:left;vertical-align:top}.still td+td{padding-left:14px;font-family:inherit}
 #sap small{font-family:var(--disp);font-size:1.15rem;color:var(--dim);font-weight:500}
 .hl{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.9rem;margin-top:5px}
 #ringline b{font-weight:500;color:var(--cyan)}

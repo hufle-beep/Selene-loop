@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 and 2026-12-28** (new roadmaps, still 0.64.0 and 0.85.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.89.0:** nothing is lost. The save is the same.
+
 **Going back past 0.88.0:** nothing of the game is lost. The save has the same version; an older build shows the years in the Ship log as it did before and drops those kept, and they don't come back.
 
 **Going back past 0.87.0:** nothing is lost. The save is the same; a wide screen has two columns again, Back leaves from everywhere, and the app is no longer offered for save files.

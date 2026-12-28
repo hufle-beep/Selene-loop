@@ -2,6 +2,10 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## The other numbers explained (0.89.0, 2026-12-28)
+The step as it stood before; echoes, deadwood, study points and K-7s are done, and Everything stronger with them. The fire already stands on the Ember page.
+- Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.0 (Q10): 39 more lines in orbit. Numbers: https://claude.ai/artifact/3wshF7K7RoNCGymkPVf4zU.
+
 ## Story and advice, the rest (0.88.0, 2026-12-28)
 The step as it stood before; the first and the last are done, the second is measured.
 - **Moments missed while away:** with returns by themselves "A stranger it knows" was told in 1 of 4 games with visits, "It remembers lying down" in 3 of 4 (0.64.0). Both are told only while they are fresh.

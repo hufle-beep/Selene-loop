@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.88.0, no story missed). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.89.0, the other numbers explained). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -31,7 +31,10 @@ Done with 0.88.0 but for what the owner did not pick (numbers: https://claude.ai
 - **Moments missed while away after orbit** are not measured. They are noted in time away like all others.
 
 ### 4. The other numbers explained
-Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.0 (Q10): 39 more lines in orbit. Numbers: https://claude.ai/artifact/3wshF7K7RoNCGymkPVf4zU.
+Done with 0.89.0 but for what the owner did not pick (numbers: https://claude.ai/artifact/AzePXD8ZuLufwBP7Lrejr4):
+- **A list for the fire:** the Ember page already shows all its sources.
+- **All lists on one page:** 1,803 to 2,029 px, about two and a half screens.
+- **What is behind the length of a pulse and its counts, husks, and the materials on Tessaly:** not measured, open, options later.
 
 ### 5. Upgrades after orbit
 - **What the idle ones do after orbit:** leaving one out moves orbit by 0.05 h or less for 18 of 63, and three of the 18 open only in orbit (0.81.0, `after-081/ban.txt`). The other 15 have to be measured after orbit.
