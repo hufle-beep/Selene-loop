@@ -40,7 +40,7 @@ Echoes, deadwood, study points, K-7s and the fire in the form sap got with 0.73.
 
 ### 6. Checks before the next big save change
 - **The browser checks on GitHub:** only the quick tests run there. The time they would take is unknown.
-- **48 hours away worked out at once** take 29 s here and 23 s on GitHub, 40 allowed (0.83.0; 18 s at 0.77.0, before the double speed).
+- **48 hours away worked out at once** take 23 to 36 s here (40 allowed) and 22 to 52 s on GitHub (80 allowed, owner's pick; 0.87.0; 18 s at 0.77.0, before the double speed).
 - **Two tabs opened in the same moment** both stop 9 of 10 times, never when 0.1 s apart, and one has to be told "Play here instead" (0.81.0). Nothing is lost.
 - **Rare halts of the full check:** two at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs; at 0.72.0 a page that was not there after a reload, in `saves`; at 0.78.0 a pop-up in `act2` that never stood still, not seen again in 7 runs. With the group `tabs` five times at once, 0.86.0 fails in 2 of 15 runs (the newer game goes on; R after a standstill).
 - **Planted faults for the code that saves the game:** done by hand twice (`after-074/`, `after-081/`); `tools/mutate.js` covers the rules alone.

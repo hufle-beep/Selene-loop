@@ -120,7 +120,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.
-2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 33 s, 40 allowed.
+2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 36 s, 40 allowed, 80 on GitHub.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
    `node tools/oldsaves.js <last push>` lists the test saves that come out different: look at each, above all at one marked BEHIND.
