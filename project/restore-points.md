@@ -2,11 +2,13 @@
 
 Nothing is ever deleted from the git history, so every past version can be brought back. Three ways, quickest first:
 
-1. **The app:** the newest five builds stay on the [releases page](https://github.com/hufle-beep/Selene-loop/releases) as `android-build-N`. A newer app cannot be installed over with an older one without uninstalling, so copy the save first (More → Copy this save).
+1. **The app:** the newest five builds stay on the [releases page](https://github.com/hufle-beep/Selene-loop/releases) as `android-build-N`. A newer app cannot be installed over with an older one without uninstalling, so copy the save first (More → Saves → Copy this save).
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
+
+**Going back past 0.85.0:** nothing is lost. The save is the same; the list of questions already read stays on the device unused.
 
 **Going back past 0.84.0:** nothing is lost. The save is the same.
 

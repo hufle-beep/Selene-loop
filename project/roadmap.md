@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.84.0). **Next (owner, 2026-12-28):** the page More is too busy: a part of its own for saves, one for help that unfolds as in Bone and Ash, one for time; options and pictures first. **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-28 (0.85.0). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, all as proposed" (2026-12-27): https://claude.ai/artifact/Q8C9KbPpe4oGUCj6xFep6s; scripts: `after-064/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -20,6 +20,7 @@ Done with 0.65.0. Open, options later:
 Done with 0.66.0. Open, options later:
 - **The year of the core's gifts in the Log:** who goes back into the Eddy once after orbit, comes to orbit again and then wins turnings sees five gifts under year 240 in place of 480. The save does not hold the right year (0.62.0; script: `small-leftovers/`).
 
+- **More** (0.85.0), open, options later: the phone's back button leads to the background from every page, also from those under More; headings inside the FAQ. Measured: https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; scripts: `more-tab/`.
 - **Save files and sizes** (0.80.0), open, options later: opening a save straight from the phone's file list, the empty sides of a wide screen.
 
 ### 3. More sound

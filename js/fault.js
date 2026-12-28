@@ -24,7 +24,7 @@ const FAULT = (() => {
     msg = String(msg); if (bar || seen.has(msg)) return; seen.add(msg);   // the game asks several times a second: one fault, one bar
     if (++fails > 20) return; console.error(more || msg); last = {msg, more};
     const t = details(msg, more);
-    show('fault', 'Something in the game went wrong. If the game has stopped, start it again. Older states of it are under More, Safety copies.', [['Start again', () => location.reload()], ['Copy the details', () => t], ['Copy the save', () => saved()]]);
+    show('fault', 'Something in the game went wrong. If the game has stopped, start it again. Older states of it are under More, Saves, Safety copies.', [['Start again', () => location.reload()], ['Copy the details', () => t], ['Copy the save', () => saved()]]);
   }
   addEventListener('error', e => {
     if (e.target && e.target !== window) { if (e.target.tagName === 'SCRIPT') report('Not loaded: ' + e.target.getAttribute('src')); return; }   // a picture that is missing stops nothing
