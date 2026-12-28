@@ -1194,6 +1194,7 @@ test('one store of stored time goes along into a turning, through the next one b
 test('the wait for the way down can be counted: ten minutes from orbit, none before it, in a turning, or once it is open', () => {
   const at = f => orbiter(S => { S.big = true; S.best = 1; S.scan = R.SCAN_ALL; S.told.orbit = S.told.homes = 1; S.trip = {...R.newTrip(0, 3), t:[1, 1, 1, 1, 5]}; S.ms = 5; f && f(S); }), left = f => R.seedsLeft(at(f)); assert.equal(left(), R.SEEDS_MS); assert.equal(left(S => { S.ms = 5 + R.SEEDS_MS - 1; }), 1); assert.equal(left(S => { S.ms = 5 + R.SEEDS_MS; }), 0); assert.equal(left(S => { S.ms = 9e9; }), 0);
   for (const f of [S => { S.told.seeds = 1; }, S => { S.sec = 9; }, S => { S.trip.t[4] = 0; }, S => { S.trip.from = -1; }, S => { S.trial = 'roots1'; }, S => { delete S.told.orbit; S.best = 0; }]) assert.equal(left(f), 0, String(f));
+  assert.ok(!R.STORY.find(b => b.id === 'seeds').when(at(S => { S.trip.t = [1, 1, 1, 1, 0]; S.ms = 9 * R.SEEDS_MS; })), 'orbit not reached this time through: nothing to wait from');
   for (const ms of [5, 6e4, 5 + R.SEEDS_MS]) { const S = at(S => { S.ms = ms; }); assert.equal(R.seedsLeft(S) === 0, R.STORY.find(b => b.id === 'seeds').when(S), 'it ends when the story comes'); }
 });
 test('what the last steps of the fire would have set counts at orbit too', () => { const S = begun('bark1'); S.blaze = 6; S.coreSec = 10; const g = R.winterGain(lateIn(S)); S.sec = 10; assert.ok(g > 0); const p = S.beside[0].pts; finish(S); assert.equal(S.pts, p + g); });
