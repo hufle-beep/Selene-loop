@@ -2,6 +2,23 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.67.0 (2026-12-27): more sound
+Pick: "A. Great moments and quiet rings" of the options for step 3, with other sounds, https://claude.ai/artifact/UDTGcz4iG7M5LJZizD7RkH; the lines after a first look.
+- **Four new sounds:** a ground won on the Watch, every tenth step of the fire, a time through the Eddy, and a ring that closes once nothing has sounded for ten minutes. A story pop-up or a return by hand in the same moment is heard in their place. What came in time away stays silent, and so do returns she makes by herself.
+- **All seven sounds are new and organic:** branches, a campfire, a breath through a hollow tree, a drop in a forest pool, a tree that lies down in leaves, a leaf that unfolds, a seed pod. The first set rang too much like metal (owner). Made on the owner's PC with Stable Audio 3.0 Medium; takes picked by ear, https://claude.ai/artifact/TCtgW2BkEsz8pXe5hEJGFg. The share of the higher tones that hum on fell from 93% to under 1% for a won ground, 67% to under 1% for the fire, 60% to 1% for a story.
+- **Return and story** no longer lie below what a small speaker plays. Worked out for one that ends at 500 Hz: a return 10 dB louder than in 0.66.0, a story 6. No phone was measured.
+- **On the way to orbit,** always open: 134 sounds in place of 73, the longest silence 21 minutes in place of 78 (test games with the candidate rules, before the build).
+- **Size:** seven files, 101 KB together, 51 before.
+- **Tests:** the check that failed once in 0.66.0, "a return that brings a story moment", had a gap in its timing: a look of the game between two steps told the story first. Closed; the game was right.
+- **Rules, balance and saves:** no change.
+
+## 0.66.0 (2026-12-27): healed wood and quiet news
+Pick: "A. Healed wood and quiet news" of the options for step 2, https://claude.ai/artifact/NM4AZS7TAQUoxviR5uvEft; the lines and the pictures after a first look.
+- **The Shattered Bark** shows healed wood while the hull holds, on its card in the Log and on its page, with the picture the story "The hull holds" already had. The hull is open for only 0.7 of the 15.6 hours the card is there on the way to orbit, always open, and 0.8 of 27.2 with visits of 10 minutes. The Eddy opens the wounds again, and the pictures with them. The words on the page got a dark shade.
+- **What is new:** a list at the top of More with the newest five builds, one to three short lines each, and a dot on More after an update until it has been opened. No pop-up. A line about a section not reached yet stays out of sight.
+- **Already repaired,** still on the roadmap by mistake: the help on the lights and the Plumb root's texts (0.55.0), the falls of the Thorns and the Long Current in a turning (0.49.0), "Said first" (0.62.0). Checked again on 0.65.0; no fall can be lost any more, because in all 23 turnings the Watch is still closed at the first time through the Eddy.
+- **Rules, balance, pace and saves:** no change. The device settings hold one new entry, `news`.
+
 ## 0.65.0 (2026-12-27): story and advice
 Picks: "A. All of it" of the options for step 1, https://claude.ai/artifact/XvSFy3HPGi364H6SA5y284; the pop-up and the lines after a first look.
 - **When to return:** on the way to orbit the advice comes as soon as the button is lit, and names Return by itself while it is off. Hours to orbit for who follows it, 0.64.0 first: always open 20.4 and 16.5; visits of 10 minutes 36.1 and 28.0, 45.0 and 28.0, 44.5 and 37.0; of 5 minutes 47.5 and 42.9. Two stray turnings, always open and with visits, came 4 to 11 h sooner too. In orbit the hint on slow rings stays, and under ward-lock there is none.

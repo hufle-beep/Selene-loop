@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.76.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4, 5 and 6 (next: the ladder of the turnings, option 3B); the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
+**Now:** build 0.77.0. Acts I and II are complete. Act III has begun: the landing on Tessaly, all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally, the K-7 that remembers. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-27): what is left of steps 4, 5 and 6 (next: options for step 5, a use for idle upgrades); the story beats wait until those are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/) and the history protection is active.
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -49,7 +49,7 @@
 - **The Eddy** (S13): every entry of the save stands in `SHIELDED` or `CLEARED`, or a test fails.
 
 ## Feats and the first hour (0.33.0, 0.44.0, 0.45.0)
-- Owner's picks (2026-12-24, 2026-12-25). Tests: `feats` in `browser.js`.
+- Owner's picks (2026-12-24, 2026-12-25). Tests: `feats`.
 - **Feats:** `FEATS` in `rules.js`, 72 goals; `S.feats` holds the ids of those met and is `SHIELDED`. `featV`: ×10 for every `FEAT_TEN` 24. **More feats:** at the end of the list. `far`: met in the normal game from orbit on (`farOpen`); `unit`: counted in `SAP_BIG`.
 - `meetFeats` runs once a pulse, after `autoGrow`: before it, buying by hand would meet one a pulse sooner. `see` keeps closed things out of sight. An older save gets the first 20 from the Heartwood on, and the 24 of 0.33.0 once through the Eddy (`fromSave`).
 - Growths shows the next three (`FEATS_NEXT`); `feats()` in `app.js` tells of new ones once no pop-up or other word shows.
@@ -63,7 +63,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
 - **Unread stories** (0.65.0): `tales` in `app.js`, kept in `seleneloop.tales.N`: 1 for a pop-up still to come, 0 for one put off. From `PILE` 3 on `offer` shows one list. Closing a pop-up or resting on its end in the Log makes it read.
-- **What is new** (0.66.0): `NEWS`, `newsStart`, `SET.news` (the build this device has seen). Tests: `whatsNew` in `browser.js`.
+- **What is new** (0.66.0): `NEWS`, `newsStart`, `SET.news` (the build this device has seen); a line numbered 11 waits for orbit. Tests: `whatsNew`.
 - **Advice** (0.65.0): `goodReturn`, as soon as it can on the way to orbit, slow rings only in orbit.
 - **Pictures in stories and in the Log** (0.64.0): `ROOM_OF`, `SEC_ROOM`; 31 of 94 pop-ups have one. How `roomIn` lays flames and new wood on them: `measured.md`.
 - WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
@@ -98,10 +98,10 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 `js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery). All of it: `measured.md`.
 
 ## Sounds and music (0.58.0, 0.67.0, 0.68.0)
-- Owner's picks (2026-12-26, 2026-12-27). `sound(k)` in `app.js` plays one of `SOUND`, never two at once, by `RANK`; `SET.sound`, off at first. `soundReady` fetches them at a tap. Returns by themselves stay silent. Tests: `sounds` in `browser.js`.
+- Owner's picks (2026-12-26, 2026-12-27). `sound(k)` in `app.js` plays one of `SOUND`, never two at once, by `RANK`; `SET.sound`, off at first. `soundReady` fetches them at a tap. Returns by themselves stay silent. Tests: `sounds`.
 - `heed` (0.67.0) compares with its last look: the Eddy, a won ground, every tenth step of the fire, a ring after `QUIET` 10 minutes. Time away and another game only reset it (`heard0 = null`).
 - **Volume** (0.72.0): `SET.svol`, `SET.mvol`, `setVol`; the square of the share is the loudness.
-- **Music** (0.68.0): `MUSIC`, `musicReady`, `musicStep`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `sounds/leaves.mp3` stays out of the list in `sw.js` for its size. Tests: `music` in `browser.js`.
+- **Music** (0.68.0): `MUSIC`, `musicReady`, `musicStep`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `sounds/leaves.mp3` stays out of the list in `sw.js` for its size. Tests: `music`.
 
 ## The way ahead (0.69.0)
 - `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), and `short` when more than one thing can hold it up.
@@ -158,22 +158,22 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## The Eddy (0.27.0; with points since 0.29.0)
 - Owner's pick "A. Each upgrade up to x3" (2026-12-23): a return with points of its own. **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is from the Long Dark on, `crossed` is being at Tessaly (`TESSALY` 10) now, `hasCrossed` having reached it once (`coreSec` keeps that).
-- **Paid at a good time alone** (0.59.0, owner's pick): `winterPays`. Before Tessaly only the first time through sets core memories at any step, later ones when `winterDue` holds; a time that sets none leaves `S.buds`. So `winterDue` is a rule there, and `winterGain` can be 0. Scripts: `after-058/`.
+- **Paid at a good time alone** (0.59.0, owner's pick): `winterPays`. Before Tessaly only the first time through sets core memories at any step, later ones when `winterDue` holds; a time that sets none leaves `S.buds`. So `winterDue` is a rule there, and `winterGain` can be 0.
 - `doWinter` makes a new game and puts back only `SHIELDED`: the log, the counts, stored time, the switches and choices, the core. Everything else starts over. The desk is cleared when its study is hours away.
 - **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level, `coreShare` spreads them. A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds`: the highest step that set some.
-- **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. Scripts: `eddy-open/`.
+- **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. 
 - Gifts by `S.winters`: `KEEP_CODES` 1, `KEEP_HULL` 2, `KEEP_GROWTHS` 3, `KEEP_LAST` 4 (Whorls).
 - **Outgrown (0.42.0,** owner's pick "A. Seven gifts, then free"): seven more gifts by `passes(S)`, asked with `keeps(S, n)`, up to `FREE` 60; nothing of it is in the save. A new thing the Eddy takes: say in `doWinter` which gift keeps it. How it counts: `measured.md`, "Outgrown".
 - **By itself on the way to Tessaly** (0.57.0, owner's pick, an exception): `S.autoEddy` lets `advance` go (`eddyGoes`) at home from the Long Dark until `hasCrossed`, `homeSelf`; `eddySelf` is that or a turning (`turnSelf`). No turning can be won before Tessaly, so one entry serves both. While it is on there, core memories are placed with the button too. Texts: `roots-and-eddy/`.
-- The hint (`winterDue`) shows from `winterFrom`: 9 steps, then 3 past `S.buds` (owner, 0.29.1; scripts: `eddy-hint/`). The question before it always shows.
-- **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words. Variants measured: `eddy-short/`.
+- The hint (`winterDue`) shows from `winterFrom`: 9 steps, then 3 past `S.buds` (owner, 0.29.1). The question before it always shows.
+- **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words.
 - **The Ship log** and its years (`S.high`, `back:true`): `measured.md`.
 - `sapMult` stops at 1e300 (of its unit, see the larger unit below), what a number holds.
 - `allV`, `milestones` and `crewAll` run many times a pulse: a loop there slows long absences.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
 ## Challenges: stray turnings (0.38.0 to 0.43.0)
-- Owner's picks (2026-12-24): "A. The whole ladder", "Replace them now" for the five goals of 0.35.0, and "A. Five pairs at a third" for step 3. Plan: `roadmap-done.md`; scripts: `fresh-challenges/`, `harder-rounds/`, `several-parts/` in the shared folder. Tests: the end of the three test files, `turning` in `browser.js`.
+- Owner's picks (2026-12-24): "A. The whole ladder", "Replace them now" for the five goals of 0.35.0, and "A. Five pairs at a third" for step 3; "3B. Ladder rises, all eight" since 0.77.0. Scripts: `several-parts/`, `after-076/`. Tests: the end of the three test files, `turning` in `browser.js`.
 - **`S` is the game that is open.** `S.trial` names its challenge (`''` at home), `S.beside` holds the other game, laid away as in a save (`plain`). `takeUp` swaps them inside the same object. `mainOf(S)` is the normal game. No turning can be held (0.74.0, owner): out is orbit or `giveUp`; an old save with one on hold opens inside it. Time still to play goes along.
 - `TRIALS`: `page`, `round` (1 to 3), `share` (.5, .25, then 0, or .1 for WARDEN and Grafts). `roundOpen`: a round opens once the one before it on its page is won. A last level can be 0: divide by it only through `part1` in `app.js`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home, or in the next turning.
 - **Several parts struck (0.41.0):** five pairs (`pages`, no `round`) and three with all five (`pages` and `round`); neither has a `page`. Ask `struck`, `gives` and `kindOf` in place of `page`, and `partOf` for a share of whole things. `needs` lists what opens one. Inside, everything won counts but what this very turning brought (`counts`). `gift` is `thirds`, then 4 and 5 with one and two pairs of a page won: `DUG`, `MORE_LV`, `TEND_BY`, `part` and `top` go by it.
@@ -182,7 +182,8 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Every group finished makes a pulse count once more** (0.43.0, owner's pick "Your idea, everywhere"): `GROUPS` lists the eleven, `groupsWon` counts those won whole by `S.tries` alone (`S.lone` finishes none), and `pulseN` multiplies all of its count by 1 + that. Nothing is in the save. A pulse can count hundreds of times, so what spends it must take many at once (K-7s: one a pulse, seconds in all). 
 - Saves: version 4 only with a challenge begun or done, 5 only with a later round, 6 only with several parts struck (`trialV`), 7 with the larger unit in either game; others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
 - **By themselves inside** (0.46.0, option 1 after 0.45.0): from the first win on (`turnWon`, asks the normal game), `S.autoEddy` lets `advance` go through the Eddy (`eddyGoes`), and `autoHuskOpen` holds from the first fight. `turnSwitch` sets both games, `beginTrial` carries both in. `eddyOn` in `app.js`: ask it for every line that says she chooses.
-- **Switches that come along** (0.47.0, option 1 after 0.46.0): a part's first round won brings its switch (`BRINGS`) into later turnings as it stands at home; `brings` opens it there, and with Roots all growths buy themselves. Faint memory won also brings `S.autoRet` (0.48.0): `autoRetOpen` holds there from the first return on. **The next turning:** with `S.autoNext`, `trialDone` begins `nextTurn` at once. So `news` may wait at home (`mainOf`) while another turning runs: ask that game for what was won. Texts, scripts: `earned-switches/`, `after-046/`.
+- **Switches that come along** (0.47.0, option 1 after 0.46.0): a part's first round won brings its switch (`BRINGS`) into later turnings as it stands at home; `brings` opens it there, and with Roots all growths buy themselves. Faint memory won also brings `S.autoRet` (0.48.0): `autoRetOpen` holds there from the first return on. **The next turning:** with `S.autoNext`, `trialDone` begins `nextTurn` at once. So `news` may wait at home (`mainOf`) while another turning runs: ask that game for what was won. Texts: `earned-switches/`.
+- **A share or a price that falls:** `fromSave` cuts a turning under way to its share (levels; K-7s go to the beds) and turns points paid into a `last` study into levels (0.77.0).
 - **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
 
 ## The larger unit for sap (0.37.0, raised in 0.52.0)

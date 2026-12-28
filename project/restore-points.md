@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27** (a new roadmap, still 0.64.0) changed nothing in the game. The roadmap from before stands word for word in `roadmap-done.md`.
 
+**Going back past 0.77.0:** nothing is lost. The save is the same; the last eight turnings are easier again, and levels of The remainder and All hands stay.
+
 **Going back past 0.76.0:** nothing is lost. The save is the same.
 
 **Going back past 0.75.0:** nothing is lost. The save is the same; switches that turned themselves on stay on. One of the old pop-ups about a new switch can come once more.
@@ -149,13 +151,15 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-26-before-years-three-to-five` | 0.61.0 (`7d8c4e5`), before years three to five and save version 9 |
 | `fallback/2026-12-26-before-tab-repair` | 0.62.0 (`bbc7890`), before a tab asks whose the slot is and the mark in each save |
 | `fallback/2026-12-26-before-five-memories` | 0.62.1 (`37630fb`), before the five memories of Act II and their new entries in the save |
+| `fallback/2026-12-28-before-rising-ladder` | 0.76.0 (`52687f0`), before the harder turnings, the cheaper upgrades after orbit and what loading makes of older saves |
 
 ## Known-good versions, newest first
 All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.76.0 | checks to trust, no tap lost |
+| 0.77.0 | the last eight stray turnings are harder, The remainder and All hands cheaper |
+| 0.76.0 (`52687f0`) | checks to trust, no tap lost |
 | 0.75.0 (`dd29ec2`) | switches turn themselves on |
 | 0.74.0 (`059a2a3`) | the wait before the landing shown, one store of stored time, no holding a turning |
 | 0.73.0 (`55aeb6a`) | all about sap |

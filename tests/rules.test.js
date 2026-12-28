@@ -618,7 +618,7 @@ test('levels bought before 0.26.0 are worth what they were, and the new ones cli
 });
 test('the prices of the pick: what the first level costs and how much dearer each one gets', () => {
   const p = l => l.filter(x => !x.open && x.base).map(x => `${x.id} ${x.base} ${x.g} ${x.max}`);
-  assert.deepEqual(p(R.MEMORY), ['sap 3 2.1 60', 'pulse 4 2.6 20', 'ring 8 2.8 18', 'gain 10 2.6 30', 'store 6 4 6', 'study 300 2.6 30', 'warm 10000000000 3 12', 'keep 10000000000 5 12', 'mdead 10000000000 3.5 12', 'mgrow 100000000000 3.5 12', 'mtend 1000000000000 3.5 12', 'mfire 10000000000000 3.5 12', 'msap 100000000000000 3.5 12', 'lasting 100000000000000000000 10 280']);
+  assert.deepEqual(p(R.MEMORY), ['sap 3 2.1 60', 'pulse 4 2.6 20', 'ring 8 2.8 18', 'gain 10 2.6 30', 'store 6 4 6', 'study 300 2.6 30', 'warm 10000000000 3 12', 'keep 10000000000 5 12', 'mdead 10000000000 3.5 12', 'mgrow 100000000000 3.5 12', 'mtend 1000000000000 3.5 12', 'mfire 10000000000000 3.5 12', 'msap 100000000000000 3.5 12', 'lasting 100000000000000000 10 280']);
   assert.deepEqual(p(R.BARK.filter(x => !x.last)), ['resin 6 1.75 60', 'knife 8 1.9 30', 'hands 15 2.6 8', 'sinew 10 2.1 15', 'marrow 20000 2.8 25', 'ledger 60 2.4 25', 'cradle 1000 2.6 20', 'kiln 100000000 3 12', 'ash 20000000000000 3 12']);
   assert.deepEqual(R.STUDIES.map(x => x.max), [15, 15, 15, 10, 15, 15, 10, 10, 280]);
 });
@@ -1233,13 +1233,13 @@ test('five pairs, each part in two of them, open by the last rounds of both part
   Object.assign(S.tries, {grafts1:won(), grafts2:won(), grafts3:won(), gardens1:won(), gardens2:won()}); assert.equal(can(), ''); assert.ok(!R.beginTrial(S, 'graftsgardens')); S.tries.gardens3 = won(); assert.equal(can(), 'graftsgardens'); S.tries = all15(); assert.equal(can(), PAIRS.map(x => x.id).join());
   for (const x of PAIRS) { assert.ok(!R.roundOpen(S, 'all1')); S.tries[x.id] = won(); } assert.ok(can().endsWith(',all1')); assert.ok(!R.beginTrial(S, 'all2')); S.tries.all1 = won(); assert.ok(R.roundOpen(S, 'all2') && !R.roundOpen(S, 'all3')); S.tries.all2 = won(); assert.ok(R.beginTrial(S, 'all3'));
 });
-test('a third of two parts, and 70, 60 and 50% of all five, to the last level', () => {
+test('a quarter or a fifth of two parts, and 50, 45 and 40% of all five, to the last level', () => {
   const lists = S => [...R.BARK, ...R.STUDIES, ...R.MEMORY].filter(x => !x.open && !x.last).map(x => [x, R.topLv(S, x)]);
-  for (const x of [...PAIRS, ...ALLS]) { const S = begun(x.id), [a, b] = x.round ? [[7, 10], [6, 10], [5, 10]][x.round - 1] : [1, 3], N = S.beside[0], cut = (n, p) => x.pages.includes(p) ? Math.floor(n * a / b) : n;   // in whole numbers, so nothing is lost to rounding
+  for (const x of [...PAIRS, ...ALLS]) { const S = begun(x.id), [a, b] = {graftsgardens:[1, 4], mindgardens:[1, 5], rootsgrafts:[1, 5], rootsbark:[1, 5], barkmind:[1, 4], all1:[1, 2], all2:[9, 20], all3:[2, 5]}[x.id], N = S.beside[0], cut = (n, p) => x.pages.includes(p) ? Math.floor(n * a / b) : n;   // in whole numbers, so nothing is lost to rounding
     const home = new Map(lists(R.fromSave(N)).map(([y, m]) => [y.id, m])); for (const [y, m] of lists(S)) assert.equal(m, cut(home.get(y.id), y.lone), x.id + ' ' + y.id); assert.equal(R.crewWork(S), cut(R.crewMax(S), 'gardens'), x.id);
     for (let r = 0; r <= 120; r++) { S.life.sr = r; assert.equal(R.rootMay(S), cut(r, 'roots'), x.id + ' ' + r); } }
-  assert.deepEqual([[110, .7], [30, .7], [99, 1 / 3], [105, .6], [0, .5]].map(x => R.partOf(...x)), [77, 21, 33, 63, 0]);
-  const S = begun('rootsbark'); S.sec = 2; S.life.sr = 11; R.pulse(S); assert.equal(S.mem.tier1, 1, 'Boughs by the rings'); const C = begun('all3'); lateIn(C); C.free = 80; C.share = true; R.pulse(C); assert.equal(R.crewAll(C) - C.free, Math.floor(R.crewMax(C) / 2)); assert.ok(R.crewAll(C) >= 80, 'the others wait');
+  assert.deepEqual([[110, .7], [20, .45], [99, 1 / 3], [105, .2], [0, .5]].map(x => R.partOf(...x)), [77, 9, 33, 21, 0]);
+  const S = begun('rootsbark'); S.sec = 2; S.life.sr = 11; R.pulse(S); assert.equal(S.mem.tier1, 1, 'Boughs by the rings'); const C = begun('all1'); lateIn(C); C.free = 80; C.share = true; R.pulse(C); assert.equal(R.crewAll(C) - C.free, Math.floor(R.crewMax(C) / 2)); assert.ok(R.crewAll(C) >= 80, 'the others wait');
 });
 test('a pair brings half of both page rewards once more, and two make it whole once more; all five parts bring the 5% alone', () => {
   const at = ids => G(S => { S.sec = 9; Object.assign(S.tries, all15()); for (const id of ids) S.tries[id] = won(); }), top = {sap:4e22, gain:4500, study:3100, warm:28, resin:2.2e7, knife:2500, marrow:40, ledger:10, cradle:5, kiln:9, flow:6e12, form:41, recall:310, grain:1000, nurse:5, hearth:11.5};
@@ -1376,9 +1376,9 @@ test('the memory after orbit opens at home from orbit on alone: never before, ne
   const B = settled(S => { S.big = false; S.echoes = 1e30; }); assert.ok(!R.remember(B, 'lasting')); R.spendEchoes(B); assert.deepEqual([B.mem.lasting, B.echoes], [0, 1e30]);
   const T = settled(S => { S.mem.lasting = 9; before(S, 'bark1'); delete S.tries.bark1; }); assert.ok(R.beginTrial(T, 'bark1')); T.mem.sap = 5; T.echoes = 1e40; assert.ok(!open(T) && T.mem.lasting === 0); R.spendEchoes(T); assert.equal(T.mem.lasting, 0); assert.equal(R.mainOf(T).mem.lasting, 9, 'at home it rests as it was');
 });
-test('the memory after orbit: 1e20 echoes first, each level ten times dearer and everything 10% stronger, without a last one in reach', () => {
-  const S = settled(S => { S.echoes = 1e20 - 1e5; }); assert.ok(!R.remember(S, 'lasting')); S.echoes = 1e20; assert.ok(R.remember(S, 'lasting')); assert.deepEqual([S.echoes, S.mem.lasting, R.memCost(S, 'lasting')], [0, 1, 1e21]);
-  S.echoes = 1.5e24; assert.deepEqual(R.spendEchoes(S), Array(4).fill('lasting')); assert.equal(S.mem.lasting, 5); assert.ok(Math.abs(S.echoes / 3.89e23 - 1) < 1e-9, 'spent until the next level is too dear: ' + S.echoes);
+test('the memory after orbit: 1e17 echoes first, each level ten times dearer and everything 10% stronger, without a last one in reach', () => {
+  const S = settled(S => { S.echoes = 1e17 - 1e3; }); assert.ok(!R.remember(S, 'lasting')); S.echoes = 1e17; assert.ok(R.remember(S, 'lasting')); assert.deepEqual([S.echoes, S.mem.lasting, R.memCost(S, 'lasting')], [0, 1, 1e18]);
+  S.echoes = 1.5e21; assert.deepEqual(R.spendEchoes(S), Array(4).fill('lasting')); assert.equal(S.mem.lasting, 5); assert.ok(Math.abs(S.echoes / 3.89e20 - 1) < 1e-9, 'spent until the next level is too dear: ' + S.echoes);
   const a = settled(), b = settled(S => { S.mem.lasting = 7; }), near = (x, y) => assert.ok(Math.abs(x / y - 1) < 1e-6, x + ' ' + y), w = Math.pow(1.1, 7); near(R.allV(b) / R.allV(a), w); for (const f of [S => R.makes(S, 2), R.woundYield, R.studyGain, R.tendSpeed, R.fireGain, R.echoGain, R.sapMult]) near(f(b) / f(a), w); assert.equal(R.pulseSpeed(a), R.pulseSpeed(b));
   const m = R.MEMORY.find(x => x.id === 'lasting'); assert.equal(m.eff(7), 'Everything \u00d7' + R.fx(w)); const E = settled(S => { S.mem.lasting = 279; S.echoes = 1e300; }); assert.ok(Number.isFinite(R.memCost(E, 'lasting')) && Number.isFinite(R.allV(E)));
 });
@@ -1437,14 +1437,14 @@ test('the study after orbit is there at home from orbit on alone: never before, 
   const B = read9(S => { S.big = false; S.move = true; S.life.pts = 1e30; }); R.studyFlow(B); assert.deepEqual([B.study.sum, B.life.pts], [0, 1e30]);
   const T = read9(S => { S.study.sum = 9; S.desk = 'sum'; before(S, 'bark1'); delete S.tries.bark1; }); assert.ok(R.beginTrial(T, 'bark1')); T.sec = 10; T.kindled = true; for (const x of R.STUDIES) if (!x.orbit) T.study[x.id] = R.topLv(T, x); T.move = true; T.life.pts = 1e40; assert.deepEqual(takes(T), []); R.studyFlow(T); assert.equal(T.study.sum, 0); assert.equal(R.mainOf(T).study.sum, 9, 'at home it rests as it was');
 });
-test('the study after orbit: 1e20 points first, each level ten times dearer and everything 10% stronger, without a last one in reach', () => {
-  const S = read9(S => { S.desk = 'sum'; S.life.pts = 1e20 - 1e5; }); R.studyFlow(S); assert.deepEqual([S.study.sum, S.life.pts], [0, 0]); S.life.pts = 1e5; R.studyFlow(S); assert.deepEqual([S.study.sum, R.studyCost(S, 'sum')], [1, 1e21]); assert.ok(S.put.sum + S.life.pts < 2e4, 'paid in full, but for the last digits');
-  S.life.pts = 1.5e24; R.studyFlow(S); assert.equal(S.study.sum, 5); assert.equal(S.life.pts, 0); assert.ok(Math.abs(S.put.sum / 3.89e23 - 1) < 1e-9, 'the rest is in the next level: ' + S.put.sum);
+test('the study after orbit: 1e15 points first, each level ten times dearer and everything 10% stronger, without a last one in reach', () => {
+  const S = read9(S => { S.desk = 'sum'; S.life.pts = 1e15 - 1; }); R.studyFlow(S); assert.deepEqual([S.study.sum, S.life.pts], [0, 0]); S.life.pts = 1; R.studyFlow(S); assert.deepEqual([S.study.sum, R.studyCost(S, 'sum')], [1, 1e16]); assert.ok(S.put.sum + S.life.pts < 1, 'paid in full, but for the last digits');
+  S.life.pts = 1.5e19; R.studyFlow(S); assert.equal(S.study.sum, 5); assert.equal(S.life.pts, 0); assert.ok(Math.abs(S.put.sum / 3.89e18 - 1) < 1e-9, 'the rest is in the next level: ' + S.put.sum);
   const a = read9(), b = read9(S => { S.study.sum = 7; }), near = (x, y) => assert.ok(Math.abs(x / y - 1) < 1e-6, x + ' ' + y), w = Math.pow(1.1, 7); near(R.allV(b) / R.allV(a), w); for (const f of [S => R.makes(S, 2), R.woundYield, R.studyGain, R.tendSpeed, R.fireGain, R.echoGain, R.sapMult]) near(f(b) / f(a), w); assert.equal(R.pulseSpeed(a), R.pulseSpeed(b));
   const x = R.STUDIES.at(-1); assert.deepEqual([x.id, x.eff(7)], ['sum', 'Everything \u00d7' + R.fx(w)]); const E = read9(S => { S.study.sum = 279; }); assert.ok(Number.isFinite(R.studyCost(E, 'sum')) && Number.isFinite(R.allV(E)));
 });
 test('the study after orbit comes behind every other one: with the move-on switch a study that can rise again goes first, chosen by hand it holds', () => {
-  for (const move of [true, false]) { const S = read9(S => { S.desk = 'sum'; S.move = move; S.study.flow--; S.study.tempo--; S.life.pts = 1e15; }); R.studyFlow(S); assert.deepEqual([S.study.flow === R.topLv(S, R.STUDIES[0]), S.study.tempo === 10, S.desk, S.life.pts], [move, move, 'sum', 0]); assert.ok(S.put.sum > (move ? 9e14 : 9.99e14) && (move ? S.put.sum < 1e15 : S.put.sum === 1e15)); }
+  for (const move of [true, false]) { const S = read9(S => { S.desk = 'sum'; S.move = move; S.study.flow--; S.study.tempo--; S.life.pts = 1e14; }); R.studyFlow(S); assert.deepEqual([S.study.flow === R.topLv(S, R.STUDIES[0]), S.study.tempo === 10, S.desk, S.life.pts], [move, move, 'sum', 0]); assert.ok(S.put.sum > (move ? 9e13 : 9.99e13) && (move ? S.put.sum < 1e14 : S.put.sum === 1e14)); }
   const M = read9(S => { S.desk = 'flow'; S.move = true; S.study.flow--; S.life.pts = 5; }); R.studyFlow(M); assert.deepEqual([M.desk, M.put.flow], ['flow', 5], 'another one chosen by hand is still finished first');
   assert.ok(R.studyLast(M, 'sum') && !R.studyLast(M, 'flow') && !R.choose(M, 'sum')); assert.deepEqual([M.desk, M.move], ['flow', true], 'chosen too early it leaves the desk alone'); M.move = false; assert.ok(!R.studyLast(M, 'sum') && R.choose(M, 'sum') && M.desk === 'sum'); const F = read9(S => { S.move = true; }); assert.ok(R.choose(F, 'sum') && F.desk === 'sum' && F.move, 'nothing else can rise');
 });
@@ -1457,6 +1457,7 @@ test('the study after orbit is told of once the other eight are finished', () =>
   const says = f => R.tell(read9(f)).some(b => b.id === 'sum'); assert.deepEqual([says(), says(S => { S.study.steady--; }), says(S => { S.big = false; }), says(S => { S.sec = 2; })], [true, false, false, false]);
   const S = read9(); R.tell(S); assert.ok(!R.tell(S).length && R.fromSave(all(S)).told.sum, 'once');
 });
+// It also holds the prices of All hands and The remainder in check: at three times a level in place of ten, tried for 0.77.0, this game stood at the ceiling within an hour
 test('with the ceiling at 1.3e600 a game goes on past the old one of 1.5e500: more sap, more sap rings', () => {
   const S = settled(S => { S.autoMem = S.autoRet = S.autoGraft = S.share = S.move = true; for (const x of R.TRIALS) S.tries[x.id] = {n:1, set:600, ms:36e6, eddy:4, pay:600, last:36e6, news:false}; S.pts += 14000; }); R.advance(S, 2 * 36e5);
   assert.match(R.fmtSap(S, S.best), /^\d\.\d\de5[3-7]\d$/); assert.ok(S.life.sr > 209 && S.life.b[0] > 2445, S.life.sr + ' ' + S.life.b[0]); assert.deepEqual(R.holes(S), []); assert.deepEqual(all(R.fromSave(all(S))), all(S));

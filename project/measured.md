@@ -296,3 +296,11 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## Outgrown (moved word for word from the handover with 0.76.0)
 - **Outgrown (0.42.0,** owner's pick "A. Seven gifts, then free"): seven more gifts by `passes(S)`, asked with `keeps(S, n)`: `KEEP_HIVE` 8, `KEEP_MEM` 14, `KEEP_BARK` 20, `KEEP_STUDY` 28, `KEEP_CREW` 36, `KEEP_FIRE` 45, `FREE` 60. At home a time counts for every three steps of `S.buds`, in the turnings won at most six for each try (summed over the tries of one turning), or short trips could be tapped together. Only in the normal game with Tessaly reached and the hive once loose (`outgrows`). Nothing of it is in the save. `hiveGone` ends the fight as the Contested Boughs open; `setFree` sets and places core memories from `FREE` on, also in `advance` for a game loaded with enough. A new thing the Eddy takes: say in `doWinter` which gift keeps it. Texts and scripts: `outgrown-eddy/`.
+
+## The two upgrades after orbit, prices of 0.77.0
+Best life / levels of The remainder and All hands after 72 h at home from orbit, hands off, by turnings won (script: `ladder-rises/home.js`):
+| First level, step | none won | 15 won | 23 won |
+|---|---|---|---|
+| 1e20 and 1e20, x10 (until 0.76.0) | 1e264 / 0, 1 | 1e484 / 15, 20 | 1e552 / 19, 26 |
+| 1e15 and 1e17, x10 (as built) | 1e267 / 5, 4 | 1e492 / 20, 23 | 1e555 / 25, 30 |
+| 1e17 and 1e19, x3 | 1e267 / 4, 4 | 1e522 / 42, 50 | 1e600, the ceiling / 54, 64 |
