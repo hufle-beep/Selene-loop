@@ -2,6 +2,20 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.77.0 (2026-12-28): a ladder that rises
+Pick: "3B. Ladder rises, all eight" of https://claude.ai/artifact/5TBUhE2zqsUy1PXN8krDiF; the words after a first look ("Yes, the starred mix").
+- **The last eight stray turnings are harder.** Faint hands and Thin findings leave a quarter, Few answers, Faint roots and Sparse wood a fifth, in place of a third. The three with all five parts leave 50, 45 and 40%, in place of 70, 60 and 50%. Rewards are the same. "Half of everything" is called "Struck hardest" now; its id stays `all3`.
+- **Measured,** hours each: 9.1, 8.7, 7.2, 6.8, 8.6, 6.9, 15.8 and 31.0, in place of 1.4 to 6.0. All 23 take 14.9 days always open in place of 12.2, and with visits 15.7 in place of 13.0 (three start times). From the fifth turning on visits make no difference.
+- **The remainder and All hands** cost 1e15 points and 1e17 echoes for the first level, in place of 1e20 each; every level is still ten times dearer. After three days in orbit with no turning won they stand at 5 and 4 levels, in place of 0 and 1.
+- **Found while building:** the prices tried for the options (each level three times dearer) brought a game with all 23 won to the sap ceiling of 1.3e600 after 72 h. As built it stands at 1e555 then, 1e552 before.
+- **Saves:** same format and version. Points an older save has paid into The remainder buy their levels on loading; cut to the new price they would have been lost. A turning under way in one of the eight loses the levels above its new share, and its K-7s past it go from the posts to the beds. Halfway through the last one, 3.0 h to go become 16.3.
+- **Texts** by Fable: the short lines, rules and flavours, six stories worded so that they stay true for a turning won before, the help.
+- **What is new** can hold a line back until orbit now (number 11); Tessaly comes before it.
+- **Old saves,** 8 hours each: 34 of 46 the same, 11 a little ahead through the cheaper upgrades, and the one inside a pair behind (1e130 in place of 1e142), as it should be.
+- **Planted faults:** 13 of 13 places, 9 caught; the other 4 are caught by a new test. **Cold review:** nothing high; its points on the news and on three untested guards are done. Known and left: "Quickest" keeps times won at the old shares, and the K-7s sent to the beds leave the fullest post first.
+- **Tests:** 400 and 2,656 browser checks. The first complete run caught a real fault: inside a turning the new rule for the news read an entry the laid-away game does not have, and the fault bar covered the page. It reads the log now, with a test. A second run had one check red that looked before the page was drawn again (`fresh`); it waits now.
+- **Pinned times** moved with the pick: Faint hands 3.2 to 9.05 h, Struck all over 1.37 to 6.85; the last one is pinned now, 30.95.
+
 ## 0.76.0 (2026-12-27): checks to trust
 Pick: "2. Checks to trust" of the options after 0.75.0, https://claude.ai/artifact/UAoPnc9JmLTfMBDCeemb4W.
 - **No tap is lost in the browser.** After a standstill of 3 s the game asks whose the slot is, and the first tap did nothing meanwhile (0 of 5 tries opened a page). It now counts once the answer is there. Several taps meanwhile count as the last one alone, none reaches under a pop-up that has come since, and none acts once another tab has the slot. The Android app never had the fault.
@@ -95,20 +109,3 @@ Pick: "A. A long loop with rests", with long loop 1, https://claude.ai/artifact/
 - **What it costs:** 1.6 MB, fetched only once it is switched on (the Android app carries it), 47 MB of memory while on, 1.7% of a processor core on Claude's machine while it plays. It plays 47% of the time.
 - **Made** on the owner's PC with Stable Audio 3.0 Medium.
 - **Rules, balance and saves:** no change. The device settings hold one new entry, `music`.
-
-## 0.67.0 (2026-12-27): more sound
-Pick: "A. Great moments and quiet rings" of the options for step 3, with other sounds, https://claude.ai/artifact/UDTGcz4iG7M5LJZizD7RkH; the lines after a first look.
-- **Four new sounds:** a ground won on the Watch, every tenth step of the fire, a time through the Eddy, and a ring that closes once nothing has sounded for ten minutes. A story pop-up or a return by hand in the same moment is heard in their place. What came in time away stays silent, and so do returns she makes by herself.
-- **All seven sounds are new and organic:** branches, a campfire, a breath through a hollow tree, a drop in a forest pool, a tree that lies down in leaves, a leaf that unfolds, a seed pod. The first set rang too much like metal (owner). Made on the owner's PC with Stable Audio 3.0 Medium; takes picked by ear, https://claude.ai/artifact/TCtgW2BkEsz8pXe5hEJGFg. The share of the higher tones that hum on fell from 93% to under 1% for a won ground, 67% to under 1% for the fire, 60% to 1% for a story.
-- **Return and story** no longer lie below what a small speaker plays. Worked out for one that ends at 500 Hz: a return 10 dB louder than in 0.66.0, a story 6. No phone was measured.
-- **On the way to orbit,** always open: 134 sounds in place of 73, the longest silence 21 minutes in place of 78 (test games with the candidate rules, before the build).
-- **Size:** seven files, 101 KB together, 51 before.
-- **Tests:** the check that failed once in 0.66.0, "a return that brings a story moment", had a gap in its timing: a look of the game between two steps told the story first. Closed; the game was right.
-- **Rules, balance and saves:** no change.
-
-## 0.66.0 (2026-12-27): healed wood and quiet news
-Pick: "A. Healed wood and quiet news" of the options for step 2, https://claude.ai/artifact/NM4AZS7TAQUoxviR5uvEft; the lines and the pictures after a first look.
-- **The Shattered Bark** shows healed wood while the hull holds, on its card in the Log and on its page, with the picture the story "The hull holds" already had. The hull is open for only 0.7 of the 15.6 hours the card is there on the way to orbit, always open, and 0.8 of 27.2 with visits of 10 minutes. The Eddy opens the wounds again, and the pictures with them. The words on the page got a dark shade.
-- **What is new:** a list at the top of More with the newest five builds, one to three short lines each, and a dot on More after an update until it has been opened. No pop-up. A line about a section not reached yet stays out of sight.
-- **Already repaired,** still on the roadmap by mistake: the help on the lights and the Plumb root's texts (0.55.0), the falls of the Thorns and the Long Current in a turning (0.49.0), "Said first" (0.62.0). Checked again on 0.65.0; no fall can be lost any more, because in all 23 turnings the Watch is still closed at the first time through the Eddy.
-- **Rules, balance, pace and saves:** no change. The device settings hold one new entry, `news`.

@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.77.0 (cold review): news of something known only in orbit, shown from the section before it. Found while building: a price that falls cuts what older saves have paid towards it; two prices that look harmless with nothing won reach the ceiling with everything won.
 - 0.75.0 (cold review): "all but one" said of switches while a second exception stands; a rule that opens on its own switch (`autoMemOpen` holds while `S.autoMem` is on), so turning it off closes it and a later opening counts as new. Found while building: something set in a pulse acts in that same pulse, before what came with it is ready.
 - 0.71.0 (cold review): a switch that now saves up leaves something affordable, so a light that means "can be bought" stays on; a news line whose gain comes later than the line.
 - 0.70.0 (cold review): "new" judged by comparing before and after, across a moment where one game takes the other's place; a store filled from two sides past the limit loading allows; a run closed half way that comes back as another kind of time.
@@ -66,4 +67,3 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.10.0 (cold review): averages over start times that hide a jump at the evening's edge; players who do almost nothing at the start, whom no bot plays.
 - 0.9.0 (cold review): automation that goes on paying for something that has stopped working; a story text that names a switch some players don't have yet; a new factor shown in one place and tested only there.
 - 0.8.0 (cold review): a switch that only adds and never moves is beaten by taking all back by hand; a rule that only runs on an action misses saves that already meet it; a goal tied to one section number when a game can skip past it.
-- 0.5.0 (cold review): a switch that vanishes when it is turned off; help that names sections still closed; a switch whose look depends on the page being rebuilt, with no test for it.
