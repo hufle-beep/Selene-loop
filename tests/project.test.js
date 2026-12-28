@@ -45,12 +45,12 @@ test('the tests run for every pull request, under the name the rule for GitHub w
   const r = JSON.parse(read('.github/rulesets/tests-before-merge.json')), y = read('.github/workflows/tests.yml'), [on] = /^on:\n(?:  .*\n)+/m.exec(y); assert.equal(r.enforcement, 'active'); assert.deepEqual(r.conditions.ref_name.include, ['~DEFAULT_BRANCH']); assert.deepEqual(r.rules.map(x => x.type), ['required_status_checks']); assert.equal(r.bypass_actors.length, 0);
   const [{context}, ...more] = r.rules[0].parameters.required_status_checks; assert.equal(more.length, 0); assert.ok(y.includes(`\n  ${context}:\n    runs-on`), context); assert.ok(/ {2}pull_request:\n {4}branches: \[main\]\n/.test(on) && !/paths/.test(on), on); assert.match(y, /run: bash tools\/check\.sh quick\n/); assert.match(y, /node tools\/oldsaves\.js "\$BASE" 8 "\$PART\/4"/);
   // 0.84.0: side by side. The job the rule waits for comes last, runs always (a skipped one would count as passed), waits for every other job and asks each for its result
-  const jobs = y.split('\njobs:\n')[1].split(/^(?=  \w+:$)/m).map(j => [/^  (\w+):/.exec(j)[1], j]), last = jobs.find(j => j[0] === context)[1], others = jobs.filter(j => j[0] !== context); assert.deepEqual(others.map(j => j[0]), ['quick', 'saves']);
-  assert.ok(last.includes('needs: [quick, saves]\n    if: always()\n'), last); assert.ok(last.includes('QUICK: ${{ needs.quick.result }}') && last.includes('SAVES: ${{ needs.saves.result }}')); assert.ok(!/^    if:/m.test(others.map(j => j[1]).join('')) && !/continue-on-error/.test(y)); assert.match(y, /part: \[1, 2, 3, 4\]\n/);
+  const jobs = y.split('\njobs:\n')[1].split(/^(?=  \w+:$)/m).map(j => [/^  (\w+):/.exec(j)[1], j]), last = jobs.find(j => j[0] === context)[1], others = jobs.filter(j => j[0] !== context); assert.deepEqual(others.map(j => j[0]), ['quick', 'saves', 'app']);
+  assert.ok(last.includes('needs: [quick, saves, app]\n    if: always()\n'), last); assert.ok(last.includes('QUICK: ${{ needs.quick.result }}') && last.includes('SAVES: ${{ needs.saves.result }}') && last.includes('APP: ${{ needs.app.result }}')); assert.ok(!/^    if:/m.test(others.map(j => j[1]).join('')) && !/continue-on-error/.test(y)); assert.match(y, /part: \[1, 2, 3, 4\]\n/);
 });
 test('the last job on GitHub is green only when every other one is', () => {   // 0.84.0: its own lines, run with every result GitHub can give
-  const run = read('.github/workflows/tests.yml').split('\n  tests:\n')[1].split('run: |\n')[1].replace(/^ {10}/gm, ''), go = (QUICK, SAVES) => require('child_process').spawnSync('bash', ['-e', '-c', run], {env:{...process.env, QUICK, SAVES}}).status;
-  assert.equal(go('success', 'success'), 0); for (const x of ['failure', 'cancelled', 'skipped', '']) { assert.notEqual(go(x, 'success'), 0, x); assert.notEqual(go('success', x), 0, x); }
+  const run = read('.github/workflows/tests.yml').split('\n  tests:\n')[1].split('run: |\n')[1].replace(/^ {10}/gm, ''), go = (QUICK, SAVES, APP) => require('child_process').spawnSync('bash', ['-e', '-c', run], {env:{...process.env, QUICK, SAVES, APP}}).status;
+  const ok = 'success'; assert.equal(go(ok, ok, ok), 0); for (const x of ['failure', 'cancelled', 'skipped', '']) { assert.notEqual(go(x, ok, ok), 0, x); assert.notEqual(go(ok, x, ok), 0, x); assert.notEqual(go(ok, ok, x), 0, x); }
 });
 test('the old saves in four parts are all of them, each once', () => {   // 0.84.0
   const {part} = require('../tools/oldsaves.js'), all = fs.readdirSync(path.join(root, 'tests/fixtures')).filter(f => f.endsWith('.json')).sort(), got = [1, 2, 3, 4].map(k => part(all, k, 4)); assert.deepEqual(got.flat().sort(), all); assert.ok(got.every(x => x.length >= 11)); assert.deepEqual(part(all, 1, 1), all);
@@ -105,4 +105,17 @@ test('no name of the rules is taken again on the screen: it would hide the one t
   const flat = x => { let d = 0, q = '', o = ''; for (let i = 0; i < x.length; i++) { const c = x[i]; if (q) { if (c === '\\') i++; else if (c === q) q = ''; } else if (/['"`]/.test(c)) q = c; else if (/[([{]/.test(c)) d++; else if (/[)\]}]/.test(c)) d--; else if (c === ';' && !d) break; else if (!d) o += c; } return o; };   // what stands outside brackets, up to the end of the statement
   const names = f => [...read(f).matchAll(/^(?:async )?(const|let|var|function)\*? ([^\n]*)/gm)].flatMap(([, k, x]) => k === 'function' ? [/^\w+/.exec(x)[0]] : [...flat(x).matchAll(/(?:^|, )(\w+)(?= =|,|$)/g)].map(m => m[1])), mine = new Set(names('js/app.js'));
   assert.ok(mine.size > 200 && mine.has('PACKED'), mine.size); assert.deepEqual(['js/rules.js', 'js/story.js', 'js/ship-mesh.js'].flatMap(names).filter(n => mine.has(n)), []);
+});
+
+// 0.87.0
+test('the app opens saves from the phone\u2019s files, in one window, and nothing else', () => {
+  const m = read('android/app/src/main/AndroidManifest.xml').replace(/<!--[\s\S]*?-->/g, ''), act = /<activity[\s\S]*?<\/activity>/.exec(m)[0], f = [...act.matchAll(/<intent-filter>[\s\S]*?<\/intent-filter>/g)].map(x => [...x[0].matchAll(/android:(?:name|scheme|mimeType)="(?:android\.intent\.)?([^"]+)"/g)].map(y => y[1]));
+  assert.match(act, /android:launchMode="singleTask"/, 'two windows could play one slot');
+  assert.deepEqual(f, [['action.MAIN', 'category.LAUNCHER'], ['action.VIEW', 'category.DEFAULT', 'content', 'application/json', 'application/octet-stream'], ['action.SEND', 'category.DEFAULT', 'application/json', 'application/octet-stream']]);   // text/plain would offer the game for every text file
+});
+test('the app and the page name each other\u2019s calls alike', () => {
+  const j = read('android/app/src/main/java/io/github/hufle/seleneloop/MainActivity.java'), a = read('js/app.js') + read('js/fault.js');
+  for (const n of new Set([...j.matchAll(/window\.(on\w+)/g)].map(x => x[1]))) assert.ok(a.includes(`window.${n} = `), n + ' is asked for by the app');
+  for (const n of new Set([...a.matchAll(/(?:APP|AndroidBridge)\.(\w+)\(/g)].map(x => x[1]))) assert.match(j, new RegExp(`@JavascriptInterface\\s+public \\w+ ${n}\\(`), n + ' is asked for by the page');
+  assert.equal(+/OPEN_MAX = (\d+)/.exec(j)[1], +/FILE_MAX = ([\de]+)/.exec(a)[1]); assert.match(read('android/app/build.gradle'), /targetSdk 3[45]\n/, 'from 36 on Android no longer calls onBackPressed');
 });

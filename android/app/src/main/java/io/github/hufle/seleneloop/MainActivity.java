@@ -22,6 +22,7 @@ import androidx.webkit.WebViewAssetLoader;
 
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -43,6 +44,10 @@ public class MainActivity extends Activity {
     private static final String SAVE_JS = "try{window.dispatchEvent(new Event('pagehide'))}catch(e){}";
     /** Updates come from this repository only. */
     private static final String UPDATE_FROM = "https://github.com/hufle-beep/Selene-loop/releases/download/";
+    /** How long the page may take to answer the back button, in ms. */
+    private static final int BACK_WAIT = 700;
+    /** No save is as large as this (js/app.js: FILE_MAX). */
+    private static final int OPEN_MAX = 5000000;
     private static final int REQ_EXPORT = 41;
     private static final int REQ_IMPORT = 42;
     private static final int REQ_INSTALL_PERM = 43;
@@ -53,6 +58,9 @@ public class MainActivity extends Activity {
     /** A picker result that came back after Android closed the app; told to the game once its page has loaded. */
     private String pendingReport;
     private ValueCallback<Uri[]> fileCallback;
+    /** A save opened from the phone's files, kept until the page can take it. Empty: it could not be read. */
+    private String pendingOpen;
+    private boolean pageReady;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,6 +99,8 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
+                pageReady = true;
+                handOver();
                 if (pendingReport != null) { String m = pendingReport; pendingReport = null; report(false, m); }
             }
         });
@@ -118,6 +128,41 @@ public class MainActivity extends Activity {
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl(START_URL);
+        if (savedInstanceState == null) opened(getIntent());
+    }
+
+    /** The app runs already: there is one window only (singleTask), so two games can never play the same slot. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        opened(intent);
+    }
+
+    /** A save tapped in the phone's files, or shared to the game. Read beside the screen: a file may have to come from the net first. */
+    @SuppressWarnings("deprecation")
+    private void opened(Intent i) {
+        if (i == null || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;   // from the list of recent apps: that file was opened before
+        final Uri uri = Intent.ACTION_VIEW.equals(i.getAction()) ? i.getData()
+                : Intent.ACTION_SEND.equals(i.getAction()) ? (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM) : null;
+        if (uri == null || !"content".equals(uri.getScheme())) return;
+        new Thread(() -> {
+            String text = "";
+            try (InputStream in = getContentResolver().openInputStream(uri); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[32768];
+                int n;
+                while ((n = in.read(buf)) > 0 && out.size() <= OPEN_MAX) out.write(buf, 0, n);
+                if (out.size() <= OPEN_MAX) text = out.toString("UTF-8");
+            } catch (Exception ignored) { }   // the page says that it is no save
+            final String t = text;
+            runOnUiThread(() -> { pendingOpen = t; handOver(); });
+        }).start();
+    }
+
+    private void handOver() {
+        if (!pageReady || pendingOpen == null || web == null) return;
+        String t = pendingOpen;
+        pendingOpen = null;
+        web.evaluateJavascript("window.onOpenFile && window.onOpenFile(" + JSONObject.quote(t) + ")", null);
     }
 
     /** Called from the game's "Export save file" button. */
@@ -322,8 +367,13 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // Back sends the game to the background instead of closing it
-        moveTaskToBack(true);
+        // The page goes one step up (window.onBack in js/app.js). With no step left it says so, and the game goes to the
+        // background instead of closing. A page that gives no answer in time is left the same way, so Back never gets stuck.
+        // Android 16 no longer calls this for apps built for it (targetSdk 36): then OnBackInvokedCallback takes its place.
+        final boolean[] settled = {false};
+        final Runnable leave = () -> { if (!settled[0]) { settled[0] = true; moveTaskToBack(true); } };
+        web.postDelayed(leave, BACK_WAIT);
+        web.evaluateJavascript("window.onBack ? window.onBack() : false", v -> { if ("true".equals(v)) settled[0] = true; else leave.run(); });
     }
 
     @Override
