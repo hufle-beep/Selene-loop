@@ -284,7 +284,7 @@ test('every pulse upgrade does what its text says, and no pulse is shorter than 
 const D = f => G(S => { S.sec = 4; f && f(S); });   // the gardens are open
 test('seedlings grow by themselves in the open gardens, each after more pulses than the last', () => {
   const S = D(); assert.equal(R.tendReq(S), 4000); for (let i = 0; i < 3999; i++) R.pulse(S); assert.deepEqual([S.free, S.tp], [0, 3999]); R.pulse(S); assert.deepEqual([S.free, S.tp], [1, 0]); assert.equal(R.tendReq(S), 4480);
-  assert.equal(R.tendReq(D(S => { S.free = 1; S.crew.beds = 9; })), Math.round(4000 * Math.pow(1.12, 10)));
+  assert.equal(R.tendReq(D(S => { S.free = 1; S.crew.beds = 9; })), Math.round(4000 * Math.pow(1.12, 10) / Math.pow(1.04, 9)));   // the nine at the root beds help with the next
   const T = D(S => { S.sec = 3; }); for (let i = 0; i < 4100; i++) R.pulse(T); assert.deepEqual([T.free, T.tp], [0, 0]);   // not before the door is open
   const F = D(S => { S.crew.beds = 99; S.tp = 1e9; }); R.pulse(F); assert.deepEqual([R.crewAll(F), F.tp], [99, 1e9]);   // 99 beds, no more
   const Z = D(S => { S.crew.beds = 98; S.tp = 1e9; }); R.pulse(Z); assert.equal(R.crewAll(Z), 99);
@@ -1137,28 +1137,43 @@ test('at home both switches of the Grafts page come with the tenth K-7: away or 
   assert.deepEqual(at(R.newGame(0)), [true, false, false], 'at home'); assert.deepEqual(at(begun('mind1', () => {})), [false, true, true], 'a turning without them'); assert.deepEqual(at(begun('mind1', S => { S.tries = {grafts1:won()}; })), [false, false, false], 'one they came along into');
   for (const b of R.STORY) { assert.equal(!!b.also, !!b.y, b.id); assert.ok(R.storyText(R.newGame(0), b).startsWith(b.x)); }
 });
+test('Bark plates and Resin salve each make the strike 4% stronger a level, and nothing else of the Thorns changes', () => {
+  const at = up => { const S = R.newGame(0); S.sec = 9; Object.assign(S.fight.up, up); return ['atk', 'hp', 'mend'].map(k => R.thorn(S, k)); }, near = (a, b) => a.forEach((x, i) => assert.ok(Math.abs(x / b[i] - 1) < 1e-9, a + ' ' + b)), n = at({});
+  near(at({plate:5}), [n[0] * 1.04 ** 5, n[1] * 1.12 ** 5, n[2]]); near(at({salve:7}), [n[0] * 1.04 ** 7, n[1], n[2] * 1.12 ** 7]); near(at({hook:4, plate:2, salve:3}), [n[0] * 1.12 ** 4 * 1.04 ** 5, n[1] * 1.12 ** 2, n[2] * 1.12 ** 3]);
+  assert.ok(at({hook:300, plate:300, salve:300}).every(isFinite));
+});
+test('Pod reserve and the K-7s at the sap lines and the root beds make K-7s grow faster, those at the other posts do not', () => {
+  const v = f => R.tendSpeed(D(f)), n = v(), is = (f, x) => assert.ok(Math.abs(v(f) / n / x - 1) < 1e-9, String(f)); is(S => { S.mem.store = 1; }, 1.05); is(S => { S.mem.store = 6; }, 1.05 ** 6);
+  is(S => { S.crew.sapline = 3; }, 1.04 ** 3); is(S => { S.crew.beds = 4; }, 1.04 ** 4); is(S => { Object.assign(S.crew, {sapline:3, beds:4}); S.mem.store = 2; }, 1.04 ** 7 * 1.05 ** 2); is(S => { Object.assign(S.crew, {hush:5, breach:5, desk:5}); S.free = 3; }, 1);
+});
+test('Move all hurries no K-7: the next one keeps its share of the way, wherever all are sent', () => {
+  const S = D(S => { Object.assign(S.crew, {sapline:4, beds:4, hush:0, breach:9, desk:9}); S.post = 'desk'; }), need = R.tendReq(S); S.tp = Math.floor(need * .8);
+  for (const to of ['sapline', 'desk', 'beds', 'desk']) { S.post = to; assert.ok(R.moveCrew(S), to); assert.ok(Math.abs(S.tp / R.tendReq(S) - .8) < 1e-3, to + ' ' + S.tp / R.tendReq(S)); assert.ok(Number.isInteger(S.tp)); }
+  S.post = 'sapline'; const tp = S.tp, few = R.tendReq(S); assert.ok(R.moveCrew(S)); assert.ok(R.tendReq(S) < few && S.tp < tp, 'at the sap lines both get smaller'); assert.equal(R.moveCrew(S), false);
+  const was = S.tp; for (let i = 0; i < 200; i++) { S.post = i % 2 ? 'sapline' : 'desk'; assert.ok(R.moveCrew(S)); } assert.ok(S.tp <= was, 'to and fro 100 times brings no step: ' + was + ' to ' + S.tp);
+});
 test('the husk upgrade the report names carries the Thorns furthest, and asking changes nothing', () => {
   const at = o => { const S = R.newGame(0); S.sec = 9; Object.assign(S.fight, {s:0, ...o, up:{...S.fight.up, ...o.up}}); return S; };
   const far = (S, id) => { const T = JSON.parse(JSON.stringify(S)); Object.assign(T.fight, {st:0, k:0, hp:0, eh:0, rest:0}); if (T.fight.husk < Math.min(...R.HUSKS.map(h => R.huskCost(S, h.id)))) T.fight.husk = Math.max(...R.HUSKS.map(h => R.huskCost(S, h.id))); if (!R.huskBuy(T, id)) return -1; while (R.huskBuy(T, id)); const was = {...T.fight}; let n = 0; while (T.fight.falls === was.falls && n++ < 20000 && T.fight.g < 6) R.watchTick(T, false); return T.fight.kills - was.kills; };
   const seen = new Set(); for (const o of [{lv:0}, {lv:8, up:{hook:3, plate:3, salve:3}}, {lv:8, st:9, k:4, hp:3, eh:2, rest:0, up:{salve:30}}, {lv:8, rest:12, up:{plate:30, salve:30}}, {lv:15, g:1, up:{hook:25, salve:25}}, {lv:2, husk:1000, up:{hook:8, plate:20}}, {lv:2, husk:50, up:{hook:8, plate:20}}, {lv:2, husk:12, up:{hook:8, plate:20}}]) {
     const S = at(o), was = JSON.stringify(S), b = R.huskBest(S), k = R.HUSKS.map(h => far(S, h.id)); assert.equal(JSON.stringify(S), was); assert.equal(far(S, b.id), Math.max(...k), JSON.stringify(o) + k); if (k.filter(x => x === Math.max(...k)).length === 1) seen.add(b.id);
   }
-  { const S = at({lv:2, husk:1000, up:{hook:8, plate:20}}); assert.equal(R.huskBest(S).id, 'salve', 'the husks are spent, so the cheap one wins'); } assert.deepEqual([0, 5].map(lv => R.huskBest(at({g:1, lv, up:{hook:3, plate:3, salve:3}})).id), ['hook', 'plate'], 'where no boarder falls, whoever hurts the first one most'); assert.ok(seen.size >= 2, 'more than one answer: ' + [...seen]);
+  { const S = at({lv:2, husk:1000, up:{hook:8, plate:20}}); assert.equal(R.huskBest(S).id, 'salve', 'the husks are spent, so the cheap one wins'); } assert.deepEqual([0, 5].map(lv => R.huskBest(at({g:1, lv, up:{hook:3, plate:3, salve:3}})).id), ['plate', 'plate'], 'where no boarder falls, whoever hurts the first one most'); assert.equal(R.huskBest(at({g:2, lv:0, up:{hook:3, plate:3, salve:3}})).id, 'hook', 'also where that is the hook'); assert.ok(seen.size >= 2, 'more than one answer: ' + [...seen]);
   assert.equal(R.huskBest(at({g:6})), null, 'nothing once the hive is loose'); { const S = at({}); S.sec = 8; assert.equal(R.huskBest(S), null, 'nor before the Contested Boughs'); }
   { const S = at({lv:8, up:{salve:300}}); assert.notEqual(R.huskBest(S).id, 'salve', 'a full one is not named'); } assert.equal(R.huskBest(at({up:{hook:300, plate:300, salve:300}})), null);
 });
 test('the core goes on into the next turning by itself, and what it won is told at home', () => {
   const at = (id, tries, f) => begun(id, S => { S.tries = tries; S.autoNext = true; f && f(S); }), T = (...l) => Object.fromEntries(l.map(k => [k, won()]));
-  { const S = at('roots1', T('bark1'), S => { S.bank = 1000; S.autoEddy = true; }); assert.equal(S.autoNext, true); S.bank = 500; finish(S); const M = R.mainOf(S); assert.deepEqual([S.trial, S.beside.length, S.autoNext, S.autoEddy, M.trial, S.bank, M.bank, M.autoNext], ['mind1', 1, true, true, undefined, 500, 0, true]); assert.deepEqual([M.tries.roots1.news, S.tries.roots1.news, M.tries.roots1.n], [true, false, 1]); assert.equal(M.pts, 7 + M.tries.roots1.pay); assert.deepEqual(all(R.fromSave(all(S))), all(S)); }
+  { const S = at('roots1', T('bark1'), S => { S.bank = 1000; S.autoEddy = true; }); assert.equal(S.autoNext, true); S.bank = 500; finish(S); const M = R.mainOf(S); assert.deepEqual([S.trial, S.beside.length, S.autoNext, S.autoEddy, M.trial, S.bank, M.bank, M.autoNext], ['gardens1', 1, true, true, undefined, 500, 0, true]); assert.deepEqual([M.tries.roots1.news, S.tries.roots1.news, M.tries.roots1.n], [true, false, 1]); assert.equal(M.pts, 7 + M.tries.roots1.pay); assert.deepEqual(all(R.fromSave(all(S))), all(S)); }
   { const S = at('roots1', {}, S => { S.autoNext = false; }); R.turnSwitch(S, 'autoNext', true); finish(S); assert.deepEqual([S.trial, S.autoNext], ['', false], 'nothing is shared before the first win'); }
   { const S = begun('roots1', S => { S.tries = T('bark1'); }); assert.equal(S.autoNext, false); finish(S); assert.deepEqual([S.trial, S.beside.length], ['', 0], 'off: home'); }
-  { const S = at('bark1', T('bark1', 'roots1')); finish(S); assert.equal(S.trial, 'mind1', 'after one done again too'); }
+  { const S = at('bark1', T('bark1', 'roots1')); finish(S); assert.equal(S.trial, 'gardens1', 'after one done again too'); }
   { const rest = R.TRIALS.map(x => x.id).filter(x => x !== 'all3'), S = at('all3', T(...rest)); finish(S); assert.deepEqual([S.trial, S.beside.length, R.nextTurn(S)], ['', 0, undefined], 'all won: she stays home'); }
-  { const S = orbiter(S => { S.tries = {}; }), order = []; for (let x; x = R.nextTurn(S);) { assert.ok(R.roundOpen(S, x.id)); order.push(x.id); S.tries[x.id] = won(); } assert.deepEqual(order, R.TRIALS.map(x => x.id), 'the order of the list'); }
+  { const S = orbiter(S => { S.tries = {}; }), order = []; for (let x; x = R.nextTurn(S);) { assert.ok(R.roundOpen(S, x.id)); order.push(x.id); S.tries[x.id] = won(); } assert.deepEqual(order.slice(0, 15), [1, 2, 3].flatMap(r => ['gardens', 'roots', 'bark', 'grafts', 'mind'].map(p => p + r)), 'the Gardens first in each round, WARDEN last'); assert.deepEqual(order.slice(15), R.TRIALS.map(x => x.id).slice(15), 'then the order of the list'); assert.equal(order.length, R.TRIALS.length); }
   { const S = at('roots1', T('bark1')); R.giveUp(S); assert.deepEqual([S.trial, S.beside.length], ['', 0], 'given up: home'); R.advance(S, 60e3); assert.equal(S.trial, '', 'and nothing begins there'); }
-  { const mk = () => { const S = at('roots1', T('bark1')); lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; return S; }, a = mk(), b = mk(), h = a.beside[0].ms; R.advance(a, 600e3); for (let i = 0; i < 600; i++) R.advance(b, 1000); assert.equal(a.trial, 'mind1'); assert.deepEqual(all(a), all(b), 'in one go as in many'); assert.equal(a.beside[0].ms, h, 'home rests'); assert.equal(a.ms + a.beside[0].tries.roots1.ms, 600e3, 'no time is lost'); }
-  { const S = at('roots1', T('bark1')); lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; R.advance(S, 5000, true); assert.equal(S.trial, 'mind1', 'also while automatic buying rests'); }
-  { const S = at('roots1', T('bark1')); S.buy = false; finish(S); assert.deepEqual([S.trial, S.buy, S.beside[0].buy], ['mind1', false, true], 'and the switch for it holds on'); }
+  { const mk = () => { const S = at('roots1', T('bark1')); lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; return S; }, a = mk(), b = mk(), h = a.beside[0].ms; R.advance(a, 600e3); for (let i = 0; i < 600; i++) R.advance(b, 1000); assert.equal(a.trial, 'gardens1'); assert.deepEqual(all(a), all(b), 'in one go as in many'); assert.equal(a.beside[0].ms, h, 'home rests'); assert.equal(a.ms + a.beside[0].tries.roots1.ms, 600e3, 'no time is lost'); }
+  { const S = at('roots1', T('bark1')); lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; R.advance(S, 5000, true); assert.equal(S.trial, 'gardens1', 'also while automatic buying rests'); }
+  { const S = at('roots1', T('bark1')); S.buy = false; finish(S); assert.deepEqual([S.trial, S.buy, S.beside[0].buy], ['gardens1', false, true], 'and the switch for it holds on'); }
   { const S = at('roots1', T('bark1')); lateIn(S); S.blaze = 9; assert.ok(R.doWinter(S)); assert.equal(S.autoNext, true); const H = orbiter(S => { S.autoNext = true; }); assert.ok(R.doWinter(H)); assert.equal(H.autoNext, true, 'the Eddy leaves it, inside and at home'); }
 });
 test('challenges open with orbit and stay open; one at a time, none inside one, and no other name begins one', () => {
@@ -1188,7 +1203,7 @@ test('orbit ends a challenge: home at once, with its core memories and a third o
   const p = S.pts, a = {...again(5, 5e6)}; assert.deepEqual([a.n, a.set, a.pay, S.pts], [2, set, 0, p]); assert.ok(a.ms < best && a.last === a.ms); const b = again(set + 12, 20e6); assert.deepEqual([b.n, b.set, b.pay, S.pts], [3, set + 12, 12, p + 12]); assert.ok(b.ms === a.ms && b.last > 19e6, 'the best time stays');
 });
 test('one store of stored time goes along into a turning, through the next one by itself, and home', () => {
-  const H = 3600e3, S = begun('roots1', S => { S.bank = 40 * H; S.autoNext = true; S.tries = {bark1:won()}; }); assert.deepEqual([S.bank, S.beside[0].bank], [40 * H, 0]); assert.equal(R.storeTime(S, 9 * H), H, 'full at 48, wherever she is'); finish(S); assert.deepEqual([S.trial, S.bank, S.beside[0].bank], ['mind1', 48 * H, 0]); assert.ok(R.giveUp(S)); assert.equal(S.bank, 48 * H);
+  const H = 3600e3, S = begun('roots1', S => { S.bank = 40 * H; S.autoNext = true; S.tries = {bark1:won()}; }); assert.deepEqual([S.bank, S.beside[0].bank], [40 * H, 0]); assert.equal(R.storeTime(S, 9 * H), H, 'full at 48, wherever she is'); finish(S); assert.deepEqual([S.trial, S.bank, S.beside[0].bank], ['gardens1', 48 * H, 0]); assert.ok(R.giveUp(S)); assert.equal(S.bank, 48 * H);
   const T = begun('roots1', S => { S.bank = 90 * H; }); assert.equal(T.bank, 90 * H, 'more than fits today is not cut'); finish(T); assert.deepEqual([T.trial, T.bank], ['', 90 * H]);
 });
 test('the wait for the way down can be counted: ten minutes from orbit, none before it, in a turning, or once it is open', () => {

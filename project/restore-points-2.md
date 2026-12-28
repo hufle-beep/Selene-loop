@@ -1,6 +1,6 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0 and 0.75.0: what older builds up to 0.36.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0 and 0.79.0: what older builds up to 0.36.0 do with a newer save.
 
 **Going back past 0.4.0:** builds before 0.4.0 can't read saves from 0.4.0 or later. They start a new game in that slot. Copy the save first (More → Copy this save) and keep the text until a newer build is back.
 
@@ -51,3 +51,9 @@ Moved word for word from `restore-points.md` with 0.60.0, 0.73.0 and 0.75.0: wha
 **Going back past 0.69.0:** nothing is lost. The save is the same.
 
 **Going back past 0.68.0:** nothing is lost. The save is the same.
+
+**Going back past 0.73.0:** nothing is lost. The save is the same.
+
+**Going back past 0.72.0:** nothing is lost. The save is the same; the volume is forgotten.
+
+**Going back past 0.71.0:** nothing is lost. The save is the same; the switches share evenly again.
