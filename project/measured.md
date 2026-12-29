@@ -353,3 +353,6 @@ Visits that begin in the evening gain least on the way to orbit: the nights with
 
 ## The fight, the pick it began with (from the handover, 0.90.0)
 Owner's pick "A. Whole fight and arrival" (2026-12-23).
+
+## The pulse (from the handover, 0.91.0)
+**The pulse:** `pulseMs` is `PULSE_MS` (5 s / `FAST`) divided by `pulseSpeed`, never under `PULSE_MIN` (0.1 s / `FAST`). The Watch and the chart run on real seconds; the ground takes `FAST` steps a second. `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). Always open: at its shortest from the Ember Crown on.

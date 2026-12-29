@@ -123,3 +123,18 @@ test('the app and the page name each other\u2019s calls alike', () => {
   for (const n of new Set([...a.matchAll(/(?:APP|AndroidBridge)\.(\w+)\(/g)].map(x => x[1]))) assert.match(j, new RegExp(`@JavascriptInterface\\s+public \\w+ ${n}\\(`), n + ' is asked for by the page');
   assert.equal(+/OPEN_MAX = (\d+)/.exec(j)[1], +/FILE_MAX = ([\de]+)/.exec(a)[1]); assert.match(read('android/app/build.gradle'), /targetSdk 3[45]\n/, 'from 36 on Android no longer calls onBackPressed');
 });
+
+// 0.91.0
+test('a browser group gets a second try only when it halted with no check failed', () => {
+  const s = read('tests/browser.js'), halt = new Function(/^const halt = .*;$/m.exec(s)[0] + 'return halt')(), end = 'browser: 12 checks, ';
+  assert.ok(halt('') && halt('BROKE page.click: Timeout\n    at x')); for (const o of [end + '0 failed\n', 'FAIL a\n' + end + '1 failed\n', 'FAIL a\nBROKE page.click: Timeout\n', 'ERR x is not defined\n']) assert.ok(!halt(o), o);
+  assert.match(s, /catch\(e => \{ console\.log\('BROKE'/); assert.match(read('tools/check.sh'), /\^\(FAIL\|HALT\|AGAIN\|/, 'the report names each');
+});
+test('the saves of every past build: each build once, and what differs is named', () => {
+  const {differs, firsts} = require('../tools/pastsaves.js'); assert.deepEqual(firsts([['a', undefined], ['b', '0.2.0'], ['c', '0.3.0'], ['d', '0.3.0'], ['e', '0.2.0']]), [['b', '0.2.0'], ['c', '0.3.0']]);
+  assert.deepEqual(differs({a:1, b:{c:2}, h:[{s:1}, {s:2}]}, {a:1, b:{c:3, d:0}, h:[{s:1}, {s:5}]}), {'b.c':[2, 3], 'b.d':[undefined, 0], 'h.#.s':[2, 5]}); assert.deepEqual(differs({a:{}}, {a:{}}), {});
+});
+test('faults for the part of the screen that keeps saves go there alone, and only groups that exist look for them', () => {
+  const {places, TESTS} = require('../tools/mutateapp.js'), src = read('js/app.js'), all = places(src); assert.ok(all.length > 150, all.length); assert.ok(all.every(x => src.slice(x.at, x.at + x.a.length) === x.a && x.at > src.indexOf('/* ----- saves ----- */') && x.at < src.indexOf('/* ----- pop-ups ----- */')));
+  assert.equal(places(src, new Set([all[0].line])).every(x => x.line === all[0].line), true); assert.equal(places(src, new Set()).length, 0); for (const g of TESTS) assert.ok(read('tests/browser.js').includes(`'${g}'`), g);
+});

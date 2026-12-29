@@ -2,6 +2,16 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Checks before the next big save change (0.91.0, 2026-12-29)
+The step as it stood before; what was not picked is in `roadmap.md`, step 6.
+- **The browser checks on GitHub:** only the quick tests run there. The time they would take is unknown.
+- **48 hours away worked out at once** take 23 to 36 s here (40 allowed) and 22 to 52 s on GitHub (80 allowed, owner's pick; 0.87.0; 18 s at 0.77.0, before the double speed).
+- **Two tabs opened in the same moment** both stop 9 of 10 times, never when 0.1 s apart, and one has to be told "Play here instead" (0.81.0). Nothing is lost.
+- **Rare halts of the full check:** two at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs; at 0.72.0 a page that was not there after a reload, in `saves`; at 0.78.0 a pop-up in `act2` that never stood still, not seen again in 7 runs. With the group `tabs` five times at once, 0.86.0 fails in 2 of 15 runs (the newer game goes on; R after a standstill).
+- **A story of a turning that is gone:** one waiting to be read when the turning is won in time away is offered once more, and stands in no log (0.88.0, cold review; older than that build).
+- **Planted faults for the code that saves the game:** done by hand twice (`after-074/`, `after-081/`); `tools/mutate.js` covers the rules alone.
+- **Checks for balance** (U2-U4, U6): a table of first times (script: `after-081/firsts.js`), a check for idle upgrades (`after-081/ban.js`), the way without each system, prices worked back from hours.
+
 ## Upgrades after orbit (0.90.0, 2026-12-28)
 The step as it stood before; the idle upgrades are measured, the listening roots and three third turnings changed, Q32 and N52 closed.
 - **What the idle ones do after orbit:** leaving one out moves orbit by 0.05 h or less for 18 of 63, and three of the 18 open only in orbit (0.81.0, `after-081/ban.txt`). The other 15 have to be measured after orbit.

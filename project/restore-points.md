@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 and 2026-12-28** (new roadmaps, still 0.64.0 and 0.85.0; the slower old saves, still 0.90.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.91.0:** nothing is lost. The save is the same; a story left unread in a turning that ended is offered at home once more.
+
 **Going back past 0.90.0:** nothing is lost. The save is the same; the listening roots bring only echoes again, and three third turnings hold only their own part back. In one of those still under way the second part may be filled again, but levels that 0.90.0 cut on loading stay gone.
 
 **Going back past 0.89.0:** nothing is lost. The save is the same.
@@ -51,12 +53,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.61.0:** nothing is lost. Older builds skip Tally’s four moments in the Ship log and keep them in the save.
 
 **Going back past 0.60.0:** a game that has not landed on Tessaly loads as ever. One that has is saved in version 8: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the landing there, or stay on 0.60.0.
-
-**Going back past 0.30.0:** 0.29.4 loads the save with everything in it, but forgets the switch for returns and plays stored time at 1× until a speed is chosen.
-
-**Going back past 0.31.0:** nothing in the save is lost. Older builds don't know the safety copies and leave them alone, but loading from text there overwrites the only copy they keep. Copy the save first.
-
-**Going back past 0.32.0:** older builds load the save with everything in it, but forget which repairs it has had and that a life had sap enough for Tessaly; the hint may then go away after 20 lives.
 
 **Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
 

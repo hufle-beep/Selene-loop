@@ -1,6 +1,12 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0 and 0.90.0: what older builds up to 0.45.1 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0 and 0.91.0: what older builds up to 0.45.1 do with a newer save.
+
+**Going back past 0.32.0:** older builds load the save with everything in it, but forget which repairs it has had and that a life had sap enough for Tessaly; the hint may then go away after 20 lives.
+
+**Going back past 0.31.0:** nothing in the save is lost. Older builds don't know the safety copies and leave them alone, but loading from text there overwrites the only copy they keep. Copy the save first.
+
+**Going back past 0.30.0:** 0.29.4 loads the save with everything in it, but forgets the switch for returns and plays stored time at 1× until a speed is chosen.
 
 **Going back past 0.45.1:** nothing is lost. Older builds take root points back all at once only.
 

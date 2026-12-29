@@ -2,6 +2,35 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.84.0 (2026-12-28): faster checks, safer saves
+Picks: "1. Faster checks, safer saves" of https://claude.ai/artifact/L59BXdbhyHcT6h54jyQPcT; the two new lines after a first look ("Yes, the starred versions").
+- **The full check runs side by side:** the four quick test files at once, then 55 groups of browser checks, four at once, each in a process of its own. It took 594 and 658 s here, against 18 to 20 minutes in a row (8 minutes were expected). A group that breaks off, hangs or checks nothing fails the check, and so does one missing from the list.
+- **GitHub's tests** run in five jobs side by side, the old saves in four parts. The last job, `tests`, is green only when all of them are, also when one is skipped or cancelled.
+- **Keys 1 to 6 and R** right after a standstill of 3 seconds count in the browser, like taps since 0.76.0. Before, 0 of 5 did.
+- **The Ember Crown in No studies** says that no study can take a level there.
+- **Tests for the code that saves:** a save set aside twice leaves the older damaged one alone; the second safety copy keeps its half hour; a kept game of a later version, or one the rules fail on, is never pushed out. Each planted fault is now caught. The fourth place, `known` when a slot opens, turned out harmless: both ways give the same. A test for a false "Open somewhere else" there is in all the same.
+- **Tests:** 410 and 3,157 browser checks. The full check ran twice; one group failed in each run, and each time only the test was at fault: one leaned on old lines of What is new, one tapped before a story pop-up had come, which can take a second. Both were mended, and those groups pass (the second 8 times out of 8).
+- **Saves and rules:** unchanged, so there was no place to plant a fault in the rules and no cold review.
+
+## 0.83.0 (2026-12-28): won stray turnings are grey
+Owner: "can we grey out or indicated on the challenge buttons too once they grant no more rewards? still clickable, but indicated somehow". Picks: "A. Grey with a check mark" after a first look, and line B for What is new.
+- **A turning won** has a grey tab that says "✓ won", "✓ Reward earned" before its reward, and a grey button "Steer in again". The turnings with two parts say "✓ won" beside their name. How often it was won stays on the card.
+- **Grey means the lasting reward is hers.** Core memories can still come. Measured with all 23 won, each repeated once: 19 brought 32 to 536 more, 4 brought none (script: `won-turnings/` in the shared folder).
+- **Tests:** the grey tab can be read (contrast 4.5 or more), tapped and steered into again. The group for What is new no longer hangs on lines of old builds.
+- **Saves and rules:** unchanged, so there was no place to plant a fault and no cold review.
+
+## 0.82.0 (2026-12-28): one card a part for the stray turnings
+Owner: "disambiguate the names, or make them Share a card, please", and "it says round 1, done 3 times... that is confusing too". Picks: "1. Tabs and plain names", "A. No rounds, say what is left"; the words and the look after a first look.
+- **One card for each part,** with a tab for each of its three turnings: Half, Quarter, None, and under it how often it was won. It opens on the first one not won yet. The three with all five parts share a card too (50, 45, 40%); the pairs keep one each.
+- **Twelve plain names,** such as Half the roots and Quarter of the roots. The ids are the same, so nothing won is lost.
+- **The word "round" is gone** from all texts about them: "Turnings won: 7 of 23", "Won 3 times".
+- **Measured,** list on a phone 411 wide: 2,478 long in place of 4,596 with six won, 5,376 in place of 9,799 with all 23.
+- **The first upload to GitHub** (0.80.0) worked on the owner's phone; the file holds the whole save.
+- **Cold review:** rules, rewards and saves unchanged. Fixed: the frame round a tab was cut off, a chosen tab went along into another save slot, three help texts were loose, heading levels.
+- **Planted faults:** 2 of 2 places, both caught.
+- **Tests:** 407 and 3,136 browser checks, all green in one run, 0.81.0 included. New: tabs, their focus, another slot, and that no text there says "round".
+- **Saves:** same format and version; the rules are the same.
+
 ## 0.81.0 (2026-12-28): weak places later, round 3 harder
 Picks: "1. Weak places later, round 3 harder" of https://claude.ai/artifact/95hR3twyEDcWrpCATHzTBn; the words after a first look ("Yes, the starred versions"); "Returns rest there, the button stays" for the turning No memory.
 - **The core's button,** and the core that fills itself, keep the Taproot Galleries, the Heartwood and Turnover 4 levels behind the other places. By hand every place is open as before.
