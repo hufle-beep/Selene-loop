@@ -389,6 +389,13 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. 
 - **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words.
 
+## Old pages grow again, options for step 6 (0.95.0, nothing built)
+All of it: https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj; scripts: `old-pages/` in the shared folder. A trial copy of the rules, always open, one run each, from orbit on. Two numbers: without an order for the Eddy / with 3 steps. A step is a new highest level on the Bark, WARDEN or Grafts.
+- **Today, 72 h:** 5 / 10 steps after the first 6 hours, at most 27.9 / 16.0 h without one, 1e288 / 1e305 sap.
+- **A second ring** (N18, twelve full upgrades rise further, each level five times dearer): 20 / 54 steps, 9.0 / 6.4 h, 1e290 / 1e335; with all 23 turnings won 1e468 in place of 1e391. 12 h at once took 9.7 s in place of 7.9. With stages for two pages (N19): 22 / 58 steps, the same sap.
+- **Lasting copies** (N72), paid with core memories at 50, 100, 200: two in a day with the order, none without. **Husks for every page** (W17): nearly full in the first minute, then as still as today; the hive pays only twice more in two days with the order.
+- **No real choice:** gifts in slots (N27: the fire belongs in every time), a store for bursts (N26: no better than the same strength spread evenly), modes of the fire (N40: strong always wins). More K-7 growth does nothing, all 99 are there.
+
 ## The Watch, options for step 5 (0.95.0, nothing built)
 All of it: https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM; scripts: `watch-work/` in the shared folder.
 - **Today:** the first ground takes 230 s always open and 937 s on the first voyage with visits, every later one mostly the least there is (200 s, 40 s once won before); 0 to 1 falls.
