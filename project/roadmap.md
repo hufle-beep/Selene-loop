@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.91.0, a new order; the game is the same). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.92.0, step 1 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -14,11 +14,7 @@ Last updated: 2026-12-29 (0.91.0, a new order; the game is the same). **The game
 In orbit, with every switch on, the old pages stand still (0.91.0, 72 h at home): every upgrade of the Bark, studies and memory with a last level is full on arrival, only New bark, The remainder and All hands still rise, 1.4 billion husks lie unused, and the Watch has no fight left.
 
 ### 1. Log, words and small repairs
-- **The log in filters and merged lines** (Q31): 80 stories are 39,311 px; a chapter would be 4,404 to 9,543. **Words with a note** (V10): core memories, footholds, attuned and boarders have no question of their own. **Own calendar** (W36): all 16 stories of the ground stand under year 480. **Names that change with mastery** (V9), **a line at a crossing** (V7).
-- **The browser's Back button** leaves the game's page (seen on 0.91.0).
-- **Keyboard focus** is lost when a tap draws the page anew (seen on Guard, 0.91.0).
-- **Going back from Tessaly before orbit** leaves no waking in the log (0.88.0, not looked at again).
-- **Closing the page right after a long standstill** skips the last save: at most about 15 s of taps (0.62.1).
+Done with 0.92.0; what was not picked is under the ideas.
 
 ### 2. Numbers and forecasts
 - **Each number explains itself** (Q10): the length of a pulse and its counts, husks, and the materials on Tessaly are left. **Idle hands say why** (Q19), **the same page before every reset** (Q5), **a calendar of the passage** (Q33) with **a shadow of the last trip** (W33), **difficulty in words** (Q30), **the weakest point before a big step** (Q14), **the result known beforehand** (W12).
@@ -91,6 +87,9 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **More kinds of lasting points:** N31. **A choice that can block a goal:** a warning before it (Q27).
 - **A form without hand play:** N33 and N34 if WARDEN tends them, N46 if it spares time away, unspent points (N52), rare finds in a fixed order (N55), side games (N57), one of five events (N60).
 - **The owner's word:** what closed things ask for (Q22). **Other players in a browser:** keyboard shortcuts (Q36). **Many layouts:** own notes (Q38).
+- **The next new kind of work:** names that change with mastery (V9): 39 names, up to 93 places in other texts would follow (0.91.0). **New marks, from WARDEN's orders or the colonists:** a line at a crossing (V7): with today's marks, 13 lines leave the longest silence at 1.9 h.
+- **Stories that repeat:** one line for all stray turnings (part of Q31): 1,062 px once all are won.
+- **After a second landing** a story first told in its second year stands under "Tessaly, year 1": the log does not know better (0.92.0, seen in the review, not played).
 - **Small ones, with little gain today:** headings inside the FAQ (35 of 39 questions move down), more stops in time away (nine gain 0.16 h), all lists on one page (1,803 to 2,029 px), a list for the fire (its page shows it), advice to return at once in orbit (one step of the fire at most).
 
 ## The 169 finds from other games
@@ -98,8 +97,7 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q17, Q18, Q20, Q21, Q29, Q32, Q41, U5, U7, U8, V2, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13 |
-| Step 1 | Q31, V7, V9, V10, W36 |
+| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q17, Q18, Q20, Q21, Q29, Q31, Q32, Q41, U5, U7, U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13, W36 |
 | Step 2 | Q5, Q10, Q14, Q19, Q30, Q33, W12, W33 |
 | Step 3 | U1-U4, U6 |
 | Step 4 | Q2, Q6, Q16, Q23-Q26, N24, N47 |
@@ -108,7 +106,7 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 | Step 7 | N4, N16, N17, N29, N35-N37, N43, N51, N54, N68, W29 |
 | Step 8 | Q28, V1, V3-V6, V8, V11, V12 |
 | Step 10 | Q34 |
-| Ideas | Q22, Q27, Q36, Q38, Q39, N30-N34, N39, N41, N42, N46, N52, N53, N55, N57, N60, N62, N64, W2-W11, W15, W16, W18-W28, W30-W32, W34, W35 |
+| Ideas | Q22, Q27, Q36, Q38, Q39, V7, V9, N30-N34, N39, N41, N42, N46, N52, N53, N55, N57, N60, N62, N64, W2-W11, W15, W16, W18-W28, W30-W32, W34, W35 |
 | Closed | Q35, Q37, Q40, N56, N58, N59, N61, N63, N65, N66, W37-W41 |
 
 ## Looked at and dropped

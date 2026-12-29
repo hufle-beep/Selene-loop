@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.92.0 (2026-12-29): the log in chapters, four words, small repairs
+Pick: "A. Log, four words, all repairs" of https://claude.ai/artifact/Tmyr3KMuaSNMP8X4VopKF1; texts by Fable, "Waking A, chapter names 1" after a first look (https://claude.ai/artifact/9pjAudMh5Fvxo4c7ZGp3VX). No rule, no balance number and no save format changed.
+- **The Ship log** is one line a story, opened by a tap: 6,915 px in place of 38,922 with 78 stories. Five chapters (First roots, Under way, The Eddy, The ground, Stray turnings), each once it holds a story. The sections of Selene stand below it. What nobody has read stands open and marked, now also a story told into the log alone.
+- **Tessaly's own years** (W36): "Tessaly, year 1" to "year 5", worked out from the order of the log; the save holds nothing of it.
+- **Four words** (V10) have an answer in the FAQ: core memories, boarders, attuned, footholds.
+- **"Turned at the edge":** a waking for going back from Tessaly before orbit.
+- **The browser's Back button** goes a step back inside the game and leaves from a main page, as in the app.
+- **The keyboard's place** stays on a button through a redraw; 25 of 98 lost it.
+- **A choice is saved at once** (0.3 ms), so closing right after a standstill loses none.
+- **Cold review:** nothing wrong in saving. Fixed before the push: Back never left a new game on a wide screen, nor the question about time without room; a story folded shut while it was read; the waking could be told of a turning that began elsewhere; the bar about a full store came back at every tap.
+- **Tests:** a new browser group, `chapters`; two in `rules.test.js`. In `js/rules.js` only the build number changed.
+- **The full check:** 422 quick checks and 3,848 in the browser in 467 s, no halt. Ten in two groups failed on the first run: they held the old number of questions and the old first line of the Log. Those two groups were run again after the correction, all green. 48 hours away took 19 s.
+
 ## Notes and a test alone, still 0.91.0 (2026-12-29): a new order for everything open
 Pick: "1. Groundwork, then new play" of https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2. The game is the same.
 - **The roadmap:** ten steps before the colonists wake, then Act IV, whose shape is open. 72 of the 110 open finds from other games fit today's game and have a step; 38 are ideas, each with what it waits for.
@@ -85,12 +98,3 @@ Pick: "Yes, but close nothing", after https://claude.ai/artifact/Gi4tUMjBt1ebXXJ
 - **The handover:** feats and the larger unit for sap moved word for word to `measured.md`, so it has room again.
 - **Tests:** the one for the finds also refuses a find without a step. The game, its balance and its saves are untouched.
 
-## 0.85.0 (2026-12-28): More becomes a menu
-Picks: "1. All behind tiles" of https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; the two new lines after a first look ("Version A").
-- **More is a menu of tiles:** Saves, Time, FAQ, Settings, What is new, and App in the app. Late in the game it was 4,000 px long on a phone of 390 px and is 389 now. The tiles say which slot is open, how much time is stored, how many questions are new. Every switch and button of the old page is still there, one tap further in. If the game can't save, the menu itself says so.
-- **The FAQ** has a search, and marks what has come during play as New until it is opened, as in Bone and Ash; the tile counts them, and More gets its dot. The first new one opens by itself, and so does the question for the page More was opened from. What is known and read is kept on the device (`seleneloop.faq`), outside the saves. A game already under way, and one that is loaded, brings nothing marked.
-- **What is new** no longer unfolds by itself: a dot leads to More, a mark to its tile. Its dot goes once that page is opened.
-- **Seven lines** that said "under More" name the page now.
-- **Display size:** on the shorter page the button tapped can move when the page ends there.
-- **Saves, rules, balance:** nothing changed but the build number.
-- **Tests:** 410 and 3,285 browser checks; the new group `pages` has 114. The full check took 518 s; four groups failed in it, each because it still looked for the old page (three for help or saves behind a tile, one for a page long enough to scroll). They were mended and pass; the game's code did not change after that run.
