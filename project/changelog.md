@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.93.0 (2026-12-29): what comes, and why nothing happens
+Pick: "1. What comes, and why nothing happens" of https://claude.ai/artifact/PKnanKJJf5vdWF6pkWpxVc; texts by Fable, and "Yes, both Eddy questions" after two first looks. No rule, no balance number and no save format changed.
+- **A stray turning tells its time to orbit** before it begins, worked out on a copy of the game in about 4 s here. When it can't be told, it says what is missing.
+- **A switch that is on and has nothing to do says why:** the Bark, WARDEN’s studies, the Gardens and Grafts.
+- **The pulse has a list:** what makes it shorter, how often it counts, and that it is at its shortest. It opens from two lines in "All about sap".
+- **Forage, crystals and her wood** on Tessaly are numbers to tap, each with its sources and what can still grow.
+- **The question before a turning and "Let the Eddy touch Selene?"** wear the Eddy’s blue-green in place of wood (owner).
+- **Tests:** a new browser group, `foretold`; the lists of `numbers` are nine now. In `js/rules.js` only the build number changed, so there was no place to plant a fault and no cold review.
+- **The full check:** 422 quick checks and 4,045 in the browser in 610 s, no halt. One failed: it looked in What is new for a line of 0.88.0, which has left the list. After the correction that group was run again, all green. 48 hours away took 24 s.
+
 ## 0.92.0 (2026-12-29): the log in chapters, four words, small repairs
 Pick: "A. Log, four words, all repairs" of https://claude.ai/artifact/Tmyr3KMuaSNMP8X4VopKF1; texts by Fable, "Waking A, chapter names 1" after a first look (https://claude.ai/artifact/9pjAudMh5Fvxo4c7ZGp3VX). No rule, no balance number and no save format changed.
 - **The Ship log** is one line a story, opened by a tap: 6,915 px in place of 38,922 with 78 stories. Five chapters (First roots, Under way, The Eddy, The ground, Stray turnings), each once it holds a story. The sections of Selene stand below it. What nobody has read stands open and marked, now also a story told into the log alone.
@@ -71,30 +81,4 @@ Pick: "Moments and years (A, B)" of https://claude.ai/artifact/T9xhWwsAdYWzUswUu
 - **Saves:** same version. The new entry is written only once a story has been told with this build; in orbit it takes about 600 bytes (4,258 to 4,871), at most 1,600 with every story told. The options said 155, for a bare list; the entry holds each story's name too, so that it can't slip against the log. An older build loads the save, works the years out as before and drops the entry. All 46 older test saves load, are the same to the byte after loading, and show the same years; 0.87.0 reads all of them back from this build. After 2 hours each has the same best sap and section.
 - **Tests:** a new group `noted` in the browser, a new fixture `v2-years.json`, the years in the rules and in saves. 24 faults planted in all 24 places, 21 caught; two more are caught by new tests, one is harmless (`tests/README.md`). In the first full check `halts` broke off: it slows the game down by steps that are 10 s long now. The second passed: 414 quick checks, 3,562 in the browser, 567 s.
 - **Cold review:** nothing high or medium. Done: three places in `measured.md` told the old rule. Left, as before this build: a story of a turning won meanwhile that was already waiting to be read is still offered once.
-
-## 0.87.0 (2026-12-28): the app and the wide screen
-Pick: "1. App and wide screen" of https://claude.ai/artifact/RLuVbPpS2UMEikbGfwHbWV.
-- **Three columns from 1,200 px on:** the growths and two columns of the page itself, with the panel beside the picture. Ten pages together, late in the game: 8,973 px at 1,920 wide (15,164 before) and 9,171 at 1,366 (15,165). Empty sides: 13% (42) and none (18). The Log and More keep one column of 720 px. Below 1,200 px every place is the same to the pixel.
-- **Back in the app goes one step up:** out of a pop-up with the answer that changes nothing, from a page of More to More, from More and the Log to the page before. From every other page the app goes to the background as before; so it does when the game has stopped, or when time away would be lost.
-- **Saves open from the phone's files,** and can be shared to the game: the same question as for a file chosen under More, up to 5 MB, packed or not. No new permission. The app keeps to one window.
-- **Tests for the app's own code:** 21, run by GitHub on a simulated Android at every pull request (job `app`), and the app is built there too. 16 of 16 faults planted by hand were caught. The simulated Android is fetched in a step of its own, tried up to four times: at the first run Maven Central answered "too many requests", and no test could begin.
-- **The speed test** (48 h away) may take 80 s on GitHub, 40 here as before (owner's pick): two slow machines there took 52 and 47 s, seven before them 22 to 31.
-- **Browser tests:** three new groups, `back`, `opened`, `columns`. The first full check found a fault of this build before it went out: a class name taken twice (`two`) made some buttons on phones tighter, and at 360 px with large letters "Return to Selene" was 7 px too wide. The class is `cols` now, and `columns` compares every part of ten pages with and without the columns. Two checks of What is new named 0.82.0, which left the list; they ask for 0.83.0. An older check there failed once on a busy machine, because its game opens a new FAQ question after 4 s of play; time stands still in it now. One in `tabs` gave two tabs 0.3 s to settle, and gives them 1.5 s now. The fourth full check passed in one run on the final code: 412 quick checks and 3,549 in the browser, 592 s.
-- **Saves, rules, balance:** nothing changed but the build number, so there was no place to plant a fault and no cold review.
-
-## 0.86.0 (2026-12-28): new things are seen
-Picks: "1. Light and one stop" of https://claude.ai/artifact/Woo9T9WuY86nYHiC4T4oC6, and the owner's wish for a yellow outline in place of the amber drop.
-- **A ring at a page's tab** until that page is opened, and "New" on the thing itself as long as the page stays open: upgrades, growths, posts, core places, husk upgrades, switches, and the buildings at the site. With visits 64 of 74 such things open while nobody looks, on 7 to 9 pages at a time. The device keeps the list for each slot (`seleneloop.seen.N`), outside the save. What is there when a game is first opened with this build is not new, nor is anything in a stray turning or after the Eddy.
-- **The yellow outline** stands round every bowl that can be had now, or that points and K-7s go to; the drop is gone, also the green one on the Eddy's page. The glow inside stays. On the Bark the ring that shows the level is blue-green now, so yellow means one thing.
-- **One stop in time away**, when the Long Dark opens for the first time, because the Eddy's switch comes with it and starts off: orbit after 5.82 h in place of 6.87 (visits from 8:00) and 12.85 (from 22:00), if the switch is turned on there. What is left is stored. If the store has no room for it, or automatic buying is off, time runs on as before.
-- **Saves, rules, balance:** nothing changed but the build number, so there was no place to plant a fault and no cold review.
-- **Tests:** two new groups, `lights` and `farStop`. Five older checks play their absence in a game that has seen the Long Dark, or it would stop there. The full check passed in one run before the merge: 410 quick checks and 3,359 in the browser, 480 s. Four full runs before it each had failures: first the five checks above and two of the notes, then timing gaps in older tests that a busy machine shows (`grafts`, `plumb`, `fresh`, and three places in `tabs`). Each gap was closed in the test, and no check was loosened. The game's code did not change after the first of those runs.
-
-## Notes alone, still 0.85.0 (2026-12-28): new places for the open items
-Pick: "Yes, but close nothing", after https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk.
-- **The roadmap:** steps 1 to 6 hold what is really left, in a new order: new things are seen, the app and the screen, the rest of story and advice, the other numbers explained, upgrades after orbit, checks. Steps 7 to 11 keep their order and get what was missing there. The old steps stand word for word in `roadmap-done.md`.
-- **New on it:** nine loose notes, such as no tests for the app's own code, no room for an eleventh page in the bar, and the trial of Act III from 2026-12-24.
-- **The 169 finds:** none is without a step any more; 13 more count as built. Nothing was closed.
-- **The handover:** feats and the larger unit for sap moved word for word to `measured.md`, so it has room again.
-- **Tests:** the one for the finds also refuses a find without a step. The game, its balance and its saves are untouched.
 

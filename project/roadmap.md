@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.92.0, step 1 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.93.0, steps 1 and 2 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -17,8 +17,7 @@ In orbit, with every switch on, the old pages stand still (0.91.0, 72 h at home)
 Done with 0.92.0; what was not picked is under the ideas.
 
 ### 2. Numbers and forecasts
-- **Each number explains itself** (Q10): the length of a pulse and its counts, husks, and the materials on Tessaly are left. **Idle hands say why** (Q19), **the same page before every reset** (Q5), **a calendar of the passage** (Q33) with **a shadow of the last trip** (W33), **difficulty in words** (Q30), **the weakest point before a big step** (Q14), **the result known beforehand** (W12).
-- **Moments missed while away after orbit:** not measured.
+Done with 0.93.0; what was not picked is under the ideas.
 
 ### 3. Tools for building
 - **Table of all fights with all layouts** (U1; needed for step 5), **first times** (U2), **where the strength comes from** (U3), **without each system in turn** (U4): about 4 minutes in one command, scripts in `after-081/`. **Prices worked back from hours** (U6): not measured.
@@ -90,6 +89,10 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **The next new kind of work:** names that change with mastery (V9): 39 names, up to 93 places in other texts would follow (0.91.0). **New marks, from WARDEN's orders or the colonists:** a line at a crossing (V7): with today's marks, 13 lines leave the longest silence at 1.9 h.
 - **Stories that repeat:** one line for all stray turnings (part of Q31): 1,062 px once all are won.
 - **After a second landing** a story first told in its second year stands under "Tessaly, year 1": the log does not know better (0.92.0, seen in the review, not played).
+- **The calendar of a trip:** its steps beside the last and the quickest trip (Q33, W33). Needs a new save version, 4 to 39% more save (0.92.0). To look at again with step 7.
+- **The Watch foretold:** the result of a fight known beforehand (right in 29 of 30 moments, 0.92.0), difficulty in words (Q30), the weakest point before a big step (Q14). With at most one fall on the way to orbit there is little to warn of; to look at again with step 5.
+- **The same page before every reset** (Q5): one form for the three questions. **A list for husks** (rest of Q10).
+- **The browser’s Back button** is named in “What is new” of 0.92.0 also in the Android app, where that line means nothing. Open, options later.
 - **Small ones, with little gain today:** headings inside the FAQ (35 of 39 questions move down), more stops in time away (nine gain 0.16 h), all lists on one page (1,803 to 2,029 px), a list for the fire (its page shows it), advice to return at once in orbit (one step of the fire at most).
 
 ## The 169 finds from other games
@@ -97,8 +100,7 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q4, Q7-Q9, Q11, Q12, Q15, Q17, Q18, Q20, Q21, Q29, Q31, Q32, Q41, U5, U7, U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W13, W36 |
-| Step 2 | Q5, Q10, Q14, Q19, Q30, Q33, W12, W33 |
+| Built, some in another form | Q3, Q4, Q7-Q12, Q15, Q17-Q21, Q29, Q31, Q32, Q41, U5, U7, U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W12, W13, W36 |
 | Step 3 | U1-U4, U6 |
 | Step 4 | Q2, Q6, Q16, Q23-Q26, N24, N47 |
 | Step 5 | N8-N14, N48, N71, W14 |
@@ -106,7 +108,7 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 | Step 7 | N4, N16, N17, N29, N35-N37, N43, N51, N54, N68, W29 |
 | Step 8 | Q28, V1, V3-V6, V8, V11, V12 |
 | Step 10 | Q34 |
-| Ideas | Q22, Q27, Q36, Q38, Q39, V7, V9, N30-N34, N39, N41, N42, N46, N52, N53, N55, N57, N60, N62, N64, W2-W11, W15, W16, W18-W28, W30-W32, W34, W35 |
+| Ideas | Q5, Q14, Q22, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N30-N34, N39, N41, N42, N46, N52, N53, N55, N57, N60, N62, N64, W2-W11, W15, W16, W18-W28, W30-W35 |
 | Closed | Q35, Q37, Q40, N56, N58, N59, N61, N63, N65, N66, W37-W41 |
 
 ## Looked at and dropped

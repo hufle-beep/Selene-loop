@@ -2,6 +2,13 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Done with 0.93.0 (2026-12-29)
+Pick "1. What comes, and why nothing happens" of https://claude.ai/artifact/PKnanKJJf5vdWF6pkWpxVc. "Moments missed" is closed: measured, none found. As it stood in the roadmap:
+
+### 2. Numbers and forecasts
+- **Each number explains itself** (Q10): the length of a pulse and its counts, husks, and the materials on Tessaly are left. **Idle hands say why** (Q19), **the same page before every reset** (Q5), **a calendar of the passage** (Q33) with **a shadow of the last trip** (W33), **difficulty in words** (Q30), **the weakest point before a big step** (Q14), **the result known beforehand** (W12).
+- **Moments missed while away after orbit:** not measured.
+
 ## Done with 0.92.0 (2026-12-29)
 Pick "A. Log, four words, all repairs" of https://claude.ai/artifact/Tmyr3KMuaSNMP8X4VopKF1. As it stood in the roadmap:
 
