@@ -467,3 +467,10 @@ test('the order for the Eddy and the switch for buildings come through a save, a
   S.eddyBy = 6; S.autoSite = false; const w = JSON.parse(R.toSave(S)), T = R.fromSave(w); assert.deepEqual([w.v, T.eddyBy, T.autoSite], [9, 6, false]); for (const x of [1, '6', -3, null, {}]) assert.equal(R.fromSave({...w, eddyBy:x}).eddyBy, 0); for (const x of [0, null, 'no']) assert.equal(R.fromSave({...w, autoSite:x}).autoSite, true);
   assert.ok(R.beginTrial(T, 'roots1')); assert.deepEqual([T.eddyBy, T.autoSite, T.beside[0].eddyBy, T.beside[0].autoSite], [0, true, 6, false]); const B = R.fromSave(JSON.parse(R.toSave(T))); assert.ok(R.giveUp(B)); assert.deepEqual([B.eddyBy, B.autoSite], [6, false], 'they wait at home');
 });
+// 0.96.0: what WARDEN leans on. In the save only where it differs from K-7s at home and from nothing inside a turning, so all older saves stay as they are
+test('what WARDEN leans on comes through a save, and a turning begun before 0.96.0 goes on without', () => {
+  const o = two('v4-turning.json'), S = R.fromSave(o); assert.deepEqual([o.lean, S.lean, S.beside[0].lean], [undefined, '', undefined]); const w = JSON.parse(R.toSave(S)); assert.ok(!('lean' in w) && !('lean' in w.beside[0]) && w.v === 7); assert.equal(R.tendSpeed(S), R.tendSpeed({...S, lean:'fire'}));
+  assert.ok(R.giveUp(S)); assert.equal(S.lean, 'tend');
+  for (const l of ['study', 'tend', 'fire']) { const T = R.fromSave(JSON.parse(R.toSave(S))); assert.ok(R.beginTrial(T, 'bark1', l)); const j = JSON.parse(R.toSave(T)), B = R.fromSave(j); assert.deepEqual([j.lean, j.beside[0].lean, B.lean, B.beside[0].lean || 'tend', j.v], [l, l === 'tend' ? undefined : l, l, l, 7]); assert.ok(R.giveUp(B)); assert.equal(B.lean, l); }
+  const home = two('v9-halls.json'); assert.ok(!('lean' in JSON.parse(R.toSave(R.fromSave(home))))); for (const x of [1, '', 'toString', '__proto__', null, {}, ['fire']]) { assert.equal(R.fromSave({...home, lean:x}).lean, 'tend'); assert.equal(R.fromSave({...o, lean:x}).lean, ''); }
+});

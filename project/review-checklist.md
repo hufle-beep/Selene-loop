@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.96.0: a question that gets buttons in its text takes the focus from its answer, so Enter changes the choice.
 - 0.95.0: an order that names its gains and hides what it takes; later story telling the old rule.
 - 0.94.0 (cold review): a game opened again from a promise, outside `guard`; an answer that comes after the time it was meant for; a search that calls its own limit a fact.
 - 0.90.0 (cold review and the full check): a limit lowered by an update cuts levels for good on loading, while the note on going back promises them again.
@@ -69,4 +70,3 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.17.0 (cold review and the full check): a page that works out an upgrade's effect with its own copy of the number; a test that divides out just what makes a text wrong; a whole number that the number format still shows with decimals.
 - 0.15.0 (cold review): a number worked out anew at each look, from a table of when things happen, can move after it was shown; a test that fills a list all at once hides the order play fills it in; old saves hold moments told under older rules.
 - 0.12.0 (cold review): a new use for something one post brings makes a loop that sharing out hides, so measure every post; a panel that opens half behind the bottom bar, which a check for sideways overflow lets pass.
-- 0.11.0 (cold review): a longer line in the fixed top bar that wraps on phones, which the layout check lets pass; a help line missing from its page key.
