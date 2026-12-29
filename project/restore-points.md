@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 to 2026-12-29** (new roadmaps, still 0.64.0, 0.85.0 and 0.91.0; the slower old saves, still 0.90.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.93.0:** nothing is lost. The save is the same.
+
 **Going back past 0.92.0:** nothing is lost. The save is the same; the log stands in full again, and an older build leaves out the waking “Turned at the edge”.
 
 **Going back past 0.91.0:** nothing is lost. The save is the same; a story left unread in a turning that ended is offered at home once more.
@@ -55,12 +57,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.61.0:** nothing is lost. Older builds skip Tally’s four moments in the Ship log and keep them in the save.
 
 **Going back past 0.60.0:** a game that has not landed on Tessaly loads as ever. One that has is saved in version 8: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the landing there, or stay on 0.60.0.
-
-**Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
-
-**Going back past 0.44.0:** older builds load the save, but drop the 24 newer feats, so all sap is up to ten times less, and show at most 1 billion cuts at the Bark. Back in 0.44.0 the feats are met again as their goals are reached.
-
-**Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
 **Going back past 0.59.0, 0.58.0, 0.57.0 or 0.29.1:** nothing is lost. Before 0.59.0 quick trips through the Eddy pay again, before 0.58.0 there are no sounds, before 0.57.0 the Eddy waits for the player again, and before 0.29.1 its hint comes earlier.
 

@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.92.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md` (owner, 2026-12-29), step 2: numbers and forecasts. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.93.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md` (owner, 2026-12-29), step 3: tools for building. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -105,9 +105,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 ## The moving pictures
 `js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery). All of it: `measured.md`.
 
-## Sounds and music (0.58.0, 0.67.0, 0.68.0)
-- `sound(k)` in `app.js` plays one of `SOUND`, never two at once, by `RANK`; `SET.sound`, off at first. `soundReady` fetches them at a tap. Returns by themselves stay silent. Tests: `sounds`.
-- `heed` (0.67.0) compares with its last look: the Eddy, a won ground, every tenth step of the fire, a ring after `QUIET` 10 minutes. Time away and another game only reset it (`heard0 = null`). Volume and music: `measured.md`.
+## Sounds and music
+`sound(k)`, `heed`: `measured.md`. Tests: `sounds`.
 
 ## The way ahead (0.69.0)
 - `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), and `short` when more than one thing can hold it up.
@@ -116,7 +115,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## All about sap (0.73.0)
 - `ACT.sap`: `sapText` from `sapFrom`, `growFrom`, `canGrow`. **A new factor in `sapMult`, `growMult` or `pulseN` gets a line there.** Tests: `sources`.
-- **The other numbers** (0.89.0): `ABOUT` in `app.js` holds the lists, `on` when a number is a button (`aboutBtn`). **A new factor in `echoGain`, `woundYield`, `studyGain`, `tendSpeed` or `allV` gets a line there.** `helpsTo` tries one more level on a copy. `renew` changes only the words of an open list. Tests: `numbers`.
+- **The other numbers** (0.89.0): `ABOUT` in `app.js` holds the lists, `on` when a number is a button (`aboutBtn`). **A new factor in `echoGain`, `woundYield`, `studyGain`, `tendSpeed` or `allV` gets a line there.** `helpsTo` tries one more level on a copy. `renew` changes only the words of an open list. Tests: `numbers`. The pulse and the materials: 0.93.0; **a new factor in `pulseSpeed` or `siteRates` gets a line there.**
+- **Why a switch rests, the time of a turning** (0.93.0): `WHY`, `foreRun`, and `eddy:true` for a question in the Eddy’s colours: `measured.md`. Tests: `foretold`.
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.

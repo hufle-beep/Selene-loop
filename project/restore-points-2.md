@@ -1,6 +1,12 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0 and 0.91.0: what older builds up to 0.45.1 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0 and 0.93.0: what older builds up to 0.45.1 do with a newer save.
+
+**Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
+
+**Going back past 0.44.0:** older builds load the save, but drop the 24 newer feats, so all sap is up to ten times less, and show at most 1 billion cuts at the Bark. Back in 0.44.0 the feats are met again as their goals are reached.
+
+**Going back past 0.46.0:** older builds load the save, but forget the Eddy's switch, and inside a turning the one for husks until Tessaly. Nothing else is lost.
 
 **Going back past 0.32.0:** older builds load the save with everything in it, but forget which repairs it has had and that a life had sap enough for Tessaly; the hint may then go away after 20 lives.
 

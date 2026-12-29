@@ -363,3 +363,16 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Back in a browser:** while there is a step to take (`canBack`), one entry of the history waits (`ahead`, `armBack`); `popstate` takes the step through `onBack`. **It must never wait where `onBack` takes no step,** or Back never leaves: the Log of a new game on a wide screen, the question about time without room. The app never uses it.
 - **`keepNow`** saves after each choice, answer and key: 0.2 to 0.3 ms here, not measured on a phone. Not while time is worked out (`busy`), and not while the store is full.
 - **`back0`** asks `S.trips[0].t[2]`: the time through that just ended had come to Tessaly.
+
+## Sounds and music (from the handover, 0.93.0)
+- `sound(k)` in `app.js` plays one of `SOUND`, never two at once, by `RANK`; `SET.sound`, off at first. `soundReady` fetches them at a tap. Returns by themselves stay silent. Tests: `sounds`.
+- `heed` (0.67.0) compares with its last look: the Eddy, a won ground, every tenth step of the fire, a ring after `QUIET` 10 minutes. Time away and another game only reset it (`heard0 = null`). Volume and music: above.
+
+## What comes, and why nothing happens (0.93.0)
+- **`foreRun(id)`** begins the turning on a copy of the game (`beginTrial`) and plays it to orbit in slices of `FORE_WORK` 24 ms with `FORE_REST` 8 ms between, at most `FORE_MAX` 48 h of play. It stops when the question closes. An error there takes the time alone (`fore.off`). The first slice waits for the pop-up, or it would stop itself.
+- **`foreCan`:** only with Half of each memory won and three switches on (returns, echoes, the Eddy); without them a turning needs taps, and no time holds. In the options (0.92.0) it was right to about a minute in 19 of 23; the first four need taps.
+- **How long it looks:** 4.0 and 4.2 s here for a turning of 5.94 h. Not measured on a phone.
+- **`WHY`** gives the reason beside a switch that is on, and nothing while it has work, rests in a turning or is off.
+- **Moments missed after orbit** (0.92.0): none in 36 h at the site, 48 h in the Eddy and 24 h in each of seven turnings.
+- **The Watch foretold** (0.92.0): right in 29 of 30 moments, but there are 0 to 1 falls on the way to orbit. **A calendar of every step:** a new save version, 4 to 39% more save.
+- Scripts and results: `numbers-forecasts/` in the shared folder.
