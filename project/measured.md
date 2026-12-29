@@ -397,3 +397,20 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Two tabs at once:** both stopped in 15 of 20 tries. The winner heard the loser's last save and took it for a newer game. After more than `JUST` it still stops: by then it has played on, and the other save could be the older one. It also stops when the answer comes later than that, or when the slot is empty, damaged or from a later version. Replacing a game while the question is open says "Nothing was changed" with the wrong reason (cold review, not repaired).
 - **A forced halt:** a pop-up that closes before the tap held `clear` for 30 s, 4 of 4 times; it now looks again after 2 s.
 - **Tried, not picked:** asking for memories only when something changed takes 31% off 48 hours away (22.4 to 15.5 s), all 47 test saves the same after 3 h. Scripts, both trials: `building-tools/` in the shared folder.
+
+## The Eddy by order, and buildings that plant themselves (0.95.0)
+A new game with visits of 10 minutes every 3 hours from 8:00 to 23:00, order at 3 steps, double speed. Taps are those after orbit.
+
+| | Whole site, from 8:00 | Whole site, from 22:00 | Sap after 48 h | Taps |
+|---|---|---|---|---|
+| 0.94.0 | 30.9 h | 27.9 h | 1e289, 1e290 | 36 |
+| Planting itself, no order | 20.9 h | 26.9 h | 1e289, 1e290 | 21 |
+| Planting itself, order of 3 (0.95.0) | 15.7 h | 23.6 h | 1e305, 1e304 | 21 |
+| The same from the landing on (not picked) | 15.7 h | 22.3 h | 1e305, 1e304 | 2 |
+
+- **Always open, 72 h at home:** 1e288 sap without an order, 1e305 at 3 steps, 1e309 at 6, 1e310 at 10; the site is whole after 9.8, 7.0, 7.3 and 9.8 h.
+- **`S.autoEddy` is mostly on by orbit** (from the way to Tessaly or for the turnings), so the order has an entry of its own and starts at Never.
+- **Opens a little early** in one case: `land.best >= STEPS` also holds when a fully grown first year is left through the Eddy before its fights are won.
+- **An order already due** when it is picked acts at the next pulse; the page says how far past the fire stands.
+- **Above 60 times through** core memories set themselves, and the order goes from the page.
+- `eddyBy` and `autoSite` stand in a save only when they differ from Never and on, so the save version stays.

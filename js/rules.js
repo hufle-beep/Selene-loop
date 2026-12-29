@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.94.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.95.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // While the game is in development everything on the Heartwood's beat and on Tessaly goes FAST times as fast (owner, 2026-12-28), so that a test play takes days. Back to 1 when the game is finished: roadmap.md, at its end
 const FAST = 2, PULSE_MS = 5000 / FAST, PULSE_MIN = 100 / FAST;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -483,7 +483,7 @@ const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), forag
 const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false)});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], years:{}, told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, eddyBy:0, autoSite:true, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], years:{}, told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -785,7 +785,7 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'years', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'scan', 'land'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'eddyBy', 'autoSite', 'scan', 'land'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock', 'site'];
 // What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
@@ -928,6 +928,10 @@ const buildMax = S => ROOM * S.site.y;                                          
 const buildCost = (S, i) => { const {id, a, p} = BUILDS[i], l = S.site.lv[id], c = SITE_P * (p ? p * siteG2(l) : siteG(Math.min(l, SITE_OLD)) * siteG2(Math.max(0, l - SITE_OLD))); return [a[0] * c, S.site.y < 2 ? 0 : a[1] * c, a[2] * c]; };   // crystals are found from the second year on
 const buildSecs = (S, i, v = gV(S, 'grow') * moreV(S.site.lv.nursery)) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
 const attuned = (S, i) => S.land.att[i];
+// From the second year on every kind plants itself, also before it is attuned (owner's pick, 2026-12-29: like every automation, it comes one step later than what it does). In the first year, and in each new game on the ground, a hand is needed.
+// Once open it stays through the Eddy: a time through that left the second year behind has paid for all steps of the first. S.autoSite is the switch; it is on from the start and stands in the save only when it is off
+const siteAutoOpen = S => S.land.n > 0 && (S.site.y > 1 || S.land.best >= STEPS);
+const plantsSelf = (S, i) => attuned(S, i) || (S.autoSite && siteAutoOpen(S));
 const siteWork = S => 8 + 4 * S.site.y;                                            // K-7s who gather
 // Forage, crystals and wood a step, FAST steps a second. Her wood hangs on the length of her best sap alone, so a player far ahead can't skip the ground
 function siteRates(S){
@@ -951,7 +955,7 @@ function siteTick(S, auto){
   const W = S.site, r = siteRates(S); W.forage += r[0]; W.crystal += r[1]; W.wood += r[2];
   for (let i = 0; i < BUILDS.length; i++) {
     const id = BUILDS[i].id; if (W.left[id] > 0 && --W.left[id] === 0 && ++W.lv[id] >= ATTUNE) S.land.att[i] = true;
-    if (auto && S.land.att[i] && W.left[id] === 0) plantSite(S, i);
+    if (auto && W.left[id] === 0 && plantsSelf(S, i)) plantSite(S, i);
   }
   if (wildLeft(S) > 0) {
     W.hit += guardPow(S); const n = STANDS.findIndex(x => x.id === S.land.stand);
@@ -1053,7 +1057,7 @@ function advance(S, ms, hold, see){
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; const was = see && S.trial === '' ? firsts(S) : Infinity;   // a turning won brings the normal game back, and nothing in it is new
     const ret = S.autoRet; pulse(S, hold); n++;   // ret: a switch that turned itself on in this pulse waits for the next, so the Echo root, new with it, gets its points before the first return
     if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game, or to the next turning
-    else if (!hold && eddyGoes(S)) { doWinter(S); coreShare(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
+    else if (!hold && eddyGoes(S)) { doWinter(S); placeAll(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
     else if (ret && S.autoRet && !hold && S.lock !== 'grafts' && !echoRest(S) && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). Under ward-lock echoes can't be spent, so a return would only throw a life away
     if (S.trial === '' && firsts(S) > was) { see.left = left; see.sec = firsts(S) - was > 1 ? coreSeen(S) : 0; break; }
   }
@@ -1073,7 +1077,14 @@ const brings = (S, page) => S.trial !== '' && !!(mainOf(S).tries || {})[page + '
 // it takes the least time in the last two rounds. By the order of the page the last of a round took 1.7 h where the first took 15.6. The list on the page stays by parts
 const NEXT_PAGES = ['gardens', 'roots', 'bark', 'grafts', 'mind'], NEXT = [1, 2, 3].flatMap(r => NEXT_PAGES.map(p => TRIALS.find(x => x.page === p && x.round === r))).concat(TRIALS.filter(x => !x.page));
 const nextTurn = S => NEXT.find(x => !S.tries[x.id] && roundOpen(S, x.id));
-const eddyGoes = S => S.autoEddy && eddySelf(S) && winterDue(S) && winterGain(S) > 0;
+// From orbit on she goes back at home only by an order: S.eddyBy steps of the fire past the furthest the core has been paid for, one of EDDY_BY (owner's pick, 2026-12-29). It starts at 0, off: it is an entry of its own,
+// because S.autoEddy is mostly on by then, from the way to Tessaly or for the turnings. Once core memories set themselves (FREE) there is nothing left for it
+const EDDY_BY = [0, 3, 6, 10];
+const orderOpen = S => S.trial === '' && hasCrossed(S) && arrived(S) && !keeps(S, FREE);
+const orderOn = S => S.eddyBy > 0 && orderOpen(S);
+const eddyGoes = S => (S.autoEddy && eddySelf(S) || S.eddyBy > 0 && S.blaze >= S.buds + S.eddyBy && orderOn(S)) && winterDue(S) && winterGain(S) > 0;
+function setOrder(S, n){ if (!EDDY_BY.includes(n) || !orderOpen(S)) return false; S.eddyBy = n; if (n) placeAll(S); return true; }
+function placeAll(S){ coreShare(S); if (S.land.pts > 0) groundShare(S); }   // the Eddy by itself: what it sets places itself, footholds too
 function turnSwitch(S, k, on){ S[k] = on; if (S.beside.length && turnWon(S)) S.beside[0][k] = on; }
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
 // g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
@@ -1110,7 +1121,7 @@ function trialDone(S){
   const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters, buy = S.buy; goHome(S);
   const w = S.tries[id] || {n:0, set:0, ms:Infinity, eddy:0}, pay = Math.max(0, set - w.set);
   S.pts += pay; S.tries[id] = {n:w.n + 1, set:Math.max(w.set, set), ms:Math.min(w.ms, ms), eddy:w.eddy + eddy, pay, last:ms, news:true};
-  setFree(S); const x = S.autoNext && nextTurn(S); if (x && beginTrial(S, x.id)) S.buy = buy;   // the switch for automatic buying holds on, because nobody may be there to set it. The win is told of from the normal game's list, also while the next one runs
+  setFree(S); if (orderOn(S)) placeAll(S); const x = S.autoNext && nextTurn(S); if (x && beginTrial(S, x.id)) S.buy = buy;   // the switch for automatic buying holds on, because nobody may be there to set it. The win is told of from the normal game's list, also while the next one runs
 }
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
 function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), Math.max(0, BANK_MAX - S.bank)); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
@@ -1167,7 +1178,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   if (is) S.lone = S.lone.filter(id => id !== TI[S.trial].page);
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k], 0, k === 'wounds' ? 1e15 : 1e9));   // wounds: with every turning won a game passes a billion cuts after about 490 h
-  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet; S.autoEddy = o.autoEddy === true; S.autoNext = o.autoNext === true;   // before 0.47.0 there was no autoNext, before 0.46.0 no autoEddy, before 0.30.0 no autoRet: off
+  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet; S.autoEddy = o.autoEddy === true; S.autoNext = o.autoNext === true; S.autoSite = o.autoSite !== false; S.eddyBy = !is && EDDY_BY.includes(o.eddyBy) ? o.eddyBy : 0;   // before 0.47.0 there was no autoNext, before 0.46.0 no autoEddy, before 0.30.0 no autoRet: off
   // rise: returns since the Eddy (before 0.27.0, since the last wintering), for the rings the next one needs. Before 0.26.0 there was none, and the need rose by 0.3 a return: such a game stands at the last step that asks no more than that
   const old26 = !Object.hasOwn(o, 'rise'); const old29 = !Object.hasOwn(o, 'core'); if (!S.big && S.best >= (old26 ? 1e160 : old29 ? 1e173 : ORBIT)) S.best = Math.max(S.best, ORBIT);   // orbit took less before 0.26.0 and before 0.29.0: who had made it keeps that half of the arrival
   if (old26) while (needAt(S.rise + 1) <= NEED_BASE + Math.floor(0.3 * S.returns + 1e-9)) S.rise++; else S.rise = int(o.rise, 0, S.returns);
@@ -1273,7 +1284,7 @@ const hasLand = S => !!S.land && S.land.n > 0;
 const lateLand = S => hasLand(S) && (S.site.y > 2 || S.land.best > 2 * STEPS || BUILDS.some((x, i) => x.from > 2 && S.land.att[i]));   // past the second year: 0.61.0 would cut such a site back to its second year without a word, so it must see a later version
 function plain(S){
   const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:lateLand(S) || S.beside.some(lateLand) ? 9 : hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
-  if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
+  if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 function signed(S){ return JSON.stringify({...plain(S), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. No rule reads it, and loading drops it: it only says where a save has come from
