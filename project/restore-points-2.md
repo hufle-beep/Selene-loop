@@ -1,6 +1,16 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0 and 0.98.0: what older builds up to 0.52.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0 and after it: what older builds up to 0.62.0 do with a newer save.
+
+**Going back past 0.62.0:** a game that has never been past the second year on Tessaly loads as ever. One that has is saved in version 9: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the third year there, or stay on 0.62.0.
+
+**Going back past 0.61.0:** nothing is lost. Older builds skip Tally’s four moments in the Ship log and keep them in the save.
+
+**Going back past 0.60.0:** a game that has not landed on Tessaly loads as ever. One that has is saved in version 8: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the landing there, or stay on 0.60.0.
+
+**Going back past 0.59.0, 0.58.0, 0.57.0 or 0.29.1:** nothing is lost. Before 0.59.0 quick trips through the Eddy pay again, before 0.58.0 there are no sounds, before 0.57.0 the Eddy waits for the player again, and before 0.29.1 its hint comes earlier.
+
+**Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
 
 **Going back past 0.52.0:** a game that has not been in orbit loads as ever. One that has is saved in version 7: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.52.0 there, or stay on 0.52.0.
 

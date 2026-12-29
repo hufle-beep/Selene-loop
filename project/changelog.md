@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Notes alone, still 0.98.0 (2026-12-29): loose ends, colonists, Act IV
+Pick: "1. Loose ends, colonists, Act IV" of https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. The game is the same.
+- **The roadmap:** loose ends first, then the colonists (step 11), Act IV in four parts (12 to 15), the end and finishing (16); phone and sound (10) at any time. 81 of the 98 finds kept as ideas have a step, 17 stay ideas, none is closed.
+- **Found again:** music that changes with the game had fallen out. The line about the browser's Back button in the Android app is gone by itself.
+- **Room in the notes:** the handover stood at 34,994 of 35,000 characters. Details of the Watch went to `measured.md`, the oldest ways back to `restore-points-2.md`.
+- **Step 11 measured again on 0.98.0,** not picked: https://claude.ai/artifact/8Bos1CPprQLwwFZJcvFAFK.
+
 ## 0.98.0 (2026-12-29): root beds and a rising end
 Pick: "1. Root beds and a rising end" of https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; texts by Fable, "Version A everywhere" after a first look.
 - **The root beds** hurry the next K-7 by 8% for each K-7 there, in place of 4%. Until now orbit and the turnings came sooner without that post. Now the turnings are shorter with it, and orbit takes as long with and without.
