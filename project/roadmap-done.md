@@ -2,6 +2,16 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Step 6 closed without a build, still 0.95.0 (2026-12-29)
+Selene stops growing until Act IV (owner), after the options in https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj. As it stood in the roadmap:
+
+### 6. Old pages grow again
+- **Old sections open again** (N18), **growth with two keys** (N19), **sap, deadwood and echoes combined** (N20), **lasting copies of a slot** (N72), **a board of memories** (N15), **companions who remember** (N22), **a slot board for gifts** (N27), **powers with a store** (N26), **working modes** of the fire (N40), **growth by strangeness** (N49), **a trait that never starts over** (N50), **a bonus for breadth** (N70).
+- **Husks for every page, with a centre** (W17):
+- **Waits for Act III: husks for all of Selene** (owner's pick, 2026-12-24; measurements in the shared folder, `husks-selene/`): a category for each tab and resource, with several levels each. Since 0.29.0 husks strengthen the Thorns alone until Tessaly, and the core holds what they gave Selene; upgrades for all of her would come after Tessaly.
+- **Pictures first:** every painted place in the menus is taken, so new upgrades need new pictures, drawn on the owner's computer. Core memories that let an old upgrade work twice (N72) need none.
+- Categories for pulse speed, K-7 growth, study points and echoes did almost nothing after Tessaly (0.29.3).
+
 ## Closed without a build, still 0.95.0 (2026-12-29)
 Pick "Close step 5, keep finds for Act IV" (owner), after the options in https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM. As it stood in the roadmap:
 

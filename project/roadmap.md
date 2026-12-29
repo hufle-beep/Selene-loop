@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.95.0, steps 1 to 5 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.95.0, steps 1 to 6 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-29 (0.95.0, steps 1 to 5 done). **The game runs at double 
 - **The test on a real phone:** battery and heat after 0.29.4, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## Before the colonists wake
-In orbit, with every switch on, the old pages stand still (0.91.0, 72 h at home): every upgrade of the Bark, studies and memory with a last level is full on arrival, only New bark, The remainder and All hands still rise, 1.4 billion husks lie unused, and the Watch has no fight left, which stays so (owner, 2026-12-29).
+In orbit, with every switch on, the old pages stand still (0.91.0, 72 h at home): every upgrade of the Bark, studies and memory with a last level is full on arrival, only New bark, The remainder and All hands still rise, 1.4 billion husks lie unused, and the Watch has no fight left. Both stay so until Act IV (owner, 2026-12-29).
 
 ### 1. Log, words and small repairs
 Done with 0.92.0; what was not picked is under the ideas.
@@ -29,11 +29,7 @@ Done with 0.95.0; what was not picked is under the ideas.
 Closed without a build (owner, 2026-12-29): the Watch stops once the hive is loose. Its finds wait for Act IV, under the ideas.
 
 ### 6. Old pages grow again
-- **Old sections open again** (N18), **growth with two keys** (N19), **sap, deadwood and echoes combined** (N20), **lasting copies of a slot** (N72), **a board of memories** (N15), **companions who remember** (N22), **a slot board for gifts** (N27), **powers with a store** (N26), **working modes** of the fire (N40), **growth by strangeness** (N49), **a trait that never starts over** (N50), **a bonus for breadth** (N70).
-- **Husks for every page, with a centre** (W17):
-- **Waits for Act III: husks for all of Selene** (owner's pick, 2026-12-24; measurements in the shared folder, `husks-selene/`): a category for each tab and resource, with several levels each. Since 0.29.0 husks strengthen the Thorns alone until Tessaly, and the core holds what they gave Selene; upgrades for all of her would come after Tessaly.
-- **Pictures first:** every painted place in the menus is taken, so new upgrades need new pictures, drawn on the owner's computer. Core memories that let an old upgrade work twice (N72) need none.
-- Categories for pulse speed, K-7 growth, study points and echoes did almost nothing after Tessaly (0.29.3).
+Closed without a build (owner, 2026-12-29): Selene stops growing here, and grows again in Act IV. Its finds wait there, under the ideas.
 
 ### 7. Every passage different
 - **Weather of the current** (N43), **one question per passage** (N29), **choose a strength at birth** (N51), **goals from a small list** (N54), **planting for the next passage** (N35), **a relic of the last voyage** (N36), **compost** (N37), **pairs where one closes the other** (N16), **free new order at each reset** (N17), **hard feats in one passage** (N4), **hints that open with time** (N68), **another age, another look** (W29).
@@ -67,6 +63,7 @@ Its shape is the owner's to decide. What the owner has said so far:
 - **The trial of 2026-12-24:** eight depths, each harder than the last. The easiest setting mapped all in 1.6 h, a harder one took 44 h (0.29.3, always open); the next try lies between. Numbers and scripts: `act3-structure/`.
 - **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
 - **Planned as a story beat of Act IV (owner, 2026-12-29):** the boarders are confined to the Eddy and cannot leave it, until they follow Selene out and finally learn of the wider universe.
+- **Planned as a point or story beat of Act IV (owner, 2026-12-29):** Selene stops growing until then. The awakened colonists devise ways to let her grow bigger, into a warship or mother ship, or grow others based on her. The exact shape is not decided.
 - The boarders can't leave the Eddy, and the anomaly on the chart of the system is unexplained (0.54.0).
 - To look at there: traits, warnings, regions to guard.
 - **To settle there:** an early idea of the owner's (2026-12-23) had invaders reach the planet from a direction the Eddy does not touch. Later the same day the owner decided that boarders can't leave the Eddy.
@@ -77,6 +74,7 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **Trips deeper into the Eddy:** W2, W5, W7, W18, W26, W30, W35, faster until she is where she was (N30), the faster passage pays more (N32).
 - **A ship with weapons:** W3, W10, W16, W19, W20, W27, merging (N39).
 - **The boarders who follow her out, in Act IV** (measured for step 5 on 0.95.0, https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM): **traits** (N8), **stances** (N9), **a warning before a heavy blow** (N10), **preparing for a fight** (N11), **a foe met often is easier** (N12), **a gentler fall** (N13), **patrols with the result known** (N14), **falling teaches** (N48), **a passage without a fall** (N71), **a place gives two things** (W14). No patrols and no remembered fights before that (owner).
+- **Selene grows again, in Act IV** (measured for step 6 on 0.95.0, https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj): **old sections open again** (N18: a second ring of levels in the old bowls was the only part that kept the pages busy), **growth with two keys** (N19), **sap, deadwood and echoes combined** (N20), **lasting copies of a slot** (N72), **a board of memories** (N15), **companions who remember** (N22), **a slot board for gifts** (N27), **powers with a store** (N26), **working modes** of the fire (N40), **growth by strangeness** (N49), **a trait that never starts over** (N50), **a bonus for breadth** (N70), **husks for every page, with a centre** (W17; the owner’s pick of 2026-12-24, `husks-selene/`; needs fights that bring husks). Every painted place in the menus is taken: new upgrades need new pictures.
 - **Foes beyond the Watch:** W4, W6, W8, W11, W15, W21-W23, W28, W34.
 - **The end of the story:** W9, W24, W25, W31, W32.
 - **More kinds of lasting points:** N31. **A choice that can block a goal:** a warning before it (Q27).
@@ -99,11 +97,10 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 | Place | Finds |
 |---|---|
 | Built, some in another form | Q2-Q4, Q7-Q12, Q15, Q17-Q21, Q25, Q26, Q29, Q31, Q32, Q41, U1-U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W12, W13, W36 |
-| Step 6 | N15, N18-N20, N22, N26, N27, N40, N49, N50, N70, N72, W17 |
 | Step 7 | N4, N16, N17, N29, N35-N37, N43, N51, N54, N68, W29 |
 | Step 8 | Q28, V1, V3-V6, V8, V11, V12 |
 | Step 10 | Q34 |
-| Ideas | Q5, Q6, Q14, Q16, Q22-Q24, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N8-N14, N24, N30-N34, N39, N41, N42, N46-N48, N52, N53, N55, N57, N60, N62, N64, N71, W2-W11, W14, W15, W16, W18-W28, W30-W35 |
+| Ideas | Q5, Q6, Q14, Q16, Q22-Q24, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N8-N15, N18-N20, N22, N24, N26, N27, N30-N34, N39-N42, N46-N50, N52, N53, N55, N57, N60, N62, N64, N70-N72, W2-W11, W14-W28, W30-W35 |
 | Closed | Q35, Q37, Q40, N56, N58, N59, N61, N63, N65, N66, W37-W41 |
 
 ## Looked at and dropped

@@ -2,6 +2,11 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Notes alone, still 0.95.0 (2026-12-29): Selene stops growing until Act IV
+The owner's answer to the options in https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj: none of them. The game is the same.
+- **Owner:** Selene stops growing. Planned as a point or story beat of Act IV: the awakened colonists devise ways to let her grow bigger, into a warship or mother ship, or grow others based on her. The exact shape is not decided.
+- **The 13 finds of step 6** wait there with their numbers; those stand in `measured.md`.
+
 ## Notes alone, still 0.95.0 (2026-12-29): the Watch stops with the hive
 Pick: "Close step 5, keep finds for Act IV", after the options in https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM. The game is the same.
 - **Owner:** the boarders are confined to the Eddy, so no fights after the hive. That they follow Selene out is planned as a story beat of Act IV.
