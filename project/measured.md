@@ -459,3 +459,11 @@ A new game with visits of 10 minutes every 3 hours from 8:00 to 23:00, order at 
 - **An order already due** when it is picked acts at the next pulse; the page says how far past the fire stands.
 - **Above 60 times through** core memories set themselves, and the order goes from the page.
 - `eddyBy` and `autoSite` stand in a save only when they differ from Never and on, so the save version stays.
+
+## The Watch, details
+Moved word for word from `handover.md` after 0.98.0.
+- Six `GROUNDS` of `WAVES` 20 fights with `PACK` 10 boarders; the last is `STRONG` x3. Three are aboard Selene, three in the hive ship (`hive:true`, from `HIVE` on). When she is clear the hive ship opens, when the hive's nerve is cut (`hiveLoose`) the fight is over.
+- `watchTick` plays one second, `watch` as many as have passed at a pulse, so time away gives the same. A fallen Thorn rests `REST` 30 s, and the ground starts over. Strength, strikes and husks per fight are in `FOES`, the Thorn in `THORN`.
+- `HUSKS`: hooks, plates and salve, for the Thorns alone since 0.29.0 (x1.12 a level, 10 g and x1.2 each); each level of plates and salve also strikes x1.04 (`SPUR`, 0.79.0). The Contested Boughs in the core (`nerve`) also give the Thorns x1.25 a level and one more count for each pulse.
+- `autoHusk` comes with the Watch since 0.54.0 (`autoHuskOpen`) and stays through the Eddy. `huskNext`: the cheapest first, with hooks at `HOOK_FIRST` .2 of their price since 0.71.0, so husks can lie waiting for the next hook (`ready` lights no dot then). 
+- After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.

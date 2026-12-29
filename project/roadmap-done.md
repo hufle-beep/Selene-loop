@@ -2,6 +2,92 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## The order "Groundwork, then new play", until 0.98.0 (2026-12-29)
+Word for word as it stood before the owner's pick "1. Loose ends, colonists, Act IV" of https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. What is open there stands in `roadmap.md`, with its new place.
+
+Last updated: 2026-12-29 (0.98.0, steps 1 to 9 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+
+### Before the colonists wake
+In orbit, with every switch on, the old pages stand still (0.91.0, 72 h at home): every upgrade of the Bark, studies and memory with a last level is full on arrival, only New bark, The remainder and All hands still rise, 1.4 billion husks lie unused, and the Watch has no fight left. Both stay so until Act IV (owner, 2026-12-29).
+
+#### 1. Log, words and small repairs
+Done with 0.92.0; what was not picked is under the ideas.
+
+#### 2. Numbers and forecasts
+Done with 0.93.0; what was not picked is under the ideas.
+
+#### 3. Tools for building
+Done with 0.94.0; what was not picked is under the ideas.
+
+#### 4. WARDEN's orders
+Done with 0.95.0; what was not picked is under the ideas.
+
+#### 5. The Watch gets work again
+Closed without a build (owner, 2026-12-29): the Watch stops once the hive is loose. Its finds wait for Act IV, under the ideas.
+
+#### 6. Old pages grow again
+Closed without a build (owner, 2026-12-29): Selene stops growing here, and grows again in Act IV. Its finds wait there, under the ideas.
+
+#### 7. Every passage different
+Done with 0.96.0; what was not picked is under the ideas.
+
+#### 8. Story, and what is known
+Done with 0.97.0; what was not picked is under the ideas.
+
+#### 9. Balance
+Done with 0.98.0; what was not picked is under the ideas.
+
+#### 10. Phone and sound
+Can come at any time, once the owner's test on the phone is done.
+- **Own refresh rate** (Q34). **A switch for each sound:** seven more, over 400 px in Settings; two, for feats and stories, cover 70%. **Music for each act:** 1.6 MB a track, made on the owner's computer.
+- **Android 16 and the back button:** once the app names `targetSdk` 36, Android stops asking it at Back (`onBackPressed`), so that step needs the newer way. A test holds the number until then.
+
+### The colonists wake, then Act IV
+Act III so far (0.60.0 to 0.62.0): owner's pick "One site, five years"; plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder. The voyage's 480 years are used up at Tessaly, and all 3,112 sleep until everything stands (owner, 2026-12-26).
+
+#### 11. The colonists wake
+Four options are measured and not picked (0.91.0): https://claude.ai/artifact/J5qH9f9tjaEM53sMZXKLKL; scripts: `colonists-wake/`. Their hours are measured again after step 9. A page of their own fits on the ground's bar.
+
+#### 12. Act IV
+Its shape is the owner's to decide. What the owner has said so far:
+- **Farming the Eddy, for later chapters (owner, 2026-12-23; the owner decides the structure of Act III first):** once the colony stands, Selene farms the Eddy and grows into its mothership and warship. Its bonuses: more levels to unlock in every upgrade category, one more growth, and maybe a category for weapon systems and a starfighter bay. Husk upgrades should also reach the growths somehow, maybe through a central node that makes everything else more efficient (Act III).
+- **Sap past 1.3e600 first:** it needs a new save version. The ceiling matters only with all 23 turnings won, after about five days at home (0.63.0).
+- To look at there: depths with a rule each, the hull with places for weapons, patrols, standing orders for WARDEN.
+- **The trial of 2026-12-24:** eight depths, each harder than the last. The easiest setting mapped all in 1.6 h, a harder one took 44 h (0.29.3, always open); the next try lies between. Numbers and scripts: `act3-structure/`.
+- **For Act III or a later story (owner, 2026-12-23, to be worked out later):** the boarders live in the Eddy, their home system is in it. They are powerful, but cannot leave it and know nothing of the wider universe. If its source were neutralised, or if they overcame its effect, maybe by learning from Selene to use the resets, they would be a massive threat. One way it could happen: Selene is sent back into the Eddy to farm the boarders and use its nature. She has mapped it and does not necessarily start over, and some of them follow her out into the universe.
+- **Planned as a story beat of Act IV (owner, 2026-12-29):** the boarders are confined to the Eddy and cannot leave it, until they follow Selene out and finally learn of the wider universe.
+- **Planned as a point or story beat of Act IV (owner, 2026-12-29):** Selene stops growing until then. The awakened colonists devise ways to let her grow bigger, into a warship or mother ship, or grow others based on her. The exact shape is not decided.
+- The boarders can't leave the Eddy, and the anomaly on the chart of the system is unexplained (0.54.0).
+- To look at there: traits, warnings, regions to guard.
+- **To settle there:** an early idea of the owner's (2026-12-23) had invaders reach the planet from a direction the Eddy does not touch. Later the same day the owner decided that boarders can't leave the Eddy.
+
+### Ideas, and what each waits for
+Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it waits for is there.
+- **Awake colonists:** a wonder (N53), rules of the house (N41; as measured one rule is always right), pacts (N42), mood of the crew (N62), a plan for the day (Q39), a market (N64).
+- **Trips deeper into the Eddy:** W2, W5, W7, W18, W26, W30, W35, faster until she is where she was (N30), the faster passage pays more (N32).
+- **A ship with weapons:** W3, W10, W16, W19, W20, W27, merging (N39).
+- **The boarders who follow her out, in Act IV** (measured for step 5 on 0.95.0, https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM): **traits** (N8), **stances** (N9), **a warning before a heavy blow** (N10), **preparing for a fight** (N11), **a foe met often is easier** (N12), **a gentler fall** (N13), **patrols with the result known** (N14), **falling teaches** (N48), **a passage without a fall** (N71), **a place gives two things** (W14). No patrols and no remembered fights before that (owner).
+- **Selene grows again, in Act IV** (measured for step 6 on 0.95.0, https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj): **old sections open again** (N18: a second ring of levels in the old bowls was the only part that kept the pages busy), **growth with two keys** (N19), **sap, deadwood and echoes combined** (N20), **lasting copies of a slot** (N72), **a board of memories** (N15), **companions who remember** (N22), **a slot board for gifts** (N27), **powers with a store** (N26), **working modes** of the fire (N40), **growth by strangeness** (N49), **a trait that never starts over** (N50), **a bonus for breadth** (N70), **husks for every page, with a centre** (W17; the owner’s pick of 2026-12-24, `husks-selene/`; needs fights that bring husks). Every painted place in the menus is taken: new upgrades need new pictures.
+- **Passages, not picked at step 7** (measured on 0.95.0, https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS): **weather of the current** (N43, can follow the strengths), **a relic of the last voyage** (N36) and **planting for the next passage** (N35), **compost** (N37), **pairs where one closes the other** (N16), **free new order at each reset** (N17), **goals from a small list** (N54), **hard feats in one passage** (N4), **hints that open with time** (N68). Open, options later: several strengths at once, a strength for the trips in orbit, colours for turnings with several parts struck, changing the strength for turnings that begin by themselves without starting one by hand.
+- **Stories, not picked at step 8** (measured on 0.96.0, https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr): **old moments told again** (V1: 1,238 entries in the turnings are word for word those from home), **her own chronicle** (V8: most of it is the table on the Eddy’s page; all 134 passages would add 17,400 characters to the save), **meanwhile, elsewhere** (V6: year 120 alone is safe to tell), **a choice that asks nothing** (V12: with the colonists). **What the likeness means** stays open (owner); L2, that Selene does it too, is the next step whenever one is wanted. Open, options later: stories while she waits in orbit with every turning won.
+- **Foes beyond the Watch:** W4, W6, W8, W11, W15, W21-W23, W28, W34.
+- **The end of the story:** W9, W24, W25, W31, W32.
+- **More kinds of lasting points:** N31. **A choice that can block a goal:** a warning before it (Q27).
+- **A form without hand play:** N33 and N34 if WARDEN tends them, N46 if it spares time away, unspent points (N52), rare finds in a fixed order (N55), side games (N57), one of five events (N60).
+- **The owner's word:** what closed things ask for (Q22). **Other players in a browser:** keyboard shortcuts (Q36). **Many layouts:** own notes (Q38).
+- **The next new kind of work:** names that change with mastery (V9): 39 names, up to 93 places in other texts would follow (0.91.0). **New marks, from WARDEN's orders or the colonists:** a line at a crossing (V7): with today's marks, 13 lines leave the longest silence at 1.9 h.
+- **Stories that repeat:** one line for all stray turnings (part of Q31): 1,062 px once all are won.
+- **After a second landing** a story first told in its second year stands under "Tessaly, year 1": the log does not know better (0.92.0, seen in the review, not played).
+- **The calendar of a trip:** its steps beside the last and the quickest trip (Q33, W33). Needs a new save version, 4 to 39% more save (0.92.0). Not part of step 7.
+- **The Watch foretold:** the result of a fight known beforehand (right in 29 of 30 moments, 0.92.0), difficulty in words (Q30), the weakest point before a big step (Q14). With at most one fall on the way to orbit there is little to warn of; to look at again in Act IV.
+- **The same page before every reset** (Q5): one form for the three questions. **A list for husks** (rest of Q10).
+- **The browser’s Back button** is named in “What is new” of 0.92.0 also in the Android app, where that line means nothing. Open, options later.
+- **Tools not picked at step 3** (0.94.0): **48 hours away** worked out in 15.5 s in place of 22.4, tried, changes the rules' code; **faults in the part that keeps saves**, 162 of 198 places left, about 2 h 20 min, one gap known (choosing a safety copy for a save that can't be opened); **the browser checks on GitHub**, a pull request would wait about 4 to 5 minutes, worked out.
+- **Orders not picked at step 4** (measured on 0.94.0, always open orbit 4.90 h): **kept layouts** (Q6), 12 for Roots 4.85 to 6.15 h, 13 for K-7s 4.74 to 5.39 h, nothing with visits; in the core three times the weight on sap and twice on Everything gives 1e285 sap after a day in orbit in place of 1e275; fits ship weapons. **Something to save for** (Q16): none of 26 upgrades held first helps. **Take back the last choice** (Q23): missing for memories, the Bark, core memories, footholds and the landing. **A trial copy** (Q24): 12 h ahead take 6.4 s. **Hands for WARDEN** (N24): one hand, orbit 4.37 to 4.82 h, fits the awake colonists. **Routes that play again** (N47): 5.65 h for Roots, 4.89 for K-7s. **The Eddy’s order given ahead:** orbit with visits 5.57 h in place of 6.87 or 12.85, but the game would name the Eddy early.
+- **Balance, not picked at step 9** (measured on 0.97.0, https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W): **Level decks that strengthen everything**, 1e284 sap in place of 1e275 after a day in orbit and 1e391 in place of 1e378 with every turning won; waits for Act IV with the rest of her growing. **The cheapest memory first:** all 23 turnings in 121.2 h in place of 122.2, orbit and sap the same. Open, options later: the third turning of Roots, Bark, Grafts and WARDEN takes 4.7 to 5.2 h, less than the second (6.4 to 7.3); five upgrades save less than a minute on the way to orbit (Level decks, Banked beds, Guarded coals, plates, salve).
+- **Seen in the review of 0.98.0,** open, options later: in Sparse wood New bark and Nurse logs stop at level 15 for the last 20 minutes, while the help says they have no last level; a turning cut on loading counts K-7s that were already heard at the listening roots as new until the next return (since 0.77.0, only after Move all); the lines of What is new name late turnings to a player just in orbit.
+- **Small ones, with little gain today:** headings inside the FAQ (35 of 39 questions move down), more stops in time away (nine gain 0.16 h), all lists on one page (1,803 to 2,029 px), a list for the fire (its page shows it), advice to return at once in orbit (one step of the fire at most).
+
 ## Done with 0.98.0 (2026-12-29)
 Pick "1. Root beds and a rising end" of https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W. Half the roots has settled by itself (6.6 to 7.1 h always open, with every strength), and listening roots filled 4 later gain nothing any more: both closed. As it stood in the roadmap:
 

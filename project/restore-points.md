@@ -6,7 +6,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
-**The notes of 2026-12-27 to 2026-12-29** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0 and 0.95.0, there with steps 5 and 6 closed; the slower old saves, still 0.90.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
+**The notes of 2026-12-27 to 2026-12-29** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
 **Going back past 0.98.0:** nothing of the game is lost. The save is the same; the root beds hurry the next K-7 by 4% again, and six late turnings leave as much as before. In one of those still under way levels can be bought again, but those 0.98.0 cut on loading stay gone.
 
@@ -60,17 +60,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.62.1:** nothing is lost. Older builds drop the mark in the save, and a second tab on the same slot is as risky as before.
 
-**Going back past 0.62.0:** a game that has never been past the second year on Tessaly loads as ever. One that has is saved in version 9: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the third year there, or stay on 0.62.0.
-
-**Going back past 0.61.0:** nothing is lost. Older builds skip Tally’s four moments in the Ship log and keep them in the save.
-
-**Going back past 0.60.0:** a game that has not landed on Tessaly loads as ever. One that has is saved in version 8: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the landing there, or stay on 0.60.0.
-
-**Going back past 0.59.0, 0.58.0, 0.57.0 or 0.29.1:** nothing is lost. Before 0.59.0 quick trips through the Eddy pay again, before 0.58.0 there are no sounds, before 0.57.0 the Eddy waits for the player again, and before 0.29.1 its hint comes earlier.
-
-**Going back past 0.54.0:** older builds load the save, but drop a chart under way, and Tessaly no longer waits for the hive.
-
-**Going back past 0.52.0 or anything older:** `restore-points-2.md`.
+**Going back past 0.62.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
