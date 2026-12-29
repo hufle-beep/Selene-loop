@@ -141,3 +141,29 @@ test('faults for the part of the screen that keeps saves go there alone, and onl
   const {places, TESTS} = require('../tools/mutateapp.js'), src = read('js/app.js'), all = places(src); assert.ok(all.length > 150, all.length); assert.ok(all.every(x => src.slice(x.at, x.at + x.a.length) === x.a && x.at > src.indexOf('/* ----- saves ----- */') && x.at < src.indexOf('/* ----- pop-ups ----- */')));
   assert.equal(places(src, new Set([all[0].line])).every(x => x.line === all[0].line), true); assert.equal(places(src, new Set()).length, 0); for (const g of TESTS) assert.ok(read('tests/browser.js').includes(`'${g}'`), g);
 });
+// 0.94.0: the tables of tools/balance.js and the prices of tools/price.js (owner's pick "The tables, and two repairs")
+test('the shares of every source of sap add up to what the rules say, in every test save', () => {
+  const B = require('../tools/balance.js'), all = B.saves(); assert.ok(all.length >= 47); for (const [n, S] of all) { const r = B.sources(S); assert.ok(r.off < 1e-6, `${n}: off by ${r.off}. A new factor in sapMult or allV needs a line in factors`); assert.ok(r.list.every(x => Number.isFinite(x[1])), n); }
+  const S = R.fromSave(JSON.parse(read('tests/fixtures/v2-tessaly.json'))), was = B.sources(S).all; S.mem.sap--; assert.ok(B.sources(S).all < was);
+  const mult = read('js/rules.js').match(/^const sapMult = .*$/m)[0], every = B.factors(S); assert.equal(Object.keys(every).length, new Set(Object.keys(every)).size); assert.ok(mult.includes('featV(S)') && Object.keys(every).length === 20);
+});
+test('the table of fights: every way to share husks, the switch as in the game, and no ground quicker than a boarder a second', () => {
+  const {layouts, fight} = require('../tools/balance.js'), l = layouts(); assert.equal(l.length, 66); assert.equal(new Set(l.map(String)).size, 66); assert.ok(l.every(w => w.reduce((a, b) => a + b) === 10 && w.every(x => x >= 0)));
+  const own = fight(3, null), S = R.newGame(0); S.sec = S.coreSec = R.WATCH; S.core.nerve = 3; let t = 0; while (!R.hiveLoose(S)) { R.watchTick(S, true); t++; } assert.equal(own.t, t); assert.equal(own.falls, S.fight.falls);
+  for (const r of [own, fight(3, [6, 2, 2])]) { assert.equal(r.each.length, R.GROUNDS.length); assert.equal(r.each.reduce((a, b) => a + b), r.t); assert.ok(r.each.every(x => x >= R.WAVES * R.PACK)); } assert.ok(fight(3, [0, 10, 0]).t > own.t);
+});
+test('first times: what is there is named once, and the longest time with nothing new is found', () => {
+  const {there, gap} = require('../tools/balance.js'), S = R.fromSave(JSON.parse(read('tests/fixtures/v2-tessaly.json'))); for (const x of [R.newGame(0), S]) { const n = there(x).map(x => x[0]); assert.equal(new Set(n).size, n.length); }
+  assert.deepEqual(there(R.newGame(0)), [['section Seedling Vaults', true]]); assert.ok(there(S).some(x => x[0] === 'section Tessaly') && there(S).some(x => x[0] === 'memory Level decks')); assert.deepEqual(gap([['a', 0], ['b', 5], ['c', 30], ['d', 31]]), [25, 'b', 'c']);
+});
+test('one thing left out: never bought, placed or manned, whole systems too, and the table sorts by the hour', () => {
+  const B = require('../tools/balance.js'), run = ids => JSON.parse(require('child_process').execFileSync(process.execPath, ['-e', `const B = require('./tools/balance.js'), {R, play} = require('./tools/bot.js'); B.leaveOut(${JSON.stringify(ids)}); const S = R.newGame(0), posts = ${JSON.stringify(ids)}.length > 1, adv = R.advance; R.advance = (T, d, h) => { if (posts) T.lock = 'gardens'; return adv(T, d, h); }; play('open', {state:S, fire:1, button:true, maxH:3}); console.log(JSON.stringify({bark:S.bark, mem:S.mem, crew:S.crew, root:S.life.graft, sec:S.sec}))`], {cwd:root}).toString());
+  const a = run(['bark.resin']), p = run(B.LISTS.posts.map(x => 'posts.' + x.id)); assert.equal(a.bark.resin, 0); assert.ok(a.bark.knife > 0 && a.sec >= 3, JSON.stringify(a)); assert.ok(Object.values(p.crew).every(x => x === 0) && p.sec >= 4, JSON.stringify(p));
+  assert.throws(() => B.leaveOut(['bark.nothing']), /nothing is called/); const t = B.things(); assert.equal(new Set(t).size, t.length); assert.ok(t.length >= 63 && t.includes('core.all') && t.includes('posts.desk'));
+  const rows = B.withoutTable([['with everything', [36e5]], ['x', [108e5]], ['y', [72e5, 72e5]], ['z', [null]]]); assert.match(rows[1], /y .*2\.00 .*\+60 min/); assert.match(rows[2], /x .*3\.00/); assert.match(rows[3], /z .*not within/);
+});
+test('a price worked back from an hour: near to the minute, and the rules stay as they are', () => {
+  const {price} = require('../tools/price.js'), x = R.SECTIONS[2], was = R.SECTIONS.map(x => x.at), r = price(2, .5); assert.ok(r.near && Math.abs(r.got - .5) <= 1 / 60 && r.now < .5 && r.exp > Math.log10(x.at), JSON.stringify(r)); assert.deepEqual(R.SECTIONS.map(x => x.at), was);
+  const far = price(2, 3); assert.ok(far.near && far.exp > 2 * Math.log10(x.at), 'also far past twice the power of ten of today: ' + JSON.stringify(far));
+  assert.equal(price(2, .01).near, false); assert.throws(() => price(0, 1)); assert.throws(() => price(2, 0)); assert.deepEqual(R.SECTIONS.map(x => x.at), was);
+});

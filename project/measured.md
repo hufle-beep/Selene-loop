@@ -290,6 +290,7 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 
 ## The oldest finds of the cold reviews, moved from the checklist on 2026-12-27
+- 0.10.0 (cold review): averages that hide a jump at the evening's edge; players who do almost nothing at the start.
 - 0.9.0 (cold review): automation that goes on paying for something that has stopped working; a story text that names a switch some players don't have yet; a new factor shown in one place and tested only there.
 - 0.8.0 (cold review): a switch that only adds and never moves is beaten by taking all back by hand; a rule that only runs on an action misses saves that already meet it; a goal tied to one section number when a game can skip past it.
 - 0.2.0 (planted faults): effect texts and a return at exactly the rings needed had no test.
@@ -376,3 +377,23 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Moments missed after orbit** (0.92.0): none in 36 h at the site, 48 h in the Eddy and 24 h in each of seven turnings.
 - **The Watch foretold** (0.92.0): right in 29 of 30 moments, but there are 0 to 1 falls on the way to orbit. **A calendar of every step:** a new save version, 4 to 39% more save.
 - Scripts and results: `numbers-forecasts/` in the shared folder.
+
+## Stray turnings, details (moved word for word from the handover with 0.94.0)
+- **On screen** (0.82.0) nothing is a "round": `trialCards` makes one card a part, a tab (`selR`) for each share left (`leftOf`). Won ones are grey (`.won`, 0.83.0).
+- **Rewards count in thirds:** `thirds(S, page)` is 0 to 3, the rounds won; a goal of 0.35.0 (`S.lone`) counts as 3. `S.tries[id]`: `n`, `set` (most core memories), `ms` (best), `eddy`, `pay`, `last`, `news` (orbit reached, not told yet).
+- **Every round won makes everything 5% stronger** (0.40.0): `roundsWon` counts `S.tries`, `allV` takes `roundV` of it. Repeats and pages won whole as `S.lone` add nothing. Inside a challenge its own page's rounds don't count: `beginTrial` leaves them at home.
+- **Every group finished makes a pulse count once more** (0.43.0): `GROUPS` lists the eleven, `groupsWon` counts those won whole by `S.tries` alone (`S.lone` finishes none), and `pulseN` multiplies all of its count by 1 + that. Nothing is in the save. A pulse can count hundreds of times, so what spends it must take many at once (K-7s: one a pulse, seconds in all).
+- **Switches that come along** (0.47.0): a part's first round won brings its switch (`BRINGS`) into later turnings as it stands at home; `brings` opens it there, and with Roots all growths buy themselves. Half of each memory won also brings `S.autoRet` (0.48.0): `autoRetOpen` holds there from the first return on. **The next turning:** with `S.autoNext`, `trialDone` begins `nextTurn` at once, by `NEXT`: Gardens, Roots, Bark, Grafts, WARDEN in each of the first three rounds (0.79.0). So `news` may wait at home (`mainOf`) while another turning runs: ask that game for what was won.
+
+## The Eddy, details (moved word for word from the handover with 0.94.0)
+- **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. 
+- **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words.
+
+## The balance in tables, two tabs at once (0.94.0)
+- **Fights:** the switch takes 2,082, 1,522 and 1,310 s through all grounds with 0, 3 and 6 levels of the Contested Boughs in the core; the best of 66 layouts 1,964, 1,516 and 1,308. A ground takes 200 s at least, a boarder a second.
+- **Orbit** always open 4.87 h, without the switches for returns and the Eddy 6.16, with visits 6.87 (from 8:00) and 12.85 (from 22:00). There 7.18 h pass with nothing new.
+- **Left out:** the core 12.4 h, all posts 16.2, the Bark 23.2, studies 35.8, memories 45.2; roots or husks: no orbit in 120 h. Alone, Shared thought 25.8 and Thorn hooks 13.9; everything else 4.8 to 7.1. The root beds post out: 7 minutes sooner; the Echo root out: 3, about as much as three equal runs differ.
+- **All posts out** is played with the K-7s waiting, as under the old ward-lock: without any post `crewFlow` has nowhere to send them.
+- **Two tabs at once:** both stopped in 15 of 20 tries. The winner heard the loser's last save and took it for a newer game. After more than `JUST` it still stops: by then it has played on, and the other save could be the older one. It also stops when the answer comes later than that, or when the slot is empty, damaged or from a later version. Replacing a game while the question is open says "Nothing was changed" with the wrong reason (cold review, not repaired).
+- **A forced halt:** a pop-up that closes before the tap held `clear` for 30 s, 4 of 4 times; it now looks again after 2 s.
+- **Tried, not picked:** asking for memories only when something changed takes 31% off 48 hours away (22.4 to 15.5 s), all 47 test saves the same after 3 h. Scripts, both trials: `building-tools/` in the shared folder.
