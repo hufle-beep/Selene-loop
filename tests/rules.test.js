@@ -301,7 +301,7 @@ test('every pulse upgrade does what its text says, and no pulse is shorter than 
 const D = f => G(S => { S.sec = 4; f && f(S); });   // the gardens are open
 test('seedlings grow by themselves in the open gardens, each after more pulses than the last', () => {
   const S = D(); assert.equal(R.tendReq(S), 4000); for (let i = 0; i < 3999; i++) R.pulse(S); assert.deepEqual([S.free, S.tp], [0, 3999]); R.pulse(S); assert.deepEqual([S.free, S.tp], [1, 0]); assert.equal(R.tendReq(S), 4480);
-  assert.equal(R.tendReq(D(S => { S.free = 1; S.crew.beds = 9; })), Math.round(4000 * Math.pow(1.12, 10) / Math.pow(1.04, 9)));   // the nine at the root beds help with the next
+  assert.equal(R.tendReq(D(S => { S.free = 1; S.crew.beds = 9; })), Math.round(4000 * Math.pow(1.12, 10) / Math.pow(1.08, 9)));   // the nine at the root beds help with the next
   const T = D(S => { S.sec = 3; }); for (let i = 0; i < 4100; i++) R.pulse(T); assert.deepEqual([T.free, T.tp], [0, 0]);   // not before the door is open
   const F = D(S => { S.crew.beds = 99; S.tp = 1e9; }); R.pulse(F); assert.deepEqual([R.crewAll(F), F.tp], [99, 1e9]);   // 99 beds, no more
   const Z = D(S => { S.crew.beds = 98; S.tp = 1e9; }); R.pulse(Z); assert.equal(R.crewAll(Z), 99);
@@ -1187,9 +1187,9 @@ test('Bark plates and Resin salve each make the strike 4% stronger a level, and 
   near(at({plate:5}), [n[0] * 1.04 ** 5, n[1] * 1.12 ** 5, n[2]]); near(at({salve:7}), [n[0] * 1.04 ** 7, n[1], n[2] * 1.12 ** 7]); near(at({hook:4, plate:2, salve:3}), [n[0] * 1.12 ** 4 * 1.04 ** 5, n[1] * 1.12 ** 2, n[2] * 1.12 ** 3]);
   assert.ok(at({hook:300, plate:300, salve:300}).every(isFinite));
 });
-test('Pod reserve and the K-7s at the sap lines, the root beds and the listening roots make K-7s grow faster, those at the other posts do not', () => {
+test('Pod reserve and the K-7s at the sap lines, the root beds and the listening roots make K-7s grow faster, the root beds twice as much, those at the other posts do not', () => {
   const v = f => R.tendSpeed(D(f)), n = v(), is = (f, x) => assert.ok(Math.abs(v(f) / n / x - 1) < 1e-9, String(f)); is(S => { S.mem.store = 1; }, 1.05); is(S => { S.mem.store = 6; }, 1.05 ** 6);
-  is(S => { S.crew.sapline = 3; }, 1.04 ** 3); is(S => { S.crew.beds = 4; }, 1.04 ** 4); is(S => { Object.assign(S.crew, {sapline:3, beds:4}); S.mem.store = 2; }, 1.04 ** 7 * 1.05 ** 2); is(S => { S.crew.hush = 5; }, 1.04 ** 5); is(S => { S.crew.hush = 5; S.late = 5; }, 1.04 ** 5); is(S => { Object.assign(S.crew, {breach:5, desk:5}); S.free = 3; }, 1); assert.equal(R.POSTS.filter(x => x.tends).map(x => x.id).join(), 'sapline,beds,hush', 'the pages name these three');
+  is(S => { S.crew.sapline = 3; }, 1.04 ** 3); is(S => { S.crew.beds = 4; }, 1.08 ** 4); is(S => { Object.assign(S.crew, {sapline:3, beds:4}); S.mem.store = 2; }, 1.04 ** 3 * 1.08 ** 4 * 1.05 ** 2); is(S => { S.crew.hush = 5; }, 1.04 ** 5); is(S => { S.crew.hush = 5; S.late = 5; }, 1.04 ** 5); is(S => { Object.assign(S.crew, {breach:5, desk:5}); S.free = 3; }, 1); assert.equal(R.POSTS.filter(x => x.tends).map(x => x.id).join(), 'sapline,beds,hush', 'the pages name these three');
 });
 test('Move all hurries no K-7: the next one keeps its share of the way, wherever all are sent', () => {
   const S = D(S => { Object.assign(S.crew, {sapline:4, beds:4, hush:0, breach:9, desk:9}); S.post = 'desk'; }), need = R.tendReq(S); S.tp = Math.floor(need * .8);
@@ -1294,13 +1294,18 @@ test('five pairs, each part in two of them, open by the last rounds of both part
   Object.assign(S.tries, {grafts1:won(), grafts2:won(), grafts3:won(), gardens1:won(), gardens2:won()}); assert.equal(can(), ''); assert.ok(!R.beginTrial(S, 'graftsgardens')); S.tries.gardens3 = won(); assert.equal(can(), 'graftsgardens'); S.tries = all15(); assert.equal(can(), PAIRS.map(x => x.id).join());
   for (const x of PAIRS) { assert.ok(!R.roundOpen(S, 'all1')); S.tries[x.id] = won(); } assert.ok(can().endsWith(',all1')); assert.ok(!R.beginTrial(S, 'all2')); S.tries.all1 = won(); assert.ok(R.roundOpen(S, 'all2') && !R.roundOpen(S, 'all3')); S.tries.all2 = won(); assert.ok(R.beginTrial(S, 'all3'));
 });
-test('a quarter or a fifth of two parts, and 50, 45 and 40% of all five, to the last level', () => {
+test('a quarter down to a twentieth of two parts, and 45, 43 and 40% of all five, to the last level', () => {
   const lists = S => [...R.BARK, ...R.STUDIES, ...R.MEMORY].filter(x => !x.open && !x.last).map(x => [x, R.topLv(S, x)]);
-  for (const x of [...PAIRS, ...ALLS]) { const S = begun(x.id), [a, b] = {graftsgardens:[1, 4], mindgardens:[1, 5], rootsgrafts:[1, 5], rootsbark:[1, 5], barkmind:[1, 4], all1:[1, 2], all2:[9, 20], all3:[2, 5]}[x.id], N = S.beside[0], cut = (n, p) => x.pages.includes(p) ? Math.floor(n * a / b) : n;   // in whole numbers, so nothing is lost to rounding
+  for (const x of [...PAIRS, ...ALLS]) { const S = begun(x.id), [a, b] = {graftsgardens:[1, 4], mindgardens:[1, 6], rootsgrafts:[1, 10], rootsbark:[1, 20], barkmind:[1, 10], all1:[9, 20], all2:[43, 100], all3:[2, 5]}[x.id], N = S.beside[0], cut = (n, p) => x.pages.includes(p) ? Math.floor(n * a / b) : n;   // in whole numbers, so nothing is lost to rounding
     const home = new Map(lists(R.fromSave(N)).map(([y, m]) => [y.id, m])); for (const [y, m] of lists(S)) assert.equal(m, cut(home.get(y.id), y.lone), x.id + ' ' + y.id); assert.equal(R.crewWork(S), cut(R.crewMax(S), 'gardens'), x.id);
     for (let r = 0; r <= 120; r++) { S.life.sr = r; assert.equal(R.rootMay(S), cut(r, 'roots'), x.id + ' ' + r); } }
   assert.deepEqual([[110, .7], [20, .45], [99, 1 / 3], [105, .2], [0, .5]].map(x => R.partOf(...x)), [77, 9, 33, 21, 0]);
-  const S = begun('rootsbark'); S.sec = 2; S.life.sr = 11; R.pulse(S); assert.equal(S.mem.tier1, 1, 'Boughs by the rings'); const C = begun('all1'); lateIn(C); C.free = 80; C.share = true; R.pulse(C); assert.equal(R.crewAll(C) - C.free, Math.floor(R.crewMax(C) / 2)); assert.ok(R.crewAll(C) >= 80, 'the others wait');
+  const S = begun('rootsbark'); S.sec = 2; S.life.sr = 11; R.pulse(S); assert.equal(S.mem.tier1, 1, 'Boughs by the rings'); const C = begun('all1'); lateIn(C); C.free = 80; C.share = true; R.pulse(C); assert.equal(R.crewAll(C) - C.free, Math.floor(R.crewMax(C) * 9 / 20)); assert.ok(R.crewAll(C) >= 80, 'the others wait');
+});
+test('what a turning with several parts struck says of its share is its share', () => {
+  const WORD = {graftsgardens:'quarter', mindgardens:'sixth', rootsgrafts:'tenth', rootsbark:'twentieth', barkmind:'tenth', all1:'45%', all2:'43%', all3:'40%'}, OF = {quarter:1 / 4, sixth:1 / 6, tenth:1 / 10, twentieth:1 / 20, '45%':.45, '43%':.43, '40%':.4}, other = /\b(half|third|quarter|fifth|sixth|seventh|eighth|tenth|twentieth)\b|\d+%/g;
+  for (const x of [...PAIRS, ...ALLS]) { const w = WORD[x.id]; assert.equal(x.share, OF[w], x.id); for (const k of ['cut', 'rule']) { const m = x[k].match(other); assert.ok(m && m.every(y => y === w), `${x.id} ${k}: ${m}`); } }
+  const app = require('fs').readFileSync(require('path').join(__dirname, '../js/app.js'), 'utf8'); assert.ok(app.includes('Each K-7 at the root beds makes the next ones grow 8% faster, and each at the '), 'the help'); assert.ok(app.includes('between a quarter and a twentieth of each left') && app.includes('where 45%, then 43%, then 40% of every part'));
 });
 test('a pair brings half of both page rewards once more, and two make it whole once more; all five parts bring the 5% alone', () => {
   const at = ids => G(S => { S.sec = 9; Object.assign(S.tries, all15()); for (const id of ids) S.tries[id] = won(); }), top = {sap:4e22, gain:4500, study:3100, warm:28, resin:2.2e7, knife:2500, marrow:40, ledger:10, cradle:5, kiln:9, flow:6e12, form:41, recall:310, grain:1000, nurse:5, hearth:11.5};

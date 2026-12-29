@@ -2,6 +2,16 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Done with 0.98.0 (2026-12-29)
+Pick "1. Root beds and a rising end" of https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W. Half the roots has settled by itself (6.6 to 7.1 h always open, with every strength), and listening roots filled 4 later gain nothing any more: both closed. As it stood in the roadmap:
+
+### 9. Balance
+- **The turnings got shorter with 0.96.0:** all 23 in 116 to 130 h in place of 133.6, by the strength chosen. The numbers below are from before.
+- **Half the roots** takes 7.3 or 10.4 h, always open. **The pairs** fall from 4.6 to 2.3 h. **Level decks that strengthen everything:** 1e283 sap in place of 1e275 after a day at home.
+- **The cheapest memory first,** in place of the dearest: two old saves 1.2 and 3.0 powers of ten further after 12 h, orbit at 6.23 h in place of 6.16; the 23 turnings not measured (0.90.0).
+- **Listening roots filled 4 later:** alone all 23 turnings in 5.73 days in place of 5.84; together with 0.90.0 not measured.
+- **Orbit without garden posts:** 16.2 h in place of 4.9, always open. Without the root beds alone it comes 7 minutes sooner (0.94.0): open, options later.
+
 ## Done with 0.97.0 (2026-12-29)
 Pick "1. Known page, a story per turning" of https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr. As it stood in the roadmap:
 

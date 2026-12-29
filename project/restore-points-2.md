@@ -1,6 +1,12 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0 and 0.97.0: what older builds up to 0.49.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0 and 0.98.0: what older builds up to 0.52.0 do with a newer save.
+
+**Going back past 0.52.0:** a game that has not been in orbit loads as ever. One that has is saved in version 7: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before 0.52.0 there, or stay on 0.52.0.
+
+**Going back past 0.51.0:** older builds load the save without the points in the Plumb root; they are free again.
+
+**Going back past 0.50.0:** older builds load the save, but drop the levels of All hands; the echoes in them are gone. Copy the save first.
 
 **Going back past 0.33.0:** older builds load the save, but drop the feats, so all sap is up to ten times less. Back in 0.33.0 a game that has reached the Heartwood has 20 of them again and meets the others anew. Copy the save first.
 
