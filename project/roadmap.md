@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.93.0, steps 1 and 2 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.94.0, steps 1 to 3 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -20,18 +20,13 @@ Done with 0.92.0; what was not picked is under the ideas.
 Done with 0.93.0; what was not picked is under the ideas.
 
 ### 3. Tools for building
-- **Table of all fights with all layouts** (U1; needed for step 5), **first times** (U2), **where the strength comes from** (U3), **without each system in turn** (U4): about 4 minutes in one command, scripts in `after-081/`. **Prices worked back from hours** (U6): not measured.
-- **The browser checks on GitHub:** about 4 to 5 minutes on four machines, worked out and not tried; a pull request waits 2.4 to 3.9 today.
-- **48 hours away worked out at once** take 21 s here (40 allowed), 22 to 52 on GitHub (80 allowed).
-- **Two tabs opened in the same moment** both stop in 5 of 6 tries, never when 0.1 s apart. Nothing is lost.
-- **Rare halts of the browser checks:** 2 of 189 group runs. A likely cause: `clear` in `browser.js` sees a pop-up that closes before the tap, and waits 30 s for it.
-- **Faults not yet planted** in the part of `js/app.js` that keeps saves: 174 of 198 places.
-- **`handover.md` is about 100 characters below its limit:** sections move to `measured.md`.
+Done with 0.94.0; what was not picked is under the ideas.
 
 ### 4. WARDEN's orders
 - **Switches with a condition** (Q2), **kept layouts** (Q6), **something to save for** (Q16), **take back the last choice** (Q23), **a trial copy** (Q24), **a row of long works** (Q25: Tessaly's buildings), **several steps as one button** (Q26), **hands for WARDEN** (N24), **routes that play again** (N47).
 
 ### 5. The Watch gets work again
+Table of all fights: `node tools/balance.js fights`. Today the switch is within 6% of the best of 66 ways to share husks (0.94.0).
 - **Boarders with traits** (N8) first, the base for the others. **Three stances** (N9): alone no gain, orbit 0.23 h later with visits. **Warning before a heavy blow** (N10), **preparing for a fight** (N11), **a foe met often is easier** (N12), **a gentler fall** (N13), **patrols after the last ground** (N14), **falling teaches** (N48), **a passage without a fall** (N71), **a place gives two things** (W14).
 
 ### 6. Old pages grow again
@@ -52,7 +47,7 @@ Done with 0.93.0; what was not picked is under the ideas.
 - **Half the roots** takes 7.3 or 10.4 h, always open. **The pairs** fall from 4.6 to 2.3 h. **Level decks that strengthen everything:** 1e283 sap in place of 1e275 after a day at home.
 - **The cheapest memory first,** in place of the dearest: two old saves 1.2 and 3.0 powers of ten further after 12 h, orbit at 6.23 h in place of 6.16; the 23 turnings not measured (0.90.0).
 - **Listening roots filled 4 later:** alone all 23 turnings in 5.73 days in place of 5.84; together with 0.90.0 not measured.
-- **Orbit without garden posts:** not measured.
+- **Orbit without garden posts:** 16.2 h in place of 4.9, always open. Without the root beds alone it comes 7 minutes sooner (0.94.0): open, options later.
 
 ### 10. Phone and sound
 Can come at any time, once the owner's test on the phone is done.
@@ -93,6 +88,7 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **The Watch foretold:** the result of a fight known beforehand (right in 29 of 30 moments, 0.92.0), difficulty in words (Q30), the weakest point before a big step (Q14). With at most one fall on the way to orbit there is little to warn of; to look at again with step 5.
 - **The same page before every reset** (Q5): one form for the three questions. **A list for husks** (rest of Q10).
 - **The browser’s Back button** is named in “What is new” of 0.92.0 also in the Android app, where that line means nothing. Open, options later.
+- **Tools not picked at step 3** (0.94.0): **48 hours away** worked out in 15.5 s in place of 22.4, tried, changes the rules' code; **faults in the part that keeps saves**, 162 of 198 places left, about 2 h 20 min, one gap known (choosing a safety copy for a save that can't be opened); **the browser checks on GitHub**, a pull request would wait about 4 to 5 minutes, worked out.
 - **Small ones, with little gain today:** headings inside the FAQ (35 of 39 questions move down), more stops in time away (nine gain 0.16 h), all lists on one page (1,803 to 2,029 px), a list for the fire (its page shows it), advice to return at once in orbit (one step of the fire at most).
 
 ## The 169 finds from other games
@@ -100,8 +96,7 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q4, Q7-Q12, Q15, Q17-Q21, Q29, Q31, Q32, Q41, U5, U7, U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W12, W13, W36 |
-| Step 3 | U1-U4, U6 |
+| Built, some in another form | Q3, Q4, Q7-Q12, Q15, Q17-Q21, Q29, Q31, Q32, Q41, U1-U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W12, W13, W36 |
 | Step 4 | Q2, Q6, Q16, Q23-Q26, N24, N47 |
 | Step 5 | N8-N14, N48, N71, W14 |
 | Step 6 | N15, N18-N20, N22, N26, N27, N40, N49, N50, N70, N72, W17 |

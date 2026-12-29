@@ -28,11 +28,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.94.0', x:[['When two tabs of the game open at the same moment, one of them now plays on.']]},
   {v:'0.93.0', x:[['A switch that has nothing to do says why.', 3], ['A tap on a pulse line in All about sap shows where it comes from.'], ['A stray turning tells its time to orbit before it begins.', 11]]},
   {v:'0.92.0', x:[['The Ship log comes in chapters, one line a story.'], ['The Ship log counts the years on Tessaly on their own, and four words are in the FAQ.', 11], ['The browser\u2019s Back button goes one step back, and a choice is saved the moment it is made.']]},
   {v:'0.91.0', x:[['A story still unread when its stray turning ends no longer waits at home.', 11]]},
-  {v:'0.90.0', x:[['K-7s at the listening roots now also make the next K-7s grow 4% faster.', 4], ['Bare trunk, No memory and No studies now hold a second part back too. Won stays won.', 11]]},
-  {v:'0.89.0', x:[['A tap on deadwood, study points, K-7s or echoes on return shows where they come from.', 5], ['In those lists and the one for sap, a tap on Everything stronger opens what is behind it.', 6]]}
+  {v:'0.90.0', x:[['K-7s at the listening roots now also make the next K-7s grow 4% faster.', 4], ['Bare trunk, No memory and No studies now hold a second part back too. Won stays won.', 11]]}
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -135,7 +135,7 @@ function readSlot(i, anyway){   // {S, how}: how = ok, copy (the save was damage
 const names = bad => `${bad.slice(0, 3).join(', ')}${bad.length > 3 ? ` and ${bad.length - 3} more` : ''}`;
 // at is the moment played up to, also while the page is hidden; what a catch-up still has to play is in the save too (S.run). Says whether the game is saved.
 function save(){
-  if (halted || !S || !sure()) return false; if (!late) { unread = false; const now = get(K.slot(slot)); if (unread) { noRoom(); return false; } if (now && now !== known) { elsewhere(); return false; } }   // another page has played this slot on, and its message never came: the newer game stays
+  if (halted || !S || !sure()) return false; if (!late) { unread = false; const now = get(K.slot(slot)); if (unread) { noRoom(); return false; } if (now && now !== known) { written(); return false; } }   // another page has played this slot on, and its message never came: the newer game stays
   S.at = last; const bad = holes(S); if (bad.length) { stop(bad); return false; }
   let found = null; if (late) { unread = false; const w = get(K.slot(slot)); copies(slot); if (unread || w && !keepBefore(w)) { noRoom(); return false; } late = false; found = w; }   // begun without the save: nothing is written until it can be read again, and kept
   const t = spending && S.run ? asStored() : signed(S); storeOk = true; if (!put(K.slot(slot), t)) { noRoom(); return false; } known = t;
@@ -210,9 +210,9 @@ const part = (f, ...a) => { try { f(...a); } catch (e) { FAULT.report(e && e.mes
 // would write over the newer game. So the tab that opens a slot takes a lock on it, and one that has stood still asks the browser whose the lock is before it plays or saves anything.
 // Without locks (an older browser) it waits for the messages that are on their way. The app has only one page and never asks.
 const STILL = 3000, WAIT = 1500, NO_ANSWER = 5000, LOCKS = navigator.locks && navigator.locks.query ? navigator.locks : null;
-let beat = Date.now(), asking = 0, claim = null;   // beat: when this page last ran. asking: the number of the question that is open, 0 without one. claim: {base, own}, the names of the locks this page took
+let beat = Date.now(), asking = 0, claim = null, mineAt = 0, rival = null;   // mineAt: when this page took the slot. rival: the claim that is asking about another page's save. beat: when this page last ran. asking: the number of the question that is open, 0 without one. claim: {base, own}, the names of the locks this page took
 function hold(i){   // a question still open was about the slot as it was, so it ends here
-  beat = Date.now(); asking = 0; tapped = null; if (APP || !LOCKS) return; if (claim) claim.free(); const c = claim = {base:K.slot(i), own:`${K.slot(i)}.${Math.random()}`}, till = new Promise(f => { c.free = f; });
+  beat = mineAt = Date.now(); asking = 0; rival = null; tapped = null; if (APP || !LOCKS) return; if (claim) claim.free(); const c = claim = {base:K.slot(i), own:`${K.slot(i)}.${Math.random()}`}, till = new Promise(f => { c.free = f; });
   LOCKS.request(c.own, () => till).catch(() => {}); LOCKS.request(c.base, {steal:true}, () => till).catch(e => { if (claim === c && !halted && e && e.name === 'AbortError') elsewhere(); });   // own tells which of the lock holders this page is
 }
 function stood(){ const now = Date.now(), gap = Math.abs(now - beat); beat = now; return gap >= STILL; }   // whether this page has stood still since it last asked itself
@@ -226,6 +226,14 @@ function ask(){   // whoever stands still again meanwhile asks anew, and the old
   if (!LOCKS || !c) { later(); return; }
   setTimeout(done, NO_ANSWER);   // no answer: it goes on as a browser without locks would
   LOCKS.query().then(q => { if (asking !== n) return; const me = q.held.find(x => x.name === c.own), b = q.held.find(x => x.name === c.base); if (!me) { later(); return; } on(); if (!halted && !(b && b.clientId === me.clientId)) elsewhere(); answered(); }, later);
+}
+// Another page has written this slot. With both opened in the same moment, that can be the last save of the one that has just lost the slot, and until 0.93.0 both stopped then. So a page that took the slot less than
+// JUST ago asks whose it is: its own, and it opens the slot once more, with what the other one saved. Later on it stops at once, as ever: by then it has played on, and the other save could be the older one
+const JUST = 5000;
+function written(){
+  const c = claim; if (APP || !LOCKS || !c || late || Math.abs(Date.now() - mineAt) >= JUST) return elsewhere(); if (rival === c) return; rival = c;
+  const end = mine => { if (halted || claim !== c) return; rival = null; const t = get(K.slot(slot)); if (mine && t === known) return; const r = mine && t && Math.abs(Date.now() - mineAt) < JUST && read(t); if (r && r.s && !r.newer && !r.bad.length) guard(open, slot); else elsewhere(); };   // an answer that comes late, a slot that is empty now, or a save this build can't play on as it is: it stops
+  LOCKS.query().then(q => { const me = q.held.find(x => x.name === c.own), b = q.held.find(x => x.name === c.base); end(!!me && !!b && b.clientId === me.clientId); }, () => end(false));
 }
 function elsewhere(){ halted = true; stopped = elsewhere; alone({h:'Open somewhere else', x:'<p>This slot is being played in another tab, so this one has stopped to keep the save safe.</p>', b:[['Play here instead', () => location.reload()]]}); }
 const others = i => [1, 2, 3].filter(n => n !== i).map(n => [`${get(K.slot(n)) ? 'Play' : 'New game in'} slot ${n}`, () => { if (open(n)) go('grow'); }]);
@@ -1566,7 +1574,7 @@ document.addEventListener('keydown', e => {
 function pressed(k){ if (busy || halted || $('dlg').open) return; if (k === 'r') guard(ACT.ret); else guard(() => { ACT.grow(+k - 1); changed(''); beats(); draw(); keepNow(); }); }
 addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); next(0); } guard(tick); if (document.hidden) guard(save); musicStep(); });   // a hidden page rests: when it shows again, that was time away
 addEventListener('pagehide', () => guard(save));
-addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) elsewhere(); });
+addEventListener('storage', e => { if (e.key === K.slot(slot) && !halted) written(); });
 wide.addEventListener('change', () => go(tab === 'grow' || !wide.matches ? tab : tab));
 
 applySet(); newsStart(); guard(open, slot); guard(go, 'grow');

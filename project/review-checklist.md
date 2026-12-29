@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.94.0 (cold review): a game opened again from a promise, outside `guard`; an answer that comes after the time it was meant for; a search that calls its own limit a fact.
 - 0.90.0 (cold review and the full check): a limit lowered by an update cuts levels for good on loading, while the note on going back promises them again.
 - 0.88.0 (cold review): notes that keep telling the old rule; a clean-up for one way only.
 - 0.81.0 (cold review): a share set to 0 makes a helpful switch and its advice harmful; a page with nothing left to buy still says how.
@@ -68,4 +69,3 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.15.0 (cold review): a number worked out anew at each look, from a table of when things happen, can move after it was shown; a test that fills a list all at once hides the order play fills it in; old saves hold moments told under older rules.
 - 0.12.0 (cold review): a new use for something one post brings makes a loop that sharing out hides, so measure every post; a panel that opens half behind the bottom bar, which a check for sideways overflow lets pass.
 - 0.11.0 (cold review): a longer line in the fixed top bar that wraps on phones, which the layout check lets pass; a help line missing from its page key.
-- 0.10.0 (cold review): averages that hide a jump at the evening's edge; players who do almost nothing at the start.

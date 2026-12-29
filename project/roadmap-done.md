@@ -2,6 +2,18 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Done with 0.94.0 (2026-12-29)
+Pick "1. The tables, and two repairs" of https://claude.ai/artifact/KiB4Jkf9QhFzfpHwN5qfdv. As it stood in the roadmap:
+
+### 3. Tools for building
+- **Table of all fights with all layouts** (U1; needed for step 5), **first times** (U2), **where the strength comes from** (U3), **without each system in turn** (U4): about 4 minutes in one command, scripts in `after-081/`. **Prices worked back from hours** (U6): not measured.
+- **The browser checks on GitHub:** about 4 to 5 minutes on four machines, worked out and not tried; a pull request waits 2.4 to 3.9 today.
+- **48 hours away worked out at once** take 21 s here (40 allowed), 22 to 52 on GitHub (80 allowed).
+- **Two tabs opened in the same moment** both stop in 5 of 6 tries, never when 0.1 s apart. Nothing is lost.
+- **Rare halts of the browser checks:** 2 of 189 group runs. A likely cause: `clear` in `browser.js` sees a pop-up that closes before the tap, and waits 30 s for it.
+- **Faults not yet planted** in the part of `js/app.js` that keeps saves: 174 of 198 places.
+- **`handover.md` is about 100 characters below its limit:** sections move to `measured.md`.
+
 ## Done with 0.93.0 (2026-12-29)
 Pick "1. What comes, and why nothing happens" of https://claude.ai/artifact/PKnanKJJf5vdWF6pkWpxVc. "Moments missed" is closed: measured, none found. As it stood in the roadmap:
 
