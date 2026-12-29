@@ -2,6 +2,12 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Done with 0.96.0 (2026-12-29)
+Pick "1. A strength for every turning" of https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS. As it stood in the roadmap:
+
+### 7. Every passage different
+- **Weather of the current** (N43), **one question per passage** (N29), **choose a strength at birth** (N51), **goals from a small list** (N54), **planting for the next passage** (N35), **a relic of the last voyage** (N36), **compost** (N37), **pairs where one closes the other** (N16), **free new order at each reset** (N17), **hard feats in one passage** (N4), **hints that open with time** (N68), **another age, another look** (W29).
+
 ## Step 6 closed without a build, still 0.95.0 (2026-12-29)
 Selene stops growing until Act IV (owner), after the options in https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj. As it stood in the roadmap:
 

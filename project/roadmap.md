@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.95.0, steps 1 to 6 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.96.0, steps 1 to 7 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -32,13 +32,14 @@ Closed without a build (owner, 2026-12-29): the Watch stops once the hive is loo
 Closed without a build (owner, 2026-12-29): Selene stops growing here, and grows again in Act IV. Its finds wait there, under the ideas.
 
 ### 7. Every passage different
-- **Weather of the current** (N43), **one question per passage** (N29), **choose a strength at birth** (N51), **goals from a small list** (N54), **planting for the next passage** (N35), **a relic of the last voyage** (N36), **compost** (N37), **pairs where one closes the other** (N16), **free new order at each reset** (N17), **hard feats in one passage** (N4), **hints that open with time** (N68), **another age, another look** (W29).
+Done with 0.96.0; what was not picked is under the ideas.
 
 ### 8. Story, and what is known
 - **What the likeness means:** the likeness of the wildlife to the boarders is an open question since 0.62.0. Also open: whether the forest comes again after the fifth year.
 - **What is known, as a web** (V5), **pages of what was met** (Q28), **old moments told again** (V1), **no line twice** (V3), **WARDEN knows how often** (V4), **her own chronicle** (V8), **meanwhile, elsewhere** (V6), **crew with their own small stories** (V11: K-7s here, colonists after the waking), **a choice that asks nothing** (V12).
 
 ### 9. Balance
+- **The turnings got shorter with 0.96.0:** all 23 in 116 to 130 h in place of 133.6, by the strength chosen. The numbers below are from before.
 - **Half the roots** takes 7.3 or 10.4 h, always open. **The pairs** fall from 4.6 to 2.3 h. **Level decks that strengthen everything:** 1e283 sap in place of 1e275 after a day at home.
 - **The cheapest memory first,** in place of the dearest: two old saves 1.2 and 3.0 powers of ten further after 12 h, orbit at 6.23 h in place of 6.16; the 23 turnings not measured (0.90.0).
 - **Listening roots filled 4 later:** alone all 23 turnings in 5.73 days in place of 5.84; together with 0.90.0 not measured.
@@ -75,6 +76,7 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **A ship with weapons:** W3, W10, W16, W19, W20, W27, merging (N39).
 - **The boarders who follow her out, in Act IV** (measured for step 5 on 0.95.0, https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM): **traits** (N8), **stances** (N9), **a warning before a heavy blow** (N10), **preparing for a fight** (N11), **a foe met often is easier** (N12), **a gentler fall** (N13), **patrols with the result known** (N14), **falling teaches** (N48), **a passage without a fall** (N71), **a place gives two things** (W14). No patrols and no remembered fights before that (owner).
 - **Selene grows again, in Act IV** (measured for step 6 on 0.95.0, https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj): **old sections open again** (N18: a second ring of levels in the old bowls was the only part that kept the pages busy), **growth with two keys** (N19), **sap, deadwood and echoes combined** (N20), **lasting copies of a slot** (N72), **a board of memories** (N15), **companions who remember** (N22), **a slot board for gifts** (N27), **powers with a store** (N26), **working modes** of the fire (N40), **growth by strangeness** (N49), **a trait that never starts over** (N50), **a bonus for breadth** (N70), **husks for every page, with a centre** (W17; the owner’s pick of 2026-12-24, `husks-selene/`; needs fights that bring husks). Every painted place in the menus is taken: new upgrades need new pictures.
+- **Passages, not picked at step 7** (measured on 0.95.0, https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS): **weather of the current** (N43, can follow the strengths), **a relic of the last voyage** (N36) and **planting for the next passage** (N35), **compost** (N37), **pairs where one closes the other** (N16), **free new order at each reset** (N17), **goals from a small list** (N54), **hard feats in one passage** (N4), **hints that open with time** (N68). Open, options later: several strengths at once, a strength for the trips in orbit, colours for turnings with several parts struck, changing the strength for turnings that begin by themselves without starting one by hand.
 - **Foes beyond the Watch:** W4, W6, W8, W11, W15, W21-W23, W28, W34.
 - **The end of the story:** W9, W24, W25, W31, W32.
 - **More kinds of lasting points:** N31. **A choice that can block a goal:** a warning before it (Q27).
@@ -83,7 +85,7 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **The next new kind of work:** names that change with mastery (V9): 39 names, up to 93 places in other texts would follow (0.91.0). **New marks, from WARDEN's orders or the colonists:** a line at a crossing (V7): with today's marks, 13 lines leave the longest silence at 1.9 h.
 - **Stories that repeat:** one line for all stray turnings (part of Q31): 1,062 px once all are won.
 - **After a second landing** a story first told in its second year stands under "Tessaly, year 1": the log does not know better (0.92.0, seen in the review, not played).
-- **The calendar of a trip:** its steps beside the last and the quickest trip (Q33, W33). Needs a new save version, 4 to 39% more save (0.92.0). To look at again with step 7.
+- **The calendar of a trip:** its steps beside the last and the quickest trip (Q33, W33). Needs a new save version, 4 to 39% more save (0.92.0). Not part of step 7.
 - **The Watch foretold:** the result of a fight known beforehand (right in 29 of 30 moments, 0.92.0), difficulty in words (Q30), the weakest point before a big step (Q14). With at most one fall on the way to orbit there is little to warn of; to look at again in Act IV.
 - **The same page before every reset** (Q5): one form for the three questions. **A list for husks** (rest of Q10).
 - **The browser’s Back button** is named in “What is new” of 0.92.0 also in the Android app, where that line means nothing. Open, options later.
@@ -96,11 +98,10 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q2-Q4, Q7-Q12, Q15, Q17-Q21, Q25, Q26, Q29, Q31, Q32, Q41, U1-U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W12, W13, W36 |
-| Step 7 | N4, N16, N17, N29, N35-N37, N43, N51, N54, N68, W29 |
+| Built, some in another form | Q2-Q4, Q7-Q12, Q15, Q17-Q21, Q25, Q26, Q29, Q31, Q32, Q41, U1-U8, V2, V10, N5-N7, N21, N23, N25, N28, N29, N38, N44, N45, N51, N67, N69, W1, W12, W13, W29, W36 |
 | Step 8 | Q28, V1, V3-V6, V8, V11, V12 |
 | Step 10 | Q34 |
-| Ideas | Q5, Q6, Q14, Q16, Q22-Q24, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N8-N15, N18-N20, N22, N24, N26, N27, N30-N34, N39-N42, N46-N50, N52, N53, N55, N57, N60, N62, N64, N70-N72, W2-W11, W14-W28, W30-W35 |
+| Ideas | Q5, Q6, Q14, Q16, Q22-Q24, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N4, N8-N20, N22, N24, N26, N27, N30-N37, N39-N43, N46-N50, N52-N55, N57, N60, N62, N64, N68, N70-N72, W2-W11, W14-W28, W30-W35 |
 | Closed | Q35, Q37, Q40, N56, N58, N59, N61, N63, N65, N66, W37-W41 |
 
 ## Looked at and dropped

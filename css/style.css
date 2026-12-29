@@ -83,6 +83,7 @@ section.v{display:grid;gap:12px;align-content:start}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
 .seg button{min-height:44px;padding:4px 10px;border-left:1px solid var(--line2);font-size:.95rem}.seg button:first-child{border-left:0}
 .seg button[aria-pressed=true]{background:var(--amber);color:#1a140c;font-weight:600}
+.leans button{display:grid;gap:1px;padding:6px 4px;text-align:center;line-height:1.25}.leans small{font-size:.82rem}.leans button[aria-pressed=true] small{color:inherit}.leans+p{margin-top:12px}
 .tr{display:flex;justify-content:space-between;align-items:center;gap:14px}.tr p{font-weight:500}
 .tog{flex:none;width:54px;height:44px;position:relative}.tog::before{content:"";position:absolute;inset:8px 0;border-radius:14px;background:var(--panel2);border:1px solid var(--line2)}
 .tog::after{content:"";position:absolute;top:12px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:transform .15s}

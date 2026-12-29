@@ -389,6 +389,22 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. 
 - **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words.
 
+## A strength for every turning (0.96.0)
+All options: https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; scripts: `passages/` in the shared folder. All 23 turnings, each with those before it won, hours together at double speed, measured again on the built game:
+
+| Strength | Always open | Visits | Best in, always open |
+|---|---|---|---|
+| none (0.95.0) | 133.6 | 145.9 | |
+| study points ×2 | 123.4 | 134.1 | 9 |
+| K-7s ×1.5 (the first one set) | 122.2 | 134.1 | 7 |
+| the fire ×1.5 | 124.6 | 137.2 | 7 |
+| the best / the worst each time | 116.0 / 130.1 | 126.2 / 142.7 | |
+
+- **At home nothing changes:** orbit 4.87 h always open, 6.87 and 12.85 with visits; saves of whole runs are the same byte for byte.
+- **The forecast** plays three turnings: 13 s here in place of 4, up to 36 s for the longest. The chosen one comes first.
+- **Colours:** a veil (`mix-blend-mode: color`, 38%) over the page; changing the colours of the style sheet alone was nearly invisible, because the header and the sky are pictures. The lowest contrast is 5.45, red on a panel under Gardens. What the veil costs a phone's battery is not measured.
+- **Not picked:** weather of the current (the best strength changes in 3 of 23), relics (122.8 h, only the order by hand counts), the core laid out anew in orbit (one layout is best), compost (124.9 h), goals and hard feats (met without trying), hints (nobody gets stuck).
+
 ## Old pages grow again, options for step 6 (0.95.0, nothing built)
 All of it: https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj; scripts: `old-pages/` in the shared folder. A trial copy of the rules, always open, one run each, from orbit on. Two numbers: without an order for the Eddy / with 3 steps. A step is a new highest level on the Bark, WARDEN or Grafts.
 - **Today, 72 h:** 5 / 10 steps after the first 6 hours, at most 27.9 / 16.0 h without one, 1e288 / 1e305 sap.

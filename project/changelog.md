@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.96.0 (2026-12-29): a strength for every turning
+Pick: "1. A strength for every turning" of https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; texts by Fable and the five colours, "Version A and the colours" after a first look.
+- **WARDEN asks before each stray turning** what to lean on: study points ×2, K-7s ×1.5 or the fire ×1.5. It holds for that whole turning and in there alone. The last answer is remembered, also for turnings that begin by themselves; K-7s is the first one set.
+- **The question tells the time to orbit for each,** where it could tell one before. All three take about 13 s here in place of 4, the longest turning 36.
+- **Each struck part has its colour:** Roots green, Bark red, WARDEN blue, Grafts violet, Gardens yellow. Home and the turnings with several parts struck stay as they are.
+- **Measured on the built game,** all 23 turnings, always open: 116.0 h with the best answer each time, 130.1 with the worst, 133.6 before; with visits 126.2 to 142.7, 145.9 before. Each answer is best in 7 to 9 turnings. The way to orbit is the same: 4.87 h always open, 6.87 and 12.85 with visits.
+- **Saves:** one new entry, no new version, written only where it differs. A turning begun before goes on without a strength. 3,468 saves from 105 past builds load with nothing lost.
+- **Pinned bot times** of the turnings changed with the pick (`pacing.test.js`); those of the way to orbit did not.
+- **Cold review:** no serious fault. Repaired: Enter in the question changed the answer in place of beginning the turning. Known: on a phone the button to begin lies below the visible part of the question.
+- **Tests:** two in `rules.test.js`, one in `saves.test.js`, the browser group `leaning`. All 33 possible faults were planted in the changed lines, and all were caught. The 47 test saves play 8 hours as before, but for the new entry itself.
+- **The full check:** 434 quick checks and 4,113 in the browser in 718 s, no halt. Seven failed, all in `pages`: they counted 44 questions in the help where there are 45 now. Counted anew they pass, and nothing else changed after that run.
+
 ## Notes alone, still 0.95.0 (2026-12-29): Selene stops growing until Act IV
 The owner's answer to the options in https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj: none of them. The game is the same.
 - **Owner:** Selene stops growing. Planned as a point or story beat of Act IV: the awakened colonists devise ways to let her grow bigger, into a warship or mother ship, or grow others based on her. The exact shape is not decided.
@@ -95,21 +107,3 @@ Pick: "1. Listening roots, even third row" of https://claude.ai/artifact/T127TSA
 - **Old test saves,** 8 hours on: all 47 load, 33 come out different, as K-7s come sooner. Three are behind, by up to a factor of six: `v1-door` is ahead again after 9 hours, `v2-full-bark` and `v4-turning` stay behind by 0.1 to 1.1 powers of ten up to 14 hours, with as many returns and K-7s. The cause, traced afterwards: the entry above.
 - **Tests:** the shares, switches, rewards and the cut on loading of the three turnings, the listening roots, both pages in the browser. Planted faults: 2 of 2 caught. The full check (660 s) failed on four tests alone: two expected old words, one of them at two widths, and one a shorter `restore-points.md`; corrected and run again, all green: 415 quick checks, 3,815 in the browser.
 - **Cold review:** no fault in the rules, seven small findings. Done: notes that said too much or too little. Left: the line in What is new shows from the Gardens on, a little before the tenth K-7 brings the post; and "Quickest" on the three cards keeps times won under the easier rules.
-
-## 0.89.0 (2026-12-28): the other numbers explained
-Pick: "1. Four numbers, Everything stronger" of https://claude.ai/artifact/AzePXD8ZuLufwBP7Lrejr4; the words and the look after a first look.
-- **A tap on deadwood, study points, K-7s or the echoes on return** opens a list of every source, multiplied line by line to the game's own number, with the upgrades that would raise it. In orbit 10 sources for echoes, 8 for deadwood, 7 for study points; K-7s have 6 at the Long Dark, and their number is plain again once the last one is up. What does nothing yet is not named.
-- **Everything stronger,** a line in all of these and in the list for sap, opens what is behind it: 8 sources in orbit. Back returns to the list it came from.
-- **Measured:** at 360 by 740 the lists are 427 to 619 px tall, so none scrolls. Each number is at least 64 by 44 px to tap, and no row is taller than before. They follow the game while open; only the words change, so a tap on a line is not lost to a new pulse.
-- **Tests:** a new group, `numbers`: the lists match the rules in all 47 test saves, and what can still grow is what raises the number. The first full check failed on ten browser checks: they counted the FAQ, which has a new question, or named a line of 0.84.0 that left What is new. The second passed: 414 quick checks and 3,803 in the browser, 554 s.
-- **Rules, balance, saves:** nothing changed but the build number, so there was no place to plant a fault and no cold review.
-
-## 0.88.0 (2026-12-28): no story missed, and its year kept
-Pick: "Moments and years (A, B)" of https://claude.ai/artifact/T9xhWwsAdYWzUswUubLdsS.
-- **Story moments are noted while time away is played,** every 10 s of it, also for stored time used at once. Before, the game looked once at the end, and what had come and gone by then was lost. In 32 test games with irregular visits 3 missed a moment ("It remembers lying down", "Downhill", "A stranger it knows"), now none. Of up to 68 entries 4 to 7 stood out of order, now 0 or 1. The stories wait for the end of the time away, as before.
-- **Ten seconds in place of the minute named in the options:** late on, 240 years can pass within a minute, so a minute still gave "Cause found" a wrong year in 1 of 16 games. Six hours take as long as before, within what this machine varies.
-- **The Ship log keeps each story's year** (`S.years`, in steps). A game that goes back once after orbit and then wins turnings had 12 entries in 240 in place of 480: five gifts of the core and seven stories of turnings won. "A second storey" was up to 90 years off in all 32 games. Entries told before this build keep the year they show, because the right one is not known.
-- **Saves:** same version. The new entry is written only once a story has been told with this build; in orbit it takes about 600 bytes (4,258 to 4,871), at most 1,600 with every story told. The options said 155, for a bare list; the entry holds each story's name too, so that it can't slip against the log. An older build loads the save, works the years out as before and drops the entry. All 46 older test saves load, are the same to the byte after loading, and show the same years; 0.87.0 reads all of them back from this build. After 2 hours each has the same best sap and section.
-- **Tests:** a new group `noted` in the browser, a new fixture `v2-years.json`, the years in the rules and in saves. 24 faults planted in all 24 places, 21 caught; two more are caught by new tests, one is harmless (`tests/README.md`). In the first full check `halts` broke off: it slows the game down by steps that are 10 s long now. The second passed: 414 quick checks, 3,562 in the browser, 567 s.
-- **Cold review:** nothing high or medium. Done: three places in `measured.md` told the old rule. Left, as before this build: a story of a turning won meanwhile that was already waiting to be read is still offered once.
-

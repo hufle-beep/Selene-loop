@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.95.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md` (owner, 2026-12-29), step 7: every passage different. The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.96.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md` (owner, 2026-12-29), step 8: story, and what is known. The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -189,6 +189,8 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **On screen, rewards in thirds** (`thirds`, `S.tries`), **5% for every round won, one more count for every group, switches that come along** (`BRINGS`, `brings`), **the next turning** (`nextTurn`, `NEXT`): `measured.md`, "Stray turnings, details". `news` may wait at home while another turning runs: ask `mainOf` for what was won. A pulse can count hundreds of times, so what spends it must take many at once.
 - **A share or a price that falls:** `fromSave` cuts a turning under way to its share (levels; K-7s go to the beds) and turns points paid into a `last` study into levels (0.77.0).
 - **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
+
+- **What WARDEN leans on** (0.96.0, owner's pick): `LEANS`, `S.lean`, `leanV` in `studyGain`, `tendSpeed` and `fireGain`, inside a turning alone. At home `S.lean` is the last answer (K-7s at first), which `trialDone` hands on to the next turning; `beginTrial(S, id, lean)` sets both. '' inside: begun before 0.96.0. On screen `leanAsk`, `LEAN_SAY`; `foreRun` plays all three. **Colours:** `data-part` on the root, end of `css/art.css`; none with several parts struck. Tests: `leaning`; numbers: `measured.md`.
 
 ## The larger unit for sap (0.37.0, raised in 0.52.0)
 - **Every price or goal in sap is divided by `sapU(S)`, and sap is shown by `fmtSap(S, x)`, never `fmt`.** Bars use `logSap`. A new entry that holds sap goes into `bigSap`, and one kept across the change (as in `catchUp`) needs its unit beside it.

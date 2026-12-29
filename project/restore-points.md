@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 to 2026-12-29** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0 and 0.95.0, there with steps 5 and 6 closed; the slower old saves, still 0.90.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.96.0:** nothing of the game is lost. The save has the same version; an older build drops what WARDEN leans on, so a turning under way goes on without its strength, and the page keeps its brown.
+
 **Going back past 0.95.0:** nothing of the game is lost. The save has the same version; an older build drops the Eddy’s order and the switch for planting, so the Eddy waits for its button and only attuned kinds plant themselves.
 
 **Going back past 0.94.0 or 0.93.0:** nothing is lost. The save is the same.
@@ -79,6 +81,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-29-before-strengths` | 0.95.0 (`95b2ad9`), before what WARDEN leans on in the save |
 | `fallback/2026-12-29-before-orders` | 0.94.0 (`a6c370f`), before the Eddy’s order and the switch for planting in the save |
 | `fallback/2026-12-28-before-story-years` | 0.87.0 (`424b28b`), before each story keeps its year in the save |
 | `fallback/2026-12-28-before-three-columns` | 0.86.0 (`04cbee3`), before the third column, Back and opening saves |
