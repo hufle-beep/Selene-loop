@@ -2,6 +2,16 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Done with 0.92.0 (2026-12-29)
+Pick "A. Log, four words, all repairs" of https://claude.ai/artifact/Tmyr3KMuaSNMP8X4VopKF1. As it stood in the roadmap:
+
+### 1. Log, words and small repairs
+- **The log in filters and merged lines** (Q31): 80 stories are 39,311 px; a chapter would be 4,404 to 9,543. **Words with a note** (V10): core memories, footholds, attuned and boarders have no question of their own. **Own calendar** (W36): all 16 stories of the ground stand under year 480. **Names that change with mastery** (V9), **a line at a crossing** (V7).
+- **The browser's Back button** leaves the game's page (seen on 0.91.0).
+- **Keyboard focus** is lost when a tap draws the page anew (seen on Guard, 0.91.0).
+- **Going back from Tessaly before orbit** leaves no waking in the log (0.88.0, not looked at again).
+- **Closing the page right after a long standstill** skips the last save: at most about 15 s of taps (0.62.1).
+
 ## The order until 2026-12-29 (0.91.0)
 Word for word as it stood before the owner's pick "Groundwork, then new play". Its step numbers are the old ones.
 

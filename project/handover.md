@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.91.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md` (owner, 2026-12-29), step 1: the log, words and small repairs. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.92.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md` (owner, 2026-12-29), step 2: numbers and forecasts. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -22,17 +22,17 @@
 | `android/` | the app: a WebView around the same files; its tests |
 | `.github/workflows/` | builds the app, tags restore points |
 | `tools/`, `tests/` | bots, the full check, the single-file copy, `unpack.js` for uploaded saves; every test (`tests/README.md`) |
-| `project/` | this file, roadmap (what is open; `roadmap-done.md`: what is finished), changelog, restore points, options; `measured.md`: why, with numbers, also the bots' hours to each step |
+| `project/` | this file, roadmap (open; `roadmap-done.md`: finished), changelog, restore points, options; `measured.md`: why, with numbers |
 
 ## How it works
-- The scripts are plain ones, loaded in order: fault, rules, story, ship-mesh, ship, app.
+- Script order: fault, rules, story, ship-mesh, ship, app.
 - **Move all**, `S.early` and `scroll-padding-top`: `measured.md`.
 - Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives. `S.at` is the moment played up to.
 - Saves: `seleneloop.slot.1` to `.3`; the rest under "Saves that can't be lost". Options: `seleneloop.set`. `fromSave` cleans everything it reads.
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
 ## Saves that can't be lost (0.31.0)
-- Tests: `safety` in `browser.js` (`ONLY=safety node tests/browser.js` runs one group).
+- Tests: `safety` in `browser.js`; one group alone: `ONLY=safety node tests/browser.js`.
 - **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. Damaged ones: `damaged.N`, the one before it `damaged2.N`.
 - **`swap(text)` is the only way to put another game into a slot**; it keeps the old one first, or changes nothing. `save()` says whether the game is saved: ask it before leaving a slot.
 - **Broken numbers:** `holes` finds NaN and null. `save` never writes one: `stop` halts the game, and its time counts as time away once it goes on. A slot with one gives way to the newest good copy; without a copy it loads with 0 and says so. So a save must never hold null.
@@ -60,12 +60,13 @@
 How both work: `measured.md`. **A new section must add its steps to the year** (`LEG`), a new story moment needs its `at`. Rules and `app.js` share one space for names.
 
 ## The texts (0.14.0)
-- **There is no "you"** (owner, 2026-12-26; everywhere since 0.61.0, a test holds it): "Selene is not sapient, but sentient. The Warden AI is the brain. The K-7's are the player avatar". Selene feels and never thinks or decides, WARDEN thinks, the K-7s do the work. "She" is Selene alone, never the Hearth Tree; WARDEN and every K-7 are "it". The seedling has no name before `kindle`, and is **Tally** from there on: the one K-7 that remembers through returns and turnings and hands out the work. Thimble is the friend who forgets. Feats, posts and stray turnings can come at any time: "a K-7", never Tally. Help and pages address nobody ("also in time away", "waits for its button").
+- **There is no "you"** (owner; a test holds it): "Selene is not sapient, but sentient. The Warden AI is the brain. The K-7's are the player avatar". Selene feels and never thinks or decides, WARDEN thinks, the K-7s do the work. "She" is Selene alone, never the Hearth Tree; WARDEN and every K-7 are "it". The seedling has no name before `kindle`, and is **Tally** from there on: the one K-7 that remembers through returns and turnings and hands out the work. Thimble is the friend who forgets. Feats, posts and stray turnings can come at any time: "a K-7", never Tally. Help and pages address nobody ("also in time away", "waits for its button").
 - **Tally's four moments** (0.61.0), at home only: `named`, `lain`, `cause` after the first turning, `called` once the core keeps the K-7s. Each waits for a fresh state (`LAIN_MS`, `CALLED_MS`), or older saves would hear them at the wrong time. Drafts: `voice-rest/`.
 - **Told in time away too** (0.88.0): `note` runs every `NOTE_MS` in `catchUp`, `beats` offers the pop-ups at the end. **`S.years`** keeps the step of each entry (`keepYears`, in `tell`); `logYears` works out only those without one. Tests: `noted`.
 - **The Bark:** "Mending wound N of 80" until `hullOk`, then "Pruning old bark, cut N" (`vBark`, the away report, the help). `S.wounds` counts both; nothing in the rules knows the difference.
 - The model Fable writes new story texts (owner, 2026-12-23). A paragraph true only in some games goes in `y`, with `also` saying when; show a story with `storyText`, never `x` alone.
-- **Unread stories** (0.65.0): `tales` in `app.js`, kept in `seleneloop.tales.N`: 1 for a pop-up still to come, 0 for one put off. From `PILE` 3 on `offer` shows one list. Closing a pop-up or resting on its end in the Log makes it read.
+- **Unread stories** (0.65.0): `tales` in `app.js`, kept in `seleneloop.tales.N`: 1 for a pop-up still to come, 0 for one put off. From `PILE` 3 on `offer` shows one list. Closing a pop-up or resting on its end in the Log makes it read. `told0`: told into the log alone since it was last left.
+- **The log in chapters** (0.92.0): `CHAPTERS`, `siteYears` in `story.js`; **a new story off the way goes into `IN_CHAPTER`**, one of the ground with a later year into `SITE_YEAR`. Browser Back, saving at once: `measured.md`.
 - **What is new** (0.66.0): `NEWS`, `newsStart`, `SET.news` (the build this device has seen); a line numbered 11 waits for orbit. Tests: `whatsNew`.
 - **More** (0.85.0) is a menu of tiles; `sub` is the page that shows, `go('more', 'saves')` opens one, `PAGES` lists them. A new option goes on one of them. **FAQ:** `faqs`, kept in `seleneloop.faq` on the device: `known` and `fresh` (New until opened), by the words of the question, so a reworded one is new again. A new page gets its question in `FAQ_TAB`. Tests: `pages`.
 - **Advice** (0.65.0): `goodReturn`, as soon as it can on the way to orbit, slow rings only in orbit. None where echoes rest (`echoRest`).
@@ -74,7 +75,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **How Act II ends** (0.55.0, owner): `homes`, in orbit. **The sleepers sleep until everything stands**, so no text may have them waking. More: `measured.md`.
 
 ## Clean final numbers (0.17.0)
-- **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end` and a line in `ENDS` (`rules.test.js`). How `lvl`, `end`, `per` and `fx` work: `measured.md`. Folders named in these notes, such as `clean-numbers/`, are in the project's shared folder.
+- **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end` and a line in `ENDS` (`rules.test.js`). How `lvl`, `end`, `per` and `fx` work: `measured.md`. Folders such as `clean-numbers/` are in the shared folder.
 
 ## The pages
 - Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts, Ember, Watch (`nav.many` from eight tabs on: 49 px each at 390, 45 at 360). Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `ember`, `log`, `more`; each has a `v...` function and a `v-...` section.

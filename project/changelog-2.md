@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.85.0 (2026-12-28): More becomes a menu
+Picks: "1. All behind tiles" of https://claude.ai/artifact/H4fuvvH6QZKuYEmom8aiud; the two new lines after a first look ("Version A").
+- **More is a menu of tiles:** Saves, Time, FAQ, Settings, What is new, and App in the app. Late in the game it was 4,000 px long on a phone of 390 px and is 389 now. The tiles say which slot is open, how much time is stored, how many questions are new. Every switch and button of the old page is still there, one tap further in. If the game can't save, the menu itself says so.
+- **The FAQ** has a search, and marks what has come during play as New until it is opened, as in Bone and Ash; the tile counts them, and More gets its dot. The first new one opens by itself, and so does the question for the page More was opened from. What is known and read is kept on the device (`seleneloop.faq`), outside the saves. A game already under way, and one that is loaded, brings nothing marked.
+- **What is new** no longer unfolds by itself: a dot leads to More, a mark to its tile. Its dot goes once that page is opened.
+- **Seven lines** that said "under More" name the page now.
+- **Display size:** on the shorter page the button tapped can move when the page ends there.
+- **Saves, rules, balance:** nothing changed but the build number.
+- **Tests:** 410 and 3,285 browser checks; the new group `pages` has 114. The full check took 518 s; four groups failed in it, each because it still looked for the old page (three for help or saves behind a tile, one for a page long enough to scroll). They were mended and pass; the game's code did not change after that run.
+
 ## 0.84.0 (2026-12-28): faster checks, safer saves
 Picks: "1. Faster checks, safer saves" of https://claude.ai/artifact/L59BXdbhyHcT6h54jyQPcT; the two new lines after a first look ("Yes, the starred versions").
 - **The full check runs side by side:** the four quick test files at once, then 55 groups of browser checks, four at once, each in a process of its own. It took 594 and 658 s here, against 18 to 20 minutes in a row (8 minutes were expected). A group that breaks off, hangs or checks nothing fails the check, and so does one missing from the list.

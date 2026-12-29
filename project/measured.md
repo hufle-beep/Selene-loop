@@ -356,3 +356,10 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 
 ## The pulse (from the handover, 0.91.0)
 **The pulse:** `pulseMs` is `PULSE_MS` (5 s / `FAST`) divided by `pulseSpeed`, never under `PULSE_MIN` (0.1 s / `FAST`). The Watch and the chart run on real seconds; the ground takes `FAST` steps a second. `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). Always open: at its shortest from the Ember Crown on.
+
+## The log in chapters, Back in a browser, saving at once (0.92.0)
+- **Heights** at 390 px with 78 stories: 38,922 px in full, 6,915 as lines. With all 117 a game can have: 55,271 and about 9,250. Scripts: `log-words-repairs/` in the shared folder.
+- **`build`** finds an open row again by `data-id` or `data-q` and keeps the state it had, so a mark in its text may go; a page that is opened anew (`go('log')`) starts with its rows closed. A button without an id is found again by `data-act`, `data-id` and `data-v`.
+- **Back in a browser:** while there is a step to take (`canBack`), one entry of the history waits (`ahead`, `armBack`); `popstate` takes the step through `onBack`. **It must never wait where `onBack` takes no step,** or Back never leaves: the Log of a new game on a wide screen, the question about time without room. The app never uses it.
+- **`keepNow`** saves after each choice, answer and key: 0.2 to 0.3 ms here, not measured on a phone. Not while time is worked out (`busy`), and not while the store is full.
+- **`back0`** asks `S.trips[0].t[2]`: the time through that just ended had come to Tessaly.
