@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.99.0: a repair for the one case reported, while its neighbours keep the fault; a check of the way that skips the result.
 - 0.98.0 (cold review): a share so small that upgrades “without a last level” reach one; notes that claim a gain for all where only a part has it.
 - 0.97.0 (cold review): a mark for what is new, cleared by a page that never showed it; an answer given for good though a reset makes it untrue; gates tested only with a save past all of them.
 - 0.96.0: a question that gets buttons in its text takes the focus from its answer, so Enter changes the choice.

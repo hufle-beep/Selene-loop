@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.98.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.99.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // While the game is in development everything on the Heartwood's beat and on Tessaly goes FAST times as fast (owner, 2026-12-28), so that a test play takes days. Back to 1 when the game is finished: roadmap.md, at its end
 const FAST = 2, PULSE_MS = 5000 / FAST, PULSE_MIN = 100 / FAST;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -1206,7 +1206,7 @@ function fromSave(o, inner){   // inner: it is the game at rest beside another. 
   S.burn = !burning(S) ? 0 : Math.min(num(o.burn), fireReq(S) * (1 - 1e-9));
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) && (!SB[o.desk].orbit || farOpen(S)) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
   POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, crewMax(S)); for (let over = S.trial === '' ? 0 : crewAll(S) - S.free - crewWork(S); over > 0; over--) { S.crew[POSTS.reduce((m, x) => S.crew[x.id] > S.crew[m.id] ? x : m).id]--; S.free++; }   // more at posts than this turning allows, because an update cut its share (0.77.0): the fullest posts send them to the beds
-  S.late = int(o.late, 0, S.crew.hush);   // before 0.28.0 none was ever moved
+  { const was = int((o.crew || {}).hush, 0, TEND_MAX); S.late = Math.max(0, S.crew.hush - was + int(o.late, 0, was)); }   // before 0.28.0 none was ever moved. Those sent to the beds just now are the new ones first, as when they are moved (moveCrew)
   S.tp = int(o.tp, 0, 1e9); S.post = typeof o.post === 'string' && Object.hasOwn(PB, o.post) ? o.post : ''; S.share = !!o.share; if (S.share) S.post = '';
   S.asLast = !!o.asLast; POSTS.forEach(x => S.crewWas[x.id] = int((o.crewWas || {})[x.id], 0, TEND_MAX));   // before 0.23.0 no return kept them
   if (!S.kindled) S.sec = Math.min(S.sec, ACT1);

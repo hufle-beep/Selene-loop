@@ -176,6 +176,8 @@ test('every story stands in one chapter of the log, and the ground has its own y
   assert.ok(R.STORY.every(b => !/^won_|^in_|^trials$/.test(b.id) || R.chapterOf(b.id) === 'turnings')); assert.ok(['winter', 'winter1', 'again', 'back0', 'called', 'gift60'].every(i => R.chapterOf(i) === 'eddy'));
   for (const id of Object.keys(R.SITE_YEAR)) assert.equal(R.chapterOf(id), 'ground', id);
   assert.deepEqual(R.siteYears(['wake', 'landed', 'tree', 'won_roots1', 'learns', 'year2', 'sum', 'stands2', 'nursery', 'alike1', 'year4', 'alike2', 'year5', 'alike3', 'whole', 'dusk', 'in_bark1', 'gift8', 'ashore']), [0, 1, 1, 0, 1, 2, 0, 3, 3, 3, 4, 4, 5, 5, 5, 5, 0, 0, 1]);
+  // "Known to the place" needs no entry in SITE_YEAR (0.99.0): the fifth of a kind stands in the first year, or that year does not end
+  assert.ok(!R.SITE_YEAR.attuned); { const S = R.newGame(0, true); S.site.y = 1; for (const x of R.BUILDS) S.site.lv[x.id] = 10; assert.ok(R.siteFull(S)); S.site.lv.store = R.ATTUNE - 1; assert.ok(!R.siteFull(S)); } assert.deepEqual(R.siteYears(['landed', 'tree', 'ashore', 'attuned', 'year2']), [1, 1, 1, 1, 2]);
   assert.deepEqual(R.siteYears(['landed', 'year2', 'stands2', 'ashore', 'alike1', 'year4']), [1, 2, 3, 1, 3, 4], 'cut short by the Eddy, the second site tells a later year\u2019s story in that year');
 });
 test('story: told once each, in reach of play, and the lore wording holds', () => {

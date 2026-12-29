@@ -400,7 +400,7 @@ All options: https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; scripts: `story-
 All options: https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; scripts: `step9-balance/` in the shared folder. Always open, double speed, WARDEN leaning on K-7s; "all 23" is every turning, each with those before it won.
 - **The root beds:** at 4% for each K-7 orbit 4.91 h and all 23 in 122.2; without the post 4.79 and 118.2; at 8% 4.80 and 115.5. Also tried: filled 12 later 119.1 h, growths ×1.4 for each K-7 112.9, 12% 111.0. The 8% change no sap after orbit.
 - **The late turnings, before and since:** Few answers 3.4 and 5.9 h, Rung like a bell 2.2 and 5.2, Sparse wood 2.1 and 4.1, Thin findings 2.2 and 5.3, Struck all over 2.2 and 4.9, Struck deeper 5.0 and 7.3, Struck hardest 10.0 and 9.6.
-- **Sparse wood** stops New bark and Nurse logs at level 15, reached about 20 minutes before orbit; Thin findings at 30, not reached (25 and 14).
+- **Sparse wood** stops New bark and Nurse logs at level 15, reached about 20 minutes before orbit; Thin findings at 30, not reached (25 and 14). Without the limit (0.99.0, not picked): 26 levels, the same 4.12, 4.39 and 4.27 h, and 708 core memories in place of 942 when leaning on the fire. Nurse logs end at 15 either way, with the last K-7. Scripts: `loose-ends/`.
 - **Not picked:** `roadmap.md`, under the ideas.
 - **The chart of the system,** scripts and texts: `hive-first/` in the shared folder (from the handover).
 

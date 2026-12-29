@@ -69,10 +69,10 @@ test('the full check runs every group of browser checks', () => {   // 0.84.0: e
 });
 
 test('What is new names this build first, then the four before it, in short lines', () => {   // 0.66.0
-  const N = new Function('return ' + /const NEWS = (\[[\s\S]*?\n\]);/.exec(read('js/app.js'))[1])(), log = read('project/changelog.md') + read('project/changelog-2.md');
+  const gate = () => () => true, N = new Function('OPEN', 'TOLD', 'return ' + /const NEWS = (\[[\s\S]*?\n\]);/.exec(read('js/app.js'))[1])(gate, gate), log = read('project/changelog.md') + read('project/changelog-2.md');
   assert.equal(N[0].v, build, 'a push that raises BUILD puts its lines at the top of NEWS in app.js'); assert.equal(N.length, 5);
   const all = [...log.matchAll(/^## (\d+\.\d+\.\d+) /gm)].map(m => m[1]); assert.deepEqual(N.map(b => b.v), all.slice(0, 5), 'no build left out');
-  for (const b of N) { assert.ok(b.x.length >= 1 && b.x.length <= 3, b.v); for (const [t, sec] of b.x) { assert.ok(t.length <= 90 && /\.$/.test(t) && !/[\u2014]/.test(t), t); assert.ok(sec === undefined || sec > 0 && sec <= 11, t); if (/The remainder|All hands/.test(t)) assert.equal(sec, 11, t + ' waits for orbit'); R.SECTIONS.forEach((x, i) => { if (i && t.includes(x.name.replace(/^The /, ''))) assert.ok(sec >= i, `${t} names ${x.name} too early`); }); } }
+  for (const b of N) { assert.ok(b.x.length >= 1 && b.x.length <= 3, b.v); for (const [t, sec, on] of b.x) { assert.ok(on === undefined || typeof on === 'function', t); assert.ok(t.length <= 90 && /\.$/.test(t) && !/[\u2014]/.test(t), t); assert.ok(sec === undefined || sec > 0 && sec <= 11, t); if (/The remainder|All hands/.test(t)) assert.equal(sec, 11, t + ' waits for orbit'); R.SECTIONS.forEach((x, i) => { if (i && t.includes(x.name.replace(/^The /, ''))) assert.ok(sec >= i, `${t} names ${x.name} too early`); }); } }
 });
 
 // 0.56.0: her four tips grow into the ring (owner, 2026-12-26)
