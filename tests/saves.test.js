@@ -405,8 +405,9 @@ test('a chart under way comes through a save whole and plays on; a game without 
 });
 // 0.60.0: the ground. ground5: a save from 0.60.0 or 0.61.0 as this build writes it, with the two kinds of building that came later, none of them there yet
 const ground5 = o => { o = structuredClone(o); Object.assign(o.site.lv, {nursery:0, hall:0}); Object.assign(o.site.left, {nursery:0, hall:0}); o.land.att.push(false, false); return o; };
+const looked = (o, n) => { o = structuredClone(o); o.land.looks = n; return o; };   // since 0.97.0 a save knows the looks of the wildlife that were met. One from before gets the first and today's
 test('a site under way comes through a save whole and plays on; a game that has never landed is written as before', () => {
-  const o = two('v8-ground.json'), S = R.fromSave(o); assert.ok(o.v === 8 && o.land.n === 2 && o.site.y === 2 && o.site.lv.tree > 5 && o.land.stand === 'wall' && o.land.pts > 0 && o.land.core.grow === 1); assert.deepEqual(JSON.parse(R.toSave(S)), cheaper(ground5(o)));
+  const o = two('v8-ground.json'), S = R.fromSave(o); assert.ok(o.v === 8 && o.land.n === 2 && o.site.y === 2 && o.site.lv.tree > 5 && o.land.stand === 'wall' && o.land.pts > 0 && o.land.core.grow === 1); assert.deepEqual(JSON.parse(R.toSave(S)), looked(cheaper(ground5(o)), 5));
   const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S))); assert.ok(S.site.lv.tree > o.site.lv.tree || S.site.wild > o.site.wild);
   for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json') && !/^v[89]-/.test(f))) { const w = JSON.parse(R.toSave(R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))))); assert.ok(w.v < 8 && !('land' in w) && !('site' in w), f); }
   const H = R.fromSave(o); H.site = R.newSite(); H.sec = 7; const w = JSON.parse(R.toSave(H)); assert.ok(w.v === 8 && w.land.n === 2); assert.deepEqual(R.fromSave(w).land, H.land, 'also while she is on her way back');
@@ -432,7 +433,7 @@ test('a tampered ground comes back clean and plays on', () => {
 });
 // 0.62.0: years three to five
 test('a site past its second year comes through a save whole, as version 9; a younger one keeps version 8', () => {
-  const o = two('v9-halls.json'), S = R.fromSave(o); assert.ok(o.v === 9 && o.site.y === 4 && o.site.lv.hall === 3 && o.site.lv.nursery === 30); assert.deepEqual(JSON.parse(R.toSave(S)), cheaper(o)); const T = rt(S); R.advance(S, 72e5); R.advance(T, 72e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S))); assert.ok(S.site.wild > o.site.wild || S.site.lv.hall > 3 || S.site.lv.tree > o.site.lv.tree);
+  const o = two('v9-halls.json'), S = R.fromSave(o); assert.ok(o.v === 9 && o.site.y === 4 && o.site.lv.hall === 3 && o.site.lv.nursery === 30); assert.deepEqual(JSON.parse(R.toSave(S)), looked(cheaper(o), 17)); const T = rt(S); R.advance(S, 72e5); R.advance(T, 72e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S))); assert.ok(S.site.wild > o.site.wild || S.site.lv.hall > 3 || S.site.lv.tree > o.site.lv.tree);
   const v = f => { const S = R.fromSave(two('v8-ground.json')); f(S); return JSON.parse(R.toSave(S)).v; }; assert.deepEqual([v(() => {}), v(S => { S.land.best = 8; }), v(S => { S.land.best = 9; }), v(S => { S.site.y = 3; }), v(S => { S.land.att[4] = true; }), v(S => { S.land.att[5] = true; }), v(S => { S.land.att[6] = true; })], [8, 8, 9, 9, 8, 9, 9]);
   assert.ok(R.beginTrial(S, 'roots1')); const w = JSON.parse(R.toSave(S)); assert.deepEqual([w.v, w.beside[0].v], [9, 9], 'also while the normal game rests beside a turning'); const B = R.fromSave(w); R.giveUp(B); assert.equal(B.site.lv.hall, S.beside[0].site.lv.hall);
   const old = R.fromSave(two('v8-ground.json')); assert.deepEqual([old.site.lv.nursery, old.site.lv.hall, old.land.att.length], [0, 0, 7]);
@@ -473,4 +474,12 @@ test('what WARDEN leans on comes through a save, and a turning begun before 0.96
   assert.ok(R.giveUp(S)); assert.equal(S.lean, 'tend');
   for (const l of ['study', 'tend', 'fire']) { const T = R.fromSave(JSON.parse(R.toSave(S))); assert.ok(R.beginTrial(T, 'bark1', l)); const j = JSON.parse(R.toSave(T)), B = R.fromSave(j); assert.deepEqual([j.lean, j.beside[0].lean, B.lean, B.beside[0].lean || 'tend', j.v], [l, l === 'tend' ? undefined : l, l, l, 7]); assert.ok(R.giveUp(B)); assert.equal(B.lean, l); }
   const home = two('v9-halls.json'); assert.ok(!('lean' in JSON.parse(R.toSave(R.fromSave(home))))); for (const x of [1, '', 'toString', '__proto__', null, {}, ['fire']]) { assert.equal(R.fromSave({...home, lean:x}).lean, 'tend'); assert.equal(R.fromSave({...o, lean:x}).lean, ''); }
+});
+// 0.97.0: two small entries, the looks met (land.looks) and the moment the site was whole (site.q). Both are written only once there is something to write, and the version stays
+test('the looks met and the moment the site was whole come through a save; without them it is written as before, and damaged ones read clean', () => {
+  const load = f => JSON.parse(R.toSave(R.fromSave(two(f)))), o = load('v9-halls.json'); assert.deepEqual([o.v, o.land.looks, 'q' in o.site], [9, 17, false]);
+  { const S = R.fromSave(two('v8-ground.json')); S.site.wild = 0; S.land.looks = 0; const w = JSON.parse(R.toSave(S)); assert.ok(!('looks' in w.land)); assert.equal(S.land.looks, 0, 'and the game itself is left alone'); assert.equal(R.fromSave(w).land.looks, 0, 'no fight won, no look'); }
+  const looks = x => R.fromSave({...o, land:{...o.land, looks:x}}).land.looks; assert.deepEqual([looks(9), looks(31), looks(32), looks(1e9), looks(2.7)], [9, 31, 31, 31, 2]); for (const x of [0, -4, 'a', null, {}, undefined]) assert.equal(looks(x), 17, 'worked out anew: ' + x);
+  const W = R.fromSave(two('v9-halls.json')); Object.assign(W.site, {y:R.GROUND_YEARS, wild:60}); for (const b of R.BUILDS) { W.site.lv[b.id] = R.buildMax(W); W.site.left[b.id] = 0; } assert.ok(R.siteDone(W)); R.advance(W, 5000); const q = W.site.q; assert.ok(q > 0 && q <= W.ms);
+  const w = JSON.parse(R.toSave(W)), at = (x, site = {}) => R.fromSave({...w, site:{...w.site, ...site, q:x}}).site.q; assert.deepEqual([w.v, w.site.q, at(q), at(1e15)], [9, q, q, W.ms]); for (const x of [0, -1, 'a', null, {}]) assert.equal(at(x), undefined); assert.equal(at(q, {wild:59}), undefined, 'a site that is not whole has none');
 });

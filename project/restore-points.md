@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 to 2026-12-29** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0 and 0.95.0, there with steps 5 and 6 closed; the slower old saves, still 0.90.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.97.0:** nothing of the game is lost. The save has the same version; an older build drops the looks met and the moment the site was whole. The new stories stay in the save and are not shown there. Back in 0.97.0 the first look and the one of the day are there again, and the hour until the forest comes begins anew if it had not come yet.
+
 **Going back past 0.96.0:** nothing of the game is lost. The save has the same version; an older build drops what WARDEN leans on, so a turning under way goes on without its strength, and the page keeps its brown.
 
 **Going back past 0.95.0:** nothing of the game is lost. The save has the same version; an older build drops the Eddy’s order and the switch for planting, so the Eddy waits for its button and only attuned kinds plant themselves.
@@ -72,15 +74,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.50.0:** older builds load the save, but drop the levels of All hands; the echoes in them are gone. Copy the save first.
 
-**Going back past 0.49.0 or 0.48.0:** nothing is lost. The switch for returns rests until the Long Current again.
-
-**Going back past 0.47.0:** older builds load the save, but forget the switch for the next turning. A turning under way keeps the switches it began with that are on.
-
-**Going back past 0.45.1 or anything older:** `restore-points-2.md`.
+**Going back past 0.49.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-29-before-known` | 0.96.0 (`4703e1b`), before the looks met and the moment the site was whole in the save |
 | `fallback/2026-12-29-before-strengths` | 0.95.0 (`95b2ad9`), before what WARDEN leans on in the save |
 | `fallback/2026-12-29-before-orders` | 0.94.0 (`a6c370f`), before the Eddy’s order and the switch for planting in the save |
 | `fallback/2026-12-28-before-story-years` | 0.87.0 (`424b28b`), before each story keeps its year in the save |

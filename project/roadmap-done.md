@@ -2,6 +2,13 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Done with 0.97.0 (2026-12-29)
+Pick "1. Known page, a story per turning" of https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr. As it stood in the roadmap:
+
+### 8. Story, and what is known
+- **What the likeness means:** the likeness of the wildlife to the boarders is an open question since 0.62.0. Also open: whether the forest comes again after the fifth year.
+- **What is known, as a web** (V5), **pages of what was met** (Q28), **old moments told again** (V1), **no line twice** (V3), **WARDEN knows how often** (V4), **her own chronicle** (V8), **meanwhile, elsewhere** (V6), **crew with their own small stories** (V11: K-7s here, colonists after the waking), **a choice that asks nothing** (V12).
+
 ## Done with 0.96.0 (2026-12-29)
 Pick "1. A strength for every turning" of https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS. As it stood in the roadmap:
 

@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.96.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.97.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // While the game is in development everything on the Heartwood's beat and on Tessaly goes FAST times as fast (owner, 2026-12-28), so that a test play takes days. Back to 1 when the game is finished: roadmap.md, at its end
 const FAST = 2, PULSE_MS = 5000 / FAST, PULSE_MIN = 100 / FAST;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -480,7 +480,7 @@ const STANDS = [{id:'reach', name:'Long reach', txt:'The Thorns strike first, fr
 // They are placed like core memories, the next level one dearer than the last. Paid in full each time, eight quick trips halved the way to the fifth year (measured).
 const GROUND = [{id:'grow', name:'Quick grain', txt:'Her seeds have grown here before. Every building grows faster.'}, {id:'forage', name:'Forest paths', txt:'The K-7s know where the forest keeps things. More forage.'}, {id:'crystal', name:'Crystal sense', txt:'They know which roots the crystals grow under. More crystals.'}, {id:'wood', name:'Ready billets', txt:'The wood is cut before it is asked for. More wood.'}, {id:'guard', name:'Old watch', txt:'The Thorns have stood on this ground before. A stronger guard.'}], GROUND_V = 1.3, STEPS = 4;
 const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), forage:y ? 60 : 0, crystal:0, wood:y ? 40 : 0, wild:0, hit:0, xp:0, met:STANDS.map(() => 0), s});   // y: the year, 0 without a site. left: steps of the ground (FAST a second) until the one under way stands. met: how far each way to stand guard is known to the wild
-const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false)});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
+const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false), looks:0});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
 const LEANS = [{id:'study', v:2}, {id:'tend', v:1.5}, {id:'fire', v:1.5}], LB = {}, LEAN_1 = 'tend'; LEANS.forEach(x => LB[x.id] = x);
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
@@ -949,6 +949,12 @@ function plantSite(S, i){
 }
 const siteFull = S => BUILDS.every((x, i) => x.from > S.site.y || S.site.lv[x.id] >= buildMax(S));
 const wildLeft = S => WILD * S.site.y - S.site.wild;                               // fights still to come this year
+// How the wildlife looks by what it knows of the guard, and the looks that have been met (S.land.looks, a bit for each; owner's pick, 2026-12-29). all: from the third year on, once it knows every way alike
+// The order is what the bits in a save go by: a new look goes at the end
+const LOOK_IDS = ['none', 'reach', 'wall', 'snare', 'all'];
+function lookOf(S){ const m = S.site.met, b = Math.max(...m), near = b - Math.min(...m) < .1; return b < .05 || near && S.site.wild < WILD / 2 ? 'none' : S.site.y > 2 && near ? 'all' : LOOK_IDS[m.indexOf(b) + 1]; }
+const seeLook = S => { S.land.looks |= 1 << LOOK_IDS.indexOf(lookOf(S)); };
+const DUSK_MS = 7200000 / FAST;   // so long after the site is whole the forest comes again
 const siteDone = S => S.site.y >= GROUND_YEARS && siteFull(S) && wildLeft(S) <= 0;
 const wildHp = S => WILD_HP * wildG(Math.min(S.site.wild, WILD_OLD)) * wildG2(Math.max(0, S.site.wild - WILD_OLD));
 const guardV = S => { const m = S.site.met, i = STANDS.findIndex(x => x.id === S.land.stand); return 1 - LEARN * (i < 0 ? (m[0] + m[1] + m[2]) / 3 : m[i]); };   // what the wild has left of the Thorns' strength
@@ -972,7 +978,8 @@ function siteTick(S, auto){
 function siteRun(S, hold){
   if (S.land.n > 0 && !landed(S) && canLand(S)) land(S, S.land.place);
   if (!landed(S)) return; const W = S.site, now = Math.floor(S.ms / 1000); let n = now - W.s; W.s = now;
-  for (n *= FAST; n > 0 && !siteDone(S); n--) siteTick(S, !hold);
+  for (n *= FAST; n > 0 && !siteDone(S); n--) { siteTick(S, !hold); if (W.wild > 0 && W.hit === 0 || n === 1 && W.wild > 0) seeLook(S); }
+  if (!W.q && siteDone(S)) W.q = Math.max(1, S.ms);
 }
 // How far the site has come, in steps: STEPS for every year behind it, and of this year by what has been planted and stands
 function siteSteps(S){
@@ -1268,9 +1275,10 @@ function groundFrom(S, o){
   const l = o.land, w = o.site, W = S.site; if (!farOpen(S) || !l || typeof l !== 'object') return;
   const L = S.land; L.n = int(l.n); L.place = !L.n ? '' : PLACES.some(x => x.id === l.place) ? l.place : PLACES[0].id; L.stand = STANDS.some(x => x.id === l.stand) ? l.stand : '';
   L.pts = int(l.pts); L.best = int(l.best, 0, STEPS * GROUND_YEARS); GROUND.forEach(x => { L.core[x.id] = int((l.core || {})[x.id], 0, CORE_MAX); }); if (Array.isArray(l.att)) L.att = BUILDS.map((x, i) => l.att[i] === true);
+  L.looks = L.n ? int(l.looks, 0, (1 << LOOK_IDS.length) - 1) : 0;
   if (!L.n || !crossed(S) || !w || typeof w !== 'object' || !int(w.y)) return;
   W.y = int(w.y, 0, GROUND_YEARS); BUILDS.forEach((x, i) => { if (!buildOpen(S, i)) return; W.lv[x.id] = int((w.lv || {})[x.id], 0, buildMax(S)); if (W.lv[x.id] >= ATTUNE) L.att[i] = true; W.left[x.id] = W.lv[x.id] < buildMax(S) ? int((w.left || {})[x.id], 0, buildSecs(S, i, 1)) : 0; });   // one under way keeps the time it was planted with, also when Quick grain has been placed since
-  ['forage', 'crystal', 'wood', 'xp', 'hit'].forEach(k => { W[k] = num(w[k]); }); W.wild = int(w.wild, 0, WILD * W.y); if (Array.isArray(w.met)) W.met = STANDS.map((x, i) => num(w.met[i], 0, 1));
+  ['forage', 'crystal', 'wood', 'xp', 'hit'].forEach(k => { W[k] = num(w[k]); }); W.wild = int(w.wild, 0, WILD * W.y); if (Array.isArray(w.met)) W.met = STANDS.map((x, i) => num(w.met[i], 0, 1)); if (siteDone(S) && int(w.q)) W.q = int(w.q, 1, Math.max(1, S.ms)); if (!L.looks && W.wild > 0) { L.looks = 1; seeLook(S); }   // before 0.97.0 no look was kept: the first one, and today's
   const now = Math.floor(S.ms / 1000); W.s = Math.max(now - 10, int(w.s, 0, now));   // never more than the seconds of one pulse
 }
 // A number that broke (NaN, or past what a number can hold) is written into a save as null and would come back as 0 without a word.
@@ -1289,6 +1297,7 @@ const hasLand = S => !!S.land && S.land.n > 0;
 const lateLand = S => hasLand(S) && (S.site.y > 2 || S.land.best > 2 * STEPS || BUILDS.some((x, i) => x.from > 2 && S.land.att[i]));   // past the second year: 0.61.0 would cut such a site back to its second year without a word, so it must see a later version
 function plain(S){
   const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:lateLand(S) || S.beside.some(lateLand) ? 9 : hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
+  if (o.land && !S.land.looks) { o.land = {...S.land}; delete o.land.looks; }
   if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
@@ -1320,6 +1329,6 @@ function logYears(S){
 // Beats that are due now and not told yet; marks them told
 function tell(S){
   const out = [], was = S.log.length;   // was: how many entries there were before this look
-  STORY.forEach(b => { if (!S.told[b.id] && b.when(S, was)) { S.told[b.id] = 1; S.log.push(b.id); out.push(b); } });
+  STORY.forEach(b => { if (!S.told[b.id] && b.when(S, was)) { S.told[b.id] = 1; S.log.push(b.id); if (b.in && S.trial !== '' && S.beside.length) mainOf(S).log.push(b.id); out.push(b); } });   // in: the normal game's log keeps it
   if (out.length) keepYears(S, out, ((logYears({...S, log:S.log.slice(0, was)}).at(-1) || YEAR_0) - YEAR_0) / YEAR_STEP); return out;
 }

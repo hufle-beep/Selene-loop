@@ -28,11 +28,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.97.0', x:[['Two pages beside Stories: Known for the open questions, Met for those she has come across.', 9], ['Every stray turning tells a story of its own at the kindling.', 11], ['At home the forest comes again.', 11]]},
   {v:'0.96.0', x:[['Before a stray turning WARDEN asks what to lean on: study points, K-7s or the fire.', 11], ['Inside a stray turning with one part struck, the whole page wears the colour of that part.', 11]]},
   {v:'0.95.0', x:[['From year two on Tessaly every building plants itself, with a switch on the page Site.', 11], ['The Eddy by order: in orbit, WARDEN can steer her in after 3, 6 or 10 more steps.', 11]]},
   {v:'0.94.0', x:[['When two tabs of the game open at the same moment, one of them now plays on.']]},
   {v:'0.93.0', x:[['A switch that has nothing to do says why.', 3], ['A tap on a pulse line in All about sap shows where it comes from.'], ['A stray turning tells its time to orbit before it begins.', 11]]},
-  {v:'0.92.0', x:[['The Ship log comes in chapters, one line a story.'], ['The Ship log counts the years on Tessaly on their own, and four words are in the FAQ.', 11], ['The browser\u2019s Back button goes one step back, and a choice is saved the moment it is made.']]}
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -174,7 +174,7 @@ let stopped = null;   // shows again why the game stands still
 function open(i, fresh, anyway){   // false when the slot can't be opened by this version
   const r = fresh ? {S:null, how:'empty'} : readSlot(i, anyway);
   if (r.how === 'newer' || r.how === 'full' || r.how === 'unread' || r.how === 'fault') { if (!S) { slot = i; S = newGame(Date.now()); halted = true; } wait(i, r); return false; }   // nothing is written: the save waits for the right version
-  slot = FAULT.slot = i; halted = false; selR = {}; chap = ''; told0.clear(); known = r.raw && r.how === 'ok' ? r.raw : get(K.slot(i)); kept = COPY_AGE.map((x, n) => { const o = parse(get(K.copy(i, n))); return o ? o.at : NaN; });
+  slot = FAULT.slot = i; halted = false; selR = {}; chap = logPage = ''; told0.clear(); known = r.raw && r.how === 'ok' ? r.raw : get(K.slot(i)); kept = COPY_AGE.map((x, n) => { const o = parse(get(K.copy(i, n))); return o ? o.at : NaN; });
   hold(i); S = r.S || newGame(Date.now()); last = Date.now();
   featSeen.S = S; featSeen.n = r.S && Object.hasOwn(parse(r.raw) || r.S, 'feats') ? S.feats.length : 0; featSeen.home = (mainOf(S).feats || []).length;   // before anything is played, so what a short absence met is told too; a game from before feats is told of all it has
   const lost = r.safe ? ' The damaged one is set aside, under Safety copies.' : '', broke = r.bad && r.bad.length ? ` Broken: ${names(r.bad)}.` : '';
@@ -462,8 +462,9 @@ function homeAgain(){
 const NOTE_MS = 10000;   // in a late game 240 years can pass within one minute, so a minute would still mix up some entries (measured)
 function note(){
   let due = []; part(() => { due = tell(S); });
-  const pop = due.filter(b => b.pop && SET.story === 'pop' && !(S.trial && mainOf(S).log.includes(b.id))); pop.forEach(b => { tales[b.id] = 1; taleX[b.id] = taleText(b); }); for (const b of due) if (!pop.includes(b) && !(S.trial && mainOf(S).log.includes(b.id))) told0.add(b.id);
-  if (pop.length) keepTales();   // before the save: closed in between, they are told again, and never lost
+  const old = b => !b.in && S.trial && mainOf(S).log.includes(b.id), late = b => b.in && !S.trial; const pop = due.filter(b => b.pop && SET.story === 'pop' && !old(b) && !late(b)); due.filter(late).forEach(b => { tales[b.id] = 0; });   // late: from a turning won before 0.97.0, for the log alone
+  pop.forEach(b => { tales[b.id] = 1; taleX[b.id] = taleText(b); }); for (const b of due) if (!pop.includes(b) && !old(b)) told0.add(b.id);
+  if (pop.length || due.some(late)) keepTales();   // before the save: closed in between, they are told again, and never lost
   return due;
 }
 function beats(early = []){   // early: told while time away was played. What belongs to a turning that is gone by now goes with it
@@ -939,14 +940,14 @@ function vSite(){
 }
 // What the wildlife has learned: how much of each way to stand guard it shrugs off, and how it looks by the one it knows best
 const LOOKS = {none:{name:'Soft all over', txt:'It has met nothing of hers yet.'}, reach:{name:'Thorn-bristled', txt:'It has grown the thorns that struck it from afar.'}, wall:{name:'Bark-plated', txt:'It has grown the bark it leaned on.'}, snare:{name:'Resin-slick', txt:'It has grown the resin that held it.'}, all:{name:'Hers all over', txt:'It has grown thorns, bark and resin, all at once.'}};   // all: from the third year on, once it knows every way alike
-const lookNow = () => { const m = S.site.met, b = Math.max(...m), i = m.indexOf(b); return b < .05 || Math.max(...m) - Math.min(...m) < .1 && S.site.wild < WILD / 2 ? LOOKS.none : S.site.y > 2 && Math.max(...m) - Math.min(...m) < .1 ? LOOKS.all : LOOKS[STANDS[i].id]; };
+const lookNow = () => LOOKS[lookOf(S)];
 const choice = () => !!S.told.learns || S.site.wild >= WILD / 2 || S.site.y > 1 || S.land.n > 1;   // the choice comes with the sixth fight, and stays
 function vGuard(){
   const W = S.site, on = landed(S), rests = !on || wildLeft(S) <= 0, pick = choice();
-  build('v-guard', [on, W.y, S.land.place, rests, pick, S.land.stand, siteDone(S)].join('|'), () => !on ? '' : `${hereHead('Guard', 'uw', `of ${WILD} fights won`)}
+  build('v-guard', [on, W.y, S.land.place, rests, pick, S.land.stand, siteDone(S), !!S.told.dusk].join('|'), () => !on ? '' : `${hereHead('Guard', 'uw', `of ${WILD} fights won`)}
     <div class="panel"><div class="side"><img src="css/art/thorn.webp" alt="" width="48" height="48"><div class="prog"><p><span>The Thorns</span><span class="num" id="up"></span></p></div></div>
       <div class="side"><img id="ui" src="css/art/wild.webp" alt="" width="48" height="48"><div class="prog"><p><span id="un"></span><span class="num" id="uh"></span></p><div class="bar c"><i id="uf"></i></div><small id="ul"></small></div></div>
-      <small>${rests ? siteDone(S) ? 'The forest has gone quiet, and the Thorns keep watch.' : 'This year\u2019s fights are won. The forest comes again once the site has grown its fill.' : 'The Thorns hold every time, also while the game is closed. A harder fight takes longer. Nothing that stands is ever lost.'}</small></div>
+      <small>${rests ? siteDone(S) ? S.told.dusk ? 'At dusk the forest comes to the line and does not push. The Thorns let it be.' : 'The forest has gone quiet, and the Thorns keep watch.' : 'This year\u2019s fights are won. The forest comes again once the site has grown its fill.' : 'The Thorns hold every time, also while the game is closed. A harder fight takes longer. Nothing that stands is ever lost.'}</small></div>
     ${pick ? `${BREAK}<div class="fld"><p>How the Thorns stand<small>Shared out evenly works best over a long watch: no way is met often enough to be learned well.</small></p><div class="seg stands" role="group" aria-label="How the Thorns stand">${[['', 'Evenly'], ...STANDS.map(x => [x.id, x.name])].map(([v, t]) => `<button data-act="stand" data-id="${v}" aria-pressed="${S.land.stand === v}">${t}</button>`).join('')}</div></div>
     <div class="panel learnt"><h3>What the forest has learned</h3>${STANDS.map(x => `<div class="prog"><p><span><b>${x.name}</b><br><small>${x.txt}</small></span><span class="num" id="uk-${x.id}"></span></p><div class="bar c"><i id="ub-${x.id}"></i></div></div>`).join('')}<small>The more it meets a way, the less that way does to it. What it stops meeting, it forgets.</small></div>` : ''}`);
   if (!on) return; const p = guardPow(S), hp = wildHp(S);
@@ -994,15 +995,30 @@ function goal(){
 }
 // One line a story, opened by a tap, in chapters (0.92.0). A story not read yet stands open. chap: the chapter chosen, '' for all
 let chap = '';
+// Beside the stories (0.97.0): Known, how it all hangs together and what is open, and Met. Both go by the normal game's log, also in a stray turning, and show nothing that has not been told. A story nobody has read yet brings Stories back when the log is opened
+let logPage = '', selN = 'selene';
+const LOG_PAGES = [['', 'Stories'], ['known', 'Known'], ['met', 'Met']], heardOf = ids => ids.split(' ').some(id => mainOf(S).log.includes(id)), knownOpen = () => heardOf('stair');
+const logSeg = () => knownOpen() ? `<div class="seg" role="group" aria-label="Pages of the log">${LOG_PAGES.map(([v, t]) => `<button id="logpage-${v}" data-act="logpage" data-id="${v}" aria-pressed="${v === logPage}">${t}</button>`).join('')}</div>` : '';
+function knownHtml(){
+  const N = KNOWN.nodes.filter(x => heardOf(x.from)), at = id => N.find(x => x.id === id), sel = at(selN) || N[0], asks = KNOWN.asks.filter(x => heardOf(x.from) && (!x.now || x.now(mainOf(S)))), done = x => x.end && heardOf(x.end);
+  const ask = x => `<div class="ask"><h3>${x.q}</h3><p>${done(x) ? x.a : x.x + (x.then && heardOf(x.then) ? '<br>' + x.x2 : '')}</p><div class="chaps">${x.clues.split(' ').filter(heardOf).map(id => `<button data-act="clue" data-id="${id}" aria-haspopup="dialog">${STORY.find(b => b.id === id).t}</button>`).join('')}</div></div>`;
+  return `<p>${KNOWN.top}</p><div class="panel"><div class="web"><svg viewBox="0 0 390 400" preserveAspectRatio="none" aria-hidden="true">${KNOWN.lines.filter(([a, b, f]) => at(a) && at(b) && (!f || heardOf(f))).map(([a, b, f]) => `<line x1="${at(a).at[0]}" y1="${at(a).at[1]}" x2="${at(b).at[0]}" y2="${at(b).at[1]}"${f ? ' class="maybe"' : ''}/>`).join('')}</svg>${N.map(x => `<button id="known-${x.id}" data-act="known" data-id="${x.id}" aria-pressed="${x === sel}" style="left:${x.at[0] / 3.9}%;top:${x.at[1] / 4}%"><i${x.pic ? ` style="background-image:url(css/art/${x.pic}.webp)"` : ''}>${x.pic ? '' : '?'}</i><span>${x.name}</span></button>`).join('')}</div><p class="say" role="status"><b>${sel.name}.</b> ${sel.x}</p></div>
+    ${asks.some(x => !done(x)) ? `<h2>${KNOWN.head}</h2><div class="panel">${asks.filter(x => !done(x)).map(ask).join('')}</div>` : ''}${asks.some(done) ? `<h2>Answered</h2><div class="panel">${asks.filter(done).map(ask).join('')}</div>` : ''}`;
+}
+function metHtml(){
+  const H = mainOf(S), won = GROUNDS.slice(0, H.won || 0).map(x => x.name).join(', '), looks = (H.land || {}).looks || 0, row = (pic, h, t, more) => `<div class="side met"><${pic ? `img src="css/art/${pic}.webp" alt="" width="48" height="48"` : 'i'}>${pic ? '' : '</i>'}<div>${h ? `<h3>${h}</h3>` : ''}<small>${t}</small>${more ? `<small>${more}</small>` : ''}</div></div>`;
+  return `<div class="panel">${heardOf('stair') ? row('boarder', 'The boarders', MET.boarder, won ? `Grounds won: ${won}.` : '') : ''}${heardOf('watch') ? row('thorn', 'The Thorns', MET.thorn) : ''}${heardOf('wild') ? LOOK_IDS.map((k, i) => looks & 1 << i || !i ? row(k === 'none' ? 'wild' : 'wild-' + k, LOOKS[k].name, MET.wild[k]) : heardOf('learns') && (k !== 'all' || heardOf('stands2')) ? row('', '', MET.unmet) : '').join('') : ''}</div>`;
+}
 function vLog(){
+  if (logPage && !knownOpen()) logPage = ''; if (logPage) return build('v-log', [logPage, selN, mainOf(S).log.join(), S.trial, (mainOf(S).land || {}).looks, mainOf(S).won, heardOf('whole') && siteDone(mainOf(S))].join('|'), () => `<div class="head"><h2>Ship log</h2></div>${logSeg()}${logPage === 'met' ? metHtml() : knownHtml()}`);
   const has = CHAPTERS.filter(c => S.log.some(id => chapterOf(id) === c.id)); if (!has.some(c => c.id === chap)) chap = '';
-  build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial + hullOk(S) + chap, () => { const ys = logYears(S), ls = siteYears(S.log);
+  build('v-log', S.log.join() + S.sec + '|' + S.fire + '|' + year(S) + S.trial + hullOk(S) + chap + knownOpen(), () => { const ys = logYears(S), ls = siteYears(S.log);
     const rows = S.log.map((id, i) => [STORY.find(b => b.id === id), ls[i] ? `Tessaly, year ${ls[i]}` : `Year ${ys[i]}`]).filter(x => x[0] && (!chap || chapterOf(x[0].id) === chap));
-    return `<div class="head"><h2>Ship log</h2>${newHere() ? '<button class="btn" id="firstnew" data-act="firstnew">First new</button>' : ''}${rows.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div><p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${has.length > 1 ? `<div class="chaps" role="group" aria-label="Chapters">${[{id:'', t:'All'}, ...has].map(c => `<button id="chap-${c.id}" data-act="chap" data-id="${c.id}" aria-pressed="${c.id === chap}">${c.t}</button>`).join('')}</div>` : ''}${rows.map(([b, y]) => `<details class="beat${isNew(b.id) ? ' new' : ''}" data-id="${b.id}"${isNew(b.id) ? ' open' : ''}><summary><h3><small>${y}${isNew(b.id) ? ' <i>New</i>' : ''}</small><span>${b.t}</span></h3></summary>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</details>`).join('')}${sectionsHtml()}`; });
+    return `<div class="head"><h2>Ship log</h2>${newHere() ? '<button class="btn" id="firstnew" data-act="firstnew">First new</button>' : ''}${rows.length > 1 ? '<button class="btn" id="newest" data-act="newest">Newest</button>' : ''}</div>${logSeg()}<p class="yr" id="yr">Year ${year(S)} of ${VOYAGE}</p>${has.length > 1 ? `<div class="chaps" role="group" aria-label="Chapters">${[{id:'', t:'All'}, ...has].map(c => `<button id="chap-${c.id}" data-act="chap" data-id="${c.id}" aria-pressed="${c.id === chap}">${c.t}</button>`).join('')}</div>` : ''}${rows.map(([b, y]) => `<details class="beat${isNew(b.id) ? ' new' : ''}" data-id="${b.id}"${isNew(b.id) ? ' open' : ''}><summary><h3><small>${y}${isNew(b.id) ? ' <i>New</i>' : ''}</small><span>${b.t}</span></h3></summary>${roomPic(b.id)}<p>${storyText(S, b)}</p>${had(b)}</details>`).join('')}${sectionsHtml()}`; });
   seenTales();
 }
 // q: which entry to open and go to. When the chosen chapter has none like it, all are shown
-function toStory(q){ if (!document.querySelector(q)) { chap = ''; draw(); } const all = document.querySelectorAll(q), e = q.endsWith('.new') ? all[0] : all[all.length - 1]; if (!e) return; e.open = true; toEntry(`#v-log .beat[data-id="${e.dataset.id}"] summary`); }
+function toStory(q){ if (logPage) { logPage = ''; draw(); } if (!document.querySelector(q)) { chap = ''; draw(); } const all = document.querySelectorAll(q), e = q.endsWith('.new') ? all[0] : all[all.length - 1]; if (!e) return; e.open = true; toEntry(`#v-log .beat[data-id="${e.dataset.id}"] summary`); }
 const FAQ = [
   ['How does it begin?', 'Grow a Rootlet. It draws sap on every pulse, and sap pays for more growths. Each growth makes the one before it: Runners make Rootlets, for example.'],
   ['What are the growths like?', () => grown().map(i => `<b>${GROWTHS[i].name}.</b> ${GROWTHS[i].txt}`).join('<br>')],
@@ -1050,6 +1066,7 @@ const FAQ = [
   ['What are footholds?', 'What Selene keeps of the ground on Tessaly when the Eddy takes the site back. Every quarter of a year\u2019s buildings is a step of the site. A time through the Eddy sets footholds for the steps past her furthest: 1 for the first, 2 for the second, and so on. They are placed on the Eddy\u2019s page, under Footholds, in five places: how fast buildings grow, forage, crystals, wood and the guard. Each level costs one more than the last.', () => S.land.best > 0],
   ['What are husks for?', () => `They are spent under Watch. Three things make the Thorns stronger, and they have no last level. Each level of Bark plates and of Resin salve also makes their strike 4% stronger.${autoHuskOpen(S) && !hiveLoose(S) ? ' A switch there spends husks by itself. Thorn hooks run ahead, the other two follow, the cheapest first.' : ''}${hiveLoose(S) ? ' Since the hive is cut loose the Thorns need nothing more.' : ''}`, () => watchOpen(S)],
   ['What year is it?', () => `The Ship log says. Selene\u2019s voyage takes ${VOYAGE} years, and the year moves on by ${YEAR_STEP} with each step forward${S.kindled ? `, and by ${YEAR_STEP * LEG} with each section after the kindling` : ''}. It follows what is done, however long that takes.${S.land.n ? ' From the landing on, the log counts the years on Tessaly, beginning with \u201cTessaly, year 1\u201d, and a new year begins there when the site\u2019s year does.' : ''}`],
+  ['What do Known and Met show?', 'Both stand beside Stories. Known lists the questions the stories have left open, each with what has been told so far, and the names with how they hang together: a tap on a name shows a line about it. Met shows the boarders, the Thorns and every look of Tessaly\u2019s wildlife that has come to the line. Neither runs ahead of the stories.', () => heardOf('wild')],   // from the first fight on Tessaly on: the answer names its wildlife
   ['What are safety copies?', () => `Older states of the game in a slot, kept by themselves beside the save: from the last few minutes, from about half an hour and about two hours ago, and from when the slot was last opened. The last three games that were replaced are kept too, by loading another one or starting over; when a fourth comes, the one that has grown for the least time makes room. They are under More, Saves, Safety copies. If a save is ever damaged, the newest good copy takes its place. They are kept ${APP ? 'in this app' : 'in this browser'} only, so a save copied as text is still the safest.`],
   ['Are there keyboard shortcuts?', () => `Keys 1 to ${GROWTHS.length} grow each growth${retOpen(S) ? ' and R returns to Selene' : ''}.`],
 ];
@@ -1179,7 +1196,7 @@ const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S)
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
 const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
 let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
-const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|about|toward|lean|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|chap|updcheck|updget|chal|sub)$/;   // taps that change nothing in the game
+const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|about|toward|lean|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|chap|logpage|known|clue|updcheck|updget|chal|sub)$/;   // taps that change nothing in the game
 const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
 function wayAhead(){
   if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
@@ -1436,7 +1453,7 @@ function go(t, page){   // page: which one of More
   if (!tabOpen[t]()) t = 'grow';
   if (t === 'grow' && wide.matches) t = tabOpen.roots() ? 'roots' : 'log';   // wide screens always show the growths on the left
   if (t !== 'site' && t !== 'guard' && t !== 'log' && t !== 'more') aboard = t; if (t !== 'log' && t !== 'more') before = t;
-  const tab0 = tab; tab = t; marked.clear(); delete fresh[t]; if (t !== 'log' && tab0 === 'log') told0.clear(); if (t === 'log') { delete key['v-log']; $('v-log').textContent = ''; } sub = t === 'more' && PAGES[page] ? page : ''; if (sub === 'news') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
+  const tab0 = tab; tab = t; marked.clear(); delete fresh[t]; if (t !== 'log' && tab0 === 'log' && !logPage) told0.clear(); if (t === 'log') { if (newHere()) logPage = ''; delete key['v-log']; $('v-log').textContent = ''; } sub = t === 'more' && PAGES[page] ? page : ''; if (sub === 'news') newsSeen(); for (const k in V) $('v-' + k).hidden = k !== t;
   document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (sub === 'faq') { faqQ = ''; delete key['v-more']; }
   scrollTo(0, 0); draw(); if (sub === 'faq') part(faqOpen);
@@ -1512,7 +1529,8 @@ const ACT = {
   about(id){ const from = $('dlg').open ? dlgAct : null; if (from) { dlgQ.unshift(aboutDlg(id, from)); closeDlg(); } else say(aboutDlg(id)); },
   way(){ if (goal()) say({way:true, live:() => goal() ? goal().t + wayText() + wayLists() : '', over:() => !goal(), h:'The way ahead', x:() => `<p><b>${goal().t}</b><br>${wayText()}</p>${wayLists()}`, b:[['Close']]}); }, toward:id => { if ($('dlg').open) closeDlg(); go(id); },
   tale:id => { if (dlgAct && dlgAct.pile && tales[id] === 1) { dlgQ.unshift(tale(id, true)); closeDlg(); } },
-  newest:() => toStory('#v-log .beat'), firstnew:() => toStory('#v-log .beat.new'), chap(id){ chap = id; },
+  newest:() => toStory('#v-log .beat'), firstnew:() => toStory('#v-log .beat.new'), chap(id){ chap = id; }, logpage(id){ logPage = id; }, known(id){ selN = id; },
+  clue(id){ const b = STORY.find(x => x.id === id); if (b) say({h:b.t, x:taleText(b)}); },
   crewlike:v => { S.asLast = !!v; crewFlow(S); },
   automem:() => { S.autoMem = !S.autoMem; if (S.autoMem) { if (!resting(S)) ACT.spend(); } else if (!autoMemOpen(S)) toast(LATER); }, autoret:() => { S.autoRet = !S.autoRet; if (S.autoRet && autoMemOpen(S) && !S.autoMem && !loneOn(S, 'grafts')) { S.autoMem = true; if (!resting(S)) ACT.spend(); toast('Echoes spend themselves as well'); } }, autobark:() => { S.autoBark = !S.autoBark; if (!resting(S)) autoSpend(S); },
   ret(){ if (!canReturn(S)) return; if (SET.ask === 'off') return returnNow();
