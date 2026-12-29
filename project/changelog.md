@@ -2,6 +2,14 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Notes and a test alone, still 0.91.0 (2026-12-29): a new order for everything open
+Pick: "1. Groundwork, then new play" of https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2. The game is the same.
+- **The roadmap:** ten steps before the colonists wake, then Act IV, whose shape is open. 72 of the 110 open finds from other games fit today's game and have a step; 38 are ideas, each with what it waits for.
+- **Nothing is closed for lack of a gain today** (owner). Eleven finds closed earlier are ideas again: Q36, Q38, Q39, N30, N32, N52, N55, N57, N60, N62, N64.
+- **Items that had no place** have one: the browser's Back button, keyboard focus, the cheapest memory first, the 174 places without a planted fault and others.
+- **Measured:** 72 h at home from orbit on, every switch on. In the Bark, studies and memory only New bark (33 to 39), The remainder (0 to 5) and All hands (0 to 6) rise; 1.4 billion husks lie unused.
+- **The test on the finds** also asks that each is named in the text of its step or among the ideas. The old order stands word for word in `roadmap-done.md`.
+
 ## 0.91.0 (2026-12-29): checks before the next big save change
 Pick: "1. Close the gaps in saving" of https://claude.ai/artifact/4hXZWc3JNisyqBxFYxQL5v; the line in What is new after a first look. No rule, no balance number and no save format changed.
 - **A story still unread when its stray turning ends** goes with the turning. Before, it was offered at home once more and stood in no log. One that is open on the screen stays open to be read to its end.
