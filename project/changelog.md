@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.97.0 (2026-12-29): what is known, and a story in every turning
+Pick: "1. Known page, a story per turning" of https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; the likeness stays open (L1), the forest returns without a fight (F2). Texts by Fable and both pages, "Yes, forest story B: The small ones" after a first look.
+- **Two pages beside the stories in the Ship log:** Known shows who belongs with whom and the questions still open, each with buttons to its stories; Met keeps the boarders, the Thorns and every look of the wildlife that was met. They open with the Contested Boughs, go by the normal game also in a stray turning, and show nothing that was not told.
+- **Every stray turning tells one story at its kindling,** 23 in all, each once. The normal game's log keeps it, also when the turning is given up. A turning won before leaves its story unread in the log, without a pop-up.
+- **The forest comes again,** one hour after the site is whole (two at normal speed), and does not push. One sentence of "The foot of the list" is mended.
+- **Measured on the built game:** the longest silence in a stray turning falls from 5.2 to 3.7 h in the middle case, and from 10.0 to 7.9 h at most (23 turnings, always open).
+- **Saves:** two new entries, no new version: the looks met (`land.looks`) and the moment the site was whole (`site.q`). Each is written only once there is something to write. The options named one entry; the second came with the forest. A game with the whole site takes 10,373 characters in place of 10,332, one with all 23 turnings won 13,958 in place of 13,258 (about 29 for each story, where the options said 19).
+- **Cold review:** no fault in saves or rules. Repaired: a story told into the log alone was never shown as New when the log had been left on Known or Met; the question about the forest was answered wrongly while the Eddy had taken the site, so it rests until the site is whole again.
+- **Tests:** three in `rules.test.js`, one in `saves.test.js`, the browser group `knownMet`. All 26 possible faults were planted in the changed lines: 19 caught, five more by new tests, two are harmless (`tests/README.md`). The 47 test saves play 8 hours as before, but for the new entries, and 3,516 saves from 106 past builds load with nothing lost.
+- **Save numbers and the two shortened lines of What is new** were shown to the owner before the push: "Yes, push and merge 0.97.0".
+- **The full check:** 438 quick checks and 4,145 in the browser in 683 s, no halt. A run before it failed twice: an older check in `turning` built a normal game without a log, which no save has, and was mended; one in `tabs`, on a second tab that stops, failed once and passed in all 5 runs since; the code it checks is unchanged.
+
 ## 0.96.0 (2026-12-29): a strength for every turning
 Pick: "1. A strength for every turning" of https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; texts by Fable and the five colours, "Version A and the colours" after a first look.
 - **WARDEN asks before each stray turning** what to lean on: study points ×2, K-7s ×1.5 or the fire ×1.5. It holds for that whole turning and in there alone. The last answer is remembered, also for turnings that begin by themselves; K-7s is the first one set.
@@ -85,25 +97,3 @@ Pick: "1. Close the gaps in saving" of https://claude.ai/artifact/4hXZWc3JNisyqB
 - **Tests:** the time left on every building and every foothold at Tessaly come through a save (six entries no test held; 12 of 12 planted losses there are caught now); the tab that wakes after a standstill while another plays; the story that goes with its turning; the halts; both tools.
 - **Planted faults:** in `js/rules.js` only the build number changed. The new checks each fail on a copy without what they check.
 - **The full check:** all green in 466 s: 420 quick checks, 3,823 in the browser, no halt. 48 hours away took 19 s.
-
-## Notes and a tool alone, still 0.90.0 (2026-12-28): why three old saves are behind
-Pick: "Write the cause down". The game is the same.
-- **The cause:** K-7s come sooner, so sections open and returns come at slightly other moments, and the switch for echoes then buys other memories. No fault was found in the rules.
-- **`v2-full-bark`:** the first section of Act II opens 20 s before the second, in place of both within 5 s. Clean cuts gets 4 levels (3 before) and Close planting 1 (2). Its returns are off, so that stays. With them on the lead changes hands, and 0.90.0 is ahead after 12 h.
-- **`v4-turning`:** at the return after 6.2 h Close planting gets a level more, Sweeter sap and Warm hands one less each. **`v1-door`:** at the return after 4.6 h Louder echoes gets one more, Sweeter sap and Shared thought one less each.
-- **Checked by exchange:** with the memories of 0.89.0 put in, 0.90.0 reaches 1e185.29, 1e172.68 and 1e53.51 sap after 8 h, where 0.89.0 has 1e185.22, 1e172.66 and 1e53.51.
-- **It goes both ways:** in 0.89.0 itself, K-7s 0.5% slower bring `v4-turning` 0.95 powers of ten further after 8 h.
-- **Not built:** buying the cheapest memory first. After 12 h `v1-door` and `v4-turning` have 1.2 and 3.0 powers of ten more, `v2-full-bark` the same; orbit comes after 6.23 h in place of 6.16 always open, and at the same time with looks of 10 minutes (one run each; the 23 turnings not measured).
-- **`tools/oldsaves.js`** names the memories that differ, with a test.
-
-## 0.90.0 (2026-12-28): upgrades after orbit
-Pick: "1. Listening roots, even third row" of https://claude.ai/artifact/T127TSA6p95WsESDrhLGJq; the words after a first look.
-- **The listening roots** also make the next K-7 grow 4% faster with each K-7 there, as the sap lines and the root beds do since 0.79.0.
-- **Three third turnings hold a second part back:** Bare trunk leaves 75% of the root points, No memory 50% of the studies, No studies 50% of the memories. A turning already won stays won, with its reward. Whoever is inside one of the three at the update loses the levels it no longer allows; root points come back to be placed, as far as 75% reach.
-- **Measured, always open:** orbit after 4.91 h in place of 5.09, all 23 turnings 5.70 days in place of 5.84 (mean of three runs), with visits 6.61 in place of 6.88. The third turnings take 8.2, 5.9, 5.8, 5.9 and 5.9 h in place of 8.2, 6.2, 4.9, 4.2 and 4.1. A day at home in orbit reaches the same sap. Today's order of the third round is still the best of all 120.
-- **Closed:** a bonus for unspent points (N52), because spending stayed better in every case, and buying in steps (Q32), which the growths have.
-- **Pinned bot times** moved with the pick, all in `tests/pacing.test.js` with old and new. By hand and always open, three times through the Eddy now reach orbit in place of four, after 6.16 h in place of 6.42. Without a return the Ember Crown opens after 5.37 h in place of 5.67.
-- **Saves:** same version and format.
-- **Old test saves,** 8 hours on: all 47 load, 33 come out different, as K-7s come sooner. Three are behind, by up to a factor of six: `v1-door` is ahead again after 9 hours, `v2-full-bark` and `v4-turning` stay behind by 0.1 to 1.1 powers of ten up to 14 hours, with as many returns and K-7s. The cause, traced afterwards: the entry above.
-- **Tests:** the shares, switches, rewards and the cut on loading of the three turnings, the listening roots, both pages in the browser. Planted faults: 2 of 2 caught. The full check (660 s) failed on four tests alone: two expected old words, one of them at two widths, and one a shorter `restore-points.md`; corrected and run again, all green: 415 quick checks, 3,815 in the browser.
-- **Cold review:** no fault in the rules, seven small findings. Done: notes that said too much or too little. Left: the line in What is new shows from the Gardens on, a little before the tenth K-7 brings the post; and "Quickest" on the three cards keeps times won under the easier rules.

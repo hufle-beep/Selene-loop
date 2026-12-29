@@ -389,6 +389,13 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. 
 - **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words.
 
+## What is known, and a story in every turning (0.97.0)
+All options: https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; scripts: `story-known/` in the shared folder. Always open, double speed.
+- **Silence:** the longest in a turning falls from 5.2 to 3.7 h in the middle case, and from 10.0 to 7.9 h at most (23 turnings, always open).
+- **Save:** A game with the whole site takes 10,373 characters in place of 10,332, one with all 23 turnings won 13,958 in place of 13,258 (about 29 for each story, where the options said 19).
+- **The looks of the wildlife:** with the Thorns shared out evenly bark-plated and resin-slick never come, so Met keeps two rows open. A game from before gets the first look and the one of the day.
+- **The page Known** is at least 21 rem high for its web: at 360 px with large text the lowest name ran into the line below.
+
 ## A strength for every turning (0.96.0)
 All options: https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; scripts: `passages/` in the shared folder. All 23 turnings, each with those before it won, hours together at double speed, measured again on the built game:
 

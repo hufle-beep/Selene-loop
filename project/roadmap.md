@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.96.0, steps 1 to 7 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.97.0, steps 1 to 8 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -35,8 +35,7 @@ Closed without a build (owner, 2026-12-29): Selene stops growing here, and grows
 Done with 0.96.0; what was not picked is under the ideas.
 
 ### 8. Story, and what is known
-- **What the likeness means:** the likeness of the wildlife to the boarders is an open question since 0.62.0. Also open: whether the forest comes again after the fifth year.
-- **What is known, as a web** (V5), **pages of what was met** (Q28), **old moments told again** (V1), **no line twice** (V3), **WARDEN knows how often** (V4), **her own chronicle** (V8), **meanwhile, elsewhere** (V6), **crew with their own small stories** (V11: K-7s here, colonists after the waking), **a choice that asks nothing** (V12).
+Done with 0.97.0; what was not picked is under the ideas.
 
 ### 9. Balance
 - **The turnings got shorter with 0.96.0:** all 23 in 116 to 130 h in place of 133.6, by the strength chosen. The numbers below are from before.
@@ -77,6 +76,7 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **The boarders who follow her out, in Act IV** (measured for step 5 on 0.95.0, https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM): **traits** (N8), **stances** (N9), **a warning before a heavy blow** (N10), **preparing for a fight** (N11), **a foe met often is easier** (N12), **a gentler fall** (N13), **patrols with the result known** (N14), **falling teaches** (N48), **a passage without a fall** (N71), **a place gives two things** (W14). No patrols and no remembered fights before that (owner).
 - **Selene grows again, in Act IV** (measured for step 6 on 0.95.0, https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj): **old sections open again** (N18: a second ring of levels in the old bowls was the only part that kept the pages busy), **growth with two keys** (N19), **sap, deadwood and echoes combined** (N20), **lasting copies of a slot** (N72), **a board of memories** (N15), **companions who remember** (N22), **a slot board for gifts** (N27), **powers with a store** (N26), **working modes** of the fire (N40), **growth by strangeness** (N49), **a trait that never starts over** (N50), **a bonus for breadth** (N70), **husks for every page, with a centre** (W17; the owner’s pick of 2026-12-24, `husks-selene/`; needs fights that bring husks). Every painted place in the menus is taken: new upgrades need new pictures.
 - **Passages, not picked at step 7** (measured on 0.95.0, https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS): **weather of the current** (N43, can follow the strengths), **a relic of the last voyage** (N36) and **planting for the next passage** (N35), **compost** (N37), **pairs where one closes the other** (N16), **free new order at each reset** (N17), **goals from a small list** (N54), **hard feats in one passage** (N4), **hints that open with time** (N68). Open, options later: several strengths at once, a strength for the trips in orbit, colours for turnings with several parts struck, changing the strength for turnings that begin by themselves without starting one by hand.
+- **Stories, not picked at step 8** (measured on 0.96.0, https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr): **old moments told again** (V1: 1,238 entries in the turnings are word for word those from home), **her own chronicle** (V8: most of it is the table on the Eddy’s page; all 134 passages would add 17,400 characters to the save), **meanwhile, elsewhere** (V6: year 120 alone is safe to tell), **a choice that asks nothing** (V12: with the colonists). **What the likeness means** stays open (owner); L2, that Selene does it too, is the next step whenever one is wanted. Open, options later: stories while she waits in orbit with every turning won.
 - **Foes beyond the Watch:** W4, W6, W8, W11, W15, W21-W23, W28, W34.
 - **The end of the story:** W9, W24, W25, W31, W32.
 - **More kinds of lasting points:** N31. **A choice that can block a goal:** a warning before it (Q27).
@@ -98,10 +98,9 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q2-Q4, Q7-Q12, Q15, Q17-Q21, Q25, Q26, Q29, Q31, Q32, Q41, U1-U8, V2, V10, N5-N7, N21, N23, N25, N28, N29, N38, N44, N45, N51, N67, N69, W1, W12, W13, W29, W36 |
-| Step 8 | Q28, V1, V3-V6, V8, V11, V12 |
+| Built, some in another form | Q2-Q4, Q7-Q12, Q15, Q17-Q21, Q25, Q26, Q28, Q29, Q31, Q32, Q41, U1-U8, V2-V5, V10, V11, N5-N7, N21, N23, N25, N28, N29, N38, N44, N45, N51, N67, N69, W1, W12, W13, W29, W36 |
 | Step 10 | Q34 |
-| Ideas | Q5, Q6, Q14, Q16, Q22-Q24, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N4, N8-N20, N22, N24, N26, N27, N30-N37, N39-N43, N46-N50, N52-N55, N57, N60, N62, N64, N68, N70-N72, W2-W11, W14-W28, W30-W35 |
+| Ideas | Q5, Q6, Q14, Q16, Q22-Q24, Q27, Q30, Q33, Q36, Q38, Q39, V1, V6-V9, V12, N4, N8-N20, N22, N24, N26, N27, N30-N37, N39-N43, N46-N50, N52-N55, N57, N60, N62, N64, N68, N70-N72, W2-W11, W14-W28, W30-W35 |
 | Closed | Q35, Q37, Q40, N56, N58, N59, N61, N63, N65, N66, W37-W41 |
 
 ## Looked at and dropped
