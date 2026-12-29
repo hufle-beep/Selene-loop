@@ -396,6 +396,14 @@ All options: https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; scripts: `story-
 - **The looks of the wildlife:** with the Thorns shared out evenly bark-plated and resin-slick never come, so Met keeps two rows open. A game from before gets the first look and the one of the day.
 - **The page Known** is at least 21 rem high for its web: at 360 px with large text the lowest name ran into the line below.
 
+## Root beds and a rising end (0.98.0)
+All options: https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; scripts: `step9-balance/` in the shared folder. Always open, double speed, WARDEN leaning on K-7s; "all 23" is every turning, each with those before it won.
+- **The root beds:** at 4% for each K-7 orbit 4.91 h and all 23 in 122.2; without the post 4.79 and 118.2; at 8% 4.80 and 115.5. Also tried: filled 12 later 119.1 h, growths ×1.4 for each K-7 112.9, 12% 111.0. The 8% change no sap after orbit.
+- **The late turnings, before and since:** Few answers 3.4 and 5.9 h, Rung like a bell 2.2 and 5.2, Sparse wood 2.1 and 4.1, Thin findings 2.2 and 5.3, Struck all over 2.2 and 4.9, Struck deeper 5.0 and 7.3, Struck hardest 10.0 and 9.6.
+- **Sparse wood** stops New bark and Nurse logs at level 15, reached about 20 minutes before orbit; Thin findings at 30, not reached (25 and 14).
+- **Not picked:** `roadmap.md`, under the ideas.
+- **The chart of the system,** scripts and texts: `hive-first/` in the shared folder (from the handover).
+
 ## A strength for every turning (0.96.0)
 All options: https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; scripts: `passages/` in the shared folder. All 23 turnings, each with those before it won, hours together at double speed, measured again on the built game:
 

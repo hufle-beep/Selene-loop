@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.97.0, steps 1 to 8 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.98.0, steps 1 to 9 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -38,11 +38,7 @@ Done with 0.96.0; what was not picked is under the ideas.
 Done with 0.97.0; what was not picked is under the ideas.
 
 ### 9. Balance
-- **The turnings got shorter with 0.96.0:** all 23 in 116 to 130 h in place of 133.6, by the strength chosen. The numbers below are from before.
-- **Half the roots** takes 7.3 or 10.4 h, always open. **The pairs** fall from 4.6 to 2.3 h. **Level decks that strengthen everything:** 1e283 sap in place of 1e275 after a day at home.
-- **The cheapest memory first,** in place of the dearest: two old saves 1.2 and 3.0 powers of ten further after 12 h, orbit at 6.23 h in place of 6.16; the 23 turnings not measured (0.90.0).
-- **Listening roots filled 4 later:** alone all 23 turnings in 5.73 days in place of 5.84; together with 0.90.0 not measured.
-- **Orbit without garden posts:** 16.2 h in place of 4.9, always open. Without the root beds alone it comes 7 minutes sooner (0.94.0): open, options later.
+Done with 0.98.0; what was not picked is under the ideas.
 
 ### 10. Phone and sound
 Can come at any time, once the owner's test on the phone is done.
@@ -91,6 +87,8 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **The browser’s Back button** is named in “What is new” of 0.92.0 also in the Android app, where that line means nothing. Open, options later.
 - **Tools not picked at step 3** (0.94.0): **48 hours away** worked out in 15.5 s in place of 22.4, tried, changes the rules' code; **faults in the part that keeps saves**, 162 of 198 places left, about 2 h 20 min, one gap known (choosing a safety copy for a save that can't be opened); **the browser checks on GitHub**, a pull request would wait about 4 to 5 minutes, worked out.
 - **Orders not picked at step 4** (measured on 0.94.0, always open orbit 4.90 h): **kept layouts** (Q6), 12 for Roots 4.85 to 6.15 h, 13 for K-7s 4.74 to 5.39 h, nothing with visits; in the core three times the weight on sap and twice on Everything gives 1e285 sap after a day in orbit in place of 1e275; fits ship weapons. **Something to save for** (Q16): none of 26 upgrades held first helps. **Take back the last choice** (Q23): missing for memories, the Bark, core memories, footholds and the landing. **A trial copy** (Q24): 12 h ahead take 6.4 s. **Hands for WARDEN** (N24): one hand, orbit 4.37 to 4.82 h, fits the awake colonists. **Routes that play again** (N47): 5.65 h for Roots, 4.89 for K-7s. **The Eddy’s order given ahead:** orbit with visits 5.57 h in place of 6.87 or 12.85, but the game would name the Eddy early.
+- **Balance, not picked at step 9** (measured on 0.97.0, https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W): **Level decks that strengthen everything**, 1e284 sap in place of 1e275 after a day in orbit and 1e391 in place of 1e378 with every turning won; waits for Act IV with the rest of her growing. **The cheapest memory first:** all 23 turnings in 121.2 h in place of 122.2, orbit and sap the same. Open, options later: the third turning of Roots, Bark, Grafts and WARDEN takes 4.7 to 5.2 h, less than the second (6.4 to 7.3); five upgrades save less than a minute on the way to orbit (Level decks, Banked beds, Guarded coals, plates, salve).
+- **Seen in the review of 0.98.0,** open, options later: in Sparse wood New bark and Nurse logs stop at level 15 for the last 20 minutes, while the help says they have no last level; a turning cut on loading counts K-7s that were already heard at the listening roots as new until the next return (since 0.77.0, only after Move all); the lines of What is new name late turnings to a player just in orbit.
 - **Small ones, with little gain today:** headings inside the FAQ (35 of 39 questions move down), more stops in time away (nine gain 0.16 h), all lists on one page (1,803 to 2,029 px), a list for the fire (its page shows it), advice to return at once in orbit (one step of the fire at most).
 
 ## The 169 finds from other games
