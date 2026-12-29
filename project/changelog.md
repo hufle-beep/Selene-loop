@@ -12,7 +12,7 @@ Pick: "A. Log, four words, all repairs" of https://claude.ai/artifact/Tmyr3KMuaS
 - **The keyboard's place** stays on a button through a redraw; 25 of 98 lost it.
 - **A choice is saved at once** (0.3 ms), so closing right after a standstill loses none.
 - **Cold review:** nothing wrong in saving. Fixed before the push: Back never left a new game on a wide screen, nor the question about time without room; a story folded shut while it was read; the waking could be told of a turning that began elsewhere; the bar about a full store came back at every tap.
-- **Tests:** a new browser group, `chapters`; two in `rules.test.js`. In `js/rules.js` only the build number changed.
+- **Tests:** a new browser group, `chapters`; two in `rules.test.js`. In `js/rules.js` only the build number changed. Two faults planted in the part that saves were missed, both on an older line and harmless (`tests/README.md`).
 - **The full check:** 422 quick checks and 3,848 in the browser in 467 s, no halt. Ten in two groups failed on the first run: they held the old number of questions and the old first line of the Log. Those two groups were run again after the correction, all green. 48 hours away took 19 s.
 
 ## Notes and a test alone, still 0.91.0 (2026-12-29): a new order for everything open

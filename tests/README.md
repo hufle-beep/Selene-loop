@@ -60,6 +60,7 @@ On GitHub `.github/workflows/tests.yml` runs all but `browser.js` for every pull
 `node tools/pastsaves.js <commit> [minutes]`, when the save format changed: every build in the history plays its own test saves on by its own rules, and today's rules load what it wrote; what does not load, breaks or comes out different from `<commit>` is listed. Needs the full history (`git fetch --unshallow`).
 
 `node tools/mutateapp.js [count]` or `--changed <commit>` plants faults in the part of `js/app.js` that keeps saves and runs the browser groups about saves on each (0.91.0; by hand before: 36 of 201 possible at 0.81.0, 24 of 202 at 0.90.0). Known harmless ones:
+- in `open`, `&&` against `||` and `===` against `!==` where `known` takes the text the slot was read from: otherwise it reads the slot again a moment later, and the text is the same (0.92.0);
 - in `open`, `&&` against `||` for `known`: only a slot read as `ok` hands its text on there, so both give the same;
 - in `swap`, `&&` against `||` before the marks of unread stories go: only whether a story still counts as unread;
 - in `stop` and `broke`, `||` against `&&`: the words of an error, no save;
