@@ -461,3 +461,9 @@ test('every building under way and every foothold comes through a save, each wit
   const S = R.fromSave(two('v9-halls.json')); S.site.y = R.GROUND_YEARS; R.BUILDS.forEach((x, i) => { if (S.site.lv[x.id] >= R.buildMax(S)) S.site.lv[x.id]--; S.site.left[x.id] = i + 1; }); R.GROUND.forEach((x, i) => { S.land.core[x.id] = i + 1; });
   const T = rt(S); assert.deepEqual(T.site.left, S.site.left); assert.deepEqual(T.land.core, S.land.core); assert.deepEqual(Object.values(T.site.left), R.BUILDS.map((x, i) => i + 1)); assert.deepEqual(Object.values(T.land.core), R.GROUND.map((x, i) => i + 1));
 });
+// 0.95.0: two orders. Only a game that uses them has them in the save
+test('the order for the Eddy and the switch for buildings come through a save, and a save without them reads as off and on', () => {
+  const o = two('v9-halls.json'), S = R.fromSave(o); assert.deepEqual([S.eddyBy, S.autoSite, 'eddyBy' in JSON.parse(R.toSave(S)), 'autoSite' in JSON.parse(R.toSave(S))], [0, true, false, false]);
+  S.eddyBy = 6; S.autoSite = false; const w = JSON.parse(R.toSave(S)), T = R.fromSave(w); assert.deepEqual([w.v, T.eddyBy, T.autoSite], [9, 6, false]); for (const x of [1, '6', -3, null, {}]) assert.equal(R.fromSave({...w, eddyBy:x}).eddyBy, 0); for (const x of [0, null, 'no']) assert.equal(R.fromSave({...w, autoSite:x}).autoSite, true);
+  assert.ok(R.beginTrial(T, 'roots1')); assert.deepEqual([T.eddyBy, T.autoSite, T.beside[0].eddyBy, T.beside[0].autoSite], [0, true, 6, false]); const B = R.fromSave(JSON.parse(R.toSave(T))); assert.ok(R.giveUp(B)); assert.deepEqual([B.eddyBy, B.autoSite], [6, false], 'they wait at home');
+});

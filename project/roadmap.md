@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.94.0, steps 1 to 3 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.95.0, steps 1 to 4 done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "Groundwork, then new play": every find from other games that has something in today's game to stand on comes before the colonists wake; the rest stay as ideas. **Nothing is closed for lack of a gain today:** what a find brings now and what it brings later both count, and one not picked at its step goes to the ideas. The shape of Act IV is open (owner). Gain now and later of every find: https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2; scripts: `roadmap-sorted/` in the shared folder. The order before: `roadmap-done.md`. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -23,7 +23,7 @@ Done with 0.93.0; what was not picked is under the ideas.
 Done with 0.94.0; what was not picked is under the ideas.
 
 ### 4. WARDEN's orders
-- **Switches with a condition** (Q2), **kept layouts** (Q6), **something to save for** (Q16), **take back the last choice** (Q23), **a trial copy** (Q24), **a row of long works** (Q25: Tessaly's buildings), **several steps as one button** (Q26), **hands for WARDEN** (N24), **routes that play again** (N47).
+Done with 0.95.0; what was not picked is under the ideas.
 
 ### 5. The Watch gets work again
 Table of all fights: `node tools/balance.js fights`. Today the switch is within 6% of the best of 66 ways to share husks (0.94.0).
@@ -89,6 +89,7 @@ Kept, tied to no act (owner, 2026-12-29). One comes forward as soon as what it w
 - **The same page before every reset** (Q5): one form for the three questions. **A list for husks** (rest of Q10).
 - **The browser’s Back button** is named in “What is new” of 0.92.0 also in the Android app, where that line means nothing. Open, options later.
 - **Tools not picked at step 3** (0.94.0): **48 hours away** worked out in 15.5 s in place of 22.4, tried, changes the rules' code; **faults in the part that keeps saves**, 162 of 198 places left, about 2 h 20 min, one gap known (choosing a safety copy for a save that can't be opened); **the browser checks on GitHub**, a pull request would wait about 4 to 5 minutes, worked out.
+- **Orders not picked at step 4** (measured on 0.94.0, always open orbit 4.90 h): **kept layouts** (Q6), 12 for Roots 4.85 to 6.15 h, 13 for K-7s 4.74 to 5.39 h, nothing with visits; in the core three times the weight on sap and twice on Everything gives 1e285 sap after a day in orbit in place of 1e275; fits ship weapons. **Something to save for** (Q16): none of 26 upgrades held first helps. **Take back the last choice** (Q23): missing for memories, the Bark, core memories, footholds and the landing. **A trial copy** (Q24): 12 h ahead take 6.4 s. **Hands for WARDEN** (N24): one hand, orbit 4.37 to 4.82 h, fits the awake colonists. **Routes that play again** (N47): 5.65 h for Roots, 4.89 for K-7s. **The Eddy’s order given ahead:** orbit with visits 5.57 h in place of 6.87 or 12.85, but the game would name the Eddy early.
 - **Small ones, with little gain today:** headings inside the FAQ (35 of 39 questions move down), more stops in time away (nine gain 0.16 h), all lists on one page (1,803 to 2,029 px), a list for the fire (its page shows it), advice to return at once in orbit (one step of the fire at most).
 
 ## The 169 finds from other games
@@ -96,14 +97,13 @@ The numbers are those of "Finds from the games" in https://claude.ai/artifact/Sm
 
 | Place | Finds |
 |---|---|
-| Built, some in another form | Q3, Q4, Q7-Q12, Q15, Q17-Q21, Q29, Q31, Q32, Q41, U1-U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W12, W13, W36 |
-| Step 4 | Q2, Q6, Q16, Q23-Q26, N24, N47 |
+| Built, some in another form | Q2-Q4, Q7-Q12, Q15, Q17-Q21, Q25, Q26, Q29, Q31, Q32, Q41, U1-U8, V2, V10, N5-N7, N21, N23, N25, N28, N38, N44, N45, N67, N69, W1, W12, W13, W36 |
 | Step 5 | N8-N14, N48, N71, W14 |
 | Step 6 | N15, N18-N20, N22, N26, N27, N40, N49, N50, N70, N72, W17 |
 | Step 7 | N4, N16, N17, N29, N35-N37, N43, N51, N54, N68, W29 |
 | Step 8 | Q28, V1, V3-V6, V8, V11, V12 |
 | Step 10 | Q34 |
-| Ideas | Q5, Q14, Q22, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N30-N34, N39, N41, N42, N46, N52, N53, N55, N57, N60, N62, N64, W2-W11, W15, W16, W18-W28, W30-W35 |
+| Ideas | Q5, Q6, Q14, Q16, Q22-Q24, Q27, Q30, Q33, Q36, Q38, Q39, V7, V9, N24, N30-N34, N39, N41, N42, N46, N47, N52, N53, N55, N57, N60, N62, N64, W2-W11, W15, W16, W18-W28, W30-W35 |
 | Closed | Q35, Q37, Q40, N56, N58, N59, N61, N63, N65, N66, W37-W41 |
 
 ## Looked at and dropped

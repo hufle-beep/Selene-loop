@@ -1104,6 +1104,9 @@ const before = (S, id) => { const x = R.TRIALS.find(y => y.id === id); for (cons
 const begun = (id, f) => { const S = orbiter(S => { S.told.orbit = 1; S.pts = 7; S.core.sap = 9; f && f(S); before(S, id); }); assert.ok(R.beginTrial(S, id)); return S; };
 const lateIn = S => Object.assign(S, {sec:9, fire:10, kindled:true, codes:R.CODES_P, wounds:R.HULL, returns:3});
 const finish = S => { lateIn(S); S.sec = 10; S.fight.g = R.GROUNDS.length; S.life.made = R.ORBIT; R.advance(S, 5000); return S; };
+test('what a won turning pays places itself at home under an order, and waits for the hand without one', () => {   // 0.95.0
+  const at = by => { const S = finish(begun('roots1', S => { S.eddyBy = by; })); assert.equal(S.trial, ''); return !!R.coreNext(S); }; assert.deepEqual([at(0), at(10)], [true, false]);
+});
 test('a challenge is a new game to the last field, and the normal game rests beside it whole', () => {
   for (const x of R.TRIALS) {
     const N = orbiter(S => { S.told.orbit = 1; S.core.sap = 9; S.bank = 5000; S.at = 77; before(S, x.id); }), was = {...all(R.fromSave(all(N))), bank:0}, same = N; assert.ok(R.beginTrial(N, x.id)); assert.equal(N, same);
@@ -1588,6 +1591,25 @@ test('five of a kind attune it, for good, and it plants itself; the others wait 
   const S = ashore(S => { S.site.lv.tree = 1; S.site.lv.store = 3; }), i = 2; for (let k = 0; k < 2; k++) { rich(S); assert.ok(!R.attuned(S, i) && R.plantSite(S, i)); secs(S, S.site.left.store); } assert.ok(R.attuned(S, i)); assert.ok(S.site.left.store > 0, 'the sixth is under way already');
   const n = R.buildSecs(S, i); rich(S); secs(S, n + 1); assert.equal(S.site.lv.store, 6); assert.deepEqual([S.site.lv.home, S.site.left.home, S.site.lv.hedge], [0, 0, 0]);
   const H = ashore(S => { S.site.lv.tree = 6; S.land.att[0] = true; rich(S); }); R.siteTick(H, false); assert.equal(H.site.left.tree, 0, 'with automatic buying off it waits'); R.siteTick(H, true); assert.ok(H.site.left.tree > 0);
+});
+test('from the second year on every kind plants itself, with a switch that is on; the first year needs a hand, and once open it stays through the Eddy', () => {
+  const at = f => { const S = ashore(S => { S.site.y = 2; S.site.lv = {tree:10, home:10, store:10, hedge:10, well:0, nursery:0, hall:0}; S.land.att = [true, true, true, true, false, false, false]; f && f(S); }); rich(S); return S; }, well = S => { secs(S, 1); return S.site.left.well > 0; };
+  assert.deepEqual([at(), at(S => { S.autoSite = false; }), at(S => { S.site.y = 1; })].map(well), [true, false, false], 'on, off, the first year');
+  { const S = ashore(); rich(S); secs(S, 5); assert.ok(!R.siteAutoOpen(S) && S.site.left.tree === 0, 'nothing in the first year, the tree neither'); }
+  { const S = at(); R.siteTick(S, false); assert.equal(S.site.left.well, 0, 'with automatic buying off it waits'); }
+  { const S = at(S => { S.site.lv.tree = 0; S.site.left.tree = 0; S.land.att = S.land.att.map(() => false); }); secs(S, 1); assert.ok(S.site.left.tree > 0 && S.site.left.home === 0, 'the tree first'); }
+  const S = at(); S.winters = 9; S.blaze = 12; R.doWinter(S); assert.ok(S.land.best >= R.STEPS && R.siteAutoOpen(S)); const N = ashore(S => { S.land.best = R.STEPS; }); rich(N); secs(N, 1); assert.ok(N.site.left.tree > 0, 'back in the first year it plants itself');
+  assert.ok(!R.siteAutoOpen(ashore(S => { S.land.best = R.STEPS - 1; }))); assert.ok(!R.siteAutoOpen(R.newGame(0)));
+});
+test('in orbit the Eddy goes by an order alone, as many steps past the furthest paid as it says, and sets everything in its place', () => {
+  const at = (by, blaze, f) => orbiter(S => { S.told.orbit = 1; S.buds = 18; S.winters = 3; Object.assign(S, {blaze, eddyBy:by}); f && f(S); }), one = S => { const n = S.winters; R.advance(S, R.pulseMs(S)); return S.winters - n; };
+  assert.deepEqual([[0, 40], [3, 20], [3, 21], [6, 23], [6, 24], [10, 27], [10, 28]].map(x => one(at(...x))), [0, 0, 1, 0, 1, 0, 1]);
+  assert.deepEqual([S => { S.autoEddy = true; S.eddyBy = 0; }, S => { delete S.told.orbit; S.scan = 0; }, S => { S.won = R.GROUNDS.length; S.buds = 180; S.winters = 99; S.blaze = 200; }].map(f => one(at(3, 40, f))), [0, 0, 0], 'the switch of the way is no order, not before orbit, and nothing once core memories set themselves');
+  { const S = at(3, 30); R.advance(S, R.pulseMs(S), true); assert.equal(S.winters, 3, 'not while automation is held'); }
+  { const S = at(3, 30, S => { S.land = {...R.newLand(), n:1, place:'coast', pts:9}; }); one(S); assert.ok(S.winters === 4 && S.eddyBy === 3 && S.buds === 30 && !R.coreNext(S) && S.land.pts < 1 + Math.min(...Object.values(S.land.core))); }
+  const S = at(0, 5, S => { S.pts = 50; }); for (const x of [1, -3, '3', NaN]) assert.ok(!R.setOrder(S, x)); assert.ok(R.setOrder(S, 6) && S.eddyBy === 6 && !R.coreNext(S), 'what was waiting is placed'); assert.ok(R.setOrder(S, 0) && !R.orderOn(S)); assert.ok(!R.setOrder(R.newGame(0), 3)); { const T = begun('bark1', S => { S.eddyBy = 0; }); T.told.orbit = 1; T.winters = 3; T.scan = R.SCAN_ALL; T.sec = 10; assert.ok(!R.orderOpen(T) && !R.setOrder(T, 3), 'not in a turning, however far it is'); }
+  { const far = at(3, 200, S => { S.won = R.GROUNDS.length; S.buds = 180; S.winters = 99; }); assert.ok(!R.orderOpen(far) && !R.orderOn(far), 'closed once core memories set themselves'); }
+  { const S = at(3, 30, S => { S.autoSite = false; }); R.doWinter(S); assert.ok(S.autoSite === false && S.eddyBy === 3, 'both stay through the Eddy as they were set'); }
 });
 test('the wildlife comes twelve times a year, each time stronger; every fight ends won, nothing is lost, and what is learned of a way fades', () => {
   const S = ashore(); assert.equal(R.wildLeft(S), 12); const hp = R.wildHp(S); S.site.hit = hp; R.siteTick(S, true); assert.deepEqual([S.site.wild, S.site.hit, S.site.xp], [1, 0, 1.1]); assert.ok(Math.abs(R.wildHp(S) / hp - 1.16) < 1e-9);

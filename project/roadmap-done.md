@@ -2,6 +2,12 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Done with 0.95.0 (2026-12-29)
+Pick "1. The row, and the Eddy at a step you name" of https://claude.ai/artifact/QT1ki7vKZ9Fj6r8X1kX1xF, with the building opening in Tessaly's second year (owner). As it stood in the roadmap:
+
+### 4. WARDEN's orders
+- **Switches with a condition** (Q2), **kept layouts** (Q6), **something to save for** (Q16), **take back the last choice** (Q23), **a trial copy** (Q24), **a row of long works** (Q25: Tessaly's buildings), **several steps as one button** (Q26), **hands for WARDEN** (N24), **routes that play again** (N47).
+
 ## Done with 0.94.0 (2026-12-29)
 Pick "1. The tables, and two repairs" of https://claude.ai/artifact/KiB4Jkf9QhFzfpHwN5qfdv. As it stood in the roadmap:
 
