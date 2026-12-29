@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.90.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-28), now step 6, checks before the next big save change; the story beats wait until steps 1 to 6 are done. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.91.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** the order in `roadmap.md` (owner, 2026-12-28), steps 1 to 6 are done; now step 7, the colonists wake. **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -119,10 +119,11 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.
-2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 36 s, 40 allowed, 80 on GitHub.
+2. `bash tools/check.sh`, 8 to 11 minutes (`quick`: no browser, only while building). A browser group that halts without a failed check is run once more, alone; `HALT` and `AGAIN` name it, a second halt is red (0.91.0). The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 36 s, 40 allowed, 80 on GitHub.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
    `node tools/oldsaves.js <last push>` lists the test saves that come out different: look at each, above all at one BEHIND; other memories bought are a cause ("Spend echoes", `measured.md`).
+   **If the save format changed** (0.91.0): `node tools/pastsaves.js <last push>` loads saves from every past build and lists what comes out different (needs the full history: `git fetch --unshallow`). If the part of `js/app.js` that keeps saves changed: `node tools/mutateapp.js --changed <last push>`.
 5. Push the branch, open a pull request, wait until the check `tests` is green there (`tests.yml`: the quick tests, the app's own and, when the rules changed, the old saves in four parts, side by side; no browser), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
 
 ## The app
@@ -147,7 +148,7 @@ Plumb root `below`, study `sum`: `measured.md`.
 - `retOpen`: `RET_AT` = 10 tended K-7s. Only the Eddy closes it again. `needRings` is `needAt(S.rise)`: 60, then +1, +1, +2, +2, +3, +3 ... (0.26.0). `S.rise` counts returns since the Eddy last touched her. `echoGain` counts `ECHO_K7` (2) for each tended K-7, waiting ones included.
 - `added(S, x)` decides whether an upgrade is there: `sec` is the section that brings it, `ret:true` means returns do. Every list uses it. An upgrade a player of an older build already has keeps working while it is hidden; points and K-7s sent to a hidden one wait.
 
-**The pulse:** `pulseMs` is `PULSE_MS` (5 s / `FAST`) divided by `pulseSpeed`, never under `PULSE_MIN` (0.1 s / `FAST`). The Watch and the chart run on real seconds; the ground takes `FAST` steps a second. `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). Always open: at its shortest from the Ember Crown on.
+**The pulse:** `pulseMs`, never under `PULSE_MIN`, `milestones`: `measured.md`.
 
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.

@@ -456,3 +456,8 @@ test('the year of each story (0.88.0): only a game that has told one since write
   // a turning has a log and years of its own, and home keeps its own beside it
   { const T = R.fromSave(load('v4-turning.json')), H = {...T.beside[0]}; R.tell(T); const mine = {...T.years}; assert.ok(!T.beside[0].years); T.beside[0] = {...H, years:{wake:0}}; const U = rt(T); assert.deepEqual(U.years, mine); assert.deepEqual(U.beside[0].years, {wake:0}); R.giveUp(U); assert.equal(U.trial, ''); assert.deepEqual(U.years, {wake:0}); }
 });
+// 0.91.0: planted faults showed that the time left on a hearth tree, a nursery or a hall, and three of the footholds, could get lost on loading without a word
+test('every building under way and every foothold comes through a save, each with a number of its own', () => {
+  const S = R.fromSave(two('v9-halls.json')); S.site.y = R.GROUND_YEARS; R.BUILDS.forEach((x, i) => { if (S.site.lv[x.id] >= R.buildMax(S)) S.site.lv[x.id]--; S.site.left[x.id] = i + 1; }); R.GROUND.forEach((x, i) => { S.land.core[x.id] = i + 1; });
+  const T = rt(S); assert.deepEqual(T.site.left, S.site.left); assert.deepEqual(T.land.core, S.land.core); assert.deepEqual(Object.values(T.site.left), R.BUILDS.map((x, i) => i + 1)); assert.deepEqual(Object.values(T.land.core), R.GROUND.map((x, i) => i + 1));
+});

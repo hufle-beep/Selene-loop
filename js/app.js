@@ -28,11 +28,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const NEWS = [
+  {v:'0.91.0', x:[['A story still unread when its stray turning ends no longer waits at home.', 11]]},
   {v:'0.90.0', x:[['K-7s at the listening roots now also make the next K-7s grow 4% faster.', 4], ['Bare trunk, No memory and No studies now hold a second part back too. Won stays won.', 11]]},
   {v:'0.89.0', x:[['A tap on deadwood, study points, K-7s or echoes on return shows where they come from.', 5], ['In those lists and the one for sap, a tap on Everything stronger opens what is behind it.', 6]]},
   {v:'0.88.0', x:[['Stories that came and went in time away are no longer missed.'], ['The Ship log keeps the year of each new story.']]},
   {v:'0.87.0', x:[['On a wide screen most pages have two columns of their own beside the growths.'], ['In the app, Back goes one step up: out of a pop-up, or from More to the page before.'], ['In the app, a save tapped in the phone\u2019s files opens in the game.']]},
-  {v:'0.86.0', x:[['Pages with something new carry a ring in the menu, and what is new there is marked.'], ['A yellow outline marks what can be had now, in place of the amber drop.']]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -439,8 +439,8 @@ const news = () => { const t = mainOf(S).tries || {}; return TRIALS.filter(x => 
 let trialWas = '';
 function turned(){   // another game is open now, in the same slot
   trialWas = S.trial; key = {}; featSeen.S = S; featSeen.n = S.feats.length; selT = -1; for (const k in fresh) delete fresh[k];
-  for (const id in tales) if (!tales[id] && !inLogs(id)) delete tales[id]; keepTales();   // put off in a turning that is gone
-  for (let i = dlgQ.length; i--;) if (dlgQ[i].live || dlgQ[i].over) dlgQ.splice(i, 1); if (dlgAct && (dlgAct.live || dlgAct.over)) closeDlg();   // a question about the game that has closed
+  const gone = id => !inLogs(id); for (const id in tales) if (gone(id)) { delete tales[id]; delete taleX[id]; } keepTales();   // told in a turning that is gone, read or not (0.91.0)
+  for (let i = dlgQ.length; i--;) if (dlgQ[i].live || dlgQ[i].over || dlgQ[i].tale && gone(dlgQ[i].tale)) dlgQ.splice(i, 1); if (dlgAct && (dlgAct.live || dlgAct.over)) closeDlg();   // a question about the game that has closed
 }
 function homeAgain(){
   const l = news(); if (!l.length && trialWas === S.trial) return; const H = mainOf(S), was = trialWas ? featSeen.home : featSeen.n; turned(); if (l.length && !S.trial) featSeen.n = Math.min(was, S.feats.length);

@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-28 (0.90.0, upgrades after orbit; the three slower old saves are explained in `changelog.md`). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.91.0, checks before the next big save change). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-26):** everything else is finished and polished first. The waking, the likeness, farming the Eddy, husks for all of Selene and the boarders are the finishing beats of Act III and the first of Act IV. **The places of all open items** are the owner's pick "Yes, but close nothing" (2026-12-28): https://claude.ai/artifact/Gi4tUMjBt1ebXXJtAkGKGk; script: `after-085/` in the shared folder. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -43,13 +43,13 @@ Done with 0.90.0 but for what the owner did not pick (numbers: https://claude.ai
 - **Half the roots,** the second turning, takes 7.3 or 10.4 h, always open, depending on when she goes through the Eddy (7.8 until 0.89.0): open, options later.
 
 ### 6. Checks before the next big save change
-- **The browser checks on GitHub:** only the quick tests run there. The time they would take is unknown.
-- **48 hours away worked out at once** take 23 to 36 s here (40 allowed) and 22 to 52 s on GitHub (80 allowed, owner's pick; 0.87.0; 18 s at 0.77.0, before the double speed).
-- **Two tabs opened in the same moment** both stop 9 of 10 times, never when 0.1 s apart, and one has to be told "Play here instead" (0.81.0). Nothing is lost.
-- **Rare halts of the full check:** two at 0.74.0 (`outgrown`, `autos`), not seen again in 20 runs; at 0.72.0 a page that was not there after a reload, in `saves`; at 0.78.0 a pop-up in `act2` that never stood still, not seen again in 7 runs. With the group `tabs` five times at once, 0.86.0 fails in 2 of 15 runs (the newer game goes on; R after a standstill).
-- **A story of a turning that is gone:** one waiting to be read when the turning is won in time away is offered once more, and stands in no log (0.88.0, cold review; older than that build).
-- **Planted faults for the code that saves the game:** done by hand twice (`after-074/`, `after-081/`); `tools/mutate.js` covers the rules alone.
-- **Checks for balance** (U2-U4, U6): a table of first times (script: `after-081/firsts.js`), a check for idle upgrades (`after-081/ban.js`), the way without each system, prices worked back from hours.
+Done with 0.91.0 but for what the owner did not pick (numbers: https://claude.ai/artifact/4hXZWc3JNisyqBxFYxQL5v):
+- **The browser checks on GitHub:** about 4 to 5 minutes on four machines, worked out and not tried; a pull request waits 2.4 to 3.9 today.
+- **One command for the balance tables,** first times and idle upgrades: about 4 minutes. The scripts lie in `after-081/` in the shared folder.
+- **Prices worked back from hours:** not measured, open, options later.
+- **48 hours away worked out at once** take 21 s here (40 allowed), 22 to 52 on GitHub (80 allowed).
+- **Two tabs opened in the same moment** both stop in 5 of 6 tries, never when 0.1 s apart, and one has to be told "Play here instead". Nothing is lost.
+- **Rare halts of the browser checks:** 2 of 189 group runs (`watching`, `turning`). A likely cause for some: `clear` in `browser.js` sees a pop-up that closes before the tap, and then waits 30 s for it. Not changed.
 
 ## The end of Act III and the start of Act IV
 Act III so far (0.60.0 to 0.62.0): owner's pick "One site, five years"; plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder. The voyage's 480 years are used up at Tessaly, and all 3,112 sleep until everything stands (owner, 2026-12-26).
