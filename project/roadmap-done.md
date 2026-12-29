@@ -2,6 +2,13 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Closed without a build, still 0.95.0 (2026-12-29)
+Pick "Close step 5, keep finds for Act IV" (owner), after the options in https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM. As it stood in the roadmap:
+
+### 5. The Watch gets work again
+Table of all fights: `node tools/balance.js fights`. Today the switch is within 6% of the best of 66 ways to share husks (0.94.0).
+- **Boarders with traits** (N8) first, the base for the others. **Three stances** (N9): alone no gain, orbit 0.23 h later with visits. **Warning before a heavy blow** (N10), **preparing for a fight** (N11), **a foe met often is easier** (N12), **a gentler fall** (N13), **patrols after the last ground** (N14), **falling teaches** (N48), **a passage without a fall** (N71), **a place gives two things** (W14).
+
 ## Done with 0.95.0 (2026-12-29)
 Pick "1. The row, and the Eddy at a step you name" of https://claude.ai/artifact/QT1ki7vKZ9Fj6r8X1kX1xF, with the building opening in Tessaly's second year (owner). As it stood in the roadmap:
 
