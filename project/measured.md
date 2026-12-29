@@ -389,6 +389,13 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Open after Tessaly** (0.34.0, owner's pick "Open, paid for new steps"): `winterCan` says whether she can go, `winterGain` what it sets, and after Tessaly that can be 0: ask `winterCan` for the way. Once `hasCrossed`, only steps past `S.buds` pay; in full, sap reached 1e300 in 5 minutes of short trips. The arrival stays by the log (`told.orbit`), the husk switch by `SHIELDED`, and Tessaly no longer waits for three times. The hint waits for orbit. 
 - **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words.
 
+## The Watch, options for step 5 (0.95.0, nothing built)
+All of it: https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM; scripts: `watch-work/` in the shared folder.
+- **Today:** the first ground takes 230 s always open and 937 s on the first voyage with visits, every later one mostly the least there is (200 s, 40 s once won before); 0 to 1 falls.
+- **On the six grounds, with visits:** traits on grounds two to six: the hive loose at 5.06 h in place of 4.82, 7 falls in place of 1; with a gentler fall 4.85 h and 5. Orbit (6.87 h) and all 23 turnings (6.66 days) stay. Holding was the best stance on patrols each time.
+- **Patrols after the hive** (a model beside the game, one run each; ruled out by the owner): boarders 14% stronger each fight, result known: 6, 9, 12, 15 won after 1, 6, 24, 72 h; with traits 5, 9, 11, 13.
+- **Two gifts for each, x1.1 on growths and the fire:** sap 1e282 after 24 h in orbit in place of 1e275; on Tessaly's guard and materials the site is whole after 5.37 h in place of 9.75. Growths and the fire x3.14 in the turnings too: all 23 in 4.81 days in place of 6.66.
+
 ## The balance in tables, two tabs at once (0.94.0)
 - **Fights:** the switch takes 2,082, 1,522 and 1,310 s through all grounds with 0, 3 and 6 levels of the Contested Boughs in the core; the best of 66 layouts 1,964, 1,516 and 1,308. A ground takes 200 s at least, a boarder a second.
 - **Orbit** always open 4.87 h, without the switches for returns and the Eddy 6.16, with visits 6.87 (from 8:00) and 12.85 (from 22:00). There 7.18 h pass with nothing new.

@@ -2,6 +2,11 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Notes alone, still 0.95.0 (2026-12-29): the Watch stops with the hive
+Pick: "Close step 5, keep finds for Act IV", after the options in https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM. The game is the same.
+- **Owner:** the boarders are confined to the Eddy, so no fights after the hive. That they follow Selene out is planned as a story beat of Act IV.
+- **The ten finds of step 5** wait there with their numbers; those stand in `measured.md`.
+
 ## 0.95.0 (2026-12-29): WARDEN's orders
 Pick: "1. The row, and the Eddy at a step you name" of https://claude.ai/artifact/QT1ki7vKZ9Fj6r8X1kX1xF, with the owner's change that the building opens with the next chapter, as everything in Acts I and II does; texts by Fable, "Yes, as shown" after two first looks.
 - **Buildings plant themselves** from Tessaly's second year on, every kind, with a switch on the page Site that starts on. It stays through the Eddy. The first year is as it was.
