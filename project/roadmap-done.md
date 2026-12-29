@@ -2,6 +2,15 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Loose ends B2 to B6 (0.99.0, 2026-12-29)
+Pick "1. All small repairs in one push" of https://claude.ai/artifact/BozVUjG1f42shoss6JXAFW. As it stood in the roadmap:
+- **B2, Sparse wood:** New bark and Nurse logs stop at level 15 for the last 20 minutes, while the help says they have no last level.
+- **B3, What is new** names late turnings to a player who has just reached orbit.
+- **B4, a turning cut on loading** counts K-7s already heard at the listening roots as new until the next return (since 0.77.0, only after Move all; from the review, not played).
+- **B5, after a second landing** "Known to the place" can stand under the wrong year of Tessaly (from the code, that one story alone).
+- **B6, the part of `js/app.js` that keeps saves:** one gap in its tests is known, choosing a safety copy for a save that can't be opened. The other places without a planted fault (162 of 198 with it, about 2 h 20 min) come before step 12.
+**What came of it:** B2, B3 and B4 repaired. B5 can't happen: the fifth building of a kind always stands in a first year; a test holds it. B6: the known gap has its check; the other places are in the roadmap, step 12.
+
 ## The order "Groundwork, then new play", until 0.98.0 (2026-12-29)
 Word for word as it stood before the owner's pick "1. Loose ends, colonists, Act IV" of https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. What is open there stands in `roadmap.md`, with its new place.
 

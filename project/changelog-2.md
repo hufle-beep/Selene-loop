@@ -2,6 +2,24 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## Notes and a test alone, still 0.91.0 (2026-12-29): a new order for everything open
+Pick: "1. Groundwork, then new play" of https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2. The game is the same.
+- **The roadmap:** ten steps before the colonists wake, then Act IV, whose shape is open. 72 of the 110 open finds from other games fit today's game and have a step; 38 are ideas, each with what it waits for.
+- **Nothing is closed for lack of a gain today** (owner). Eleven finds closed earlier are ideas again: Q36, Q38, Q39, N30, N32, N52, N55, N57, N60, N62, N64.
+- **Items that had no place** have one: the browser's Back button, keyboard focus, the cheapest memory first, the 174 places without a planted fault and others.
+- **Measured:** 72 h at home from orbit on, every switch on. In the Bark, studies and memory only New bark (33 to 39), The remainder (0 to 5) and All hands (0 to 6) rise; 1.4 billion husks lie unused.
+- **The test on the finds** also asks that each is named in the text of its step or among the ideas. The old order stands word for word in `roadmap-done.md`.
+
+## 0.91.0 (2026-12-29): checks before the next big save change
+Pick: "1. Close the gaps in saving" of https://claude.ai/artifact/4hXZWc3JNisyqBxFYxQL5v; the line in What is new after a first look. No rule, no balance number and no save format changed.
+- **A story still unread when its stray turning ends** goes with the turning. Before, it was offered at home once more and stood in no log. One that is open on the screen stays open to be read to its end.
+- **`tools/pastsaves.js`** has every past build play its test saves on by its own rules, and loads what they wrote: 3,276 saves from 101 builds, all load, none different from 0.90.0 (54 s at 2 minutes each). With version 5 refused in a copy it names 14 that do not load.
+- **`tools/mutateapp.js`** plants faults in the part of `js/app.js` that keeps saves: 24 of 198 possible, 18 caught at once. Three more are caught by new checks: a game begun without its save is not called saved, the game that stopped is still the one in the details, and a copy that can't be opened can be taken along as a text. The other three change wording and marks alone (`tests/README.md`).
+- **A browser group that halts** without a failed check is run once more, alone, and the report always names it. Halting twice, or failing, is red. Measured on 0.90.0: 2 of 189 group runs halted, both groups passed in the other rounds.
+- **Tests:** the time left on every building and every foothold at Tessaly come through a save (six entries no test held; 12 of 12 planted losses there are caught now); the tab that wakes after a standstill while another plays; the story that goes with its turning; the halts; both tools.
+- **Planted faults:** in `js/rules.js` only the build number changed. The new checks each fail on a copy without what they check.
+- **The full check:** all green in 466 s: 420 quick checks, 3,823 in the browser, no halt. 48 hours away took 19 s.
+
 ## Notes and a tool alone, still 0.90.0 (2026-12-28): why three old saves are behind
 Pick: "Write the cause down". The game is the same.
 - **The cause:** K-7s come sooner, so sections open and returns come at slightly other moments, and the switch for echoes then buys other memories. No fault was found in the rules.

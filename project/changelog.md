@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.99.0 (2026-12-29): the loose ends
+Pick: "1. All small repairs in one push" of https://claude.ai/artifact/BozVUjG1f42shoss6JXAFW; texts by Fable, "Version A, plain" after a first look, with the shorter line on New bark from version B. No balance number and nothing in the save's format changed.
+- **New bark and Nurse logs** say where they stop in a turning that strikes the Bark: "15/15" and "level 15 of 15" in Sparse wood, and the help says the same. Their ring and light go by that last level there. Taking the limit away was measured: no time gained.
+- **What is new** holds a line back until all it names has been reached: four lines of 0.95.0 to 0.98.0 on late turnings, planting on Tessaly and the forest at dusk.
+- **A turning cut on loading:** the K-7s sent away from the listening roots are the ones not heard yet, as with Move all. Before, one return brought up to 55% fewer echoes, and the turning took about 10 s longer at most.
+- **"Known to the place"** can't stand under a wrong year: played with 17 games that landed again, and a test holds why.
+- **Tests:** a new group `endsHere`; a safety copy chosen for the second of two saves that can't be opened, in `survive`; each line of What is new at its own step, in `whatsNew`; one more check each in `rules.test.js` and `saves.test.js`. Planted faults: the one possible place in the rules, caught. All 47 test saves come out the same after 8 hours.
+- **Cold review:** no fault in the rules or saves. Repaired: the help on the lights still named both as endless in the other turnings, a line showed once one of the turnings it names was open, the new copy check did not look at which game came.
+- **The full check:** 439 quick checks and 4,168 in the browser in 623 s, all green, no halt. 48 hours away took 29.5 s.
+
 ## Notes alone, still 0.98.0 (2026-12-29): loose ends, colonists, Act IV
 Pick: "1. Loose ends, colonists, Act IV" of https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. The game is the same.
 - **The roadmap:** loose ends first, then the colonists (step 11), Act IV in four parts (12 to 15), the end and finishing (16); phone and sound (10) at any time. 81 of the 98 finds kept as ideas have a step, 17 stay ideas, none is closed.
@@ -97,21 +107,3 @@ Pick: "A. Log, four words, all repairs" of https://claude.ai/artifact/Tmyr3KMuaS
 - **Cold review:** nothing wrong in saving. Fixed before the push: Back never left a new game on a wide screen, nor the question about time without room; a story folded shut while it was read; the waking could be told of a turning that began elsewhere; the bar about a full store came back at every tap.
 - **Tests:** a new browser group, `chapters`; two in `rules.test.js`. In `js/rules.js` only the build number changed. Two faults planted in the part that saves were missed, both on an older line and harmless (`tests/README.md`).
 - **The full check:** 422 quick checks and 3,848 in the browser in 467 s, no halt. Ten in two groups failed on the first run: they held the old number of questions and the old first line of the Log. Those two groups were run again after the correction, all green. 48 hours away took 19 s.
-
-## Notes and a test alone, still 0.91.0 (2026-12-29): a new order for everything open
-Pick: "1. Groundwork, then new play" of https://claude.ai/artifact/WyWXawvp2mJmaFQhzPa8J2. The game is the same.
-- **The roadmap:** ten steps before the colonists wake, then Act IV, whose shape is open. 72 of the 110 open finds from other games fit today's game and have a step; 38 are ideas, each with what it waits for.
-- **Nothing is closed for lack of a gain today** (owner). Eleven finds closed earlier are ideas again: Q36, Q38, Q39, N30, N32, N52, N55, N57, N60, N62, N64.
-- **Items that had no place** have one: the browser's Back button, keyboard focus, the cheapest memory first, the 174 places without a planted fault and others.
-- **Measured:** 72 h at home from orbit on, every switch on. In the Bark, studies and memory only New bark (33 to 39), The remainder (0 to 5) and All hands (0 to 6) rise; 1.4 billion husks lie unused.
-- **The test on the finds** also asks that each is named in the text of its step or among the ideas. The old order stands word for word in `roadmap-done.md`.
-
-## 0.91.0 (2026-12-29): checks before the next big save change
-Pick: "1. Close the gaps in saving" of https://claude.ai/artifact/4hXZWc3JNisyqBxFYxQL5v; the line in What is new after a first look. No rule, no balance number and no save format changed.
-- **A story still unread when its stray turning ends** goes with the turning. Before, it was offered at home once more and stood in no log. One that is open on the screen stays open to be read to its end.
-- **`tools/pastsaves.js`** has every past build play its test saves on by its own rules, and loads what they wrote: 3,276 saves from 101 builds, all load, none different from 0.90.0 (54 s at 2 minutes each). With version 5 refused in a copy it names 14 that do not load.
-- **`tools/mutateapp.js`** plants faults in the part of `js/app.js` that keeps saves: 24 of 198 possible, 18 caught at once. Three more are caught by new checks: a game begun without its save is not called saved, the game that stopped is still the one in the details, and a copy that can't be opened can be taken along as a text. The other three change wording and marks alone (`tests/README.md`).
-- **A browser group that halts** without a failed check is run once more, alone, and the report always names it. Halting twice, or failing, is red. Measured on 0.90.0: 2 of 189 group runs halted, both groups passed in the other rounds.
-- **Tests:** the time left on every building and every foothold at Tessaly come through a save (six entries no test held; 12 of 12 planted losses there are caught now); the tab that wakes after a standstill while another plays; the story that goes with its turning; the halts; both tools.
-- **Planted faults:** in `js/rules.js` only the build number changed. The new checks each fail on a copy without what they check.
-- **The full check:** all green in 466 s: 420 quick checks, 3,823 in the browser, no halt. 48 hours away took 19 s.

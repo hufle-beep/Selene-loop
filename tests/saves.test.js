@@ -388,11 +388,14 @@ test('levels of the study after orbit come through a save whole; without one the
   for (const x of [undefined, 0, -3, 'a', null, NaN]) { const w = JSON.parse(R.toSave(R.fromSave({...o, study:{...o.study, sum:x}, put:{...o.put, sum:x}}))); assert.ok(!('sum' in w.study) && !('sum' in w.put)); } assert.equal(R.fromSave({...o, study:{...o.study, sum:1e9}}).study.sum, 280); { const w = JSON.parse(R.toSave(R.fromSave({...o, study:{...o.study, sum:0}, put:{...o.put, sum:5}}))); assert.ok(!('sum' in w.study) && w.put.sum === 5, 'points on the way to the first level'); }
   for (const f of ['v2-kindled.json', 'v4-turning.json']) { const e = two(f); e.study.sum = 9; e.put.sum = 5; e.desk = 'sum'; const E = R.fromSave(e); assert.deepEqual([E.study.sum, E.put.sum, E.desk], [0, 0, ''], f); }
 });
+const zeroCrew = p => Object.fromEntries(Object.keys(p.crew).map(k => [k, 0]));
 test('points paid in at an older price buy levels of the study after orbit alone, at home in orbit alone, and stop at the last one', () => {   // 0.77.0
   for (const f of ['v2-kindled.json', 'v4-turning.json']) { const e = two(f); e.put.sum = 3e19; const E = R.fromSave(e); assert.deepEqual([E.study.sum, E.put.sum], [0, 0], f); }
   const o = two('v8-ground.json'), F = R.fromSave({...o, study:{...o.study, flow:3}, put:{...o.put, flow:1e30}}); assert.deepEqual([F.study.flow, F.put.flow], [3, R.studyCost(F, 'flow') - 1], 'one with a last level is paid up to the next level alone'); assert.equal(R.fromSave({...o, study:{...o.study, flow:3}, put:{...o.put, flow:R.studyCost(F, 'flow')}}).put.flow, R.studyCost(F, 'flow') - 1);
   const M = R.fromSave({...o, put:{...o.put, sum:Number.MAX_VALUE}}); assert.equal(M.study.sum, 280); assert.equal(R.fromSave({...o, put:{...o.put, sum:1e15}}).study.sum, 1, 'the very price buys one');
   const p = two('v6-pair.json'), L = R.fromSave({...p, crew:{...p.crew, hush:30}, late:30}); assert.ok(L.crew.hush < 30 && L.late <= L.crew.hush && R.crewHeard(L) >= 0, 'no more are new at the listening roots than stand there');
+  // 0.99.0: whoever is sent away was one of the new ones, as with Move all, so those heard before still count
+  { const at = (hush, late) => { const T = R.fromSave({...p, crew:{...zeroCrew(p), hush}, free:0, late}); return [T.crew.hush, T.late, R.crewHeard(T)]; }, top = R.crewWork(L); assert.deepEqual([at(top + 4, 2), at(top + 4, 4), at(top + 4, 9), at(top, 3), at(top - 1, 3)], [[top, 0, top], [top, 0, top], [top, 5, top - 5], [top, 3, top - 3], [top - 1, 3, top - 4]]); }
   const h = p.beside[0], H = R.fromSave({...h, crew:{...h.crew, beds:9}}); assert.equal(H.crew.beds, 9, 'at home nobody is sent away');
 });
 // 0.54.0: the chart of the system

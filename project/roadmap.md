@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.98.0, a new order). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`, with the order before this one. **Order (owner, 2026-12-29):** "Loose ends, colonists, Act IV": https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.99.0, the loose ends are done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`, with the order before this one. **Order (owner, 2026-12-29):** "Loose ends, colonists, Act IV": https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -11,14 +11,7 @@ Last updated: 2026-12-29 (0.98.0, a new order). **The game runs at double speed 
 - **The test on a real phone:** battery and heat after 0.29.4, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## The steps, in order
-Steps 1 to 9 are done or closed. The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
-
-### Loose ends, before the colonists wake
-- **B2, Sparse wood:** New bark and Nurse logs stop at level 15 for the last 20 minutes, while the help says they have no last level.
-- **B3, What is new** names late turnings to a player who has just reached orbit.
-- **B4, a turning cut on loading** counts K-7s already heard at the listening roots as new until the next return (since 0.77.0, only after Move all; from the review, not played).
-- **B5, after a second landing** "Known to the place" can stand under the wrong year of Tessaly (from the code, that one story alone).
-- **B6, the part of `js/app.js` that keeps saves:** one gap in its tests is known, choosing a safety copy for a save that can't be opened. The other places without a planted fault (162 of 198 with it, about 2 h 20 min) come before step 12.
+Steps 1 to 9 and the loose ends B2 to B6 are done or closed. The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
 ### 10. Phone and sound
 At any time, once the owner's test on the phone is done.
@@ -35,7 +28,7 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 - **The owner's bonuses (2026-12-23):** more levels to unlock in every upgrade category, one more growth. Husks for every page, with a centre (W17; the owner's pick of 2026-12-24, `husks-selene/`; 1.4 billion lie unused, more need fights).
 - Measured on 0.95.0 (https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj): **old sections open again** (N18: a second ring of levels in the old bowls was the only part that kept the pages busy), growth with two keys (N19), sap, deadwood and echoes combined (N20), lasting copies of a slot (N72), a board of memories (N15), companions who remember (N22), a slot board for gifts (N27), powers with a store (N26), working modes of the fire (N40), growth by strangeness (N49), a trait that never starts over (N50), a bonus for breadth (N70).
 - **Level decks that strengthen everything:** 1e284 sap in place of 1e275 after a day in orbit. Five upgrades save less than a minute on the way to orbit (Level decks, Banked beds, Guarded coals, plates, salve).
-- **Needs first:** new pictures (every painted place is taken), a new save version, sap past 1.3e600 (the ceiling matters with all 23 turnings won, after about five days at home, 0.63.0).
+- **Needs first:** faults planted in the rest of the part of `js/app.js` that keeps saves (from B6; about 180 of 227 places, roughly 2.5 h; before the step's save version), new pictures (every painted place is taken), a new save version, sap past 1.3e600 (the ceiling matters with all 23 turnings won, after about five days at home, 0.63.0).
 
 ### 13. Back into the Eddy (Act IV)
 - **Farming the Eddy (owner, 2026-12-23):** once the colony stands, Selene farms it and grows into its mothership and warship. She has mapped it and does not necessarily start over. Depths with a rule each; the trial of 2026-12-24: the easiest of eight took 1.6 h for all, a harder one 44 h (0.29.3, always open), the next try lies between; `act3-structure/`.
