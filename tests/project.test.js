@@ -26,10 +26,13 @@ test('no tokens or private keys in the repository (the app key is the one except
 });
 test('the docs every push changes stay small', () => { for (const [f, max] of [['handover', 35000], ['roadmap', 20000], ['changelog', 20000], ['restore-points', 20000]]) assert.ok(read(`project/${f}.md`).length < max, f); });
 test('every find from other games has exactly one place on the roadmap', () => {   // 2026-12-27: loose items had been lost sight of
-  const span = (k, a, b) => Array.from({length:b - a + 1}, (_, i) => k + (a + i)), rows = read('project/roadmap.md').split('## The 169 finds')[1].split('\n## ')[0].split('\n').filter(l => /^\| (Built|Step \d+|Closed)/.test(l));   // a row without a step no longer counts, so its finds would be missing (2026-12-28)
+  const span = (k, a, b) => Array.from({length:b - a + 1}, (_, i) => k + (a + i)), rows = read('project/roadmap.md').split('## The 169 finds')[1].split('\n## ')[0].split('\n').filter(l => /^\| (Built|Step \d+|Ideas|Closed)/.test(l));   // a row without a step no longer counts, so its finds would be missing (2026-12-28)
   const got = rows.flatMap(l => l.split('|')[2].trim().split(', ')).flatMap(x => { const m = /^([QNWVU])(\d+)(?:-\1(\d+))?$/.exec(x); assert.ok(m, x); return span(m[1], +m[2], +(m[3] || m[2])); });
   const all = [...span('Q', 2, 12), ...span('Q', 14, 41), ...span('N', 4, 72), ...span('W', 1, 41), ...span('V', 1, 12), ...span('U', 1, 8)];   // Q1, Q13 and N1 to N3 went in with 0.35.0, before the list
   assert.equal(all.length, 169); assert.deepEqual(got.sort(), all.sort());
+  // 2026-12-29: a find is also named in the text of its step, or among the ideas with what it waits for
+  const md = read('project/roadmap.md').split('## The 169 finds')[0], named = t => [...t.matchAll(/\b([QNWVU])(\d+)(?:-\1(\d+))?\b/g)].flatMap(m => span(m[1], +m[2], +(m[3] || m[2])));
+  for (const l of rows) { const [, k, list] = l.split('|').map(x => x.trim()), n = /^Step (\d+)$/.exec(k); if (!n && k !== 'Ideas') continue; const t = named(md.split(n ? `\n### ${n[1]}. ` : '\n## Ideas')[1].split(/\n##/)[0]); for (const x of named(list)) assert.ok(t.includes(x), `${k}: ${x}`); }
 });
 test('no e-mail addresses in the repository', () => {
   for (const f of execSync('git ls-files -co --exclude-standard', {cwd:root}).toString().trim().split('\n').filter(f => fs.existsSync(path.join(root, f)) && !/\.(png|webp|woff2|mp3|keystore)$|OFL-/.test(f))) for (const [m] of read(f).matchAll(/[\w.+-]+@[\w-]+\.(?:com|org|net|hu|io|dev|me)\b/g)) assert.equal(m, 'noreply' + '@anthropic.com', f);
