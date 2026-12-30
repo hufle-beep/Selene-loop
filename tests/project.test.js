@@ -139,6 +139,19 @@ test('a browser group gets a second try only when it halted with no check failed
   assert.ok(halt('') && halt('BROKE page.click: Timeout\n    at x')); for (const o of [end + '0 failed\n', 'FAIL a\n' + end + '1 failed\n', 'FAIL a\nBROKE page.click: Timeout\n', 'ERR x is not defined\n']) assert.ok(!halt(o), o);
   assert.match(s, /catch\(e => \{ console\.log\('BROKE'/); assert.match(read('tools/check.sh'), /\^\(FAIL\|HALT\|AGAIN\|/, 'the report names each');
 });
+test('on GitHub alone a failed browser group runs once more, and red twice is red', () => {   // 0.100.0: the runner itself, with made-up groups in place of the browser
+  const os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twice-')), f = path.join(dir, 'b.js'), head = read('tests/browser.js').split('\nlet pw;')[0];
+  fs.writeFileSync(f, head.replace(/const GROUPS = \[[^\]]*\];/, "const GROUPS = process.env.G.split(',');") + `
+    const g = process.env.ONLY, seen = __dirname + '/' + process.env.RUN + g, second = fs.existsSync(seen); fs.writeFileSync(seen, ''); const bad = g === 'red' || g === 'once' && !second;
+    if (g === 'halts' && !second) process.exit(1); if (bad) console.log('FAIL a check'); console.log('browser: 5 checks, ' + (bad ? 1 : 0) + ' failed'); process.exitCode = bad ? 1 : 0;`);
+  let run = 0; const go = (G, TWICE) => { const {PART, ONLY, ...env} = process.env, r = require('child_process').spawnSync(process.execPath, [f], {env:{...env, G, TWICE, RUN:'r' + run++}, encoding:'utf8'}); return [r.status, r.stdout]; };
+  try {
+    assert.equal(go('good', '')[0], 0); assert.equal(go('good,once', '')[0], 1, 'here one failure counts'); assert.equal(go('good,halts', '')[0], 0);
+    const [code, said] = go('good,once,halts', '1'); assert.equal(code, 0, said); assert.match(said, /^RED ONCE in once: 1 failed.*\nFAIL a check$/m); assert.match(said, /^::warning::AGAIN once/m); assert.match(said, /15 checks in 3 of 3 groups, 0 failed, 2 run twice/);
+    const [c2, s2] = go('good,red', '1'); assert.equal(c2, 1); assert.match(s2, /^FAIL in red, the second time too$/m);
+  } finally { fs.rmSync(dir, {recursive:true}); }
+  assert.match(read('.github/workflows/tests.yml'), /\n {10}TWICE: 1\n/); assert.doesNotMatch(read('tools/check.sh'), /TWICE/);
+});
 test('the saves of every past build: each build once, and what differs is named', () => {
   const {differs, firsts} = require('../tools/pastsaves.js'); assert.deepEqual(firsts([['a', undefined], ['b', '0.2.0'], ['c', '0.3.0'], ['d', '0.3.0'], ['e', '0.2.0']]), [['b', '0.2.0'], ['c', '0.3.0']]);
   assert.deepEqual(differs({a:1, b:{c:2}, h:[{s:1}, {s:2}]}, {a:1, b:{c:3, d:0}, h:[{s:1}, {s:5}]}), {'b.c':[2, 3], 'b.d':[undefined, 0], 'h.#.s':[2, 5]}); assert.deepEqual(differs({a:{}}, {a:{}}), {});

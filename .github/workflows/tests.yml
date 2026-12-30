@@ -114,6 +114,7 @@ jobs:
         env:
           PART: ${{ matrix.part }}/6
           AT_ONCE: 2
+          TWICE: 1
         run: node tests/browser.js
 
   tests:
