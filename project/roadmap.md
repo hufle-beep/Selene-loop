@@ -21,6 +21,9 @@ All of it in one push; nothing is analysed yet.
 - **The Eddy's points share themselves out:** "also to this next push, the automation of sharing out the points of the Eddy. Same logic. Most expensive to least expensive, once then repeat. Like with the grafts."
 - **One place for every automation:** "also move every automation option from everywhere under the same automation tab, please."
 
+### The push after that, options first (owner, 2026-12-30)
+- **What the Eddy keeps for good:** "can the order of Eddy permanent unlocks also be revised and expanded to eventually contain all submenus, in order of their first unlocking? put it in after the next push."
+
 ### Open since 0.103.0, options later
 - **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
 - **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.
