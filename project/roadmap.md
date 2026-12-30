@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-30 (still 0.100.0, checks for saves). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-30 (0.101.0, phone and sound). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -8,15 +8,16 @@ Last updated: 2026-12-30 (still 0.100.0, checks for saves). Finished steps: `roa
 
 ## For the owner, at any time
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.29.4, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
+- **The test on a real phone:** battery and heat after 0.101.0, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
 ### 10. Phone and sound
-Third push, with its own options. Own refresh rate waits for the owner's test on the phone.
-- **Own refresh rate** (Q34). **A switch for each sound:** seven more, over 400 px in Settings; two, for feats and stories, cover 70%. **Music for each act:** 1.6 MB a track, made on the owner's computer. **Music that changes with the game:** not looked at yet.
-- **Android 16 and the back button:** once the app names `targetSdk` 36, Android stops asking it at Back (`onBackPressed`), so that step needs the newer way. A test holds the number until then.
+Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:
+- **Own refresh rate** (Q34): Smooth, Calm, Saving. Saving with a rest after 15 seconds: 2.4% of the processor in five untouched minutes, in place of 9.0; 155 px in Settings.
+- **A switch for each sound:** two, for feats and stories, cover 72% and add 116 px; all seven 406. **Music for each act:** 1.6 MB a track, made on the owner's computer. **Music that changes with the game:** muffled in the Eddy costs nothing measurable; needs the owner's ear.
+- **Android 16 and the back button:** `targetSdk` 34 can be installed up to Android 17 (24 is the least), so nothing presses. From 36 on Android stops asking at Back (`onBackPressed`) and forces the page under the status bar. A test holds the number until then.
 
 ### 11. The colonists wake, the last stretch of Act III
 Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder. The voyage's 480 years are used up at Tessaly, and all 3,112 sleep until everything stands (owner, 2026-12-26).

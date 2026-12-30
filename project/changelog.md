@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.101.0 (2026-12-30): the rest that rests, one beat, even volume steps
+Pick: "2. Rest and one beat" of https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt.
+- **After a minute without a touch** the bars, some glows and full knots went on moving: `:is()` in a style sheet can't hold `::before` and `::after`, so the line that stops them did not reach them. Now nothing moves. Pictures a second that reach the screen at rest: Roots 12 to 1, Ember 17 to 1. Processor use at rest: 4.2 to 1.4% and 6.4 to 1.5%.
+- **Everything moves in the frames Selene is drawn in** (`inStep`). Awake: Growths 21 to 14 pictures a second, Roots 24 to 15, Ember 60 to 15. The processor works about as much as before here; what the phone's screen and graphics chip save is not measured.
+- **With "Moving trunk" off** the small trunk is drawn 4 times a second in place of 15 (page 10.5 to 5.0% of the processor).
+- **Volume:** 2.4 dB for each step of both sliders. 100% and 50% are as loud as before, 10% is 22 dB under full in place of 40. Nobody has listened on a phone.
+- **Tests:** in `moving`, seven pages of a late save on one beat and at rest, and how often the small trunk is drawn; in `sounds` and `music`, the steps. With either repair undone the new checks fail. In `js/rules.js` only the build number changed: no planted faults, no cold review. Saves: no change.
+- **Full check:** 502 quick checks and 4,191 browser checks in 69 groups, 569 s. Five failed, all in `whatsNew`: they looked for a line of 0.96.0, which has left the list. They look for one of 0.100.0 now, and that group is green. 48 hours away took 29 s.
+
 ## Checks alone, still 0.100.0 (2026-12-30): the save code, and the browser on GitHub
 Pick: "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7zyA6odjThDYk3TEH1. The game is the same.
 - **Before:** 159 of 227 places in the part of `js/app.js` that keeps saves got a planted fault, 147 s each: 104 caught by a check, 16 only because it broke off, 39 missed. Numbers and scripts: `checks-saves/` in the shared folder.
@@ -98,15 +107,3 @@ Pick: "1. The row, and the Eddy at a step you name" of https://claude.ai/artifac
 - **Cold review:** no serious fault. Repaired: the order now says that the site goes each time; the story of year four no longer says "by hand at first"; core memories from a turning place themselves under an order; an order that has ended is no longer named; dot and list agree while automation rests; a help page that kept its old text; three gaps in the tests.
 - **Tests:** three in `rules.test.js`, one in `saves.test.js`, the browser group `orders`. All 31 possible faults were planted in the changed lines: 27 caught, 4 harmless (`tests/README.md`).
 - **The full check:** 431 quick checks and 4,094 in the browser in 559 s, no halt. One failed: in `ground` it looked for "attuned plants itself on Tessaly", which from the second year on reads "nothing plants itself on Tessaly". After the correction that group was run again, all green. 48 hours away took 21 s.
-
-## 0.94.0 (2026-12-29): tools for building, and two repairs
-Pick: "1. The tables, and two repairs" of https://claude.ai/artifact/KiB4Jkf9QhFzfpHwN5qfdv. No rule, no balance number and no save format changed.
-- **`node tools/balance.js`**, about 3 minutes: every fight with 66 ways to share husks, first times for four ways of playing, where the sap comes from, and the way to orbit without each of 63 things and each of seven systems.
-- **`node tools/price.js <section> <hours>`** finds the sap a section must cost to open at that hour, in up to 21 s.
-- **Two tabs opened in the same moment:** one of them plays on, with the save the other one wrote last. Before, both stopped in 15 of 20 tries.
-- **The browser checks** no longer halt on a pop-up that closes by itself just before the tap.
-- **Room in the handover:** details of the stray turnings and the Eddy stand in `measured.md` now, word for word.
-- **Cold review:** three things fixed before the push that mattered: the tab that plays on now opens its save behind the same guard as at the start, the price search has no upper limit it can hit unnoticed, and an empty, damaged or newer save is never opened this way. Two smaller notes stand in `measured.md`.
-- **Tests:** five in `project.test.js`, and the group `tabs` opens two tabs at once. In `js/rules.js` only the build number changed, so there was no place to plant a fault. Of 40 planted in the part that saves, 33 were caught, 3 more by new checks, and 4 are harmless (`tests/README.md`).
-- **The full check:** 427 quick checks and 4,060 in the browser in 563 s, no halt. Two failed, both in `whatsNew`: they looked for a line of 0.89.0, which has left the list. After the correction that group was run again, all green. 48 hours away took 24 s.
-

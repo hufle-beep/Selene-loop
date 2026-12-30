@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.94.0 (2026-12-29): tools for building, and two repairs
+Pick: "1. The tables, and two repairs" of https://claude.ai/artifact/KiB4Jkf9QhFzfpHwN5qfdv. No rule, no balance number and no save format changed.
+- **`node tools/balance.js`**, about 3 minutes: every fight with 66 ways to share husks, first times for four ways of playing, where the sap comes from, and the way to orbit without each of 63 things and each of seven systems.
+- **`node tools/price.js <section> <hours>`** finds the sap a section must cost to open at that hour, in up to 21 s.
+- **Two tabs opened in the same moment:** one of them plays on, with the save the other one wrote last. Before, both stopped in 15 of 20 tries.
+- **The browser checks** no longer halt on a pop-up that closes by itself just before the tap.
+- **Room in the handover:** details of the stray turnings and the Eddy stand in `measured.md` now, word for word.
+- **Cold review:** three things fixed before the push that mattered: the tab that plays on now opens its save behind the same guard as at the start, the price search has no upper limit it can hit unnoticed, and an empty, damaged or newer save is never opened this way. Two smaller notes stand in `measured.md`.
+- **Tests:** five in `project.test.js`, and the group `tabs` opens two tabs at once. In `js/rules.js` only the build number changed, so there was no place to plant a fault. Of 40 planted in the part that saves, 33 were caught, 3 more by new checks, and 4 are harmless (`tests/README.md`).
+- **The full check:** 427 quick checks and 4,060 in the browser in 563 s, no halt. Two failed, both in `whatsNew`: they looked for a line of 0.89.0, which has left the list. After the correction that group was run again, all green. 48 hours away took 24 s.
+
 ## 0.93.0 (2026-12-29): what comes, and why nothing happens
 Pick: "1. What comes, and why nothing happens" of https://claude.ai/artifact/PKnanKJJf5vdWF6pkWpxVc; texts by Fable, and "Yes, both Eddy questions" after two first looks. No rule, no balance number and no save format changed.
 - **A stray turning tells its time to orbit** before it begins, worked out on a copy of the game in about 4 s here. When it can't be told, it says what is missing.
