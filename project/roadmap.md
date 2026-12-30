@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-30 (0.103.0, automations bought with sap). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-30 (0.103.0, automations bought with sap; a shorter wait for checks). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -15,6 +15,8 @@ Last updated: 2026-12-30 (0.103.0, automations bought with sap). Finished steps:
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
 ### Open since 0.103.0, options later
+- **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
+- **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.
 - **Turnings say "on or off as at home"** of a switch whose automation was never bought at home; there it starts on.
 - **Time away takes 10 to 45% longer to work out** in late saves (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
 

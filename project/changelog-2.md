@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.96.0 (2026-12-29): a strength for every turning
+Pick: "1. A strength for every turning" of https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; texts by Fable and the five colours, "Version A and the colours" after a first look.
+- **WARDEN asks before each stray turning** what to lean on: study points ×2, K-7s ×1.5 or the fire ×1.5. It holds for that whole turning and in there alone. The last answer is remembered, also for turnings that begin by themselves; K-7s is the first one set.
+- **The question tells the time to orbit for each,** where it could tell one before. All three take about 13 s here in place of 4, the longest turning 36.
+- **Each struck part has its colour:** Roots green, Bark red, WARDEN blue, Grafts violet, Gardens yellow. Home and the turnings with several parts struck stay as they are.
+- **Measured on the built game,** all 23 turnings, always open: 116.0 h with the best answer each time, 130.1 with the worst, 133.6 before; with visits 126.2 to 142.7, 145.9 before. Each answer is best in 7 to 9 turnings. The way to orbit is the same: 4.87 h always open, 6.87 and 12.85 with visits.
+- **Saves:** one new entry, no new version, written only where it differs. A turning begun before goes on without a strength. 3,468 saves from 105 past builds load with nothing lost.
+- **Pinned bot times** of the turnings changed with the pick (`pacing.test.js`); those of the way to orbit did not.
+- **Cold review:** no serious fault. Repaired: Enter in the question changed the answer in place of beginning the turning. Known: on a phone the button to begin lies below the visible part of the question.
+- **Tests:** two in `rules.test.js`, one in `saves.test.js`, the browser group `leaning`. All 33 possible faults were planted in the changed lines, and all were caught. The 47 test saves play 8 hours as before, but for the new entry itself.
+- **The full check:** 434 quick checks and 4,113 in the browser in 718 s, no halt. Seven failed, all in `pages`: they counted 44 questions in the help where there are 45 now. Counted anew they pass, and nothing else changed after that run.
+
 ## Notes alone, still 0.95.0 (2026-12-29): Selene stops growing until Act IV
 The owner's answer to the options in https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj: none of them. The game is the same.
 - **Owner:** Selene stops growing. Planned as a point or story beat of Act IV: the awakened colonists devise ways to let her grow bigger, into a warship or mother ship, or grow others based on her. The exact shape is not decided.
