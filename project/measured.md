@@ -315,7 +315,7 @@ Best life / levels of The remainder and All hands after 72 h at home from orbit,
 - Owner's pick "A: five sections with wintering" (2026-12-23); its steps are in `roadmap-done.md`. Tessaly has no upgrade of its own. Sections 6 to 10 in `SECTIONS` (`act:2`), found by sap in one life and never before the kindling. Each brings one upgrade (`sec` on it): Draught root 6, Ash glaze 7, Steady burning 8, every K-7 9 (`k7All`, `TWICE`; no post on purpose); Fire-keeping has `kin`, from the kindling on. **All five strengthen everything** (`allV`, 0.29.0, owner's pick "Each up to x3"): `esc` makes each level add more than the last. Everything is sap, growths made by growths, echoes, deadwood, study points, K-7 speed and the fire.
 
 ## Double speed (0.78.0)
-| | normal speed (0.77.0) | `FAST` 2 |
+| | the old speed (0.77.0) | today's (0.78.0) |
 |---|---|---|
 | Orbit, always open / visits from 8:00, 14:00, 22:00 | 11.2 / 12.5, 19.0, 13.4 h | 6.5 / 7.4, 7.4, 12.9 h |
 | All 23 turnings, always open / visits from 8:00, 14:00, 22:00 | 14.9 / 15.4, 16.0, 15.7 days | 7.8 / 8.8, 9.1, 8.8 days |
@@ -356,7 +356,7 @@ Visits that begin in the evening gain least on the way to orbit: the nights with
 Owner's pick "A. Whole fight and arrival" (2026-12-23).
 
 ## The pulse (from the handover, 0.91.0)
-**The pulse:** `pulseMs` is `PULSE_MS` (5 s / `FAST`) divided by `pulseSpeed`, never under `PULSE_MIN` (0.1 s / `FAST`). The Watch and the chart run on real seconds; the ground takes `FAST` steps a second. `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). Always open: at its shortest from the Ember Crown on.
+**The pulse:** `pulseMs` is `PULSE_MS` (2.5 s) divided by `pulseSpeed`, never under `PULSE_MIN` (0.05 s). The Watch and the chart run on real seconds; the ground takes one step a second (0.100.0; two until then). `milestones` multiplies the `quick` of every open section and every growth opened by Roots; Quicker heartwood, the Heartbeat root, Taut sinews (`bark.sinew`) and The slow beat (`study.tempo`) come on top. It hangs on progress alone, so the save has no entry for it and time played plays no part (owner, 2026-12-22). Always open: at its shortest from the Ember Crown on.
 
 ## The log in chapters, Back in a browser, saving at once (0.92.0)
 - **Heights** at 390 px with 78 stories: 38,922 px in full, 6,915 as lines. With all 117 a game can have: 55,271 and about 9,250. Scripts: `log-words-repairs/` in the shared folder.
@@ -390,14 +390,14 @@ Owner's pick "A. Whole fight and arrival" (2026-12-23).
 - **Tessaly waits for three times through** (0.29.2, owner's pick), or short visits were carried past the Eddy while away, after one time: `TIMES`, asked in `pulse`. `heldBack` is sap enough in a life since the last time through and too few times; then the hint shows at any step and the top bar counts the times. A held life can make more than `ORBIT`, so `arrived` asks for Tessaly too. The page and the help say "three" in words.
 
 ## What is known, and a story in every turning (0.97.0)
-All options: https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; scripts: `story-known/` in the shared folder. Always open, double speed.
+All options: https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; scripts: `story-known/` in the shared folder. Always open.
 - **Silence:** the longest in a turning falls from 5.2 to 3.7 h in the middle case, and from 10.0 to 7.9 h at most (23 turnings, always open).
 - **Save:** A game with the whole site takes 10,373 characters in place of 10,332, one with all 23 turnings won 13,958 in place of 13,258 (about 29 for each story, where the options said 19).
 - **The looks of the wildlife:** with the Thorns shared out evenly bark-plated and resin-slick never come, so Met keeps two rows open. A game from before gets the first look and the one of the day.
 - **The page Known** is at least 21 rem high for its web: at 360 px with large text the lowest name ran into the line below.
 
 ## Root beds and a rising end (0.98.0)
-All options: https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; scripts: `step9-balance/` in the shared folder. Always open, double speed, WARDEN leaning on K-7s; "all 23" is every turning, each with those before it won.
+All options: https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; scripts: `step9-balance/` in the shared folder. Always open, WARDEN leaning on K-7s; "all 23" is every turning, each with those before it won.
 - **The root beds:** at 4% for each K-7 orbit 4.91 h and all 23 in 122.2; without the post 4.79 and 118.2; at 8% 4.80 and 115.5. Also tried: filled 12 later 119.1 h, growths ×1.4 for each K-7 112.9, 12% 111.0. The 8% change no sap after orbit.
 - **The late turnings, before and since:** Few answers 3.4 and 5.9 h, Rung like a bell 2.2 and 5.2, Sparse wood 2.1 and 4.1, Thin findings 2.2 and 5.3, Struck all over 2.2 and 4.9, Struck deeper 5.0 and 7.3, Struck hardest 10.0 and 9.6.
 - **Sparse wood** stops New bark and Nurse logs at level 15, reached about 20 minutes before orbit; Thin findings at 30, not reached (25 and 14). Without the limit (0.99.0, not picked): 26 levels, the same 4.12, 4.39 and 4.27 h, and 708 core memories in place of 942 when leaning on the fire. Nurse logs end at 15 either way, with the last K-7. Scripts: `loose-ends/`.
@@ -405,7 +405,7 @@ All options: https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; scripts: `step9-
 - **The chart of the system,** scripts and texts: `hive-first/` in the shared folder (from the handover).
 
 ## A strength for every turning (0.96.0)
-All options: https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; scripts: `passages/` in the shared folder. All 23 turnings, each with those before it won, hours together at double speed, measured again on the built game:
+All options: https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; scripts: `passages/` in the shared folder. All 23 turnings, each with those before it won, hours together, measured again on the built game:
 
 | Strength | Always open | Visits | Best in, always open |
 |---|---|---|---|
@@ -444,7 +444,7 @@ All of it: https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM; scripts: `watch-wo
 - **Tried, not picked:** asking for memories only when something changed takes 31% off 48 hours away (22.4 to 15.5 s), all 47 test saves the same after 3 h. Scripts, both trials: `building-tools/` in the shared folder.
 
 ## The Eddy by order, and buildings that plant themselves (0.95.0)
-A new game with visits of 10 minutes every 3 hours from 8:00 to 23:00, order at 3 steps, double speed. Taps are those after orbit.
+A new game with visits of 10 minutes every 3 hours from 8:00 to 23:00, order at 3 steps. Taps are those after orbit.
 
 | | Whole site, from 8:00 | Whole site, from 22:00 | Sap after 48 h | Taps |
 |---|---|---|---|---|
@@ -467,3 +467,16 @@ Moved word for word from `handover.md` after 0.98.0.
 - `HUSKS`: hooks, plates and salve, for the Thorns alone since 0.29.0 (x1.12 a level, 10 g and x1.2 each); each level of plates and salve also strikes x1.04 (`SPUR`, 0.79.0). The Contested Boughs in the core (`nerve`) also give the Thorns x1.25 a level and one more count for each pulse.
 - `autoHusk` comes with the Watch since 0.54.0 (`autoHuskOpen`) and stays through the Eddy. `huskNext`: the cheapest first, with hooks at `HOOK_FIRST` .2 of their price since 0.71.0, so husks can lie waiting for the next hook (`ready` lights no dot then). 
 - After a throwback `fight.s` is -1 (not begun), or the Thorns would fight all the time before for free.
+
+## The tempo stays (0.100.0)
+All options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91; scripts: `before-colonists/` in the shared folder.
+| | 0.99.0 | 0.100.0 |
+|---|---|---|
+| Orbit, visits of 10 minutes every 3 h from 8:00 or 14:00 / 17:00 / 20:00 or 22:00 | 6.87 / 15.85 / 12.85 h | 5.45 h from any hour |
+| Orbit, always open / by hand | 4.76 / 5.48 h | the same |
+| Core memories at orbit, with visits | 552 to 618 | 414, as when always open |
+| Longest wait where no visit falls, from 22:00 | 7.26 h | none; 0.75 h in all |
+| The whole site, always open / with visits | 9.833 / 12.081 h | 9.833 / 12.078 h |
+| 48 hours away at once | 21.0 s | 15.5 s |
+- **Reading older notes:** numbers before 0.78.0 are at half of today's speed. The Watch and the chart of the system never changed.
+- **Tessaly:** `SITE_S` 60 to 30, `WILD_HP` 800 to 400, `LEARN_S` 1,800 to 900, what a step gathers twice as much. What the page shows a second is the same. At footholds nobody has yet a step can't be shorter than a second: with 20 levels of each the site takes 213 s in place of 186.

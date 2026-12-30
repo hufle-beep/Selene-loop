@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.99.0. **Everything runs at double speed while in development** (`FAST` in `rules.js`; back to 1 at the end: `roadmap.md`, last section). Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md`, order "Loose ends, colonists, Act IV" (owner, 2026-12-29): the loose ends are done (0.99.0), then step 11 (the colonists wake; options measured on 0.98.0, not picked), step 10 whenever the owner has tried the phone. The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.100.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md`: the checks (planted faults, browser checks on GitHub), then phone and sound, and the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -101,7 +101,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## The light on what is new (0.86.0)
 - `things` lists what can be new, by page; **a new page or switch gets a line there**, a new upgrade comes by itself. `light` puts `lit` on the tabs and `data-new` on the thing. `everHad` is kept in `seleneloop.seen.N`, outside the save: `known`, and `fresh` until the page has been open before somebody's eyes. Tests: `lights`.
-- **Time away stops once**, at the Long Dark (`far` in `catchUp`): not with the Eddy's switch on, not when the store has no room for the rest. A test with a long absence in a young game needs `core:{}, coreSec:10`. Tests: `farStop`.
+- **Time away runs through the Long Dark** (0.100.0), because the Eddy's switch turns itself on there. A test with a long absence in a young game needs `core:{}, coreSec:10`. Tests: `farStop`.
 
 ## The moving pictures
 `js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery). All of it: `measured.md`.
@@ -214,6 +214,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - **Footholds** (`GROUND`) are paid only for steps past `S.land.best`; numbers: `measured.md`.
 - Her wood hangs on the length of her best sap alone (`logSap`), so a player far ahead can't skip the ground.
 - Tessaly is the tenth button of her bar (0.74.0). On the ground the bar is its own (`onGround`), `aboard` leads back. `seedsLeft`: the wait before. `TABS` in `browser.js` leaves both pages to the group `ground`.
+- **A site from before 0.100.0** took two steps a second: `twoSteps` halves what is under way on loading, by `by`.
 - **Save version 8** only once she has landed; version 9 only past the second year (`lateLand`); all other games are written as before.
 - **Years three to five** (0.62.0): `measured.md`.
 - **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookOf`). More: `act3-years/`.
@@ -221,6 +222,6 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 ## Automation (older rules: `measured.md`)
 - Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. No switch (owner).
 - Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), and since 0.57.0 (owner's pick, an exception) the switch for Roots comes with them (`autoGraftOpen`; in a turning with the Bark), then come those with the Heartwood for deadwood (`autoBarkOpen`) and studies, and with the first possible return both switches of the Grafts page (`graftSelf`, 0.49.0, owner's pick), for grafted memory (`autoMemOpen`) and returns. In a turning those two still come with the Ember Crown and the Long Current, or along with Faint memory won.
-- **Switches turn themselves on** in the pulse they open in (`switchesOpen`, `switchOn`, 0.75.0, owner), once a game, so no save entry. `autoEddy`, `autoNext` start off. Returns wait a pulse (`ret`).
+- **Switches turn themselves on** in the pulse they open in (`switchesOpen`, `switchOn`, 0.75.0, owner), once a game, so no save entry. `autoEddy` too since 0.100.0 (owner), on the way to the first Tessaly; `autoNext` starts off. Returns and the Eddy wait a pulse (`ret`, `by`).
 - **Returns by themselves** (`S.autoRet`, `homeSelf`): `measured.md`.
-- **Spend echoes** (`spendEchoes`): `measured.md`.
+- **Spend echoes** (`spendEchoes`): `measured.md`. **What opens or prices a memory anew must stand in `memAsk`,** or they are not asked.
