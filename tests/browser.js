@@ -11,14 +11,15 @@ const GROUPS = ['turning', 'twice', 'tabs', 'safety', "sizes(390, 844, 'm')", "s
 const partOf = (list, part) => { const [k, n] = (part || '1/1').split('/').map(Number); if (!(k >= 1 && k <= n)) throw Error(`PART=${part}`); return list.filter((_, i) => { const r = i % (2 * n); return (r < n ? r : 2 * n - 1 - r) === k - 1; }); };
 // Broken off or hung with no check failed: such a halt can be chance (2 of 189 runs, 0.90.0), so the group runs once more, alone, and the report names it. A failed check never gets a second try (owner's pick, 0.91.0)
 const halt = o => !/^browser: \d+ checks/m.test(o) && !/^(FAIL|ERR)/m.test(o);
-const AT_ONCE = Math.min(4, require('os').cpus().length), LIMIT = 400000;   // 10 at once on 4 cores is no faster, and groups miss their time limits (0.83.0)
+const AT_ONCE = +process.env.AT_ONCE || Math.min(4, require('os').cpus().length), LIMIT = 400000;   // 10 at once on 4 cores is no faster, and groups miss their time limits (0.83.0)
 if (!process.env.ONLY) return void (async () => {
-  const wait = partOf(GROUPS, process.env.PART), all = wait.length, again = []; let checks = 0, failed = 0, done = 0;
-  const one = (g, second) => new Promise(end => { let o = ''; const p = spawn(process.execPath, [__filename, ...process.argv.slice(2)], {env:{...process.env, ONLY:g}, timeout:LIMIT}); for (const s of [p.stdout, p.stderr]) s.on('data', x => { o += x; }); p.on('close', code => {
+  const wait = partOf(GROUPS, process.env.PART), all = wait.length, again = []; let checks = 0, failed = 0, done = 0; const took = [];
+  const one = (g, second) => new Promise(end => { let o = ''; const from = Date.now(); const p = spawn(process.execPath, [__filename, ...process.argv.slice(2)], {env:{...process.env, ONLY:g}, timeout:LIMIT}); for (const s of [p.stdout, p.stderr]) s.on('data', x => { o += x; }); p.on('close', code => { took.push([g, Math.round((Date.now() - from) / 1000)]);
     const m = /^browser: (\d+) checks, (\d+) failed$/m.exec(o), why = m ? '' : code === null ? `stopped after ${LIMIT / 1000} s` : 'it broke off'; if (!second && halt(o)) { again.push(g); console.log(`HALT in ${g}: ${why}, to be run once more\n${o}`); return end(); }
     done++; if (m) checks += +m[1]; if (code === 0 && m) { if (second) console.log(`AGAIN ${g}: halted once, and passed when it ran alone`); return end(); }
     failed += Math.max(1, m ? +m[2] : 0); console.log(`FAIL in ${g}${m ? '' : ': ' + why}${second ? ', the second time too' : ''}\n${o.replace(/^browser: .*\n/m, '')}`); end(); }); });   // a group that breaks off, hangs or checks nothing counts as failed
   await Promise.all(Array.from({length:AT_ONCE}, async () => { while (wait.length) await one(wait.shift()); })); for (const g of again) await one(g, true);
+  console.log('longest: ' + took.sort((a, b) => b[1] - a[1]).slice(0, 5).map(([g, s]) => `${g} ${s} s`).join(', '));
   console.log(`browser: ${checks} checks in ${done} of ${all} groups, ${failed} failed${again.length ? `, ${again.length} run twice` : ''}`); process.exit(failed || done !== all ? 1 : 0);
 })();
 let pw; try { pw = require('playwright'); } catch (e) { pw = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }

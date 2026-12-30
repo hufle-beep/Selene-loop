@@ -93,13 +93,14 @@ jobs:
 
   # 0.100.0: the browser checks on three machines side by side; a fourth would gain nothing, the longest group alone takes as long. Chrome is part of GitHub's machine, Playwright comes from npm
   browser:
-    name: Browser checks, part ${{ matrix.part }} of 3
+    name: Browser checks, ${{ matrix.at }} at once, part ${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        at: [1, 2]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
 
@@ -112,7 +113,8 @@ jobs:
 
       - name: Browser checks
         env:
-          PART: ${{ matrix.part }}/3
+          PART: ${{ matrix.part }}/6
+          AT_ONCE: ${{ matrix.at }}
         run: node tests/browser.js
 
   tests:
