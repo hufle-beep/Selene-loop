@@ -57,6 +57,8 @@ jobs:
           PART: ${{ matrix.part }}
         run: |
           if git diff --quiet "$BASE" HEAD -- js/rules.js js/story.js; then echo "The rules did not change."; exit 0; fi
+          # The owner is asked before each push whether old saves matter; on a no a commit message says so (2026-12-30)
+          if git log "$BASE"..HEAD --format=%B | grep -qx "Old saves: skip"; then echo "Skipped, as the owner decided for this push."; exit 0; fi
           set -o pipefail
           node tools/oldsaves.js "$BASE" 8 "$PART/4" | tee -a "$GITHUB_STEP_SUMMARY"
 

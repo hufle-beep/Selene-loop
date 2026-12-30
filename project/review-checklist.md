@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.106.0 (cold review): a mark or a link that reaches the wrong half of a page once a second page gets halves; a button named after one switch that lands on its neighbour; two sentences in one row, true apart and false together. Found by the browser checks: a page tied to a first step that older saves have skipped.
 - 0.105.0 (cold review): a new class name that an older page already uses (it would have broken the volume sliders); a card a link leads to that ends up behind the bottom bar; a note the old page gave and the new one forgot; focus lost when the button pressed goes away.
 - 0.104.0 (cold review): a tap that changes the state before the time until then has been counted; a choice kept on the screen alone while time away is worked out.
 - 0.103.0 (cold review): a level for sale that can change nothing; a page in two halves, where a mark or a link reaches the wrong one; help on a switch that is not there yet.
@@ -71,6 +72,3 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - 0.26.0 (cold review): a goal raised for new games takes it back from an older save that had half made it; more levels on something that was full close what its fullness had opened, and the bar still named the old next thing; a reset of a new counter that no fast test noticed.
 - 0.25.0 (cold review and the redraw): a picture redrawn after its text was approved can contradict it (broad Thorns, a mind no bigger than two fists); a pop-up that lists what stays and forgets the newest thing; a check that counts every tab and trips over a hidden one.
 - 0.24.0 (cold review): a new reset makes every older "for good" untrue, also in `README.md` and in story already told; a story line that boasts a number which fell; an open question whose numbers go stale while the game runs on behind it; a reset in the middle of a catch-up, whose report then counts backwards.
-- 0.23.0 (cold review): a rule that takes its own result as its next target drifts, and a test with one round misses it; a choice that looks taken while the switch it needs is off; story that announces what an older save has had for long.
-- 0.22.0 (cold review): something that rests for a while and wakes again is forgotten by what copies the last life; a text rewritten for a new rule never reaches players who were told the old one; a help entry tied to a state that can now end again.
-- 0.21.0 (cold review): a new branch that returns before an older safeguard further down (points stuck on a root that does nothing any more); a remembered list wiped by an empty life; a list that names what is still closed.

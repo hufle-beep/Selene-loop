@@ -1,6 +1,16 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0 and after it: what older builds up to 0.65.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0 and after it: what older builds up to 0.65.0 do with a newer save.
+
+**Going back past 0.79.0:** nothing is lost. The save is the same; the bonuses go, and the next turning comes in the old order.
+
+**Going back past 0.78.0:** nothing is lost. The save is the same; everything goes at normal speed again.
+
+**Going back past 0.77.0:** nothing is lost. The save is the same; the last eight turnings are easier again, and levels of The remainder and All hands stay.
+
+**Going back past 0.75.0:** nothing is lost. The save is the same; switches that turned themselves on stay on. One of the old pop-ups about a new switch can come once more.
+
+**Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
 
 **Going back past 0.65.0:** nothing is lost. The save is the same. Older builds leave the list of unread stories alone; the Ship log has them all.
 

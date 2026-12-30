@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.105.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.106.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -453,7 +453,9 @@ const AUTOS = [
   {id:'roots', name:'Roots', at:6, max:5, sw:'autoGraft', there:S => coreSeen(S) >= 1},
   {id:'mem', name:'Echoes', at:8, max:5, sw:'autoMem', there:() => true},
   {id:'ret', name:'Returns', at:10, max:1, sw:'autoRet', there:() => true},
+  {id:'auto', name:'Automations', at:12, max:1, sw:'autoAll', there:S => S.winters > 0},   // buys all the others (0.106.0, owner's pick), from the first time through the Eddy on
   {id:'bark', name:'Deadwood', at:14, max:5, sw:'autoBark', there:S => coreSeen(S) >= 2},
+  {id:'core', name:'Core memories', at:20, max:1, sw:'autoCore', there:S => S.winters > 0 && !keeps(S, FREE)},   // the same pick. With FREE they place themselves without it
   {id:'mind', name:'Studies', at:29, max:5, sw:'move', there:S => coreSeen(S) >= 3},
   {id:'crew', name:'K-7s', at:46, max:1, sw:'share', there:S => coreSeen(S) >= 4},
   {id:'eddy', name:'The Eddy', at:117, max:1, sw:'autoEddy', there:S => (winterOpen(S) || S.winters > 0) && !hasCrossed(S)},   // from the first Tessaly on it goes by the order on its page alone
@@ -472,6 +474,11 @@ function autoBuy(S, id){   // the first level turns its switch on
   S.life.sap -= autoCost(S, id); if (++S.au[id] > 1) return true;
   if (id === 'grow') S.au.off = false; else S[AU[id].sw] = true;
   if (id === 'crew') S.post = ''; return true;
+}
+// The automation of the automations: at every pulse one level of each there is sap for, from the dearest to the cheapest. What it buys starts switched on, as by hand; one switched off stays off
+function autoAll(S){
+  if (!autoOn(S, 'auto')) return; const l = AUTOS.filter(x => autoCan(S, x.id)); if (!l.length) return;
+  l.map(x => [x.id, autoCost(S, x.id)]).sort((a, b) => b[1] - a[1]).forEach(([id]) => autoBuy(S, id));
 }
 // n times over: one of each in the list, from the dearest to the cheapest by the prices at the start of the round
 function rounds(n, list, cost, buy){
@@ -531,7 +538,7 @@ const LEANS = [{id:'study', v:2}, {id:'tend', v:1.5}, {id:'fire', v:1.5}], LB = 
 const newAu = () => ({off:false, ...zero(AUTOS)});
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, eddyBy:0, autoSite:true, au:newAu(), lean:LEAN_1, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], years:{}, told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, autoAll:false, autoCore:false, eddyBy:0, autoSite:true, au:newAu(), lean:LEAN_1, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], years:{}, told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -727,7 +734,16 @@ function corePlace(S, id){
   if (!Object.hasOwn(CB, id) || !coreOpen(S, id) || S.core[id] >= CORE_MAX || S.pts < coreCost(S, id)) return false;
   S.pts -= coreCost(S, id); S.core[id]++; return true;
 }
-function coreShare(S){ let n = 0; for (let x; (x = coreNext(S)) && corePlace(S, x.id);) n++; return n; }   // the lowest place next, by coreKey, until nothing more can be placed
+// In the normal game core memories go like echoes (owner's pick, 2026-12-30): one level of each place, from the dearest to the cheapest, by the prices at the start of the round. At the same price the later place comes first.
+// The places marked late join a round only as long as they stay CORE_LATE behind the highest of the others, or once nothing else can be paid for. Without that orbit took 6.76 h in place of 6.28 (always open). Returns how many were placed
+function coreRound(S){
+  if (!coreNext(S)) return 0; let n = 0;
+  const open = CORE.filter(x => coreOpen(S, x.id) && S.core[x.id] < CORE_MAX), top = Math.max(...CORE.filter(x => !x.late).map(x => S.core[x.id])), pays = open.some(x => !x.late && coreCost(S, x.id) <= S.pts);
+  rounds(1, () => open.filter(x => !x.late || !pays || S.core[x.id] + 1 + CORE_LATE <= top).reverse(), x => coreCost(S, x.id), x => { const ok = corePlace(S, x.id); if (ok) n++; return ok; });
+  return n;
+}
+// Until nothing more can be placed. In a stray turning the lowest place next, by coreKey, as before 0.106.0
+function coreShare(S){ let n = 0; if (autoHome(S)) for (let k; (k = coreRound(S));) n += k; else for (let x; (x = coreNext(S)) && corePlace(S, x.id);) n++; return n; }
 function remember(S, id){
   if (!MB[id] || !memOpen(S, id) || S.lock === 'grafts' || S.mem[id] >= topLv(S, MB[id]) || S.echoes < memCost(S, id)) return false;
   S.echoes -= memCost(S, id); S.mem[id]++; return true;
@@ -782,6 +798,7 @@ function memAsk(S){
 function autoSpend(S){ if (autoHome(S)) return; if (S.autoMem && autoMemOpen(S) && memAsk(S)) { spendEchoes(S); memWas.echoes = S.echoes; } if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
 // In the normal game: one of each at every pulse, as often as the level says
 function homeSpend(S){
+  autoAll(S); if (S.pts > 0 && autoOn(S, 'core')) coreRound(S);
   if (autoOn(S, 'mem') && memAsk(S)) { rounds(S.au.mem, () => MEMORY.filter(m => memOpen(S, m.id) && S.mem[m.id] < topLv(S, m)), m => memCost(S, m.id), m => remember(S, m.id)); memWas.echoes = memNext(S) ? -1 : S.echoes; }   // -1: something is left for the next pulse
   if (autoOn(S, 'bark') && barkNext(S)) rounds(S.au.bark, () => BARK.filter(x => barkOpen(S, x.id) && !barkDone(S, x.id)), x => barkCost(S, x.id), x => mendBuy(S, x.id));
   if (autoOn(S, 'husk') && huskOpen(S)) rounds(S.au.husk, () => HUSKS, x => huskCost(S, x.id), x => huskBuy(S, x.id));
@@ -861,7 +878,7 @@ function endLife(S){
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
 const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'years', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'eddyBy', 'autoSite', 'au', 'lean', 'scan', 'land'];
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'autoAll', 'autoCore', 'eddyBy', 'autoSite', 'au', 'lean', 'scan', 'land'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
 const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock', 'site'];
 // What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
@@ -1283,7 +1300,7 @@ function fromSave(o, inner, by){   // inner: it is the game at rest beside anoth
   if (is) S.lone = S.lone.filter(id => id !== TI[S.trial].page);
   ['at', 'ms', 'echoes', 'echoesAll', 'dead', 'deadAll', 'best', 'sapAll'].forEach(k => S[k] = num(o[k]));
   ['returns', 'wounds', 'wp', 'acc'].forEach(k => S[k] = int(o[k], 0, k === 'wounds' ? 1e15 : 1e9));   // wounds: with every turning won a game passes a billion cuts after about 490 h
-  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet; S.autoEddy = o.autoEddy === true; S.autoNext = o.autoNext === true; S.autoSite = o.autoSite !== false; S.lean = typeof o.lean === 'string' && Object.hasOwn(LB, o.lean) ? o.lean : is ? '' : LEAN_1; S.eddyBy = !is && EDDY_BY.includes(o.eddyBy) ? o.eddyBy : 0;   // before 0.47.0 there was no autoNext, before 0.46.0 no autoEddy, before 0.30.0 no autoRet: off
+  S.sec = int(o.sec, 0, SECTIONS.length - 1); S.done = !!o.done; S.autoGraft = !!o.autoGraft; S.autoMem = !!o.autoMem; S.autoBark = !!o.autoBark; S.autoRet = !!o.autoRet; S.autoEddy = o.autoEddy === true; S.autoNext = o.autoNext === true; S.autoAll = o.autoAll === true; S.autoCore = o.autoCore === true; S.autoSite = o.autoSite !== false; S.lean = typeof o.lean === 'string' && Object.hasOwn(LB, o.lean) ? o.lean : is ? '' : LEAN_1; S.eddyBy = !is && EDDY_BY.includes(o.eddyBy) ? o.eddyBy : 0;   // before 0.47.0 there was no autoNext, before 0.46.0 no autoEddy, before 0.30.0 no autoRet: off
   // rise: returns since the Eddy (before 0.27.0, since the last wintering), for the rings the next one needs. Before 0.26.0 there was none, and the need rose by 0.3 a return: such a game stands at the last step that asks no more than that
   const old26 = !Object.hasOwn(o, 'rise'); const old29 = !Object.hasOwn(o, 'core'); if (!S.big && S.best >= (old26 ? 1e160 : old29 ? 1e173 : ORBIT)) S.best = Math.max(S.best, ORBIT);   // orbit took less before 0.26.0 and before 0.29.0: who had made it keeps that half of the arrival
   if (old26) while (needAt(S.rise + 1) <= NEED_BASE + Math.floor(0.3 * S.returns + 1e-9)) S.rise++; else S.rise = int(o.rise, 0, S.returns);
@@ -1394,7 +1411,7 @@ const lateLand = S => hasLand(S) && (S.site.y > 2 || S.land.best > 2 * STEPS || 
 function plain(S){
   const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:lateLand(S) || S.beside.some(lateLand) ? 9 : hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
   if (o.land && !S.land.looks) { o.land = {...S.land}; delete o.land.looks; }
-  if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (S.trial !== '') delete o.au; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
+  if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.autoAll) delete o.autoAll; if (!S.autoCore) delete o.autoCore; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (S.trial !== '') delete o.au; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 function signed(S){ return JSON.stringify({...plain(S), ...(PACE_FREE && S.pace && {pace:1}), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. Loading drops it; it says where a save has come from, and twoSteps goes by it. A free speed is written as 1×, so another slot or device never runs it from the store

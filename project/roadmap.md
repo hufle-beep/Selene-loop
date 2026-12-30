@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-30 (0.105.0, studies like a library). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-30 (0.106.0, every automation in one place). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -15,14 +15,15 @@ Last updated: 2026-12-30 (0.105.0, studies like a library). Finished steps: `roa
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
 ### Next push, options first (owner, 2026-12-30)
-All of it in one push; nothing is analysed yet.
-- **Automations that buy themselves:** "A new automation option. Automate the buying of automations, after first travelling back through the Eddy."
-- **The chart moves to Tessaly:** "the chart should also be moved to the Tessaly screen, like a submenu, like the automations and the grafts. So the Tessaly menu opens with the charts, then after the landing happens, the building screen opens. Move it out from the Warden page. Fold it in to the same push as the automation automator"
-- **The Eddy's points share themselves out:** "also to this next push, the automation of sharing out the points of the Eddy. Same logic. Most expensive to least expensive, once then repeat. Like with the grafts."
-- **One place for every automation:** "also move every automation option from everywhere under the same automation tab, please."
+Both in one push; nothing is analysed yet.
+- **What the Eddy keeps for good:** "can the order of Eddy permanent unlocks also be revised and expanded to eventually contain all submenus, in order of their first unlocking? put it in after the next push."
+- **The credits:** "for that push also, rewrite the credits. Remove the reference to my other projects, and include Antimatter Dimensions and Idling to Rule the gods as the inspiration for the challenge system." The new wording needs a first look.
 
 ### The push after that, options first (owner, 2026-12-30)
-- **What the Eddy keeps for good:** "can the order of Eddy permanent unlocks also be revised and expanded to eventually contain all submenus, in order of their first unlocking? put it in after the next push."
+- **Automations in stray turnings:** "the unlock system of the automations seems the be the old one, in challenges. that is a bug. it should be the same as in the main game. put that in the third push from now on". Today each section in a turning opens the switch of the one before it (`switchesOpen`, `BRINGS`), and nothing is bought there. It touches how long every turning takes, so the numbers come first.
+
+### Open since 0.106.0, options later
+- **Core memories that come a few at a time** (in orbit, late saves) always go to the dearest place that can be paid, because every pulse begins a new round: after an hour one save stood at 47 in the Contested Boughs and 38 in most others. In 8 hours three late saves got 3 to 8 powers of ten further than before and one fell 11 behind. A round that goes on where it stopped would keep them even.
 
 ### Open since 0.103.0, options later
 - **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.

@@ -2,6 +2,15 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Every automation in one place, and the chart on Tessaly (0.106.0, 2026-12-30)
+Pick "2. After the Eddy, weak held back" of https://claude.ai/artifact/NBBLGdQkFeDGuR9bpRSvJZ. As it stood in the roadmap:
+
+All of it in one push; nothing is analysed yet.
+- **Automations that buy themselves:** "A new automation option. Automate the buying of automations, after first travelling back through the Eddy."
+- **The chart moves to Tessaly:** "the chart should also be moved to the Tessaly screen, like a submenu, like the automations and the grafts. So the Tessaly menu opens with the charts, then after the landing happens, the building screen opens. Move it out from the Warden page. Fold it in to the same push as the automation automator"
+- **The Eddy's points share themselves out:** "also to this next push, the automation of sharing out the points of the Eddy. Same logic. Most expensive to least expensive, once then repeat. Like with the grafts."
+- **One place for every automation:** "also move every automation option from everywhere under the same automation tab, please."
+
 ## Studies like a library (0.105.0, 2026-12-30)
 Pick "1. The full library" of https://claude.ai/artifact/EEedWqPE8Hh8Jx5SSDDcev. As it stood in the roadmap:
 
