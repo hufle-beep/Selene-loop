@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-30** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.102.0:** nothing is lost. The save is the same; free speeds are gone, and 20× and 50× open with their sections again.
+
 **Going back past 0.101.0:** nothing is lost. The save is the same; the volume sliders keep their places, and below 50% they are quieter again.
 
 **Going back past 0.100.0:** nothing is lost. The save is the same; on Tessaly what is under way takes half as long there, once. The Eddy's switch stays as it stands, and in a new game it starts off again.
@@ -60,13 +62,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
 
-**Going back past 0.65.0:** nothing is lost. The save is the same. Older builds leave the list of unread stories alone; the Ship log has them all.
-
-**Going back past 0.63.0:** older builds load the save, but drop the levels of the five memories of Act II; the echoes in them are gone. Copy the save first.
-
-**Going back past 0.62.1:** nothing is lost. Older builds drop the mark in the save, and a second tab on the same slot is as risky as before.
-
-**Going back past 0.62.0 or anything older:** `restore-points-2.md`.
+**Going back past 0.65.0, 0.63.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |

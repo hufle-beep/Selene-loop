@@ -2,6 +2,16 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.95.0 (2026-12-29): WARDEN's orders
+Pick: "1. The row, and the Eddy at a step you name" of https://claude.ai/artifact/QT1ki7vKZ9Fj6r8X1kX1xF, with the owner's change that the building opens with the next chapter, as everything in Acts I and II does; texts by Fable, "Yes, as shown" after two first looks.
+- **Buildings plant themselves** from Tessaly's second year on, every kind, with a switch on the page Site that starts on. It stays through the Eddy. The first year is as it was.
+- **The Eddy by order:** in orbit WARDEN takes her in 3, 6 or 10 steps past the furthest step paid for, also in time away, and core memories and footholds place themselves. It starts at Never.
+- **Measured,** a new game with visits: the site is whole after 15.7 h in place of 30.9 from 8:00, and 23.6 in place of 27.9 from 22:00, with 21 taps after orbit in place of 36. Orbit comes no sooner. All of it: `measured.md`.
+- **Saves:** two new entries, no new version; written only when they differ from Never and on. All 47 test saves load; 45 play 8 hours exactly as before, and the two with a site stand at 280 buildings in place of 150 and 350 in place of 243. 3,420 saves from 104 past builds load with nothing lost.
+- **Cold review:** no serious fault. Repaired: the order now says that the site goes each time; the story of year four no longer says "by hand at first"; core memories from a turning place themselves under an order; an order that has ended is no longer named; dot and list agree while automation rests; a help page that kept its old text; three gaps in the tests.
+- **Tests:** three in `rules.test.js`, one in `saves.test.js`, the browser group `orders`. All 31 possible faults were planted in the changed lines: 27 caught, 4 harmless (`tests/README.md`).
+- **The full check:** 431 quick checks and 4,094 in the browser in 559 s, no halt. One failed: in `ground` it looked for "attuned plants itself on Tessaly", which from the second year on reads "nothing plants itself on Tessaly". After the correction that group was run again, all green. 48 hours away took 21 s.
+
 ## 0.94.0 (2026-12-29): tools for building, and two repairs
 Pick: "1. The tables, and two repairs" of https://claude.ai/artifact/KiB4Jkf9QhFzfpHwN5qfdv. No rule, no balance number and no save format changed.
 - **`node tools/balance.js`**, about 3 minutes: every fight with 66 ways to share husks, first times for four ways of playing, where the sap comes from, and the way to orbit without each of 63 things and each of seven systems.
