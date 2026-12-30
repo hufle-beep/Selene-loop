@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.103.0 (2026-12-30): automations bought with sap
+Asked for like the automation in CIFI. Pick: "1. Early, echoes and returns first"; the page and the texts after a first look ("Yes, with Fable's versions").
+- **Nothing runs by itself before the first return.** Then Grafts gets a second page, Automation. Nine automations, each bought once with sap by a tap: growths 1e4, Roots 1e6, echoes 1e8, returns 1e10, deadwood 1e14, studies 1e29, K-7s 1e46, the Eddy 1e117, husks 1e161. They stay through returns and the Eddy, each with a switch.
+- **At every pulse one of each thing, the dearest first.** Four more levels, each 1e25 times dearer, make that up to five. Returns, K-7s and the Eddy have one level (K-7s after the cold review, owner's pick "Yes, one level": at most one new K-7 grows a pulse, so more changed nothing).
+- **Stray turnings are as they were,** switches and times.
+- **Measured,** orbit: always open 5.63 h (4.76 before), by hand 6.69 (5.48), visits of 10 minutes 13.13 (5.45), of 3 minutes 25.12 (5.45). Before the first return up to 2.96 h pass with nothing new for visits every 3 h, and 11.4 over the first night from 22:00: owner's pick "Allow them in the first life" (2026-12-30). After it the limit stays 2.1 h.
+- **Saves:** one new entry, `au`; the version stays. An older game has at the first level what ran by itself in it. Older saves still load; the checks that compare them build by build were left out on the owner's word, for this update alone ("It's a base redesign", 2026-12-30).
+- **Cold review:** no high fault. Repaired: the switch for K-7s did nothing while the Gardens are closed after the Eddy; the mark New went out on the wrong half of Grafts, and the way ahead led there; husks were still sold once the hive is loose; help on studies, the Eddy and pauses. Left open: `roadmap.md`.
+- **Tests:** a new group `autoPage` on three screen sizes, thirteen new rules tests, two for saves. Planted faults: 40 of 154 tried, 35 caught, the other five by a new test; 35 minutes. Full check: 512 quick checks and 4,295 browser checks in 71 groups, 598 s; one failed, in `autos`, where a pulse came between two steps of the check. It sets its numbers anew now, and that group is green three times in a row.
+
 ## 0.102.0 (2026-12-30): free speeds behind a hidden switch
 Pick: "2. Free speeds up to 50×", asked for so that a playthrough from the beginning goes faster, like the test speeds in Bone and Ash. The words after a first look.
 - **Five quick taps on the heading of More, Time** show "Free speeds"; five more hide it and turn it off. It belongs to the device (`hid`, `fast` in `seleneloop.set`) and is in no save.
@@ -97,13 +107,3 @@ Pick: "1. A strength for every turning" of https://claude.ai/artifact/2QVtJnhkv4
 - **Cold review:** no serious fault. Repaired: Enter in the question changed the answer in place of beginning the turning. Known: on a phone the button to begin lies below the visible part of the question.
 - **Tests:** two in `rules.test.js`, one in `saves.test.js`, the browser group `leaning`. All 33 possible faults were planted in the changed lines, and all were caught. The 47 test saves play 8 hours as before, but for the new entry itself.
 - **The full check:** 434 quick checks and 4,113 in the browser in 718 s, no halt. Seven failed, all in `pages`: they counted 44 questions in the help where there are 45 now. Counted anew they pass, and nothing else changed after that run.
-
-## Notes alone, still 0.95.0 (2026-12-29): Selene stops growing until Act IV
-The owner's answer to the options in https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj: none of them. The game is the same.
-- **Owner:** Selene stops growing. Planned as a point or story beat of Act IV: the awakened colonists devise ways to let her grow bigger, into a warship or mother ship, or grow others based on her. The exact shape is not decided.
-- **The 13 finds of step 6** wait there with their numbers; those stand in `measured.md`.
-
-## Notes alone, still 0.95.0 (2026-12-29): the Watch stops with the hive
-Pick: "Close step 5, keep finds for Act IV", after the options in https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM. The game is the same.
-- **Owner:** the boarders are confined to the Eddy, so no fights after the hive. That they follow Selene out is planned as a story beat of Act IV.
-- **The ten finds of step 5** wait there with their numbers; those stand in `measured.md`.

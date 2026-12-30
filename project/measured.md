@@ -481,3 +481,27 @@ All options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91; scripts: `before
 | 48 hours away at once | 21.0 s | 15.5 s |
 - **Reading older notes:** numbers before 0.78.0 are at half of today's speed. The Watch and the chart of the system never changed.
 - **Tessaly:** `SITE_S` 60 to 30, `WILD_HP` 800 to 400, `LEARN_S` 1,800 to 900, what a step gathers twice as much. What the page shows a second is the same. At footholds nobody has yet a step can't be shorter than a second: with 20 levels of each the site takes 213 s in place of 186.
+
+## Automation until 0.102.0
+Moved word for word from `handover.md`; in a stray turning it still holds.
+- Growths: the dearest affordable first, again after each (`autoGrow`), among those that buy themselves (`growsSelf`): before the Galleries every growth with a later one bought this life, from the Galleries on all that are open. No switch (owner).
+- Each section opens the automation of the one before it (owner, 2026-12-22): the Galleries let growths buy themselves (`autoOpen`), and since 0.57.0 (owner's pick, an exception) the switch for Roots comes with them (`autoGraftOpen`; in a turning with the Bark), then come those with the Heartwood for deadwood (`autoBarkOpen`) and studies, and with the first possible return both switches of the Grafts page (`graftSelf`, 0.49.0, owner's pick), for grafted memory (`autoMemOpen`) and returns. In a turning those two still come with the Ember Crown and the Long Current, or along with Faint memory won.
+- **Switches turn themselves on** in the pulse they open in (`switchesOpen`, `switchOn`, 0.75.0, owner), once a game, so no save entry. `autoEddy` too since 0.100.0 (owner), on the way to the first Tessaly; `autoNext` starts off. Returns and the Eddy wait a pulse (`ret`, `by`).
+- **Returns by themselves** (`S.autoRet`, `homeSelf`): `measured.md`.
+- **Spend echoes** (`spendEchoes`): `measured.md`. **What opens or prices a memory anew must stand in `memAsk`,** or they are not asked.
+
+## Automations bought with sap (0.103.0)
+Scripts and notes: `automations-later/` and `automation-sap/` in the shared folder.
+| | 0.102.0 | 0.103.0 |
+|---|---|---|
+| Orbit, always open / by hand | 4.76 / 5.48 h | 5.63 / 6.69 h |
+| Orbit, visits of 10 minutes every 3 h from 8:00 / 17:00 / 22:00 | 5.45 h | 13.13 / 19.13 / 22.13 h |
+| Orbit, visits of 3 minutes from 8:00 | 5.45 h | 25.12 h |
+| Ember Crown, always open / 10 / 3 minutes | 2.33 / 3 / 3 h | 3.04 / 9.25 / 12.23 h |
+| Times through the Eddy to orbit, with visits | 4 | 3 |
+| Longest wait before the first return, always open / visits from 8:00 / from 22:00 | 0.75 h | 1.05 / 2.96 / 1.94 h, and 11.41 h where no visit falls |
+- With visits all of the difference lies before the first return: it comes after 9 h, and all levels are there three hours later, at the next visit.
+- The first two levels of growths, Roots, echoes and deadwood are there within two minutes of the first return (visits of 10 minutes).
+
+## Moved from the cold review checklist with 0.103.0
+- 0.20.0 (cold review): a snapshot taken for an open question and put back after another pop-up changed the same number; a save made before the answer that forgets what the question was about; pop-up buttons that still work during a catch-up; an Escape handler that serves only some pop-ups; a switch that a short absence forgets; a comment that swallows the rest of its line.

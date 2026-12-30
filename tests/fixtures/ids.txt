@@ -17,3 +17,4 @@ PLACES coast river height
 STANDS reach wall snare
 GROUND grow forage crystal wood guard
 LEANS study tend fire
+AUTOS grow roots mem ret bark mind crew eddy husk
