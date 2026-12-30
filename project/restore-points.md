@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-30** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.108.0:** nothing of the game is lost. The save has the same version; an older build forgets the order of the K-7s, shares them and the roots out by its own switches again, and in a stray turning opens automations with the sections.
+
 **Going back past 0.107.0:** nothing is lost. The save is the same; at the next Eddy an older build keeps what its own order says, and years reached stay in the Ship log.
 
 **Going back past 0.106.0:** nothing of the game is lost. The save has the same version; an older build drops the two new automations, places core memories in the old order, and has its switches and the chart on their old pages again. Back in 0.106.0 the two are bought anew.
@@ -54,17 +56,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.84.0, 0.76.0, 0.67.0, 0.66.0 or 0.64.0:** nothing is lost. The save is the same.
 
-**Going back past 0.83.0:** nothing is lost. The save is the same; won stray turnings look like the others again.
-
-**Going back past 0.82.0:** nothing is lost. The save is the same; the stray turnings have their old names and a card each.
-
-**Going back past 0.81.0:** nothing is lost. The save is the same; the core’s button fills every place evenly again, and the last two turnings of round 3 leave a tenth.
-
-**Going back past 0.80.0:** nothing is lost. The save is the same; older builds can't read a packed save (it begins with `SEL1:`), and show everything at full size.
+**Anything older, or 0.83.0 to 0.77.0:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-30-before-orders` | 0.107.0 (`0491b83`), before roots and K-7s by order and four new entries in the save |
 | `fallback/2026-12-30-before-library` | 0.104.0 (`8fb8ee0`), before studies like a library |
 | `fallback/2026-12-30-before-automations-later` | 0.102.0 (`31c31d2`), before the automations bought with sap in the save |
 | `fallback/2026-12-29-before-one-step` | 0.99.0 (`f42eb20`), before one step a second on Tessaly, which halves what is under way on loading |
@@ -139,6 +136,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.107.0 (`0491b83`) | one page each time, new credits |
 | 0.105.0 (`20f08de`) | studies like a library |
 | 0.103.0 (`4855e64`) | automations bought with sap |
 | 0.102.0 (`31c31d2`) | free speeds behind a hidden switch |

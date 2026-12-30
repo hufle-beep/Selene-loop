@@ -30,8 +30,6 @@ On GitHub `.github/workflows/tests.yml` runs all of it for every pull request (0
 - `>` against `>=` at `SLOW_MS`: no level of pulse memory and Heartbeat graft makes a ring take exactly 10 minutes;
 - the growth loop in `pulse` starting one step too high: that step does not exist, so nothing happens;
 - the same loop going one step too low: it writes to a place before the first growth, which nothing reads and no save holds;
-- in `shareRoots`, `>` against `>=` and `<` against `<=` while it looks for the highest and lowest level: an equal level changes neither;
-- in `pulse`, `&&` against `||` before `shareRoots` where no root is open: before the Galleries there is none;
 - in `barkNext`, which of two at exactly the same price goes first, and `<=` 2 for the section: the switch only works from section 3 on, where both are the same;
 - where a section is set to 1 when it is under 1 on loading, `<=`: it is then set to the 1 it already is;
 - in `pulse`, `>=` against `>` before `autoSpend`: it then looks every pulse and finds nothing to buy;
@@ -61,9 +59,10 @@ On GitHub `.github/workflows/tests.yml` runs all of it for every pull request (0
 - in `placeAll`, `> 0` against `>= 0` for the footholds: with none there is nothing to share out (0.95.0);
 - in `eddyGoes`, `> 0` against `>= 0` for the core memories set: whenever the hint shows there is a kindled step beyond the furthest, so at least one is set; before Tessaly every step counts, so that holds on the way there too (0.57.0). The comparison is a second guard against an endless loop.
 - in `groupsWon`, `<` against `<=` at the end of a group: no turning stands there, so the count stops at the same place.
+- in `shareRoots`, `&&` against `||` in the question for a root that has to give its points up: `followPlan` asks the same again, the question only saves time (0.108.0);
+- in `siteRun`, `<` against `<=` at the last level of a building: `plantSite` refuses a full one (0.108.0);
 - in `huskBest`, `<` against `<=` for a full upgrade: it can't be bought, so it is passed over all the same, and the 300 states tried name the same one; `n < TRY_MAX` or one second more; `+ 1` against `+ 2`: all three count one more alike; `>` against `>=`: which of two that carry equally far is named.
 - in `freeCoal`, `more > 0` against `>= 0`: with 0 the plan is copied and nothing added;
-- in `shareRoots`, `low < Infinity` against `<=` for the root without a last level (the line below asks again), `rootKey(y, l) > top` against `>=` and `rootKey(y, l) < low` against `<=`: the highest and the lowest stay the same.
 
 `node tools/pastsaves.js <commit> [minutes]`, when the save format changed: every build in the history plays its own test saves on by its own rules, and today's rules load what it wrote; what does not load, breaks or comes out different from `<commit>` is listed. Needs the full history (`git fetch --unshallow`).
 

@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.107.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next push** (`roadmap.md`, options first, the owner's words there): Roots, K-7s, husks and Tessaly by order, holding a button, automations earned anew in every stray turning, two Eddy stories. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.108.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): first show the owner every open and loose item, then options for Tessaly by hand first. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -25,7 +25,7 @@
 | `project/` | this file, roadmap (open; `roadmap-done.md`: finished), changelog, restore points, options; `measured.md`: why, with numbers |
 
 ## How it works
-- **Move all**, `S.early` and `scroll-padding-top`: `measured.md`.
+- `S.early` and `scroll-padding-top`: `measured.md`.
 - Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives. `S.at` is the moment played up to.
 - Saves: `seleneloop.slot.1` to `.3`; the rest under "Saves that can't be lost". Options: `seleneloop.set`. `fromSave` cleans everything it reads.
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
@@ -117,7 +117,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 ## All about sap (0.73.0)
 - `ACT.sap`: `sapText` from `sapFrom`, `growFrom`, `canGrow`. **A new factor in `sapMult`, `growMult` or `pulseN` gets a line there.** Tests: `sources`.
 - **The other numbers** (0.89.0): `ABOUT` in `app.js` holds the lists, `on` when a number is a button (`aboutBtn`). **A new factor in `echoGain`, `woundYield`, `studyGain`, `tendSpeed` or `allV` gets a line there.** `helpsTo` tries one more level on a copy. `renew` changes only the words of an open list. Tests: `numbers`. The pulse and the materials: 0.93.0; **a new factor in `pulseSpeed` or `siteRates` gets a line there.**
-- **Why a switch rests, the time of a turning** (0.93.0): `WHY`, `foreRun`, and `eddy:true` for a question in the Eddy’s colours: `measured.md`. Tests: `foretold`.
+- **Why a switch rests** (0.93.0): `WHY`, and `eddy:true` for a question in the Eddy’s colours: `measured.md`. Tests: `foretold`.
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.
@@ -141,8 +141,7 @@ How it works: `measured.md`. Every bowl of its picture is taken.
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `graftAuto` is what the switch may place: every open root, without the Ember root while the lit tree waits for the codes (`fireRests`).
-- The switch (`shareRoots`) gives each new point to the root with the lowest level (`graftNext`), the two marked `late` (Sapwood, Deep) once the others are full and the Plumb root after them (`rootKey`, 0.71.0). When one lies more than a level above the lowest, it shares all points out again.
-- **Like last life** (0.21.0): `S.follow`, `S.plan`; how the order is kept and what waits for the player: `measured.md`.
+- **By order alone** (0.108.0, owner): `S.life.order`, kept as `S.plan` when a life ends (`endLife`; while returns come by themselves it only grows, `keepPlan`). `shareRoots` lays `S.au.roots` points a pulse by it (`followPlan`, `planNext`); past its end points wait for a hand. `planDone` remembers that nothing is left to lay.
 
 ## Without a last level, after orbit (0.51.0, 0.52.0)
 Plumb root `below`, study `sum`: `measured.md`.
@@ -155,13 +154,14 @@ Plumb root `below`, study `sum`: `measured.md`.
 
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
-- `pulse` counts `S.tp` up to `tendReq`, then one more seedling lands in `S.free`, and `crewFlow` sends it to `S.post`, or with `S.share` to the post with the fewest, the `late` ones (sap lines, root beds) counted `BEHIND` 4 higher since 0.71.0 (or like the last return; both within `AHEAD`, see Act II). Those two, the listening roots (0.90.0; `tends` in `POSTS`) and Pod reserve make new K-7s grow faster (`tendHelp`, 0.79.0; the root beds twice as much, 0.98.0); a move keeps the share the next one has grown. `S.crew` holds how many work at each of `POSTS`; no return takes one away.
+- `pulse` counts `S.tp` up to `tendReq`, then one more K-7 lands in `S.free`. **They go like root points** (0.108.0, owner): `postK7`, `unpostK7`, `clearCrew`; `S.posted` is the order, a digit for each; `crewFlow` follows `S.postPlan` (`crewNext`), the order of the last time through the Eddy (`postOrder` in `doWinter`). Taking back must never pay: `S.back`, `S.out`, `S.late` (`station`). The sap lines, root beds, listening roots (`tends`) and Pod reserve make new K-7s grow faster (`tendHelp`). `S.crew`: how many work at each of `POSTS`; no return takes one away.
+- **Held down** (`HOLDS` in `app.js`): `gripStep` repeats Place and Take 1 back for both pages.
 
 ## The kindling (0.22.0)
 Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## Act II (0.23.0)
-- **The K-7 limit** (`AHEAD` 5): a chosen post takes new K-7s until it is 5 ahead of the emptiest open one, then they go where the fewest are.  A save further ahead keeps it.
+- **The K-7 limit** (`AHEAD` 5): by hand a post takes K-7s until it is 5 ahead of the emptiest open one (`postRoom`). An order is followed as it was.
 
 ## The Eddy (0.27.0; with points since 0.29.0)
 - A return with points of its own. **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is from the Long Dark on, `crossed` is being at Tessaly (`TESSALY` 10) now, `hasCrossed` having reached it once (`coreSec` keeps that).
@@ -185,11 +185,11 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - `TRIALS`: `page`, `round` (1 to 3), `share` (.5, .25, then 0); `also` (0.90.0) names a second page and what is left of it, in three of the last round; it opens nothing and pays nothing. `roundOpen`: a round opens once the one before it on its page is won. A last level can be 0: divide by it only through `part1` in `app.js`. Ask `shareOf`, `topLv`, `rootMay`, `crewWork` for what a game may use; under limited Roots `growthsOpen` counts rings. `advance` ends a challenge at orbit (`trialDone`), and the rest of the time runs at home, or in the next turning.
 - **Several parts struck (0.41.0):** five pairs (`pages`, no `round`) and three with all five (`pages` and `round`); neither has a `page`. Ask `struck` and `gives` in place of `page`, and `partOf` for a share of whole things. A new share needs its words in `shareSay` and `ringsGive` (`app.js`). `needs` lists what opens one. Inside, everything won counts but what this very turning brought (`counts`). `gift` is `thirds`, then 4 and 5 with one and two pairs of a page won: `DUG`, `MORE_LV`, `TEND_BY`, `part` and `top` go by it.
 - Saves: version 4 only with a challenge begun or done, 5 only with a later round, 6 only with several parts struck (`trialV`), 7 with the larger unit in either game; others as before. A challenge without its normal game is no save, so a copy takes over. **New ids in `TRIALS` need a higher `VERSION`,** or older builds take such a save for damaged.
-- **By themselves inside** (0.46.0): from the first win on (`turnWon`, asks the normal game), `S.autoEddy` lets `advance` go through the Eddy (`eddyGoes`), and `autoHuskOpen` holds from the first fight. `turnSwitch` sets both games, `beginTrial` carries both in. `eddyOn` in `app.js`: ask it for every line that says she chooses.
-- **On screen, rewards in thirds** (`thirds`, `S.tries`), **5% for every round won, one more count for every group, switches that come along** (`BRINGS`, `brings`), **the next turning** (`nextTurn`, `NEXT`): `measured.md`, "Stray turnings, details". `news` may wait at home while another turning runs: ask `mainOf` for what was won. A pulse can count hundreds of times, so what spends it must take many at once.
+- **Automations inside** (0.108.0, owner): every turning begins with none (`newAu`), and they are bought in it as at home; `S.au` and the switches belong to the game they are in, `S.autoNext` alone to both. `AUTO_FOR`, `autoUse`: a turning that leaves nothing of a page sells none for it. `eddyOn` in `app.js`: ask it for every line that says she chooses.
+- **On screen, rewards in thirds** (`thirds`, `S.tries`), **5% for every round won, one more count for every group**, **the next turning** (`nextTurn`, `NEXT`): `measured.md`, "Stray turnings, details". `news` may wait at home while another turning runs: ask `mainOf` for what was won. A pulse can count hundreds of times, so what spends it must take many at once.
 - **A share or a price that falls:** `fromSave` cuts a turning under way to its share (levels; K-7s go to the beds) and turns points paid into a `last` study into levels (0.77.0).
 
-- **What WARDEN leans on** (0.96.0, owner's pick): `LEANS`, `S.lean`, `leanV` in `studyGain`, `tendSpeed` and `fireGain`, inside a turning alone. At home `S.lean` is the last answer (K-7s at first), which `trialDone` hands on to the next turning; `beginTrial(S, id, lean)` sets both. '' inside: begun before 0.96.0. On screen `leanAsk`, `LEAN_SAY`; `foreRun` plays all three. **Colours:** `data-part` on the root, end of `css/art.css`; none with several parts struck. Tests: `leaning`; numbers: `measured.md`.
+- **What WARDEN leans on** (0.96.0, owner's pick): `LEANS`, `S.lean`, `leanV` in `studyGain`, `tendSpeed` and `fireGain`, inside a turning alone. At home `S.lean` is the last answer (K-7s at first), which `trialDone` hands on to the next turning; `beginTrial(S, id, lean)` sets both. '' inside: begun before 0.96.0. On screen `leanAsk`, `LEAN_SAY`; **Colours:** `data-part` on the root, end of `css/art.css`; none with several parts struck. Tests: `leaning`; numbers: `measured.md`.
 
 ## The larger unit for sap (0.37.0, raised in 0.52.0)
 - **Every price or goal in sap is divided by `sapU(S)`, and sap is shown by `fmtSap(S, x)`, never `fmt`.** Bars use `logSap`. A new entry that holds sap goes into `bigSap`, and one kept across the change (as in `catchUp`) needs its unit beside it.
@@ -217,8 +217,8 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 ## Automation (0.103.0, one tab since 0.106.0; owner: "like the one in CIFI")
 - **At home, bought with sap:** `AUTOS` in `rules.js` (price `at`, `max`, switch `sw`, `there`), levels in `S.au`, which returns and the Eddy keep (`au.off`: the switch of the growths). None is sold before the first return (`autosOpen`), but a game from before 0.103.0 can have some by then. `autoHas`, `autoOn`, `autoBuy`. **A new automation gets a line in `AUTOS`, `AUTO_SAY`, `AUTO_ACT` and `ids.txt`.**
 - **After the first Eddy** (0.106.0, owner's pick): `autoAll` buys one level of every other at each pulse, `coreRound` places core memories, one of each place, the dearest first, `late` places `CORE_LATE` behind.
-- **Every switch stands on one page** (`vAutos`, Grafts, Automation; `autoPage`: is it there), in a turning those of `TURN_SW`. **A new switch goes there**; its page gets `hop(id, on, name)`, and `toAuto` finds the row `au-<id>`. A last level makes a short row (`autoRow`). `autoKey`: what a row's words hang on.
-- **A pulse takes one of each for each level, the dearest first** (`rounds`): `autoGrow`, `homeSpend`, `studyFlow(S, n)`, `crewFlow(S, n)`, `shareRoots`. A return buys nothing itself.
-- **In a turning as before 0.103.0** (to change, `roadmap.md`): each section opens the switch of the one before it and turns it on (`switchesOpen`, `switchOn`), a pulse takes all it can pay, `BRINGS`. Ask `autoHome(S)`.
+- **Every switch stands on one page** (`vAutos`, Grafts, Automation; `autoPage`: is it there). **A new switch goes there**; its page gets `hop(id, on, name)`, and `toAuto` finds the row `au-<id>`. A last level makes a short row (`autoRow`). `autoKey`: what a row's words hang on.
+- **A pulse takes one of each for each level, the dearest first** (`rounds`): `autoGrow`, `autoSpend`, `studyFlow`, on Tessaly `siteRun` and `groundShare`; roots and K-7s one step of their order. A return buys nothing itself.
+- **The bot** (`tools/bot.js`): `nextRoot`, `nextPost` are its hands past the end of an order; `anew` lays the roots anew whenever one opens.
 - `autoFrom`: what an older game gets at the first level. Tests: `own`, `G`, `turn`, `old` in `rules.test.js`, `autoPage` and `toAutos` in `browser.js`; the bot buys them by itself (`noAuto`).
-- **Returns by themselves** (`S.autoRet`), **Spend echoes** (`spendEchoes`, by hand and in turnings), **Finds of 0.106.0:** `measured.md`. **What opens or prices a memory anew must stand in `memAsk`,** or they are not asked.
+- **Returns by themselves** (`S.autoRet`), **Spend echoes** (`spendEchoes`, by hand), **Finds of 0.106.0:** `measured.md`. **What opens or prices a memory anew must stand in `memAsk`,** or they are not asked.

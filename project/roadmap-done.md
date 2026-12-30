@@ -2,6 +2,16 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Everything by order (0.108.0, 2026-12-30)
+Pick "1. Everything, as you wrote it" of https://claude.ai/artifact/Xd5SbpELbqWnzcqQphK22c, "Version A of both" for the stories. As it stood in the roadmap:
+
+Nothing is analysed yet; numbers first. The owner can still split it.
+- **Order in place of numbers, holding a button, husks and Tessaly:** "for the next push, some things. the roots distribution. Erase the option to distribute the m automatically, evenly. Only the last times order is an option. stops when the last life's distribution stopped. Not by the numbers, by the order, meaning not the numbers reached are stored, but the orders they have been placed in. one per pulse, up to 5 per pulse like the others. Same for the K-7s. Also allow placement and removal of multiple at one time, by holding the button down. For both roots and K-7s. K-7's logic exactly the same as roots. For the husks also the same order of buying from most expensive to least expensive, one at a turn, amount increasing. Same for the guard and everything on Tessaly too, that is automated"
+- **Automations in stray turnings:** "the unlock system of the automations seems the be the old one, in challenges. that is a bug. it should be the same as in the main game. put that in the third push from now on". And later the same day: "one more change... the autobuyers have to be earned again in challanges, every time. The rewards for the completed challenges stay, autobuyers don't. Also for the next push." Today each section in a turning opens the switch of the one before it (`switchesOpen`, `BRINGS`), nothing is bought there, and turnings won bring some switches along. It touches how long every turning takes.
+
+- **Two older Eddy stories anew** (owner, "Rewrite them next push"): "The same pod" (`again`) and "Turned at the edge" (`back0`) tell of K-7s that are gone. Since 0.107.0 these stay from the 5th time that counts, and she goes through four times before orbit, so new games no longer meet the two. Fable writes both for K-7s that stayed; a first look before they go in.
+- **Turnings say "on or off as at home"** of a switch whose automation was never bought at home; there it starts on.
+
 ## One page each time, and the credits (0.107.0, 2026-12-30)
 Pick "1. One page each time" of https://claude.ai/artifact/XbW28YKB7akZq5JnNuCpdB, then "From the 1st, everywhere, as today" for the kindling codes and credits "A, one paragraph". As it stood in the roadmap:
 

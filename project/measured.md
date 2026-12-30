@@ -511,6 +511,9 @@ Scripts and notes: `automations-later/` and `automation-sap/` in the shared fold
 - With visits all of the difference lies before the first return: it comes after 9 h, and all levels are there three hours later, at the next visit.
 - The first two levels of growths, Roots, echoes and deadwood are there within two minutes of the first return (visits of 10 minutes).
 
+## Moved from the cold review checklist with 0.108.0
+- 0.24.0 (cold review): a new reset makes every older "for good" untrue, also in `README.md` and in story already told; a story line that boasts a number which fell; an open question whose numbers go stale while the game runs on behind it; a reset in the middle of a catch-up, whose report then counts backwards.
+
 ## Moved from the cold review checklist with 0.103.0
 - 0.20.0 (cold review): a snapshot taken for an open question and put back after another pop-up changed the same number; a save made before the answer that forgets what the question was about; pop-up buttons that still work during a catch-up; an Escape handler that serves only some pop-ups; a switch that a short absence forgets; a comment that swallows the rest of its line.
 
@@ -531,3 +534,12 @@ Scripts and notes: `automations-later/` and `automation-sap/` in the shared fold
 
 ## The Eddy by order (moved from the handover, 0.107.0)
 - **By order in orbit** (0.95.0, owner's pick): `S.eddyBy` (0 Never, 3, 6, 10 steps past `S.buds`), `orderOpen`, `orderOn`; `placeAll` then places core memories and footholds. It starts at Never and is home's alone: ask `mainOf` in a turning. **Tessaly's buildings plant themselves** from the second year on: `siteAutoOpen`, `S.autoSite` (on), `plantsSelf`. Tests: `orders`; numbers: `measured.md`.
+
+## Everything by order (0.108.0)
+Hours before / now. Scripts and notes: `by-order/` in the shared folder.
+- Always open: Ember Crown 3.04 / 2.92, orbit by hand 6.99 / 6.68, returns by themselves 5.63 / 6.15. With the roots laid anew by hand whenever one opens: 2.28 and 4.73.
+- Visits of 10 minutes every 3 h, average of five starts: at all hours 13.1 / 15.5, by day only (8:00 to 23:00) 19.7 / 24.05; from 8:00 13.13 / 25.07, from 17:00 19.13 / 22.05, from 22:00 22.13 / 25.05. Four times through in place of three, one more night. Visits of 3 minutes from 8:00: 25.12 / 28.07.
+- Turnings with the roots laid anew: `gardens1` 4.18, `grafts1` 4.72, `roots1` 5.73, `gardens2` 5.34, `gardens3` 12.52, pairs 4.12 to 5.78, `all1` 4.93, `all2` 7.11, `all3` 9.02, `bark3` 4.63, `grafts3` 4.88, `mind3` 4.55. Without: `gardens2` 11.1, `gardens3` 23.6.
+- The site on Tessaly whole after 7.05 h before, 7.07 with the dearest building first, 7.53 with the dearest foothold first too.
+- No turning ends by itself in 48 h without hands (7 did before): its automations have to be bought first.
+- The save grows by 58 to 246 bytes.
