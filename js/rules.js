@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.104.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.105.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -799,13 +799,21 @@ function studyFlow(S, n = 0){
   while (L.pts > 0 && studyTakes(S, S.desk)) {
     const id = S.desk, need = studyCost(S, id) - S.put[id];
     if (L.pts < need) { S.put[id] += L.pts; L.pts = 0; break; } if (auto) break;
-    L.pts -= need; S.put[id] = 0; S.study[id]++; if (S.move) studyNext(S);
+    L.pts -= need; S.put[id] = 0; S.study[id]++; if (S.move) studyNext(S); else if (autoHome(S) && !S.au.mind) { S.desk = ''; break; }   // before its automation research stops after every level, and the points wait for a tap (owner's pick, 2026-12-30)
   }
   if (L.pts > 0 && codesOpen(S)) { const x = Math.min(L.pts, CODES_P - S.codes); S.codes += x; L.pts -= x; }
 }
 const codesOpen = S => S.sec >= 5 && S.codes < CODES_P && !studySort(S).length;   // every study there is is full: the points go to WARDEN's kindling codes, chosen study or none
 function studyNext(S){ const x = studySort(S)[0]; if (x) S.desk = x.id; }                       // the move-on switch: the cheapest level next
 function choose(S, id){ if (!Object.hasOwn(SB, id) || S.lock === 'mind' || !studyOpen(S) || !added(S, SB[id]) || studyLast(S, id)) return false; if (S.desk === id) { S.desk = ''; S.move = false; } else S.desk = id; studyFlow(S); return true; }   // a second tap rests it, and moving on by itself with it
+// The button for all that can be paid: whole levels, the one that needs the least first, then the cheapest study goes on with what is left. look: only counts them
+function studyAll(S, look){
+  if (S.lock === 'mind' || S.move || !studyOpen(S)) return 0;
+  const T = look ? {...S, study:{...S.study}, put:{...S.put}, life:{...S.life}} : S, left = x => studyCost(T, x.id) - T.put[x.id]; let n = 0;
+  for (;;) { const x = studySort(T).reduce((a, x) => a && left(a) <= left(x) ? a : x, null); if (!x || T.life.pts < left(x)) break; T.life.pts -= left(x); T.put[x.id] = 0; T.study[x.id]++; n++; }
+  if (!look && n) { S.desk = ''; studyNext(S); studyFlow(S); }
+  return n;
+}
 const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listening roots come with returns
 // Seedlings that are grown go to the chosen post, or to all when sharing is on, evenly but for BEHIND; without either they wait, and none is lost.
 // The chosen post takes them until it is AHEAD of the emptiest one, sharing by the last return likewise; then they go where the fewest are.
@@ -844,7 +852,7 @@ function doReturn(S){
   if (L.made >= SECTIONS[TESSALY].at / sapU(S)) S.held = true;   // the list above forgets a life after twenty more
   if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
   if (S.free < crewAll(S) && !(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return. Where nobody stood at a post, as when the posts are left alone, there are no shares to keep, and those from before stand
-  S.late = 0; endLife(S); return e;
+  S.late = 0; endLife(S); S.life.pts = L.pts; return e;   // study points still waiting stay (owner's pick, 2026-12-30); the Eddy takes them
 }
 function endLife(S){
   const L = S.life;

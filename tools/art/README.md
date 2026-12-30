@@ -9,7 +9,7 @@ Style "painted heartwood" (owner's pick B, 2026-12-23), drawn on the owner's com
 | `menus.py` | the pictures the buttons lie on (Roots, WARDEN, Grafts and the Bark's trunk): size, light, and dark bowls at the places in `SPOT` and `KNOT` in `js/app.js` |
 | `storey.py` | the Grafts page with a second storey, from the same painting: `bough` from the Long Current on (thirteen bowls, `css/art/menu-bough.webp`), `crown` from orbit on (a fourteenth at the top, `css/art/menu-crown.webp`) |
 | `tenth.py` | the Roots page from orbit on: a tenth bowl below the nine, from the same painting (`cradled` is in the game: `css/art/menu-taproot.webp`) |
-| `lens.py` | WARDEN's page from orbit on: a ninth lens below the eight, from the same painting (`cradled` is in the game: `css/art/menu-lens.webp`) |
+| `lens.py` | WARDEN's page from orbit on: a ninth lens below the eight, from the same painting (not in the game since 0.105.0, when the page became a library) |
 | `guide-*.webp` | the drawn guides those four start from |
 | `ship.py` | Selene herself: her shape and wounds (`js/ship-mesh.js`), the closed form she grows into (`bend`), and her skin from three paintings (`css/art/ship.webp`) |
 | `eddy/` | the Eddy page's two pictures, drawn in a browser (`arms.html`: `eddy.webp`, `rings.html`: `eddy-rings.webp`), and the Whorls (`whorl.py`: `whorl.webp`) |

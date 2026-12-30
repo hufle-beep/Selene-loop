@@ -51,7 +51,7 @@ const STORY = [
     not:atHome, cut:'<br><br>Deadwood <b>spends itself</b> from here on, while the switch under <b>Bark</b> allows it.', put:''},
   {id:'warden', at:4, pop:1, t:'WARDEN listens', when:S => S.sec >= 3,
     x:'One root runs on ahead of the seedling. It finds the place where WARDEN\u2019s thinking is thickest, and stops there. \u201cQuery,\u201d says WARDEN. \u201cA seedling wishes to know something.\u201d It sounds like a mind that has waited a long time to be asked. What it studies is picked under <b>WARDEN</b>: every pulse brings it a little further. After each level it <b>moves on by itself</b> to the cheapest study. A switch there stops that.',
-    not:atHome, cut:'After each level it <b>moves on by itself</b> to the cheapest study. A switch there stops that.', put:'It stays with that one study until it is finished. Then it <b>waits to be asked</b> for the next.'},
+    not:atHome, cut:'After each level it <b>moves on by itself</b> to the cheapest study. A switch there stops that.', put:'It <b>stops after every level</b> and waits to be asked to go on. The study points keep arriving meanwhile and wait with it, none lost.'},
   {id:'study1', at:4, t:'The first answer', when:S => STUDIES.some(x => S.study[x.id] > 0),
     x:'WARDEN reads its finding out in full, footnotes included. Then, in a lower voice, it adds that nobody has checked its work since year 120, and would the seedling mind.'},
   {id:'gardens', at:5, pop:1, t:'The Canopy Gardens', when:S => S.sec >= 4,
