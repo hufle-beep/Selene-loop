@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.104.0 (2026-12-30): Pause stands still
+Asked for: "the pause should actually pause, not switch to 1* speed, please." Pick: "Stands still, time is stored".
+- **Pause is a button of its own,** always over her picture, in the same corner with and without speeds, scrolled or not. Before, it set 1×, and with nothing stored there was none.
+- **Paused, nothing moves:** no pulse, no sap, and her picture and the glows stand as well. The time that passes goes into the store, up to 48 hours, also behind a pop-up and with the game closed, whatever is set for time away. What goes past that is lost. The line under the goal says so. Buying and placing by hand still work.
+- **The same button goes on at 1×,** a speed goes on at that speed.
+- **Pausing stored time or time away** keeps the rest, as before, and she stands still after it.
+- **Width:** seven buttons of 44 px at 390 and 360 px, 39 px each at 320, 38 on a phone on its side and on screens of 900 to 1,199 px. Where a device can't draw her picture, the button has a row of its own.
+- **Saves:** `pace` 0, the version stays. Older builds read it as 1×.
+- **Cold review:** one medium, five low, all repaired: a tap after a long standstill counted the time before it as the other state; the pause was lost when the page closed during a catch-up; two texts spoke against each other; help on turnings; Pause was missing or silent while time away with a full store is worked out; the help now says that using stored time at once ends the pause.
+- **Tests:** a new group `pause` on six screen sizes, two new rules tests. Planted faults: 10 of 10 caught. Full check: 514 quick checks and 4,353 browser checks in 72 groups, 696 s, all green. The run before it found the speeds too narrow on wide screens and older checks that counted help questions; both set right.
+
 ## 0.103.0 (2026-12-30): automations bought with sap
 Asked for like the automation in CIFI. Pick: "1. Early, echoes and returns first"; the page and the texts after a first look ("Yes, with Fable's versions").
 - **Nothing runs by itself before the first return.** Then Grafts gets a second page, Automation. Nine automations, each bought once with sap by a tap: growths 1e4, Roots 1e6, echoes 1e8, returns 1e10, deadwood 1e14, studies 1e29, K-7s 1e46, the Eddy 1e117, husks 1e161. They stay through returns and the Eddy, each with a switch.
@@ -95,15 +106,3 @@ Pick: "1. Known page, a story per turning" of https://claude.ai/artifact/KjE2fFp
 - **Tests:** three in `rules.test.js`, one in `saves.test.js`, the browser group `knownMet`. All 26 possible faults were planted in the changed lines: 19 caught, five more by new tests, two are harmless (`tests/README.md`). The 47 test saves play 8 hours as before, but for the new entries, and 3,516 saves from 106 past builds load with nothing lost.
 - **Save numbers and the two shortened lines of What is new** were shown to the owner before the push: "Yes, push and merge 0.97.0".
 - **The full check:** 438 quick checks and 4,145 in the browser in 683 s, no halt. A run before it failed twice: an older check in `turning` built a normal game without a log, which no save has, and was mended; one in `tabs`, on a second tab that stops, failed once and passed in all 5 runs since; the code it checks is unchanged.
-
-## 0.96.0 (2026-12-29): a strength for every turning
-Pick: "1. A strength for every turning" of https://claude.ai/artifact/2QVtJnhkv4HHkTZSHUfYDS; texts by Fable and the five colours, "Version A and the colours" after a first look.
-- **WARDEN asks before each stray turning** what to lean on: study points ×2, K-7s ×1.5 or the fire ×1.5. It holds for that whole turning and in there alone. The last answer is remembered, also for turnings that begin by themselves; K-7s is the first one set.
-- **The question tells the time to orbit for each,** where it could tell one before. All three take about 13 s here in place of 4, the longest turning 36.
-- **Each struck part has its colour:** Roots green, Bark red, WARDEN blue, Grafts violet, Gardens yellow. Home and the turnings with several parts struck stay as they are.
-- **Measured on the built game,** all 23 turnings, always open: 116.0 h with the best answer each time, 130.1 with the worst, 133.6 before; with visits 126.2 to 142.7, 145.9 before. Each answer is best in 7 to 9 turnings. The way to orbit is the same: 4.87 h always open, 6.87 and 12.85 with visits.
-- **Saves:** one new entry, no new version, written only where it differs. A turning begun before goes on without a strength. 3,468 saves from 105 past builds load with nothing lost.
-- **Pinned bot times** of the turnings changed with the pick (`pacing.test.js`); those of the way to orbit did not.
-- **Cold review:** no serious fault. Repaired: Enter in the question changed the answer in place of beginning the turning. Known: on a phone the button to begin lies below the visible part of the question.
-- **Tests:** two in `rules.test.js`, one in `saves.test.js`, the browser group `leaning`. All 33 possible faults were planted in the changed lines, and all were caught. The 47 test saves play 8 hours as before, but for the new entry itself.
-- **The full check:** 434 quick checks and 4,113 in the browser in 718 s, no halt. Seven failed, all in `pages`: they counted 44 questions in the help where there are 45 now. Counted anew they pass, and nothing else changed after that run.

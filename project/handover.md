@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.103.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md`: Pause that stands still, the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.104.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md`: studies like a library, the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -86,7 +86,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Wide screens** (0.87.0): from 1,200 px on a page has two columns of its own. Put `BREAK` between its parts in the `v...` function, `WHOLE` before one that takes both; `inParts` makes them `.co`, which do nothing on a narrower screen. Tests: `columns`.
 
 ## Stored time (0.20.0)
-- `S.bank`, `S.pace`, `S.buy`, `S.due`, `S.run`; `flow`, `storeTime`, `advance(S, ms, hold)`, `resting`; `gone` and `catchUp` on the screen: `measured.md`, "Stored time: rules, screen and report". Free speeds (0.102.0, hidden): `PACE_FREE`, `freePace`; same place.
+- `S.bank`, `S.pace`, `S.buy`, `S.due`, `S.run`; `flow`, `storeTime`, `advance(S, ms, hold)`, `resting`; `gone` and `catchUp` on the screen: `measured.md`, "Stored time: rules, screen and report". Free speeds (0.102.0, hidden): `PACE_FREE`, `freePace`; same place. **Pause is `S.pace` 0** (0.104.0): `flow` stores the time, `gone` too; `paused`, `ACT.hold`, `pausing`. Never test `S.pace` for 1 alone, and never divide by it. Tests: `pause`.
 - **A new thing that grows in time away gets a line in `mark` and `grew`** (the away report).
 - **It stops at something new** (0.70.0, owner's pick), with a slider and Pause: `firsts`, `see`, `putBack`, `useStored`; both over Selene (`drawAw`), Pause for time away too; more in `measured.md`. Tests: `halts`.
 - **One store** for home and turnings (0.74.0): with the open game (`beginTrial`, `goHome`, `joinStores`).
