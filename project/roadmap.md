@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-30 (0.102.0, free speeds). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-30 (0.103.0, automations bought with sap). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -13,6 +13,13 @@ Last updated: 2026-12-30 (0.102.0, free speeds). Finished steps: `roadmap-done.m
 
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
+
+### Open since 0.103.0, options later
+- **Turnings say "on or off as at home"** of a switch whose automation was never bought at home; there it starts on.
+- **Time away takes 10 to 45% longer to work out** in late saves (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
+
+### Next push: Pause stands still
+Picked (owner, 2026-12-30): "Stands still, time is stored". Pause always has its own button. Everything stops until the next tap, and the time that passes goes into the store, up to 48 h; also while stored time is used at once: that stops, and the rest is kept. Today Pause only sets 1x, and with no stored time it is gone. Measured: a seventh button of 44 px fits at 360 and 390 px, at 320 the buttons get narrower; `S.pace` 0 needs no new save version, older builds read it as 1. Text and look: first look before the push.
 
 ### 10. Phone and sound
 Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:
