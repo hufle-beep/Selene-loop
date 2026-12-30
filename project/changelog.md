@@ -10,7 +10,7 @@ Pick: "2. Free speeds up to 50×", asked for so that a playthrough from the begi
 - **Measured** on 0.101.0, always open: 20× opens after 2.27 h, 50× after 3.06 h, orbit comes after 4.76 h of play. That takes 18 minutes with the speeds as they open for everyone and 5.7 at 50× from the start.
 - **Cold review:** one fault, repaired before the push: switched off with time stored, a free speed went on and used it up. Its smaller findings are in `roadmap.md`.
 - **Tests:** a new group `secret` on two screen sizes, one new rules test. Planted faults: 15 of 15 caught. Saves: no change.
-- **Full check:** 503 quick checks and 4,224 browser checks in 70 groups, 552 s. Three failed, all in `tabs` (two browser tabs on one save). Alone, `tabs` gave three results in three runs: green, one other check red, and broken off. The cause was not looked for: the owner chose to push without it (2026-12-30), and it stands at the end of `roadmap.md`.
+- **Full check:** 503 quick checks and 4,224 browser checks in 70 groups, 552 s. Three failed, all in `tabs` (two browser tabs on one save). Alone, `tabs` gave three results in three runs: green, one other check red, and broken off. The cause was not looked for: the owner chose to push without it (2026-12-30), and it stands at the end of `roadmap.md`. On GitHub the first run of `secret` was red: the five taps came slower than the game counts them, and a section opened too late for the check. Both are steady now; the game is the same.
 
 ## 0.101.0 (2026-12-30): the rest that rests, one beat, even volume steps
 Pick: "2. Rest and one beat" of https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt.
