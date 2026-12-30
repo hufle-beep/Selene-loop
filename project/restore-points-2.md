@@ -1,8 +1,16 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0 and after it: what older builds up to 0.65.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0 and after it: what older builds up to 0.65.0 do with a newer save.
 
 **Going back past 0.79.0, 0.78.0, 0.77.0, 0.75.0, 0.74.0, 0.65.0, 0.63.0 or anything older:** `restore-points-2.md`.
+
+**Going back past 0.83.0:** nothing is lost. The save is the same; won stray turnings look like the others again.
+
+**Going back past 0.82.0:** nothing is lost. The save is the same; the stray turnings have their old names and a card each.
+
+**Going back past 0.81.0:** nothing is lost. The save is the same; the core’s button fills every place evenly again, and the last two turnings of round 3 leave a tenth.
+
+**Going back past 0.80.0:** nothing is lost. The save is the same; older builds can't read a packed save (it begins with `SEL1:`), and show everything at full size.
 
 **Going back past 0.79.0:** nothing is lost. The save is the same; the bonuses go, and the next turning comes in the old order.
 

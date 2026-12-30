@@ -11,9 +11,9 @@ const NERVES = [0, 3, 6], FIGHT_MAX = 3 * 86400;   // levels of the core's place
 const layouts = () => { const l = []; for (let a = 10; a >= 0; a--) for (let b = 10 - a; b >= 0; b--) l.push([a, b, 10 - a - b]); return l; };
 // One fight from the first ground to the last. w: the share of husks for each upgrade, or null for the game's own switch. each: seconds for each ground won
 function fight(nerve, w){
-  const S = R.newGame(0); S.sec = S.coreSec = R.WATCH; S.core.nerve = nerve; const spent = R.HUSKS.map(() => 0), each = []; let t = 0, from = 0;
+  const S = R.newGame(0); S.sec = S.coreSec = R.WATCH; S.core.nerve = nerve; S.autoHusk = !w; S.au.husk = 5; const spent = R.HUSKS.map(() => 0), each = []; let t = 0, from = 0;
   const buy = () => { for (;;) { const all = spent.reduce((a, x) => a + x, 0); let i = -1, most = -Infinity; w.forEach((x, k) => { const d = x / 10 - (all ? spent[k] / all : 0); if (x && d > most) { most = d; i = k; } }); const id = R.HUSKS[i].id, c = R.huskCost(S, id); if (!R.huskBuy(S, id)) return; spent[i] += c; } };   // the upgrade furthest behind its share comes next, and is waited for
-  while (!R.hiveLoose(S) && t < FIGHT_MAX) { const g = S.fight.g; R.watchTick(S, !w); if (w) buy(); t++; if (S.fight.g > g) { each.push(t - from); from = t; } }
+  while (!R.hiveLoose(S) && t < FIGHT_MAX) { const g = S.fight.g; R.watchTick(S); if (w) buy(); else R.autoSpend(S); t++; if (S.fight.g > g) { each.push(t - from); from = t; } }
   return {t:R.hiveLoose(S) ? t : Infinity, falls:S.fight.falls, each};
 }
 function fights(){

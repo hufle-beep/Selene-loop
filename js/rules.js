@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.107.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.108.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -105,10 +105,10 @@ const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
 const LATE_MEM = MEMORY.filter(m => m.sec > 5 || m.orbit).map(m => m.id);   // came after 0.49.0: they are in a save only from their first level on, so a game without them is written as before
 
 // Roots (the ids and names in the code still say graft): one point for each ring this life; a return clears them.
-// Most levels multiply; with add, each adds the same amount; with esc, each adds more than the last. late: the switch fills it after the others (rootKey).
+// Most levels multiply; with add, each adds the same amount; with esc, each adds more than the last. 
 const GRAFTS = [
-  {id:'sapwood', name:'Sapwood root',   max:50, end:120, late:true, what:'All sap',            txt:'Opens the old channels wider.'},
-  {id:'deep',    name:'Deep root',      max:50, end:5, late:true, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
+  {id:'sapwood', name:'Sapwood root',   max:50, end:120, what:'All sap',            txt:'Opens the old channels wider.'},
+  {id:'deep',    name:'Deep root',      max:50, end:5, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
   {id:'beat',    name:'Heartbeat root', max:10, end:2, add:true, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
   {id:'echo',    name:'Echo root',      max:10, end:2, add:true, what:'Echoes on return',   txt:'The wood listens harder.', ret:true},
   {id:'mend',    name:'Mender\u2019s root', max:20, end:7, what:'Deadwood', txt:'Loosens more dead wood at every cut.', sec:2},
@@ -180,23 +180,23 @@ BARK.forEach(x => x.lone = 'bark'); STUDIES.forEach(x => x.lone = 'mind'); MEMOR
 // A page's reward comes in thirds, one for each of its three rounds. Whoever won it whole as a thing left alone keeps it whole.
 const ALL5 = LONE.map(x => x.id);
 const TRIALS = [
-  {id:'roots1', page:'roots', round:1, share:.5, name:'Half the roots', cut:'half the root points', rule:'Only every second ring closed gives a root point, so there are half as many to place; later growths still open by the rings closed.', txt:'Here the shower came through the root deck. Every other channel is fused shut, black and smooth as glass. The rings close as always, and every second one finds no channel to open.', gift:'For good: the core has learned what one root can carry. Every level of a root counts a thirtieth more.', note:'Stray turning: only every second ring gives a root point. The switch places those that come.'},
-  {id:'bark1', page:'bark', round:1, share:.5, name:'Half the bark', cut:'the Bark at half', rule:'Everything made from deadwood stops at half its levels.', txt:'Here the shower split the trunk. Every bowl in it is cracked halfway down and holds what lies below the crack. Her K-7s fill each one that far, and stack the rest of the deadwood beside the trunk.', gift:'For good: the core has learned how much half a bowl can do. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.', note:'Stray turning: everything made from deadwood stops at half its levels. The switch stops there by itself.'},
-  {id:'mind1', page:'mind', round:1, share:.5, name:'Half of each study', cut:'studies at half', rule:'Each of WARDEN\u2019s studies stops at half its levels.', txt:'Here the shower went through the mind core. Her WARDEN begins each finding in full voice and loses the thread halfway. \u201cThe remainder was here,\u201d it says. \u201cIt has been looked for.\u201d', gift:'For good: WARDEN has taken up the findings where they broke off. One more level for the studies of sap, growths, echoes, deadwood, K-7s and the fire.', note:'Stray turning: every study stops at half its levels. Moving on by itself stops there too.'},
-  {id:'grafts1', page:'grafts', round:1, share:.5, name:'Half of each memory', cut:'memories at half', rule:'Each grafted memory stops at half its levels.', txt:'Here the shower scorched the wood that remembers. It keeps half of what each K-7 lays down in it. The next one sprouts knowing how the work begins, and watches the others for how it ends.', gift:'For good: the core has learned to keep what it hears only once. 1 more level for Sweeter sap, Louder echoes, Shared thought and Warm hands.', note:'Stray turning: every grafted memory stops at half its levels. The switch stops there by itself.'},
-  {id:'gardens1', page:'gardens', round:1, share:.5, name:'Half the hands', cut:'49 K-7s at work', rule:'At most 49 of the 99 K-7s work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower came down through the canopy, and forty-nine places at the posts are left. The other K-7s stand up, shake the soil off, ask what needs doing, and are shown a warm spot along the beds.', gift:'For good: the core has learned where two more will fit. 2 more K-7s.', note:'Stray turning: at most 49 K-7s work at posts. Sharing out stops there by itself.'},
+  {id:'roots1', page:'roots', round:1, share:.5, name:'Half the roots', cut:'half the root points', rule:'Only every second ring closed gives a root point, so there are half as many to place; later growths still open by the rings closed.', txt:'Here the shower came through the root deck. Every other channel is fused shut, black and smooth as glass. The rings close as always, and every second one finds no channel to open.', gift:'For good: the core has learned what one root can carry. Every level of a root counts a thirtieth more.', note:'Stray turning: only every second ring gives a root point.'},
+  {id:'bark1', page:'bark', round:1, share:.5, name:'Half the bark', cut:'the Bark at half', rule:'Everything made from deadwood stops at half its levels.', txt:'Here the shower split the trunk. Every bowl in it is cracked halfway down and holds what lies below the crack. Her K-7s fill each one that far, and stack the rest of the deadwood beside the trunk.', gift:'For good: the core has learned how much half a bowl can do. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.', note:'Stray turning: everything made from deadwood stops at half its levels.'},
+  {id:'mind1', page:'mind', round:1, share:.5, name:'Half of each study', cut:'studies at half', rule:'Each of WARDEN\u2019s studies stops at half its levels.', txt:'Here the shower went through the mind core. Her WARDEN begins each finding in full voice and loses the thread halfway. \u201cThe remainder was here,\u201d it says. \u201cIt has been looked for.\u201d', gift:'For good: WARDEN has taken up the findings where they broke off. One more level for the studies of sap, growths, echoes, deadwood, K-7s and the fire.', note:'Stray turning: every study stops at half its levels.'},
+  {id:'grafts1', page:'grafts', round:1, share:.5, name:'Half of each memory', cut:'memories at half', rule:'Each grafted memory stops at half its levels.', txt:'Here the shower scorched the wood that remembers. It keeps half of what each K-7 lays down in it. The next one sprouts knowing how the work begins, and watches the others for how it ends.', gift:'For good: the core has learned to keep what it hears only once. 1 more level for Sweeter sap, Louder echoes, Shared thought and Warm hands.', note:'Stray turning: every grafted memory stops at half its levels.'},
+  {id:'gardens1', page:'gardens', round:1, share:.5, name:'Half the hands', cut:'49 K-7s at work', rule:'At most 49 of the 99 K-7s work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower came down through the canopy, and forty-nine places at the posts are left. The other K-7s stand up, shake the soil off, ask what needs doing, and are shown a warm spot along the beds.', gift:'For good: the core has learned where two more will fit. 2 more K-7s.', note:'Stray turning: at most 49 K-7s work at posts.'},
   // rounds two and three (0.39.0), each opened by the one before it on the same page. The third leaves nothing of its part. A tenth of WARDEN and Grafts stayed until 0.80.0, because without them two stretches had taken 82 and 90 h; 4.3 and 5.1 h now (owner's pick, 2026-12-28)
   // also: another part held back as well, and how much of it is left (0.90.0, owner's pick "Listening roots, even third row"): the last three had fallen to 4.9, 4.2 and 4.1 h. The turning still belongs to its own page: ask shareOf for what a part may use, struck only for what brings a reward
-  {id:'roots2', page:'roots', round:2, share:.25, name:'Quarter of the roots', cut:'a quarter of the points', rule:'Only every fourth ring closed gives a root point, so there are a quarter as many to place; later growths still open by the rings closed.', txt:'Here the shower ran the length of the root deck and packed the channels with grit and splintered wood. Every fourth one is clear. The rings close as always, and most of them find a channel too full to take a root.', gift:'For good: the core has learned how far a single root will reach. Every level of a root counts a thirtieth more.', note:'Stray turning: only every fourth ring gives a root point. The switch places those that come.'},
-  {id:'bark2', page:'bark', round:2, share:.25, name:'Quarter of the bark', cut:'makings at a quarter', rule:'Everything made from deadwood stops at a quarter of its levels.', txt:'Here the shower raked the trunk from end to end and planed it down. What is left of each bowl is a shallow dish. Her K-7s fill each one to its rim and learn to carry it level.', gift:'For good: the core has learned to lose nothing on the way to the bowl. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.', note:'Stray turning: everything made from deadwood stops at a quarter of its levels. The switch stops there by itself.'},
-  {id:'mind2', page:'mind', round:2, share:.25, name:'Quarter of each study', cut:'studies at a quarter', rule:'Each of WARDEN\u2019s studies stops at a quarter of its levels: 3 of 15, or 2 of 10.', txt:'Here the shower took most of the mind core\u2019s shelves. Her WARDEN has room for the opening of each study and keeps it in very small writing. \u201cFurther findings exist,\u201d it says. \u201cThere is nowhere to put them.\u201d', gift:'For good: WARDEN has learned to say a finding in fewer words. The last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more.', note:'Stray turning: every study stops at a quarter of its levels, 3 of 15 or 2 of 10. Moving on by itself stops there too.'},
-  {id:'grafts2', page:'grafts', round:2, share:.25, name:'Quarter of each memory', cut:'memories at a quarter', rule:'Each grafted memory stops at a quarter of its levels.', txt:'Here the shower opened the wood that remembers to the dark, and the cold has sat in it ever since. It keeps a quarter of what each K-7 lays down, the part nearest the Heartwood. The next one sprouts with the first move of every task in its hands and no second.', gift:'For good: the core has learned to read work that was left lying. 1 more level for Sweeter sap, Louder echoes, Shared thought and Warm hands.', note:'Stray turning: every grafted memory stops at a quarter of its levels. The switch stops there by itself.'},
-  {id:'gardens2', page:'gardens', round:2, share:.25, name:'Quarter of the hands', cut:'24 K-7s at posts', rule:'At most 24 of the 99 K-7s work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower cut the sap lines under the gardens. What still runs feeds twenty-four places at the posts. The other K-7s sprout, look for the end of the queue, and find that it goes all the way round the beds.', gift:'For good: the core has learned what waiting hands do with a bed. 2 more K-7s.', note:'Stray turning: at most 24 K-7s work at posts. Sharing out stops there by itself.'},
-  {id:'roots3', page:'roots', round:3, share:0, name:'No roots', cut:'no root points', rule:'No ring closed gives a root point, so there are none to place; later growths still open by the rings closed.', txt:'Here the shower tore the channels out of the root deck, every one. The galleries run on, smooth-floored and dark, and her WARDEN keeps the chart of them all the same. The rings close as always and have no channel to open.', gift:'For good: the core has learned what the rings were holding up all along. Every level of a root counts a thirtieth more, a tenth in all.', note:'Stray turning: no ring gives a root point, so the switch has nothing to place. Later growths still open by the rings closed.'},
-  {id:'bark3', page:'bark', round:3, share:0, also:{roots:.75}, name:'Bare trunk', cut:'no makings, roots at 75%', rule:'Nothing can be made from deadwood; wounds are still mended and old bark still cut. Every four rings closed give three root points; later growths still open by the rings closed.', txt:'Here the shower stripped the trunk to the pale wood, bowls and all, and drove the splinters down into the root deck, where they choke one channel in four. Nothing made from deadwood has anywhere to sit. Her K-7s mend the wounds and cut the old bark as always, and the deadwood goes wherever there is floor. The rings close as always, and one in four finds its channel shut.', gift:'For good: the core has learned what her wood does when nothing is done for it. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire, 3 in all.', note:'Stray turning: nothing can be made from deadwood, so the switch makes nothing. Wounds are still mended and old bark still cut.'},
-  {id:'mind3', page:'mind', round:3, share:0, also:{grafts:.5}, name:'No studies', cut:'no studies, memory half', rule:'None of WARDEN\u2019s studies takes a level. From the Ember Crown on, all study points go to its kindling codes; before that they wait. Each grafted memory stops at half its levels.', txt:'Here the shower left the mind core its questions and took every answer, and on the way through it scorched the wood that remembers, which keeps half of what each K-7 lays down. Her WARDEN opens each study, reads the heading aloud and says, \u201cThat is all I have.\u201d Its study points wait, and go to its codes once the Ember Crown is open.', gift:'For good: WARDEN has learned what its findings stand on. The last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more again.', note:'Stray turning: no study takes a level, so moving on by itself has nothing to move to. From the Ember Crown on all study points go to the kindling codes; before that they wait.'},
-  {id:'grafts3', page:'grafts', round:3, share:0, also:{mind:.5}, name:'No memory', cut:'no memory, studies half', rule:'No grafted memory takes a level. Returns still work and still bring echoes, which find nothing to be spent on. Each of WARDEN\u2019s studies stops at half its levels.', txt:'Here the shower burned the wood that remembers through to the far side, and no seam of it lives. The burn ran on into the mind core and stopped halfway through each study. Her K-7s return to the wood all the same, and their echoes gather there with nothing to take them in. Each one sprouts dry, knows what it can see from the pod, and asks her WARDEN, which has half an answer.', gift:'For good: the core has learned where a memory goes when the wood has no room for it. 1 more level for Sweeter sap, Louder echoes, Shared thought and Warm hands, 3 in all.', note:'Stray turning: no grafted memory takes a level, so the switch for echoes spends none. Returns still work and still bring echoes.'},
-  {id:'gardens3', page:'gardens', round:3, share:0, name:'No hands', cut:'no K-7 at a post', rule:'No K-7 works at a post; all wait along the beds, and they still count for returns and the fire.', txt:'Here the shower took the posts themselves. The beds are whole, the K-7s sprout as always, and there is nowhere to send a single one. At each pulse they walk to where the posts stood, look, and walk back.', gift:'For good: the core has learned what a K-7 is worth before it lifts a hand. 2 more K-7s, 6 in all, so the Gardens hold 105.', note:'Stray turning: no K-7 works at a post, so sharing out sends none. All wait along the beds and still count for returns and the fire.'},
+  {id:'roots2', page:'roots', round:2, share:.25, name:'Quarter of the roots', cut:'a quarter of the points', rule:'Only every fourth ring closed gives a root point, so there are a quarter as many to place; later growths still open by the rings closed.', txt:'Here the shower ran the length of the root deck and packed the channels with grit and splintered wood. Every fourth one is clear. The rings close as always, and most of them find a channel too full to take a root.', gift:'For good: the core has learned how far a single root will reach. Every level of a root counts a thirtieth more.', note:'Stray turning: only every fourth ring gives a root point.'},
+  {id:'bark2', page:'bark', round:2, share:.25, name:'Quarter of the bark', cut:'makings at a quarter', rule:'Everything made from deadwood stops at a quarter of its levels.', txt:'Here the shower raked the trunk from end to end and planed it down. What is left of each bowl is a shallow dish. Her K-7s fill each one to its rim and learn to carry it level.', gift:'For good: the core has learned to lose nothing on the way to the bowl. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire.', note:'Stray turning: everything made from deadwood stops at a quarter of its levels.'},
+  {id:'mind2', page:'mind', round:2, share:.25, name:'Quarter of each study', cut:'studies at a quarter', rule:'Each of WARDEN\u2019s studies stops at a quarter of its levels: 3 of 15, or 2 of 10.', txt:'Here the shower took most of the mind core\u2019s shelves. Her WARDEN has room for the opening of each study and keeps it in very small writing. \u201cFurther findings exist,\u201d it says. \u201cThere is nowhere to put them.\u201d', gift:'For good: WARDEN has learned to say a finding in fewer words. The last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more.', note:'Stray turning: every study stops at a quarter of its levels, 3 of 15 or 2 of 10.'},
+  {id:'grafts2', page:'grafts', round:2, share:.25, name:'Quarter of each memory', cut:'memories at a quarter', rule:'Each grafted memory stops at a quarter of its levels.', txt:'Here the shower opened the wood that remembers to the dark, and the cold has sat in it ever since. It keeps a quarter of what each K-7 lays down, the part nearest the Heartwood. The next one sprouts with the first move of every task in its hands and no second.', gift:'For good: the core has learned to read work that was left lying. 1 more level for Sweeter sap, Louder echoes, Shared thought and Warm hands.', note:'Stray turning: every grafted memory stops at a quarter of its levels.'},
+  {id:'gardens2', page:'gardens', round:2, share:.25, name:'Quarter of the hands', cut:'24 K-7s at posts', rule:'At most 24 of the 99 K-7s work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower cut the sap lines under the gardens. What still runs feeds twenty-four places at the posts. The other K-7s sprout, look for the end of the queue, and find that it goes all the way round the beds.', gift:'For good: the core has learned what waiting hands do with a bed. 2 more K-7s.', note:'Stray turning: at most 24 K-7s work at posts.'},
+  {id:'roots3', page:'roots', round:3, share:0, name:'No roots', cut:'no root points', rule:'No ring closed gives a root point, so there are none to place; later growths still open by the rings closed.', txt:'Here the shower tore the channels out of the root deck, every one. The galleries run on, smooth-floored and dark, and her WARDEN keeps the chart of them all the same. The rings close as always and have no channel to open.', gift:'For good: the core has learned what the rings were holding up all along. Every level of a root counts a thirtieth more, a tenth in all.', note:'Stray turning: no ring gives a root point. Later growths still open by the rings closed.'},
+  {id:'bark3', page:'bark', round:3, share:0, also:{roots:.75}, name:'Bare trunk', cut:'no makings, roots at 75%', rule:'Nothing can be made from deadwood; wounds are still mended and old bark still cut. Every four rings closed give three root points; later growths still open by the rings closed.', txt:'Here the shower stripped the trunk to the pale wood, bowls and all, and drove the splinters down into the root deck, where they choke one channel in four. Nothing made from deadwood has anywhere to sit. Her K-7s mend the wounds and cut the old bark as always, and the deadwood goes wherever there is floor. The rings close as always, and one in four finds its channel shut.', gift:'For good: the core has learned what her wood does when nothing is done for it. 1 more level for the makings that strengthen sap, deadwood, echoes, study points, K-7s and the fire, 3 in all.', note:'Stray turning: nothing can be made from deadwood. Wounds are still mended and old bark still cut.'},
+  {id:'mind3', page:'mind', round:3, share:0, also:{grafts:.5}, name:'No studies', cut:'no studies, memory half', rule:'None of WARDEN\u2019s studies takes a level. From the Ember Crown on, all study points go to its kindling codes; before that they wait. Each grafted memory stops at half its levels.', txt:'Here the shower left the mind core its questions and took every answer, and on the way through it scorched the wood that remembers, which keeps half of what each K-7 lays down. Her WARDEN opens each study, reads the heading aloud and says, \u201cThat is all I have.\u201d Its study points wait, and go to its codes once the Ember Crown is open.', gift:'For good: WARDEN has learned what its findings stand on. The last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more again.', note:'Stray turning: no study takes a level. From the Ember Crown on all study points go to the kindling codes; before that they wait.'},
+  {id:'grafts3', page:'grafts', round:3, share:0, also:{mind:.5}, name:'No memory', cut:'no memory, studies half', rule:'No grafted memory takes a level. Returns still work and still bring echoes, which find nothing to be spent on. Each of WARDEN\u2019s studies stops at half its levels.', txt:'Here the shower burned the wood that remembers through to the far side, and no seam of it lives. The burn ran on into the mind core and stopped halfway through each study. Her K-7s return to the wood all the same, and their echoes gather there with nothing to take them in. Each one sprouts dry, knows what it can see from the pod, and asks her WARDEN, which has half an answer.', gift:'For good: the core has learned where a memory goes when the wood has no room for it. 1 more level for Sweeter sap, Louder echoes, Shared thought and Warm hands, 3 in all.', note:'Stray turning: no grafted memory takes a level. Returns still work and still bring echoes.'},
+  {id:'gardens3', page:'gardens', round:3, share:0, name:'No hands', cut:'no K-7 at a post', rule:'No K-7 works at a post; all wait along the beds, and they still count for returns and the fire.', txt:'Here the shower took the posts themselves. The beds are whole, the K-7s sprout as always, and there is nowhere to send a single one. At each pulse they walk to where the posts stood, look, and walk back.', gift:'For good: the core has learned what a K-7 is worth before it lifts a hand. 2 more K-7s, 6 in all, so the Gardens hold 105.', note:'Stray turning: no K-7 works at a post. All wait along the beds and still count for returns and the fire.'},
   // several parts struck at once (0.41.0, owner's pick "A. Five pairs at a third"; a quarter or a fifth since 0.77.0, owner's pick "3B. Ladder rises, all eight"; from a quarter down to a twentieth, and 45, 43 and 40% of all five, since 0.98.0, owner's pick "Root beds and a rising end"): each part is in two of the pairs. Without a page of their own: ask struck, or pages
   {id:'graftsgardens', pages:['grafts', 'gardens'], share:1 / 4, name:'Two bursts', cut:'Grafts, Gardens: quarter', rule:'Each grafted memory stops at a quarter of its levels. At most a quarter of the K-7s she can hold work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower came in two bursts. The first went through the gardens and left one place in four at the posts. The second went through the wood that remembers, which now keeps one part in four of what each K-7 lays down. So few of them work, and each of those sprouts knowing that much of its task.', gift:'For good: the core has learned how several part memories make one pair of sure hands. Sweeter sap, Louder echoes, Shared thought and Warm hands take more levels, and the Gardens hold 3 more K-7s.'},
   {id:'mindgardens', pages:['mind', 'gardens'], share:1 / 6, name:'Few answers', cut:'WARDEN, Gardens: a sixth', rule:'Each of WARDEN\u2019s studies stops at a sixth of its levels. At most a sixth of the K-7s she can hold work at posts; the others wait along the beds, and they still count for returns and the fire.', txt:'Here the shower broke up small and stayed inside her as dust. It lies thick on the gardens, where one place in six at the posts is clear. It has got into the mind core as well, and her WARDEN finds a sixth of each study under it. The K-7s along the beds have a great many questions, and it has few answers.', gift:'For good: the core has learned what can be found out by trying. The last level of the studies of sap, growths, echoes, deadwood, K-7s and the fire is worth more, and the Gardens hold 3 more K-7s.'},
@@ -212,7 +212,7 @@ TRIALS.forEach(x => { if (!x.page && !x.round) x.pages.forEach(p => LI[p].pairs.
 TRIALS.forEach((x, i) => { x.needs = x.round > 1 ? [x.page ? LI[x.page].rounds[x.round - 2] : TRIALS[i - 1].id] : x.page ? [] : x.round ? TRIALS.filter(y => !y.page && !y.round).map(y => y.id) : x.pages.map(p => LI[p].rounds[2]); });
 // The eleven groups of challenges: the three rounds of a part, five times; each pair; and the three with all five parts. One finished makes every pulse count more (groupsWon)
 const GROUPS = LONE.map(x => x.rounds).concat(TRIALS.filter(x => !x.page && !x.round).map(x => [x.id]), [TRIALS.filter(x => !x.page && x.round).map(x => x.id)]);
-const SEVERAL = {roots:'Stray turning: the rings closed give {share} of the root points, and the switch places those that come.', bark:'Stray turning: everything made from deadwood stops at {share} of its levels, and the switch stops there by itself.', mind:'Stray turning: every study stops at {share} of its levels, and moving on by itself stops there too.', grafts:'Stray turning: every grafted memory stops at {share} of its levels, and the switch stops there by itself.', gardens:'Stray turning: at most {share} of the K-7s she can hold work at posts, and sharing out stops there by itself.'};   // what a page says in a turning with several parts struck
+const SEVERAL = {roots:'Stray turning: the rings closed give {share} of the root points.', bark:'Stray turning: everything made from deadwood stops at {share} of its levels.', mind:'Stray turning: every study stops at {share} of its levels.', grafts:'Stray turning: every grafted memory stops at {share} of its levels.', gardens:'Stray turning: at most {share} of the K-7s she can hold work at posts.'};   // what a page says in a turning with several parts struck
 const struck = (x, page) => x.page ? x.page === page : x.pages.includes(page);
 const partOf = (n, share) => Math.floor(n * share + 1e-9);   // a share of n whole things: so that a number that falls just short of a whole one still counts as it
 // These are asked many times a pulse, so the usual game, with nothing won and no challenge, comes first and is quick
@@ -232,15 +232,14 @@ const TEND_BY = [0, 2, 4, TEND_MORE, 9, 12];   // by gift
 const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_BY[gift(S, 'gardens')];
 const crewWork = S => S.trial === '' ? crewMax(S) : partOf(crewMax(S), shareOf(S, 'gardens'));   // so many may stand at posts
 const POSTS = [
-  {id:'sapline', name:'The sap lines',    per:2.5, late:true, tends:true,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear. Clear channels carry more to the garden beds, and the next K-7 grows sooner.'},
-  {id:'beds',    name:'The root beds',    per:1.15, late:true, tends:true, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck. The trained roots reach the garden beds too, and the next K-7 grows sooner.'},
+  {id:'sapline', name:'The sap lines',    per:2.5, tends:true,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear. Clear channels carry more to the garden beds, and the next K-7 grows sooner.'},
+  {id:'beds',    name:'The root beds',    per:1.15, tends:true, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck. The trained roots reach the garden beds too, and the next K-7 grows sooner.'},
   {id:'hush',    name:'The listening roots', per:1.3, tends:true, what:'Echoes',                txt:'They sit still and help the wood remember. It remembers how a seedling grows as well, and the next K-7 grows sooner.', ret:true},
   {id:'breach',  name:'The breaches',     per:2.2,  what:'Deadwood',                txt:'They work the Shattered Bark with hook and resin.'},
   {id:'desk',    name:'WARDEN\u2019s desk', per:1.3, what:'Study points',           txt:'They carry WARDEN what it asks for, and a few things it didn\u2019t.'},
 ];
 const PB = {}; POSTS.forEach(x => PB[x.id] = x);
-const AHEAD = 5;   // a post holds at most this many K-7s more than the emptiest one, so that sending all to one place gains little over sharing (owner's pick, 2026-12-23)
-const BEHIND = 4;  // shared out by themselves, the posts that bring sap (late) stay this many K-7s behind the others: K-7s, study points and deadwood hold her up, and sap does not (owner's pick, 2026-12-27)
+const AHEAD = 5;   // a post holds at most this many K-7s more than the emptiest one, so that sending all to one place gains little over sharing (owner's pick, 2026-12-23). It holds for a hand; the order of last time was placed under it
 
 // The Ember Crown: the Hearth Tree's fire grows on every pulse, by itself. Each step makes every pulse count once more, up to 11 times after ten.
 // Its upgrade in the gardens has no post of its own: every tended K-7 warms the fire, wherever it works, so placing them by hand gains little.
@@ -449,7 +448,7 @@ function meetFeats(S){
 /* ----- automations bought with sap ----- */
 // Owner's words and pick, 2026-12-30 ("like the automation for CIFI", "Early, echoes and returns first"): before the first return everything is done by hand. Then each automation is bought once with sap, and it stays through returns and the Eddy.
 // At every pulse it buys one of each thing there is enough for, from the dearest to the cheapest, and each further level one more of each. at: the power of ten of the first level's price; every level after it costs AUTO_STEP powers of ten more.
-// sw: the switch in the save that turns it off (the growths' own is S.au.off). Stray turnings have none of this: there switches come with the sections, as before 0.103.0, and buy all there is
+// sw: the switch in the save that turns it off (the growths' own is S.au.off). A stray turning begins with none and earns them again in the same way, every time (0.108.0, owner). Until then its sections and the turnings won brought switches along
 const AUTO_STEP = 25;
 const AUTOS = [
   {id:'grow', name:'Growths', at:4, max:5, sw:'', there:() => true},
@@ -460,23 +459,23 @@ const AUTOS = [
   {id:'bark', name:'Deadwood', at:14, max:5, sw:'autoBark', there:S => coreSeen(S) >= 2},
   {id:'core', name:'Core memories', at:20, max:1, sw:'autoCore', there:S => S.winters > 0 && !keeps(S, FREE)},   // the same pick. With FREE they place themselves without it
   {id:'mind', name:'Studies', at:29, max:5, sw:'move', there:S => coreSeen(S) >= 3},
-  {id:'crew', name:'K-7s', at:46, max:1, sw:'share', there:S => coreSeen(S) >= 4},
-  {id:'eddy', name:'The Eddy', at:117, max:1, sw:'autoEddy', there:S => (winterOpen(S) || S.winters > 0) && !hasCrossed(S)},   // from the first Tessaly on it goes by the order on its page alone
+  {id:'crew', name:'K-7s', at:46, max:5, sw:'share', there:S => coreSeen(S) >= 4},
+  {id:'eddy', name:'The Eddy', at:117, max:1, sw:'autoEddy', there:S => (winterOpen(S) || S.winters > 0) && (S.trial !== '' || !hasCrossed(S))},   // at home it goes by the order on its page alone from the first Tessaly on; a turning ends with orbit, so there it stays
   {id:'husk', name:'Husks', at:161, max:5, sw:'autoHusk', there:S => coreSeen(S) >= WATCH && !hiveLoose(S)}   // once the hive is loose husks buy nothing more
 ];
 const AU = Object.fromEntries(AUTOS.map(x => [x.id, x]));
-const autoHome = S => S.trial === '';
-const autosOpen = S => autoHome(S) && (S.returns > 0 || S.winters > 0);
-const autoHas = (S, id) => autoHome(S) && S.au[id] > 0;
+const autosOpen = S => S.returns > 0 || S.winters > 0;
+const autoHas = (S, id) => S.au[id] > 0;
 const autoThere = (S, id) => autosOpen(S) && AU[id].there(S);
 const autoCost = (S, id) => Math.pow(10, AU[id].at + AUTO_STEP * S.au[id]) / sapU(S);
-const autoCan = (S, id) => autoThere(S, id) && S.au[id] < AU[id].max && S.life.sap >= autoCost(S, id);
+const AUTO_FOR = {roots:'roots', mem:'grafts', ret:'grafts', bark:'bark', mind:'mind', crew:'gardens'}, autoUse = (S, id) => !AUTO_FOR[id] || shareOf(S, AUTO_FOR[id]) > 0;   // the page it works for. A turning that leaves nothing of that page sells none
+const autoCan = (S, id) => autoThere(S, id) && autoUse(S, id) && S.au[id] < AU[id].max && S.life.sap >= autoCost(S, id);
 const autoOn = (S, id) => autoHas(S, id) && (AU[id].sw ? S[AU[id].sw] : !S.au.off);
 function autoBuy(S, id){   // the first level turns its switch on
   if (!Object.hasOwn(AU, id) || !autoCan(S, id)) return false;
   S.life.sap -= autoCost(S, id); if (++S.au[id] > 1) return true;
   if (id === 'grow') S.au.off = false; else S[AU[id].sw] = true;
-  if (id === 'crew') S.post = ''; return true;
+  return true;
 }
 // The automation of the automations: at every pulse one level of each there is sap for, from the dearest to the cheapest. What it buys starts switched on, as by hand; one switched off stays off
 function autoAll(S){
@@ -487,12 +486,14 @@ function autoAll(S){
 function rounds(n, list, cost, buy){
   for (; n > 0; n--) { let any = false; for (const [x] of list().map(x => [x, cost(x)]).sort((a, b) => b[1] - a[1])) if (buy(x)) any = true; if (!any) return; }
 }
-// A save from before 0.103.0 keeps, at the first level, whatever ran by itself in it
+// A save from before 0.103.0, or a turning begun before 0.108.0, keeps at the first level whatever ran by itself in it
 function autoFrom(S, o){
-  if (!autoHome(S)) return; const a = o.au;
+  const a = o.au;
   if (a && typeof a === 'object' && !Array.isArray(a)) { S.au.off = a.off === true; AUTOS.forEach(x => S.au[x.id] = int(a[x.id], 0, x.max)); }
   else {
-    const been = S.winters > 0, ret = been || retOpen(S), has = {grow:been || S.sec >= 1 || (Array.isArray(o.log) && o.log.includes('auto')), roots:been || S.sec >= 1 || S.autoGraft, mem:ret || S.sec >= 5 || S.autoMem, ret:ret || S.sec >= 6, bark:been || S.sec >= 3, mind:been || S.sec >= 3, crew:been || S.sec >= 4, eddy:been || winterOpen(S), husk:coreSeen(S) >= WATCH};
+    const home = S.trial === '', been = S.winters > 0, ret = been || retOpen(S), log = Array.isArray(o.log) && o.log.includes('auto'), won = mainOf(S).tries || {}, from = (k, sec) => been || S.sec >= sec || !!won[k + '1'], w = Object.keys(won).length > 0;
+    const has = home ? {grow:been || S.sec >= 1 || log, roots:been || S.sec >= 1 || S.autoGraft, mem:ret || S.sec >= 5 || S.autoMem, ret:ret || S.sec >= 6, bark:been || S.sec >= 3, mind:been || S.sec >= 3, crew:been || S.sec >= 4, eddy:been || winterOpen(S), husk:coreSeen(S) >= WATCH}
+      : {grow:from('roots', 1) || log, roots:from('roots', 2) || S.autoGraft, mem:from('grafts', 5) || S.autoMem, ret:from('grafts', 6), bark:from('bark', 3), mind:from('mind', 3), crew:from('gardens', 4), eddy:w, husk:w};
     AUTOS.forEach(x => S.au[x.id] = has[x.id] ? 1 : 0);
   }
   if (!S.au.mind) S.move = false; if (!S.au.crew) S.share = false;   // these two act by the switch alone
@@ -537,11 +538,11 @@ const GROUND = [{id:'grow', name:'Quick grain', txt:'Her seeds have grown here b
 const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), forage:y ? 60 : 0, crystal:0, wood:y ? 40 : 0, wild:0, hit:0, xp:0, met:STANDS.map(() => 0), s});   // y: the year, 0 without a site. left: seconds until the one under way stands. met: how far each way to stand guard is known to the wild
 const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false), looks:0});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
 const LEANS = [{id:'study', v:2}, {id:'tend', v:1.5}, {id:'fire', v:1.5}], LB = {}, LEAN_1 = 'tend'; LEANS.forEach(x => LB[x.id] = x);
-// The automations of the normal game (owner's pick, 2026-12-30): levels bought with sap (AUTOS), and off for the switch of the growths, the one that had none before
+// The automations (owner's pick, 2026-12-30): levels bought with sap (AUTOS), and off for the switch of the growths, the one that had none before
 const newAu = () => ({off:false, ...zero(AUTOS)});
 function newGame(now, big = false){
   const S = {v:VERSION, big, at:now || 0, acc:0, ms:0, returns:0, rise:0, echoes:0, echoesAll:0, sec:0, dead:0, deadAll:0, wounds:0, wp:0, best:0, sapAll:0,
-    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, autoAll:false, autoCore:false, eddyBy:0, autoSite:true, au:newAu(), lean:LEAN_1, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, post:'', share:false, asLast:false, crewWas:zero(POSTS), early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], years:{}, told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, follow:false, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
+    mem:zero(MEMORY), bark:zero(BARK), study:zero(STUDIES), put:zero(STUDIES), desk:'', move:false, sp:0, auto:{}, autoGraft:false, autoMem:false, autoBark:false, autoRet:false, autoEddy:false, autoNext:false, autoAll:false, autoCore:false, eddyBy:0, autoSite:true, au:newAu(), lean:LEAN_1, fire:0, burn:0, codes:0, kindled:false, blaze:0, crew:zero(POSTS), late:0, free:0, tp:0, back:0, out:0, posted:'', postPlan:'', share:false, early:false, buds:0, pts:0, core:zero(CORE), coreSec:0, winters:0, log:[], years:{}, told:{}, done:false, hist:[], bank:0, pace:1, buy:true, due:0, run:0, plan:[], fight:newFight(), autoHusk:false, won:0, lone:[], lock:'', trial:'', beside:[], tries:{}, trip:newTrip(-1, 0), trips:[], fast:Array(MARKS).fill(0), high:0, held:false, scan:0, site:newSite(), land:newLand(), feats:[], fixed:REPAIRS.map(x => x.id), life:null};
   GROWTHS.forEach(x => S.auto[x.id] = true);   // read by nothing since 0.10.0; it stays in the save so that an older build finds its growth switches on
   S.life = newLife(S); return S;
 }
@@ -654,8 +655,8 @@ const canReturn = S => retOpen(S) && rings(S) >= needRings(S);
 const pulseRingMs = S => Math.ceil(pulseReq(S.life.pr) / pulseN(S)) * pulseMs(S);           // how long the pulse ring now filling takes, from 0 to closed
 const slowRings = S => canReturn(S) && pulseRingMs(S) > SLOW_MS;
 // The advice to return, nothing in the rules depends on it. On the way to orbit it comes with the button itself (owner's pick, 2026-12-27: orbit 4 to 17 h sooner than waiting for slow rings), in orbit with slow rings. Never under ward-lock, where echoes can't be spent
-const echoRest = S => shareOf(S, 'grafts') === 0;   // a turning in which no memory takes echoes: returns don't come by themselves there and none is advised, because each would only cost time (owner's pick, 2026-12-28: 4.2 h in place of 5.1). By hand they still work
-const goodReturn = S => S.lock !== 'grafts' && !echoRest(S) && (arrived(S) ? slowRings(S) : canReturn(S));
+const echoRest = S => shareOf(S, 'grafts') === 0;   // a turning in which no memory takes echoes: returns don't come by themselves there and none is advised, because each would only cost time (owner's pick, 2026-12-28: 4.2 h in place of 5.1). By hand they still work, and the first one pays: automations are for sale from then on (0.108.0)
+const goodReturn = S => S.lock !== 'grafts' && !(echoRest(S) && autosOpen(S)) && (arrived(S) ? slowRings(S) : canReturn(S));
 const memCost = (S, id) => Math.floor(MB[id].base * Math.pow(MB[id].g, S.mem[id]));
 const memOpen = (S, id) => { const r = MB[id].req; return !MB[id].open && added(S, MB[id]) && (!r || S.mem[r[0]] >= r[1]); };
 BARK.forEach(x => { x.cost = []; for (let l = 0; l <= x.max + 2 * (x.more || 0); l++) x.cost.push(Math.floor(x.base * Math.pow(x.g, l))); });   // worked out once: spending by itself asks at every wound
@@ -664,15 +665,9 @@ const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= crewMax(S));
 const barkFull = S => BARK.every(x => x.last || x.sec > ACT1 || barkDone(S, x.id));   // what Act I brings; Ash glaze holds New bark and Nurse logs up no more, or more sap could slow her by opening the Long Dark sooner (owner's pick, 0.45.0)
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
-// In a stray turning a section opens the automation of the one before it: the Galleries let all growths buy themselves, without a switch, the Bark opens the switch for Roots, the Heartwood the one for deadwood, the Ember Crown and the Long Current those for memory and returns, or all of them with what the core has brought along. Once the Eddy has touched her (S.winters) they stay open.
-// In the normal game they are bought with sap (AUTOS, 0.103.0).
-const autoOpen = S => autoHome(S) ? S.au.grow > 0 : S.sec >= 1 || S.winters > 0 || !!S.told.auto || brings(S, 'roots');        // told.auto: a first life from before 0.5.0 whose growths grew by themselves keeps that
-const growsSelf = (S, i) => isOpen(S, i) && (autoHome(S) ? autoOn(S, 'grow') : autoOpen(S) || S.life.b.some((n, j) => j > i && n > 0));   // before the Galleries, a growth buys those before it
-const autoGraftOpen = S => autoHome(S) ? S.au.roots > 0 : S.sec >= 2 || S.winters > 0 || S.autoGraft || brings(S, 'roots');     // with the Galleries in the normal game (owner's pick, 2026-12-26), in a turning with the Bark. On since before 0.5.0: it stays until it is switched off
-const autoMemOpen = S => autoHome(S) ? S.au.mem > 0 : S.sec >= 5 || S.winters > 0 || S.autoMem || brings(S, 'grafts');         // the same: 0.5.0 to 0.7.0 opened it with the Bark
-const autoRetOpen = S => autoHome(S) ? S.au.ret > 0 : S.sec >= 6 || S.winters > 0 || brings(S, 'grafts');   // with Half of each memory won, a later turning has them from its first possible return (owner's pick, 2026-12-25): echoes spend themselves there too, so each return brings something at once (all 23 turnings with visits: 22.0 days in place of 26.3).
-const autoBarkOpen = S => autoHome(S) ? S.au.bark > 0 : S.sec >= 3 || S.winters > 0 || brings(S, 'bark');
-const autoMindOpen = S => !autoHome(S) || S.au.mind > 0, autoCrewOpen = S => !autoHome(S) || S.au.crew > 0;   // the switches for studies and K-7s
+// What runs by itself is bought with sap, at home and in every stray turning alike (AUTOS, 0.103.0 and 0.108.0)
+const growsSelf = (S, i) => isOpen(S, i) && autoOn(S, 'grow');
+const autoOpen = S => S.au.grow > 0, autoGraftOpen = S => S.au.roots > 0, autoMemOpen = S => S.au.mem > 0, autoRetOpen = S => S.au.ret > 0, autoBarkOpen = S => S.au.bark > 0, autoMindOpen = S => S.au.mind > 0, autoCrewOpen = S => S.au.crew > 0, autoHuskOpen = S => S.au.husk > 0;
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
 const studyFull = (S, id) => S.study[id] >= topLv(S, SB[id]);
 const studyCost = (S, id) => Math.floor(SB[id].base * Math.pow(SB[id].g, S.study[id]));
@@ -689,7 +684,6 @@ const thornPow = powers(THORN.lv), thorn = (S, id) => THORN[id] * Math.pow(CB.ne
 const thornXp = l => THORN.xp * Math.pow(THORN.xpG, l);
 const huskOpen = S => watchOpen(S) && !hiveLoose(S);      // once the hive is gone the Thorns need no more strength
 const huskAt = (x, l) => Math.floor(x.base * Math.pow(x.g, l) + 1e-9), huskCost = (S, id) => huskAt(HB[id], S.fight.up[id]);
-const autoHuskOpen = S => autoHome(S) ? S.au.husk > 0 : turnSelf(S);   // with the Watch since 0.54.0, and the Eddy leaves it: Tessaly, where it came before, waits for the hive now, and Thorns without new strength took 39 h to orbit in place of 31. Inside a stray turning it is there from the first fight, once one has been won
 const mapped = S => S.trial !== '' || S.scan >= SCAN_ALL;
 const scanning = S => S.trial === '' && crossed(S) && S.scan < SCAN_ALL;
 const scansDone = S => { let n = 0, t = S.scan; while (n < SCANS.length && t >= SCANS[n].min * 60000) t -= SCANS[n++].min * 60000; return n; };   // how many are finished
@@ -741,7 +735,7 @@ function corePlace(S, id){
   if (!Object.hasOwn(CB, id) || !coreOpen(S, id) || S.core[id] >= CORE_MAX || S.pts < coreCost(S, id)) return false;
   S.pts -= coreCost(S, id); S.core[id]++; return true;
 }
-// In the normal game core memories go like echoes (owner's pick, 2026-12-30): one level of each place, from the dearest to the cheapest, by the prices at the start of the round. At the same price the later place comes first.
+// Core memories go like echoes (owner's pick, 2026-12-30): one level of each place, from the dearest to the cheapest, by the prices at the start of the round. At the same price the later place comes first.
 // The places marked late join a round only as long as they stay CORE_LATE behind the highest of the others, or once nothing else can be paid for. Without that orbit took 6.76 h in place of 6.28 (always open). Returns how many were placed
 function coreRound(S){
   if (!coreNext(S)) return 0; let n = 0;
@@ -749,8 +743,8 @@ function coreRound(S){
   rounds(1, () => open.filter(x => !x.late || !pays || S.core[x.id] + 1 + CORE_LATE <= top).reverse(), x => coreCost(S, x.id), x => { const ok = corePlace(S, x.id); if (ok) n++; return ok; });
   return n;
 }
-// Until nothing more can be placed. In a stray turning the lowest place next, by coreKey, as before 0.106.0
-function coreShare(S){ let n = 0; if (autoHome(S)) for (let k; (k = coreRound(S));) n += k; else for (let x; (x = coreNext(S)) && corePlace(S, x.id);) n++; return n; }
+// Until nothing more can be placed
+function coreShare(S){ let n = 0; for (let k; (k = coreRound(S));) n += k; return n; }
 function remember(S, id){
   if (!MB[id] || !memOpen(S, id) || S.lock === 'grafts' || S.mem[id] >= topLv(S, MB[id]) || S.echoes < memCost(S, id)) return false;
   S.echoes -= memCost(S, id); S.mem[id]++; return true;
@@ -772,16 +766,10 @@ function barkNext(S){   // this runs at every wound, so the quick questions come
   }
   return a;
 }
-function spendDead(S){ for (let x; (x = barkNext(S)) && mendBuy(S, x.id);); }
-// Husks in the other order, the cheapest first: that keeps the three strengths of the Thorns level (measured so for the pick)
-// But hooks count as if they cost HOOK_FIRST of their price, so they run about nine levels ahead: the strike is what a won ground waits for (owner's pick, 2026-12-27). Since 0.79.0 plates and salve strengthen it too, and the way to orbit is as long with any share from .1 to 1
-const HOOK_FIRST = .2, huskWeight = (S, id) => huskCost(S, id) * (id === 'hook' ? HOOK_FIRST : 1);
-const huskNext = S => HUSKS.reduce((a, x) => S.fight.up[x.id] < x.max && huskOpen(S) && (!a || huskWeight(S, x.id) < huskWeight(S, a.id)) ? x : a, null);
 function huskBuy(S, id){
   if (!Object.hasOwn(HB, id) || !huskOpen(S) || S.fight.up[id] >= HB[id].max || S.fight.husk < huskCost(S, id)) return false;
   const W = S.fight, was = thorn(S, 'hp'); W.husk -= huskCost(S, id); W.up[id]++; if (W.hp > 0) W.hp += thorn(S, 'hp') - was; return true;   // new plates bring their strength with them (hp 0 is whole, or resting)
 }
-function spendHusks(S){ for (let x; (x = huskNext(S)) && huskBuy(S, x.id);); }
 // Which husk upgrade would carry the Thorns furthest from the start of the ground they stand on: on a copy of the fight all husks at hand go into one of them, and the Thorns fight until they fall.
 // With too few for any, as many as the dearest next level costs. The report after time away names it
 const TRY_MAX = 20000;
@@ -791,7 +779,7 @@ function huskBest(S){
   for (const x of list) {
     const T = {...S, fight:{...S.fight, up:{...S.fight.up}, husk:have, st:0, k:0, hp:0, eh:0, rest:0}}, W = T.fight, falls = W.falls;
     if (!huskBuy(T, x.id)) continue; while (huskBuy(T, x.id));
-    let far = 0; for (let n = 0; n < TRY_MAX && W.falls === falls && !hiveLoose(T); n++) { far = W.kills + 1 - (W.eh || foeNow(T).hp) / foeNow(T).hp; watchTick(T, false); }
+    let far = 0; for (let n = 0; n < TRY_MAX && W.falls === falls && !hiveLoose(T); n++) { far = W.kills + 1 - (W.eh || foeNow(T).hp) / foeNow(T).hp; watchTick(T); }
     if (far > most) { most = far; best = x; }
   }
   return best;
@@ -802,9 +790,8 @@ function memAsk(S){
   const now = {S, mem:S.mem, trial:S.trial, echoes:S.echoes, sec:S.sec, kindled:S.kindled, early:S.early, lock:S.lock, far:farOpen(S), ret:retOpen(S), lone:S.lone.length, won:roundsWon(S)};
   let same = true; for (const k in now) if (memWas[k] !== now[k]) { same = false; memWas[k] = now[k]; } return !same;
 }
-function autoSpend(S){ if (autoHome(S)) return; if (S.autoMem && autoMemOpen(S) && memAsk(S)) { spendEchoes(S); memWas.echoes = S.echoes; } if (S.autoBark && autoBarkOpen(S)) spendDead(S); }   // what is switched on spends what is there
-// In the normal game: one of each at every pulse, as often as the level says
-function homeSpend(S){
+// What is switched on: one of each at every pulse, as often as the level says
+function autoSpend(S){
   autoAll(S); if (S.pts > 0 && autoOn(S, 'core')) coreRound(S);
   if (autoOn(S, 'mem') && memAsk(S)) { rounds(S.au.mem, () => MEMORY.filter(m => memOpen(S, m.id) && S.mem[m.id] < topLv(S, m)), m => memCost(S, m.id), m => remember(S, m.id)); memWas.echoes = memNext(S) ? -1 : S.echoes; }   // -1: something is left for the next pulse
   if (autoOn(S, 'bark') && barkNext(S)) rounds(S.au.bark, () => BARK.filter(x => barkOpen(S, x.id) && !barkDone(S, x.id)), x => barkCost(S, x.id), x => mendBuy(S, x.id));
@@ -813,9 +800,9 @@ function homeSpend(S){
 // With the move-on switch the study without a last level waits while another can rise: a level of it takes days in the end
 const studyLast = (S, id) => S.move && SB[id].last === true && studySort(S).some(x => !x.last);
 // Points go into the chosen study until they run out or it is full; the rest wait, and none are lost while this seedling lives.
-// n: how many levels of each study may be bought at once by the automation of the normal game. What is left goes into the study at the desk, and what would finish one more level waits for the next pulse
+// n: how many levels of each study may be bought at once by the automation. What is left goes into the study at the desk, and what would finish one more level waits for the next pulse
 function studyFlow(S, n = 0){
-  const L = S.life; if (S.lock === 'mind') return; const auto = S.move && autoHome(S);
+  const L = S.life; if (S.lock === 'mind') return; const auto = S.move;
   if (auto && n > 0 && L.pts > 0 && STUDIES.some(x => studyTakes(S, x.id) && studyCost(S, x.id) - S.put[x.id] <= L.pts)) rounds(n, () => studySort(S).filter((x, i, a) => !x.last || a.every(y => y.last)), x => studyCost(S, x.id) - S.put[x.id], x => {
     const c = studyCost(S, x.id) - S.put[x.id]; if (L.pts < c) return false; L.pts -= c; S.put[x.id] = 0; S.study[x.id]++; if (S.desk === x.id) S.desk = ''; return true;
   });
@@ -823,7 +810,7 @@ function studyFlow(S, n = 0){
   while (L.pts > 0 && studyTakes(S, S.desk)) {
     const id = S.desk, need = studyCost(S, id) - S.put[id];
     if (L.pts < need) { S.put[id] += L.pts; L.pts = 0; break; } if (auto) break;
-    L.pts -= need; S.put[id] = 0; S.study[id]++; if (S.move) studyNext(S); else if (autoHome(S) && !S.au.mind) { S.desk = ''; break; }   // before its automation research stops after every level, and the points wait for a tap (owner's pick, 2026-12-30)
+    L.pts -= need; S.put[id] = 0; S.study[id]++; if (!S.au.mind) { S.desk = ''; break; }   // before its automation research stops after every level, and the points wait for a tap (owner's pick, 2026-12-30)
   }
   if (L.pts > 0 && codesOpen(S)) { const x = Math.min(L.pts, CODES_P - S.codes); S.codes += x; L.pts -= x; }
 }
@@ -839,30 +826,40 @@ function studyAll(S, look){
   return n;
 }
 const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listening roots come with returns
-// Seedlings that are grown go to the chosen post, or to all when sharing is on, evenly but for BEHIND; without either they wait, and none is lost.
-// The chosen post takes them until it is AHEAD of the emptiest one, sharing by the last return likewise; then they go where the fewest are.
-const crewLast = S => POSTS.some(x => S.crewWas[x.id] > 0);      // has there been a return with K-7s at work?
-function crewFlow(S, n = Infinity){   // n: how many may go now
-  if (S.lock === 'gardens' || S.sec < 4) return;   // K-7s that stayed through the Eddy may wait before the Gardens are open again
-  while (n-- > 0 && S.free > 0 && crewAll(S) - S.free < crewWork(S)) {
-    if (!S.share && !(S.post && postOpen(S, S.post))) return;
-    const open = POSTS.filter(x => postOpen(S, x.id)), few = open.reduce((a, x) => S.crew[x.id] < S.crew[a.id] ? x : a).id, lag = x => S.crew[x.id] + (x.late ? BEHIND : 0), room = id => S.crew[id] < S.crew[few] + AHEAD;
-    const id = S.share ? S.asLast && crewLast(S) ? crewNext(S, open.filter(x => room(x.id))) : open.reduce((a, x) => lag(x) < lag(a) ? x : a).id : room(S.post) ? S.post : few;
-    S.free--; S.crew[id]++;
-  }
+// K-7s go like root points (0.108.0, owner): a hand places each at a post and takes it back, S.posted keeps the order, and the automation lays down the order of the last time through the Eddy (S.postPlan),
+// one at a pulse for each of its levels. Where that order ends the others wait, and none is lost. Both orders are a digit for each K-7, its place in POSTS: a new post goes at the end of that list.
+// The first one of the order that has nobody yet; a post that is not open is passed over and keeps its places
+function crewNext(S){
+  const left = POSTS.map(x => S.crew[x.id]); for (const d of S.postPlan) if (left[d] > 0) left[d]--; else if (postOpen(S, POSTS[d].id)) return POSTS[d].id; return '';
 }
-// Like the last return: the next K-7 goes to the post that is furthest behind its share of then. Without a share a post gets one only when no other has room.
-function crewNext(S, list){ const want = x => S.crewWas[x.id] / (S.crew[x.id] + 1); return list.reduce((a, x) => want(x) > want(a) || (want(x) === want(a) && S.crew[x.id] < S.crew[a.id]) ? x : a).id; }
-function sendTo(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id) || (S.lock === 'gardens' && S.post !== id)) return false; S.post = S.post === id ? '' : id; S.share = false; crewFlow(S); return true; }   // a second tap: new ones wait, also under ward-lock
-function shareOut(S){ if (autoHome(S) ? !S.au.crew : S.sec < 4) return false;   /* at home also while the Gardens are closed after the Eddy */ S.share = !S.share; S.post = ''; if (!autoHome(S)) crewFlow(S); return true; }   // in the normal game they go with the pulses
-// All K-7s laid out anew by the choice that stands: the chosen post, evenly, or like the last return (owner's pick, 2026-12-23). null without a choice.
-// The next K-7 keeps its share of the way (0.79.0): moved to one of the posts that hurry it just before it stands up, all would else hurry it for nothing but taps.
-// Moved to the listening roots just before a return and back after it they would bring more echoes for nothing but taps. So whoever is new there after a move counts from the return after next.
-function crewPlan(S){ if (S.sec < 4 || !(S.share || S.post)) return null; const T = Object.assign({}, S, {crew:zero(POSTS), free:crewAll(S)}); crewFlow(T); return T.free > Math.max(0, crewAll(S) - crewWork(S)) ? null : T.crew; }
-const crewMoves = (S, to) => !!to && POSTS.some(x => to[x.id] !== S.crew[x.id]);      // would laying them out anew change anything?
-function moveCrew(S){
-  const to = crewPlan(S), was = crewHeard(S), n = crewAll(S), need = tendReq(S); if (!crewMoves(S, to)) return false;
-  S.crew = to; S.free = 0; S.free = n - crewAll(S); S.tp = Math.floor(S.tp * tendReq(S) / need); S.late = Math.max(0, to.hush - was); return true;
+const crewRoom = S => S.free > 0 && S.sec >= 4 && S.lock !== 'gardens' && crewAll(S) - S.free < crewWork(S);
+const postRoom = (S, id) => S.crew[id] < Math.min(...POSTS.filter(x => postOpen(S, x.id)).map(x => S.crew[x.id])) + AHEAD;
+// Taking a K-7 back and placing it again must not pay. The next one keeps its share of the way (0.79.0), or all would hurry it just before it stands up. And one that was elsewhere in this life brings echoes at the listening roots only from the return after next.
+// back: how many of those waiting were taken back; out: how many of them the listening roots may have again at once: a slip put right, and never one that has worked elsewhere since
+function station(S, id){
+  const need = tendReq(S); S.free--; S.crew[id]++; S.posted += POSTS.indexOf(PB[id]);
+  if (S.back > 0) { S.back--; if (id === 'hush') { if (S.out > 0) S.out--; else S.late++; } S.tp = Math.floor(S.tp * tendReq(S) / need); S.out = Math.min(S.out, S.back); }
+}
+function postK7(S, id){ if (!Object.hasOwn(PB, id) || !postOpen(S, id) || !crewRoom(S) || !postRoom(S, id)) return false; station(S, id); return true; }
+function unpostK7(S, id){   // the last one placed there
+  if (!Object.hasOwn(PB, id) || S.lock === 'gardens' || !(S.crew[id] > 0)) return false;
+  const need = tendReq(S), i = S.posted.lastIndexOf(POSTS.indexOf(PB[id])); S.posted = S.posted.slice(0, i) + S.posted.slice(i + 1); S.crew[id]--; S.free++; S.back++;
+  if (id === 'hush') { if (S.late > 0) S.late--; else S.out++; } S.tp = Math.floor(S.tp * tendReq(S) / need); return true;
+}
+function clearCrew(S){ let n = 0; for (const x of POSTS) while (unpostK7(S, x.id)) n++; return n > 0; }
+const crewDone = {posted:null, plan:null, open:0};   // the order had nobody more to send for this state: K-7s can wait for hours, as root points do (planDone)
+function crewFlow(S){
+  if (!S.share || !S.au.crew || !crewRoom(S)) return; let open = 0; for (let i = 0; i < POSTS.length; i++) if (postOpen(S, POSTS[i].id)) open += 1 << i;
+  if (crewDone.posted === S.posted && crewDone.plan === S.postPlan && crewDone.open === open) return;
+  for (let n = S.au.crew; n > 0 && crewRoom(S); n--) { const id = crewNext(S); if (!id) { Object.assign(crewDone, {posted:S.posted, plan:S.postPlan, open}); return; } station(S, id); }
+}
+function shareOut(S){ if (!S.au.crew) return false; S.share = !S.share; return true; }   // also while the Gardens are closed after the Eddy
+// The order the next time through follows: that of this one. Where the Eddy comes by itself it only grows, as for roots (keepPlan), or a short time through would cut it
+function postOrder(S){ if (!S.posted) return S.postPlan; if (!(S.autoEddy && eddySelf(S) || orderOn(S))) return S.posted; const left = POSTS.map(x => S.crew[x.id]); return (S.posted + [...S.postPlan].filter(d => !(left[d]-- > 0)).join('')).slice(0, ORDER_MAX); }
+// An order read from a save: as many of each post as stand there. What it lacks comes at its end, one to each post in turn, and so does the whole of it for a save from before 0.108.0
+function orderFrom(t, crew){
+  const left = POSTS.map(x => crew[x.id]); let o = ''; if (typeof t === 'string') for (const d of t) if (left[d] > 0) { left[d]--; o += d; }
+  while (left.some(n => n > 0)) left.forEach((n, i) => { if (n > 0) { left[i]--; o += i; } }); return o;
 }
 function mendBuy(S, id){
   if (!BB[id] || S.lock === 'bark' || !barkOpen(S, id) || barkDone(S, id) || S.dead < barkCost(S, id)) return false;
@@ -874,20 +871,18 @@ function doReturn(S){
   S.echoes += e; S.echoesAll += e; S.returns++; S.rise++;
   S.hist.unshift({n:S.returns, e, r:rings(S), ms:L.ms, sap:L.made}); S.hist.length = Math.min(S.hist.length, 20);
   if (L.made >= SECTIONS[TESSALY].at / sapU(S)) S.held = true;   // the list above forgets a life after twenty more
-  if (!resting(S)) autoSpend(S);               // before the new life starts, so Pod reserve counts for it
-  if (S.free < crewAll(S) && !(S.share && S.asLast && crewLast(S))) S.crewWas = Object.assign({}, S.crew);   // while they follow a return its shares stand: posts filled by those shares would drift further at every return. Where nobody stood at a post, as when the posts are left alone, there are no shares to keep, and those from before stand
-  S.late = 0; endLife(S); S.life.pts = L.pts; return e;   // study points still waiting stay (owner's pick, 2026-12-30); the Eddy takes them
+  S.late = 0; S.out = S.back; endLife(S); S.life.pts = L.pts; return e;   // study points still waiting stay (owner's pick, 2026-12-30); the Eddy takes them. Those taken back go on waiting: placed again they give back the way they won for the next one, and at the listening roots they count, as whoever was moved there before the return does
 }
 function endLife(S){
   const L = S.life;
-  if (L.order.length) S.plan = S.follow && S.autoRet && autoRetOpen(S) ? keepPlan(S, L.order) : fireRests(S) ? keepCoal(S.plan, L.order) : L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
+  if (L.order.length) S.plan = S.autoRet && autoRetOpen(S) ? keepPlan(S, L.order) : fireRests(S) ? keepCoal(S.plan, L.order) : L.order.slice();   // a life that ends without roots leaves the setup before it. Where the points of this life stand, in the order they were placed
   S.life = newLife(S); S.acc = 0;
 }
 // Through the Eddy: a new game, but for what the memory core keeps and what is only counted. The choices (switches, posts, speed, stored time) stay as they are.
-const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'years', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'follow', 'plan',
-  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'asLast', 'crewWas', 'post', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'autoAll', 'autoCore', 'eddyBy', 'autoSite', 'au', 'lean', 'scan', 'land'];
+const SHIELDED = ['big', 'at', 'ms', 'sapAll', 'deadAll', 'echoesAll', 'best', 'done', 'buds', 'pts', 'core', 'coreSec', 'winters', 'high', 'log', 'years', 'told', 'bank', 'pace', 'buy', 'due', 'run', 'plan',
+  'auto', 'autoGraft', 'autoMem', 'autoBark', 'autoRet', 'share', 'move', 'postPlan', 'desk', 'fixed', 'feats', 'autoHusk', 'won', 'lone', 'trial', 'beside', 'tries', 'trips', 'fast', 'autoEddy', 'autoNext', 'autoAll', 'autoCore', 'eddyBy', 'autoSite', 'au', 'lean', 'scan', 'land'];
 // The rest of the save starts over. Every entry stands in one of the two lists (tests/rules.test.js), so a new one is never wiped or kept by accident.
-const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock', 'site'];
+const CLEARED = ['v', 'acc', 'returns', 'rise', 'echoes', 'sec', 'dead', 'wounds', 'wp', 'mem', 'bark', 'study', 'put', 'sp', 'fire', 'burn', 'codes', 'kindled', 'blaze', 'crew', 'late', 'back', 'out', 'posted', 'free', 'tp', 'early', 'hist', 'fight', 'held', 'life', 'trip', 'lock', 'site'];
 // What a time through has come to, besides its marks (owner's wish, 2026-12-24): how long it lasted, returns, the last step of the fire, core memories set, best sap, K-7s, falls of the Thorns, what was left alone.
 // Everything but best and left is counted from the Eddy on anyway. set: the core memories. In the larger unit three digits would not be the three that are shown
 const tripStats = (S, set = 0) => ({ms:S.ms - S.trip.from, ret:S.rise, step:S.blaze, set, best:+S.trip.best.toPrecision(S.big ? 6 : 3), k7:crewAll(S), falls:S.fight.falls, ...(S.trip.left ? {left:S.trip.left} : {})});
@@ -895,14 +890,14 @@ function doWinter(S){
   if (!winterCan(S)) return 0; leaveSite(S); const b = winterGain(S), trip = newTrip(S.ms, S.winters + 1);
   if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t, s:tripStats(S, b)}); S.trips.length = Math.min(S.trips.length, TRIPS); }
   S.high = Math.max(S.high, yearSteps(S)); if (winterPays(S)) S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
+  S.postPlan = postOrder(S);   // and the order of its K-7s
   const was = Object.assign({}, S); Object.assign(S, newGame(S.at, S.big)); SHIELDED.forEach(k => S[k] = was[k]); S.trip = trip;
   S.sec = Math.min(was.sec, keptSec(S));   // the pages kept so far stay open
   GROWTHS.forEach(x => { if (x.mem) S.mem[x.mem] = 1; });   // KEEP_GROWTHS: from the first time on
   if (S.winters >= KEEP_BARK) { S.wounds = HULL; S.bark = was.bark; }
   if (codesKept(S)) S.codes = CODES_P;
   if (S.winters >= KEEP_MIND) S.study = was.study;
-  if (keeps(S, KEEP_CREW)) { S.crew = was.crew; S.free = was.free; }
-  if (S.post && PB[S.post].ret && !retOpen(S)) { S.post = ''; S.share = !autoHome(S) || S.au.crew > 0; }   // its post is closed until the tenth K-7, and nine would wait: they share out
+  if (keeps(S, KEEP_CREW)) { S.crew = was.crew; S.free = was.free; S.posted = was.posted; }
   if (keeps(S, KEEP_MEM)) MEMORY.forEach(x => { if (!x.open) S.mem[x.id] = was.mem[x.id]; });
   if (keeps(S, KEEP_FIRE)) { S.fire = FIRE_MAX; S.kindled = true; }
   hiveGone(S);
@@ -912,7 +907,7 @@ function doWinter(S){
   setFree(S); return b;
 }
 const hiveGone = S => { if (S.sec >= WATCH && keeps(S, KEEP_HIVE)) S.fight.g = GROUNDS.length; };   // asked when the Contested Boughs open: nothing has to be kept in the save for it
-// Outgrown: what a time through would set for new steps of the fire is set at once, and everything there is to place is placed evenly
+// Outgrown: what a time through would set for new steps of the fire is set at once, and the core points are placed
 function setFree(S){
   if (!keeps(S, FREE)) return; if (S.blaze > S.buds) { S.pts += stepSum(S.blaze) - stepSum(S.buds); S.buds = S.blaze; }
   coreShare(S);
@@ -920,34 +915,19 @@ function setFree(S){
 const studyFirst = id => !(SB[id].sec > 3) && !SB[id].ret;   // there as soon as WARDEN is
 
 /* ----- time ----- */
-// Growths that grow by themselves: the dearest one there is sap for, looking again after each. Equal prices: the higher growth.
+// Growths that grow by themselves: one of each there is sap for, the dearest first. Equal prices: the higher growth.
 const growAt = [];   // the prices of one round
 function autoGrow(S){
-  if (autoHome(S)) {
-    if (!autoOn(S, 'grow')) return;
-    for (let n = S.au.grow; n > 0; n--) {
-      let any = false; for (let i = 0; i < GROWTHS.length; i++) growAt[i] = isOpen(S, i) ? growCost(S, i) : Infinity;
-      for (;;) { let at = -1; for (let i = GROWTHS.length - 1; i >= 0; i--) if (growAt[i] <= S.life.sap && (at < 0 || growAt[i] > growAt[at])) at = i; if (at < 0) break; growAt[at] = Infinity; if (grow(S, at)) any = true; }   // what became too dear on the way is left out
-      if (!any) return;
-    }
-    return;
-  }
-  for (let n = 0; n < 600; n++) {
-    let at = -1, top = 0;
-    for (let i = GROWTHS.length - 1; i >= 0; i--) { const c = growCost(S, i); if (c <= S.life.sap && c > top && growsSelf(S, i)) { at = i; top = c; } }
-    if (at < 0) return; grow(S, at);
+  if (!autoOn(S, 'grow')) return;
+  for (let n = S.au.grow; n > 0; n--) {
+    let any = false; for (let i = 0; i < GROWTHS.length; i++) growAt[i] = isOpen(S, i) ? growCost(S, i) : Infinity;
+    for (;;) { let at = -1; for (let i = GROWTHS.length - 1; i >= 0; i--) if (growAt[i] <= S.life.sap && (at < 0 || growAt[i] > growAt[at])) at = i; if (at < 0) break; growAt[at] = Infinity; if (grow(S, at)) any = true; }   // what became too dear on the way is left out
+    if (!any) return;
   }
 }
-// Roots that place themselves share evenly: the lowest level next, the first in the list when equal. The two that bring sap (late) begin once the others are full:
-// sharing with them from the start took points from the Heartbeat and Listening roots, and orbit came 4 hours later (owner's pick, 2026-12-27).
+// Roots place themselves by the order of the last life alone (0.108.0, owner; sharing evenly went with it). Where it ends the points wait for a hand.
 const graftAuto = (S, id) => graftOpen(S, id) && !(id === 'coal' && fireRests(S));   // the Ember root does nothing on the lit tree until it is kindled
-// The root without a last level takes only what the others have no room for: shared evenly with them it made a life of 100 to 260 points weaker (cold review of 0.51.0). It comes after the late ones.
-const rootKey = (x, l) => (x.last ? 2000 : x.late ? 1000 : 0) + l;   // the lowest is next; no root has 1000 levels
-const graftNext = S => GRAFTS.reduce((a, x) => graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || rootKey(x, S.life.graft[x.id]) < rootKey(a, S.life.graft[a.id])) ? x : a, null);
-// When a root lies more than one level above the lowest (a new section brought one, or they were placed by hand), all points are shared out again,
-// so taking them back and placing them again by hand gains nothing.
-// Or they follow the last life (owner's pick, 2026-12-23): its points in the same order, each one that this life does not have yet.
-// Points it has no place for wait for the player, and what the player places is part of what the next life follows (owner, 2026-12-24).
+// Its points go down in the same order, each one that this life does not have yet, and what a hand places is part of what the next life follows (owner, 2026-12-23 and 2026-12-24).
 // While the lit tree waits for the codes the switch leaves the Ember root out. Its places in the plan stay, so that it finds them again after the kindling (cold review of 0.22.0).
 function keepCoal(plan, order){
   const o = order.slice(); if (!o.includes('coal')) plan.forEach((id, i) => { if (id === 'coal') o.splice(i, 0, id); });
@@ -969,17 +949,11 @@ function planNext(S){
   }
   return shut ? null : end;
 }
-// Extra points wait for the player, but once every other root is full they go into the one without a last level (owner's pick "Into the Plumb root by themselves", 2026-12-25). n: at most so many points in all
-function plumbRest(S, n){ if (graftPts(S) >= 1 && graftOpen(S, 'below') && GRAFTS.every(x => x.last || S.life.graft[x.id] >= x.max)) while (graftAll(S) < n && graft(S, 'below')); }
-// Choosing to follow lays the roots out anew, as if it had been so from the start of this life. Switched on while they follow (keep), what was placed past the last life's order stays as far as there are points.
-function layRoots(S, keep){
-  if (!S.autoGraft || S.lock === 'roots') return; const n = resting(S) || autoHome(S) ? graftAll(S) : Infinity;   // while automatic buying rests, only the points already placed move. In the normal game too: the others come with the pulses
-  if (!(S.follow && S.plan.length)) { if (n === Infinity) shareRoots(S); return; }
-  if (keep && resting(S)) return;   // the pulse after the rest lays what the order still lacks
-  freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n); plumbRest(S, n);
-  if (keep) was.forEach(id => { if (++seen[id] > S.life.graft[id]) graft(S, id); });
+// The switch turned on: what was placed past the order of the last life stays as far as there are points
+function layRoots(S){
+  if (!S.autoGraft || S.lock === 'roots' || resting(S)) return; const n = graftAll(S);   // only the points already placed move, the others come with the pulses. The pulse after a rest lays what the order still lacks
+  freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n); was.forEach(id => { if (++seen[id] > S.life.graft[id]) graft(S, id); });
 }
-function followRoots(S, on){ if (S.follow === on) return; S.follow = on; layRoots(S); }   // the choice that already stands moves nothing
 const planDone = {order:null, n:0, plan:null, open:0};   // the plan had nothing more to give for this state: points can wait for hours, and asking at every pulse made a week away take twice as long
 // The tree was lit in this life: the Ember root's points are free again, all others stay, and the plan keeps its places for the kindling
 function freeCoal(S){
@@ -994,22 +968,14 @@ function followPlan(S, n){
   freeCoal(S);
   for (; n > 0 && graftPts(S) >= 1; n--) { const x = planNext(S); if (!x) { Object.assign(planDone, {order:L.order, n:L.order.length, plan:S.plan, open}); return; } graft(S, x.id); }
 }
-function shareRoots(S){
-  if (S.lock === 'roots') return; const home = autoHome(S);   // there: one to each root and level of the automation. Points only laid out anew go at once
-  if (S.follow && S.plan.length) {
-    if (!home) { followPlan(S, Infinity); plumbRest(S, Infinity); return; } if (graftPts(S) < 1 && !GRAFTS.some(x => S.life.graft[x.id] && !graftAuto(S, x.id))) return;
-    const most = graftAll(S) + S.au.roots * GRAFTS.filter(x => graftAuto(S, x.id)).length; followPlan(S, most - graftAll(S)); plumbRest(S, most); return;
-  }
-  let low = Infinity, top = 0, stray = false, n = 0; const was = graftAll(S);   // one round over the list: this runs on every pulse
-  for (const y of GRAFTS) { const l = S.life.graft[y.id], may = graftAuto(S, y.id); if (may) n++; if (l && rootKey(y, l) > top) top = rootKey(y, l); if (!may) { if (l) stray = true; } else if (l < y.max && rootKey(y, l) < low) low = rootKey(y, l); }
-  if (low < Infinity && (top > low + 1 || stray)) clearGrafts(S);
-  for (let x, m = home ? was + S.au.roots * n - graftAll(S) : Infinity; m-- > 0 && graftPts(S) >= 1 && (x = graftNext(S));) graft(S, x.id);
+function shareRoots(S){   // one point at a pulse for each level of the automation
+  if (S.lock === 'roots' || graftPts(S) < 1 && !GRAFTS.some(x => S.life.graft[x.id] && !graftAuto(S, x.id))) return; followPlan(S, S.au.roots);
 }
 // What a bar that has filled carries over: never more than this pulse brought, so nothing carries over while a pulse counts once,
 // also when an upgrade has just made the bar shorter.
 const over = (have, need, K) => Math.min(have - need, K - 1);
 // One second of the watch
-function watchTick(S, auto){
+function watchTick(S){
   const W = S.fight; if (W.rest > 0) { W.rest--; return; }
   const f = foeNow(S), hp = thorn(S, 'hp'), mend = thorn(S, 'mend'); if (W.eh <= 0 || W.eh > f.hp) W.eh = f.hp; if (W.hp <= 0 || W.hp > hp) W.hp = hp;
   W.eh -= thorn(S, 'atk');
@@ -1018,7 +984,6 @@ function watchTick(S, auto){
     while (W.xp >= thornXp(W.lv)) { W.xp -= thornXp(W.lv); W.lv++; }
     if (++W.k >= PACK) { W.k = 0; if (++W.st >= WAVES) { W.st = 0; W.g++; S.won = Math.max(S.won, W.g); } }
     if (hiveLoose(S)) { W.hp = 0; }
-    if (auto) spendHusks(S);
     if (hiveLoose(S)) return;
   }
   W.hp = Math.min(hp, W.hp - f.atk + mend);
@@ -1076,8 +1041,8 @@ function siteTick(S, auto){
   const W = S.site, r = siteRates(S); W.forage += r[0]; W.crystal += r[1]; W.wood += r[2];
   for (let i = 0; i < BUILDS.length; i++) {
     const id = BUILDS[i].id; if (W.left[id] > 0 && --W.left[id] === 0 && ++W.lv[id] >= ATTUNE) S.land.att[i] = true;
-    if (auto && W.left[id] === 0 && plantsSelf(S, i)) plantSite(S, i);
   }
+  if (auto) rounds(1, () => BUILDS.map((x, i) => i).filter(i => W.left[BUILDS[i].id] === 0 && plantsSelf(S, i) && buildOpen(S, i) && W.lv[BUILDS[i].id] < buildMax(S)), i => buildCost(S, i).reduce((a, x) => a + x, 0), i => plantSite(S, i));   // the dearest first (0.108.0, owner), by all it takes together
   if (wildLeft(S) > 0) {
     W.hit += guardPow(S); const n = STANDS.findIndex(x => x.id === S.land.stand);
     for (let i = 0; i < STANDS.length; i++) W.met[i] += ((n < 0 ? 1 / STANDS.length : +(i === n)) - W.met[i]) / LEARN_S;
@@ -1102,14 +1067,14 @@ const groundGain = S => Math.max(0, stepSum(siteSteps(S)) - stepSum(S.land.best)
 function leaveSite(S){ S.land.pts += groundGain(S); S.land.best = Math.max(S.land.best, siteSteps(S)); }   // the site itself goes with everything the Eddy clears, until KEEP_SITE
 const groundCost = (S, id) => S.land.core[id] + 1;
 function groundPlace(S, id){ if (!GROUND.some(x => x.id === id) || S.land.pts < groundCost(S, id) || S.land.core[id] >= CORE_MAX) return false; S.land.pts -= groundCost(S, id); S.land.core[id]++; return true; }
-function groundShare(S){ let n = 0; for (;;) { const x = GROUND.reduce((a, b) => S.land.core[b.id] < S.land.core[a.id] ? b : a); if (!groundPlace(S, x.id)) return n; n++; } }
+// One of each, from the dearest to the cheapest, and again until nothing can be paid for (0.108.0, owner). At the same price the earlier one comes first
+function groundShare(S){ let n = 0; for (let was = -1; was !== n;) { was = n; rounds(1, () => GROUND, x => groundCost(S, x.id), x => { const ok = groundPlace(S, x.id); if (ok) n++; return ok; }); } return n; }
 
 // Every whole second of S.ms since the last pulse, so time cut into pieces of any size gives the same fight
-function watch(S, hold){
-  if (!watchOpen(S)) return; const W = S.fight, now = Math.floor(S.ms / 1000), auto = !hold && !autoHome(S) && S.autoHusk && autoHuskOpen(S);
+function watch(S){
+  if (!watchOpen(S)) return; const W = S.fight, now = Math.floor(S.ms / 1000);
   let n = W.s < 0 ? 0 : now - W.s; W.s = now;
-  if (auto && n > 0) spendHusks(S);   // also what was saved up before the switch, or while buying rested
-  for (; n > 0 && !hiveLoose(S); n--) for (let q = practised(S) ? PRACTISED : 1; q > 0 && !hiveLoose(S); q--) { watchTick(S, auto); if (!practised(S)) break; }   // on a ground never won before a second is one blow again, also in the second it begins
+  for (; n > 0 && !hiveLoose(S); n--) for (let q = practised(S) ? PRACTISED : 1; q > 0 && !hiveLoose(S); q--) { watchTick(S); if (!practised(S)) break; }   // on a ground never won before a second is one blow again, also in the second it begins
 }
 // The marks of this time through, looked at after every pulse, and what was left alone on the way
 function markTrip(S){
@@ -1120,21 +1085,12 @@ function markTrip(S){
 }
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 // hold: nothing buys itself on this pulse; what is there waits for the next one that may
-// Each switch turns itself on in the pulse it opens in (owner's pick, 2026-12-27), once for each game: after that it stands as the player leaves it. The Eddy's (S.autoEddy) does so too since 0.100.0 (owner, 2026-12-29), on the way to the first Tessaly. The one for the next turning (S.autoNext) starts off: it decides where she goes.
-// Those a turning gets from the core stand as at home. After the Eddy studies and K-7s wait for their sections again, and that is no opening. Asked at every pulse, so it is a number with a bit for each
-const switchesOpen = S => autoHome(S) ? 0 : (autoGraftOpen(S) ? 1 : 0) + (autoBarkOpen(S) ? 2 : 0) + (studyOpen(S) || S.winters > 0 || brings(S, 'mind') ? 4 : 0) + (S.sec >= 4 || S.winters > 0 || brings(S, 'gardens') ? 8 : 0)
-  + (autoMemOpen(S) ? 16 : 0) + (autoRetOpen(S) ? 32 : 0) + (autoHuskOpen(S) ? 64 : 0);
-function switchOn(S, was){
-  const now = switchesOpen(S) & ~was; if (!now) return;
-  if (now & 1) S.autoGraft = true; if (now & 2) S.autoBark = true; if (now & 4) S.move = true; if (now & 8 && !S.post) S.share = true;
-  if (now & 16) S.autoMem = true; if (now & 32) S.autoRet = true; if (now & 64) S.autoHusk = true;
-}
 function pulse(S, hold){
-  const L = S.life, K = pulseN(S), open = switchesOpen(S); let kin = false;
-  watch(S, hold); siteRun(S, hold);
+  const L = S.life, K = pulseN(S);
+  watch(S); siteRun(S, hold);
   if (!hold) autoGrow(S);
   meetFeats(S);   // after the growths that buy themselves, so buying by hand meets none sooner
-  if (!hold && S.autoGraft && (autoHome(S) ? S.au.roots > 0 : autoOpen(S))) shareRoots(S);
+  if (!hold && autoOn(S, 'roots')) shareRoots(S);
   const ring = ringMult(S), mult = growMult(S);   // the same for every growth, so worked out once
   for (let i = GROWTHS.length - 1; i > 0; i--) if (L.n[i]) L.n[i - 1] = Math.min(1e300, L.n[i - 1] + K * (L.n[i] * GROWTHS[i].rate * ring * mult));   // as in makes
   const inc = K * makes(S, 0); L.sap += inc; L.made += inc; S.sapAll += inc;
@@ -1145,10 +1101,10 @@ function pulse(S, hold){
   if (L.made > S.best) S.best = L.made;
   if (S.sec >= 2) {   // the shortest wound takes 10 pulses and a pulse can count hundreds of times, so one pulse can finish many
     const need = woundPulses(S.bark.hands); S.wp += K;
-    if (S.wp >= need) { const q = Math.min(Math.floor(S.wp / need), Math.ceil(K / need)), d = q * woundYield(S); S.wp = over(S.wp, q * need, K); S.wounds += q; S.dead += d; S.deadAll += d; if (!hold) autoSpend(S); }
+    if (S.wp >= need) { const q = Math.min(Math.floor(S.wp / need), Math.ceil(K / need)), d = q * woundYield(S); S.wp = over(S.wp, q * need, K); S.wounds += q; S.dead += d; S.deadAll += d; }
   }
   if (S.sec >= 4 && crewAll(S) < crewMax(S)) { const need = tendReq(S); S.tp += K; if (S.tp >= need) { S.tp = over(S.tp, need, K); S.free++; } }
-  if (S.free > 0) crewFlow(S, S.share && autoHome(S) ? S.au.crew : Infinity);   // at every pulse: once the ward-lock is lifted those who waited go to work, also when no more can grow
+  if (S.free > 0) crewFlow(S);   // at every pulse: once the ward-lock is lifted those who waited go to work, also when no more can grow
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S, S.au.mind); }   // with many levels of the core, or groups finished, one pulse can fill it more than once, as at the Bark
   const was = S.sec;
   while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at / sapU(S) && !(L.pulses >= n.pulses) && !(n.id === 'tessaly' && S.held)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && (!hiveLoose(S) || (S.winters < TIMES && !hasCrossed(S))))) break; S.sec++; }
@@ -1160,9 +1116,8 @@ function pulse(S, hold){
     if (!burning(S)) S.burn = 0;
     if (S.blaze > lit) setFree(S);
   }
-  if (fireRests(S) && S.codes >= CODES_P) { S.kindled = true; kin = true; }
-  switchOn(S, open); if (!hold && autoHome(S)) homeSpend(S);
-  if ((S.sec > was || kin) && !hold) autoSpend(S);   // a new section can put something new up for sale
+  if (fireRests(S) && S.codes >= CODES_P) { S.kindled = true; }
+  if (!hold) autoSpend(S);
   if (S.sec >= 3) S.done = true;
   if (S.trial !== '' && shareOf(S, 'roots') < 1) growthsOpen(S);   // there no placing opens them
   markTrip(S);
@@ -1187,14 +1142,11 @@ function advance(S, ms, hold, see){
 }
 // The challenges. Both games are in one save, and only the open one runs; time passing is the open one's. Changing between them is as if one were saved and the other loaded.
 const trialOpen = S => S.trial === '' && (arrived(S) || S.lone.length > 0 || Object.keys(S.tries).length > 0);
-// What the first turning won brings (owner's pick, 2026-12-25): inside every later one the Eddy (S.autoEddy) and husks (S.autoHusk) can go by themselves. 
-// The normal game is asked, because a round doesn't count the others of its own part (counts). The two switches are one choice for both games, so whoever is laid away gets it too
-const turnWon = S => Object.keys(mainOf(S).tries || {}).length > 0, turnSelf = S => S.trial !== '' && turnWon(S);
-// In the normal game the same switch works from the Long Dark until she has reached Tessaly once (owner's pick, 2026-12-26). From then on going back is the player's choice alone. No turning can be won before that, so the switch never means both at once.
-const homeSelf = S => autoHas(S, 'eddy') && !hasCrossed(S) && (winterOpen(S) || S.winters > 0), eddySelf = S => turnSelf(S) || homeSelf(S);
-// A part's first round won brings its switch along into every later turning, on or off as it stands at home (owner's pick, 2026-12-25). With the one for Roots all growths buy themselves from the first Rootlet on
-const BRINGS = {roots:'autoGraft', bark:'autoBark', mind:'move', grafts:'autoMem', gardens:'share'};
-const brings = (S, page) => S.trial !== '' && !!(mainOf(S).tries || {})[page + '1'];
+// The first turning won brings one switch, S.autoNext: the core goes on into the next by itself (0.47.0). It buys nothing, so it stays. All that does is earned in each turning anew (0.108.0)
+// The normal game is asked, because a round doesn't count the others of its own part (counts). The switch is one choice for both games, so whoever is laid away gets it too
+const turnWon = S => Object.keys(mainOf(S).tries || {}).length > 0;
+// In the normal game the same switch works from the Long Dark until she has reached Tessaly once (owner's pick, 2026-12-26). From then on going back is the player's choice alone. In a turning it works to the end.
+const eddySelf = S => autoHas(S, 'eddy') && AU.eddy.there(S), homeSelf = S => S.trial === '' && eddySelf(S);
 // Where the core goes on to by itself (S.autoNext): the first of NEXT that is open and not won yet. In each round the Gardens come first and WARDEN last (owner's pick, 2026-12-28), one order for all three: of all 120
 // it takes the least time in the last two rounds. By the order of the page the last of a round took 1.7 h where the first took 15.6. The list on the page stays by parts
 const NEXT_PAGES = ['gardens', 'roots', 'bark', 'grafts', 'mind'], NEXT = [1, 2, 3].flatMap(r => NEXT_PAGES.map(p => TRIALS.find(x => x.page === p && x.round === r))).concat(TRIALS.filter(x => !x.page));
@@ -1207,7 +1159,7 @@ const orderOn = S => S.eddyBy > 0 && orderOpen(S);
 const eddyGoes = S => (S.autoEddy && eddySelf(S) || S.eddyBy > 0 && S.blaze >= S.buds + S.eddyBy && orderOn(S)) && winterDue(S) && winterGain(S) > 0;
 function setOrder(S, n){ if (!EDDY_BY.includes(n) || !orderOpen(S)) return false; S.eddyBy = n; if (n) placeAll(S); return true; }
 function placeAll(S){ coreShare(S); if (S.land.pts > 0) groundShare(S); }   // the Eddy by itself: what it sets places itself, footholds too
-function turnSwitch(S, k, on){ S[k] = on; if (S.beside.length && turnWon(S)) S.beside[0][k] = on; }
+function turnNext(S, on){ S.autoNext = on; if (S.beside.length && turnWon(S)) S.beside[0].autoNext = on; }
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
 // g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
 function takeUp(S, g, rest){
@@ -1222,16 +1174,12 @@ function beginTrial(S, id, lean = S.lean){
   const g = newGame(S.at), page = TI[id].page; g.trial = id; g.lean = lean;   // of all that has been won, the rewards of the other pages count in it, and nothing else. With several parts struck all of it does, but for what this very challenge brought
   g.bank = S.bank; S.bank = 0;   // there is one store of stored time, and it is always with the open game (owner's pick, 2026-12-27)
   g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k], {news:false});
-  const at = k => { const x = AUTOS.find(y => y.sw === k); return !S.au[x.id] || S[k]; };   // a switch whose automation was never bought at home says nothing: there it is on
-  if (turnWon(S)) { g.autoEddy = S.autoEddy; g.autoHusk = S.autoHusk; g.autoNext = S.autoNext; }
-  for (const p in BRINGS) if (S.tries[p + '1']) g[BRINGS[p]] = at(BRINGS[p]);
-  if (S.tries.grafts1) g.autoRet = at('autoRet');   // Grafts bring two: echoes and returns
+  g.autoNext = S.autoNext;
   takeUp(S, g, true); return true;
 }
 // Until 0.73.0 a turning could be put on hold, with the normal game open and a store of time in each. Such a save opens inside the turning, and joinStores makes one store of the two (owner's pick, 2026-12-27)
 function changeGame(S){
   if (!S.beside.length) return false; takeUp(S, fromSave(S.beside[0], true), true);
-  if (turnWon(S)) S.autoHusk = S.beside[0].autoHusk = S.autoHusk || S.beside[0].autoHusk;   // before 0.46.0 a turning had this switch off until its own Tessaly, whatever it was at home
   return true;
 }
 function joinStores(S){ if (!S.beside.length || !S.beside[0].bank) return; const x = S.beside[0].bank; S.beside[0].bank = 0; joinBank(S, x); }
@@ -1244,7 +1192,6 @@ function giveUp(S){
 function trialDone(S){
   const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters, buy = S.buy; goHome(S);
   const w = S.tries[id] || {n:0, set:0, ms:Infinity, eddy:0}, pay = Math.max(0, set - w.set);
-  if (!turnWon(S)) { if (!S.au.eddy) S.autoEddy = true; if (!S.au.husk) S.autoHusk = true; }   // the two switches it brings start on, also when neither automation was bought at home
   S.pts += pay; S.tries[id] = {n:w.n + 1, set:Math.max(w.set, set), ms:Math.min(w.ms, ms), eddy:w.eddy + eddy, pay, last:ms, news:true};
   setFree(S); if (orderOn(S)) placeAll(S); const x = S.autoNext && nextTurn(S); if (x && beginTrial(S, x.id)) S.buy = buy;   // the switch for automatic buying holds on, because nobody may be there to set it. The win is told of from the normal game's list, also while the next one runs
 }
@@ -1324,9 +1271,10 @@ function fromSave(o, inner, by){   // inner: it is the game at rest beside anoth
   S.burn = !burning(S) ? 0 : Math.min(num(o.burn), fireReq(S) * (1 - 1e-9));
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) && (!SB[o.desk].orbit || farOpen(S)) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
   POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, crewMax(S)); for (let over = S.trial === '' ? 0 : crewAll(S) - S.free - crewWork(S); over > 0; over--) { S.crew[POSTS.reduce((m, x) => S.crew[x.id] > S.crew[m.id] ? x : m).id]--; S.free++; }   // more at posts than this turning allows, because an update cut its share (0.77.0): the fullest posts send them to the beds
-  { const was = int((o.crew || {}).hush, 0, TEND_MAX); S.late = Math.max(0, S.crew.hush - was + int(o.late, 0, was)); }   // before 0.28.0 none was ever moved. Those sent to the beds just now are the new ones first, as when they are moved (moveCrew)
-  S.tp = int(o.tp, 0, 1e9); S.post = typeof o.post === 'string' && Object.hasOwn(PB, o.post) ? o.post : ''; S.share = !!o.share; if (S.share) S.post = '';
-  S.asLast = !!o.asLast; POSTS.forEach(x => S.crewWas[x.id] = int((o.crewWas || {})[x.id], 0, TEND_MAX));   // before 0.23.0 no return kept them
+  { const was = int((o.crew || {}).hush, 0, TEND_MAX); S.late = Math.max(0, S.crew.hush - was + int(o.late, 0, was)); }   // before 0.28.0 none was ever moved. Those sent to the beds just now are the new ones first
+  S.tp = int(o.tp, 0, 1e9); S.back = int(o.back, 0, S.free); S.out = int(o.out, 0, S.back); S.share = !!o.share;
+  S.posted = orderFrom(o.posted, S.crew);
+  if (typeof o.postPlan === 'string') S.postPlan = [...o.postPlan].filter(d => d >= '0' && d < String(POSTS.length)).slice(0, ORDER_MAX).join(''); else { const c = {}; POSTS.forEach(x => c[x.id] = int((o.crewWas || {})[x.id], 0, TEND_MAX)); S.postPlan = orderFrom('', c); }   // before 0.108.0 the save knew how many stood at each post at the last return
   if (!S.kindled) S.sec = Math.min(S.sec, ACT1);
   S.early = S.kindled && (o.early === true || !Object.hasOwn(o, 'early'));
   if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= (SECTIONS[S.sec + 1].was || SECTIONS[S.sec + 1].at)) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
@@ -1334,9 +1282,9 @@ function fromSave(o, inner, by){   // inner: it is the game at rest beside anoth
   S.bank = int(o.bank, 0, BANK_WAS + BANK_MAX); S.pace = paceMay(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
   if (!Object.hasOwn(o.bark || {}, 'ledger') && !S.returns && !(Array.isArray(o.log) && o.log.includes('auto'))) S.autoGraft = false;   // 0.3.0 and 0.3.1 saved it on before anyone could see a switch
   autoFrom(S, o);
-  S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && (S.trial !== '' || autoHuskOpen(S) || turnWon(S));   // a turning may be read without its normal game beside it, which knows whether the switch is there
+  S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && autoHuskOpen(S);
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x) && (!GB[x].orbit || farOpen(S))).slice(0, ORDER_MAX) : [];
-  S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name
+  S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name
   S.log = Array.isArray(o.log) ? o.log.filter(x => typeof x === 'string').slice(0, 200) : [];
   if (!o.crew) S.log = S.log.filter(k => k !== 'gardens');   // before 0.7.0 the gardens were only a closed door: their opening is told again
   if (!Object.hasOwn(o, 'fire')) S.log = S.log.filter(k => k !== 'ember');   // the same for the Ember Crown before 0.9.0
@@ -1420,7 +1368,7 @@ const lateLand = S => hasLand(S) && (S.site.y > 2 || S.land.best > 2 * STEPS || 
 function plain(S){
   const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:lateLand(S) || S.beside.some(lateLand) ? 9 : hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
   if (o.land && !S.land.looks) { o.land = {...S.land}; delete o.land.looks; }
-  if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.autoAll) delete o.autoAll; if (!S.autoCore) delete o.autoCore; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (S.trial !== '') delete o.au; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
+  if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.autoAll) delete o.autoAll; if (!S.autoCore) delete o.autoCore; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (!S.back) delete o.back; if (!S.out) delete o.out; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
 function signed(S){ return JSON.stringify({...plain(S), ...(PACE_FREE && S.pace && {pace:1}), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. Loading drops it; it says where a save has come from, and twoSteps goes by it. A free speed is written as 1×, so another slot or device never runs it from the store

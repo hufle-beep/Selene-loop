@@ -2,6 +2,18 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.108.0 (2026-12-30): everything by order
+Asked for: roots and K-7s placed in the order of last time, one a pulse, up to five; the button held down; husks and Tessaly from the dearest down; in stray turnings every automation earned anew. Pick: "1. Everything, as you wrote it" of https://claude.ai/artifact/Xd5SbpELbqWnzcqQphK22c; the two stories by Fable, "Version A of both"; the other lines: https://claude.ai/artifact/Mw3oifw8MV2yUu4oN54eGG.
+- **Roots** follow the order of the last life alone, one point a pulse for each level. Where it ends the points wait for a hand. Sharing evenly is gone.
+- **K-7s** go like root points: Place, Take 1 back, Take all back. Their automation follows the order of the last time through the Eddy. "Send here", "Move all" and sharing out are gone.
+- **Held down,** Place and Take 1 back go on: from 0.4 s on 10 a second, 30 after 1.6 s more.
+- **Tessaly** plants the dearest kind first, and footholds go the same way. Husks did already.
+- **Stray turnings** begin without any automation, and each is bought in there with sap. Rewards stay, and those at home are untouched. One that leaves nothing of a page sells no automation for it. The time a turning takes is no longer told beforehand.
+- **Measured, before and now:** Ember Crown always open 3.04 and 2.92 h; orbit by hand 6.99 and 6.68, returns by themselves 5.63 and 6.15; visits of 10 minutes at all hours 13.1 and 15.5, by day only 19.7 and 24.05 (averages of five starts), because she goes through the Eddy four times in place of three. Laying the roots anew by hand whenever one opens: Ember Crown at 2.3 h. Turnings take as long as before that way, up to 1.8 times as long without. The pinned times changed with the pick.
+- **Cold review:** eleven findings, all repaired: K-7s taken back just before a return hurried the next one; some that had worked elsewhere counted at the listening roots; an empty sap number on the page Automation in turnings; the advice for a first return in No memory; texts and leftovers.
+- **Planted faults:** 30 in the changed lines, 27 caught, three harmless (`tests/README.md`).
+- **Saves:** same version, four new entries (`posted`, `postPlan`, `back`, `out`), 58 to 246 bytes more. An older save's shares become an order. Old builds were not checked (owner).
+
 ## 0.107.0 (2026-12-30): one page each time, and new credits
 Asked for: the Eddy's lasting unlocks in the order the pages first open, in the end all of them; credits without the owner's other projects. Pick: "1. One page each time" of https://claude.ai/artifact/XbW28YKB7akZq5JnNuCpdB; the stories by Fable, "Yes, as shown"; credits "A, one paragraph".
 - **The order:** 1 all growths with Whorls, 2 Roots, 3 the Bark with its closed hull, 4 WARDEN with its studies, in every game. Then, at home once the hive is loose, by the times that count: 5 K-7s, 6 Grafts, 7 the Ember Crown, 8 the Watch, 9 the site on Tessaly, 60 the Eddy itself (before: 8, 14, 20, 28, 36, 45, 60).
@@ -95,17 +107,3 @@ Pick: "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7z
 - **A steadier test clock:** a page on a busy machine no longer takes lost seconds for a standstill. The clock leaves out what the machine lost.
 - **Found, left open** in `roadmap.md`: where a safety copy of a later version stands in the row.
 - **Full check:** 502 quick checks and 4,170 browser checks in 69 groups, none failed, 544 s.
-
-## 0.100.0 (2026-12-29): the tempo stays
-Pick: "1. Tempo, the Eddy's switch, time away and the button" of https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91, with the owner's change for Tessaly: "Instead of having to steps at one tick, have the steps needed", read as half the steps. One sentence of "Where the stars keep still" by Fable, version A after a first look.
-- **Today's tempo is final.** The number for double speed is gone, and so is the plan to go back. Selene runs exactly as before.
-- **Tessaly takes one step a second** in place of two, and half the steps are needed. The whole site takes 9.83 h always open, as before, and 12.08 with visits.
-- **The Eddy's switch turns itself on** when the Long Dark opens, once; one that was there and off stays off. Orbit with visits comes after 5.45 h from any hour, in place of 6.87 to 15.85, with 414 core memories in place of 552 to 618. Always open and by hand nothing changes. Time away no longer stops at the Long Dark.
-- **48 hours away** are worked out in 15.5 s in place of 21.0: echoes are asked what they buy only once something has changed.
-- **The buttons before a stray turning** stay in sight; until now "Steer into it" lay 186 to 943 px below the edge on a phone.
-- **Saves:** no new entry, no new version. A building or a fight under way on Tessaly counts half on loading, once, so it takes as long as before.
-- **Pinned bot times** changed with the pick: those with visits on the way to orbit.
-- **Cold review:** no serious fault. Repaired: no test held the list that decides when echoes are asked, and the Eddy could come in the very pulse that opened the Long Dark; now it waits for the next.
-- **Planted faults:** all 43 places in the changed lines, 41 caught; the other two, in `siteRun`, are harmless as before (`tests/README.md`).
-- **The 47 test saves,** 8 hours each: 29 come out the same, two differ in their site alone, and 16 go through the Eddy by themselves now. 14 of those are further along, one level; `v2-follow` is behind at that moment, because it is being rebuilt.
-- **Full check:** 445 quick checks and 4,170 browser checks in 69 groups, none failed. Four browser groups still expected the old behaviour at the first run and were adapted.

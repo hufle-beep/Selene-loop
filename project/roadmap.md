@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-30 (0.107.0, one page each time). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-30 (0.108.0, everything by order). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -14,12 +14,16 @@ Last updated: 2026-12-30 (0.107.0, one page each time). Finished steps: `roadmap
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
-### Next push, options first (owner, 2026-12-30)
-Nothing is analysed yet; numbers first. The owner can still split it.
-- **Order in place of numbers, holding a button, husks and Tessaly:** "for the next push, some things. the roots distribution. Erase the option to distribute the m automatically, evenly. Only the last times order is an option. stops when the last life's distribution stopped. Not by the numbers, by the order, meaning not the numbers reached are stored, but the orders they have been placed in. one per pulse, up to 5 per pulse like the others. Same for the K-7s. Also allow placement and removal of multiple at one time, by holding the button down. For both roots and K-7s. K-7's logic exactly the same as roots. For the husks also the same order of buying from most expensive to least expensive, one at a turn, amount increasing. Same for the guard and everything on Tessaly too, that is automated"
-- **Automations in stray turnings:** "the unlock system of the automations seems the be the old one, in challenges. that is a bug. it should be the same as in the main game. put that in the third push from now on". And later the same day: "one more change... the autobuyers have to be earned again in challanges, every time. The rewards for the completed challenges stay, autobuyers don't. Also for the next push." Today each section in a turning opens the switch of the one before it (`switchesOpen`, `BRINGS`), nothing is bought there, and turnings won bring some switches along. It touches how long every turning takes.
+### Next, before anything is built (owner, 2026-12-30)
+"before proceeding with the push after this one present me the open roadmap items as of closing 0.108.0 when you are done, in the next thread, before building anything. also list the unassigned/dangling items when you get there"
 
-- **Two older Eddy stories anew** (owner, "Rewrite them next push"): "The same pod" (`again`) and "Turned at the edge" (`back0`) tell of K-7s that are gone. Since 0.107.0 these stay from the 5th time that counts, and she goes through four times before orbit, so new games no longer meet the two. Fable writes both for K-7s that stayed; a first look before they go in.
+### Next push, options first (owner, 2026-12-30)
+- **Tessaly by hand first:** "I'm considering changes to Tessaly. I think no automation until The site has been built fully once, the full 5 years cycle. put that in the next push." Nothing is analysed yet. Today: a kind plants itself once five of it stand (`ATTUNE`), every kind from the second year on (`S.autoSite`), the guard fights by itself, and from 0.108.0 on the dearest goes first. To settle: what counts as automation there, and what a site under way or a finished one from before keeps.
+
+### Open since 0.108.0, options later
+- **Visits by day only take longer to orbit:** 24.05 h on average in place of 19.7, four times through the Eddy in place of three. An order ends where the last life ended, and what lies past it waits for the next visit.
+- **A new root goes to the end of the order.** Laying all roots anew by hand whenever one opens is quicker (Ember Crown 2.3 h in place of 2.9; turnings up to 1.8 times as quick), which pays for hand play.
+- **The K-7 automation before the first Eddy** has no order to follow and does nothing; it is sold there all the same, and says so.
 
 ### Open since 0.106.0, options later
 - **Core memories that come a few at a time** (in orbit, late saves) always go to the dearest place that can be paid, because every pulse begins a new round: after an hour one save stood at 47 in the Contested Boughs and 38 in most others. In 8 hours three late saves got 3 to 8 powers of ten further than before and one fell 11 behind. A round that goes on where it stopped would keep them even.
@@ -27,7 +31,6 @@ Nothing is analysed yet; numbers first. The owner can still split it.
 ### Open since 0.103.0, options later
 - **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
 - **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.
-- **Turnings say "on or off as at home"** of a switch whose automation was never bought at home; there it starts on.
 - **Time away takes 10 to 45% longer to work out** in late saves (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
 
 ### 10. Phone and sound

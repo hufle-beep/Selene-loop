@@ -191,7 +191,7 @@ test('the shares of every source of sap add up to what the rules say, in every t
 });
 test('the table of fights: every way to share husks, the switch as in the game, and no ground quicker than a boarder a second', () => {
   const {layouts, fight} = require('../tools/balance.js'), l = layouts(); assert.equal(l.length, 66); assert.equal(new Set(l.map(String)).size, 66); assert.ok(l.every(w => w.reduce((a, b) => a + b) === 10 && w.every(x => x >= 0)));
-  const own = fight(3, null), S = R.newGame(0); S.sec = S.coreSec = R.WATCH; S.core.nerve = 3; let t = 0; while (!R.hiveLoose(S)) { R.watchTick(S, true); t++; } assert.equal(own.t, t); assert.equal(own.falls, S.fight.falls);
+  const own = fight(3, null), S = R.newGame(0); S.sec = S.coreSec = R.WATCH; S.core.nerve = 3; S.autoHusk = true; S.au.husk = 5; let t = 0; while (!R.hiveLoose(S)) { R.watchTick(S); R.autoSpend(S); t++; } assert.equal(own.t, t); assert.equal(own.falls, S.fight.falls);
   for (const r of [own, fight(3, [6, 2, 2])]) { assert.equal(r.each.length, R.GROUNDS.length); assert.equal(r.each.reduce((a, b) => a + b), r.t); assert.ok(r.each.every(x => x >= R.WAVES * R.PACK)); } assert.ok(fight(3, [0, 10, 0]).t > own.t);
 });
 test('first times: what is there is named once, and the longest time with nothing new is found', () => {
