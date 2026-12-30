@@ -143,6 +143,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.103.0 (`4855e64`) | automations bought with sap |
 | 0.102.0 (`31c31d2`) | free speeds behind a hidden switch |
 | 0.77.0 | the last eight stray turnings are harder, The remainder and All hands cheaper |
 | 0.76.0 (`52687f0`) | checks to trust, no tap lost |
