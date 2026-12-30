@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.98.0 (2026-12-29): root beds and a rising end
+Pick: "1. Root beds and a rising end" of https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; texts by Fable, "Version A everywhere" after a first look.
+- **The root beds** hurry the next K-7 by 8% for each K-7 there, in place of 4%. Until now orbit and the turnings came sooner without that post. Now the turnings are shorter with it, and orbit takes as long with and without.
+- **Six late turnings leave less:** Few answers a sixth, Rung like a bell a tenth, Sparse wood a twentieth, Thin findings a tenth, Struck all over 45%, Struck deeper 43%. Two bursts and Struck hardest keep theirs.
+- **Measured on the built game,** always open: orbit 4.80 h in place of 4.91, by hand 5.71 in place of 6.08 (means over a few head starts; the pinned game alone 5.48 in place of 6.16); with visits as before, 6.87 and 12.85. All 23 turnings 132.3 h in place of 122.2 (133.6 before the strengths), with visits 144.9 in place of 134.1. The best strength each time 125.4, the worst 141.4; each is best somewhere (study points 7, K-7s 11, the fire 5).
+- **Pinned bot times** changed with the pick (`pacing.test.js`). By hand she goes four times through the Eddy before orbit in place of three. The pairs are held for the first time.
+- **Saves:** no new entry, no new version. In one of the six turnings under way, loading cuts levels to the new share and sends K-7s past it to the beds; what is won stays won.
+- **Cold review:** no serious fault. Repaired: notes that told the way to orbit gains by the root beds, and a check that the words for a share match it. Left open, in `roadmap.md`: New bark and Nurse logs stop at level 15 in Sparse wood, and two small things.
+- **Tests:** one new in `rules.test.js`; both possible faults were planted in the changed lines, and both were caught. The one test save in a changed turning (`v6-pair`) comes out behind after 8 hours, as it should: 1e134 in place of 1e138. All others stand level or further.
+- **The full check:** 439 quick checks and 4,149 in the browser in 510 s, no halt. Four failed in two groups. Three looked for lines of 0.93.0 in What is new, which made room for this build. One in `numbers` opened a list before the first pulse, whose purchase adds a line to it; the same happens with 0.97.0 when forced, so the check now waits for that pulse. After the corrections both groups were run again, all green (`numbers` eight times); nothing in the game changed after that run.
+
 ## 0.97.0 (2026-12-29): what is known, and a story in every turning
 Pick: "1. Known page, a story per turning" of https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; the likeness stays open (L1), the forest returns without a fight (F2). Texts by Fable and both pages, "Yes, forest story B: The small ones" after a first look.
 - **Two pages beside the stories in the Ship log:** Known shows who belongs with whom and the questions still open, each with buttons to its stories; Met keeps the boarders, the Thorns and every look of the wildlife that was met. They open with the Contested Boughs, go by the normal game also in a stray turning, and show nothing that was not told.

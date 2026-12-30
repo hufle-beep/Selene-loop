@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-30** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.106.0:** nothing of the game is lost. The save has the same version; an older build drops the two new automations, places core memories in the old order, and has its switches and the chart on their old pages again. Back in 0.106.0 the two are bought anew.
+
 **Going back past 0.105.0:** nothing is lost. The save is the same; studies go on after a level again, and a return clears waiting points.
 
 **Going back past 0.104.0:** nothing is lost. The save is the same; a paused game goes on at 1×, and what was stored stays.
@@ -58,17 +60,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.80.0:** nothing is lost. The save is the same; older builds can't read a packed save (it begins with `SEL1:`), and show everything at full size.
 
-**Going back past 0.79.0:** nothing is lost. The save is the same; the bonuses go, and the next turning comes in the old order.
-
-**Going back past 0.78.0:** nothing is lost. The save is the same; everything goes at normal speed again.
-
-**Going back past 0.77.0:** nothing is lost. The save is the same; the last eight turnings are easier again, and levels of The remainder and All hands stay.
-
-**Going back past 0.75.0:** nothing is lost. The save is the same; switches that turned themselves on stay on. One of the old pop-ups about a new switch can come once more.
-
-**Going back past 0.74.0:** nothing is lost. The save is the same; a turning under way goes on, with the stored time in it.
-
-**Going back past 0.65.0, 0.63.0 or anything older:** `restore-points-2.md`.
+**Going back past 0.79.0, 0.78.0, 0.77.0, 0.75.0, 0.74.0, 0.65.0, 0.63.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
@@ -140,12 +132,14 @@ Nothing is ever deleted from the git history, so every past version can be broug
 | `fallback/2026-12-26-before-five-memories` | 0.62.1 (`37630fb`), before the five memories of Act II and their new entries in the save |
 | `fallback/2026-12-28-before-rising-ladder` | 0.76.0 (`52687f0`), before the harder turnings, the cheaper upgrades after orbit and what loading makes of older saves |
 | `fallback/2026-12-28-before-double-speed` | 0.77.0 (`47f120f`), before everything went twice as fast |
+| `fallback/2026-12-30-before-autotab` | 0.105.0 (`20f08de`), before every automation moved to one tab, the two that buy themselves and place core memories, and their entries in the save |
 
 ## Known-good versions, newest first
 All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.105.0 (`20f08de`) | studies like a library |
 | 0.103.0 (`4855e64`) | automations bought with sap |
 | 0.102.0 (`31c31d2`) | free speeds behind a hidden switch |
 | 0.77.0 | the last eight stray turnings are harder, The remainder and All hands cheaper |

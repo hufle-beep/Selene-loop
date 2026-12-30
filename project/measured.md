@@ -292,6 +292,9 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 - `autoSpend` runs at a return (before the new life, so Pod reserve counts), when a wound pays and when a section opens.
 
 ## The oldest finds of the cold reviews, moved from the checklist on 2026-12-27
+- 0.23.0 (cold review): a rule that takes its own result as its next target drifts, and a test with one round misses it; a choice that looks taken while the switch it needs is off; story that announces what an older save has had for long.
+- 0.22.0 (cold review): something that rests for a while and wakes again is forgotten by what copies the last life; a text rewritten for a new rule never reaches players who were told the old one; a help entry tied to a state that can now end again.
+- 0.21.0 (cold review): a new branch that returns before an older safeguard further down (points stuck on a root that does nothing any more); a remembered list wiped by an empty life; a list that names what is still closed.
 - 0.10.0 (cold review): averages that hide a jump at the evening's edge; players who do almost nothing at the start.
 - 0.9.0 (cold review): automation that goes on paying for something that has stopped working; a story text that names a switch some players don't have yet; a new factor shown in one place and tested only there.
 - 0.8.0 (cold review): a switch that only adds and never moves is beaten by taking all back by hand; a rule that only runs on an action misses saves that already meet it; a goal tied to one section number when a game can skip past it.
@@ -512,3 +515,12 @@ Scripts and notes: `automations-later/` and `automation-sap/` in the shared fold
 
 ## Known and Met, how they work (moved from the handover, 0.105.0)
 - **Known, Met, a story in each turning** (0.97.0): `KNOWN`, `MET`, `insideOf` in `story.js`, `knownHtml`, `metHtml`, `logPage` in `app.js`. **A new story that opens or answers a question gets its place in `KNOWN`.** A story with `in` is written to the normal game's log too (`tell`). `S.land.looks` (bits by `LOOK_IDS`), `S.site.q`, `DUSK_MS`. Tests: `knownMet`; numbers: `measured.md`.
+
+## Automation in one tab (0.106.0), and lines moved from the handover with it
+- Orbit, hours, 0.105.0 / 0.106.0: always open 6.16 / 6.28, by herself 5.57 / 5.62, visits of 10 minutes 13.13 / 13.13, of 3 minutes 25.12 / 25.12. Without holding the weak places back always open took 6.76. In a new game 28 to 30 of about 31 automation levels are bought before the first Eddy, so the buyer mostly serves older saves: 20 levels within a minute.
+- Points that come a few at a time feed the dearest place: `v6-outgrown` after an hour 47 in the Contested Boughs, 38 in most others; `roadmap.md`.
+- **The five goals of 0.35.0** end with the time through that was under way. Their rules: `measured.md`. Every way to spend asks `S.lock`; last levels come from `topLv`.
+- `sapMult` stops at 1e300 (of its unit, see the larger unit below), what a number holds.
+- Her wood hangs on the length of her best sap alone (`logSap`), so a player far ahead can't skip the ground.
+- **A site from before 0.100.0** took two steps a second: `twoSteps` halves what is under way on loading, by `by`.
+- **The Thorns never lose and nothing built is lost.** Sharing them out evenly is never beaten by any changing by hand (measured).

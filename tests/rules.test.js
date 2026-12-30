@@ -122,7 +122,7 @@ test('in a turning grafted memory spends at the return like the button, and Pod 
   R.spendEchoes(b); assert.deepEqual([a.mem, a.echoes], [b.mem, b.echoes]); assert.ok(a.mem.store > 0 && a.life.sap > 10); assert.equal(b.life.sap, 10);
 });
 // Automations bought with sap in the normal game (0.103.0, owner's pick "1. Early, echoes and returns first")
-const sapped = (S, x = 1e300) => { S.life.sap = x; return S; }, IDS = R.AUTOS.map(x => x.id), FLAG = Object.fromEntries(R.AUTOS.filter(x => x.sw).map(x => [x.id, x.sw]));
+const sapped = (S, x = 1e300) => { S.life.sap = x; return S; }, IDS = R.AUTOS.map(x => x.id), FLAG = Object.fromEntries(R.AUTOS.filter(x => x.sw).map(x => [x.id, x.sw])), EARLY = IDS.filter(k => k !== 'auto' && k !== 'core');   // EARLY: those sold before the first time through the Eddy
 test('nothing runs by itself before the first return: no growth, root, study, deadwood, K-7, echo or return, wherever she is', () => {
   for (const sec of [0, 1, 2, 3, 4, 5]) { const S = R.newGame(0); Object.assign(S, {sec, dead:1e9, echoes:1e9, free:12, autoGraft:true, autoMem:true, autoBark:true, autoRet:true}); S.life.sr = 70; S.life.sap = 1e4; S.life.b[2] = S.life.n[2] = 1; if (sec > 2) S.life.pts = 1e6;
     const has = () => JSON.stringify([S.life.b, S.life.order, S.bark, S.mem, S.study, S.crew, S.returns, S.au]), was = has(); R.advance(S, 60e3); assert.equal(has(), was, 'section ' + sec); assert.ok(!R.autosOpen(S) && IDS.every(k => !R.autoThere(S, k) && !R.autoBuy(sapped(S), k))); }
@@ -130,12 +130,12 @@ test('nothing runs by itself before the first return: no growth, root, study, de
 test('the list opens with the first return and stays through the Eddy; each automation shows once its page has been reached', () => {
   const at = f => { const S = R.newGame(0); f(S); return IDS.filter(k => R.autoThere(S, k)).join(); };
   assert.deepEqual([S => { S.sec = 4; }, S => { S.sec = 4; S.returns = 1; }, S => { S.sec = 7; S.returns = 1; }, S => { S.sec = 9; S.returns = 1; }, S => { S.winters = 1; }, S => { S.winters = 1; S.coreSec = 9; }, S => { S.sec = 10; S.returns = 1; }].map(at),
-    ['', 'grow,roots,mem,ret,bark,mind,crew', 'grow,roots,mem,ret,bark,mind,crew,eddy', IDS.join(), 'grow,mem,ret,eddy', IDS.join(), IDS.filter(k => k !== 'eddy').join()]);
+    ['', 'grow,roots,mem,ret,bark,mind,crew', 'grow,roots,mem,ret,bark,mind,crew,eddy', EARLY.join(), 'grow,mem,ret,auto,core,eddy', IDS.join(), EARLY.filter(k => k !== 'eddy').join()]);
   assert.ok(!R.autosOpen(turn('gardens1', S => { S.returns = 3; })), 'never in a turning');
 });
 test('the prices as picked: 1e4 to 1e161, 25 powers of ten more for each level, five levels, one for returns, K-7s and the Eddy', () => {
-  assert.deepEqual(R.AUTOS.map(x => [x.id, x.at, x.max]), [['grow', 4, 5], ['roots', 6, 5], ['mem', 8, 5], ['ret', 10, 1], ['bark', 14, 5], ['mind', 29, 5], ['crew', 46, 1], ['eddy', 117, 1], ['husk', 161, 5]]);
-  for (const x of R.AUTOS) { const S = R.newGame(0); Object.assign(S, {sec:9, returns:1}); if (x.sw) S[x.sw] = false; S.post = 'beds'; for (let l = 0; l < x.max; l++) { const c = 10 ** (x.at + 25 * l); assert.ok(Math.abs(R.autoCost(S, x.id) / c - 1) < 1e-9); assert.ok(!R.autoBuy(sapped(S, c * .99), x.id)); assert.ok(R.autoBuy(sapped(S, c * 1.5), x.id)); assert.ok(Math.abs(S.life.sap / c - .5) < 1e-6, 'the sap is spent'); assert.equal(S.au[x.id], l + 1); }
+  assert.deepEqual(R.AUTOS.map(x => [x.id, x.at, x.max]), [['grow', 4, 5], ['roots', 6, 5], ['mem', 8, 5], ['ret', 10, 1], ['auto', 12, 1], ['bark', 14, 5], ['core', 20, 1], ['mind', 29, 5], ['crew', 46, 1], ['eddy', 117, 1], ['husk', 161, 5]]);
+  for (const x of R.AUTOS) { const S = R.newGame(0); Object.assign(S, {sec:9, returns:1, winters:EARLY.includes(x.id) ? 0 : 1}); if (x.sw) S[x.sw] = false; S.post = 'beds'; for (let l = 0; l < x.max; l++) { const c = 10 ** (x.at + 25 * l); assert.ok(Math.abs(R.autoCost(S, x.id) / c - 1) < 1e-9); assert.ok(!R.autoBuy(sapped(S, c * .99), x.id)); assert.ok(R.autoBuy(sapped(S, c * 1.5), x.id)); assert.ok(Math.abs(S.life.sap / c - .5) < 1e-6, 'the sap is spent'); assert.equal(S.au[x.id], l + 1); }
     assert.ok(!R.autoBuy(sapped(S), x.id), 'no level past the last'); assert.ok(R.autoOn(S, x.id), 'and its switch is on'); assert.equal(S.post, x.id === 'crew' ? '' : 'beds'); }
   const S = R.newGame(0); S.returns = 1; assert.ok(!R.autoBuy(sapped(S), 'nothing') && !R.autoBuy(S, 'husk'));
 });
@@ -163,6 +163,29 @@ test('studies: a rest too small for a level goes to the desk, and what would fin
   const S = R.newGame(0); Object.assign(S, {sec:3, returns:1, move:true}); S.au.mind = 1; S.life.pts = 100; R.studyFlow(S, 1); assert.ok(S.desk); assert.deepEqual([S.put[S.desk], S.life.pts], [100, 0]);
   const T = R.newGame(0); Object.assign(T, {sec:3, returns:1, move:true, desk:'grain'}); T.au.mind = 1; T.life.pts = 1e30; R.studyFlow(T); assert.equal(T.study.grain, 0, 'a tap alone finishes nothing'); assert.equal(T.life.pts, 1e30);
 });
+// 0.106.0 (owner's pick "2. After the Eddy, weak held back", 2026-12-30): the automation that buys the others, and the one that places core memories
+test('the automation of the automations buys one level of each at every pulse, the dearest first, after the Eddy only', () => {
+  const home = f => { const S = R.newGame(0); Object.assign(S, {winters:1, coreSec:9, autoAll:true}); S.au.auto = 1; f && f(S); return S; }, lv = S => IDS.map(k => S.au[k]).join(' ');
+  { const S = sapped(home()); R.pulse(S); assert.equal(lv(S), IDS.map(() => 1).join(' ')); assert.ok(IDS.every(k => R.autoOn(S, k)), 'what it buys is on'); sapped(S); R.pulse(S); assert.equal(lv(S), R.AUTOS.map(x => Math.min(2, x.max)).join(' ')); for (let i = 0; i < 9; i++) { sapped(S); R.pulse(S); } assert.equal(lv(S), R.AUTOS.map(x => x.max).join(' '), 'and none past its last'); }
+  { const S = sapped(home(S => { S.au.off = true; }), 1.05e14); R.pulse(S); assert.deepEqual([S.au.bark, S.au.ret, S.au.mem, S.au.roots, S.au.grow, S.au.core], [1, 1, 1, 1, 1, 0], 'from the dearest there is sap for down'); }
+  { const S = sapped(home(S => { S.au.off = true; S.au.grow = 5; }), 1.000001e14); R.pulse(S); assert.deepEqual([S.au.bark, S.au.ret, S.au.mem], [1, 0, 1], 'the dearest took what the next would have needed'); }
+  { const S = sapped(home(S => { S.au.mem = S.au.grow = 1; S.autoMem = false; S.au.off = true; })); R.pulse(S); assert.deepEqual([S.au.mem, S.autoMem, S.au.grow, S.au.off], [2, false, 2, true], 'one switched off stays off'); }
+  for (const f of [S => { S.autoAll = false; }, S => { S.au.auto = 0; }]) { const S = sapped(home(f)), was = lv(S); R.pulse(S); assert.equal(lv(S), was, 'off or not bought'); }
+  { const S = sapped(home()), was = lv(S); R.pulse(S, true); assert.equal(lv(S), was, 'not while automatic buying rests'); }
+  { const T = turn('gardens1', S => { S.autoAll = true; S.au.auto = 1; }); sapped(T, 1e20); const was = lv(T); R.pulse(T); assert.equal(lv(T), was, 'nothing in a turning'); }
+  { const S = R.newGame(0); Object.assign(S, {sec:9, returns:9}); assert.ok(!R.autoBuy(sapped(S), 'auto') && !R.autoBuy(sapped(S), 'core'), 'neither is sold before the Eddy'); }
+});
+test('core memories at home go in rounds, the dearest first, one of each place; the late places stay four levels behind; the automation places a round at every pulse', () => {
+  const home = f => { const S = R.newGame(0); Object.assign(S, {winters:1, coreSec:9}); f && f(S); return S; }, row = S => R.CORE.map(x => S.core[x.id]).join(' ');
+  for (const [pts, is, left] of [[5, '0 0 0 0 0 1 1 1 0 1 1', 0], [40, '2 0 2 0 2 3 3 3 1 3 3', 0], [66, '3 0 3 1 3 3 4 4 1 4 4', 0], [300, '8 2 8 2 8 8 8 8 3 8 8', 0]]) { const S = home(S => { S.pts = pts; }); R.coreShare(S); assert.equal(row(S), is, pts); assert.equal(S.pts, left); assert.equal(R.coreSum(S) + S.pts, pts, 'nothing is lost'); }
+  { const S = home(S => { S.pts = 12; S.core.fire = 5; S.core.sap = 3; }); assert.ok(R.coreShare(S) > 0); assert.deepEqual([S.core.fire, S.core.sap], [6, 4], 'six for the dearest, then four'); }
+  { const S = home(S => { S.pts = 1e6; for (const x of R.CORE) S.core[x.id] = x.late ? R.CORE_MAX - 2 : R.CORE_MAX; }); assert.equal(R.coreShare(S), 6); assert.equal(R.coreNext(S), null, 'full places are passed over'); }
+  const on = f => home(S => { S.au.core = 1; S.autoCore = true; S.pts = 300; f && f(S); });
+  { const S = on(); R.pulse(S); assert.equal(row(S), '1 0 1 0 1 1 1 1 0 1 1', 'one round a pulse'); R.pulse(S); assert.equal(row(S), '2 0 2 0 2 2 2 2 0 2 2'); for (let i = 0; i < 30; i++) R.pulse(S); assert.ok(!R.coreNext(S)); }
+  for (const [n, l] of [[4, 0], [5, 1]]) { const S = on(S => { for (const x of R.CORE) S.core[x.id] = x.late ? 0 : n; }); R.pulse(S); assert.deepEqual(['grow', 'study', 'root'].map(k => S.core[k]), [l, l, l], `a late place joins once the others stand ${R.CORE_LATE + 1} above it: ${n}`); }
+  for (const f of [S => { S.autoCore = false; }, S => { S.au.core = 0; }]) { const S = on(f); R.pulse(S); assert.equal(R.coreSum(S), 0); }
+  { const S = on(); R.pulse(S, true); assert.equal(R.coreSum(S), 0, 'not while automatic buying rests'); }
+});
 test('Roots at home: what is only laid out anew goes at once, new points go with the pulses', () => {
   const S = R.newGame(0); Object.assign(S, {sec:1, returns:1, autoGraft:true}); S.au.roots = 1; S.life.sr = 12; S.life.pr = 0; for (let i = 0; i < 9; i++) R.graft(S, 'beat'); R.pulse(S); assert.equal(S.life.order.length, 12); const l = R.GRAFTS.map(x => S.life.graft[x.id]).filter(x => x); assert.ok(Math.max(...l) <= 10 && l.length > 1, l.join());
   const F = R.newGame(0); Object.assign(F, {sec:1, returns:1, autoGraft:true, follow:true, plan:Array(30).fill('beat')}); F.au.roots = 1; F.life.sr = 9; const n = R.GRAFTS.filter(x => R.graftOpen(F, x.id)).length; R.pulse(F); assert.deepEqual([F.life.graft.beat, F.life.order.length], [n, n], 'the last life is followed as fast');
@@ -178,7 +201,7 @@ test('small print of the automations: from which section each is sold, no switch
 test('an older game keeps at the first level what ran by itself in it, a young one keeps nothing', () => {
   const has = f => { const S = R.newGame(0); f(S); const T = old(S); assert.ok(IDS.every(k => T.au[k] <= 1)); return IDS.filter(k => T.au[k]).join(); };
   assert.deepEqual([S => {}, S => { S.log = ['auto']; }, S => { S.autoGraft = true; }, S => { S.sec = 1; }, S => { S.sec = 3; }, S => { S.sec = 4; }, ten, S => { S.sec = 5; }, S => { S.winters = 1; }, S => { S.winters = 1; S.coreSec = 9; }].map(has),
-    ['', 'grow', 'roots', 'grow,roots', 'grow,roots,bark,mind', 'grow,roots,bark,mind,crew', 'grow,roots,mem,ret,bark,mind,crew', 'grow,roots,mem,bark,mind,crew', IDS.filter(k => k !== 'husk').join(), IDS.join()]);
+    ['', 'grow', 'roots', 'grow,roots', 'grow,roots,bark,mind', 'grow,roots,bark,mind,crew', 'grow,roots,mem,ret,bark,mind,crew', 'grow,roots,mem,bark,mind,crew', EARLY.filter(k => k !== 'husk').join(), EARLY.join()]);
   const S = R.newGame(0); Object.assign(S, {sec:5, returns:4, autoGraft:false, autoBark:true, share:true, move:false}); S.crew.beds = 10; const T = old(S); assert.deepEqual([T.autoGraft, T.autoBark, T.share, T.move], [false, true, true, false], 'the switches stand as they stood');
 });
 test('what was bought comes through a save, returns and the Eddy; damaged entries come back clean', () => {
@@ -588,12 +611,12 @@ test('core memories are placed one place for each section she has reached; the n
   assert.deepEqual(R.CORE.map(x => x.sec), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]); const S = G(S => { S.pts = 9; }), open = S => R.CORE.filter(x => R.coreOpen(S, x.id)).map(x => x.id).join(' '); assert.equal(open(S), 'sap all'); assert.ok(!R.corePlace(S, 'grow') && !R.corePlace(S, 'constructor') && !R.corePlace(S, 'nothing')); assert.equal(S.pts, 9);
   assert.deepEqual([R.corePlace(S, 'sap'), S.pts, R.corePlace(S, 'sap'), S.pts, R.corePlace(S, 'sap'), S.pts, R.coreCost(S, 'sap'), R.corePlace(S, 'sap'), S.pts, S.core.sap], [true, 8, true, 6, true, 3, 4, false, 3, 3]);
   const D = G(S => { S.coreSec = 7; }); assert.equal(open(D), 'sap grow dead study tend fire pulse echo all', 'what she reached before the Eddy stays open'); D.sec = 9; assert.equal(open(D), R.CORE.map(x => x.id).join(' '));
-  const T = G(S => { S.coreSec = 9; S.pts = 40; S.core.sap = 2; }); assert.equal(R.coreShare(T), 21); assert.deepEqual([T.pts, R.CORE.map(x => T.core[x.id]).join(' ')], [0, '3 1 3 0 3 3 3 3 0 2 2'], 'evenly, the late places behind; the last point still buys one of them'); assert.equal(R.coreShare(T), 0); assert.equal(R.coreNext(T), null);
+  const T = turn('gardens1', S => { S.coreSec = 9; S.pts = 40; S.core.sap = 2; }); assert.equal(R.coreShare(T), 21); assert.deepEqual([T.pts, R.CORE.map(x => T.core[x.id]).join(' ')], [0, '3 1 3 0 3 3 3 3 0 2 2'], 'evenly, the late places behind; the last point still buys one of them'); assert.equal(R.coreShare(T), 0); assert.equal(R.coreNext(T), null);
   const M = G(S => { S.pts = 1e6; S.core.sap = R.CORE_MAX; }); assert.ok(!R.corePlace(M, 'sap')); assert.equal(R.coreNext(M).id, 'all');
   // 0.81.0: the Galleries, the Heartwood and Turnover stay CORE_LATE levels behind the others
-  assert.deepEqual(R.CORE.filter(x => x.late).map(x => x.id), ['grow', 'study', 'root']); const at = pts => { const L = G(S => { S.coreSec = 9; S.pts = pts; }); R.coreShare(L); assert.equal(R.coreSum(L) + L.pts, pts, 'nothing is lost'); return R.CORE.map(x => L.core[x.id]).join(' '); };
+  assert.deepEqual(R.CORE.filter(x => x.late).map(x => x.id), ['grow', 'study', 'root']); const at = pts => { const L = turn('gardens1', S => { S.coreSec = 9; S.pts = pts; }); R.coreShare(L); assert.equal(R.coreSum(L) + L.pts, pts, 'nothing is lost'); return R.CORE.map(x => L.core[x.id]).join(' '); };
   assert.equal(at(8 * 10), '4 0 4 0 4 4 4 4 0 4 4'); assert.equal(at(8 * 10 + 8 * 5 + 3), '5 1 5 1 5 5 5 5 1 5 5'); assert.equal(at(8 * 55 + 3 * 21), '10 6 10 6 10 10 10 10 6 10 10');
-  const O = G(S => { S.coreSec = 9; S.pts = 60; for (const x of R.CORE) S.core[x.id] = 5; }); R.coreShare(O); assert.deepEqual(['grow', 'study', 'root'].map(k => O.core[k]), [5, 5, 5], 'an older core with all places level fills the others first'); const H = G(S => { S.coreSec = 9; S.pts = 1; }); assert.ok(R.corePlace(H, 'root'), 'by hand any place, at any time');
+  const O = turn('gardens1', S => { S.coreSec = 9; S.pts = 60; for (const x of R.CORE) S.core[x.id] = 5; }); R.coreShare(O); assert.deepEqual(['grow', 'study', 'root'].map(k => O.core[k]), [5, 5, 5], 'an older core with all places level fills the others first'); const H = G(S => { S.coreSec = 9; S.pts = 1; }); assert.ok(R.corePlace(H, 'root'), 'by hand any place, at any time');
   const F = G(S => { S.coreSec = 9; S.pts = 1e6; for (const x of R.CORE) S.core[x.id] = x.late ? R.CORE_MAX - 2 : R.CORE_MAX; }); assert.equal(R.coreShare(F), 6, 'full places are passed over while late ones still have room'); assert.equal(R.coreNext(F), null);
 });
 test('Selene grows back with every core memory placed, whatever the place, and is grown once 235 are', () => {
@@ -1251,7 +1274,7 @@ test('the story names an automation where it comes: at home the page that sells 
   const say = (id, S) => R.storyText(S, R.STORY.find(b => b.id === id)), h = R.newGame(0), t = begun('gardens1'), past = G(S => { S.coreSec = 10; });
   const self = {runner:/by themselves from here on/, bark:/<b>place themselves<\/b>/, door:/<b>spends itself<\/b>/, warden:/<b>moves on by itself<\/b>/, gardens:/<b>share themselves out<\/b>/, auto:/<b>every growth grows by itself<\/b>/, watch:/<b>spend themselves<\/b>/};
   for (const k in self) { assert.match(say(k, t), self[k], k); assert.doesNotMatch(say(k, h), self[k], k); }
-  const sells = /<b>Grafts<\/b>, <b>Automation<\/b>/; for (const k of ['ret1', 'winter', 'watch']) assert.match(say(k, h), k === 'ret1' ? /<b>Automation<\/b>/ : sells); for (const b of R.STORY) assert.doesNotMatch(R.storyText(t, b), /<b>Automation<\/b>/, b.id);
+  const sells = /<b>Grafts<\/b>, <b>Automation<\/b>/; for (const k of ['ret1', 'winter', 'watch']) assert.match(say(k, h), k === 'ret1' ? /<b>Automation<\/b>/ : sells); for (const b of R.STORY) assert.doesNotMatch(R.storyText(t, b), /automation is (bought|sold)|sells/i, b.id);
   for (const S of [t, past]) { assert.match(say('winter', S), /No turning touches her by itself: when one does is settled on that page\. Then Selene/); }
   assert.match(say('winter1', h), /The bulkhead waits for a hand/); assert.match(say('winter1', own(R.newGame(0), 1)), /A Runner is away/); assert.match(say('winter1', t), /A Runner is away/);
 });

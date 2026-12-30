@@ -211,7 +211,7 @@ test('K-7s moved to the listening roots in this life (0.28.0) come through a sav
 test('a game of 0.30.0 with returns by themselves and 50 times the speed comes through a save whole; in every older game the switch is off', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-self-return.json'), S = R.fromSave(o); assert.ok(o.autoRet === true && o.pace === 50 && o.winters === 1); assert.deepEqual(bare(S), {...o, ...none(S, o), held:false, fixed:[], feats:ALL});
   const b = rt(S), n = S.returns; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.returns > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/autos|storey|years|self-return|held|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/autos|autobuy|storey|years|self-return|held|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('autoRet' in x), f); assert.equal(R.fromSave(x).autoRet, false, f); }
 });
 // Saves are safe from loss (0.31.0)
 test('no save there has been and no game that is played holds a broken number', () => {
@@ -252,7 +252,7 @@ test('sap enough for Tessaly in a life since the Eddy is remembered: older saves
 
 test('feats come through a save; an older game has those its sections prove, the rest shows on the next pulse, and tampered ones come back clean', () => {
   const d = path.join(__dirname, 'fixtures'), load = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')), o = load('v2-feats.json'), S = R.fromSave(o); assert.ok(o.feats.length > 5 && o.feats.length < 20); assert.deepEqual(bare(S), {...o, ...none(S, o)}); const b = rt(S), n = S.feats.length; R.advance(S, 3600e3); R.advance(b, 3600e3); assert.ok(S.feats.length > n); assert.deepEqual(JSON.parse(R.toSave(b)), JSON.parse(R.toSave(S)));
-  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/autos|storey|years|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.json') && !/autos|autobuy|storey|years|feats|lone|posts|chart|big|v4|v5|v6|v7|v8|v9/.test(x))) { const x = load(f); assert.ok(!('feats' in x), f); assert.deepEqual(R.fromSave(x).feats, R.fromSave(x).winters > 0 ? ALL : x.sec >= 3 ? ALL.slice(0, 20) : [], f); }
   const h = play('open', {maxH:4, goal:3}).state; assert.deepEqual([...h.feats].sort().join(), ALL.slice(0, 20).sort().join(), 'the Heartwood does prove the first twenty');
   const at = feats => R.fromSave({...o, feats}).feats; assert.deepEqual([at(['ring5', 'ring5', 'x', 'constructor', 3, null, 'runner']), at([]), at('ring5'), at({length:3})], [['ring5', 'runner'], [], [], []]);
 });
@@ -499,8 +499,14 @@ test('the looks met and the moment the site was whole come through a save; witho
 test('every older save keeps what ran by itself, at the first level, and nothing else', () => {
   const d = path.join(__dirname, 'fixtures'), all = 'grow,roots,mem,ret,bark,mind,crew,eddy,husk', none = '', by = {'v1-first-life-031':none, 'v2-first-life-090':'grow,roots', 'v2-feats':'grow,roots', 'v1-galleries':'grow,roots', 'v2-roots':'grow,roots', 'v1-bark':'grow,roots', 'v1-door':'grow,roots,bark,mind', 'v2-tenth':'grow,roots,bark,mind,crew', 'v2-gardens':'grow,roots,mem,ret,bark,mind,crew', 'v2-eddy':'grow,roots,mem,ret,bark,mind,crew,eddy', 'v2-core':all.replace(',husk', ''), 'v2-tessaly':all, 'v9-halls':all};
   for (const f in by) { const S = R.fromSave(JSON.parse(fs.readFileSync(path.join(d, f + '.json'), 'utf8'))); assert.equal(R.AUTOS.filter(x => S.au[x.id]).map(x => x.id).join(), by[f], f); }
-  for (const x of fs.readdirSync(d).filter(x => x.endsWith('.json') && x !== 'v2-autos.json')) { const raw = JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')), S = R.fromSave(raw); assert.ok(!('au' in raw) && R.AUTOS.every(a => S.au[a.id] <= 1) && !S.au.off, x); assert.deepEqual(rt(S).au, S.au, x); }
+  for (const x of fs.readdirSync(d).filter(x => x.endsWith('.json') && !['v2-autos.json', 'v2-autobuy.json'].includes(x))) { const raw = JSON.parse(fs.readFileSync(path.join(d, x), 'utf8')), S = R.fromSave(raw); assert.ok(!('au' in raw) && R.AUTOS.every(a => S.au[a.id] <= 1) && !S.au.off, x); assert.deepEqual(rt(S).au, S.au, x); }
 });
 test('a game with automations bought comes through a save whole and plays on; an older build finds a save it can read', () => {
-  const o = two('v2-autos.json'), S = R.fromSave(o); assert.ok(o.v === 2 && o.returns > 0 && o.au.grow > 1 && o.autoBark === false && o.au.bark > 0); assert.deepEqual(JSON.parse(R.toSave(S)), Object.fromEntries(Object.entries(o).filter(([k]) => !['by', 'at', 'sum'].includes(k) || k in JSON.parse(R.toSave(S))))); const T = rt(S); R.advance(S, 6e5); R.advance(T, 6e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S))); assert.ok(S.life.sap !== o.life.sap);
+  const o = two('v2-autos.json'), S = R.fromSave(o); assert.ok(o.v === 2 && o.returns > 0 && o.au.grow > 1 && o.autoBark === false && o.au.bark > 0); assert.deepEqual(JSON.parse(R.toSave(S)), Object.fromEntries(Object.entries({...o, au:{...o.au, auto:0, core:0}}).filter(([k]) => !['by', 'at', 'sum'].includes(k) || k in JSON.parse(R.toSave(S))))); const T = rt(S); R.advance(S, 6e5); R.advance(T, 6e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S))); assert.ok(S.life.sap !== o.life.sap);
+});
+// 0.106.0: the two automations sold after the first time through the Eddy, and their switches
+test('the automations that buy the others and place core memories come through a save; an older one has neither, and off is written as nothing', () => {
+  const o = two('v2-autobuy.json'), S = R.fromSave(o); assert.ok(o.winters > 0 && o.autoAll === true && o.autoCore === true && S.autoAll && S.autoCore && S.au.auto === 1 && S.au.core === 1); assert.deepEqual(rt(S), S); const T = rt(S); R.advance(S, 6e5); R.advance(T, 6e5); assert.equal(R.toSave(T), R.toSave(S));
+  for (const k of ['autoAll', 'autoCore']) { const w = {...o}; delete w[k]; assert.equal(R.fromSave(w)[k], false); for (const x of [1, 'true', null, {}]) assert.equal(R.fromSave({...o, [k]:x})[k], false); T[k] = false; assert.ok(!(k in JSON.parse(R.toSave(T)))); }
+  const A = R.fromSave(two('v2-autos.json')); assert.deepEqual([A.autoAll, A.autoCore, A.au.auto, A.au.core], [false, false, 0, 0]);
 });

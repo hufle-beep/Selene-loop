@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.106.0 (2026-12-30): every automation in one place, and the chart on Tessaly
+Asked for: automations that buy themselves after the first Eddy, the Eddy's points shared out the same way, all automations under one tab, the chart on Tessaly's page. Pick: "2. After the Eddy, weak held back" of https://claude.ai/artifact/NBBLGdQkFeDGuR9bpRSvJZ; texts by Fable and the pages, "Yes, as shown".
+- **Automations** (1e12 sap, once, after the first time through the Eddy): at every pulse one level of every other automation there is sap for, the dearest first. What it buys starts switched on, the Eddy's too; one switched off stays off.
+- **Core memories** (1e20 sap, once, the same moment): a round at every pulse, one level of each place, the dearest first. The Galleries, the Heartwood and Turnover stay 4 levels behind. The button on the Eddy's page places by the same order. Stray turnings keep the old one.
+- **One tab:** every switch stands under Grafts, Automation, in stray turnings too, with the Eddy by order, Tessaly's buildings and automatic buying. The pages they left have a button that leads there. A finished automation is a short row.
+- **The chart** opens Tessaly's page, from the edge of the system on. After the landing the site comes first and the chart is its second half.
+- **Measured:** orbit always open 6.28 h (6.16 before), by herself 5.62 (5.57), visits of 10 minutes 13.13 and of 3 minutes 25.12 as before. Always open she goes three times through the Eddy, before four; the pinned time changed with the pick.
+- **Old saves:** 45 of 49 play on as before for 8 hours. Four late ones differ, because points that come a few at a time now go to the dearest place: 1e448.9 to 1e457.0, 1e450.2 to 1e453.0, 1e448.1 to 1e451.0, and one behind, 1e448.7 to 1e437.8. Open in `roadmap.md`.
+- **Saves:** four new entries (`autoAll`, `autoCore`, `au.auto`, `au.core`), the version stays. Older games have neither automation yet.
+- **Cold review:** nothing lost or paid twice; four medium and seven low on the pages. Nine repaired, two follow from the pick. The browser checks found one more: a game from before 0.103.0 that has not returned yet could not reach its switches.
+- **Not checked:** saves played by every past build; the owner starts a new game and skipped it. From now on that is asked before each push (rule 4 in `CLAUDE.md`), and GitHub skips it too.
+- **Tests:** three new for rules and saves, a new test save (`v2-autobuy`), and most browser groups know the new places.
+
 ## 0.105.0 (2026-12-30): studies like a library
 Asked for: before its automation research stops once a level is done, and the points wait; a page like CIFI's research, a library in our own look; speeds that unfold to the side. Pick: "1. The full library".
 - **Research stops after every level** in the normal game until the Studies automation is bought. With visits orbit stays at 13.13 h, always open 5.62 (before 5.63). The pinned bot times stay.
@@ -102,14 +115,3 @@ Pick: "1. Loose ends, colonists, Act IV" of https://claude.ai/artifact/23Lir4341
 - **Found again:** music that changes with the game had fallen out. The line about the browser's Back button in the Android app is gone by itself.
 - **Room in the notes:** the handover stood at 34,994 of 35,000 characters. Details of the Watch went to `measured.md`, the oldest ways back to `restore-points-2.md`.
 - **Step 11 measured again on 0.98.0,** not picked: https://claude.ai/artifact/8Bos1CPprQLwwFZJcvFAFK.
-
-## 0.98.0 (2026-12-29): root beds and a rising end
-Pick: "1. Root beds and a rising end" of https://claude.ai/artifact/K11uCDpGUWtBcEeXLe1Z4W; texts by Fable, "Version A everywhere" after a first look.
-- **The root beds** hurry the next K-7 by 8% for each K-7 there, in place of 4%. Until now orbit and the turnings came sooner without that post. Now the turnings are shorter with it, and orbit takes as long with and without.
-- **Six late turnings leave less:** Few answers a sixth, Rung like a bell a tenth, Sparse wood a twentieth, Thin findings a tenth, Struck all over 45%, Struck deeper 43%. Two bursts and Struck hardest keep theirs.
-- **Measured on the built game,** always open: orbit 4.80 h in place of 4.91, by hand 5.71 in place of 6.08 (means over a few head starts; the pinned game alone 5.48 in place of 6.16); with visits as before, 6.87 and 12.85. All 23 turnings 132.3 h in place of 122.2 (133.6 before the strengths), with visits 144.9 in place of 134.1. The best strength each time 125.4, the worst 141.4; each is best somewhere (study points 7, K-7s 11, the fire 5).
-- **Pinned bot times** changed with the pick (`pacing.test.js`). By hand she goes four times through the Eddy before orbit in place of three. The pairs are held for the first time.
-- **Saves:** no new entry, no new version. In one of the six turnings under way, loading cuts levels to the new share and sends K-7s past it to the beds; what is won stays won.
-- **Cold review:** no serious fault. Repaired: notes that told the way to orbit gains by the root beds, and a check that the words for a share match it. Left open, in `roadmap.md`: New bark and Nurse logs stop at level 15 in Sparse wood, and two small things.
-- **Tests:** one new in `rules.test.js`; both possible faults were planted in the changed lines, and both were caught. The one test save in a changed turning (`v6-pair`) comes out behind after 8 hours, as it should: 1e134 in place of 1e138. All others stand level or further.
-- **The full check:** 439 quick checks and 4,149 in the browser in 510 s, no halt. Four failed in two groups. Three looked for lines of 0.93.0 in What is new, which made room for this build. One in `numbers` opened a list before the first pulse, whose purchase adds a line to it; the same happens with 0.97.0 when forced, so the check now waits for that pulse. After the corrections both groups were run again, all green (`numbers` eight times); nothing in the game changed after that run.
