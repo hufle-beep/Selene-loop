@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.105.0 (cold review): a new class name that an older page already uses (it would have broken the volume sliders); a card a link leads to that ends up behind the bottom bar; a note the old page gave and the new one forgot; focus lost when the button pressed goes away.
 - 0.104.0 (cold review): a tap that changes the state before the time until then has been counted; a choice kept on the screen alone while time away is worked out.
 - 0.103.0 (cold review): a level for sale that can change nothing; a page in two halves, where a mark or a link reaches the wrong one; help on a switch that is not there yet.
 - 0.102.0 (cold review): a free mode switched off that goes on at a cost.

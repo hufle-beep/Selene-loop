@@ -332,8 +332,24 @@ test('points go to the chosen study, the choice stays after a level, and nothing
   const left = S.life.pts; R.studyFlow(S); assert.equal(S.life.pts, left); let paid = 0; for (let l = 0; l < 15; l++) paid += Math.floor(500 * Math.pow(2.6, l)); assert.equal(left, 1e9 - (paid - 500 - 1300 - 1));
   assert.ok(R.choose(S, 'flow')); assert.equal(S.study.flow, 13); R.choose(S, 'flow'); assert.equal(S.desk, ''); assert.ok(!R.choose(S, 'constructor')); S.move = true; S.desk = 'form'; R.choose(S, 'form'); assert.deepEqual([S.desk, S.move], ['', false]);
 });
-test('a return clears waiting points and keeps levels and the points inside a study', () => {
-  const S = H(S => { S.life.sr = 60; S.life.pts = 77; S.study.flow = 2; S.put.form = 300; S.desk = 'form'; S.move = true; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.life.pts, S.study.flow, S.put.form, S.desk, S.move], [0, 2, 300, 'form', true]);
+test('a return keeps waiting points, levels and the points inside a study; the Eddy takes the points', () => {
+  const S = H(S => { S.life.sr = 60; S.life.pts = 77; S.study.flow = 2; S.put.form = 300; S.desk = 'form'; S.move = true; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.life.pts, S.study.flow, S.put.form, S.desk, S.move], [77, 2, 300, 'form', true]);
+  const T = H(S => { S.sec = R.WINTER; S.kindled = true; S.blaze = 5; S.life.pts = 77; }); R.doWinter(T); assert.equal(T.life.pts, 0);
+});
+test('before its automation research stops after every level, and what is left waits (owner\u2019s pick, 2026-12-30)', () => {
+  const S = W(); S.au.mind = 0; S.move = false; assert.ok(R.choose(S, 'grain')); S.life.pts = 499; R.studyFlow(S); assert.deepEqual([S.desk, S.put.grain], ['grain', 499]);
+  S.life.pts = 2000; R.studyFlow(S); assert.deepEqual([S.desk, S.study.grain, S.put.grain, S.life.pts], ['', 1, 0, 1999]); S.life.pts += 5000; R.studyFlow(S); assert.deepEqual([S.study.grain, S.life.pts], [1, 6999], 'the points wait');
+  R.choose(S, 'grain'); assert.deepEqual([S.study.grain, S.life.pts, S.desk], [2, 5699, ''], 'one more level at once');
+  const H1 = W(S => { S.desk = 'grain'; S.life.pts = 1800; }); H1.move = false; assert.ok(H1.au.mind); R.studyFlow(H1); assert.deepEqual([H1.study.grain, H1.desk], [2, 'grain'], 'once it is bought, the switch off: as before');
+  const t = turn('grafts1', ten); t.move = false; t.desk = 'grain'; t.life.pts = 1800; R.studyFlow(t); assert.deepEqual([t.study.grain, t.desk], [2, 'grain'], 'and in a stray turning');
+});
+test('the button pays for all levels it can, the one that needs the least first, and the cheapest goes on with the rest', () => {
+  const S = W(); S.au.mind = 0; S.move = false; const of = () => JSON.stringify([S.study, S.put, S.life.pts, S.desk]); S.put.flow = 1900; S.life.pts = 100 + 500 + 60; const was = of();
+  assert.equal(R.studyAll(S, true), 2); assert.equal(of(), was, 'looking changes nothing'); assert.equal(R.studyAll(S), 2); assert.deepEqual([S.study.flow, S.study.grain, S.put.flow, S.life.pts], [1, 1, 0, 0]); const id = R.studySort(S)[0].id; assert.deepEqual([S.desk, S.put[id]], [id, 60]);
+  const none = of(); assert.equal(R.studyAll(S), 0); assert.equal(of(), none, 'without enough points nothing changes, the running study stays');
+  { const E = W(); E.au.mind = 0; E.move = false; E.life.pts = 500; assert.equal(R.studyAll(E), 1); assert.deepEqual([E.study.grain, E.life.pts], [1, 0], 'exactly the price is enough'); }
+  S.life.pts = 1e6; S.move = true; assert.equal(R.studyAll(S), 0); S.move = false; S.lock = 'mind'; assert.equal(R.studyAll(S), 0); S.lock = ''; const sec = S.sec; S.sec = 2; assert.equal(R.studyAll(S), 0); S.sec = sec;
+  S.life.pts = 1e15; const n = R.studySort(S).reduce((a, x) => a + R.topLv(S, x) - S.study[x.id], 0); assert.equal(R.studyAll(S), n); assert.equal(R.studySort(S).length, 0); assert.ok(S.life.pts > 0, 'the rest waits');
 });
 test('the move-on switch takes the cheapest level next; the sorted list leaves out full studies', () => {
   const S = turn('grafts1', ten); assert.deepEqual(R.studySort(S).map(x => x.id), ['grain', 'recall', 'tempo', 'nurse', 'form', 'flow']); S.study.grain = 1; assert.deepEqual(R.studySort(S).map(x => x.id), ['recall', 'tempo', 'nurse', 'grain', 'form', 'flow']);   // tempo and nurse cost the same: list order

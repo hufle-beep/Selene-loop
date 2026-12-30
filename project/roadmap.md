@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-30 (0.104.0, Pause stands still; a shorter wait for checks). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-30 (0.105.0, studies like a library). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -14,14 +14,21 @@ Last updated: 2026-12-30 (0.104.0, Pause stands still; a shorter wait for checks
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
+### Next push, options first (owner, 2026-12-30)
+All of it in one push; nothing is analysed yet.
+- **Automations that buy themselves:** "A new automation option. Automate the buying of automations, after first travelling back through the Eddy."
+- **The chart moves to Tessaly:** "the chart should also be moved to the Tessaly screen, like a submenu, like the automations and the grafts. So the Tessaly menu opens with the charts, then after the landing happens, the building screen opens. Move it out from the Warden page. Fold it in to the same push as the automation automator"
+- **The Eddy's points share themselves out:** "also to this next push, the automation of sharing out the points of the Eddy. Same logic. Most expensive to least expensive, once then repeat. Like with the grafts."
+- **One place for every automation:** "also move every automation option from everywhere under the same automation tab, please."
+
+### The push after that, options first (owner, 2026-12-30)
+- **What the Eddy keeps for good:** "can the order of Eddy permanent unlocks also be revised and expanded to eventually contain all submenus, in order of their first unlocking? put it in after the next push."
+
 ### Open since 0.103.0, options later
 - **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
 - **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.
 - **Turnings say "on or off as at home"** of a switch whose automation was never bought at home; there it starts on.
 - **Time away takes 10 to 45% longer to work out** in late saves (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
-
-### Next push: studies like a library
-Asked for (owner, 2026-12-30), after Pause and the analysis of the checks; options first. The owner's words: "For studies. Before automation, once a level is done and resaerched, research stops. points continue to accumulate, but they aren't spent." "I also want a redesign, something similar to Cifi and not the node design for that. more like a library, like Cifi, but with the theme preserve ofc." The owner's picture of CIFI: `studies-library/` in the shared folder.
 
 ### 10. Phone and sound
 Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:
@@ -61,7 +68,7 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 - **The finished branches** `claude/project-thread-*` on GitHub, 101 on 2026-12-29, all contained in `main`: deleting them needs the owner's word, at any time; `main` and the fallback branches stay.
 
 ## Found while building, options later
-- **The speeds over the count of rings at 900 px** (seen 2026-12-30, older than 0.104.0): on a window about that wide the opened speeds cover the end of "98 of 109 rings".
+- **The speeds over the count of rings at 900 px** (seen 2026-12-30, older than 0.104.0): on a window about that wide the unfolded speeds cover the end of "98 of 109 rings"; folded, as they are since 0.105.0, they don't. Moving them lower does not cure it.
 - **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
 - **Browser checks that fail now and then on GitHub's slower machines** (2026-12-30): seen once each in the last runs: `panels` (320 px, the panel of the pulse), `survive` (a deleted save is written again), `farStop` (automatic buying off, the Eddy waits). All pass here. The second try covers them; the causes in the checks are not looked for yet.
 - **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: none tried yet.

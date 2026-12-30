@@ -15,6 +15,7 @@ Older measurements that explain a number in the rules. Read them before changing
 - **Extra points past the last life's end (0.29.3):** hours with following, first life shared evenly, always open / 10-minute looks, all with echoes spent in rounds. To the lit tree: shared evenly as before 10.0 / 15.3, the order again 10.4 / 17.3, left waiting 11.0 / 18.0, left waiting and placed evenly by hand at each look (as built) 10.0 / 17.9. To orbit: 27.6 / 48.7, 26.4 / 52.1, 35.5 / 57.9 (up to 124 points unused), 24.5 / 49.0. The order again never brought in a root that opened later. Scripts: `roots-and-grafts/`.
 
 ## WARDEN's studies
+- **Stop after a level (0.105.0, measured on 0.104.0):** visits of ten minutes every 3 h: orbit 13.13 h with and without; one start a visit: 12 levels by hand before, 5 with the stop, 23 when points stay through a return, 27 with the button; the kindling 9.95, 10.24, 10.19 and 9.83 h. From the Heartwood to the automation 1.7 h always open, 5.9 with visits. Scripts: `studies-library/scripts` in the shared folder.
 - Prices follow worth, measured before 0.4.0 with four free levels each on the way to 1e45 sap: hours saved always open and with looks were 3.35 / 3.37 for sap, 2.25 / 2.20 growths, 2.38 / 1.33 echoes, 1.16 / 0.29 deadwood. A second way of measuring (levels given the moment the Heartwood opens, always open) gave 3.12, 2.09, 1.99 and 1.79, so deadwood may be somewhat cheap. If a study's effect changes, measure again. Scripts: the project's shared folder, `studies/`.
 
 ## The Ember Crown
@@ -236,7 +237,6 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## The study after orbit (0.52.0), moved from the handover with 0.60.0
 - Owner's pick "Higher ceiling and new study together" (2026-12-25), "The remainder" on the page, `sum` in the code: a line in `STUDIES` with `orbit:true` (`added` asks `farOpen`) and `last:true`. Everything ×1.1 a level, in `allV`. `studyLast`: with the move-on switch it waits until no other study can rise. The save has it only from the first point on (`plain`). Tests: `lens` in `browser.js`. Scripts: `after-051/`, `lasting-study/`.
-- From orbit on the page is `SPOT.lens` with `menu-lens.webp` (`tools/art/lens.py`), 100 taller than `SPOT.mind`: whoever moves a bowl makes both pictures anew.
 
 ## The root after orbit (0.51.0), moved from the handover with 0.62.0
 - Owner's pick "A new root without a last level" (2026-12-25), "Plumb root" on the page, `below` in the code: a line in `GRAFTS` with `orbit:true` (`graftOpen` asks `farOpen`) and `last:true`. Everything ×1.01 a point, in `allV`; the reward of Roots counts for it (`graftAt`). The switch fills the nine first (`graftNext`), and so does "Like last life" (`planNext`, `plumbRest`; owner's pick). The save has it only from one point on (`plain`), and holds up to `ORDER_MAX` 1,000 points, placed or planned: a root with more levels must raise it. Tests: `plumb` in `browser.js`. Scripts: `lasting-root/`.
@@ -506,3 +506,9 @@ Scripts and notes: `automations-later/` and `automation-sap/` in the shared fold
 
 ## Moved from the cold review checklist with 0.103.0
 - 0.20.0 (cold review): a snapshot taken for an open question and put back after another pop-up changed the same number; a save made before the answer that forgets what the question was about; pop-up buttons that still work during a catch-up; an Escape handler that serves only some pop-ups; a switch that a short absence forgets; a comment that swallows the rest of its line.
+
+## Two tabs of one slot (moved from the handover, 0.105.0)
+- **Two tabs** (0.62.1): `hold` takes a lock on the slot, `sure` asks for it after 3 s of standstill, before playing or saving. The last tap or key (0.84.0) made meanwhile waits in `tapped` and counts once the answer is there (`answered`). Opened in the same moment, one plays on (0.94.0): less than `JUST` 5 s after it took the slot, `written` asks whose it is before it stops, and opens the slot once more. Tests: `tabs`.
+
+## Known and Met, how they work (moved from the handover, 0.105.0)
+- **Known, Met, a story in each turning** (0.97.0): `KNOWN`, `MET`, `insideOf` in `story.js`, `knownHtml`, `metHtml`, `logPage` in `app.js`. **A new story that opens or answers a question gets its place in `KNOWN`.** A story with `in` is written to the normal game's log too (`tell`). `S.land.looks` (bits by `LOOK_IDS`), `S.site.q`, `DUSK_MS`. Tests: `knownMet`; numbers: `measured.md`.

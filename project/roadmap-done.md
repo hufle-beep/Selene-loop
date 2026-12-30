@@ -2,6 +2,11 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Studies like a library (0.105.0, 2026-12-30)
+Pick "1. The full library" of https://claude.ai/artifact/EEedWqPE8Hh8Jx5SSDDcev. As it stood in the roadmap:
+
+Asked for (owner, 2026-12-30), after Pause and the analysis of the checks; options first. The owner's words: "For studies. Before automation, once a level is done and resaerched, research stops. points continue to accumulate, but they aren't spent." "I also want a redesign, something similar to Cifi and not the node design for that. more like a library, like Cifi, but with the theme preserve ofc." The owner's picture of CIFI: `studies-library/` in the shared folder.
+
 ## Pause stands still (0.104.0, 2026-12-30)
 As it stood in the roadmap:
 

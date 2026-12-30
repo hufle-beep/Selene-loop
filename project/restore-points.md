@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-30** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.105.0:** nothing is lost. The save is the same; studies go on after a level again, and a return clears waiting points.
+
 **Going back past 0.104.0:** nothing is lost. The save is the same; a paused game goes on at 1×, and what was stored stays.
 
 **Going back past 0.103.0:** nothing of the game is lost. The save has the same version; an older build drops the automations bought, and everything opens with its sections again. Back in 0.103.0 the game has what ran by itself there at the first level; further levels are bought anew.
@@ -71,6 +73,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-30-before-library` | 0.104.0 (`8fb8ee0`), before studies like a library |
 | `fallback/2026-12-30-before-automations-later` | 0.102.0 (`31c31d2`), before the automations bought with sap in the save |
 | `fallback/2026-12-29-before-one-step` | 0.99.0 (`f42eb20`), before one step a second on Tessaly, which halves what is under way on loading |
 | `fallback/2026-12-29-before-root-beds` | 0.97.0 (`cc842b2`), before stronger root beds and less left in six late turnings, which cuts levels on loading |

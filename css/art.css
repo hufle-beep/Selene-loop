@@ -1,6 +1,6 @@
 /* Painted wood: the pictures in art/ laid over the plain look of style.css. Loaded after it. */
 :root{--trunk:url(art/trunk.webp);--frame:url(art/button.webp) 48 60 fill/15px 19px stretch;--wood:url(art/wood.webp)}
-header,header>.wrap,nav,.row,.panel,.gr,.con,.pick,dialog{background-image:var(--wood);background-size:512px 160px}
+header,header>.wrap,nav,.row,.panel,.gr,.con,.pick,.spine,dialog{background-image:var(--wood);background-size:512px 160px}
 .row,.panel,.gr,.con,.pick{box-shadow:inset 0 1px #6b4a2a88,inset 0 -1px #0b0704,0 2px 6px #0006}
 .con{background-image:radial-gradient(circle at 50% 30%,#4a331a99,#241b1000 70%),var(--wood)}
 header{box-shadow:0 2px 10px #0009;background-position:0 var(--s,0)}nav{box-shadow:0 -2px 10px #0009}
