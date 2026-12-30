@@ -2,6 +2,14 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Phone and sound, first part (0.101.0, 2026-12-30)
+Pick "2. Rest and one beat" of https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt. As the step stood in the roadmap; what is still open there keeps its place:
+
+**Step 10.** Phone and sound
+Third push, with its own options. Own refresh rate waits for the owner's test on the phone.
+- **Own refresh rate** (Q34). **A switch for each sound:** seven more, over 400 px in Settings; two, for feats and stories, cover 70%. **Music for each act:** 1.6 MB a track, made on the owner's computer. **Music that changes with the game:** not looked at yet.
+- **Android 16 and the back button:** once the app names `targetSdk` 36, Android stops asking it at Back (`onBackPressed`), so that step needs the newer way. A test holds the number until then.
+
 ## The checks (still 0.100.0, 2026-12-30)
 Pick "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7zyA6odjThDYk3TEH1. As it stood in the roadmap:
 Second push of the pick "1. Tempo, the Eddy's switch, time away and the button"; it starts with its own options.

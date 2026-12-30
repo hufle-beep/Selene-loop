@@ -29,11 +29,11 @@ function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size =
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const OPEN = (...ids) => m => ids.every(id => roundOpen({tries:m.tries || {}}, id)), TOLD = id => m => m.log.includes(id);   // what a line waits for beyond its section: all these turnings open, or a story told
 const NEWS = [
+  {v:'0.101.0', x:[['After a minute without a touch everything rests now. That spares the battery.'], ['The flames, the glows and the shine on the bars move in time with Selene.'], ['Both volume sliders go in even steps, so the low end is less quiet than before.']]},
   {v:'0.100.0', x:[['The Eddy\u2019s switch turns itself on when it opens. One that was off already stays off.', 7], ['Two days away are worked out a quarter faster.'], ['The buttons before a stray turning stay in sight.', 11]]},
   {v:'0.99.0', x:[['What is new now keeps a line back until what it speaks of has been reached.'], ['Where a stray turning strikes the Bark, New bark and Nurse logs now name their last level.', 11]]},
   {v:'0.98.0', x:[['Each K-7 at the root beds makes the next ones grow 8% faster, in place of 4%.', 4], ['Few answers, Rung like a bell, Sparse wood and Thin findings leave less and take longer.', 11, OPEN('mindgardens', 'rootsgrafts', 'rootsbark', 'barkmind')], ['Struck all over and Struck deeper leave a little less of every part and take longer.', 11, OPEN('all2')]]},
   {v:'0.97.0', x:[['Two pages beside Stories: Known for the open questions, Met for those she has come across.', 9], ['Every stray turning tells a story of its own at the kindling.', 11], ['At home the forest comes again.', 11, TOLD('dusk')]]},
-  {v:'0.96.0', x:[['Before a stray turning WARDEN asks what to lean on: study points, K-7s or the fire.', 11], ['Inside a stray turning with one part struck, the whole page wears the colour of that part.', 11]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -61,7 +61,7 @@ function soundReady(){
   try { AC = new AudioContext(); } catch (e) { return; }
   loading = Promise.all(Object.keys(SOUND).map(k => fetch(SOUND[k]).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(b => { heard[k] = b; }).catch(() => {}))).then(hush);   // no sound is no fault: the game goes on without
 }
-const soundVol = () => Math.pow(SET.svol / 100, 2), musicVol = () => Math.pow(SET.mvol / 50, 2);   // the square, because that is how it is heard. The sounds are as loud as their files at 100, the music as loud as it was made for at 50
+const LOUD_STEP = 2.4, steps = n => Math.pow(10, n / 10 * LOUD_STEP / 20), soundVol = () => steps(SET.svol - 100), musicVol = () => steps(SET.mvol - 50);   // dB for each step of a slider, the same for all, so that each is heard alike (0.101.0). Before it was the square: as loud at 100 and at 50, but nearly silent at 10. The sounds are as loud as their files at 100, the music as loud as it was made for at 50
 const sounding = () => performance.now() < till, hush = () => { if (!sounding() && !wish) AC.suspend().catch(() => {}); };
 // Never two at once: of those asked for together the highest in RANK is heard, and one asked for while another sounds is left out
 function sound(k){
@@ -1435,11 +1435,13 @@ function pictures(now){
 let pictT = 0;
 // To spare the battery (owner's pick, 2026-12-24) everything moves in about 12 pictures a second, 30 while a page scrolls, because the header follows it.
 // After REST_AT without a touch she rests: nothing moves, and once a second the numbers follow. The game itself runs on as it does otherwise. Any touch wakes her.
-const REST_AT = 60000, CALM = 67, TICK = 250;
+const REST_AT = 60000, CALM = 67, SLOW = 233, TICK = 250;   // SLOW: with "Moving trunk" off, as often as the numbers follow (0.101.0)
 let frameW = 0, scrolled = -1e9, asleep = false, woke = Date.now();
 const next = ms => { clearTimeout(frameW); frameW = setTimeout(() => requestAnimationFrame(frame), ms); };   // one frame waits at a time, however often this is asked
 const look = now => { const t = Date.now(); part(trunk, $('disc'), t); if (tab === 'roots') part(trunk, $('trunk'), t); if (!busy) part(pictures, now); };
-function frame(now){ if (asleep || document.hidden) return; if (S) look(now); next(now - scrolled < 300 ? 17 : CALM); }
+// The shines, glows and flames of the style sheets keep to the same pictures (0.101.0): each on its own clock brought up to 60 a second to the screen. They stand still and are set to the time of each frame
+function inStep(now){ for (const a of document.getAnimations()) if (a.animationName) { if (a.playState === 'running') a.pause(); a.currentTime = now; } }
+function frame(now){ if (asleep || document.hidden) return; if (S) look(now); const moves = SET.motion === 'on' && !still.matches; if (moves) part(inStep, now); next(now - scrolled < 300 ? 17 : moves ? CALM : SLOW); }
 function rest(on){ asleep = on; document.documentElement.dataset.rest = on ? 'on' : 'off'; if (on) look(performance.now()); else next(0); }
 function wake(){ woke = Date.now(); if (asleep) { rest(false); guard(tick); } }
 function step(){   // every TICK
@@ -1620,5 +1622,5 @@ for (const e of ['click', 'keydown']) { addEventListener(e, soundReady, {passive
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
 setInterval(step, TICK); setInterval(sure, 1000); setInterval(musicStep, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, get fore(){ return fore; }, begin:id => ACT.begin(id), WHY, goal, wayAhead, sapFrom, growFrom, canGrow, sapText, ABOUT, aboutText, helpsTo, get asleep(){ return asleep; }, get asks(){ return {open:!!asking, tapped:!!tapped, late}; }, say, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC}; }};   // for the browser checks
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, get fore(){ return fore; }, begin:id => ACT.begin(id), WHY, goal, wayAhead, sapFrom, growFrom, canGrow, sapText, ABOUT, aboutText, helpsTo, get asleep(){ return asleep; }, get asks(){ return {open:!!asking, tapped:!!tapped, late}; }, say, set halted(v){ halted = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC, loud:[soundVol(), musicVol()]}; }};   // for the browser checks
 }
