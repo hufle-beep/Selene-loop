@@ -55,6 +55,7 @@ On GitHub `.github/workflows/tests.yml` runs all of it for every pull request (0
 - in `setFree`, `>` against `>=` at no new step: 0 core memories are added;
 - in `pulse`, `>` against `>=` before `hiveGone`: it asks for the Contested Boughs itself, and below them nothing can be past them; and before `setFree`: without a new step there is nothing left to set or place;
 - in `advance`, `>` against `>=` before `setFree`, at no core memory waiting or no new step: the question only saves time;
+- in `wakeSteps`, `sec > ACT1` against `>=`: a time through begins from the Long Dark on, so the section it asks about is never the Ember Crown itself (0.107.0);
 - in `siteAutoOpen`, `> 0` against `>= 0` for the landings: before the first one there is no year and no best site, so it stays shut (0.95.0);
 - in `eddyGoes`, `S.eddyBy > 0` against `>= 0`: `orderOn` asks the same once more (0.95.0);
 - in `placeAll`, `> 0` against `>= 0` for the footholds: with none there is nothing to share out (0.95.0);

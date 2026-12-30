@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.106.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next push** (`roadmap.md`, options first): what the Eddy keeps for good, and the credits; then automations in stray turnings. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.107.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next push** (`roadmap.md`, options first, the owner's words there): Roots, K-7s, husks and Tessaly by order, holding a button, automations earned anew in every stray turning, two Eddy stories. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -25,7 +25,6 @@
 | `project/` | this file, roadmap (open; `roadmap-done.md`: finished), changelog, restore points, options; `measured.md`: why, with numbers |
 
 ## How it works
-- Script order: fault, rules, story, ship-mesh, ship, app.
 - **Move all**, `S.early` and `scroll-padding-top`: `measured.md`.
 - Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives. `S.at` is the moment played up to.
 - Saves: `seleneloop.slot.1` to `.3`; the rest under "Saves that can't be lost". Options: `seleneloop.set`. `fromSave` cleans everything it reads.
@@ -170,14 +169,14 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - `doWinter` makes a new game and puts back only `SHIELDED`: the log, the counts, stored time, the switches and choices, the core. Everything else starts over. The desk is cleared when its study is hours away.
 - **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level; `coreShare` spreads them: at home by `coreRound`, in a turning by `coreKey`. A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds`: the highest step that set some.
 - **Open after Tessaly** (0.34.0): once `hasCrossed`, only steps past `S.buds` pay, so `winterGain` can be 0; ask `winterCan` for the way. More: `measured.md`, "The Eddy, details".
-- Gifts by `S.winters`: `KEEP_CODES` 1, `KEEP_HULL` 2, `KEEP_GROWTHS` 3, `KEEP_LAST` 4 (Whorls).
-- **Outgrown (0.42.0,** owner's pick "A. Seven gifts, then free"): seven more gifts by `passes(S)`, asked with `keeps(S, n)`, up to `FREE` 60; nothing of it is in the save. A new thing the Eddy takes: say in `doWinter` which gift keeps it. How it counts: `measured.md`, "Outgrown".
+- **One page each time** (0.107.0, owner's pick), in the order they first open. By `S.winters`, in turnings too: `KEEP_GROWTHS` 1, `KEEP_ROOTS` 2, `KEEP_BARK` 3, `KEEP_MIND` 4; the codes from 1 on (`codesKept`). By `keeps(S, n)`: `KEEP_CREW` 5, `KEEP_MEM` 6, `KEEP_FIRE` 7, `KEEP_HIVE` 8, `KEEP_SITE` 9, `FREE` 60. `keptSec` is the furthest page kept, `wakeNext` the year she wakes in next. On screen: `KEPT`, `GIFTS`, `PASS_SAY`, `keepsNext`.
+- **Outgrown** (0.42.0): `keeps` asks `passes(S)`; nothing of it is in the save. A new thing the Eddy takes: say in `doWinter` which page keeps it. Turnings won count as before (owner). More: `measured.md`.
 - **By itself on the way to Tessaly** (0.57.0, owner's pick, an exception): `S.autoEddy` lets `advance` go (`eddyGoes`) at home from the Long Dark until `hasCrossed`, `homeSelf`; `eddySelf` is that or a turning (`turnSelf`). No turning can be won before Tessaly, so one entry serves both. While it is on there, core memories are placed with the button too.
-- **By order in orbit** (0.95.0, owner's pick): `S.eddyBy` (0 Never, 3, 6, 10 steps past `S.buds`), `orderOpen`, `orderOn`; `placeAll` then places core memories and footholds. It starts at Never and is home's alone: ask `mainOf` in a turning. **Tessaly's buildings plant themselves** from the second year on: `siteAutoOpen`, `S.autoSite` (on), `plantsSelf`. Tests: `orders`; numbers: `measured.md`.
+- **By order in orbit** (0.95.0): `S.eddyBy`, `orderOn`; home's alone, ask `mainOf` in a turning. **Tessaly's buildings** plant themselves: `siteAutoOpen`, `S.autoSite`. More: `measured.md`.
 - The hint (`winterDue`) shows from `winterFrom`: 9 steps, then 3 past `S.buds` (owner, 0.29.1). The question before it always shows.
 - **Tessaly waits for three times through** (0.29.2, owner's pick): `TIMES`, `heldBack`; `arrived` asks for Tessaly too. More: there.
 - **The Ship log** and its years (`S.high`, `back:true`): `measured.md`.
-- `allV`, `milestones` and `crewAll` run many times a pulse: a loop there slows long absences.
+- `allV`, `milestones`, `crewAll` run many times a pulse: no loops there.
 - **The boarders (owner)** live in the Eddy; Act III: `roadmap.md`.
 
 ## Challenges: stray turnings (0.38.0 to 0.43.0)
@@ -213,7 +212,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Tessaly is the tenth button of her bar (0.74.0). On the ground the bar is its own (`onGround`), `aboard` leads back. `seedsLeft`: the wait before. `TABS` in `browser.js` leaves both pages to the group `ground`.
 - **Save version 8** only once she has landed; version 9 only past the second year (`lateLand`); all other games are written as before.
 - **Years three to five** (0.62.0): `measured.md`.
-- **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookOf`). More: `act3-years/`.
+- **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookOf`).
 
 ## Automation (0.103.0, one tab since 0.106.0; owner: "like the one in CIFI")
 - **At home, bought with sap:** `AUTOS` in `rules.js` (price `at`, `max`, switch `sw`, `there`), levels in `S.au`, which returns and the Eddy keep (`au.off`: the switch of the growths). None is sold before the first return (`autosOpen`), but a game from before 0.103.0 can have some by then. `autoHas`, `autoOn`, `autoBuy`. **A new automation gets a line in `AUTOS`, `AUTO_SAY`, `AUTO_ACT` and `ids.txt`.**

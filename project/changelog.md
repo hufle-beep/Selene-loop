@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.107.0 (2026-12-30): one page each time, and new credits
+Asked for: the Eddy's lasting unlocks in the order the pages first open, in the end all of them; credits without the owner's other projects. Pick: "1. One page each time" of https://claude.ai/artifact/XbW28YKB7akZq5JnNuCpdB; the stories by Fable, "Yes, as shown"; credits "A, one paragraph".
+- **The order:** 1 all growths with Whorls, 2 Roots, 3 the Bark with its closed hull, 4 WARDEN with its studies, in every game. Then, at home once the hive is loose, by the times that count: 5 K-7s, 6 Grafts, 7 the Ember Crown, 8 the Watch, 9 the site on Tessaly, 60 the Eddy itself (before: 8, 14, 20, 28, 36, 45, 60).
+- **She wakes later each time:** year 240, 245, 255, 260, 270, 270, 420, 480, 480. The page, the help and the question name the year.
+- **The kindling codes** stay from the first time on as before (owner's second pick). From the fourth on, as first built, some turnings took up to 2.1 h longer.
+- **Measured:** orbit played by hand 7.07 h (6.73 before), by herself 5.57 (5.62), visits of 10 minutes 13.12 (13.13); all 23 turnings 136.3 h (137.9). A site that is kept is whole after 4.45 h in place of 6.87. The pinned time of the bot changed with the pick.
+- **A turning won** can bring several pages at once, because the times inside it count as before (up to six a try).
+- **Stories:** one for each page kept, four of them new. "The same pod" and "Turned at the edge" tell of K-7s that are gone and are now rare. "Dated ahead" comes with the first Whorl that grows.
+- **Cold review:** no loss and no dead end; twelve findings, ten repaired (help texts that told the old rule, a year named too late, stories in turnings), two put to the owner.
+- **Saves:** same version, nothing new in them. Old builds were not checked (owner).
+
 ## 0.106.0 (2026-12-30): every automation in one place, and the chart on Tessaly
 Asked for: automations that buy themselves after the first Eddy, the Eddy's points shared out the same way, all automations under one tab, the chart on Tessaly's page. Pick: "2. After the Eddy, weak held back" of https://claude.ai/artifact/NBBLGdQkFeDGuR9bpRSvJZ; texts by Fable and the pages, "Yes, as shown".
 - **Automations** (1e12 sap, once, after the first time through the Eddy): at every pulse one level of every other automation there is sap for, the dearest first. What it buys starts switched on, the Eddy's too; one switched off stays off.
@@ -98,20 +109,3 @@ Pick: "1. Tempo, the Eddy's switch, time away and the button" of https://claude.
 - **Planted faults:** all 43 places in the changed lines, 41 caught; the other two, in `siteRun`, are harmless as before (`tests/README.md`).
 - **The 47 test saves,** 8 hours each: 29 come out the same, two differ in their site alone, and 16 go through the Eddy by themselves now. 14 of those are further along, one level; `v2-follow` is behind at that moment, because it is being rebuilt.
 - **Full check:** 445 quick checks and 4,170 browser checks in 69 groups, none failed. Four browser groups still expected the old behaviour at the first run and were adapted.
-
-## 0.99.0 (2026-12-29): the loose ends
-Pick: "1. All small repairs in one push" of https://claude.ai/artifact/BozVUjG1f42shoss6JXAFW; texts by Fable, "Version A, plain" after a first look, with the shorter line on New bark from version B. No balance number and nothing in the save's format changed.
-- **New bark and Nurse logs** say where they stop in a turning that strikes the Bark: "15/15" and "level 15 of 15" in Sparse wood, and the help says the same. Their ring and light go by that last level there. Taking the limit away was measured: no time gained.
-- **What is new** holds a line back until all it names has been reached: four lines of 0.95.0 to 0.98.0 on late turnings, planting on Tessaly and the forest at dusk.
-- **A turning cut on loading:** the K-7s sent away from the listening roots are the ones not heard yet, as with Move all. Before, one return brought up to 55% fewer echoes, and the turning took about 10 s longer at most.
-- **"Known to the place"** can't stand under a wrong year: played with 17 games that landed again, and a test holds why.
-- **Tests:** a new group `endsHere`; a safety copy chosen for the second of two saves that can't be opened, in `survive`; each line of What is new at its own step, in `whatsNew`; one more check each in `rules.test.js` and `saves.test.js`. Planted faults: the one possible place in the rules, caught. All 47 test saves come out the same after 8 hours.
-- **Cold review:** no fault in the rules or saves. Repaired: the help on the lights still named both as endless in the other turnings, a line showed once one of the turnings it names was open, the new copy check did not look at which game came.
-- **The full check:** 439 quick checks and 4,168 in the browser in 623 s, all green, no halt. 48 hours away took 29.5 s.
-
-## Notes alone, still 0.98.0 (2026-12-29): loose ends, colonists, Act IV
-Pick: "1. Loose ends, colonists, Act IV" of https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. The game is the same.
-- **The roadmap:** loose ends first, then the colonists (step 11), Act IV in four parts (12 to 15), the end and finishing (16); phone and sound (10) at any time. 81 of the 98 finds kept as ideas have a step, 17 stay ideas, none is closed.
-- **Found again:** music that changes with the game had fallen out. The line about the browser's Back button in the Android app is gone by itself.
-- **Room in the notes:** the handover stood at 34,994 of 35,000 characters. Details of the Watch went to `measured.md`, the oldest ways back to `restore-points-2.md`.
-- **Step 11 measured again on 0.98.0,** not picked: https://claude.ai/artifact/8Bos1CPprQLwwFZJcvFAFK.

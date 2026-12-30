@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.106.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.107.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -80,7 +80,7 @@ const stretch = (x, l) => x.per ? Math.pow(x.per, l) : l >= x.max ? x.end : x.ad
 // part: what the one extra level of a study is worth by t, its page's gift: one or two thirds of the reward won, then one pair and two on top of the whole (3 is far)
 const lvl = (id, l, t) => { const x = UPS[id], v = x.val; if (t > 0 && t !== 3 && l > x.max) return x.part[t < 3 ? t - 1 : t - 2]; return v[l] === undefined ? v[l] = lvlOf(x, l) : v[l]; };
 
-// Grafted memory: bought with echoes, kept until the Eddy. kin: opens with the kindling. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
+// Grafted memory: bought with echoes, kept until the Eddy, and from KEEP_MEM times on for good. kin: opens with the kindling. Those with open are never for sale: Roots open the growths, the Heartwood opens WARDEN.
 const MEMORY = [
   {id:'sap',   name:'Sweeter sap',       base:3,   g:2.1, max:60, end:4e20, more:3, far:4e21, top:4e22, eff:l => `All sap \u00d7${fx(lvl('sap', l))}`,            txt:'Every growth draws richer sap.'},
   {id:'pulse', name:'Quicker Heartwood', base:4,   g:2.6,  max:20, end:2, eff:l => `Pulses \u00d7${fx(lvl('pulse', l))} as fast`,     txt:'The Heartwood beats faster.', req:['sap', 1]},
@@ -123,7 +123,7 @@ const GRAFTS = [
 const ORDER_MAX = 1000;   // the longest list of root points a save holds, placed or planned (500 before 0.51.0)
 const GB = {}; GRAFTS.forEach(x => GB[x.id] = x);
 
-// The Shattered Bark: deadwood buys these. They are kept until the Eddy.
+// The Shattered Bark: deadwood buys these. They are kept until the Eddy, and from KEEP_BARK times on for good.
 const WOUND_P = 30;   // pulses to mend one wound
 const BARK = [
   {id:'resin',  name:'Resin seams',     base:6,  g:1.75, max:60, end:1e7, mid:[40, 7e5], more:3, far:1.5e7, top:2.2e7, eff:l => `All sap \u00d7${fx(lvl('resin', l))}`,       txt:'Sealed bark loses less sap to the dark.'},
@@ -143,7 +143,7 @@ BARK.push(
 );
 const BB = {}; BARK.forEach(x => BB[x.id] = x);
 
-// WARDEN's studies: every STUDY_P pulses give points, and they go to the study the player chose. Levels are kept until the Eddy.
+// WARDEN's studies: every STUDY_P pulses give points, and they go to the study the player chose. Levels are kept until the Eddy, and from KEEP_MIND times on for good.
 // Prices follow what a level is worth: hours each study saves the test players on the way to the Canopy Gardens, against the sap study (before 0.8.0).
 const STUDY_P = 30;
 const STUDIES = [
@@ -251,7 +251,7 @@ const FIRE_MAX = 10, FIRE_P = 700000, FIRE_G = 1.8, FIRE_K7 = 1.05;
 // every tended K-7 does it, wherever it works (TWICE, K7_ALL at the last one).
 const CODES_P = 8e10, BLAZE = 10, BLAZE_MAX = 200, TWICE = 9, K7_ALL = 3;   // BLAZE_MAX only keeps the numbers finite; no game gets near it
 // The Eddy (owner's picks, 2026-12-23), from the Long Dark on; it took the place of wintering, and the code keeps that name because saves do. It throws
-// Selene back to year 240: every page is earned again, the Watch too. The memory core is shielded: the core memories, the Ship log, the switches she has learned and what
+// Selene back to an earlier year, 240 the first time: every page the core does not keep yet is earned again (KEEP_...). The memory core is shielded: the core memories, the Ship log, the switches she has learned and what
 // the core keeps for each time it held (KEEP_...). It is a return with points of its own: each time sets core memories, 1 for the first kindled step, 2 more for the second, and so on (winterGain).
 // They are placed in CORE (S.core, for good): one place for each section she has ever reached, and one for everything. The next level of a place costs one core memory more than the last,
 // so spreading them beats putting all into one place (measured). Since 0.34.0 she can go back from Tessaly too, as often as the player likes (owner's pick, 2026-12-24): from the first time
@@ -278,10 +278,13 @@ CORE.forEach(x => { x.val = Array.from({length:CORE_MAX + 2}, (_, l) => x.add ? 
 const coreAt = (id, l) => CB[id].val[l];
 const TESSALY = 10;                                     // reaching it crosses the Eddy: from then on going back sets core memories for new steps alone
 const TIMES = 3;                                         // so many times through the Eddy before Tessaly opens, or a night away would carry her past the story and the gifts of the second and third (owner's pick, 2026-12-23)
-const KEEP_CODES = 1, KEEP_HULL = 2, KEEP_GROWTHS = 3, KEEP_LAST = 4;  // from this many times on, WARDEN's codes, the closed hull, the later growths and the one the Eddy brought stay as well
-// Seven more gifts, so that she outgrows the Eddy (owner's pick "A. Seven gifts, then free", 2026-12-25). They go by the times that count (passes) and work in the normal game alone, once she has been to Tessaly and the hive
-// has been cut loose: the hive stays loose, then grafted memory, the makings of the Bark, the studies, the K-7s, and the kindled fire with every section stay. With the last one core memories set and place themselves.
-const KEEP_HIVE = 8, KEEP_MEM = 14, KEEP_BARK = 20, KEEP_STUDY = 28, KEEP_CREW = 36, KEEP_FIRE = 45, FREE = 60;
+// What the core keeps, one page for each time through, in the order the pages first open (owner's pick "1. One page each time", 2026-12-30). A page that is kept stays open, with all that was made on it.
+// The first four go by S.winters, everywhere: the later growths, Whorls too; the open Galleries; the closed hull and what was made at the Bark; WARDEN with its studies and codes
+const KEEP_GROWTHS = 1, KEEP_ROOTS = 2, KEEP_BARK = 3, KEEP_MIND = 4;
+// The others go by the times that count (passes) and work in the normal game alone, once she has been to Tessaly and the hive has been cut loose: the K-7s, grafted memory, the kindled fire with every section up to Turnover,
+// the hive cut loose with every section, the site on Tessaly. With the last one core memories set and place themselves, and she has outgrown the Eddy (owner's pick "A. Seven gifts, then free", 2026-12-25)
+const KEEP_CREW = 5, KEEP_MEM = 6, KEEP_FIRE = 7, KEEP_HIVE = 8, KEEP_SITE = 9, FREE = 60;
+const codesKept = S => S.winters > 0;   // WARDEN's kindling codes stay from the first time on, ahead of its page: asked for again until the fourth, the second time back took 50 minutes in place of 8, and the pair Grafts and Gardens 6.6 h in place of 4.5 (measured)
 const PASS_STEPS = 3, PASS_TRY = 6;   // at home one time counts for every so many steps of the furthest fire taken into the Eddy, and in a stray turning at most so many for each try, or short trips could be tapped together: 57 within one game (measured)
 
 // The watch (owner's pick for Act II, 2026-12-23): from the Contested Boughs on a line of security seedlings, the Thorns, fights the boarders by itself, once every second.
@@ -699,8 +702,12 @@ const loneOn = (S, id) => S.trip.open && !madeIt(S) && !S.lone.includes(id);   /
 const practised = S => watchOpen(S) && S.fight.g < S.won;
 const hullOk = S => S.wounds >= HULL;
 // The voyage's year hangs on progress alone, as the pulse does (owner's picks, 2026-12-23): K-7 wakes in year 240, and each step forward adds 5.
-// Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The Eddy throws her back to 240; S.high keeps the most steps there ever were, for the years in the Ship log.
+// Act I has 18 steps: five sections, the hull, returns, the fire's ten and the kindling. So the tree is lit in year 325 and kindled in 330. Each section of Act II adds LEG steps, 30 years, and Tessaly is reached in 480. The Eddy throws her back to 240, or to where the kept pages reach (wakeSteps); S.high keeps the most steps there ever were, for the years in the Ship log.
 const YEAR_0 = 240, YEAR_STEP = 5, VOYAGE = 480, LEG = 6;
+// The furthest section the core keeps open, and the step of the voyage's year she wakes at with it: from the second time on the Eddy carries her back less far each time
+const keptSec = S => keeps(S, KEEP_HIVE) ? TESSALY : keeps(S, KEEP_FIRE) ? WATCH - 1 : keeps(S, KEEP_CREW) ? 4 : S.winters >= KEEP_MIND ? 3 : S.winters >= KEEP_BARK ? 2 : S.winters >= KEEP_ROOTS ? 1 : 0;
+const wakeSteps = (S, far = TESSALY) => { const sec = Math.min(far, keptSec(S)), fire = sec > ACT1; return yearSteps({...S, sec, wounds:S.winters >= KEEP_BARK ? HULL : 0, fire:fire ? FIRE_MAX : 0, kindled:fire}); };
+const wakeNext = S => YEAR_0 + YEAR_STEP * wakeSteps({...S, winters:S.winters + 1, buds:Math.max(S.buds, winterPays(S) ? S.blaze : 0)}, S.sec);   // the year the next time through would throw her back to, never past the section she is in
 const yearSteps = S => Math.min(S.sec, ACT1) + LEG * Math.max(0, S.sec - ACT1) + (S.sec >= 2 && hullOk(S) ? 1 : 0) + (S.sec >= 4 && retOpen(S) ? 1 : 0) + S.fire + (S.kindled ? 1 : 0);
 const year = S => Math.min(VOYAGE, YEAR_0 + YEAR_STEP * yearSteps(S));
 
@@ -889,16 +896,18 @@ function doWinter(S){
   if (S.trip.from >= 0) { S.trips.unshift({n:S.trip.n, t:S.trip.t, s:tripStats(S, b)}); S.trips.length = Math.min(S.trips.length, TRIPS); }
   S.high = Math.max(S.high, yearSteps(S)); if (winterPays(S)) S.buds = Math.max(S.buds, S.blaze); S.pts += b; S.coreSec = coreSeen(S); S.winters++; endLife(S);   // endLife lays the roots of this life down as the plan
   const was = Object.assign({}, S); Object.assign(S, newGame(S.at, S.big)); SHIELDED.forEach(k => S[k] = was[k]); S.trip = trip;
-  if (S.winters >= KEEP_CODES) S.codes = CODES_P;
-  if (S.winters >= KEEP_HULL) S.wounds = HULL;
+  S.sec = Math.min(was.sec, keptSec(S));   // the pages kept so far stay open
+  GROWTHS.forEach(x => { if (x.mem) S.mem[x.mem] = 1; });   // KEEP_GROWTHS: from the first time on
+  if (S.winters >= KEEP_BARK) { S.wounds = HULL; S.bark = was.bark; }
+  if (codesKept(S)) S.codes = CODES_P;
+  if (S.winters >= KEEP_MIND) S.study = was.study;
   if (keeps(S, KEEP_CREW)) { S.crew = was.crew; S.free = was.free; }
   if (S.post && PB[S.post].ret && !retOpen(S)) { S.post = ''; S.share = !autoHome(S) || S.au.crew > 0; }   // its post is closed until the tenth K-7, and nine would wait: they share out
   if (keeps(S, KEEP_MEM)) MEMORY.forEach(x => { if (!x.open) S.mem[x.id] = was.mem[x.id]; });
-  if (keeps(S, KEEP_BARK)) S.bark = was.bark;
-  if (keeps(S, KEEP_STUDY)) S.study = was.study;
-  if (keeps(S, KEEP_FIRE)) { S.fire = FIRE_MAX; S.kindled = true; S.sec = was.sec; hiveGone(S); }
-  if (S.desk && ((!studyFirst(S.desk) && !added(S, SB[S.desk])) || (SB[S.desk].last && !keeps(S, KEEP_STUDY)))) S.desk = '';   // points would wait for a study that is hours away
-  if (S.winters >= KEEP_GROWTHS) GROWTHS.forEach(x => { if (x.mem && (!x.eddy || S.winters >= KEEP_LAST)) S.mem[x.mem] = 1; });
+  if (keeps(S, KEEP_FIRE)) { S.fire = FIRE_MAX; S.kindled = true; }
+  hiveGone(S);
+  if (keeps(S, KEEP_SITE)) S.site = was.site;   // leaveSite has paid for its steps, and it goes on from there
+  if (S.desk && ((!studyFirst(S.desk) && !added(S, SB[S.desk])) || (SB[S.desk].last && S.winters < KEEP_MIND))) S.desk = '';   // points would wait for a study that is hours away
   S.life = newLife(S);   // Pod reserve may have stayed
   setFree(S); return b;
 }
@@ -1090,7 +1099,7 @@ function siteSteps(S){
   return STEPS * (W.y - 1) + Math.floor(STEPS * have / all);
 }
 const groundGain = S => Math.max(0, stepSum(siteSteps(S)) - stepSum(S.land.best));    // ground memories the Eddy would set now
-function leaveSite(S){ S.land.pts += groundGain(S); S.land.best = Math.max(S.land.best, siteSteps(S)); }   // the site itself goes with everything the Eddy clears
+function leaveSite(S){ S.land.pts += groundGain(S); S.land.best = Math.max(S.land.best, siteSteps(S)); }   // the site itself goes with everything the Eddy clears, until KEEP_SITE
 const groundCost = (S, id) => S.land.core[id] + 1;
 function groundPlace(S, id){ if (!GROUND.some(x => x.id === id) || S.land.pts < groundCost(S, id) || S.land.core[id] >= CORE_MAX) return false; S.land.pts -= groundCost(S, id); S.land.core[id]++; return true; }
 function groundShare(S){ let n = 0; for (;;) { const x = GROUND.reduce((a, b) => S.land.core[b.id] < S.land.core[a.id] ? b : a); if (!groundPlace(S, x.id)) return n; n++; } }
@@ -1311,7 +1320,7 @@ function fromSave(o, inner, by){   // inner: it is the game at rest beside anoth
   // Before 0.27.0 there was wintering: its buds are the core memories now, and its winters don't count as times through the Eddy. Before 0.24.0 there was neither.
   const old27 = !Object.hasOwn(o, 'high'); S.buds = !old27 || o.kindled === true ? int(o.buds, 0, BLAZE_MAX) : 0; S.winters = old27 ? 0 : int(o.winters);
   if (old29) oldCore(S, o); else { S.pts = int(o.pts, 0, 1e9); S.coreSec = int(o.coreSec, 0, SECTIONS.length - 1); CORE.forEach(x => S.core[x.id] = int((o.core || {})[x.id], 0, CORE_MAX)); }
-  S.fire = S.sec >= 5 ? int(o.fire, 0, FIRE_MAX) : 0; S.kindled = fireLit(S) && o.kindled === true; S.codes = S.kindled || (S.winters >= KEEP_CODES) ? CODES_P : S.sec >= 5 ? Math.min(num(o.codes) * (old26 ? CODES_P / 3e10 : 1), CODES_P) : 0; S.blaze = S.kindled ? int(o.blaze, 0, BLAZE_MAX) : 0;   // before 0.22.0 there was no kindling: the lit tree waits for the codes
+  S.fire = S.sec >= 5 ? int(o.fire, 0, FIRE_MAX) : 0; S.kindled = fireLit(S) && o.kindled === true; S.codes = S.kindled || codesKept(S) ? CODES_P : S.sec >= 5 ? Math.min(num(o.codes) * (old26 ? CODES_P / 3e10 : 1), CODES_P) : 0; S.blaze = S.kindled ? int(o.blaze, 0, BLAZE_MAX) : 0;   // before 0.22.0 there was no kindling: the lit tree waits for the codes
   S.burn = !burning(S) ? 0 : Math.min(num(o.burn), fireReq(S) * (1 - 1e-9));
   S.desk = typeof o.desk === 'string' && Object.hasOwn(SB, o.desk) && (!SB[o.desk].orbit || farOpen(S)) ? o.desk : ''; S.move = !!o.move; S.sp = int(o.sp, 0, STUDY_P - 1);
   POSTS.forEach(x => S.crew[x.id] = int((o.crew || {})[x.id], 0, TEND_MAX)); S.free = int(o.free, 0, crewMax(S)); for (let over = S.trial === '' ? 0 : crewAll(S) - S.free - crewWork(S); over > 0; over--) { S.crew[POSTS.reduce((m, x) => S.crew[x.id] > S.crew[m.id] ? x : m).id]--; S.free++; }   // more at posts than this turning allows, because an update cut its share (0.77.0): the fullest posts send them to the beds
@@ -1423,7 +1432,7 @@ function keepYears(S, out, y){
   out.forEach((b, i) => {
     if (b.id === 'gift45') fire = true;
     const later = out.slice(i + 1), wakes = !fire && later.some(x => x.back);
-    if (b.back && !fire) y = 0;
+    if (b.back && !fire) y = /^winter\d$/.test(b.id) ? wakeSteps({...S, trial:'-', winters:+b.id.slice(6)}) : wakeSteps(S);
     else if (b.at) y = Math.min(wakes ? Math.max(S.high, now) : now, Math.max(b.at, y));
     else if (!wakes && !later.some(x => x.at > y)) y = now;
     S.years[b.id] = y;

@@ -2,6 +2,12 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## One page each time, and the credits (0.107.0, 2026-12-30)
+Pick "1. One page each time" of https://claude.ai/artifact/XbW28YKB7akZq5JnNuCpdB, then "From the 1st, everywhere, as today" for the kindling codes and credits "A, one paragraph". As it stood in the roadmap:
+
+- **What the Eddy keeps for good:** "can the order of Eddy permanent unlocks also be revised and expanded to eventually contain all submenus, in order of their first unlocking? put it in after the next push."
+- **The credits:** "for that push also, rewrite the credits. Remove the reference to my other projects, and include Antimatter Dimensions and Idling to Rule the gods as the inspiration for the challenge system." The new wording needs a first look.
+
 ## Every automation in one place, and the chart on Tessaly (0.106.0, 2026-12-30)
 Pick "2. After the Eddy, weak held back" of https://claude.ai/artifact/NBBLGdQkFeDGuR9bpRSvJZ. As it stood in the roadmap:
 
