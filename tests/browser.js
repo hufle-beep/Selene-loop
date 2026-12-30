@@ -1,21 +1,25 @@
 // Browser checks: node tests/browser.js [shots-folder]. Needs Playwright (npm i -g playwright) and Chrome or Chromium.
 // All groups, each in a process of its own, four at once (0.84.0). One group alone, while building: ONLY=safety node tests/browser.js
 const path = require('path'), fs = require('fs'), {execSync, spawn} = require('child_process');
-// The longest first, so that none is left running alone at the end. A group missing here fails a test in project.test.js
-const GROUPS = ['twice', 'chapters', 'turning', "sizes(390, 844, 'm')", "sizes(1280, 860, 'm')", "sizes(360, 700, 'l')", 'safety', 'halts', 'tabs',
-  'sounds', 'views', 'moving', 'survive', 'ahead', 'ground', 'tales', 'leaving', 'header', 'whatsNew', 'pages', 'autos', 'homeward', 'music', 'feats', 'eddy', 'files', 'stored', 'update', 'panels', 'watching', 'selfRet', 'saves', 'chart', 'outgrown', 'pictures', 'ember',
-  'gardens', 'act2', 'ninth', 'taps', 'roots', 'follow', 'kindling', 'plumb', 'lens', 'art', 'ending', 'studies', 'storey', 'sources', 'numbers', 'grafts', 'fresh', 'upload', 'options', 'offline', 'wideNew', 'app', 'lights', 'farStop', 'noted', 'back', 'opened', 'columns', 'foretold', 'orders', 'leaning', 'knownMet', 'endsHere'];
+// The longest first (measured on 0.100.0), so that none is left running alone at the end. A group missing here fails a test in project.test.js
+const GROUPS = ['turning', 'twice', 'tabs', 'safety', "sizes(390, 844, 'm')", "sizes(360, 700, 'l')", "sizes(1280, 860, 'm')", 'halts', 'whatsNew', 'sounds', 'leaving', 'pages', 'survive', 'moving', 'ground', 'views', 'header',
+  'ahead', 'tales', 'foretold', 'columns', 'autos', 'homeward', 'music', 'chapters', 'lights', 'eddy', 'stored', 'opened', 'noted', 'feats', 'files', 'chart', 'update',
+  'watching', 'selfRet', 'saves', 'orders', 'panels', 'outgrown', 'leaning', 'pictures', 'act2', 'gardens', 'knownMet', 'ninth', 'numbers', 'back', 'plumb', 'taps', 'art',
+  'kindling', 'ember', 'roots', 'ending', 'lens', 'storey', 'endsHere', 'follow', 'farStop', 'studies', 'grafts', 'fresh', 'sources', 'upload', 'offline', 'wideNew', 'app',
+  'options'];
+// PART=2/3: the second of three machines side by side, as on GitHub. Dealt out there and back (1 2 3 3 2 1), so each gets long ones and short ones
+const partOf = (list, part) => { const [k, n] = (part || '1/1').split('/').map(Number); if (!(k >= 1 && k <= n)) throw Error(`PART=${part}`); return list.filter((_, i) => { const r = i % (2 * n); return (r < n ? r : 2 * n - 1 - r) === k - 1; }); };
 // Broken off or hung with no check failed: such a halt can be chance (2 of 189 runs, 0.90.0), so the group runs once more, alone, and the report names it. A failed check never gets a second try (owner's pick, 0.91.0)
 const halt = o => !/^browser: \d+ checks/m.test(o) && !/^(FAIL|ERR)/m.test(o);
 const AT_ONCE = Math.min(4, require('os').cpus().length), LIMIT = 400000;   // 10 at once on 4 cores is no faster, and groups miss their time limits (0.83.0)
 if (!process.env.ONLY) return void (async () => {
-  const wait = GROUPS.slice(), again = []; let checks = 0, failed = 0, done = 0;
+  const wait = partOf(GROUPS, process.env.PART), all = wait.length, again = []; let checks = 0, failed = 0, done = 0;
   const one = (g, second) => new Promise(end => { let o = ''; const p = spawn(process.execPath, [__filename, ...process.argv.slice(2)], {env:{...process.env, ONLY:g}, timeout:LIMIT}); for (const s of [p.stdout, p.stderr]) s.on('data', x => { o += x; }); p.on('close', code => {
     const m = /^browser: (\d+) checks, (\d+) failed$/m.exec(o), why = m ? '' : code === null ? `stopped after ${LIMIT / 1000} s` : 'it broke off'; if (!second && halt(o)) { again.push(g); console.log(`HALT in ${g}: ${why}, to be run once more\n${o}`); return end(); }
     done++; if (m) checks += +m[1]; if (code === 0 && m) { if (second) console.log(`AGAIN ${g}: halted once, and passed when it ran alone`); return end(); }
     failed += Math.max(1, m ? +m[2] : 0); console.log(`FAIL in ${g}${m ? '' : ': ' + why}${second ? ', the second time too' : ''}\n${o.replace(/^browser: .*\n/m, '')}`); end(); }); });   // a group that breaks off, hangs or checks nothing counts as failed
   await Promise.all(Array.from({length:AT_ONCE}, async () => { while (wait.length) await one(wait.shift()); })); for (const g of again) await one(g, true);
-  console.log(`browser: ${checks} checks in ${done} of ${GROUPS.length} groups, ${failed} failed${again.length ? `, ${again.length} run twice` : ''}`); process.exit(failed || done !== GROUPS.length ? 1 : 0);
+  console.log(`browser: ${checks} checks in ${done} of ${all} groups, ${failed} failed${again.length ? `, ${again.length} run twice` : ''}`); process.exit(failed || done !== all ? 1 : 0);
 })();
 let pw; try { pw = require('playwright'); } catch (e) { pw = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
 // Served over http like the real page: a file:// page can lose its storage on a reload in Chrome.

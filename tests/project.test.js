@@ -48,7 +48,7 @@ test('the tests run for every pull request, under the name the rule for GitHub w
   const r = JSON.parse(read('.github/rulesets/tests-before-merge.json')), y = read('.github/workflows/tests.yml'), [on] = /^on:\n(?:  .*\n)+/m.exec(y); assert.equal(r.enforcement, 'active'); assert.deepEqual(r.conditions.ref_name.include, ['~DEFAULT_BRANCH']); assert.deepEqual(r.rules.map(x => x.type), ['required_status_checks']); assert.equal(r.bypass_actors.length, 0);
   const [{context}, ...more] = r.rules[0].parameters.required_status_checks; assert.equal(more.length, 0); assert.ok(y.includes(`\n  ${context}:\n    runs-on`), context); assert.ok(/ {2}pull_request:\n {4}branches: \[main\]\n/.test(on) && !/paths/.test(on), on); assert.match(y, /run: bash tools\/check\.sh quick\n/); assert.match(y, /node tools\/oldsaves\.js "\$BASE" 8 "\$PART\/4"/);
   // 0.84.0: side by side. The job the rule waits for comes last, runs always (a skipped one would count as passed), waits for every other job and asks each for its result
-  const jobs = y.split('\njobs:\n')[1].split(/^(?=  \w+:$)/m).map(j => [/^  (\w+):/.exec(j)[1], j]), last = jobs.find(j => j[0] === context)[1], others = jobs.filter(j => j[0] !== context); assert.deepEqual(others.map(j => j[0]), ['quick', 'saves', 'app']);
+  const jobs = y.split('\njobs:\n')[1].split(/^(?=  \w+:$)/m).map(j => [/^  (\w+):/.exec(j)[1], j]), last = jobs.find(j => j[0] === context)[1], others = jobs.filter(j => j[0] !== context); assert.deepEqual(others.map(j => j[0]), ['quick', 'saves', 'app', 'browser']);
   assert.ok(last.includes('needs: [quick, saves, app]\n    if: always()\n'), last); assert.ok(last.includes('QUICK: ${{ needs.quick.result }}') && last.includes('SAVES: ${{ needs.saves.result }}') && last.includes('APP: ${{ needs.app.result }}')); assert.ok(!/^    if:/m.test(others.map(j => j[1]).join('')) && !/continue-on-error/.test(y)); assert.match(y, /part: \[1, 2, 3, 4\]\n/);
 });
 test('the last job on GitHub is green only when every other one is', () => {   // 0.84.0: its own lines, run with every result GitHub can give
@@ -66,6 +66,12 @@ test('the full check runs every group of browser checks', () => {   // 0.84.0: e
   const s = read('tests/browser.js'), list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), tools = ['page', 'beat', 'clear', 'shot', 'layout', 'BOWLS', 'flawed', 'cardOf', 'go'];   // tools: what the groups share, no group itself
   const made = [...s.matchAll(/^  (?:const|let) (\w+) = async\b|^  (?:async )?function (\w+)/gm)].map(m => m[1] || m[2]).filter(x => !tools.includes(x)); assert.ok(made.length > 50, made.length);
   assert.deepEqual([...new Set(list.map(g => g.split('(')[0]))].sort(), made.sort()); assert.equal(new Set(list).size, list.length); assert.equal(list.filter(g => g.startsWith('sizes(')).length, 3);
+});
+
+test('GitHub runs every group of browser checks, each on one of its machines', () => {   // 0.100.0
+  const s = read('tests/browser.js'), y = read('.github/workflows/tests.yml').split('\n  browser:\n')[1].split(/\n  \w+:\n/)[0], list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), partOf = new Function(/^const partOf = .*;$/m.exec(s)[0] + 'return partOf')();
+  const parts = JSON.parse(/part: (\[.*\])/.exec(y)[1]), n = +/PART: \$\{\{ matrix\.part \}\}\/(\d+)/.exec(y)[1]; assert.deepEqual(parts, Array.from({length:n}, (_, i) => i + 1)); assert.match(y, /run: node tests\/browser\.js\n/);
+  const got = parts.map(k => partOf(list, `${k}/${n}`)); assert.deepEqual(got.flat().sort(), list.slice().sort()); assert.ok(got.every(l => l.length >= Math.floor(list.length / n) - 1)); assert.deepEqual(partOf(list), list); assert.throws(() => partOf(list, '4/3'));
 });
 
 test('What is new names this build first, then the four before it, in short lines', () => {   // 0.66.0

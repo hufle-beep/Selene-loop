@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.100.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md`: the checks (planted faults, browser checks on GitHub), then phone and sound, and the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.100.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md`: phone and sound, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -32,7 +32,7 @@
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
 ## Saves that can't be lost (0.31.0)
-- Tests: `safety` in `browser.js`; one group alone: `ONLY=safety node tests/browser.js`.
+- Tests: `savecases.js`, in plain Node in under a second: **a change here gets its case there.** With real taps `safety` in `browser.js`; one group alone: `ONLY=safety node tests/browser.js`.
 - **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. Damaged ones: `damaged.N`, the one before it `damaged2.N`.
 - **`swap(text)` is the only way to put another game into a slot**; it keeps the old one first, or changes nothing. `save()` says whether the game is saved: ask it before leaving a slot.
 - **Broken numbers:** `holes` finds NaN and null. `save` never writes one: `stop` halts the game, and its time counts as time away once it goes on. A slot with one gives way to the newest good copy; without a copy it loads with 0 and says so. So a save must never hold null.
@@ -126,8 +126,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`. If rules, balance or saves changed: a cold review from `review-checklist.md`.
    `node tools/oldsaves.js <last push>` lists the test saves that come out different: look at each, above all at one BEHIND; other memories bought are a cause ("Spend echoes", `measured.md`).
    **Before and after a balance change** (0.94.0): `node tools/balance.js`, about 3 minutes: all fights with all layouts, first times, sources of sap, everything left out in turn. A new factor in `sapMult` or `allV` gets a line in its `factors`. `node tools/price.js <section> <hours>` finds the price for an hour.
-   **If the save format changed** (0.91.0): `node tools/pastsaves.js <last push>` loads saves from every past build and lists what comes out different (needs the full history: `git fetch --unshallow`). If the part of `js/app.js` that keeps saves changed: `node tools/mutateapp.js --changed <last push>`.
-5. Push the branch, open a pull request, wait until the check `tests` is green there (`tests.yml`: the quick tests, the app's own and, when the rules changed, the old saves in four parts, side by side; no browser), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
+   **If the save format changed** (0.91.0): `node tools/pastsaves.js <last push>` loads saves from every past build and lists what comes out different (needs the full history: `git fetch --unshallow`). If the part of `js/app.js` that keeps saves changed: `node tools/mutateapp.js`, half a minute for all of it.
+5. Push the branch, open a pull request, wait until the check `tests` is green there (`tests.yml`: the quick tests, the app's own and, when the rules changed, the old saves in four parts, side by side, and the browser checks on three machines), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
 
 ## The app
 - Id `io.github.hufle.seleneloop`; neither the id nor the key may ever change.

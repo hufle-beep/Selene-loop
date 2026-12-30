@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Checks alone, still 0.100.0 (2026-12-30): the save code, and the browser on GitHub
+Pick: "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7zyA6odjThDYk3TEH1. The game is the same.
+- **Before:** 159 of 227 places in the part of `js/app.js` that keeps saves got a planted fault, 147 s each: 104 caught by a check, 16 only because it broke off, 39 missed. Numbers and scripts: `checks-saves/` in the shared folder.
+- **A quick test for that part** (`tests/savecode.test.js`, 55 cases in `savecases.js`): the real code in plain Node, with a made-up storage, clock, second tab and pop-ups (`tools/savecode.js`). Under a second.
+- **Planted faults:** `tools/mutateapp.js` tries all 227 places in 26 s, and 220 are noticed. The seven others are harmless, each with its reason in `tests/README.md`; the reasons for faults that are noticed now are gone from there.
+- **The browser checks on GitHub:** 69 groups on three machines side by side (`PART=1/3`). Shown only until three runs in a row are green.
+- **Found, left open** in `roadmap.md`: where a safety copy of a later version stands in the row.
+- **Full check:** 501 quick checks and 4,170 browser checks in 69 groups, none failed, 542 s.
+
 ## 0.100.0 (2026-12-29): the tempo stays
 Pick: "1. Tempo, the Eddy's switch, time away and the button" of https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91, with the owner's change for Tessaly: "Instead of having to steps at one tick, have the steps needed", read as half the steps. One sentence of "Where the stars keep still" by Fable, version A after a first look.
 - **Today's tempo is final.** The number for double speed is gone, and so is the plan to go back. Selene runs exactly as before.
@@ -99,12 +108,3 @@ Pick: "1. The tables, and two repairs" of https://claude.ai/artifact/KiB4Jkf9QhF
 - **Tests:** five in `project.test.js`, and the group `tabs` opens two tabs at once. In `js/rules.js` only the build number changed, so there was no place to plant a fault. Of 40 planted in the part that saves, 33 were caught, 3 more by new checks, and 4 are harmless (`tests/README.md`).
 - **The full check:** 427 quick checks and 4,060 in the browser in 563 s, no halt. Two failed, both in `whatsNew`: they looked for a line of 0.89.0, which has left the list. After the correction that group was run again, all green. 48 hours away took 24 s.
 
-## 0.93.0 (2026-12-29): what comes, and why nothing happens
-Pick: "1. What comes, and why nothing happens" of https://claude.ai/artifact/PKnanKJJf5vdWF6pkWpxVc; texts by Fable, and "Yes, both Eddy questions" after two first looks. No rule, no balance number and no save format changed.
-- **A stray turning tells its time to orbit** before it begins, worked out on a copy of the game in about 4 s here. When it can't be told, it says what is missing.
-- **A switch that is on and has nothing to do says why:** the Bark, WARDEN’s studies, the Gardens and Grafts.
-- **The pulse has a list:** what makes it shorter, how often it counts, and that it is at its shortest. It opens from two lines in "All about sap".
-- **Forage, crystals and her wood** on Tessaly are numbers to tap, each with its sources and what can still grow.
-- **The question before a turning and "Let the Eddy touch Selene?"** wear the Eddy’s blue-green in place of wood (owner).
-- **Tests:** a new browser group, `foretold`; the lists of `numbers` are nine now. In `js/rules.js` only the build number changed, so there was no place to plant a fault and no cold review.
-- **The full check:** 422 quick checks and 4,045 in the browser in 610 s, no halt. One failed: it looked in What is new for a line of 0.88.0, which has left the list. After the correction that group was run again, all green. 48 hours away took 24 s.

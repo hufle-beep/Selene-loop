@@ -91,6 +91,30 @@ jobs:
         working-directory: android
         run: gradle testReleaseUnitTest assembleRelease --no-daemon
 
+  # 0.100.0: the browser checks on three machines side by side; a fourth would gain nothing, the longest group alone takes as long. Chrome is part of GitHub's machine, Playwright comes from npm
+  browser:
+    name: Browser checks, part ${{ matrix.part }} of 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Playwright
+        run: npm install -g playwright@1.63.0
+
+      - name: Browser checks
+        env:
+          PART: ${{ matrix.part }}/3
+        run: node tests/browser.js
+
   tests:
     runs-on: ubuntu-latest
     needs: [quick, saves, app]

@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.100.0, the tempo stays). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-30 (still 0.100.0, checks for saves). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -11,12 +11,7 @@ Last updated: 2026-12-29 (0.100.0, the tempo stays). Finished steps: `roadmap-do
 - **The test on a real phone:** battery and heat after 0.29.4, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## The steps, in order
-Steps 1 to 9, the loose ends B2 to B6 and the tempo (0.100.0) are done or closed. **Before the colonists: the checks, then step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
-
-### Next: the checks
-Second push of the pick "1. Tempo, the Eddy's switch, time away and the button"; it starts with its own options.
-- **Planted faults** in the part of `js/app.js` that keeps saves: about 160 to 180 of 227 places left, nearer 4 hours than 2.5. A sample of 20 on 0.99.0: 17 caught, three of them only because the check hung; missed: line 161 (which of two equally old copies), 166 (a slot that can't be left), 265 (a word in the table of two saves).
-- **The browser checks on GitHub:** a pull request would wait about 4 to 5 minutes (estimate).
+Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
 ### 10. Phone and sound
 Third push, with its own options. Own refresh rate waits for the owner's test on the phone.
@@ -53,6 +48,10 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 ### 16. The end, and finishing
 - **The end of the story:** W9, W24, W25, W31, W32, meanwhile elsewhere (V6: year 120 alone is safe to tell), her own chronicle (V8: 17,400 characters more in the save), a line at a crossing (V7).
 - **The finished branches** `claude/project-thread-*` on GitHub, 101 on 2026-12-29, all contained in `main`: deleting them needs the owner's word, at any time; `main` and the fallback branches stay.
+
+## Found while building, options later
+- **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
+- **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: none tried yet.
 
 ## Ideas without a step
 Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought little when measured, or need the owner's word.
