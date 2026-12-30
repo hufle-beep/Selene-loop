@@ -1,6 +1,12 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0 and after it: what older builds up to 0.62.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0 and after it: what older builds up to 0.65.0 do with a newer save.
+
+**Going back past 0.65.0:** nothing is lost. The save is the same. Older builds leave the list of unread stories alone; the Ship log has them all.
+
+**Going back past 0.63.0:** older builds load the save, but drop the levels of the five memories of Act II; the echoes in them are gone. Copy the save first.
+
+**Going back past 0.62.1:** nothing is lost. Older builds drop the mark in the save, and a second tab on the same slot is as risky as before.
 
 **Going back past 0.62.0:** a game that has never been past the second year on Tessaly loads as ever. One that has is saved in version 9: older builds say that it needs a newer version and leave it untouched. Use a safety copy from before the third year there, or stay on 0.62.0.
 

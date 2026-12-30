@@ -16,24 +16,24 @@ const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
 /* ----- settings (this device, all slots) ----- */
 const VOLS = Array.from({length:10}, (_, i) => String(i * 10 + 10));   // how loud, in percent: svol for the sounds, mvol for the music. Off is the switch
-const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], view:['100', '90', '80', '70', '60'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], sound:['on', 'off'], music:['on', 'off'], svol:VOLS, mvol:VOLS};
-const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', view:'100', motion:'on', gone:'ask', ask:'on', upd:'on', sound:'off', music:'off', svol:'100', mvol:'50'};
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], view:['100', '90', '80', '70', '60'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], sound:['on', 'off'], music:['on', 'off'], svol:VOLS, mvol:VOLS, hid:['on', 'off'], fast:['on', 'off']};   // hid: the hidden switch shows, fast: it is on (0.102.0)
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', view:'100', motion:'on', gone:'ask', ask:'on', upd:'on', sound:'off', music:'off', svol:'100', mvol:'50', hid:'off', fast:'off'};
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; if (/^\d+(\.\d+){1,2}$/.test(o.news)) SET.news = o.news; }   // news: the build whose news this device has seen (0.66.0)
 // How large everything shows, pictures too (0.80.0). --z is for the few lengths in the style sheets that go by the window, which zoom would shrink a second time
 const ZOOMS = CSS.supports('zoom', '0.6'), scale = () => ZOOMS ? SET.view / 100 : 1, scrolledBy = () => scrollY / scale();   // an old browser that can't gets no choice. scrolledBy: in the lengths of the page, like its styles
 function showSize(){ const e = document.documentElement.style, z = scale(); if (z === 1) { e.zoom = ''; e.removeProperty('--z'); } else { e.zoom = z; e.setProperty('--z', z); } }
 function resized(v){ const at = () => { const b = document.querySelector(`[data-act=set][data-id=view][data-v="${v}"]`); return b ? b.getBoundingClientRect().top : 0; }, was = at(); return () => { draw(); scrollBy(0, at() - was); }; }   // the button just tapped stays under the finger
-function applySet(){ NOTATION = SET.num; document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; showSize(); }
+function applySet(){ NOTATION = SET.num; freePace(SET.hid === 'on' && SET.fast === 'on', S); document.documentElement.dataset.size = SET.size; document.documentElement.dataset.motion = SET.motion; showSize(); }
 
 /* ----- what is new (0.66.0): the newest five builds under More, What is new, and a dot at More until that page has been opened ----- */
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const OPEN = (...ids) => m => ids.every(id => roundOpen({tries:m.tries || {}}, id)), TOLD = id => m => m.log.includes(id);   // what a line waits for beyond its section: all these turnings open, or a story told
 const NEWS = [
+  {v:'0.102.0', x:[['Free speeds, for whoever has found the switch.', undefined, () => SET.hid === 'on']]},
   {v:'0.101.0', x:[['After a minute without a touch everything rests now. That spares the battery.'], ['The flames, the glows and the shine on the bars move in time with Selene.'], ['Both volume sliders go in even steps, so the low end is less quiet than before.']]},
   {v:'0.100.0', x:[['The Eddy\u2019s switch turns itself on when it opens. One that was off already stays off.', 7], ['Two days away are worked out a quarter faster.'], ['The buttons before a stray turning stay in sight.', 11]]},
   {v:'0.99.0', x:[['What is new now keeps a line back until what it speaks of has been reached.'], ['Where a stray turning strikes the Bark, New bark and Nurse logs now name their last level.', 11]]},
   {v:'0.98.0', x:[['Each K-7 at the root beds makes the next ones grow 8% faster, in place of 4%.', 4], ['Few answers, Rung like a bell, Sparse wood and Thin findings leave less and take longer.', 11, OPEN('mindgardens', 'rootsgrafts', 'rootsbark', 'barkmind')], ['Struck all over and Struck deeper leave a little less of every part and take longer.', 11, OPEN('all2')]]},
-  {v:'0.97.0', x:[['Two pages beside Stories: Known for the open questions, Met for those she has come across.', 9], ['Every stray turning tells a story of its own at the kindling.', 11], ['At home the forest comes again.', 11, TOLD('dusk')]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -356,13 +356,14 @@ function askDue(){
 let awOpen = false;
 let using = false, spending = false, useNext = 0, pausing = false;   // stored time is being used at once; Pause was tapped (data-act hold, taken while busy)
 function drawAw(){   // the speeds over her picture, there as long as time is stored
-  if (using) return; const e = $('aw'), on = S.bank > 0; if (e.hidden === on) e.hidden = !on; if (!on) { awOpen = false; return; }
-  const open = PACES.filter(p => paceOpen(S, p)); if (e.dataset.n !== String(open.length)) { e.dataset.n = open.length; cache.delete('awt'); cache.delete('awc'); e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><button class="chip stop" id="awp" data-act="pace" data-id="1" aria-label="Pause stored time">\u275a\u275a</button><button class="st" data-act="useall" aria-label="Use stored time at once"><span>Use stored</span><b id="awt"></b></button><div class="ps" role="group" aria-label="Speed">${open.map(p => `<button data-act="pace" data-id="${p}">${p > 1 ? `${p}\u00d7` : '<span id="aw1"></span>'}</button>`).join('')}</div>`; }
+  if (using) return; const e = $('aw'), on = S.bank > 0 || PACE_FREE; if (e.hidden === on) e.hidden = !on; if (!on) { awOpen = false; return; }
+  const open = PACES.filter(p => paceOpen(S, p)); if (e.dataset.n !== String(open.length)) { e.dataset.n = open.length; cache.delete('awt'); cache.delete('awc'); e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><button class="chip stop" id="awp" data-act="pace" data-id="1">\u275a\u275a</button><button class="st" data-act="useall" aria-label="Use stored time at once"><span>Use stored</span><b id="awt"></b></button><div class="ps" role="group" aria-label="Speed">${open.map(p => `<button data-act="pace" data-id="${p}">${p > 1 ? `${p}\u00d7` : '<span id="aw1"></span>'}</button>`).join('')}</div>`; }
   const small = beside.matches || (!SHIP.dead && scrolledBy() > 40); if (!small) awOpen = false;
   e.classList.toggle('small', small); e.classList.toggle('open', awOpen); $('awc').classList.toggle('on', S.pace > 1); { const h = !(small && !awOpen && S.pace > 1); if ($('awp').hidden !== h) $('awp').hidden = h; }   // scrolled, the speeds are folded away and Pause stands alone
-  T('awt', hrs(S.bank)); T('awc', `${S.pace}\u00d7 \u00b7 ${S.bank >= 3600000 ? Math.floor(S.bank / 3600000) + ' h' : hrs(S.bank)}`);
-  T('aw1', S.pace > 1 ? '\u275a\u275a' : '1\u00d7'); { const b = e.querySelector('.ps [data-id="1"]'), l = S.pace > 1 ? 'Pause stored time' : '1\u00d7, stored time rests'; if (b.getAttribute('aria-label') !== l) b.setAttribute('aria-label', l); }
-  const t = `Speed ${S.pace}, ${hrs(S.bank)} stored. Choose a speed`; if (S.bank >= 60000 && $('awc').getAttribute('aria-label') !== t) $('awc').setAttribute('aria-label', t);
+  { const b = e.querySelector('.st'), h = !(S.bank > 0); if (b.hidden !== h) b.hidden = h; }   // free speeds with an empty store: nothing to use at once
+  T('awt', hrs(S.bank)); T('awc', PACE_FREE ? `${S.pace}\u00d7` : `${S.pace}\u00d7 \u00b7 ${S.bank >= 3600000 ? Math.floor(S.bank / 3600000) + ' h' : hrs(S.bank)}`);
+  T('aw1', S.pace > 1 ? '\u275a\u275a' : '1\u00d7'); { const b = e.querySelector('.ps [data-id="1"]'), l = PACE_FREE ? 'Speed 1' : S.pace > 1 ? 'Pause stored time' : '1\u00d7, stored time rests'; for (const x of [b, $('awp')]) if (x.getAttribute('aria-label') !== l) x.setAttribute('aria-label', l); }
+  const t = PACE_FREE ? `Speed ${S.pace}. Choose a speed` : `Speed ${S.pace}, ${hrs(S.bank)} stored. Choose a speed`; if ((PACE_FREE || S.bank >= 60000) && $('awc').getAttribute('aria-label') !== t) $('awc').setAttribute('aria-label', t);
   e.querySelectorAll('.ps [data-act=pace]').forEach(b => { const v = String(+b.dataset.id === S.pace); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
 }
 const beside = matchMedia('(min-width:900px),(min-width:640px) and (max-height:500px)');   // where she sits beside the numbers, as in style.css
@@ -485,7 +486,7 @@ function tick(){
   if (dt > 5000) { gone(dt); return; }
   last = now; const q = S.trial, w = S.winters, m = eddyOn() ? coreSum(S) + S.pts : 0, see = {}; flow(S, dt, $('dlg').open, see);   // behind a pop-up the store rests
   if (S.trial === q && S.winters > w) { stay(); byItself(m); save(); }
-  if (see.left !== undefined && S.bank > 0) { toast(`${whatStopped(see.sec).replace(/^r/, 'R')}. Stored time rests`); save(); }
+  if (see.left !== undefined && (S.bank > 0 || PACE_FREE)) { toast(`${whatStopped(see.sec).replace(/^r/, 'R')}. ${PACE_FREE ? 'The speed is 1\u00d7 again' : 'Stored time rests'}`); save(); }
   beats(); draw(); if (dlgAct && dlgAct.over && dlgAct.over()) closeDlg(); else if (dlgAct && dlgAct.live && dlgAct.live() !== dlgAct.was) refresh();
 }
 
@@ -1127,6 +1128,7 @@ function vMore(){
       <div>${[1, 2, 3].map(i => `<div class="slot"><div><b>Slot ${i}${i === slot ? ', playing now' : ''}</b><small>${info[i - 1]}</small></div>${i === slot ? '' : `<button class="btn" data-act="slot" data-id="${i}">${info[i - 1] === 'Empty' ? 'New game' : 'Play'}</button>`}</div>`).join('')}</div>
       <div class="btns"><button class="btn" data-act="copy">Copy this save</button><button class="btn" data-act="paste">Load from text</button><button class="btn" data-act="share">${APP ? 'Share' : 'Save'} as a file</button><button class="btn" data-act="file">Load from a file</button><button class="btn" data-act="copies">Safety copies</button><button class="btn" data-act="upload">Upload to GitHub</button><button class="btn warn" data-act="wipe">Start slot ${slot} over</button></div></div>`,
     time: () => `<div class="panel">
+      ${SET.hid === 'on' ? row('fast', 'Free speeds', 'All speeds up to 50\u00d7 are open and take nothing from the stored time. Five taps on the heading Time hide this switch and turn it off.') : ''}
       ${S.bank > 0 ? '<div class="tr"><p>Stored time<small id="bankt"></small></p><button class="btn" data-act="useall">Use at once</button></div>' : ''}
       ${fld('gone', 'Time away', `Ask: after 5 minutes or more. Store: it waits, up to ${BANK_MAX / 3600000} hours. Grow: Selene grows for it at once, up to ${AWAY_MAX / 3600000} hours.`, [['ask', 'Ask'], ['keep', 'Store'], ['now', 'Grow']])}
       <div class="tr"><p>Automatic buying<small>While time away or stored time is used. Off, Selene saves up what she makes${autoRetOpen(S) && retOpen(S) ? ' and waits with returns' : ''}.</small></p>${togg('buying', S.buy, 'Automatic buying')}</div>
@@ -1571,6 +1573,13 @@ document.addEventListener('click', e => {
   if (sure()) return tap(b, due);
   const pop = !!b.closest('#dlg');   // several taps meanwhile count as one, none reaches under a pop-up that has come since, and a page drawn anew has the same button again
   tapped = () => { const x = b.isConnected ? b : !pop && [...document.querySelectorAll('button')].find(e => !e.closest('#dlg') && ['tab', 'act', 'id', 'v'].every(k => e.dataset[k] === b.dataset[k])); if (x && !x.disabled && $('dlg').open === pop) tap(x, due); };
+});
+// The secret (0.102.0, as in Bone and Ash): five taps on the heading of More, Time show the switch for free speeds, five more hide it and turn it off
+let knocks = 0, knockAt = 0;
+document.addEventListener('click', e => {
+  if (halted || busy || sub !== 'time' || !e.target.closest('#v-more .subh h2')) return;
+  const t = performance.now(); knocks = t - knockAt < 1500 ? knocks + 1 : 1; knockAt = t; if (knocks < 5) return;
+  knocks = 0; guard(() => { if (SET.hid === 'on') { ACT.set('fast', 'off'); ACT.set('hid', 'off'); } else ACT.set('hid', 'on'); draw(); });
 });
 function tap(b, due){
   if (b.dataset.dlg != null) return void (due && guard(() => { closeDlg(+b.dataset.dlg); keepNow(); }));

@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.102.0 (2026-12-30): free speeds behind a hidden switch
+Pick: "2. Free speeds up to 50×", asked for so that a playthrough from the beginning goes faster, like the test speeds in Bone and Ash. The words after a first look.
+- **Five quick taps on the heading of More, Time** show "Free speeds"; five more hide it and turn it off. It belongs to the device (`hid`, `fast` in `seleneloop.set`) and is in no save.
+- **On:** all six speeds from the start, and none takes from the stored time. Pop-ups and new sections stop it as they stop stored time: with automatic buying off, a new section does not.
+- **Off:** the speed goes back to 1×. A free speed is saved as 1×, so it never goes on from the store unasked, in another slot either. After closing the game the speed is chosen anew.
+- **Measured** on 0.101.0, always open: 20× opens after 2.27 h, 50× after 3.06 h, orbit comes after 4.76 h of play. That takes 18 minutes with the speeds as they open for everyone and 5.7 at 50× from the start.
+- **Cold review:** one fault, repaired before the push: switched off with time stored, a free speed went on and used it up. Its smaller findings are in `roadmap.md`.
+- **Tests:** a new group `secret` on two screen sizes, one new rules test. Planted faults: 15 of 15 caught. Saves: no change.
+- **Full check:** 503 quick checks and 4,224 browser checks in 70 groups, 552 s. Three failed, all in `tabs` (two browser tabs on one save). Alone, `tabs` gave three results in three runs: green, one other check red, and broken off. The cause was not looked for: the owner chose to push without it (2026-12-30), and it stands at the end of `roadmap.md`.
+
 ## 0.101.0 (2026-12-30): the rest that rests, one beat, even volume steps
 Pick: "2. Rest and one beat" of https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt.
 - **After a minute without a touch** the bars, some glows and full knots went on moving: `:is()` in a style sheet can't hold `::before` and `::after`, so the line that stops them did not reach them. Now nothing moves. Pictures a second that reach the screen at rest: Roots 12 to 1, Ember 17 to 1. Processor use at rest: 4.2 to 1.4% and 6.4 to 1.5%.
@@ -97,13 +107,3 @@ The owner's answer to the options in https://claude.ai/artifact/4DMzbkPCXwoFqaGN
 Pick: "Close step 5, keep finds for Act IV", after the options in https://claude.ai/artifact/P8iTpdDf3VwPR6tEeon6DM. The game is the same.
 - **Owner:** the boarders are confined to the Eddy, so no fights after the hive. That they follow Selene out is planned as a story beat of Act IV.
 - **The ten finds of step 5** wait there with their numbers; those stand in `measured.md`.
-
-## 0.95.0 (2026-12-29): WARDEN's orders
-Pick: "1. The row, and the Eddy at a step you name" of https://claude.ai/artifact/QT1ki7vKZ9Fj6r8X1kX1xF, with the owner's change that the building opens with the next chapter, as everything in Acts I and II does; texts by Fable, "Yes, as shown" after two first looks.
-- **Buildings plant themselves** from Tessaly's second year on, every kind, with a switch on the page Site that starts on. It stays through the Eddy. The first year is as it was.
-- **The Eddy by order:** in orbit WARDEN takes her in 3, 6 or 10 steps past the furthest step paid for, also in time away, and core memories and footholds place themselves. It starts at Never.
-- **Measured,** a new game with visits: the site is whole after 15.7 h in place of 30.9 from 8:00, and 23.6 in place of 27.9 from 22:00, with 21 taps after orbit in place of 36. Orbit comes no sooner. All of it: `measured.md`.
-- **Saves:** two new entries, no new version; written only when they differ from Never and on. All 47 test saves load; 45 play 8 hours exactly as before, and the two with a site stand at 280 buildings in place of 150 and 350 in place of 243. 3,420 saves from 104 past builds load with nothing lost.
-- **Cold review:** no serious fault. Repaired: the order now says that the site goes each time; the story of year four no longer says "by hand at first"; core memories from a turning place themselves under an order; an order that has ended is no longer named; dot and list agree while automation rests; a help page that kept its old text; three gaps in the tests.
-- **Tests:** three in `rules.test.js`, one in `saves.test.js`, the browser group `orders`. All 31 possible faults were planted in the changed lines: 27 caught, 4 harmless (`tests/README.md`).
-- **The full check:** 431 quick checks and 4,094 in the browser in 559 s, no halt. One failed: in `ground` it looked for "attuned plants itself on Tessaly", which from the second year on reads "nothing plants itself on Tessaly". After the correction that group was run again, all green. 48 hours away took 21 s.

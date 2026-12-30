@@ -10,6 +10,7 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
+- 0.102.0 (cold review): a free mode switched off that goes on at a cost.
 - 0.100.0 (cold review): a list of what makes something ask again, with a test that changes one entry each time and so hides the others.
 - 0.99.0: a repair for the one case reported, while its neighbours keep the fault; a check of the way that skips the result.
 - 0.98.0 (cold review): a share so small that upgrades “without a last level” reach one; notes that claim a gain for all where only a part has it.

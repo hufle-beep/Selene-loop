@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.101.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.102.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -1145,10 +1145,14 @@ function trialDone(S){
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
 function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), Math.max(0, BANK_MAX - S.bank)); S.bank += x; return Math.max(0, Math.round(ms)) - x; }
 // 20 comes with the Ember Crown, 50 with the first time through the Eddy, which leaves both open (owner's pick, 2026-12-24)
-const paceOpen = (S, p) => p <= 10 || S.winters > 0 || (p <= 20 && S.sec >= 5);
+// PACE_FREE (0.102.0, owner's pick, behind a hidden switch): every speed from the start, and none takes from the store. It belongs to the device, so no save holds it
+let PACE_FREE = false;
+const paceOpen = (S, p) => PACE_FREE || p <= 10 || S.winters > 0 || (p <= 20 && S.sec >= 5);
 // Time stored in a challenge goes home with the core. The larger of the two stores is never cut, so what an older game had past the limit stays
 function joinBank(S, ms){ const x = Math.min(S.bank, ms); S.bank = Math.max(S.bank, ms); storeTime(S, x); }
-function setPace(S, p){ if (!PACES.includes(p) || !paceOpen(S, p) || (p > 1 && !(S.bank > 0))) return false; S.pace = p; return true; }
+const paceMay = (S, p) => PACES.includes(p) && paceOpen(S, p) && (p === 1 || PACE_FREE || S.bank > 0);
+function setPace(S, p){ if (!paceMay(S, p)) return false; S.pace = p; return true; }
+function freePace(on, S){ if (S && PACE_FREE && !on) S.pace = 1; PACE_FREE = on; }   // S: the open game, once there is one. Off, the speed is 1×: a free speed never goes on from the store unasked
 // Play ms milliseconds of the open game. Only the extra speed takes from the stored time; when that is gone the speed is 1 again.
 // While stored time runs, the buying switch decides whether anything buys itself.
 // slow: a pop-up is open, so nothing comes from the store; the switch still holds, or what was saved up would be spent meanwhile
@@ -1157,9 +1161,9 @@ const resting = S => S.pace > 1 && !S.buy;
 // Only in the normal game, and not while buying rests, when no switch does anything
 const firsts = S => coreSeen(S) * 2 + (S.winters > 0 || S.returns > 0 || retOpen(S) ? 1 : 0);
 function flow(S, ms, slow, see = {}){   // see: as in advance
-  ms = Math.max(0, Math.round(ms)); const hold = resting(S), fast = S.pace > 1, x = slow ? 0 : Math.min(S.bank, ms * (S.pace - 1)); S.bank -= x; if (!S.bank) S.pace = 1;
+  ms = Math.max(0, Math.round(ms)); const hold = resting(S), fast = S.pace > 1, free = PACE_FREE, more = ms * (S.pace - 1), x = slow ? 0 : free ? more : Math.min(S.bank, more); if (!free) { S.bank -= x; if (!S.bank) S.pace = 1; }
   const n = advance(S, ms + x, hold, fast && !hold ? see : null); if (see.left === undefined) return n;
-  const back = Math.min(x, see.left); S.bank += back; S.pace = 1; return n + advance(S, see.left - back, hold);   // the extra part goes back into the store, and time that really passed is played
+  const back = Math.min(x, see.left); if (!free) S.bank += back; S.pace = 1; return n + advance(S, see.left - back, hold);   // the extra part goes back into the store, and time that really passed is played
 }
 // Time away waits in S.due while the question about it is open, and in S.run while it is being played at once. Both are in the save,
 // so closing the game at any moment loses none of it and gives none twice.
@@ -1219,7 +1223,7 @@ function fromSave(o, inner, by){   // inner: it is the game at rest beside anoth
   S.early = S.kindled && (o.early === true || !Object.hasOwn(o, 'early'));
   if (S.kindled && !Object.hasOwn(o, 'early')) while (S.sec < SECTIONS.length - 1 && S.best >= (SECTIONS[S.sec + 1].was || SECTIONS[S.sec + 1].at)) S.sec++;   // kindled in 0.22.0: what an earlier life has already made opens its sections at once
   S.high = int(o.high, 0, (VOYAGE - YEAR_0) / YEAR_STEP);
-  S.bank = int(o.bank, 0, BANK_WAS + BANK_MAX); S.pace = S.bank && PACES.includes(o.pace) && paceOpen(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
+  S.bank = int(o.bank, 0, BANK_WAS + BANK_MAX); S.pace = paceMay(S, o.pace) ? o.pace : 1; S.buy = o.buy !== false; S.due = int(o.due, 0, 1e12); S.run = int(o.run, 0, 28 * 86400000);   // before 0.20.0 there was none: nothing stored, buying on
   S.fight = fightFrom(S, o.fight); S.autoHusk = !!o.autoHusk && (S.trial !== '' || autoHuskOpen(S));   // a turning may be read without its normal game beside it, which knows whether the switch is there
   const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && Object.hasOwn(GB, x) && (!GB[x].orbit || farOpen(S))).slice(0, ORDER_MAX) : [];
   S.follow = !!o.follow; S.plan = ids(o.plan);   // saves from 0.8.0 to 0.20.0 have none until the next return; older ones kept the same list under the same name
@@ -1310,7 +1314,7 @@ function plain(S){
   if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
-function signed(S){ return JSON.stringify({...plain(S), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. Loading drops it; it says where a save has come from, and twoSteps goes by it
+function signed(S){ return JSON.stringify({...plain(S), ...(PACE_FREE && {pace:1}), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. Loading drops it; it says where a save has come from, and twoSteps goes by it. A free speed is written as 1×, so another slot or device never runs it from the store
 // The steps at which the moments of one look are told, kept in S.years. y: the step of the entry before them
 // at stands for when it happened, as long as that isn't past now. A moment without at takes this step, or that of the entry before it when a later step was first reached in the same look: then nothing says on which side of it it came.
 // What comes before a waking in the same look was still told in the life before it, so there the furthest step ever is the limit
