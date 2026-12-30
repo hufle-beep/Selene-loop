@@ -156,6 +156,29 @@ test('the saves of every past build: each build once, and what differs is named'
   const {differs, firsts} = require('../tools/pastsaves.js'); assert.deepEqual(firsts([['a', undefined], ['b', '0.2.0'], ['c', '0.3.0'], ['d', '0.3.0'], ['e', '0.2.0']]), [['b', '0.2.0'], ['c', '0.3.0']]);
   assert.deepEqual(differs({a:1, b:{c:2}, h:[{s:1}, {s:2}]}, {a:1, b:{c:3, d:0}, h:[{s:1}, {s:5}]}), {'b.c':[2, 3], 'b.d':[undefined, 0], 'h.#.s':[2, 5]}); assert.deepEqual(differs({a:{}}, {a:{}}), {});
 });
+// 2026-12-30: the quick tests side by side (tools/side.js) and the quicker planted faults (tools/mutate.js), both on a small made-up project
+const toy = async (tests, f, rules = 'const a = (x, y) => x > y;\nconst b = x => x - 1;\nconst c = x => x > 5;\nconst d = [1, 2].filter(x => x > 1);') => {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'toy-')); for (const d of ['js', 'tests', 'tools', 'android']) fs.mkdirSync(path.join(dir, d)); fs.writeFileSync(path.join(dir, 'index.html'), ''); fs.writeFileSync(path.join(dir, 'js/rules.js'), rules);
+  for (const k in tests) fs.writeFileSync(path.join(dir, 'tests', k + '.test.js'), `const test = require('node:test'), assert = require('assert'); const R = new Function(require('fs').readFileSync(__dirname + '/../js/rules.js', 'utf8') + '; return {a, b, c, d}')();\n` + tests[k]);
+  try { return await f(dir); } finally { fs.rmSync(dir, {recursive:true, force:true}); }
+};
+test('the quick tests side by side: every one runs, and one that fails, gets stuck or ends its process is red', async () => {
+  const {run} = require('../tools/side.js'), good = "for (let i = 0; i < 9; i++) test('t' + i, () => {});";
+  await toy({one:good, two:"test('fails', () => assert.ok(false, 'here')); test('later', async () => { throw Error('late'); }); test('ends', () => process.exit(0)); test('hangs', () => { for (;;); }); test('fine', () => {});"}, async d => {
+    const g = await run(d, ['one']); assert.deepEqual([g.total, g.done.length, g.failed.length], [9, 9, 0]); assert.equal(new Set(g.done.map(t => t.i)).size, 9);
+    const r = await run(d, ['one', 'two'], {limit:k => k === 'two:3' ? 1000 : 60000}); assert.deepEqual([r.total, r.done.length], [14, 14]); assert.deepEqual(r.failed.map(t => t.name).sort(), ['ends', 'fails', 'hangs', 'later']); assert.ok(r.failed.find(t => t.name === 'hangs').stuck);
+  });
+  for (const bad of ["test.skip('x', () => {});", "test('x', {skip:true}, () => {});", "test('x', t => {});", 'nothing();', "test('t' + Math.random(), () => {});"]) await toy({one:good, two:bad}, async d => { const r = await run(d, ['one', 'two']); assert.ok(r.failed.length === 1 && r.total === 0, bad); });   // what it does not know, or can't read, is never passed over
+  assert.match(read('tools/check.sh'), /\nnode tools\/side\.js > "\$W\/tests" 2>&1 \|\| fail=1\n/);
+});
+test('planted faults: what the nearest tests let pass meets every other one, and a red build plants none', async () => {
+  const {places, spread, hunt} = require('../tools/mutate.js'), src = read('js/rules.js'), all = places(src); assert.ok(all.length > 1000, all.length); assert.ok(all.every(x => src.slice(x.at, x.at + x.a.length) === x.a)); assert.ok(places(src, new Set([all[0].line])).every(x => x.line === all[0].line)); assert.equal(spread(all, 40).length, 40); assert.equal(spread(all.slice(0, 3), 40).length, 3);
+  // a: noticed at once; b: only by the file that is not mapped; c: by none; d: worked out while the file loads
+  const tests = {near:"test('a', () => assert.ok(!R.a(1, 1))); test('b', () => assert.ok(R.b(1) !== 9)); test('c', () => assert.ok(R.c(7))); test('d', () => assert.equal(R.d.length, 1));", far:"test('b too', () => assert.equal(R.b(1), 0));"};
+  const go = (t, o) => toy(t, async d => { const s = fs.readFileSync(path.join(d, 'js/rules.js'), 'utf8'); return hunt(d, s, places(s), {files:['far', 'near'], mapped:['near'], ...o}); });
+  const said = [], r = await go(tests, {say:t => said.push(t)}); assert.equal(r.caught, 3); assert.deepEqual(r.missed.map(m => m.line), [3]); assert.equal(r.stuck.length, 0); assert.match(said[1], /^2 caught by a test that reaches them, 2 go/);
+  const red = await go({...tests, far:"test('no', () => assert.ok(false));"}); assert.equal(red.red.length, 1);
+});
 test('faults for the part of the screen that keeps saves go there alone, and only groups that exist look for them', () => {
   const {places, TESTS} = require('../tools/mutateapp.js'), src = read('js/app.js'), all = places(src); assert.ok(all.length > 150, all.length); assert.ok(all.every(x => src.slice(x.at, x.at + x.a.length) === x.a && x.at > src.indexOf('/* ----- saves ----- */') && x.at < src.indexOf('/* ----- pop-ups ----- */')));
   assert.equal(places(src, new Set([all[0].line])).every(x => x.line === all[0].line), true); assert.equal(places(src, new Set()).length, 0); for (const g of TESTS) assert.ok(read('tests/browser.js').includes(`'${g}'`), g);

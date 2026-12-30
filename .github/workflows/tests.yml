@@ -2,7 +2,7 @@ name: Tests
 
 # Runs before every merge into main: the job "tests" is what the rule "Tests before merge" waits for (.github/rulesets/tests-before-merge.json).
 # So its name must stay "tests", and it must run for every pull request: no paths here, or a merge would wait for ever.
-# bash tools/check.sh runs the same checks, the browser ones too, before every push; there one failed check is red at once.
+# bash tools/check.sh runs the same checks, the browser ones too, for every push that changes the game, at the same time as here (2026-12-30); there one failed check is red at once. Both must be green before a merge.
 on:
   pull_request:
     branches: [main]
