@@ -2,7 +2,7 @@ name: Tests
 
 # Runs before every merge into main: the job "tests" is what the rule "Tests before merge" waits for (.github/rulesets/tests-before-merge.json).
 # So its name must stay "tests", and it must run for every pull request: no paths here, or a merge would wait for ever.
-# The browser checks are not in it: bash tools/check.sh runs them before every push.
+# bash tools/check.sh runs the same checks, the browser ones too, before every push; there one failed check is red at once.
 on:
   pull_request:
     branches: [main]
@@ -15,7 +15,7 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
-# Three jobs do the work side by side: the quick tests, the old saves in four parts (0.84.0) and the app's own code (0.87.0). "tests" comes last and is green only when every one of them is:
+# Four jobs do the work side by side: the quick tests, the old saves in four parts (0.84.0), the app's own code (0.87.0) and the browser checks on six machines (0.100.0). "tests" comes last and is green only when every one of them is:
 # it runs always, because GitHub takes a required job that was skipped for a passed one.
 jobs:
   quick:
@@ -91,7 +91,8 @@ jobs:
         working-directory: android
         run: gradle testReleaseUnitTest assembleRelease --no-daemon
 
-  # 0.100.0: the browser checks on six machines side by side, two groups at once on each: GitHub's machines are slower, and with four at once a group in ten missed its time limits. Chrome is part of the machine, Playwright comes from npm
+  # 0.100.0: the browser checks on six machines side by side, two groups at once on each: GitHub's machines are slower, and with four at once a group in ten missed its time limits. Chrome is part of the machine, Playwright comes from npm.
+  # A group that fails runs once more, alone (TWICE); red twice is red. The run's page then shows a warning
   browser:
     name: Browser checks, part ${{ matrix.part }} of 6
     runs-on: ubuntu-latest
@@ -119,7 +120,7 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
-    needs: [quick, saves, app]
+    needs: [quick, saves, app, browser]
     if: always()
     timeout-minutes: 5
     steps:
@@ -128,6 +129,7 @@ jobs:
           QUICK: ${{ needs.quick.result }}
           SAVES: ${{ needs.saves.result }}
           APP: ${{ needs.app.result }}
+          BROWSER: ${{ needs.browser.result }}
         run: |
-          echo "quick tests: $QUICK, old saves: $SAVES, the app: $APP"
-          [ "$QUICK" = success ] && [ "$SAVES" = success ] && [ "$APP" = success ]
+          echo "quick tests: $QUICK, old saves: $SAVES, the app: $APP, the browser checks: $BROWSER"
+          [ "$QUICK" = success ] && [ "$SAVES" = success ] && [ "$APP" = success ] && [ "$BROWSER" = success ]

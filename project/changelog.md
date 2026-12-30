@@ -7,9 +7,11 @@ Pick: "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7z
 - **Before:** 159 of 227 places in the part of `js/app.js` that keeps saves got a planted fault, 147 s each: 104 caught by a check, 16 only because it broke off, 39 missed. Numbers and scripts: `checks-saves/` in the shared folder.
 - **A quick test for that part** (`tests/savecode.test.js`, 55 cases in `savecases.js`): the real code in plain Node, with a made-up storage, clock, second tab and pop-ups (`tools/savecode.js`). Under a second.
 - **Planted faults:** `tools/mutateapp.js` tries all 227 places in 26 s, and 220 are noticed. The seven others are harmless, each with its reason in `tests/README.md`; the reasons for faults that are noticed now are gone from there.
-- **The browser checks on GitHub:** 69 groups on three machines side by side (`PART=1/3`). Shown only until three runs in a row are green.
+- **The browser checks on GitHub:** 69 groups on six machines side by side (`PART=1/6`), two at once on each, and a merge waits for them. The plan was three machines and 3 to 5 minutes; six machines take 6 to 8, the longest group alone up to 453 s.
+- **A second try, on GitHub only** (owner's second pick, 2026-12-30, "A second try, on GitHub only"): the first six runs there were red, from about ten groups down to one check in 4,170, another one each time. A failed group now runs once more, alone, and red twice is red (`TWICE`). Here one failure still counts. Then three runs in a row were green, two without needing it and one with a second try for `farStop`.
+- **A steadier test clock:** a page on a busy machine no longer takes lost seconds for a standstill. The clock leaves out what the machine lost.
 - **Found, left open** in `roadmap.md`: where a safety copy of a later version stands in the row.
-- **Full check:** 501 quick checks and 4,170 browser checks in 69 groups, none failed, 542 s.
+- **Full check:** 502 quick checks and 4,170 browser checks in 69 groups, none failed, 544 s.
 
 ## 0.100.0 (2026-12-29): the tempo stays
 Pick: "1. Tempo, the Eddy's switch, time away and the button" of https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91, with the owner's change for Tessaly: "Instead of having to steps at one tick, have the steps needed", read as half the steps. One sentence of "Where the stars keep still" by Fable, version A after a first look.

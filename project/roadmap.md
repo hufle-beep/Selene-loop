@@ -51,6 +51,7 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 
 ## Found while building, options later
 - **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
+- **Browser checks that fail now and then on GitHub's slower machines** (2026-12-30): seen once each in the last runs: `panels` (320 px, the panel of the pulse), `survive` (a deleted save is written again), `farStop` (automatic buying off, the Eddy waits). All pass here. The second try covers them; the causes in the checks are not looked for yet.
 - **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: none tried yet.
 
 ## Ideas without a step
