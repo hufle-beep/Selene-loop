@@ -48,12 +48,12 @@ test('the tests run for every pull request, under the name the rule for GitHub w
   const r = JSON.parse(read('.github/rulesets/tests-before-merge.json')), y = read('.github/workflows/tests.yml'), [on] = /^on:\n(?:  .*\n)+/m.exec(y); assert.equal(r.enforcement, 'active'); assert.deepEqual(r.conditions.ref_name.include, ['~DEFAULT_BRANCH']); assert.deepEqual(r.rules.map(x => x.type), ['required_status_checks']); assert.equal(r.bypass_actors.length, 0);
   const [{context}, ...more] = r.rules[0].parameters.required_status_checks; assert.equal(more.length, 0); assert.ok(y.includes(`\n  ${context}:\n    runs-on`), context); assert.ok(/ {2}pull_request:\n {4}branches: \[main\]\n/.test(on) && !/paths/.test(on), on); assert.match(y, /run: bash tools\/check\.sh quick\n/); assert.match(y, /node tools\/oldsaves\.js "\$BASE" 8 "\$PART\/4"/);
   // 0.84.0: side by side. The job the rule waits for comes last, runs always (a skipped one would count as passed), waits for every other job and asks each for its result
-  const jobs = y.split('\njobs:\n')[1].split(/^(?=  \w+:$)/m).map(j => [/^  (\w+):/.exec(j)[1], j]), last = jobs.find(j => j[0] === context)[1], others = jobs.filter(j => j[0] !== context); assert.deepEqual(others.map(j => j[0]), ['quick', 'saves', 'app']);
-  assert.ok(last.includes('needs: [quick, saves, app]\n    if: always()\n'), last); assert.ok(last.includes('QUICK: ${{ needs.quick.result }}') && last.includes('SAVES: ${{ needs.saves.result }}') && last.includes('APP: ${{ needs.app.result }}')); assert.ok(!/^    if:/m.test(others.map(j => j[1]).join('')) && !/continue-on-error/.test(y)); assert.match(y, /part: \[1, 2, 3, 4\]\n/);
+  const jobs = y.split('\njobs:\n')[1].split(/^(?=  \w+:$)/m).map(j => [/^  (\w+):/.exec(j)[1], j]), last = jobs.find(j => j[0] === context)[1], others = jobs.filter(j => j[0] !== context); assert.deepEqual(others.map(j => j[0]), ['quick', 'saves', 'app', 'browser']);
+  assert.ok(last.includes('needs: [quick, saves, app, browser]\n    if: always()\n'), last); assert.ok(last.includes('QUICK: ${{ needs.quick.result }}') && last.includes('SAVES: ${{ needs.saves.result }}') && last.includes('APP: ${{ needs.app.result }}') && last.includes('BROWSER: ${{ needs.browser.result }}')); assert.ok(!/^    if:/m.test(others.map(j => j[1]).join('')) && !/continue-on-error/.test(y)); assert.match(y, /part: \[1, 2, 3, 4\]\n/);
 });
 test('the last job on GitHub is green only when every other one is', () => {   // 0.84.0: its own lines, run with every result GitHub can give
-  const run = read('.github/workflows/tests.yml').split('\n  tests:\n')[1].split('run: |\n')[1].replace(/^ {10}/gm, ''), go = (QUICK, SAVES, APP) => require('child_process').spawnSync('bash', ['-e', '-c', run], {env:{...process.env, QUICK, SAVES, APP}}).status;
-  const ok = 'success'; assert.equal(go(ok, ok, ok), 0); for (const x of ['failure', 'cancelled', 'skipped', '']) { assert.notEqual(go(x, ok, ok), 0, x); assert.notEqual(go(ok, x, ok), 0, x); assert.notEqual(go(ok, ok, x), 0, x); }
+  const run = read('.github/workflows/tests.yml').split('\n  tests:\n')[1].split('run: |\n')[1].replace(/^ {10}/gm, ''), go = (QUICK, SAVES, APP, BROWSER) => require('child_process').spawnSync('bash', ['-e', '-c', run], {env:{...process.env, QUICK, SAVES, APP, BROWSER}}).status;
+  const ok = 'success'; assert.equal(go(ok, ok, ok, ok), 0); for (const x of ['failure', 'cancelled', 'skipped', '']) for (let i = 0; i < 4; i++) assert.notEqual(go(...[ok, ok, ok, ok].with(i, x)), 0, i + x);
 });
 test('the old saves in four parts are all of them, each once', () => {   // 0.84.0
   const {part} = require('../tools/oldsaves.js'), all = fs.readdirSync(path.join(root, 'tests/fixtures')).filter(f => f.endsWith('.json')).sort(), got = [1, 2, 3, 4].map(k => part(all, k, 4)); assert.deepEqual(got.flat().sort(), all); assert.ok(got.every(x => x.length >= 11)); assert.deepEqual(part(all, 1, 1), all);
@@ -66,6 +66,12 @@ test('the full check runs every group of browser checks', () => {   // 0.84.0: e
   const s = read('tests/browser.js'), list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), tools = ['page', 'beat', 'clear', 'shot', 'layout', 'BOWLS', 'flawed', 'cardOf', 'go'];   // tools: what the groups share, no group itself
   const made = [...s.matchAll(/^  (?:const|let) (\w+) = async\b|^  (?:async )?function (\w+)/gm)].map(m => m[1] || m[2]).filter(x => !tools.includes(x)); assert.ok(made.length > 50, made.length);
   assert.deepEqual([...new Set(list.map(g => g.split('(')[0]))].sort(), made.sort()); assert.equal(new Set(list).size, list.length); assert.equal(list.filter(g => g.startsWith('sizes(')).length, 3);
+});
+
+test('GitHub runs every group of browser checks, each on one of its machines', () => {   // 0.100.0
+  const s = read('tests/browser.js'), y = read('.github/workflows/tests.yml').split('\n  browser:\n')[1].split(/\n  \w+:\n/)[0], list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), partOf = new Function(/^const partOf = .*;$/m.exec(s)[0] + 'return partOf')();
+  const parts = JSON.parse(/part: (\[.*\])/.exec(y)[1]), n = +/PART: \$\{\{ matrix\.part \}\}\/(\d+)/.exec(y)[1]; assert.deepEqual(parts, Array.from({length:n}, (_, i) => i + 1)); assert.match(y, /run: node tests\/browser\.js\n/);
+  const got = parts.map(k => partOf(list, `${k}/${n}`)); assert.deepEqual(got.flat().sort(), list.slice().sort()); assert.ok(got.every(l => l.length >= Math.floor(list.length / n) - 1)); assert.deepEqual(partOf(list), list); assert.throws(() => partOf(list, '4/3'));
 });
 
 test('What is new names this build first, then the four before it, in short lines', () => {   // 0.66.0
@@ -132,6 +138,19 @@ test('a browser group gets a second try only when it halted with no check failed
   const s = read('tests/browser.js'), halt = new Function(/^const halt = .*;$/m.exec(s)[0] + 'return halt')(), end = 'browser: 12 checks, ';
   assert.ok(halt('') && halt('BROKE page.click: Timeout\n    at x')); for (const o of [end + '0 failed\n', 'FAIL a\n' + end + '1 failed\n', 'FAIL a\nBROKE page.click: Timeout\n', 'ERR x is not defined\n']) assert.ok(!halt(o), o);
   assert.match(s, /catch\(e => \{ console\.log\('BROKE'/); assert.match(read('tools/check.sh'), /\^\(FAIL\|HALT\|AGAIN\|/, 'the report names each');
+});
+test('on GitHub alone a failed browser group runs once more, and red twice is red', () => {   // 0.100.0: the runner itself, with made-up groups in place of the browser
+  const os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twice-')), f = path.join(dir, 'b.js'), head = read('tests/browser.js').split('\nlet pw;')[0];
+  fs.writeFileSync(f, head.replace(/const GROUPS = \[[^\]]*\];/, "const GROUPS = process.env.G.split(',');") + `
+    const g = process.env.ONLY, seen = __dirname + '/' + process.env.RUN + g, second = fs.existsSync(seen); fs.writeFileSync(seen, ''); const bad = g === 'red' || g === 'once' && !second;
+    if (g === 'halts' && !second) process.exit(1); if (bad) console.log('FAIL a check'); console.log('browser: 5 checks, ' + (bad ? 1 : 0) + ' failed'); process.exitCode = bad ? 1 : 0;`);
+  let run = 0; const go = (G, TWICE) => { const {PART, ONLY, ...env} = process.env, r = require('child_process').spawnSync(process.execPath, [f], {env:{...env, G, TWICE, RUN:'r' + run++}, encoding:'utf8'}); return [r.status, r.stdout]; };
+  try {
+    assert.equal(go('good', '')[0], 0); assert.equal(go('good,once', '')[0], 1, 'here one failure counts'); assert.equal(go('good,halts', '')[0], 0);
+    const [code, said] = go('good,once,halts', '1'); assert.equal(code, 0, said); assert.match(said, /^RED ONCE in once: 1 failed.*\nFAIL a check$/m); assert.match(said, /^::warning::AGAIN once/m); assert.match(said, /15 checks in 3 of 3 groups, 0 failed, 2 run twice/);
+    const [c2, s2] = go('good,red', '1'); assert.equal(c2, 1); assert.match(s2, /^FAIL in red, the second time too$/m);
+  } finally { fs.rmSync(dir, {recursive:true}); }
+  assert.match(read('.github/workflows/tests.yml'), /\n {10}TWICE: 1\n/); assert.doesNotMatch(read('tools/check.sh'), /TWICE/);
 });
 test('the saves of every past build: each build once, and what differs is named', () => {
   const {differs, firsts} = require('../tools/pastsaves.js'); assert.deepEqual(firsts([['a', undefined], ['b', '0.2.0'], ['c', '0.3.0'], ['d', '0.3.0'], ['e', '0.2.0']]), [['b', '0.2.0'], ['c', '0.3.0']]);

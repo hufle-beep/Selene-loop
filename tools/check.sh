@@ -1,6 +1,6 @@
 #!/bin/bash
 # The full check before every push: syntax first, then rules, saves, pacing and project files, then the browser.
-# The four quick test files run side by side, and after them the browser groups, four at once (0.84.0). Both halves at the same time would slow each other past their time limits.
+# The quick test files run four at once, and after them the browser groups, four at once (0.84.0). Both halves at the same time would slow each other past their time limits.
 # Usage: bash tools/check.sh [quick]   quick leaves out the browser; only the full check counts before a push.
 # Needs Node 22, Playwright and Chrome or Chromium.
 cd "$(dirname "$0")/.." || exit 1

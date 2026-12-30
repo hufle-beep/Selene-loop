@@ -2,6 +2,12 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## The checks (still 0.100.0, 2026-12-30)
+Pick "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7zyA6odjThDYk3TEH1. As it stood in the roadmap:
+Second push of the pick "1. Tempo, the Eddy's switch, time away and the button"; it starts with its own options.
+- **Planted faults** in the part of `js/app.js` that keeps saves: about 160 to 180 of 227 places left, nearer 4 hours than 2.5. A sample of 20 on 0.99.0: 17 caught, three of them only because the check hung; missed: line 161 (which of two equally old copies), 166 (a slot that can't be left), 265 (a word in the table of two saves).
+- **The browser checks on GitHub:** a pull request would wait about 4 to 5 minutes (estimate).
+
 ## Loose ends B2 to B6 (0.99.0, 2026-12-29)
 Pick "1. All small repairs in one push" of https://claude.ai/artifact/BozVUjG1f42shoss6JXAFW. As it stood in the roadmap:
 - **B2, Sparse wood:** New bark and Nurse logs stop at level 15 for the last 20 minutes, while the help says they have no last level.
