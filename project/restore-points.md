@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes of 2026-12-27 to 2026-12-29** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.100.0:** nothing is lost. The save is the same; on Tessaly what is under way takes half as long there, once. The Eddy's switch stays as it stands, and in a new game it starts off again.
+
 **Going back past 0.99.0:** nothing is lost. The save is the same.
 
 **Going back past 0.98.0:** nothing of the game is lost. The save is the same; the root beds hurry the next K-7 by 4% again, and six late turnings leave as much as before. In one of those still under way levels can be bought again, but those 0.98.0 cut on loading stay gone.
@@ -67,6 +69,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-29-before-one-step` | 0.99.0 (`f42eb20`), before one step a second on Tessaly, which halves what is under way on loading |
 | `fallback/2026-12-29-before-root-beds` | 0.97.0 (`cc842b2`), before stronger root beds and less left in six late turnings, which cuts levels on loading |
 | `fallback/2026-12-29-before-known` | 0.96.0 (`4703e1b`), before the looks met and the moment the site was whole in the save |
 | `fallback/2026-12-29-before-strengths` | 0.95.0 (`95b2ad9`), before what WARDEN leans on in the save |

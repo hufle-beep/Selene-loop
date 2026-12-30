@@ -2,6 +2,20 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.100.0 (2026-12-29): the tempo stays
+Pick: "1. Tempo, the Eddy's switch, time away and the button" of https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91, with the owner's change for Tessaly: "Instead of having to steps at one tick, have the steps needed", read as half the steps. One sentence of "Where the stars keep still" by Fable, version A after a first look.
+- **Today's tempo is final.** The number for double speed is gone, and so is the plan to go back. Selene runs exactly as before.
+- **Tessaly takes one step a second** in place of two, and half the steps are needed. The whole site takes 9.83 h always open, as before, and 12.08 with visits.
+- **The Eddy's switch turns itself on** when the Long Dark opens, once; one that was there and off stays off. Orbit with visits comes after 5.45 h from any hour, in place of 6.87 to 15.85, with 414 core memories in place of 552 to 618. Always open and by hand nothing changes. Time away no longer stops at the Long Dark.
+- **48 hours away** are worked out in 15.5 s in place of 21.0: echoes are asked what they buy only once something has changed.
+- **The buttons before a stray turning** stay in sight; until now "Steer into it" lay 186 to 943 px below the edge on a phone.
+- **Saves:** no new entry, no new version. A building or a fight under way on Tessaly counts half on loading, once, so it takes as long as before.
+- **Pinned bot times** changed with the pick: those with visits on the way to orbit.
+- **Cold review:** no serious fault. Repaired: no test held the list that decides when echoes are asked, and the Eddy could come in the very pulse that opened the Long Dark; now it waits for the next.
+- **Planted faults:** all 43 places in the changed lines, 41 caught; the other two, in `siteRun`, are harmless as before (`tests/README.md`).
+- **The 47 test saves,** 8 hours each: 29 come out the same, two differ in their site alone, and 16 go through the Eddy by themselves now. 14 of those are further along, one level; `v2-follow` is behind at that moment, because it is being rebuilt.
+- **Full check:** 445 quick checks and 4,170 browser checks in 69 groups, none failed. Four browser groups still expected the old behaviour at the first run and were adapted.
+
 ## 0.99.0 (2026-12-29): the loose ends
 Pick: "1. All small repairs in one push" of https://claude.ai/artifact/BozVUjG1f42shoss6JXAFW; texts by Fable, "Version A, plain" after a first look, with the shorter line on New bark from version B. No balance number and nothing in the save's format changed.
 - **New bark and Nurse logs** say where they stop in a turning that strikes the Bark: "15/15" and "level 15 of 15" in Sparse wood, and the help says the same. Their ring and light go by that last level there. Taking the limit away was measured: no time gained.
@@ -94,16 +108,3 @@ Pick: "1. What comes, and why nothing happens" of https://claude.ai/artifact/PKn
 - **The question before a turning and "Let the Eddy touch Selene?"** wear the Eddy’s blue-green in place of wood (owner).
 - **Tests:** a new browser group, `foretold`; the lists of `numbers` are nine now. In `js/rules.js` only the build number changed, so there was no place to plant a fault and no cold review.
 - **The full check:** 422 quick checks and 4,045 in the browser in 610 s, no halt. One failed: it looked in What is new for a line of 0.88.0, which has left the list. After the correction that group was run again, all green. 48 hours away took 24 s.
-
-## 0.92.0 (2026-12-29): the log in chapters, four words, small repairs
-Pick: "A. Log, four words, all repairs" of https://claude.ai/artifact/Tmyr3KMuaSNMP8X4VopKF1; texts by Fable, "Waking A, chapter names 1" after a first look (https://claude.ai/artifact/9pjAudMh5Fvxo4c7ZGp3VX). No rule, no balance number and no save format changed.
-- **The Ship log** is one line a story, opened by a tap: 6,915 px in place of 38,922 with 78 stories. Five chapters (First roots, Under way, The Eddy, The ground, Stray turnings), each once it holds a story. The sections of Selene stand below it. What nobody has read stands open and marked, now also a story told into the log alone.
-- **Tessaly's own years** (W36): "Tessaly, year 1" to "year 5", worked out from the order of the log; the save holds nothing of it.
-- **Four words** (V10) have an answer in the FAQ: core memories, boarders, attuned, footholds.
-- **"Turned at the edge":** a waking for going back from Tessaly before orbit.
-- **The browser's Back button** goes a step back inside the game and leaves from a main page, as in the app.
-- **The keyboard's place** stays on a button through a redraw; 25 of 98 lost it.
-- **A choice is saved at once** (0.3 ms), so closing right after a standstill loses none.
-- **Cold review:** nothing wrong in saving. Fixed before the push: Back never left a new game on a wide screen, nor the question about time without room; a story folded shut while it was read; the waking could be told of a turning that began elsewhere; the bar about a full store came back at every tap.
-- **Tests:** a new browser group, `chapters`; two in `rules.test.js`. In `js/rules.js` only the build number changed. Two faults planted in the part that saves were missed, both on an older line and harmless (`tests/README.md`).
-- **The full check:** 422 quick checks and 3,848 in the browser in 467 s, no halt. Ten in two groups failed on the first run: they held the old number of questions and the old first line of the Log. Those two groups were run again after the correction, all green. 48 hours away took 19 s.

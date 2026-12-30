@@ -102,7 +102,7 @@ test('a tree lit before the kindling was built waits for the codes, and the poin
   const load = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8')), o = load('v2-lit.json'), S = R.fromSave(o); assert.ok(!('codes' in o) && !('kindled' in o) && o.fire === 10 && o.life.pts > 1e9);
   assert.deepEqual([S.fire, S.codes, S.kindled, S.blaze, S.burn, S.life.pts, S.mem.keep, S.bark.ash, S.study.steady, S.life.graft.draught], [10, 0, false, 0, 0, o.life.pts, 0, 0, 0, 0]); assert.deepEqual(R.tell(S).map(b => b.id), ['lit']); assert.deepEqual(R.tell(rt(S)), []); R.pulse(S); assert.ok(S.codes === 0 && S.life.pts === 0 && S.study.grain === 15 && S.study.flow > 10, 'the new levels of 0.26.0 come first');
   { const T = R.fromSave(o); for (const x of R.STUDIES) if (!(x.sec > 5)) T.study[x.id] = x.max; R.pulse(T); assert.ok(T.codes >= o.life.pts && T.life.pts === 0); }
-  R.advance(S, 3 * 3600e3); assert.ok(S.kindled && S.blaze > 0 && !S.early); assert.deepEqual(R.tell(S).map(b => b.id).slice(0, 2), ['kindle', 'blaze1']);
+  for (let i = 0; i < 180 && !S.blaze; i++) R.advance(S, 6e4); assert.ok(S.kindled && S.blaze > 0 && !S.early); assert.deepEqual(R.tell(S).map(b => b.id).slice(0, 2), ['kindle', 'blaze1']);
 });
 test('the kindling comes through a save: codes part-way, and the steps after it', () => {
   const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v2-kindled.json'), 'utf8')), S = R.fromSave(o); assert.ok(o.kindled && o.blaze === 3); assert.deepEqual([S.kindled, S.codes, S.blaze, S.burn, S.fire], [true, 8e10, 3, o.burn, 10]); assert.ok(S.burn > 0); assert.deepEqual(R.tell(S).map(b => b.id), ['storey'], 'the five memories of 0.63.0 are news to it');
@@ -410,7 +410,7 @@ test('a chart under way comes through a save whole and plays on; a game without 
 const ground5 = o => { o = structuredClone(o); Object.assign(o.site.lv, {nursery:0, hall:0}); Object.assign(o.site.left, {nursery:0, hall:0}); o.land.att.push(false, false); return o; };
 const looked = (o, n) => { o = structuredClone(o); o.land.looks = n; return o; };   // since 0.97.0 a save knows the looks of the wildlife that were met. One from before gets the first and today's
 test('a site under way comes through a save whole and plays on; a game that has never landed is written as before', () => {
-  const o = two('v8-ground.json'), S = R.fromSave(o); assert.ok(o.v === 8 && o.land.n === 2 && o.site.y === 2 && o.site.lv.tree > 5 && o.land.stand === 'wall' && o.land.pts > 0 && o.land.core.grow === 1); assert.deepEqual(JSON.parse(R.toSave(S)), looked(cheaper(ground5(o)), 5));
+  const o = two('v8-ground.json'); o.site.left.store = 40; const S = R.fromSave(o); assert.ok(o.v === 8 && o.land.n === 2 && o.site.y === 2 && o.site.lv.tree > 5 && o.land.stand === 'wall' && o.land.pts > 0 && o.land.core.grow === 1); assert.deepEqual(JSON.parse(R.toSave(S)), looked(cheaper(ground5(o)), 5));
   const T = rt(S); R.advance(S, 36e5); R.advance(T, 36e5); assert.deepEqual(JSON.parse(R.toSave(T)), JSON.parse(R.toSave(S))); assert.ok(S.site.lv.tree > o.site.lv.tree || S.site.wild > o.site.wild);
   for (const f of fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => f.endsWith('.json') && !/^v[89]-/.test(f))) { const w = JSON.parse(R.toSave(R.fromSave(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))))); assert.ok(w.v < 8 && !('land' in w) && !('site' in w), f); }
   const H = R.fromSave(o); H.site = R.newSite(); H.sec = 7; const w = JSON.parse(R.toSave(H)); assert.ok(w.v === 8 && w.land.n === 2); assert.deepEqual(R.fromSave(w).land, H.land, 'also while she is on her way back');
@@ -418,6 +418,14 @@ test('a site under way comes through a save whole and plays on; a game that has 
 test('in a turning the ground is laid away with the normal game, and the save is version 8', () => {
   const S = R.fromSave(two('v8-ground.json')), was = JSON.stringify([S.site, S.land]); assert.ok(R.beginTrial(S, 'roots1')); assert.deepEqual([S.land.n, S.site.y], [0, 0]); R.advance(S, 6e5); assert.equal(S.site.y, 0); const o = JSON.parse(R.toSave(S)); assert.deepEqual([o.v, o.beside[0].v, 'land' in o], [8, 8, false]);
   const T = R.fromSave(o); R.giveUp(T); const [w, l] = JSON.parse(was); assert.deepEqual(T.land, l); assert.deepEqual(T.site.lv, w.lv); assert.equal(T.site.y, 2);
+});
+test('a site from a build that took two steps a second goes on in half as many, so it takes as long as before', () => {   // 0.100.0
+  for (const f of ['v8-ground.json', 'v9-halls.json']) {
+    const o = two(f), was = R.fromSave({...o, by:'0.99.0'}), none = R.fromSave(o), now = R.fromSave({...o, by:R.BUILD}); assert.equal(was.site.left.store, Math.ceil(o.site.left.store / 2)); assert.equal(was.site.hit, o.site.hit / 2); assert.equal(now.site.hit, o.site.hit); assert.equal(none.site.hit, o.site.hit);
+    for (const k of ['lv', 'forage', 'crystal', 'wood', 'xp', 'wild', 'met', 'y']) assert.deepEqual(was.site[k], now.site[k], k); const again = R.fromSave(JSON.parse(R.signed(was))); assert.deepEqual(again.site, was.site, 'only once');
+    const T = R.fromSave({...o, by:'0.99.0'}); assert.ok(R.beginTrial(T, 'roots1')); const t = {...JSON.parse(R.signed(T)), by:'0.98.0'}; assert.equal(R.fromSave(t).beside[0].site.hit, o.site.hit / 4, 'also the site that rests beside a turning');
+  }
+  assert.deepEqual(['0.60.0', '0.99.0', '0.99.12', '0.100.0', '0.101.0', '1.0.0', undefined, 5, 'x0.99.0'].map(R.twoSteps), [true, true, true, false, false, false, false, false, false]);
 });
 test('a building under way keeps its time over a reload, also when Quick grain was placed after it was planted', () => {
   const S = R.fromSave(two('v8-ground.json')); S.site.left.home = 0; S.site.forage = S.site.crystal = S.site.wood = 1e9; assert.ok(R.plantSite(S, 1)); const n = S.site.left.home; S.land.core.grow = 5; assert.ok(n > R.buildSecs(S, 1)); assert.equal(R.fromSave(JSON.parse(R.toSave(S))).site.left.home, n);

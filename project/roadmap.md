@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-29 (0.99.0, the loose ends are done). **The game runs at double speed for now: see the end of this page.** Finished steps: `roadmap-done.md`, with the order before this one. **Order (owner, 2026-12-29):** "Loose ends, colonists, Act IV": https://claude.ai/artifact/23Lir4341RaoxFdvYPRCfL. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-29 (0.100.0, the tempo stays). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -11,14 +11,19 @@ Last updated: 2026-12-29 (0.99.0, the loose ends are done). **The game runs at d
 - **The test on a real phone:** battery and heat after 0.29.4, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 
 ## The steps, in order
-Steps 1 to 9 and the loose ends B2 to B6 are done or closed. The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
+Steps 1 to 9, the loose ends B2 to B6 and the tempo (0.100.0) are done or closed. **Before the colonists: the checks, then step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
+
+### Next: the checks
+Second push of the pick "1. Tempo, the Eddy's switch, time away and the button"; it starts with its own options.
+- **Planted faults** in the part of `js/app.js` that keeps saves: about 160 to 180 of 227 places left, nearer 4 hours than 2.5. A sample of 20 on 0.99.0: 17 caught, three of them only because the check hung; missed: line 161 (which of two equally old copies), 166 (a slot that can't be left), 265 (a word in the table of two saves).
+- **The browser checks on GitHub:** a pull request would wait about 4 to 5 minutes (estimate).
 
 ### 10. Phone and sound
-At any time, once the owner's test on the phone is done.
+Third push, with its own options. Own refresh rate waits for the owner's test on the phone.
 - **Own refresh rate** (Q34). **A switch for each sound:** seven more, over 400 px in Settings; two, for feats and stories, cover 70%. **Music for each act:** 1.6 MB a track, made on the owner's computer. **Music that changes with the game:** not looked at yet.
 - **Android 16 and the back button:** once the app names `targetSdk` 36, Android stops asking it at Back (`onBackPressed`), so that step needs the newer way. A test holds the number until then.
 
-### 11. The colonists wake
+### 11. The colonists wake, the last stretch of Act III
 Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder. The voyage's 480 years are used up at Tessaly, and all 3,112 sleep until everything stands (owner, 2026-12-26).
 - **Four options, measured on 0.98.0 and not picked yet:** https://claude.ai/artifact/8Bos1CPprQLwwFZJcvFAFK; scripts: `colonists-wake/0.98.0/`. The waking takes 6.8 to 29.6 h by length; trades to choose from and a market (N64) bring nearly nothing.
 - **Life in the colony, after the waking:** rules of the house (N41; on 0.91.0 one rule was always right), mood of the crew (N62), a plan for the day (Q39), a choice that asks nothing (V12), hands for WARDEN (N24; one hand, orbit 4.37 to 4.82 h), names that change with mastery (V9; 39 names, up to 93 places in other texts). Stories while she waits in orbit with every turning won.
@@ -28,7 +33,7 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 - **The owner's bonuses (2026-12-23):** more levels to unlock in every upgrade category, one more growth. Husks for every page, with a centre (W17; the owner's pick of 2026-12-24, `husks-selene/`; 1.4 billion lie unused, more need fights).
 - Measured on 0.95.0 (https://claude.ai/artifact/4DMzbkPCXwoFqaGNXKZKGj): **old sections open again** (N18: a second ring of levels in the old bowls was the only part that kept the pages busy), growth with two keys (N19), sap, deadwood and echoes combined (N20), lasting copies of a slot (N72), a board of memories (N15), companions who remember (N22), a slot board for gifts (N27), powers with a store (N26), working modes of the fire (N40), growth by strangeness (N49), a trait that never starts over (N50), a bonus for breadth (N70).
 - **Level decks that strengthen everything:** 1e284 sap in place of 1e275 after a day in orbit. Five upgrades save less than a minute on the way to orbit (Level decks, Banked beds, Guarded coals, plates, salve).
-- **Needs first:** faults planted in the rest of the part of `js/app.js` that keeps saves (from B6; about 180 of 227 places, roughly 2.5 h; before the step's save version), new pictures (every painted place is taken), a new save version, sap past 1.3e600 (the ceiling matters with all 23 turnings won, after about five days at home, 0.63.0).
+- **Needs first:** new pictures (every painted place is taken), a new save version, sap past 1.3e600 (the ceiling matters with all 23 turnings won, after about five days at home, 0.63.0).
 
 ### 13. Back into the Eddy (Act IV)
 - **Farming the Eddy (owner, 2026-12-23):** once the colony stands, Selene farms it and grows into its mothership and warship. She has mapped it and does not necessarily start over. Depths with a rule each; the trial of 2026-12-24: the easiest of eight took 1.6 h for all, a harder one 44 h (0.29.3, always open), the next try lies between; `act3-structure/`.
@@ -47,9 +52,7 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 
 ### 16. The end, and finishing
 - **The end of the story:** W9, W24, W25, W31, W32, meanwhile elsewhere (V6: year 120 alone is safe to tell), her own chronicle (V8: 17,400 characters more in the save), a line at a crossing (V7).
-- **Tools:** 48 hours away worked out in 15.5 s in place of 22.4 (changes the rules' code); the browser checks on GitHub, a pull request would wait about 4 to 5 minutes.
-- **The finished branches** `claude/project-thread-*` on GitHub, 99 on 2026-12-29: deleting them needs the owner's word; `main` and the fallback branches stay.
-- **Back to normal speed:** the end of this page.
+- **The finished branches** `claude/project-thread-*` on GitHub, 101 on 2026-12-29, all contained in `main`: deleting them needs the owner's word, at any time; `main` and the fallback branches stay.
 
 ## Ideas without a step
 Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought little when measured, or need the owner's word.
@@ -92,14 +95,3 @@ Dropped on 2026-12-24:
 - **Returns by themselves from the first return on:** they throw lives away before memory can spend itself; the kindling came at 29.7 h in place of 10.2. With the switch for echoes beside it, it pays: done with 0.49.0.
 - **Automation that leaves out pulse upgrades** once pulses are at 0.1 s: the kindling comes at the same time, orbit at 19.98 h in place of 19.45, always open. Visits: no difference.
 - **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.
-
-## When the game is finished: back to normal speed
-Owner, 2026-12-28: everything goes twice as fast while the game is in development, so that test plays take days instead of months. **It is to be set back to normal when the game is finished**; the long times may be good for the final version.
-1. In `js/rules.js`, `FAST` from 2 to 1. That sets the pulses (5 s at the start, 0.1 s at the shortest), Tessaly and the wait before the landing (10 minutes) back together.
-2. In the tests: the line in `rules.test.js` that holds `FAST`, the pulse lengths in `browser.js`, and the times in `pacing.test.js` (at normal speed as of 0.77.0: commit `47f120f`; measure what was built since).
-3. "Quickest" and the times of turnings won keep what was reached at double speed. Whether they are cleared is a question for then.
-4. Numbers in the notes from 0.78.0 on are at double speed, older ones at normal speed.
-5. The Eddy's switch turning itself on: the owner left it off (0.79.0). At double speed, orbit with visits from 22:00 comes after 12.9 h, and after 5.8 h with it (0.81.0). Nights weigh differently at normal speed, so ask again then.
-6. **The app's signing key** stays in the public repository (owner, 2026-12-22); it never changes.
-7. The Watch and the chart of the system were never doubled, so their share of the way changes again.
-8. "Quickest" also keeps times won before 0.77.0, when eight turnings were easier.

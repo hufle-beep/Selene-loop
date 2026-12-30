@@ -94,6 +94,7 @@ html[data-rest=on] :is(*,::before,::after){animation-play-state:paused!important
 @media(max-width:360px){.pick>.two{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:4px}}
 /* a question about the Eddy, in the colours of its page (0.93.0) */
 dialog.eddy{--dim:#a5dfe2;--fg:#e6ffff;--amber:#7dffd0;color:var(--fg);background:radial-gradient(120% 420px at 50% 0,#0b4a5c,#052a3c 45%,#03111d);border:1px solid #1fd8ff99;border-radius:3px 18px;box-shadow:0 0 26px #0fc8ff40,inset 0 0 22px #0affa814}dialog.eddy h2{color:#eaffff;text-shadow:0 0 14px #19e6ff}
+dialog.eddy{scroll-padding-bottom:90px}dialog.eddy .btns{position:sticky;bottom:-20px;margin:16px -20px -20px;padding:12px 20px 20px;background:#03111d;box-shadow:0 -8px 12px #03111d}
 dialog.eddy .btn::before{border-image:none;border:1px solid #2c6f80;border-radius:3px 14px;background:#06222e;filter:none}dialog.eddy .btn.pri::before{border-color:#4dffb0;background:linear-gradient(120deg,#0a5b4c,#0a5670);box-shadow:0 0 16px #20ffd066}dialog.eddy .btn.pri::after{background:none;box-shadow:none}
 /* A stray turning with one part struck wears that part's colour (0.96.0, owner's pick): warm browns become its own, and a veil of it lies over the pictures. At home and with several parts struck all is as before */
 :root[data-part=roots]{--bg:#0f170d;--panel:#172313;--panel2:#1f2f19;--line:#34502a;--line2:#4d733d;--part:#4f9a3c}
