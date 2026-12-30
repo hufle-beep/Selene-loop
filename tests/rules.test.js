@@ -347,6 +347,7 @@ test('the button pays for all levels it can, the one that needs the least first,
   const S = W(); S.au.mind = 0; S.move = false; const of = () => JSON.stringify([S.study, S.put, S.life.pts, S.desk]); S.put.flow = 1900; S.life.pts = 100 + 500 + 60; const was = of();
   assert.equal(R.studyAll(S, true), 2); assert.equal(of(), was, 'looking changes nothing'); assert.equal(R.studyAll(S), 2); assert.deepEqual([S.study.flow, S.study.grain, S.put.flow, S.life.pts], [1, 1, 0, 0]); const id = R.studySort(S)[0].id; assert.deepEqual([S.desk, S.put[id]], [id, 60]);
   const none = of(); assert.equal(R.studyAll(S), 0); assert.equal(of(), none, 'without enough points nothing changes, the running study stays');
+  { const E = W(); E.au.mind = 0; E.move = false; E.life.pts = 500; assert.equal(R.studyAll(E), 1); assert.deepEqual([E.study.grain, E.life.pts], [1, 0], 'exactly the price is enough'); }
   S.life.pts = 1e6; S.move = true; assert.equal(R.studyAll(S), 0); S.move = false; S.lock = 'mind'; assert.equal(R.studyAll(S), 0); S.lock = ''; const sec = S.sec; S.sec = 2; assert.equal(R.studyAll(S), 0); S.sec = sec;
   S.life.pts = 1e15; const n = R.studySort(S).reduce((a, x) => a + R.topLv(S, x) - S.study[x.id], 0); assert.equal(R.studyAll(S), n); assert.equal(R.studySort(S).length, 0); assert.ok(S.life.pts > 0, 'the rest waits');
 });

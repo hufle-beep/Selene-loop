@@ -14,6 +14,11 @@ Last updated: 2026-12-30 (0.105.0, studies like a library). Finished steps: `roa
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
+### Next push, options first (owner, 2026-12-30)
+Both in one push; nothing is analysed yet.
+- **Automations that buy themselves:** "A new automation option. Automate the buying of automations, after first travelling back through the Eddy."
+- **The chart moves to Tessaly:** "the chart should also be moved to the Tessaly screen, like a submenu, like the automations and the grafts. So the Tessaly menu opens with the charts, then after the landing happens, the building screen opens. Move it out from the Warden page. Fold it in to the same push as the automation automator"
+
 ### Open since 0.103.0, options later
 - **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
 - **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.

@@ -5,10 +5,11 @@ Newest first. Past 20,000 bytes the oldest entries move word for word to `change
 ## 0.105.0 (2026-12-30): studies like a library
 Asked for: before its automation research stops once a level is done, and the points wait; a page like CIFI's research, a library in our own look; speeds that unfold to the side. Pick: "1. The full library".
 - **Research stops after every level** in the normal game until the Studies automation is bought. With visits orbit stays at 13.13 h, always open 5.62 (before 5.63). The pinned bot times stay.
-- **Waiting points stay through a return**, everywhere. Before, a return with ten minutes every three hours threw away 417,000, about nine tenths of all until then. Eight stray turnings take exactly as long as before. The Eddy still takes them.
+- **Waiting points stay through a return**, everywhere. Before, a return with ten minutes every three hours threw away 417,000, about nine tenths of all until then. Eight stray turnings take exactly as long as before. The Eddy still takes them. While research is shut or left alone in a turning, points of several returns can gather and be spent at once afterwards.
 - **Study all that can be paid:** whole levels, the one that needs the least first; the cheapest study goes on with the rest. Not offered while Move on by itself is on.
 - **WARDEN's library:** a card for each open study with its next levels, price and Start or Stop; thin rows for finished ones. The two pictures with bowls are gone (58 KB less).
 - **The speeds** stand folded beside Pause at all times, and a tap unfolds them in the same line; Use stored steps aside meanwhile. Before, they took two lines on a phone.
+- **Cold review:** no fault in the rules, six on the page, all mended before the push (`review-checklist.md`).
 - **Tests:** three for the rules; the groups `studies`, `lens`, `stored` and others know the new page.
 
 ## Checks alone, still 0.104.0 (2026-12-30): a shorter wait

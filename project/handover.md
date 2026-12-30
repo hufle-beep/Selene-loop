@@ -1,8 +1,8 @@
 # Handover
 
-**Now:** build 0.105.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next:** `roadmap.md`: the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.105.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next push** (owner's words in `roadmap.md`, options first): automations that buy themselves, the chart on Tessaly's page. After it the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
-**Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. The aim is that nothing rewards playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
+**Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
 **Standing rules for the design (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, so every step brings more than the last (1, 2, 3, 4, 5). Returns are the last part of Act I's core, after WARDEN and the crew.
 
@@ -36,7 +36,7 @@
 - **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. Damaged ones: `damaged.N`, the one before it `damaged2.N`.
 - **`swap(text)` is the only way to put another game into a slot**; it keeps the old one first, or changes nothing. `save()` says whether the game is saved: ask it before leaving a slot.
 - **Broken numbers:** `holes` finds NaN and null. `save` never writes one: `stop` halts the game, and its time counts as time away once it goes on. A slot with one gives way to the newest good copy; without a copy it loads with 0 and says so. So a save must never hold null.
-- **Two tabs** (0.62.1): `hold` takes a lock on the slot, `sure` asks for it after 3 s of standstill, before playing or saving. The last tap or key (0.84.0) made meanwhile waits in `tapped` and counts once the answer is there (`answered`). Opened in the same moment, one plays on (0.94.0): less than `JUST` 5 s after it took the slot, `written` asks whose it is before it stops, and opens the slot once more. Tests: `tabs`.
+- **Two tabs** (0.62.1): `hold` takes a lock on the slot; the rest, `sure`, `tapped`, `JUST`, in `measured.md`. Tests: `tabs`.
 - **The mark:** the screen writes with `signed`: `by` is the build. Loading drops it.
 - **A later save version** (`newerSave`) is never written over; at the start the game waits (`wait`, `halted`). Builds before 0.31.0 still call it damaged. A read that fails (`unread`) waits the same way; `late`: a game begun without its save writes nothing until that can be read and kept.
 
@@ -71,7 +71,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **More** (0.85.0) is a menu of tiles; `sub` is the page that shows, `go('more', 'saves')` opens one, `PAGES` lists them. A new option goes on one of them. **FAQ:** `faqs`, kept in `seleneloop.faq` on the device: `known` and `fresh` (New until opened), by the words of the question, so a reworded one is new again. A new page gets its question in `FAQ_TAB`. Tests: `pages`.
 - **Advice** (0.65.0): `goodReturn`, as soon as it can on the way to orbit, slow rings only in orbit. None where echoes rest (`echoRest`).
 - **Pictures in stories and in the Log** (0.64.0): `ROOM_OF`, `SEC_ROOM`; 31 of 94 pop-ups have one. How `roomIn` lays flames and new wood on them: `measured.md`.
-- **Known, Met, a story in each turning** (0.97.0): `KNOWN`, `MET`, `insideOf` in `story.js`, `knownHtml`, `metHtml`, `logPage` in `app.js`. **A new story that opens or answers a question gets its place in `KNOWN`.** A story with `in` is written to the normal game's log too (`tell`). `S.land.looks` (bits by `LOOK_IDS`), `S.site.q`, `DUSK_MS`. Tests: `knownMet`; numbers: `measured.md`.
+- **Known, Met, a story in each turning** (0.97.0): `measured.md`. **A new story that opens or answers a question gets its place in `KNOWN`.** Tests: `knownMet`.
 - WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
 - **How Act II ends** (0.55.0, owner): `homes`, in orbit. **The sleepers sleep until everything stands**, so no text may have them waking. More: `measured.md`.
 

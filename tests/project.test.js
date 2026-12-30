@@ -63,7 +63,7 @@ test('the comparison of old saves names the memories bought differently, and non
   assert.equal(memories(R.MEMORY, a, {...a}), ''); assert.equal(memories(R.MEMORY, {...a, mdead:3, mgrow:2}, {...a, mdead:4, mgrow:1}), 'Clean cuts 3 to 4, Close planting 2 to 1'); const {mdead, ...old} = a; assert.equal(memories(R.MEMORY, old, {...a, mdead:2}), 'Clean cuts 0 to 2');
 });
 test('the full check runs every group of browser checks', () => {   // 0.84.0: each runs by its name in GROUPS, so one that is missing there would never run
-  const s = read('tests/browser.js'), list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), tools = ['page', 'beat', 'clear', 'shot', 'layout', 'BOWLS', 'flawed', 'cardOf', 'go'];   // tools: what the groups share, no group itself
+  const s = read('tests/browser.js'), list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), tools = ['page', 'beat', 'clear', 'shot', 'layout', 'BOWLS', 'flawed', 'cardOf', 'go', 'speed'];   // tools: what the groups share, no group itself
   const made = [...s.matchAll(/^  (?:const|let) (\w+) = async\b|^  (?:async )?function (\w+)/gm)].map(m => m[1] || m[2]).filter(x => !tools.includes(x)); assert.ok(made.length > 50, made.length);
   assert.deepEqual([...new Set(list.map(g => g.split('(')[0]))].sort(), made.sort()); assert.equal(new Set(list).size, list.length); assert.equal(list.filter(g => g.startsWith('sizes(')).length, 3);
 });

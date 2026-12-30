@@ -506,3 +506,9 @@ Scripts and notes: `automations-later/` and `automation-sap/` in the shared fold
 
 ## Moved from the cold review checklist with 0.103.0
 - 0.20.0 (cold review): a snapshot taken for an open question and put back after another pop-up changed the same number; a save made before the answer that forgets what the question was about; pop-up buttons that still work during a catch-up; an Escape handler that serves only some pop-ups; a switch that a short absence forgets; a comment that swallows the rest of its line.
+
+## Two tabs of one slot (moved from the handover, 0.105.0)
+- **Two tabs** (0.62.1): `hold` takes a lock on the slot, `sure` asks for it after 3 s of standstill, before playing or saving. The last tap or key (0.84.0) made meanwhile waits in `tapped` and counts once the answer is there (`answered`). Opened in the same moment, one plays on (0.94.0): less than `JUST` 5 s after it took the slot, `written` asks whose it is before it stops, and opens the slot once more. Tests: `tabs`.
+
+## Known and Met, how they work (moved from the handover, 0.105.0)
+- **Known, Met, a story in each turning** (0.97.0): `KNOWN`, `MET`, `insideOf` in `story.js`, `knownHtml`, `metHtml`, `logPage` in `app.js`. **A new story that opens or answers a question gets its place in `KNOWN`.** A story with `in` is written to the normal game's log too (`tell`). `S.land.looks` (bits by `LOOK_IDS`), `S.site.q`, `DUSK_MS`. Tests: `knownMet`; numbers: `measured.md`.
