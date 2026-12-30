@@ -91,15 +91,14 @@ jobs:
         working-directory: android
         run: gradle testReleaseUnitTest assembleRelease --no-daemon
 
-  # 0.100.0: the browser checks on three machines side by side; a fourth would gain nothing, the longest group alone takes as long. Chrome is part of GitHub's machine, Playwright comes from npm
+  # 0.100.0: the browser checks on six machines side by side, two groups at once on each: GitHub's machines are slower, and with four at once a group in ten missed its time limits. Chrome is part of the machine, Playwright comes from npm
   browser:
-    name: Browser checks, ${{ matrix.at }} at once, part ${{ matrix.part }}
+    name: Browser checks, part ${{ matrix.part }} of 6
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        at: [2, 4]
         part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
@@ -114,7 +113,7 @@ jobs:
       - name: Browser checks
         env:
           PART: ${{ matrix.part }}/6
-          AT_ONCE: ${{ matrix.at }}
+          AT_ONCE: 2
         run: node tests/browser.js
 
   tests:
