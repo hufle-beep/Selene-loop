@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-30** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.107.0:** nothing is lost. The save is the same; at the next Eddy an older build keeps what its own order says, and years reached stay in the Ship log.
+
 **Going back past 0.106.0:** nothing of the game is lost. The save has the same version; an older build drops the two new automations, places core memories in the old order, and has its switches and the chart on their old pages again. Back in 0.106.0 the two are bought anew.
 
 **Going back past 0.105.0:** nothing is lost. The save is the same; studies go on after a level again, and a return clears waiting points.
@@ -59,8 +61,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.81.0:** nothing is lost. The save is the same; the core’s button fills every place evenly again, and the last two turnings of round 3 leave a tenth.
 
 **Going back past 0.80.0:** nothing is lost. The save is the same; older builds can't read a packed save (it begins with `SEL1:`), and show everything at full size.
-
-**Going back past 0.79.0, 0.78.0, 0.77.0, 0.75.0, 0.74.0, 0.65.0, 0.63.0 or anything older:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |

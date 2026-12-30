@@ -304,6 +304,10 @@ Pulse ring k needs `pulseReq(k)` pulses of its own; `PULSE_SUM` holds the totals
 
 ## Outgrown (moved word for word from the handover with 0.76.0)
 - **Outgrown (0.42.0,** owner's pick "A. Seven gifts, then free"): seven more gifts by `passes(S)`, asked with `keeps(S, n)`: `KEEP_HIVE` 8, `KEEP_MEM` 14, `KEEP_BARK` 20, `KEEP_STUDY` 28, `KEEP_CREW` 36, `KEEP_FIRE` 45, `FREE` 60. At home a time counts for every three steps of `S.buds`, in the turnings won at most six for each try (summed over the tries of one turning), or short trips could be tapped together. Only in the normal game with Tessaly reached and the hive once loose (`outgrows`). Nothing of it is in the save. `hiveGone` ends the fight as the Contested Boughs open; `setFree` sets and places core memories from `FREE` on, also in `advance` for a game loaded with enough. A new thing the Eddy takes: say in `doWinter` which gift keeps it. Texts and scripts: `outgrown-eddy/`.
+- **The order since 0.107.0** (owner's pick "One page each time"): `KEEP_CREW` 5, `KEEP_MEM` 6, `KEEP_FIRE` 7, `KEEP_HIVE` 8, `KEEP_SITE` 9, `FREE` 60; the first four pages go by `S.winters`. What counts as a time stayed. Fire kept without the hive stops at Turnover (`keptSec`), or she would stand at Tessaly with the hive still on.
+- **The kindling codes** (hours by hand to orbit / second time back to the Long Dark / all 23 turnings): 0.106.0 6.73 / 8 min / 137.9; codes from the 4th on 7.33 / 50 min / 142.4; from the 1st on everywhere, as built, 7.07 / 15 min / 136.3. With the codes from the 4th on Grafts and Gardens took 6.59 h in place of 4.52. By herself 5.62 / 5.72 / 5.57. Core memories at orbit unchanged: 412 always open, 607 with visits.
+- **A site kept** is whole after 4.45 h in place of 6.87. Scripts: `eddy-keeps/` in the shared folder.
+- **One turning won** adds the 4 to 6 times inside it at once, so pages 5 to 8 can come together. The owner keeps it (2026-12-30).
 
 ## The two upgrades after orbit, prices of 0.77.0
 Best life / levels of The remainder and All hands after 72 h at home from orbit, hands off, by turnings won (script: `ladder-rises/home.js`):
@@ -524,3 +528,6 @@ Scripts and notes: `automations-later/` and `automation-sap/` in the shared fold
 - Her wood hangs on the length of her best sap alone (`logSap`), so a player far ahead can't skip the ground.
 - **A site from before 0.100.0** took two steps a second: `twoSteps` halves what is under way on loading, by `by`.
 - **The Thorns never lose and nothing built is lost.** Sharing them out evenly is never beaten by any changing by hand (measured).
+
+## The Eddy by order (moved from the handover, 0.107.0)
+- **By order in orbit** (0.95.0, owner's pick): `S.eddyBy` (0 Never, 3, 6, 10 steps past `S.buds`), `orderOpen`, `orderOn`; `placeAll` then places core memories and footholds. It starts at Never and is home's alone: ask `mainOf` in a turning. **Tessaly's buildings plant themselves** from the second year on: `siteAutoOpen`, `S.autoSite` (on), `plantsSelf`. Tests: `orders`; numbers: `measured.md`.
