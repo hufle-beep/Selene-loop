@@ -738,7 +738,7 @@ test('stored time: at most 48 hours, the rest is handed back, and nothing below 
   const S = R.newGame(0); assert.equal(R.BANK_MAX, 48 * HOUR); assert.equal(R.AWAY_MAX, 48 * HOUR); assert.deepEqual([S.bank, S.pace, S.buy], [0, 1, true]); assert.equal(R.storeTime(S, 30 * HOUR), 0); assert.equal(R.storeTime(S, 26 * HOUR + .4), 8 * HOUR); assert.equal(S.bank, 48 * HOUR); assert.equal(R.storeTime(S, -5), 0); assert.equal(S.bank, 48 * HOUR);
 });
 test('speeds: 1, 2, 5 and 10 from the start; none faster than 1 without stored time, and 1 can always be chosen', () => {
-  const S = R.newGame(0); assert.deepEqual(R.PACES, [1, 2, 5, 10, 20, 50]); assert.ok(!R.setPace(S, 5) && S.pace === 1 && R.setPace(S, 1)); S.bank = 1; for (const p of [2, 5, 10, 1]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, 0, NaN, '5', 20, 50]) assert.ok(!R.setPace(S, p) && S.pace === 1);
+  const S = R.newGame(0); assert.deepEqual(R.PACES, [1, 2, 5, 10, 20, 50]); assert.ok(!R.setPace(S, 5) && S.pace === 1 && R.setPace(S, 1)); S.bank = 1; for (const p of [2, 5, 10, 1]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, NaN, '5', 20, 50, null, false]) assert.ok(!R.setPace(S, p) && S.pace === 1);
 });
 test('playing faster gives exactly what the same time played gives, and takes only the extra part from the store', () => {
   for (const p of R.PACES) for (const h of [0, 1.4, 7.2]) {
@@ -751,7 +751,7 @@ test('20 times comes with the Ember Crown, 50 with the first time through the Ed
 });
 test('free speeds: all from the start, exactly the time played, the store untouched, and none left once they are off', () => {   // 0.102.0
   const S = R.newGame(0); try {
-    R.freePace(true, S); for (const p of [50, 20, 10, 5, 2, 1, 50]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, 0, 100, NaN, '5', undefined]) assert.ok(!R.setPace(S, p) && S.pace === 50); assert.equal(twin(S).pace, 50, 'kept over a reload');
+    R.freePace(true, S); for (const p of [50, 20, 10, 5, 2, 1, 50]) { assert.ok(R.setPace(S, p)); assert.equal(S.pace, p); } for (const p of [3, 100, NaN, '5', undefined]) assert.ok(!R.setPace(S, p) && S.pace === 50); assert.equal(twin(S).pace, 50, 'kept over a reload');
     for (const p of R.PACES) for (const bank of [0, 5, 3 * HOUR]) { const Q = play('open', {maxH:1.4, goal:5}).state; Object.assign(Q, {bank, pace:p, returns:1, coreSec:10}); const a = twin(Q), b = twin(Q); for (let i = 0; i < 600; i++) R.flow(a, 100); R.advance(b, 60000 * p); same(a, b); assert.deepEqual([a.bank, a.pace], [bank, p]); }
     { const Q = play('open', {maxH:1}).state; Q.pace = 50; Q.bank = 0; const a = twin(Q), b = twin(Q); R.flow(a, 60000, true); R.advance(b, 60000); same(a, b); }   // behind a pop-up at 1
     { const Q = play('open', {goal:3, maxH:9}).state; Q.sec = 2; Q.coreSec = 0; Q.bank = 7; Q.pace = 50; Q.life.made = 1e60; Q.life.sap = 1e60; const see = {}, m = Q.ms, n = Q.sec; R.flow(Q, 60000, false, see); assert.ok(Q.sec > n && see.left > 0, 'a section opens and stops it'); assert.deepEqual([Q.pace, Q.bank], [1, 7]); assert.ok(Q.ms - m >= 60000 - 1 && Q.ms - m < 50 * 60000, 'the time that passed is played, the rest is not'); }
@@ -838,6 +838,20 @@ test('stored time stops at a section never open before and when returns open for
   { const D = door(); D.run = 0; D.bank = HOUR; const n = {}; R.flow(D, 60000, false, n); assert.deepEqual([D.sec, n.left, D.bank], [3, undefined, HOUR], 'at 1x no stored time runs, so none stops'); }
   // a turning won brings the normal game back: nothing there is new
   { const o = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'v4-turning.json'), 'utf8')); Object.assign(o, {sec:10, fire:10, kindled:true, codes:8e10, wounds:80, autoNext:false}); o.fight.g = 6; o.life.made = o.best = 1e205; const D = R.fromSave(o), n = {}; D.scan = 1e12; D.run = HOUR; assert.ok(D.trial); R.runTime(D, HOUR, false, n); assert.deepEqual([D.trial, D.run, n.left], ['', 0, undefined]); }
+});
+// 0.104.0 (owner's pick, 2026-12-30): Pause stands still, and the time that passes is stored
+test('paused, nothing moves and the time that passes is stored, up to 48 hours', () => {
+  const S = own(play('open', {goal:5}).state, 5), bare = o => { const x = twin(o); x.bank = 0; return R.toSave(x); }; S.bank = 0; assert.ok(R.setPace(S, 0), 'also with nothing stored'); const was = bare(S), see = {};
+  for (const slow of [false, true]) for (const buy of [true, false]) { S.buy = buy; const w = bare(S), b = S.bank; for (let i = 0; i < 100; i++) assert.equal(R.flow(S, 36000, slow, see), 0); assert.equal(bare(S), w); assert.equal(S.bank - b, HOUR); } assert.equal(see.left, undefined); S.buy = true; assert.equal(bare(S), was);
+  assert.deepEqual([twin(S).pace, twin(S).bank], [0, 4 * HOUR], 'a save keeps the pause'); R.flow(S, 50 * HOUR); assert.deepEqual([S.bank, S.pace, bare(S)], [48 * HOUR, 0, was], 'what has no room is gone, and she still stands');
+  { const T = twin(S); T.bank = 60 * HOUR; R.flow(T, HOUR); assert.equal(T.bank, 60 * HOUR, 'a fuller store of an older game is not cut'); }
+  { const T = twin(S), ms = T.ms; assert.ok(R.setPace(T, 5)); R.flow(T, 1000); assert.deepEqual([T.ms - ms, T.bank], [5000, 48 * HOUR - 4000], 'and any speed goes on from there'); }
+  { const T = twin(S); T.bank = 0; T.due = 2 * HOUR; R.keepDue(T); assert.deepEqual([T.bank, T.pace], [2 * HOUR, 0], 'an answer to the question about time away does not wake her'); R.useBank(T, HOUR); assert.equal(T.pace, 1, 'stored time used at once does'); }
+  { const T = twin(S); T.life.sr = 200; assert.ok(R.doReturn(T)); assert.equal(T.pace, 0, 'a return by hand leaves the pause alone'); }
+});
+test('the pause holds with free speeds and on the way into a turning and home', () => {
+  const S = R.newGame(0); try { R.freePace(true, S); R.setPace(S, 0); R.flow(S, HOUR); assert.deepEqual([S.bank, JSON.parse(R.signed(S)).pace], [HOUR, 0]); R.freePace(false, S); assert.equal(S.pace, 0, 'switched off, she still stands'); } finally { R.freePace(false); }
+  for (const pace of [0, 1]) { const T = begun('roots1', S => { S.pace = pace; }); assert.deepEqual([T.trial, T.pace], ['roots1', pace]); assert.ok(R.giveUp(T)); assert.deepEqual([T.trial, T.pace], ['', pace]); }
 });
 test('a return leaves the stored time, the speed and the buying switch alone', () => { const S = play('open', {goal:5}).state; S.life.sr = 200; S.bank = 5 * HOUR; S.pace = 2; S.buy = false; assert.ok(R.doReturn(S)); assert.deepEqual([S.bank, S.pace, S.buy], [5 * HOUR, 2, false]); });
 test('time away waits in the save until it is used or stored: none is lost, none counts twice', () => {

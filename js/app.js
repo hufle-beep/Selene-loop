@@ -29,11 +29,11 @@ function applySet(){ NOTATION = SET.num; freePace(SET.hid === 'on' && SET.fast =
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const OPEN = (...ids) => m => ids.every(id => roundOpen({tries:m.tries || {}}, id)), TOLD = id => m => m.log.includes(id);   // what a line waits for beyond its section: all these turnings open, or a story told
 const NEWS = [
+  {v:'0.104.0', x:[['Pause really pauses now: Selene stands still, and the time that passes is stored.'], ['Its button is always over her picture, also with nothing stored.'], ['Pausing stored time or time away stops her as well, and the rest of it is kept.']]},
   {v:'0.103.0', x:[['Automations are bought with sap now: Grafts, Automation, from the first return on.', 4], ['At every pulse each takes one of each thing, the dearest first. More sap buys more.', 4], ['What ran by itself in a game until now still does, at the first level.']]},
   {v:'0.102.0', x:[['Free speeds, for whoever has found the switch.', undefined, () => SET.hid === 'on']]},
   {v:'0.101.0', x:[['After a minute without a touch everything rests now. That spares the battery.'], ['The flames, the glows and the shine on the bars move in time with Selene.'], ['Both volume sliders go in even steps, so the low end is less quiet than before.']]},
   {v:'0.100.0', x:[['The Eddy\u2019s switch turns itself on when it opens. One that was off already stays off.', 7], ['Two days away are worked out a quarter faster.'], ['The buttons before a stray turning stay in sight.', 11]]},
-  {v:'0.99.0', x:[['What is new now keeps a line back until what it speaks of has been reached.'], ['Where a stray turning strikes the Bark, New bark and Nurse logs now name their last level.', 11]]},
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -340,7 +340,8 @@ const hrs = ms => { const m = Math.floor(ms / 60000); return m >= 60 ? `${Math.f
 const ASK_MIN = 300000;
 function gone(ms){
   last = Date.now();
-  if (S.due || (SET.gone === 'ask' && ms >= ASK_MIN)) S.due += ms;   // away again with the question still open: it is about both now
+  if (!S.pace) { const lost = storeTime(S, ms); if (ms >= ASK_MIN) toast(`${hrs(ms - lost)} stored${lost ? '. The store is full' : ''}`); }   // paused: no question, whatever the setting says
+  else if (S.due || (SET.gone === 'ask' && ms >= ASK_MIN)) S.due += ms;   // away again with the question still open: it is about both now
   else if (SET.gone === 'keep' && ms > 5000) { const lost = storeTime(S, ms); if (ms >= ASK_MIN) toast(`${hrs(ms - lost)} stored${lost ? '. The store is full' : ''}`); }
   else { const lg = S.run > 0 || ms >= ASK_MIN; useTime(S, ms); return catchUp(lg, '', ms > AWAY_MAX); }   // a short absence counts as playing
   if (!save() && halted) return; if (S.run) catchUp(true); else draw();   // S.run: the game was closed in the middle of a catch-up
@@ -355,15 +356,17 @@ function askDue(){
 }
 let awOpen = false;
 let using = false, spending = false, useNext = 0, pausing = false;   // stored time is being used at once; Pause was tapped (data-act hold, taken while busy)
-function drawAw(){   // the speeds over her picture, there as long as time is stored
-  if (using) return; const e = $('aw'), on = S.bank > 0 || PACE_FREE; if (e.hidden === on) e.hidden = !on; if (!on) { awOpen = false; return; }
-  const open = PACES.filter(p => paceOpen(S, p)); if (e.dataset.n !== String(open.length)) { e.dataset.n = open.length; cache.delete('awt'); cache.delete('awc'); e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><button class="chip stop" id="awp" data-act="pace" data-id="1">\u275a\u275a</button><button class="st" data-act="useall" aria-label="Use stored time at once"><span>Use stored</span><b id="awt"></b></button><div class="ps" role="group" aria-label="Speed">${open.map(p => `<button data-act="pace" data-id="${p}">${p > 1 ? `${p}\u00d7` : '<span id="aw1"></span>'}</button>`).join('')}</div>`; }
+const paused = () => !!S && !S.pace && !busy;   // paused
+function drawAw(){   // over her picture: Pause always, the speeds as long as time is stored
+  restMark(); if (using) return; const e = $('aw'), on = S.bank > 0 || PACE_FREE; if (e.hidden) e.hidden = false; if (!on) awOpen = false; e.classList.toggle('bare', !on);
+  const open = PACES.filter(p => paceOpen(S, p)); if (e.dataset.n !== String(open.length)) { e.dataset.n = open.length; cache.delete('awt'); cache.delete('awc'); e.innerHTML = `<button class="chip" id="awc" data-act="speeds" aria-expanded="false"></button><button class="st" data-act="useall" aria-label="Use stored time at once"><span>Use stored</span><b id="awt"></b></button><div class="ps" role="group" aria-label="Speed">${open.map(p => `<button data-act="pace" data-id="${p}">${p}\u00d7</button>`).join('')}<button id="awp" data-act="hold"></button></div>`; }
   const small = beside.matches || (!SHIP.dead && scrolledBy() > 40); if (!small) awOpen = false;
-  e.classList.toggle('small', small); e.classList.toggle('open', awOpen); $('awc').classList.toggle('on', S.pace > 1); { const h = !(small && !awOpen && S.pace > 1); if ($('awp').hidden !== h) $('awp').hidden = h; }   // scrolled, the speeds are folded away and Pause stands alone
+  e.classList.toggle('small', small); e.classList.toggle('open', awOpen); $('awc').classList.toggle('on', S.pace > 1);   // scrolled, the speeds are folded away and Pause stands alone
+  { const b = $('awp'), l = S.pace ? 'Pause' : 'Go on'; T('awp', S.pace ? '\u275a\u275a' : '\u25b6\ufe0e'); b.classList.toggle('on', !S.pace); if (b.getAttribute('aria-label') !== l) b.setAttribute('aria-label', l); }
   { const b = e.querySelector('.st'), h = !(S.bank > 0); if (b.hidden !== h) b.hidden = h; }   // free speeds with an empty store: nothing to use at once
-  T('awt', hrs(S.bank)); T('awc', PACE_FREE ? `${S.pace}\u00d7` : `${S.pace}\u00d7 \u00b7 ${S.bank >= 3600000 ? Math.floor(S.bank / 3600000) + ' h' : hrs(S.bank)}`);
-  T('aw1', S.pace > 1 ? '\u275a\u275a' : '1\u00d7'); { const b = e.querySelector('.ps [data-id="1"]'), l = PACE_FREE ? 'Speed 1' : S.pace > 1 ? 'Pause stored time' : '1\u00d7, stored time rests'; for (const x of [b, $('awp')]) if (x.getAttribute('aria-label') !== l) x.setAttribute('aria-label', l); }
-  const t = PACE_FREE ? `Speed ${S.pace}. Choose a speed` : `Speed ${S.pace}, ${hrs(S.bank)} stored. Choose a speed`; if ((PACE_FREE || S.bank >= 60000) && $('awc').getAttribute('aria-label') !== t) $('awc').setAttribute('aria-label', t);
+  T('awt', hrs(S.bank)); { const v = S.pace ? `${S.pace}\u00d7` : '0\u00d7'; T('awc', PACE_FREE ? v : `${v} \u00b7 ${S.bank >= 3600000 ? Math.floor(S.bank / 3600000) + ' h' : hrs(S.bank)}`); }
+  { const b = e.querySelector('.ps [data-id="1"]'), l = PACE_FREE ? 'Speed 1' : '1\u00d7, stored time rests'; if (b.getAttribute('aria-label') !== l) b.setAttribute('aria-label', l); }
+  const s = S.pace ? `Speed ${S.pace}` : 'Paused', t = PACE_FREE ? `${s}. Choose a speed` : `${s}, ${hrs(S.bank)} stored. Choose a speed`; if ((PACE_FREE || S.bank >= 60000) && $('awc').getAttribute('aria-label') !== t) $('awc').setAttribute('aria-label', t);
   e.querySelectorAll('.ps [data-act=pace]').forEach(b => { const v = String(+b.dataset.id === S.pace); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
 }
 const beside = matchMedia('(min-width:900px),(min-width:640px) and (max-height:500px)');   // where she sits beside the numbers, as in style.css
@@ -401,9 +404,10 @@ function fell(b, hit){
 const since = (done, from, b, hit) => { const t = mainOf(S).tries, set = done.reduce((a, x) => a + t[x.id].pay, 0), ms = from ? S.ms - from.ms : 0; return `${set ? tableOf([['Core memories carried home', fmt(set)]]) : ''}${ms >= 60000 ? `<p>${S.trial ? `Since then the core has spent ${dur(ms)} in ${esc(TI[S.trial].name)}, and this grew there:` : `Since then Selene has grown at home for ${dur(ms)}:`}</p>${tableOf(grew(from))}${fell(from, hit)}` : from ? '' : tableOf(grew(b)) + fell(b, hit)}`; };
 // Stored time used at once: what is left and a pause button stand where the speeds are
 function drawUsing(left){
-  const e = $('aw'); if (!using) { using = true; e.hidden = false; e.dataset.n = ''; e.classList.remove('open'); e.innerHTML = '<p>Still to use<b id="awl"></b></p><button class="chip stop on" data-act="hold">\u275a\u275a Pause</button>'; }
+  const e = $('aw'); if (!using) { using = true; e.hidden = false; e.classList.remove('bare'); e.dataset.n = ''; e.classList.remove('open'); e.innerHTML = '<p>Still to use<b id="awl"></b></p><button class="chip stop on" data-act="hold">\u275a\u275a Pause</button>'; }
   e.classList.toggle('small', beside.matches || (!SHIP.dead && scrolledBy() > 40)); T('awl', hrs(left));
 }
+const stands = () => S.pace ? '' : ` Selene stands still now${S.bank < BANK_MAX ? ', and the time that passes is stored' : ''}.`;
 const usedUp = () => { spending = false; if (using) { using = false; cache.delete('awl'); } };
 const whatStopped = n => n ? `${esc(SECTIONS[n].name)} opened` : 'returns opened';   // n: the section, 0 for returns
 // How much of the store is used at once: half hours, and all of it as the last step
@@ -411,23 +415,23 @@ const firstRet = () => S.sec >= 4 || S.winters ? ', and when returns open for th
 const HALF = 1800000; let useN = 0;
 const useMax = () => Math.max(1, Math.ceil(S.bank / HALF)), useMs = () => Math.min(S.bank, useN * HALF);
 function drawUse(){ const e = $('usen'); if (!e) return; useN = Math.max(1, Math.min(useMax(), useN)); e.value = useN; const t = `${hrs(useMs())}${useN === useMax() ? ', all of it' : ''}`; e.setAttribute('aria-valuetext', t); $('useh').textContent = t; }
-function useStored(ms){ if (busy) { useNext = ms; return; } useBank(S, ms); catchUp(true, 'Stored time used'); }
+function useStored(ms){ if (busy) { useNext = ms; return; } if (!S.pace) tick(); useBank(S, ms); catchUp(true, 'Stored time used'); }
 function catchUp(lg, title, over){   // plays S.run. last stays where it is, so what passes meanwhile counts afterwards
   long = lg || (busy && long); if (busy) return;   // one is running already: it takes the added time with it
-  const g = S; let total = S.run, was = total; const early = []; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null; let see = title ? {} : null, may = title || total >= ASK_MIN && S.bank < BANK_MAX, put = 0, full = false, hit = ''; pausing = false; spending = !!title;   // hit: the ground the Thorns last fell on, and whose. put: what Pause has stored of time away. full: the store had no room for all of it, so the rest is played
+  const g = S; let total = S.run, was = total; const early = []; const q = S.trial, b = mark(S), home = q ? mark(mainOf(S)) : null; let see = title ? {} : null, may = title || total >= ASK_MIN && S.bank < BANK_MAX, put = 0, full = false, hit = ''; const rests = resting(S); pausing = false; spending = !!title;   // hit: the ground the Thorns last fell on, and whose. put: what Pause has stored of time away. full: the store had no room for all of it, so the rest is played
   busy = true; save();
   (function slice(){ guard(() => {   // in slices, so a long absence never freezes the page
     if (S !== g || halted) return;   // another game was opened, or this one has stopped
     const t0 = Date.now(); if (S.run > was) total += S.run - was;
-    while (S.run > 0 && Date.now() - t0 < 40 && !pausing && !(see && see.left !== undefined)) { const W = S.fight, f = W.falls, at = S.trial + W.g; { const hold = long && !S.buy || resting(S); runTime(S, NOTE_MS, hold, hold ? null : see); } early.push(...note()); if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
+    while (S.run > 0 && Date.now() - t0 < 40 && !pausing && !(see && see.left !== undefined)) { const W = S.fight, f = W.falls, at = S.trial + W.g; { const hold = long && !S.buy || rests || resting(S); runTime(S, NOTE_MS, hold, hold ? null : see); } early.push(...note()); if (S.fight === W && W.falls > f) hit = S.trial + W.g === at ? at : ''; }
     if (pausing && !title) { pausing = false; if (may && S.run > 0) { const more = storeTime(S, S.run); put = S.run - more; total -= put; S.run = more; full = more > 0; may = false; if (using) $('aw').querySelector('.stop').hidden = true; } }   // time away was never stored, so the limit of the store holds for it
     const cut = put ? 'pause' : S.run > 0 && (see && see.left !== undefined ? 'new' : pausing ? 'pause' : ''), rest = cut && !put ? putBack(S) : 0;   // stopped at something new, or paused: what is left is stored again
-    const left = was = S.run; if (left > 0) { if (may || using) drawUsing(left); $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; $('goalwhen').textContent = ''; return void setTimeout(slice, 0); }
+    const left = was = S.run; if (left > 0) { if (may || using) drawUsing(left); else drawAw(); $('goalname').textContent = title ? `Using ${dur(total)} of stored time` : `Catching up on ${dur(total)} away`; $('goalpct').textContent = Math.floor((1 - left / total) * 100) + '%'; $('goalbar').style.transform = `scaleX(${1 - left / total})`; $('goalwhen').textContent = ''; return void setTimeout(slice, 0); }
     busy = false; usedUp(); if (!save() && halted) return; total -= rest;
-    const cutP = cut ? `<p>${cut === 'new' ? `It stopped when <b>${whatStopped(see.sec)}</b>.` : full ? 'It was paused. The store is full now, and Selene grew for the time it had no room for.' : 'It was paused.'} Still stored: ${hrs(S.bank)}.</p>` : '', head = cut === 'new' ? title ? 'Stored time stopped' : 'Time away stopped' : cut ? title ? 'Stored time paused' : 'Time away paused' : title;
+    const cutP = cut ? `<p>${cut === 'new' ? `It stopped when <b>${whatStopped(see.sec)}</b>.` : full ? 'It was paused. The store is full now, and Selene grew for the time it had no room for.' : 'It was paused.'} Still stored: ${hrs(S.bank)}.${stands()}</p>` : '', head = cut === 'new' ? title ? 'Stored time stopped' : 'Time away stopped' : cut ? title ? 'Stored time paused' : 'Time away paused' : title;
     const done = news(), names = done.map(x => esc(x.name)).join(', ').replace(/, ([^,]*)$/, ' and $1'), told = !!cut || SET.away === 'all' && total > 10000 || SET.away === 'five' && total >= 300000;
     if (done.length) say({h:head || 'In the time away', x:(S.trial ? `<p>${names} reached orbit in that time (${dur(total)} in all). The core did not wait in between: it is in ${esc(TI[S.trial].name)} now, and Selene at home has rested.</p>` : `<p>${names} reached orbit in that time (${dur(total)} in all), and the rest of the time went to Selene at home.</p>`) + cutP + (told ? since(done, S.trial ? mark(newGame(0)) : home, b, hit) : '')}), feats(true);
-    else if (told) { const r = grew(b); feats(true); say({way:true, h:head || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.</p>${cutP}${tableOf(r)}${fell(b, hit)}${goal() ? `<h3>Next</h3><p><b id="wayn"></b><br><span id="wayt"></span></p>${wayLists()}` : ''}`, ...(cut ? {b:[['Stay here'], [`Go on for ${hrs(Math.min(rest + put, S.bank))}`, () => useStored(rest + put)]]} : {})}); }
+    else if (told) { const r = grew(b); feats(true); say({way:true, h:head || 'In the time away', x:`<p>Selene ${title ? 'grew' : 'kept growing'} for ${dur(total)}${over ? ', the longest that counts' : ''}.${cut ? '' : stands()}</p>${cutP}${tableOf(r)}${fell(b, hit)}${goal() ? `<h3>Next</h3><p><b id="wayn"></b><br><span id="wayt"></span></p>${wayLists()}` : ''}`, ...(cut ? {b:[['Stay here'], [`Go on for ${hrs(Math.min(rest + put, S.bank))}`, () => useStored(rest + put)]]} : {})}); }
     else if (S.winters > b.x) byItself(b.y);   // too short for a report
     heard0 = null; stay(); beats(early); draw(true); if (useNext) { const n = useNext; useNext = 0; useStored(n); }   // asked for while time away was being played
   }); })();
@@ -1078,8 +1082,9 @@ const FAQ = [
   ['Can deadwood spend itself?', () => `Yes. The switch is under Bark: it makes ${autoHome(S) ? `${AUTO_SAY.bark[1](COUNT[S.au.bark])} at every pulse, from the dearest to the cheapest` : 'the dearest thing there is deadwood for, and looks again after each'}.`, () => S.sec >= 2 && autoBarkOpen(S)],
   ['Can grafted memory spend itself?', () => `Yes. The switch is under Grafts: it spends the echoes on ${autoHome(S) ? `${AUTO_SAY.mem[1](COUNT[S.au.mem])} at every pulse, from the dearest to the cheapest` : 'one level of each memory at each return, from the dearest to the cheapest, again and again'}.`, () => memSelf()],
   ['Can she return by herself?', () => `Yes. The switch is under Grafts${autoHome(S) || brings(S, 'grafts') ? '' : ' and turns itself on when it opens'}. On, each seedling returns as soon as it has the rings a return needs, also in time away or stored time is used. The next life goes on with every switch as it stands; study points still waiting are lost, as with any return. While automatic buying is off for time away or a speed above 1\u00d7, no return comes by itself.${winterOpen(S) && !eddyOn() ? ' The Eddy never touches her by itself.' : ''}${brings(S, 'grafts') ? ' This turning has the switch because the core brought it along, as it has done since the turning Half of each memory was won, on or off as at home.' : ''}`, () => autoRetOpen(S) && retOpen(S)],
-  ['Does Selene grow in time away?', () => `Yes, if that is the answer picked. When the game opens again after 5 minutes or more, it asks: Selene can grow for that time at once, for up to ${AWAY_MAX / 3600000} hours, just as she would with the game open. Or the time is kept in the store. The store holds ${BANK_MAX / 3600000} hours, and only what goes past that is lost. While she grows for it at once, Pause over Selene puts the rest into the store, as far as there is room. Under More, Time, one answer can be set for every time.`],
-  ['What is stored time for?', () => `Playing faster. While time is stored, the speeds ${PACES.filter(p => paceOpen(S, p)).map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. It pauses by itself when a new section opens${firstRet()}, unless automatic buying is off. With \u201cUse stored\u201d, next to the speeds or under More, Time, a chosen part of it, or all, can be used at once; that stops at the same moments, and what is left stays stored. Pause over Selene stops either at any time.${S.trial || trialOpen(S) ? ' In a stray turning it runs on.' : ''}`],
+  ['Does Selene grow in time away?', () => `Yes, if that is the answer picked. When the game opens again after 5 minutes or more, it asks: Selene can grow for that time at once, for up to ${AWAY_MAX / 3600000} hours, just as she would with the game open. Or the time is kept in the store. The store holds ${BANK_MAX / 3600000} hours, and only what goes past that is lost. While she grows for it at once, Pause over Selene puts the rest into the store, as far as there is room, and she stands still then. While she is paused, all time away is stored without a question. Under More, Time, one answer can be set for every time.`],
+  ['What is stored time for?', () => `Playing faster. While time is stored, the speeds ${PACES.filter(p => paceOpen(S, p)).map(p => p + '\u00d7').join(', ')} are at the top, over Selene. At 1\u00d7 nothing is used, and nothing while a pop-up is open. Faster than that, only the extra part comes out of the store: an hour at 5\u00d7 takes four hours from it. When it is empty, the speed is 1\u00d7 again. Times shown on the pages are for 1\u00d7. It pauses by itself when a new section opens${firstRet()}, unless automatic buying is off. With \u201cUse stored\u201d, next to the speeds or under More, Time, a chosen part of it, or all, can be used at once; that stops at the same moments, and what is left stays stored.${S.trial || trialOpen(S) ? ' In a stray turning it runs on.' : ''} Pause over Selene stops either at any time, and Selene with it.`],
+  ['What does Pause do?', () => `Everything stands still until the next tap on it: no pulse, no sap, nothing that grows. The time that passes is stored meanwhile, up to ${BANK_MAX / 3600000} hours, also with the game closed. What goes past that is lost. Buying and placing by hand still work. The same button goes on at 1\u00d7, and while time is stored, a tap on a speed goes on at that speed. Using stored time at once ends the pause as well.`],
   ['What does automatic buying do with stored time?', () => `It has a switch of its own, under More, Time, and in the question after time away. On, everything that buys itself goes on doing so. Off, no growth or root, nothing on the Bark${watchOpen(S) ? ', nothing made of husks' : ''} and no memory is bought by itself${siteAutoOpen(S) ? ', nothing plants itself on Tessaly' : S.land.att.some(x => x) ? ', nothing attuned plants itself on Tessaly' : ''}${autoRetOpen(S) && retOpen(S) ? eddyOn() ? ', and neither a return nor the Eddy comes by itself,' : ', and no return comes by itself,' : ''} while time away is used at once or a speed above 1\u00d7 is on, so Selene saves up. Buying by hand still works.`],
   ['What is the chart of the system?', () => `From the edge of the Tessaly system on, WARDEN scans it by itself, also in time away: ${SCANS.length} parts from the outside in, ${SCAN_ALL / 60000} minutes in all. Each finished scan stands on WARDEN\u2019s page. Selene settles into orbit once the last is done and she has made enough sap. It is made once and stays, also through the Eddy.`, () => chartShow(S)],
   ['Who are the boarders?', 'The ones that cut into Selene from outside while she is in the Eddy. They come in through the bark below the stasis groves, where the stair to the 3,112 sleepers is shortest, and they come up all at once. By WARDEN\u2019s log they did not search: they have done this before. The Thorns, security seedlings of line T-3, are grown to fight them, on the page Watch. Every boarder beaten brings the Thorns experience and husks.', () => watchOpen(S)],
@@ -1188,7 +1193,7 @@ function trunk(cv, now){
   const loop = q => { c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, d = q * wob(a); c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); };
   if (SLICE.naturalWidth) { const q = r * 1.06; c.drawImage(SLICE, -q, -q, q * 2, q * 2); c.globalAlpha = .5; loop(r * .97); c.fillStyle = '#1f1208'; c.fill(); c.globalAlpha = 1; }
   else { loop(r); c.fillStyle = '#4b3417'; c.fill(); }   // the picture is not here yet
-  const fast = busy || $('dlg').open ? 1 : S.pace, every = pulseMs(S) / fast, f = every < BEAT_MIN ? now % BEAT_MIN / BEAT_MIN : (S.acc / fast + (busy ? 0 : Math.max(0, now - last))) / every % 1, beat = SET.motion === 'on' && !still.matches && !asleep && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
+  const fast = busy || $('dlg').open ? 1 : S.pace || 1, every = pulseMs(S) / fast, f = every < BEAT_MIN && !paused() ? now % BEAT_MIN / BEAT_MIN : !S.pace && !busy ? S.acc / pulseMs(S) % 1 : (S.acc / fast + (busy ? 0 : Math.max(0, now - last))) / every % 1, beat = SET.motion === 'on' && !still.matches && !asleep && L.n[0] > 0 ? f : -1, need = retOpen(S) ? needRings(S) : 0, total = Math.max(n + 1, need || 12), span = .8;
     // The lines keep 2 px each, or many rings run together into one brown disc: then each line stands for several, and the newest ring is always one
   const each = Math.max(1, total * 2 / (r * span)); let s = 0, p = 0;
   for (let i = 0; i < n; i++) {
@@ -1223,7 +1228,7 @@ const ready = () => ({roots:graftPts(S) > 0 && !!graftNext(S), eddy:winterDue(S)
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
 const WAY_MAX = 6 * 3600000, WAY_STEP = 20000, WAY_AGAIN = 1800000, WAY_WORK = 12, WAY_REST = 20;   // how far it looks, in what steps, and when it looks again after finding no end; how long a slice works and rests, in ms
 let way = null;   // {S, id: which goal of which game, at: the moment it began from, end: the moment the goal is met, null when that lies past WAY_MAX, lack: what came last, done, old: the times are out of date since then}
-const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|aboard|way|sap|about|toward|lean|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|chap|logpage|known|clue|updcheck|updget|chal|sub|gtab)$/;   // taps that change nothing in the game
+const IDLE = /^(usestep|node|comb|lens|pod|visit|core8|etab|speeds|pace|hold|aboard|way|sap|about|toward|lean|tale|copy|copies|paste|share|file|upload|rnd|set|flip|newest|firstnew|chap|logpage|known|clue|updcheck|updget|chal|sub|gtab)$/;   // taps that change nothing in the game
 const changed = act => { if (way && !IDLE.test(act)) way.old = Date.now(); };
 function wayAhead(){
   if (busy || halted || document.hidden) return; const g = goal(), id = g && g.met && !resting(S) ? S.trial + '|' + g.t : ''; if (!id) { way = null; return; }
@@ -1302,12 +1307,12 @@ function switchesOff(){
 }
 const wayPage = id => id === 'site' ? 'Tessaly' : document.querySelector(`[data-tab=${id.split(':')[0]}]`).textContent.trim();
 function wayLine(g){   // the line below the bar
-  if (!g) return ''; if (g.tap) return 'Waiting for a tap'; if (resting(S)) return 'Nothing buys itself while stored time runs';
+  if (!S.pace) return S.bank < BANK_MAX ? 'Paused. The time that passes is stored' : 'Paused. The store is full'; if (!g) return ''; if (g.tap) return 'Waiting for a tap'; if (resting(S)) return 'Nothing buys itself while stored time runs';
   const f = wayFound(); if (!f) return way && way.off ? '' : 'Looking ahead\u2026'; if (f.end !== null) return `In ${about(f.end - S.ms)}`;
   const w = [...new Set(waiting().map(x => wayPage(x[0])))]; return w.length ? `Waiting for a tap: ${w.join(', ')}` : `More than ${WAY_MAX / 3600000} hours away`;
 }
 function wayText(){   // the same in full, for the pop-up and the report after time away
-  const g = goal(), f = wayFound(); if (!g || g.tap || resting(S) || !f) { const l = wayLine(g); return /\w$/.test(l) ? l + '.' : l; }
+  const g = goal(), f = wayFound(); if (!g || !S.pace || g.tap || resting(S) || !f) { const l = wayLine(g); return /\w$/.test(l) ? l + '.' : l; }
   const why = f.lack.join() === 'sap' && / sap /.test(g.t) ? [] : f.lack;   // the goal says that much itself
   return `${f.end !== null ? `In ${about(f.end - S.ms)}` : `More than ${WAY_MAX / 3600000} hours away`}, if nothing is changed.${why.length ? ` ${f.end !== null ? 'What takes longest' : 'Still missing by then'}: ${why.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''}`;
 }
@@ -1441,7 +1446,7 @@ function pictures(now){
   const e = document.querySelector('canvas[data-ship]'), h = e.closest('header');
   if (SHIP.dead) h.classList.add('flat');   // no WebGL: the numbers alone
   else {
-    const s = shipState(S), up = Math.max(0, Math.min(scrolledBy(), -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && !asleep && box === document;   // up: how far the header has slid. She stands still behind a pop-up
+    const s = shipState(S), up = Math.max(0, Math.min(scrolledBy(), -parseFloat(getComputedStyle(h).top) || 0)), turns = moves && !asleep && !paused() && box === document;   // up: how far the header has slid. She stands still behind a pop-up
     if (up !== shipUp) { shipUp = up; shipNext = 0; h.style.setProperty('--s', up + 'px'); e.style.height = up ? `calc(100% - ${up}px)` : ''; }
     const key = () => [Object.values(s).join(), e.clientWidth, e.clientHeight, e.width].join('|');   // standing still she is drawn again only when something changed
     if (turns) shipT += Math.min(100, now - pictT) / 1000;
@@ -1468,8 +1473,9 @@ const next = ms => { clearTimeout(frameW); frameW = setTimeout(() => requestAnim
 const look = now => { const t = Date.now(); part(trunk, $('disc'), t); if (tab === 'roots') part(trunk, $('trunk'), t); if (!busy) part(pictures, now); };
 // The shines, glows and flames of the style sheets keep to the same pictures (0.101.0): each on its own clock brought up to 60 a second to the screen. They stand still and are set to the time of each frame
 function inStep(now){ for (const a of document.getAnimations()) if (a.animationName) { if (a.playState === 'running') a.pause(); a.currentTime = now; } }
-function frame(now){ if (asleep || document.hidden) return; if (S) look(now); const moves = SET.motion === 'on' && !still.matches; if (moves) part(inStep, now); next(now - scrolled < 300 ? 17 : moves ? CALM : SLOW); }
-function rest(on){ asleep = on; document.documentElement.dataset.rest = on ? 'on' : 'off'; if (on) look(performance.now()); else next(0); }
+function frame(now){ if (asleep || document.hidden) return; if (S) look(now); const moves = SET.motion === 'on' && !still.matches; if (moves && !paused()) part(inStep, now); next(now - scrolled < 300 ? 17 : moves ? CALM : SLOW); }
+function restMark(){ const v = asleep || paused() ? 'on' : 'off', d = document.documentElement.dataset; if (d.rest !== v) d.rest = v; }
+function rest(on){ asleep = on; restMark(); if (on) look(performance.now()); else next(0); }
 function wake(){ woke = Date.now(); if (asleep) { rest(false); guard(tick); } }
 function step(){   // every TICK
   if (document.hidden) return; const now = Date.now();
@@ -1550,7 +1556,8 @@ const ACT = {
   desk:id => { const m = S.move; choose(S, id); if (m && !S.move) toast('Studies rest until one is chosen'); }, move:() => { if (!autoMindOpen(S)) return; S.move = !S.move; if (S.move) studyFlow(S); },
   follow:v => followRoots(S, !!v),
   autograft:() => { S.autoGraft = !S.autoGraft; if (S.autoGraft) layRoots(S, true); else if (!autoGraftOpen(S)) toast(LATER); },
-  pace:id => { setPace(S, +id); awOpen = false; }, speeds:() => { awOpen = true; drawAw(); $('aw').querySelector('[aria-pressed=true]').focus({preventScroll:true}); },
+  pace:id => { if (!S.pace) tick(); setPace(S, +id); awOpen = false; }, speeds:() => { awOpen = true; drawAw(); ($('aw').querySelector('[aria-pressed=true]') || $('awp')).focus({preventScroll:true}); },
+  hold:() => { const p = S.pace ? 0 : 1; tick(); if (busy) pausing = !p; S.pace = p; awOpen = false; if (!busy) save(); },   // tick: what has passed until now, also a long standstill, counts as it was before the tap. While time is being worked out, tap takes it
   buying:() => { S.buy = !S.buy; document.querySelectorAll('[data-act=buying]').forEach(b => b.setAttribute('aria-pressed', S.buy)); },
   useall:() => { if (!S.bank) return; useN = useMax(); say({live:() => useMax(), h:'Use stored time at once', x:() => `<p>Stored: ${hrs(S.bank)}. How much of it is used now?</p><p class="use"><b id="useh" class="num">${hrs(useMs())}${useN === useMax() ? ', all of it' : ''}</b>${useMax() > 1 ? `<span><button class="btn" data-act="usestep" data-id="-1" aria-label="30 minutes less">\u2212</button><input type="range" id="usen" min="1" max="${useMax()}" step="1" value="${useN}" aria-label="Stored time to use" aria-valuetext="${hrs(useMs())}"><button class="btn" data-act="usestep" data-id="1" aria-label="30 minutes more">+</button></span>` : ''}</p><p>${S.buy ? S.trial ? '' : `It stops when a new section opens${firstRet()}. What is left stays stored.` : 'Nothing buys itself meanwhile, because automatic buying is off.'}</p>`, b:[['Use it now', () => useStored(useMs())], ['Keep it stored']]}); },
   usestep:d => { useN += +d; drawUse(); },
@@ -1609,7 +1616,7 @@ document.addEventListener('click', e => {
 });
 function tap(b, due){
   if (b.dataset.dlg != null) return void (due && guard(() => { closeDlg(+b.dataset.dlg); keepNow(); }));
-  if (busy && !halted && b.dataset.act === 'hold') return void (pausing = true);
+  if (busy && !halted && b.dataset.act === 'hold') { const on = !using && !S.pace; useNext = 0; pausing = !on; S.pace = on ? 1 : 0; return void (using || part(drawAw)); }   // at once, so the save has it too
   if (halted || (busy && b.dataset.act !== 'buying')) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.id) marked.delete(b.id);

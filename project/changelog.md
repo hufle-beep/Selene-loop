@@ -2,7 +2,7 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
-## Checks alone, still 0.103.0 (2026-12-30): a shorter wait
+## Checks alone, still 0.104.0 (2026-12-30): a shorter wait
 Asked for: less waiting, and no error let through for it. Pick: "A: 1+2+3". The game is the same.
 - **Planted faults** (`tools/mutate.js`): 40 in 4 min 16 s, before 34 min 37 s. A fault meets the quickest test that reaches its place first and ends at the first failure. What gets past those meets every other test. The same verdict on the 40 of 0.103.0 as the old way.
 - **Quick tests** (`tools/side.js`): 77 to 83 s, before 137. Four processes, each taking the next test when it is free. The same tests, and one that can't be read, ends its process or goes missing is red.
@@ -10,6 +10,17 @@ Asked for: less waiting, and no error let through for it. Pick: "A: 1+2+3". The 
 - **Left as it is:** the browser half, 364 s with all four cores full.
 - **Found:** of all 154 places changed by 0.103.0 the rules and save tests let 23 pass; its sample held one of them. `roadmap.md`.
 - **Tests:** two new ones, for both tools on a small made-up project; each fails when a safeguard is taken out.
+
+## 0.104.0 (2026-12-30): Pause stands still
+Asked for: "the pause should actually pause, not switch to 1* speed, please." Pick: "Stands still, time is stored".
+- **Pause is a button of its own,** always over her picture, in the same corner with and without speeds, scrolled or not. Before, it set 1×, and with nothing stored there was none.
+- **Paused, nothing moves:** no pulse, no sap, and her picture and the glows stand as well. The time that passes goes into the store, up to 48 hours, also behind a pop-up and with the game closed, whatever is set for time away. What goes past that is lost. The line under the goal says so. Buying and placing by hand still work.
+- **The same button goes on at 1×,** a speed goes on at that speed.
+- **Pausing stored time or time away** keeps the rest, as before, and she stands still after it.
+- **Width:** seven buttons of 44 px at 390 and 360 px, 39 px each at 320, 38 on a phone on its side and on screens of 900 to 1,199 px. Where a device can't draw her picture, the button has a row of its own.
+- **Saves:** `pace` 0, the version stays. Older builds read it as 1×.
+- **Cold review:** one medium, five low, all repaired: a tap after a long standstill counted the time before it as the other state; the pause was lost when the page closed during a catch-up; two texts spoke against each other; help on turnings; Pause was missing or silent while time away with a full store is worked out; the help now says that using stored time at once ends the pause.
+- **Tests:** a new group `pause` on six screen sizes, two new rules tests. Planted faults: 10 of 10 caught. Full check: 514 quick checks and 4,353 browser checks in 72 groups, 696 s, all green. The run before it found the speeds too narrow on wide screens and older checks that counted help questions; both set right.
 
 ## 0.103.0 (2026-12-30): automations bought with sap
 Asked for like the automation in CIFI. Pick: "1. Early, echoes and returns first"; the page and the texts after a first look ("Yes, with Fable's versions").
@@ -92,15 +103,3 @@ Pick: "1. Root beds and a rising end" of https://claude.ai/artifact/K11uCDpGUWtB
 - **Cold review:** no serious fault. Repaired: notes that told the way to orbit gains by the root beds, and a check that the words for a share match it. Left open, in `roadmap.md`: New bark and Nurse logs stop at level 15 in Sparse wood, and two small things.
 - **Tests:** one new in `rules.test.js`; both possible faults were planted in the changed lines, and both were caught. The one test save in a changed turning (`v6-pair`) comes out behind after 8 hours, as it should: 1e134 in place of 1e138. All others stand level or further.
 - **The full check:** 439 quick checks and 4,149 in the browser in 510 s, no halt. Four failed in two groups. Three looked for lines of 0.93.0 in What is new, which made room for this build. One in `numbers` opened a list before the first pulse, whose purchase adds a line to it; the same happens with 0.97.0 when forced, so the check now waits for that pulse. After the corrections both groups were run again, all green (`numbers` eight times); nothing in the game changed after that run.
-
-## 0.97.0 (2026-12-29): what is known, and a story in every turning
-Pick: "1. Known page, a story per turning" of https://claude.ai/artifact/KjE2fFpxZab5rBxvM6EHHr; the likeness stays open (L1), the forest returns without a fight (F2). Texts by Fable and both pages, "Yes, forest story B: The small ones" after a first look.
-- **Two pages beside the stories in the Ship log:** Known shows who belongs with whom and the questions still open, each with buttons to its stories; Met keeps the boarders, the Thorns and every look of the wildlife that was met. They open with the Contested Boughs, go by the normal game also in a stray turning, and show nothing that was not told.
-- **Every stray turning tells one story at its kindling,** 23 in all, each once. The normal game's log keeps it, also when the turning is given up. A turning won before leaves its story unread in the log, without a pop-up.
-- **The forest comes again,** one hour after the site is whole (two at normal speed), and does not push. One sentence of "The foot of the list" is mended.
-- **Measured on the built game:** the longest silence in a stray turning falls from 5.2 to 3.7 h in the middle case, and from 10.0 to 7.9 h at most (23 turnings, always open).
-- **Saves:** two new entries, no new version: the looks met (`land.looks`) and the moment the site was whole (`site.q`). Each is written only once there is something to write. The options named one entry; the second came with the forest. A game with the whole site takes 10,373 characters in place of 10,332, one with all 23 turnings won 13,958 in place of 13,258 (about 29 for each story, where the options said 19).
-- **Cold review:** no fault in saves or rules. Repaired: a story told into the log alone was never shown as New when the log had been left on Known or Met; the question about the forest was answered wrongly while the Eddy had taken the site, so it rests until the site is whole again.
-- **Tests:** three in `rules.test.js`, one in `saves.test.js`, the browser group `knownMet`. All 26 possible faults were planted in the changed lines: 19 caught, five more by new tests, two are harmless (`tests/README.md`). The 47 test saves play 8 hours as before, but for the new entries, and 3,516 saves from 106 past builds load with nothing lost.
-- **Save numbers and the two shortened lines of What is new** were shown to the owner before the push: "Yes, push and merge 0.97.0".
-- **The full check:** 438 quick checks and 4,145 in the browser in 683 s, no halt. A run before it failed twice: an older check in `turning` built a normal game without a log, which no save has, and was mended; one in `tabs`, on a second tab that stops, failed once and passed in all 5 runs since; the code it checks is unchanged.

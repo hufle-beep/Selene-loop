@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.103.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.104.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -1177,7 +1177,7 @@ function turnSwitch(S, k, on){ S[k] = on; if (S.beside.length && turnWon(S)) S.b
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
 // g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
 function takeUp(S, g, rest){
-  const o = {at:S.at, run:S.run + g.run, due:S.due + g.due}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
+  const o = {at:S.at, run:S.run + g.run, due:S.due + g.due, ...(!S.pace && {pace:0})}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
   Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was});
 }
 const roundOpen = (S, id) => TI[id].needs.every(k => S.tries[k] !== undefined);
@@ -1222,9 +1222,10 @@ let PACE_FREE = false;
 const paceOpen = (S, p) => PACE_FREE || p <= 10 || S.winters > 0 || (p <= 20 && S.sec >= 5);
 // Time stored in a challenge goes home with the core. The larger of the two stores is never cut, so what an older game had past the limit stays
 function joinBank(S, ms){ const x = Math.min(S.bank, ms); S.bank = Math.max(S.bank, ms); storeTime(S, x); }
-const paceMay = (S, p) => PACES.includes(p) && paceOpen(S, p) && (p === 1 || PACE_FREE || S.bank > 0);
+// A pace of 0 is Pause (0.104.0, owner's pick, 2026-12-30): she stands still, and the time that passes goes into the store. Builds before it read 0 as 1
+const paceMay = (S, p) => p === 0 || PACES.includes(p) && paceOpen(S, p) && (p === 1 || PACE_FREE || S.bank > 0);
 function setPace(S, p){ if (!paceMay(S, p)) return false; S.pace = p; return true; }
-function freePace(on, S){ if (S && PACE_FREE && !on) S.pace = 1; PACE_FREE = on; }   // S: the open game, once there is one. Off, the speed is 1×: a free speed never goes on from the store unasked
+function freePace(on, S){ if (S && PACE_FREE && !on) S.pace = Math.min(S.pace, 1); PACE_FREE = on; }   // S: the open game, once there is one. Off, the speed is 1×: a free speed never goes on from the store unasked
 // Play ms milliseconds of the open game. Only the extra speed takes from the stored time; when that is gone the speed is 1 again.
 // While stored time runs, the buying switch decides whether anything buys itself.
 // slow: a pop-up is open, so nothing comes from the store; the switch still holds, or what was saved up would be spent meanwhile
@@ -1233,13 +1234,14 @@ const resting = S => S.pace > 1 && !S.buy;
 // Only in the normal game, and not while buying rests, when no switch does anything
 const firsts = S => coreSeen(S) * 2 + (S.winters > 0 || S.returns > 0 || retOpen(S) ? 1 : 0);
 function flow(S, ms, slow, see = {}){   // see: as in advance
+  if (!S.pace) { storeTime(S, ms); return 0; }   // paused, also behind a pop-up. What the store has no room for is gone, and she still stands
   ms = Math.max(0, Math.round(ms)); const hold = resting(S), fast = S.pace > 1, free = PACE_FREE, more = ms * (S.pace - 1), x = slow ? 0 : free ? more : Math.min(S.bank, more); if (!free) { S.bank -= x; if (!S.bank) S.pace = 1; }
   const n = advance(S, ms + x, hold, fast && !hold ? see : null); if (see.left === undefined) return n;
   const back = Math.min(x, see.left); if (!free) S.bank += back; S.pace = 1; return n + advance(S, see.left - back, hold);   // the extra part goes back into the store, and time that really passed is played
 }
 // Time away waits in S.due while the question about it is open, and in S.run while it is being played at once. Both are in the save,
 // so closing the game at any moment loses none of it and gives none twice.
-function keepDue(S){ const lost = storeTime(S, S.due); S.due = 0; S.pace = 1; return lost; }
+function keepDue(S){ const lost = storeTime(S, S.due); S.due = 0; S.pace = Math.min(S.pace, 1); return lost; }
 function useDue(S){ useTime(S, S.due); S.due = 0; }
 function useTime(S, ms){ S.run += Math.min(ms, AWAY_MAX); }
 function useBank(S, ms = S.bank){ const x = Math.min(S.bank, Math.max(0, Math.round(ms))); S.run += x; S.bank -= x; S.pace = 1; }
@@ -1387,7 +1389,7 @@ function plain(S){
   if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (S.trial !== '') delete o.au; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }
 function toSave(S){ return JSON.stringify(plain(S)); }
-function signed(S){ return JSON.stringify({...plain(S), ...(PACE_FREE && {pace:1}), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. Loading drops it; it says where a save has come from, and twoSteps goes by it. A free speed is written as 1×, so another slot or device never runs it from the store
+function signed(S){ return JSON.stringify({...plain(S), ...(PACE_FREE && S.pace && {pace:1}), by:BUILD}); }   // what the screen writes, copies and shares. by: the version that wrote it. Loading drops it; it says where a save has come from, and twoSteps goes by it. A free speed is written as 1×, so another slot or device never runs it from the store
 // The steps at which the moments of one look are told, kept in S.years. y: the step of the entry before them
 // at stands for when it happened, as long as that isn't past now. A moment without at takes this step, or that of the entry before it when a later step was first reached in the same look: then nothing says on which side of it it came.
 // What comes before a waking in the same look was still told in the life before it, so there the furthest step ever is the limit

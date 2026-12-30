@@ -2,6 +2,11 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Pause stands still (0.104.0, 2026-12-30)
+As it stood in the roadmap:
+
+Picked (owner, 2026-12-30): "Stands still, time is stored". Pause always has its own button. Everything stops until the next tap, and the time that passes goes into the store, up to 48 h; also while stored time is used at once: that stops, and the rest is kept. Today Pause only sets 1x, and with no stored time it is gone. Measured: a seventh button of 44 px fits at 360 and 390 px, at 320 the buttons get narrower; `S.pace` 0 needs no new save version, older builds read it as 1. Text and look: first look before the push.
+
 ## Phone and sound, first part (0.101.0, 2026-12-30)
 Pick "2. Rest and one beat" of https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt. As the step stood in the roadmap; what is still open there keeps its place:
 
