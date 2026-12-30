@@ -16,7 +16,6 @@ Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are do
 
 ### Open since 0.103.0, options later
 - **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
-- **A check that failed once by chance:** "a second tab stops the first" in the browser group `saves`, once in a full check of 0.104.0, then green 12 times out of 12, four at once (2026-12-30). The cause is not known.
 - **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.
 - **Turnings say "on or off as at home"** of a switch whose automation was never bought at home; there it starts on.
 - **Time away takes 10 to 45% longer to work out** in late saves (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
@@ -110,4 +109,4 @@ Dropped on 2026-12-24:
 - **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.
 
 ## Known issue, left for the end (owner, 2026-12-30)
-- **Two browser tabs on one save:** the checks in `tabs` fail now and then, another one each time. In the full check of 0.102.0 three did: "the first tab stops", "right after it took the slot, a tab takes over what the other one saved last", "and it is taken over as well". Whether the game or only the check is at fault is not known. The owner's word: ignore it. The app has no tabs.
+- **Two browser tabs on one save:** the checks in `tabs` fail now and then, another one each time. In the full check of 0.102.0 three did: "the first tab stops", "right after it took the slot, a tab takes over what the other one saved last", "and it is taken over as well". In that of 0.104.0 one in `saves`: "a second tab stops the first" (then green 12 times out of 12). Whether the game or only the check is at fault is not known. The owner's word: ignore it. The app has no tabs.
