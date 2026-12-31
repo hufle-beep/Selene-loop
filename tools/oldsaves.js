@@ -1,5 +1,5 @@
 // Plays every test save on under two sets of rules, hands off with its own switches, and lists each one that comes out different: does a change in the rules reach the games it should, and no others?
-// node tools/oldsaves.js <commit> [hours] [part/parts]   the rules of that commit against those here (default 8 hours, about 6 minutes; 2/4 plays the second of four parts, as GitHub does side by side)
+// node tools/oldsaves.js <commit> [hours] [part/parts]   the rules of that commit against those here (default 8 hours, about 6 minutes; 2/4 plays the second of four parts)
 // A difference is no fault: it is looked at, and explained in the changelog. It ends with an error only when a save that loaded before no longer does, or when the rules fail on one.
 const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
 const part = (list, k, K) => list.filter((x, i) => i % K === k - 1);

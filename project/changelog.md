@@ -2,6 +2,19 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.111.0 (2026-12-31): small repairs, and Make held down on the Bark
+Asked for: options for the small repairs. Pick: "1. All real repairs" of https://claude.ai/artifact/Um7sp7dpTL76fxVK8jgGqp. Added by the owner the same day: past saves from the last ten builds alone, and buying many at once on the Bark, held down or with a Max ("either is fine"): held down.
+- **The goal bar on Tessaly** says "Needs a hand in about 10 min" while something grows and nothing waits: the moment the next building can be planted. Before, it read "More than 6 hours away" in three of three saves, and after 6 hours hands off they stood in the same year.
+- **Free speeds** go along into a stray turning, on to the next and home; before, 20× fell to 1× in 4 of 4 saves each way. Where automatic buying is off at home the speed still rests. The words no longer speak of stored time.
+- **A safety copy of a later version** has its date now: with one an hour old and an ordinary one of three hours, the older was loaded. The game waits, the older one can be chosen, and the newer is kept first.
+- **The Bark:** Make held down goes on, as Place does for Roots and K-7s.
+- **Past saves:** `tools/pastsaves.js` plays the last ten builds (`LAST`) and is part of `check.sh` and of GitHub's checks whenever the rules changed: 498 saves in 82 s, before 4,206 of 120 builds. GitHub's four parts with `oldsaves.js` are gone; that tool stays for balance changes. The 51 test saves still load in the quick tests.
+- **Shaky checks:** in `watching` a last moment of time ran after the clock had been stopped, and husks were spent in it (16 to 6, brought about on purpose). In `pause` her first picture came 0.8 to 1.2 s after the tap (5 of 6 loads), and a little real time made 29 minutes of 30. `farStop` was green each time; its cause is open.
+- **No repair needed:** the speeds cover no rings any more, 900 to 1,280 px; a check holds that. **Left as it is:** time away, 14 to 18% slower than 0.102.0 in three late saves and 3 to 32% quicker in three others; five shortcuts saved 6% at most.
+- **Saves:** same version, no new entry.
+- **Cold review:** one medium finding, repaired: a free speed came home to a game with automatic buying off, so nothing was bought there. Four low ones, repaired: the pop-up spoke of a wait while something could be planted, the newer copy could be lost by choosing the older, two notes, one text. A second look found that opening the list of copies could push out a kept game, and that the way from one turning into the next went by the wrong switch: both repaired.
+- **Planted faults:** rules 6 of 6 places, 5 caught, 1 with a new test; the part that keeps saves 13 of 13, 12 caught, 1 harmless (`tests/README.md`).
+
 ## 0.110.0 (2026-12-31): everything runs on by itself
 Asked for: the four loose ends of the new automation. Pick: "1. Everything runs on by itself" of https://claude.ai/artifact/KKXQytZPq8m212doBPzB9M; old saves are checked (owner).
 - **K-7s** without an order share themselves out: the emptiest post, sap lines and root beds four behind. Once there is an order they follow it, and past its end they wait for a hand as before. Waiting before the first Eddy was nearly all of what visits by day had lost.
@@ -80,23 +93,3 @@ Asked for: before its automation research stops once a level is done, and the po
 - **The speeds** stand folded beside Pause at all times, and a tap unfolds them in the same line; Use stored steps aside meanwhile. Before, they took two lines on a phone.
 - **Cold review:** no fault in the rules, six on the page, all mended before the push (`review-checklist.md`).
 - **Tests:** three for the rules; the groups `studies`, `lens`, `stored` and others know the new page.
-
-## Checks alone, still 0.104.0 (2026-12-30): a shorter wait
-Asked for: less waiting, and no error let through for it. Pick: "A: 1+2+3". The game is the same.
-- **Planted faults** (`tools/mutate.js`): 40 in 4 min 16 s, before 34 min 37 s. A fault meets the quickest test that reaches its place first and ends at the first failure. What gets past those meets every other test. The same verdict on the 40 of 0.103.0 as the old way.
-- **Quick tests** (`tools/side.js`): 77 to 83 s, before 137. Four processes, each taking the next test when it is free. The same tests, and one that can't be read, ends its process or goes missing is red.
-- **GitHub checks at the same time** as the full check here. `main` waits for both on the same commit (rule 4 in `CLAUDE.md`).
-- **Left as it is:** the browser half, 364 s with all four cores full.
-- **Found:** of all 154 places changed by 0.103.0 the rules and save tests let 23 pass; its sample held one of them. `roadmap.md`.
-- **Tests:** two new ones, for both tools on a small made-up project; each fails when a safeguard is taken out.
-
-## 0.104.0 (2026-12-30): Pause stands still
-Asked for: "the pause should actually pause, not switch to 1* speed, please." Pick: "Stands still, time is stored".
-- **Pause is a button of its own,** always over her picture, in the same corner with and without speeds, scrolled or not. Before, it set 1×, and with nothing stored there was none.
-- **Paused, nothing moves:** no pulse, no sap, and her picture and the glows stand as well. The time that passes goes into the store, up to 48 hours, also behind a pop-up and with the game closed, whatever is set for time away. What goes past that is lost. The line under the goal says so. Buying and placing by hand still work.
-- **The same button goes on at 1×,** a speed goes on at that speed.
-- **Pausing stored time or time away** keeps the rest, as before, and she stands still after it.
-- **Width:** seven buttons of 44 px at 390 and 360 px, 39 px each at 320, 38 on a phone on its side and on screens of 900 to 1,199 px. Where a device can't draw her picture, the button has a row of its own.
-- **Saves:** `pace` 0, the version stays. Older builds read it as 1×.
-- **Cold review:** one medium, five low, all repaired: a tap after a long standstill counted the time before it as the other state; the pause was lost when the page closed during a catch-up; two texts spoke against each other; help on turnings; Pause was missing or silent while time away with a full store is worked out; the help now says that using stored time at once ends the pause.
-- **Tests:** a new group `pause` on six screen sizes, two new rules tests. Planted faults: 10 of 10 caught. Full check: 514 quick checks and 4,353 browser checks in 72 groups, 696 s, all green. The run before it found the speeds too narrow on wide screens and older checks that counted help questions; both set right.

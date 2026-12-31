@@ -806,6 +806,16 @@ test('free speeds: all from the start, exactly the time played, the store untouc
     R.freePace(false, S); assert.equal(S.pace, 1, 'an empty store'); const T = R.newGame(0); T.bank = HOUR; R.freePace(true, T); R.setPace(T, 50); R.freePace(false, T); assert.equal(T.pace, 1, 'not open yet'); R.freePace(true, T); R.setPace(T, 10); assert.equal(JSON.parse(R.signed(T)).pace, 1, 'a save holds no free speed'); R.freePace(false, T); assert.equal(T.pace, 1, 'open and stored: it still rests, and takes nothing unasked'); R.setPace(T, 10); R.freePace(false, T); assert.equal(T.pace, 10, 'a speed from the store goes on'); assert.equal(JSON.parse(R.signed(T)).pace, 10); T.pace = 50; assert.equal(twin(T).pace, 1);
     const off = R.toSave(S); R.freePace(true, S); assert.equal(R.toSave(S), off, 'nothing of it is in the save'); } finally { R.freePace(false); }
 });
+test('a free speed goes along into a stray turning, on to the next and home; one that takes stored time rests, and so it does in the save', () => {   // 0.111.0
+  const home = () => { const S = R.fromSave(JSON.parse(require('node:fs').readFileSync(__dirname + '/fixtures/v7-sum.json'))); S.bank = HOUR; return S; }; try {
+    for (const free of [true, false]) for (const p of [20, 1, 0]) { const want = free || p === 0 ? p : 1, S = home(); R.freePace(free, S); assert.ok(R.setPace(S, p)); assert.ok(R.beginTrial(S, 'roots1')); assert.equal(S.pace, want, `in, ${free} ${p}`); assert.equal(S.beside[0].pace, 1, 'the game laid away holds none'); assert.ok(!R.signed(S).includes('"pace":20'), 'nor does the save');
+      R.freePace(free, S); R.setPace(S, p); assert.ok(R.giveUp(S)); assert.equal(S.pace, want, `given up, ${free} ${p}`);
+      R.beginTrial(S, 'roots1'); R.setPace(S, p); S.autoNext = false; R.trialDone(S); assert.equal(S.trial, ''); assert.equal(S.pace, want, `won, ${free} ${p}`);
+      R.beginTrial(S, 'roots1'); R.setPace(S, p); S.beside[0].buy = false; R.trialDone(S); assert.deepEqual([S.buy, S.pace], [false, p ? 1 : 0], 'nothing buys itself at home: the speed rests'); S.buy = true;
+      R.beginTrial(S, 'gardens1'); R.setPace(S, p); R.turnNext(S, true); R.trialDone(S); assert.notEqual(S.trial, '', 'on to the next'); assert.equal(S.pace, want, `on to the next, ${free} ${p}`); R.freePace(false, S); }
+    for (const p of [20, 0]) for (const at of [true, false]) for (const inside of [true, false]) { const S = home(); R.freePace(true, S); R.beginTrial(S, 'gardens1'); R.setPace(S, p); R.turnNext(S, true); S.beside[0].buy = at; S.buy = inside; R.trialDone(S); assert.notEqual(S.trial, ''); assert.deepEqual([S.buy, S.pace], [inside, !p ? 0 : inside ? p : 1], `home ${at}, inside ${inside}, ${p}`); R.freePace(false, S); }
+  } finally { R.freePace(false); }
+});
 // 0.75.0: every switch turns itself on in the pulse it opens in, the Eddy's since 0.100.0. The one for the next turning does not
 const SWITCHES = ['autoGraft', 'autoBark', 'move', 'share', 'autoMem', 'autoRet', 'autoHusk', 'autoEddy'], onOf = S => SWITCHES.filter(k => S[k]).join();
 const opening = sec => { const S = begun('gardens1'); S.sec = sec - 1; S.coreSec = Math.max(0, sec - 1); S.life.made = 1e300; S.wounds = R.HULL; if (sec > 5) { S.kindled = true; S.fire = 10; } S.held = true; return S; };
