@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Checks and upkeep, still 0.108.0 (2026-12-31)
+Asked for: a place for every loose item, the old branches deleted, GitHub's building tools renewed, and the open checks. Pick: "1. All six parts". The game is the same.
+- **Old branches:** 111 finished work branches, all in `main`. GitHub refuses deletions from Claude's machine, so there is a button: Actions, "Delete finished branches" (`tidy-branches.yml`, `tools/tidy-branches.sh`). It takes `claude/...` alone, and only what is all in `main` and has no open pull request.
+- **GitHub's building tools:** checkout 4 to 7, setup-node 4 to 7, setup-java 4 to 6, setup-gradle 4 to 6 with its open store (`cache-provider: basic`; the one it takes by itself is closed source). The old ones ran on a version of Node that GitHub has retired.
+- **The longest group in two halves:** `turning(1)` and `turning(2)`, the same 361 checks. All groups are sorted by the time they take on GitHub. Its slowest machine took 412 s before.
+- **Shaky checks:** in 10 of the last 12 full runs on GitHub a group needed its second try: `autos` 7 times, `panels` and `tabs` 3, `safety` 2, `watching` 1. The first two could not be brought about here, not with a browser slowed 12 times nor with late pictures, so their cause is open. A failed check now prints SEEN: what every open page showed. `tabs` and `safety` waited too short for a busy machine; repaired.
+- **The 23 missed faults of 0.103.0:** 6 are gone with the lines they were in, 3 are caught by now, 4 got a new test (the switch for echoes; what is paid into a study already; exactly the price of a study; returns by themselves in an older game), 10 are harmless (`tests/README.md`).
+- **The roadmap:** every loose item stands at a step.
+
 ## 0.108.0 (2026-12-30): everything by order
 Asked for: roots and K-7s placed in the order of last time, one a pulse, up to five; the button held down; husks and Tessaly from the dearest down; in stray turnings every automation earned anew. Pick: "1. Everything, as you wrote it" of https://claude.ai/artifact/Xd5SbpELbqWnzcqQphK22c; the two stories by Fable, "Version A of both"; the other lines: https://claude.ai/artifact/Mw3oifw8MV2yUu4oN54eGG.
 - **Roots** follow the order of the last life alone, one point a pulse for each level. Where it ends the points wait for a hand. Sharing evenly is gone.
@@ -96,14 +105,3 @@ Pick: "2. Rest and one beat" of https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNt
 - **Volume:** 2.4 dB for each step of both sliders. 100% and 50% are as loud as before, 10% is 22 dB under full in place of 40. Nobody has listened on a phone.
 - **Tests:** in `moving`, seven pages of a late save on one beat and at rest, and how often the small trunk is drawn; in `sounds` and `music`, the steps. With either repair undone the new checks fail. In `js/rules.js` only the build number changed: no planted faults, no cold review. Saves: no change.
 - **Full check:** 502 quick checks and 4,191 browser checks in 69 groups, 569 s. Five failed, all in `whatsNew`: they looked for a line of 0.96.0, which has left the list. They look for one of 0.100.0 now, and that group is green. 48 hours away took 29 s.
-
-## Checks alone, still 0.100.0 (2026-12-30): the save code, and the browser on GitHub
-Pick: "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7zyA6odjThDYk3TEH1. The game is the same.
-- **Before:** 159 of 227 places in the part of `js/app.js` that keeps saves got a planted fault, 147 s each: 104 caught by a check, 16 only because it broke off, 39 missed. Numbers and scripts: `checks-saves/` in the shared folder.
-- **A quick test for that part** (`tests/savecode.test.js`, 55 cases in `savecases.js`): the real code in plain Node, with a made-up storage, clock, second tab and pop-ups (`tools/savecode.js`). Under a second.
-- **Planted faults:** `tools/mutateapp.js` tries all 227 places in 26 s, and 220 are noticed. The seven others are harmless, each with its reason in `tests/README.md`; the reasons for faults that are noticed now are gone from there.
-- **The browser checks on GitHub:** 69 groups on six machines side by side (`PART=1/6`), two at once on each, and a merge waits for them. The plan was three machines and 3 to 5 minutes; six machines take 6 to 8, the longest group alone up to 453 s.
-- **A second try, on GitHub only** (owner's second pick, 2026-12-30, "A second try, on GitHub only"): the first six runs there were red, from about ten groups down to one check in 4,170, another one each time. A failed group now runs once more, alone, and red twice is red (`TWICE`). Here one failure still counts. Then three runs in a row were green, two without needing it and one with a second try for `farStop`.
-- **A steadier test clock:** a page on a busy machine no longer takes lost seconds for a standstill. The clock leaves out what the machine lost.
-- **Found, left open** in `roadmap.md`: where a safety copy of a later version stands in the row.
-- **Full check:** 502 quick checks and 4,170 browser checks in 69 groups, none failed, 544 s.

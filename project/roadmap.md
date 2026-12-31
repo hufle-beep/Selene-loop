@@ -1,37 +1,37 @@
 # Roadmap
 
-Last updated: 2026-12-30 (0.108.0, everything by order). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-31 (still 0.108.0, checks and upkeep; every loose item has a place). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
 **Standing rule (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, more with every step. **It meets a newer one (owner, 2026-12-29):** Selene stops growing until Act IV. To settle with the owner at steps 11 and 12.
 
 ## For the owner, at any time
+- **The finished work branches:** the button "Delete finished branches" on GitHub's page Actions deletes every `claude/...` branch that is all in `main` (111 on 2026-12-31). The owner's word is given; Claude's own machine may not delete branches there. `main`, `saves` and the fallback branches stay.
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.101.0, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
-- **A playthrough from the beginning** (owner, 2026-12-30), with free speeds (0.102.0). What feels slow, dull or unclear becomes options. Found by the cold review, open, options later: with free speeds and automatic buying off, the goal line and a question still speak of stored time; beginning a stray turning sets the speed to 1× without a word, as stored time does.
+- **The test on a real phone:** battery and heat after 0.101.0, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). Holding Place and Take 1 back for roots and K-7s (0.108.0) was only tried with a mouse and with touch in Chrome. The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
+- **A playthrough from the beginning** (owner, 2026-12-30), with free speeds (0.102.0). What feels slow, dull or unclear becomes options.
 
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
-### Next, before anything is built (owner, 2026-12-30)
-"before proceeding with the push after this one present me the open roadmap items as of closing 0.108.0 when you are done, in the next thread, before building anything. also list the unassigned/dangling items when you get there"
-
 ### Next push, options first (owner, 2026-12-30)
 - **Tessaly by hand first:** "I'm considering changes to Tessaly. I think no automation until The site has been built fully once, the full 5 years cycle. put that in the next push." Nothing is analysed yet. Today: a kind plants itself once five of it stand (`ATTUNE`), every kind from the second year on (`S.autoSite`), the guard fights by itself, and from 0.108.0 on the dearest goes first. To settle: what counts as automation there, and what a site under way or a finished one from before keeps.
 
-### Open since 0.108.0, options later
-- **Visits by day only take longer to orbit:** 24.05 h on average in place of 19.7, four times through the Eddy in place of three. An order ends where the last life ended, and what lies past it waits for the next visit.
+### Then: after the new automation, options first
+Together in one push (owner, 2026-12-31), before what the playthrough brings:
+- **Visits by day only take longer to orbit** since 0.108.0: 24.05 h on average in place of 19.7, four times through the Eddy in place of three. An order ends where the last life ended, and what lies past it waits for the next visit.
 - **A new root goes to the end of the order.** Laying all roots anew by hand whenever one opens is quicker (Ember Crown 2.3 h in place of 2.9; turnings up to 1.8 times as quick), which pays for hand play.
 - **The K-7 automation before the first Eddy** has no order to follow and does nothing; it is sold there all the same, and says so.
-
-### Open since 0.106.0, options later
 - **Core memories that come a few at a time** (in orbit, late saves) always go to the dearest place that can be paid, because every pulse begins a new round: after an hour one save stood at 47 in the Contested Boughs and 38 in most others. In 8 hours three late saves got 3 to 8 powers of ten further than before and one fell 11 behind. A round that goes on where it stopped would keep them even.
 
-### Open since 0.103.0, options later
-- **Faults no test notices:** 23 of the 154 places it changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
-- **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.
-- **Time away takes 10 to 45% longer to work out** in late saves (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
+### Then: small repairs, options first, before the colonists
+- **Free speeds with automatic buying off:** the goal line and a question still speak of stored time; beginning a stray turning sets the speed to 1× without a word, as stored time does.
+- **The speeds over the count of rings at 900 px** (older than 0.104.0): on a window about that wide the unfolded speeds cover the end of "98 of 109 rings"; folded, as they are since 0.105.0, they don't. Moving them lower does not cure it.
+- **Time away takes 10 to 45% longer to work out** in late saves since 0.103.0 (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
+- **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
+- **Shaky browser checks, the cause:** `autos` (the panel under the Bark), `panels` (the panel of the pulse), `watching` (a husk is spent by itself), `farStop`. Since 2026-12-31 the line SEEN in GitHub's log says what the page showed; read those first. It can be the game.
+- **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: 2,044 places, about 36 s each. None tried yet.
 
 ### 10. Phone and sound
 Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:
@@ -68,13 +68,6 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 
 ### 16. The end, and finishing
 - **The end of the story:** W9, W24, W25, W31, W32, meanwhile elsewhere (V6: year 120 alone is safe to tell), her own chronicle (V8: 17,400 characters more in the save), a line at a crossing (V7).
-- **The finished branches** `claude/project-thread-*` on GitHub, 101 on 2026-12-29, all contained in `main`: deleting them needs the owner's word, at any time; `main` and the fallback branches stay.
-
-## Found while building, options later
-- **The speeds over the count of rings at 900 px** (seen 2026-12-30, older than 0.104.0): on a window about that wide the unfolded speeds cover the end of "98 of 109 rings"; folded, as they are since 0.105.0, they don't. Moving them lower does not cure it.
-- **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
-- **Browser checks that fail now and then on GitHub's slower machines** (2026-12-30): seen once each in the last runs: `panels` (320 px, the panel of the pulse), `survive` (a deleted save is written again), `farStop` (automatic buying off, the Eddy waits). All pass here. The second try covers them; the causes in the checks are not looked for yet.
-- **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: none tried yet.
 
 ## Ideas without a step
 Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought little when measured, or need the owner's word.

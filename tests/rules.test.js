@@ -355,6 +355,16 @@ test('a return keeps waiting points, levels and the points inside a study; the E
   const S = H(S => { S.life.sr = 60; S.life.pts = 77; S.study.flow = 2; S.put.form = 300; S.desk = 'form'; S.move = true; }); assert.ok(R.doReturn(S)); assert.deepEqual([S.life.pts, S.study.flow, S.put.form, S.desk, S.move], [77, 2, 300, 'form', true]);
   const T = H(S => { S.sec = R.WINTER; S.kindled = true; S.blaze = 5; S.life.pts = 77; }); R.doWinter(T); assert.equal(T.life.pts, 0);
 });
+test('the automation of the studies counts what is paid already, and exactly the price is enough', () => {   // 2026-12-31: two of the faults no test had noticed
+  const S = W(S => { S.move = true; S.au.mind = 1; S.put.flow = 1900; S.life.pts = 550; }); assert.deepEqual([R.studyCost(S, 'grain'), R.studyCost(S, 'flow')], [500, 2000]); R.studyFlow(S, 1); assert.deepEqual([S.study.grain, S.study.flow], [1, 0], 'the dearer one is that which still needs more: 500 against 100');
+  const E = W(S => { S.move = true; S.au.mind = 1; S.life.pts = 500; }); R.studyFlow(E, 1); assert.deepEqual([E.study.grain, E.life.pts], [1, 0]);
+});
+test('a game from before the automations keeps the returns by themselves from the Ember Crown on', () => {   // 2026-12-31: another one
+  const at = sec => { const S = old(G(S => { S.sec = sec; if (sec > 5) Object.assign(S, {fire:10, kindled:true, wounds:R.HULL}); })); assert.equal(S.sec, sec); assert.ok(!R.retOpen(S) && S.winters === 0); return S.au.ret; }; assert.deepEqual([5, 6, 7].map(at), [0, 1, 1]);
+});
+test('with the switch for echoes off a pulse spends none, whatever its level', () => {   // 2026-12-31: another one
+  const mk = on => H(S => { S.au.mem = 3; S.autoMem = on; S.echoes = 1e6; }), n = S => R.MEMORY.reduce((a, m) => a + S.mem[m.id], 0), a = mk(false), b = mk(true), was = n(a); R.pulse(a); R.pulse(b); assert.deepEqual([n(a), a.echoes], [was, 1e6]); assert.ok(n(b) > was);
+});
 test('before its automation research stops after every level, and what is left waits (owner\u2019s pick, 2026-12-30)', () => {
   const S = W(); S.au.mind = 0; S.move = false; assert.ok(R.choose(S, 'grain')); S.life.pts = 499; R.studyFlow(S); assert.deepEqual([S.desk, S.put.grain], ['grain', 499]);
   S.life.pts = 2000; R.studyFlow(S); assert.deepEqual([S.desk, S.study.grain, S.put.grain, S.life.pts], ['', 1, 0, 1999]); S.life.pts += 5000; R.studyFlow(S); assert.deepEqual([S.study.grain, S.life.pts], [1, 6999], 'the points wait');

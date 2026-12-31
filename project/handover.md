@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.108.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): first show the owner every open and loose item, then options for Tessaly by hand first. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.108.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): options for Tessaly by hand first, then the new automation's loose ends, then small repairs. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -20,7 +20,7 @@
 | `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them; rules for new ones: `tools/art/README.md` |
 | `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
 | `android/` | the app: a WebView around the same files; its tests |
-| `.github/workflows/` | builds the app, tags restore points |
+| `.github/workflows/` | tests, builds the app, tags restore points, a button for finished branches |
 | `tools/`, `tests/` | bots, the full check, the single-file copy, `unpack.js` for uploaded saves, `balance.js` and `price.js` for the balance; every test (`tests/README.md`) |
 | `project/` | this file, roadmap (open; `roadmap-done.md`: finished), changelog, restore points, options; `measured.md`: why, with numbers |
 
@@ -121,7 +121,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 
 ## Every push that changes the game
 1. Raise `BUILD` in `js/rules.js` and `VERSION` in `sw.js` together, and put one to three lines for the player at the top of `NEWS` in `app.js` (five builds; a first look like every text). A line on a section names its number, so it waits until that has been reached.
-2. `bash tools/check.sh` while GitHub checks the pull request, 7 to 10 minutes (`quick`: no browser); merge when both are green on the same commit. A browser group that halts without a failed check runs once more, alone (`HALT`, `AGAIN`); a second halt is red. On GitHub alone a group with a failed check gets a second try too (`TWICE`, owner's pick 2026-12-30): look at every `AGAIN` warning there, it can be a real fault that shows now and then. The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 36 s, 40 allowed, 80 on GitHub.
+2. `bash tools/check.sh` while GitHub checks the pull request, 7 to 10 minutes (`quick`: no browser); merge when both are green on the same commit. A browser group that halts without a failed check runs once more, alone (`HALT`, `AGAIN`); a second halt is red. On GitHub alone a group with a failed check gets a second try too (`TWICE`, owner's pick 2026-12-30): read `SEEN` (what the page showed) at every `AGAIN` there, it can be a real fault. The browser groups run four at once (0.84.0): **a new group goes into `GROUPS`** in `browser.js`. The speed test, 48 h away at once: 23 to 36 s, 40 allowed, 80 on GitHub.
 3. Update this file, `roadmap.md`, `changelog.md` and `restore-points.md` in the same commit. A finished step moves from `roadmap.md` to the top of `roadmap-done.md`; whatever a push leaves open gets a place in `roadmap.md` at once. New ids go into `tests/fixtures/ids.txt`.
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`, about 5 minutes for 40. If rules, balance or saves changed: a cold review from `review-checklist.md`.
    **Ask the owner first whether old saves matter** (rule 4 in `CLAUDE.md`). On a yes: `node tools/oldsaves.js <last push>` lists the test saves that come out different; look at each BEHIND.

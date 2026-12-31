@@ -65,7 +65,7 @@ test('the comparison of old saves names the memories bought differently, and non
 test('the full check runs every group of browser checks', () => {   // 0.84.0: each runs by its name in GROUPS, so one that is missing there would never run
   const s = read('tests/browser.js'), list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), tools = ['page', 'beat', 'clear', 'shot', 'layout', 'BOWLS', 'flawed', 'cardOf', 'go', 'speed'];   // tools: what the groups share, no group itself
   const made = [...s.matchAll(/^  (?:const|let) (\w+) = async\b|^  (?:async )?function (\w+)/gm)].map(m => m[1] || m[2]).filter(x => !tools.includes(x)); assert.ok(made.length > 50, made.length);
-  assert.deepEqual([...new Set(list.map(g => g.split('(')[0]))].sort(), made.sort()); assert.equal(new Set(list).size, list.length); assert.equal(list.filter(g => g.startsWith('sizes(')).length, 3);
+  assert.deepEqual([...new Set(list.map(g => g.split('(')[0]))].sort(), made.sort()); assert.equal(new Set(list).size, list.length); assert.equal(list.filter(g => g.startsWith('sizes(')).length, 3); assert.deepEqual(list.filter(g => g.startsWith('turning')).sort(), ['turning(1)', 'turning(2)'], 'both halves');
 });
 
 test('GitHub runs every group of browser checks, each on one of its machines', () => {   // 0.100.0
@@ -108,7 +108,7 @@ test('an uploaded save can be read again, and no job on GitHub runs for the bran
   const f = path.join(fs.mkdtempSync(path.join(require('os').tmpdir(), 'sl-')), 'x.txt'), raw = read('tests/fixtures/v9-halls.json').trim(), get = t => { fs.writeFileSync(f, t); return execSync(`node tools/unpack.js "${f}"`, {cwd:root}).toString().trim(); };
   assert.equal(get('SEL1:' + require('zlib').gzipSync(raw).toString('base64') + '\n'), raw); assert.equal(get(raw), raw); assert.throws(() => execSync(`node tools/unpack.js "${f}"`, {cwd:root, stdio:'pipe', input:''}) && get('hello'));
   assert.ok(read('js/app.js').includes("const PACKED = 'SEL1:'") && read('js/app.js').includes('/new/saves?filename='));
-  for (const y of fs.readdirSync(path.join(root, '.github/workflows'))) { const on = /^on:\n([\s\S]*?)\n(?=\w)/m.exec(read('.github/workflows/' + y))[1]; assert.ok(/branches: \[main\]/.test(on) && !/saves/.test(on), y); }
+  for (const y of fs.readdirSync(path.join(root, '.github/workflows'))) { const on = /^on:\n([\s\S]*?)\n(?=\w)/m.exec(read('.github/workflows/' + y))[1]; assert.ok(/branches: \[main\]/.test(on) && !/saves/.test(on) || on.trim() === 'workflow_dispatch:', y); }
 });
 test('a length that goes by the window is divided by the display size, or zoom would shrink it twice', () => {
   for (const f of ['css/style.css', 'css/art.css']) for (const [m] of read(f).matchAll(/(?:[\d.]+d?v[wh]\b|env\([^)]*\))(?!\/var\(--z,1\)).{0,20}/g)) assert.fail(`${f}: ${m}`);
@@ -137,7 +137,7 @@ test('the app and the page name each other\u2019s calls alike', () => {
 test('a browser group gets a second try only when it halted with no check failed', () => {
   const s = read('tests/browser.js'), halt = new Function(/^const halt = .*;$/m.exec(s)[0] + 'return halt')(), end = 'browser: 12 checks, ';
   assert.ok(halt('') && halt('BROKE page.click: Timeout\n    at x')); for (const o of [end + '0 failed\n', 'FAIL a\n' + end + '1 failed\n', 'FAIL a\nBROKE page.click: Timeout\n', 'ERR x is not defined\n']) assert.ok(!halt(o), o);
-  assert.match(s, /catch\(e => \{ console\.log\('BROKE'/); assert.match(read('tools/check.sh'), /\^\(FAIL\|HALT\|AGAIN\|/, 'the report names each');
+  assert.match(s, /catch\(async e => \{ console\.log\('BROKE'/); assert.match(read('tools/check.sh'), /\^\(FAIL\|SEEN\|HALT\|AGAIN\|/, 'the report names each');
 });
 test('on GitHub alone a failed browser group runs once more, and red twice is red', () => {   // 0.100.0: the runner itself, with made-up groups in place of the browser
   const os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twice-')), f = path.join(dir, 'b.js'), head = read('tests/browser.js').split('\nlet pw;')[0];
@@ -208,4 +208,23 @@ test('a price worked back from an hour: near to the minute, and the rules stay a
   const {price} = require('../tools/price.js'), x = R.SECTIONS[2], was = R.SECTIONS.map(x => x.at), r = price(2, .5); assert.ok(r.near && Math.abs(r.got - .5) <= 1 / 60 && r.now < .5 && r.exp > Math.log10(x.at), JSON.stringify(r)); assert.deepEqual(R.SECTIONS.map(x => x.at), was);
   const far = price(2, 3); assert.ok(far.near && far.exp > 2 * Math.log10(x.at), 'also far past twice the power of ten of today: ' + JSON.stringify(far));
   assert.equal(price(2, .01).near, false); assert.throws(() => price(0, 1)); assert.throws(() => price(2, 0)); assert.deepEqual(R.SECTIONS.map(x => x.at), was);
+});
+
+// 2026-12-31
+test('the button on GitHub deletes finished work branches alone, and only when somebody presses it', () => {
+  const y = read('.github/workflows/tidy-branches.yml'), run = require('child_process'), dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'tidy-')), far = path.join(dir, 'far.git'), near = path.join(dir, 'near'), bin = path.join(dir, 'bin');
+  assert.match(y, /\non:\n {2}workflow_dispatch:\n\n/); assert.match(y, /\n {8}run: bash tools\/tidy-branches\.sh\n/);
+  const env = {...process.env, PATH:bin + ':' + process.env.PATH, GITHUB_REPOSITORY:'a/b', GIT_AUTHOR_NAME:'t', GIT_AUTHOR_EMAIL:'t', GIT_COMMITTER_NAME:'t', GIT_COMMITTER_EMAIL:'t'}, git = (...a) => run.execFileSync('git', a, {cwd:near, env, stdio:'pipe'}).toString().trim(), tidy = (...a) => run.spawnSync('bash', [path.join(root, 'tools/tidy-branches.sh'), ...a], {cwd:near, env, encoding:'utf8'});
+  const left = () => git('ls-remote', '--heads', 'origin').split('\n').map(l => l.split('refs/heads/')[1]).sort().join(), gh = t => fs.writeFileSync(path.join(bin, 'gh'), '#!/bin/bash\n' + t, {mode:0o755});
+  try {
+    fs.mkdirSync(bin); fs.mkdirSync(near); run.execFileSync('git', ['init', '-q', '--bare', far]); git('init', '-q', '-b', 'main'); git('remote', 'add', 'origin', far); const add = m => git('commit', '-q', '--allow-empty', '-m', m);
+    add('one'); for (const b of ['claude/done', 'claude/asked', 'fallback/old', 'saves']) git('branch', b); add('two'); git('branch', 'claude/last'); git('checkout', '-q', '-b', 'claude/new'); add('three'); git('push', '-q', '--all', 'origin'); const all = left();
+    gh('exit 1'); assert.notEqual(tidy().status, 0); assert.equal(left(), all, 'without word of the open pull requests nothing goes');
+    gh('echo claude/asked'); assert.match(tidy('look').stdout, /finished branches: 2, staying: 2/); assert.equal(left(), all, 'looking deletes nothing');
+    const r = tidy(); assert.equal(r.status, 0, r.stderr); assert.equal(left(), 'claude/asked,claude/new,fallback/old,main,saves', r.stdout);
+  } finally { fs.rmSync(dir, {recursive:true}); }
+});
+test('GitHub\u2019s jobs use one version of each building tool, and Gradle\u2019s open store', () => {
+  const all = fs.readdirSync(path.join(root, '.github/workflows')).map(f => read('.github/workflows/' + f)).join('\n'), used = [...new Set([...all.matchAll(/uses: (\S+)/g)].map(m => m[1]))].sort();
+  assert.deepEqual(used, ['actions/checkout@v7', 'actions/setup-java@v6', 'actions/setup-node@v7', 'gradle/actions/setup-gradle@v6']); assert.equal(all.split('setup-gradle@').length, all.split('cache-provider: basic').length);
 });
