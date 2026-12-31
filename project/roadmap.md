@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-31 (0.111.0, small repairs). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-31 (0.112.0, the landing pop-up). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -17,8 +17,9 @@ Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are do
 
 ### Left from the small repairs (0.111.0)
 - **`farStop`**, a shaky browser check: red once on 2026-12-31, green since; none of 120 moments looked at would fail. Read SEEN if it comes back.
+- **Husks to spend** are missing in the list of what waits while automatic buying is off and their switch is on; every other thing is named then (seen in 0.112.0, older).
 - **A game that went back to an older build** while its slot is whole: the timed copies push out a newer one within two hours.
-- **Planted faults** in the rest of `js/app.js`: 2,044 places, about 36 s each. A first look at 11 in the way ahead: its own group of checks let 9 pass; other groups were not asked. 40 spread over the file: about 25 minutes.
+- **Planted faults** in the rest of `js/app.js`: 2,044 places, about 36 s each. In the way ahead 26 of 103 were tried (0.112.0; `landing-popup/wayfault.js`), 1 left, harmless. 40 spread over the file: about 25 minutes.
 
 ### 10. Phone and sound
 Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:

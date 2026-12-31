@@ -17,6 +17,7 @@ On GitHub `.github/workflows/tests.yml` runs all of it for every pull request (0
 `node tools/side.js [rules saves ...]` runs quick test files side by side. It knows only `test(name, () => ...)` and refuses anything else, so no test is passed over in silence.
 
 `node tools/mutate.js` plants faults in the rules and lists those no test caught. Since 2026-12-30 each fault meets the quickest test that reaches its place first and ends at the first failure; one that gets past those meets every other test as well. 40 faults: 4 min 16 s in place of 34 min 37 s, and on the 40 of 0.103.0 the same verdict as before on each. A test that takes 20 s and ten times its usual time longer is stuck and counts as a fault noticed; the report names those. Known harmless ones: Known harmless since 0.106.0: `S.pts > 0` as `>=` in `homeSpend`, which only saves a look when there is nothing to place.
+- in `wayAhead` (`js/app.js`), `<` against `<=` at `WAY_MAX`: it looks 20 s further than 6 hours (0.112.0);
 - in `read` (`js/app.js`), `>` against `>=` at 0 for the date of a copy of a later version: it is 0 either way (0.111.0);
 - in `siteRun`, `&&` against `||` and `>` against `>=` before `land`: `land` asks `canLand` again, and before the first landing there is no place to land at;
 - in `siteRun`, `W.wild > 0` against `>=` before the first fight is won: the fight has then begun with that very step, so `hit` is past 0; and `||` in place of its `&&`: the look is then taken at every step in place of the last one of a pulse, a second or two apart (0.97.0);

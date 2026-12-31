@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.111.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.112.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -1000,8 +1000,8 @@ const SEEDS_MS = 300000, seedsReady = S => S.trip.from < 0 || (S.trip.t[MARKS - 
 const seedsLeft = S => S.trial !== '' || S.told.seeds || !crossed(S) || !arrived(S) || S.trip.from < 0 || !S.trip.t[MARKS - 1] ? 0 : Math.max(0, S.trip.from + S.trip.t[MARKS - 1] + SEEDS_MS - S.ms);   // how long until the way down opens: the bar at the top counts it down (0.74.0)
 const groundOpen = S => farOpen(S) && (S.land.n > 0 || !!S.told.seeds);
 const landed = S => S.site.y > 0;
-// The first time she lands where and when the player says. After the Eddy she comes down by herself, once she is at Tessaly again with sap enough for orbit in one life
-const canLand = S => farOpen(S) && !landed(S) && crossed(S) && hiveLoose(S) && (S.land.n === 0 ? arrived(S) && groundOpen(S) : S.life.made >= ORBIT / sapU(S));
+// She never lands by herself (0.112.0, owner's pick; until then she did after the Eddy): each time the player says when, the first time also where. After the Eddy it can be once she is at Tessaly again and one life of this time through has made sap enough for orbit. Until then nothing down there runs
+const canLand = S => farOpen(S) && !landed(S) && crossed(S) && hiveLoose(S) && (S.land.n === 0 ? arrived(S) && groundOpen(S) : S.trip.sap || S.life.made >= ORBIT / sapU(S));   // trip.sap: a return takes the life, and the way down stays open
 function land(S, place){
   if (!PLACES.some(x => x.id === place) || !canLand(S)) return false;
   S.land.place = place; S.land.n++; S.site = newSite(1, Math.floor(S.ms / 1000)); return true;
@@ -1068,7 +1068,6 @@ function siteTick(S, auto){
 }
 // Every whole second since the last pulse, as at the Watch. In a stray turning the normal game rests, and so does the ground
 function siteRun(S, hold){
-  if (S.land.n > 0 && !landed(S) && canLand(S)) land(S, S.land.place);
   if (!landed(S)) return; const W = S.site, now = Math.floor(S.ms / 1000); let n = now - W.s; W.s = now;
   for (; n > 0 && !siteDone(S); n--) { siteTick(S, !hold); if (W.wild > 0 && W.hit === 0 || n === 1 && W.wild > 0) seeLook(S); }
   if (!W.q && siteDone(S)) W.q = Math.max(1, S.ms);
