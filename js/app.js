@@ -7,7 +7,8 @@ const K = {slot:i => 'seleneloop.slot.' + i, bak:i => 'seleneloop.bak.' + i, bad
   copy:(i, n) => 'seleneloop.copy.' + i + '.' + n, before:(i, n) => 'seleneloop.before.' + i + '.' + n, bad2:i => 'seleneloop.damaged2.' + i,   // since 0.31.0
   tales:i => 'seleneloop.tales.' + i,   // since 0.65.0: the stories of a slot that nobody has read yet
   seen:i => 'seleneloop.seen.' + i,   // since 0.86.0: what a slot has ever had, and what of it nobody has looked at yet
-  faq:'seleneloop.faq'};   // since 0.85.0: which questions of the FAQ this device knows, and which of them nobody has opened yet
+  faq:'seleneloop.faq',   // since 0.85.0: which questions of the FAQ this device knows, and which of them nobody has opened yet
+  tune:'seleneloop.tune'};   // since 0.114.0: which tune of the music played last, and at which place
 let storeOk = true, unread = false;   // unread: a read has failed since this was last set to false, which is something else than nothing being there
 const get = k => { try { return localStorage.getItem(k); } catch (e) { storeOk = false; unread = true; return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, put = (k, v) => { const ok = write(k, v); if (!ok) storeOk = false; return ok; };
@@ -29,11 +30,11 @@ function applySet(){ NOTATION = SET.num; freePace(SET.hid === 'on' && SET.fast =
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const OPEN = (...ids) => m => ids.every(id => roundOpen({tries:m.tries || {}}, id)), TOLD = id => m => m.log.includes(id);   // what a line waits for beyond its section: all these turnings open, or a story told
 const NEWS = [
+  {v:'0.114.0', x:[['The music has a tune for each part of the way, and they take turns.']]},
   {v:'0.113.0', x:[['In the first life, when another root opens, the points placed so far are laid anew evenly.', 1], ['With sounds on, those for story pop-ups and for feats have a switch each.']]},
   {v:'0.112.0', x:[['Selene lands on Tessaly only once that is confirmed, also after the Eddy.', 10], ['Until then nothing down there runs: no gathering and no forest, also in time away.', 10], ['The bar at the top says when a landing waits.', 10]]},
   {v:'0.111.0', x:[['On Tessaly the bar at the top says when the next hand is needed.', 10], ['Held down, Make goes on by itself on the Bark.', 2], ['A safety copy made by a newer version is known by its age.', 1]]},
-  {v:'0.110.0', x:[['Where the order of the last life ends, roots go on evenly by themselves.', 1], ['A root that opens for the first time has all of them laid anew, if they place themselves.', 1], ['Without an order yet, the K-7 automation shares K-7s out evenly.', 4]]},
-  {v:'0.109.0', x:[['On Tessaly nothing plants itself until the site has been whole once, all five years.', 10], ['A kind that is attuned is planted in rows: up to ten seeds at one tap.', 10], ['Once the site has been whole, every kind plants itself.', 10]]}
+  {v:'0.110.0', x:[['Where the order of the last life ends, roots go on evenly by themselves.', 1], ['A root that opens for the first time has all of them laid anew, if they place themselves.', 1], ['Without an order yet, the K-7 automation shares K-7s out evenly.', 4]]}
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -73,25 +74,47 @@ function sound(k){
     const n = playing = AC.createBufferSource(); n.buffer = b; const g = AC.createGain(); g.gain.value = soundVol(); n.connect(g).connect(AC.destination); n.onended = () => { if (playing === n) till = 0; hush(); }; quiet = till = performance.now() + b.duration * 1000; n.start();   // the end can come a little before till
   }).catch(() => { wish = ''; });
 }
-/* ----- music (0.68.0): one loop of 2 min 14, two rounds of it, then five quiet minutes ----- */
+/* ----- music (0.68.0): one loop of 2 min 14, two rounds of it, then five quiet minutes. Since 0.114.0 a loop for each place on the way ----- */
 // Off until switched on, and not fetched before that, so the offline list leaves it out. It has a sound part of its own: that one rests in the pauses and while the page is hidden, and is given back when the music is switched off
-const MUSIC = {f:'sounds/leaves.mp3', rounds:2, rest:300000, loud:.2, fade:4};
-let MC = null, vol = null, tune = null, air = null, airAt = 0, missed = -1e9;   // tune: the loop, ready to play. air: what plays now. airAt: when the pause ends. missed: when the file last did not come
+// Owner's pick of 0.114.0: a new place begins with its own tune, and after that the tunes of its act take turns. In a new place for `stay`, the tune of the old one fades out and that of the new one begins, also in a pause; so the Eddy, which carries her through several places in seconds, changes nothing
+const MUSIC = {f:{leaves:'sounds/leaves.mp3', current:'sounds/current.mp3', dark:'sounds/dark.mp3', watch:'sounds/watch.mp3', morning:'sounds/morning.mp3', build:'sounds/build.mp3', wild:'sounds/wild.mp3'},
+  acts:[['leaves'], ['current', 'dark', 'watch'], ['morning', 'build', 'wild']], rounds:2, rest:300000, loud:.2, fade:4, stay:60000};
+let MC = null, vol = null, tune = null, tuneName = '', air = null, airAt = 0, missed = -1e9;   // tune: the loop, ready to play, and tuneName: which one; only one is held at a time (47 MB). air: what plays now. airAt: when the pause ends. missed: when a file last did not come
+let tuneComes = false, airFades = false, tunePlace = '', tuneSince = 0;   // tuneComes: a file is on its way. airFades: what plays is on its way out. tunePlace: the place she is in, by its tune, and since when
+let tunePlayed = parse(get(K.tune)); if (!tunePlayed || typeof tunePlayed !== 'object') tunePlayed = {};   // at: the last place whose tune has had its turn; last: the tune that played last
+// The tune that belongs to where she is. In orbit before the landing the Long Current, on a site that is whole the first morning
+const tuneOf = S => !S || S.sec <= ACT1 ? 'leaves' : S.sec < TESSALY ? S.sec === ACT1 + 1 ? 'current' : S.sec < WATCH ? 'dark' : 'watch' : !landed(S) ? 'current' : S.site.y === 1 || siteDone(S) ? 'morning' : S.site.y < 4 ? 'build' : 'wild';
+function tuneNext(at){ const a = MUSIC.acts.find(x => x.includes(at)), i = a.indexOf(tunePlayed.last); return tunePlayed.at !== at || i < 0 ? at : a[(i + 1) % a.length]; }
+function tuneKeep(at, last){ if (tunePlayed.at === at && tunePlayed.last === last) return; tunePlayed = {at, last}; put(K.tune, JSON.stringify(tunePlayed)); }
 function musicReady(){   // at a tap, like soundReady; a tap also wakes music that a call has stopped
   if (SET.music !== 'on') return musicOff(); if (MC) return void musicStep(); if (!window.AudioContext || performance.now() - missed < 60000) return;
   let c; try { c = MC = new AudioContext(); } catch (e) { return; }
   vol = c.createGain(); vol.gain.value = musicVol(); vol.connect(c.destination);
-  airAt = 0; fetch(MUSIC.f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => c.decodeAudioData(b)).then(b => { if (MC === c) { tune = b; musicStep(); } }).catch(() => { if (MC === c) { musicOff(); missed = performance.now(); } });   // no music is no fault
+  airAt = 0; musicStep();
 }
-function musicOff(){ if (!MC) return; const c = MC; MC = vol = tune = air = null; c.close().catch(() => {}); }
-// Looks every second whether it should play or rest. A hidden page stops its clock, and it goes on from there
+function musicLoad(k){
+  const c = MC; tune = null; tuneName = k; tuneComes = true;
+  fetch(MUSIC.f[k]).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => c.decodeAudioData(b)).then(b => { if (MC === c) { tune = b; tuneComes = false; musicStep(); } }).catch(() => { if (MC === c) { musicOff(); missed = performance.now(); } });   // no music is no fault
+}
+function musicOff(){ if (!MC) return; const c = MC; MC = vol = tune = air = null; tuneName = tunePlace = ''; tuneComes = airFades = false; c.close().catch(() => {}); }
+// Looks every second whether it should play, change or rest. A hidden page stops its clock, and it goes on from there
 function musicStep(){
-  if (!MC || !tune) return; const c = MC;
-  if (document.hidden || !air && performance.now() < airAt) { if (c.state === 'running') c.suspend().catch(() => {}); return; }
-  if (c.state !== 'running') c.resume().catch(() => {}); if (air) return;
+  if (!MC) return; const c = MC, now = performance.now(), at = tuneOf(S);
+  if (document.hidden) { if (c.state === 'running') c.suspend().catch(() => {}); return; }
+  if (at !== tunePlace) { tunePlace = at; tuneSince = now; }
+  const moved = tunePlayed.at !== at && now - tuneSince >= MUSIC.stay;
+  if (air) {
+    if (c.state !== 'running') c.resume().catch(() => {}); if (!moved || airFades) return;
+    if (tunePlayed.last === at) return tuneKeep(at, at);   // it plays already, in its turn
+    const v = air.out.gain, t = c.currentTime; airFades = true; v.cancelScheduledValues(t); v.setValueAtTime(v.value, t); v.linearRampToValueAtTime(0, t + MUSIC.fade); air.stop(t + MUSIC.fade); return;
+  }
+  if (now < airAt && !(moved && tunePlayed.last !== at)) { if (c.state === 'running') c.suspend().catch(() => {}); return; }
+  if (tuneComes) return; if (!tune || tuneName !== tuneNext(at)) return musicLoad(tuneNext(at));
+  if (c.state !== 'running') c.resume().catch(() => {});
   const n = c.createBufferSource(), g = c.createGain(), t = c.currentTime + .05, end = t + MUSIC.rounds * tune.duration, v = g.gain;
   v.setValueAtTime(0, t); v.linearRampToValueAtTime(MUSIC.loud, t + MUSIC.fade); v.setValueAtTime(MUSIC.loud, end - MUSIC.fade); v.linearRampToValueAtTime(0, end);
-  n.buffer = tune; n.loop = true; n.connect(g).connect(vol); n.onended = () => { if (air === n) { g.disconnect(); air = null; airAt = performance.now() + MUSIC.rest; musicStep(); } }; air = n; n.start(t); n.stop(end);
+  n.buffer = tune; n.loop = true; n.out = g; n.connect(g).connect(vol); n.onended = () => { if (air === n) { g.disconnect(); air = null; airFades = false; airAt = performance.now() + MUSIC.rest; musicStep(); } }; air = n; n.start(t); n.stop(end);
+  tuneKeep(at, tuneName);
 }
 function setVol(k, v){   // while the slider is drawn: the page stays as it is, or the slider would be gone from under the finger
   SET[k] = OPT[k].includes(v) ? v : SET[k]; put(K.set, JSON.stringify(SET)); if (k === 'mvol' && vol) vol.gain.setTargetAtTime(musicVol(), MC.currentTime, .05);
@@ -1222,7 +1245,7 @@ function vMore(){
       ${ZOOMS ? fld('view', 'Display size', 'Everything smaller, pictures and buttons too, so that more fits. On this device.', OPT.view.map(v => [v, v + '%'])) : ''}
       ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
       ${row('sound', 'Sounds', soundText())}${loud('svol', 'sound', 'Volume of sounds')}${SET.sound === 'on' ? row('sstory', 'Sound for story pop-ups', '') + row('sfeat', 'Sound for feats', '') : ''}
-      ${row('music', 'Music', 'Calm and quiet, with leaves and drops. It plays for four and a half minutes, then rests for five. It stops while the game is out of sight.')}${loud('mvol', 'music', 'Volume of music')}</div>`,
+      ${row('music', 'Music', 'Calm and quiet, with a tune for each part of the way. It plays for four and a half minutes, then rests for five. It stops while the game is out of sight.')}${loud('mvol', 'music', 'Volume of music')}</div>`,
     news: newsHtml,
     app: () => `<div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without a yes.')}
       <div class="btns"><button class="btn" data-act="updcheck">Check now</button><button class="btn pri" data-act="updget">Get the update</button></div></div>`,
@@ -1717,5 +1740,5 @@ for (const e of ['click', 'keydown']) { addEventListener(e, soundReady, {passive
 for (const e of ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll']) addEventListener(e, wake, {passive:true, capture:true});
 addEventListener('scroll', () => { const n = performance.now(), first = n - scrolled > 300; scrolled = n; if (first) next(0); }, {passive:true});
 setInterval(step, TICK); setInterval(sure, 1000); setInterval(musicStep, 1000); setInterval(() => { if (!busy) guard(save); }, 15000); next(0); FAULT.up = true;
-window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, begin:id => ACT.begin(id), WHY, NEWS, OPEN, TOLD, goal, wayAhead, waiting, wayText, sapFrom, growFrom, canGrow, sapText, ABOUT, aboutText, helpsTo, get asleep(){ return asleep; }, get asks(){ return {open:!!asking, tapped:!!tapped, late}; }, say, set halted(v){ halted = v; }, set landAsks(v){ landAsks = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, air, missed, sounds:AC, loud:[soundVol(), musicVol()]}; }};   // for the browser checks
+window.K7 = {get S(){ return S; }, set S(v){ S = v; last = Date.now(); key = {}; trialWas = S.trial; }, tick, save, open, draw, go, SET, ship:shipState, get busy(){ return busy; }, shift(ms){ last -= ms; }, idle(ms){ woke -= ms; step(); }, trunk, mark, grew, get way(){ return way; }, begin:id => ACT.begin(id), WHY, NEWS, OPEN, TOLD, goal, wayAhead, waiting, wayText, sapFrom, growFrom, canGrow, sapText, ABOUT, aboutText, helpsTo, get asleep(){ return asleep; }, get asks(){ return {open:!!asking, tapped:!!tapped, late}; }, say, set halted(v){ halted = v; }, set landAsks(v){ landAsks = v; }, get music(){ return {at:MUSIC, c:MC, vol, tune, name:tuneName, air, fades:airFades, comes:tuneComes, played:tunePlayed, tuneOf, missed, sounds:AC, loud:[soundVol(), musicVol()]}; }};   // for the browser checks
 }

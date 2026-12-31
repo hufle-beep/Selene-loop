@@ -2,6 +2,18 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.108.0 (2026-12-30): everything by order
+Asked for: roots and K-7s placed in the order of last time, one a pulse, up to five; the button held down; husks and Tessaly from the dearest down; in stray turnings every automation earned anew. Pick: "1. Everything, as you wrote it" of https://claude.ai/artifact/Xd5SbpELbqWnzcqQphK22c; the two stories by Fable, "Version A of both"; the other lines: https://claude.ai/artifact/Mw3oifw8MV2yUu4oN54eGG.
+- **Roots** follow the order of the last life alone, one point a pulse for each level. Where it ends the points wait for a hand. Sharing evenly is gone.
+- **K-7s** go like root points: Place, Take 1 back, Take all back. Their automation follows the order of the last time through the Eddy. "Send here", "Move all" and sharing out are gone.
+- **Held down,** Place and Take 1 back go on: from 0.4 s on 10 a second, 30 after 1.6 s more.
+- **Tessaly** plants the dearest kind first, and footholds go the same way. Husks did already.
+- **Stray turnings** begin without any automation, and each is bought in there with sap. Rewards stay, and those at home are untouched. One that leaves nothing of a page sells no automation for it. The time a turning takes is no longer told beforehand.
+- **Measured, before and now:** Ember Crown always open 3.04 and 2.92 h; orbit by hand 6.99 and 6.68, returns by themselves 5.63 and 6.15; visits of 10 minutes at all hours 13.1 and 15.5, by day only 19.7 and 24.05 (averages of five starts), because she goes through the Eddy four times in place of three. Laying the roots anew by hand whenever one opens: Ember Crown at 2.3 h. Turnings take as long as before that way, up to 1.8 times as long without. The pinned times changed with the pick.
+- **Cold review:** eleven findings, all repaired: K-7s taken back just before a return hurried the next one; some that had worked elsewhere counted at the listening roots; an empty sap number on the page Automation in turnings; the advice for a first return in No memory; texts and leftovers.
+- **Planted faults:** 30 in the changed lines, 27 caught, three harmless (`tests/README.md`).
+- **Saves:** same version, four new entries (`posted`, `postPlan`, `back`, `out`), 58 to 246 bytes more. An older save's shares become an order. Old builds were not checked (owner).
+
 ## 0.107.0 (2026-12-30): one page each time, and new credits
 Asked for: the Eddy's lasting unlocks in the order the pages first open, in the end all of them; credits without the owner's other projects. Pick: "1. One page each time" of https://claude.ai/artifact/XbW28YKB7akZq5JnNuCpdB; the stories by Fable, "Yes, as shown"; credits "A, one paragraph".
 - **The order:** 1 all growths with Whorls, 2 Roots, 3 the Bark with its closed hull, 4 WARDEN with its studies, in every game. Then, at home once the hive is loose, by the times that count: 5 K-7s, 6 Grafts, 7 the Ember Crown, 8 the Watch, 9 the site on Tessaly, 60 the Eddy itself (before: 8, 14, 20, 28, 36, 45, 60).

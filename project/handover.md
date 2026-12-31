@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.113.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.114.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -15,7 +15,7 @@
 | `js/story.js` | the story moments |
 | `js/ship.js`, `js/ship-mesh.js` | the turning ship and the drifting rooms (WebGL); her shape |
 | `js/app.js` | screen, input, saving, the app's update check |
-| `sounds/` | the seven sounds and the music; how made: `more-sound/make-sounds.md` |
+| `sounds/` | seven sounds, seven tunes; how made: `more-sound/make-sounds.md`, `music-acts/` |
 | `css/`, `icons/` | look, fonts (with their licences), pictures (`css/art/`), icon |
 | `css/art.css`, `css/art/`, `tools/art/` | the painted look, its pictures, how to remake them; rules for new ones: `tools/art/README.md` |
 | `sw.js`, `manifest.webmanifest` | offline play and installing from the browser |
@@ -104,10 +104,10 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **Time away runs through the Long Dark** (0.100.0) once the Eddy's automation is bought. A test with a long absence in a young game needs `core:{}, coreSec:10`. Tests: `farStop`.
 
 ## The moving pictures
-`js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery); `inStep` moves them all in Selene's frames (0.101.0). All of it: `measured.md`.
+`js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery); `inStep` moves them all (0.101.0): `measured.md`.
 
 ## Sounds and music
-`sound(k)`, `heed`: `measured.md`. Switches `sstory`, `sfeat`. Tests: `sounds`.
+`sound(k)`, `heed`, `tuneOf` (a new place needs its tune): `measured.md`. Tests: `sounds`, `music`.
 
 ## The way ahead (0.69.0)
 - `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), `short` when more than one thing can hold it up, `hand` when it stands still without a tap (Tessaly, 0.111.0).

@@ -356,7 +356,7 @@ Visits that begin in the evening gain least on the way to orbit: the nights with
 
 ## Volume and music (from the handover, 0.89.0)
 - **Volume** (0.72.0): `SET.svol`, `SET.mvol`, `setVol`; each step of 10% is `LOUD_STEP` 2.4 dB (0.101.0), sounds counted from 100, music from 50; before it was the square of the share. Both at 100: peaks pass full by at most 0.9 dB, in under 0.001% of the samples (`phone-sound/sound.js`).
-- **Music** (0.68.0): `MUSIC`, `musicReady`, `musicStep`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `sounds/leaves.mp3` stays out of the list in `sw.js` for its size. Tests: `music`.
+- **Music** (0.68.0, 0.114.0): `MUSIC`, `musicReady`, `musicStep`, `musicLoad`, `musicOff`; `SET.music`, off at first. Its own `AudioContext`, two rounds and `rest`. `tuneOf` says which tune belongs to a place, `tuneNext` which one plays, `tunePlayed` (`seleneloop.tune`) whose turn it was. After `stay` in a new place the old one fades. One tune is held at a time. **A new place needs a line in `tuneOf`,** a new tune one in `MUSIC.f` and `acts`. The tunes stay out of the list in `sw.js` for their size. A tune that does not come leaves the music silent for a minute, then a tap asks again. How the options were worked out: `music-acts/how/`; how the files are made: `music-acts/go.py`. Tests: `music`.
 
 ## The Eddy, paid at a good time alone (from the handover, 0.90.0)
 - **Paid at a good time alone** (0.59.0, owner's pick): `winterPays`. Before Tessaly only the first time through sets core memories at any step, later ones when `winterDue` holds; a time that sets none leaves `S.buds`. So `winterDue` is a rule there, and `winterGain` can be 0.
