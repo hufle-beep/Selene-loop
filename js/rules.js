@@ -474,7 +474,7 @@ const autoOn = (S, id) => autoHas(S, id) && (AU[id].sw ? S[AU[id].sw] : !S.au.of
 function autoBuy(S, id){   // the first level turns its switch on
   if (!Object.hasOwn(AU, id) || !autoCan(S, id)) return false;
   S.life.sap -= autoCost(S, id); if (++S.au[id] > 1) return true;
-  if (id === 'grow') S.au.off = false; else S[AU[id].sw] = true; if (id === 'roots') rootsSeen.set(S, 0);   // a root that opened before the automation was there counts as new to it
+  if (id === 'grow') S.au.off = false; else S[AU[id].sw] = true;
   return true;
 }
 // The automation of the automations: at every pulse one level of each there is sap for, from the dearest to the cheapest. What it buys starts switched on, as by hand; one switched off stays off
@@ -947,13 +947,12 @@ function planNext(S, alone){   // alone: only what the order says
   const key = x => S.life.graft[x.id] + (x.late ? ORDER_MAX : 0);
   return GRAFTS.reduce((a, x) => !x.last && graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || key(x) < key(a)) ? x : a, null) || (GRAFTS.every(x => x.last || S.life.graft[x.id] >= x.max) && GRAFTS.find(x => x.last && graftAuto(S, x.id) && S.life.graft[x.id] < x.max)) || null;   // the root without a last level once every other is full
 }
-// Has a root opened that has never been open before, and that neither the order nor this life has a place for? Asked at every pulse the automation works. Which were open the last time is not in the save: it is only a moment, and
-// a root left out on purpose stays out. A game just loaded takes those open now as known. While there are fewer points than roots it waits, or the new one could go without
-const rootsSeen = new WeakMap(), firstOpen = (S, x) => x.ret ? !S.winters : (x.sec || 0) > S.coreSec;
-function rootNew(S, open){
-  const was = rootsSeen.get(S); if (was === open) return false; if (was === undefined) { rootsSeen.set(S, open); return false; }
-  const has = id => S.plan.includes(id) || S.life.order.includes(id), l = GRAFTS.filter((x, i) => !x.last && !x.late && open >> i & 1), fresh = (S.plan.length || S.life.order.length) && l.some(x => !(was >> GRAFTS.indexOf(x) & 1) && firstOpen(S, x) && !has(x.id));
-  if (fresh && rootMay(S) < l.length) return false; rootsSeen.set(S, open); return !!fresh;
+// Is a root open for the first time that neither the order nor this life has a place for? Then all are laid anew, which gives it one, so this answers yes until it has. Worked out from the save alone, or a game loaded in between would
+// play on differently (cold review of 0.110.0). So an order by hand that leaves out a root new in this time through is laid anew too, and from the next time through on it stays. While there are fewer points than roots it waits, or the new one could go without
+const firstOpen = (S, x) => (x.sec || (x.ret ? 4 : 0)) > S.coreSec;   // returns open in the Gardens
+function rootNew(S){
+  const L = S.life; if (!S.plan.length && !L.order.length) return false; const l = GRAFTS.filter(x => !x.last && !x.late && graftAuto(S, x.id));
+  return l.some(x => firstOpen(S, x) && !L.order.includes(x.id) && !S.plan.includes(x.id)) && rootMay(S) >= l.length;
 }
 // The switch turned on: what was placed past the order of the last life stays as far as there are points
 function layRoots(S){
@@ -970,9 +969,8 @@ function freeCoal(S){
 }
 function followPlan(S, n, alone){
   const L = S.life; let open = 0; for (let i = 0; i < GRAFTS.length; i++) if (graftAuto(S, GRAFTS[i].id)) open += 1 << i;
-  if (!alone && rootNew(S, open)) { n = L.order.length + S.au.roots; S.plan = []; clearGrafts(S); }
   if (!alone && planDone.order === L.order && planDone.n === L.order.length && planDone.plan === S.plan && planDone.open === open) return;
-  freeCoal(S);
+  freeCoal(S); if (!alone && rootNew(S)) { n = L.order.length + S.au.roots; S.plan = []; clearGrafts(S); }
   for (; n > 0 && graftPts(S) >= 1; n--) { const x = planNext(S, alone); if (!x) { if (!alone) Object.assign(planDone, {order:L.order, n:L.order.length, plan:S.plan, open}); return; } graft(S, x.id); }
 }
 function shareRoots(S){   // one point at a pulse for each level of the automation
@@ -1182,7 +1180,7 @@ const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // th
 // g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
 function takeUp(S, g, rest){
   const o = {at:S.at, run:S.run + g.run, due:S.due + g.due, ...(!S.pace && {pace:0})}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
-  Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was}); rootsSeen.delete(S);
+  Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was});
 }
 const roundOpen = (S, id) => TI[id].needs.every(k => S.tries[k] !== undefined);
 const counts = (id, k) => id !== k && !(TI[id].page && TI[k].page === TI[id].page);   // does k, once won, count inside the challenge id?

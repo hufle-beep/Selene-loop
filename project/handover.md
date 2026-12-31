@@ -141,7 +141,7 @@ How it works: `measured.md`. Every bowl of its picture is taken.
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `graftAuto` is what the switch may place: every open root, without the Ember root while the lit tree waits for the codes (`fireRests`).
-- **By order** (0.108.0): `S.life.order`, kept as `S.plan` (`endLife`; with returns by themselves it only grows, `keepPlan`). `shareRoots` lays `S.au.roots` points a pulse (`followPlan`, `planNext`; `planDone`: nothing left to lay). **Past its end evenly, `late` ones last; a root open for the first time lays all anew** (0.110.0, owner): `rootNew`, `rootsSeen` (not saved).
+- **By order** (0.108.0): `S.life.order`, kept as `S.plan` (`endLife`; with returns by themselves it only grows, `keepPlan`). `shareRoots` lays `S.au.roots` points a pulse (`followPlan`, `planNext`; `planDone`: nothing left to lay). **Past its end evenly, `late` ones last; a root open for the first time lays all anew** (0.110.0, owner): `rootNew`, from the save alone.
 
 ## Without a last level, after orbit (0.51.0, 0.52.0)
 Plumb root `below`, study `sum`: `measured.md`.

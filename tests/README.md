@@ -65,6 +65,7 @@ On GitHub `.github/workflows/tests.yml` runs all of it for every pull request (0
 - in `shareRoots`, `&&` against `||` in the question for a root that has to give its points up: `followPlan` asks the same again, the question only saves time (0.108.0);
 - in `siteTick`, among the kinds that plant themselves, `<` against `<=` at the last level and `||` in place of either `&&`: `plantSite` asks all of it again (0.108.0, 0.109.0);
 - in `huskBest`, `<` against `<=` for a full upgrade: it can't be bought, so it is passed over all the same, and the 300 states tried name the same one; `n < TRY_MAX` or one second more; `+ 1` against `+ 2`: all three count one more alike; `>` against `>=`: which of two that carry equally far is named.
+- in `autoSpend`, `>` against `>=` at 0 core memories: there is nothing to place, the question only saves time (0.110.0);
 - in `freeCoal`, `more > 0` against `>= 0`: with 0 the plan is copied and nothing added;
 
 `node tools/pastsaves.js <commit> [minutes]`, when the save format changed: every build in the history plays its own test saves on by its own rules, and today's rules load what it wrote; what does not load, breaks or comes out different from `<commit>` is listed. Needs the full history (`git fetch --unshallow`).

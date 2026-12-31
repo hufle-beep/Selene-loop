@@ -10,7 +10,9 @@ Asked for: the four loose ends of the new automation. Pick: "1. Everything runs 
 - **Measured, before and now:** visits of 10 minutes by day 22.4 and 18.4 h (24 starts), at all hours 16.1 and 13.2; of 3 minutes from 8:00 28.1 and 25.1. Always open by herself 6.12 and 5.43, by hand 6.68 and 6.87 (three times through in place of four; 6.06 and 5.41 for a hand that returns when advised). Six turnings without a hand 6.78 and 5.59 on average. All five parts at 40% with the roots laid by hand 9.02 and 9.6. Late saves after 24 h: 1e453.0 and 1e452.6 on average, the worst 1e439.5 and 1e449.8, the best 1e460.7 and 1e455.6.
 - **Left:** before the first return moving points by hand still brings the Ember Crown at 2.28 h in place of 2.86.
 - **Saves:** same version, no new entry.
-REVIEW
+- **Old saves:** all 51 test saves load. Played on for 8 hours by both builds 5 come out the same, 43 further along, 3 slightly behind: `v1-door` 1e54.3 to 1e54.2, `v6-plumb` 1e451.6 to 1e450.2 and `v7-sum` 1e450.5 to 1e448.1, the late ones because the dearest place no longer gets every core memory. A running game in which an open root has no place in the order has its roots laid anew at the first pulses.
+- **Cold review:** one high finding, repaired: which roots had opened was noted in memory alone, so a loaded game played on differently from an open one; now it is worked out from the save. Medium: the help said an order by hand always stays. It is told as it is: an order without a place for a new root is laid anew, also when the last life ended before it came to that root. A second look at the repair found the first gone.
+- **Planted faults:** 32 of 35 places, 30 caught, 1 harmless (`tests/README.md`), 1 with a new test.
 
 ## 0.109.0 (2026-12-31): Tessaly by hand first
 Asked for: "no automation until The site has been built fully once, the full 5 years cycle". Pick: "A. By hand, in rows of up to 10" of https://claude.ai/artifact/FfQTSbWYXMUi4q2rdPnNps; six stories by Fable, "The suggested mix" (`tessaly-by-hand/first-look.md` in the shared folder).
