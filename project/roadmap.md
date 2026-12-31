@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-31 (0.110.0, everything runs on by itself). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-31 (0.111.0, small repairs). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -9,20 +9,16 @@ Last updated: 2026-12-31 (0.110.0, everything runs on by itself). Finished steps
 ## For the owner, at any time
 - **The finished work branches** were deleted on 2026-12-31 (112, GitHub run 52874671557). Branches made since then need another press of "Delete finished branches" on GitHub's page Actions; Claude's own machine may not delete branches there. `main`, `saves` and the fallback branches stay.
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.101.0, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). Holding Place and Take 1 back for roots and K-7s (0.108.0) was only tried with a mouse and with touch in Chrome. The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
+- **The test on a real phone:** battery and heat after 0.101.0, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). Holding the button for roots and K-7s works (owner, 2026-12-31). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 - **A playthrough from the beginning** (owner, 2026-12-30), with free speeds (0.102.0). What feels slow, dull or unclear becomes options.
 
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
-### Next push: small repairs, options first, before the colonists
-- **The goal bar on Tessaly** (cold review of 0.109.0; so in year one before): while rows grow and nothing waits for a tap it reads "More than 6 hours away", without saying that the year needs a hand.
-- **Free speeds with automatic buying off:** the goal line and a question still speak of stored time; beginning a stray turning sets the speed to 1× without a word, as stored time does.
-- **The speeds over the count of rings at 900 px** (older than 0.104.0): on a window about that wide the unfolded speeds cover the end of "98 of 109 rings"; folded, as they are since 0.105.0, they don't. Moving them lower does not cure it.
-- **Time away takes 10 to 45% longer to work out** in late saves since 0.103.0 (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
-- **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
-- **Shaky browser checks, the cause:** `watching` (a husk is spent by itself), `farStop` and `pause` (once on 2026-12-31, her picture at 1,280 px). `autos` and `panels` should be cured with 2026-12-31. Since 2026-12-31 the line SEEN in GitHub's log says what the page showed; read those first. It can be the game. `pause` also: "her picture stands still at 390 m" (once in four full runs of 0.109.0, green alone).
-- **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: 2,044 places, about 36 s each. None tried yet.
+### Left from the small repairs (0.111.0)
+- **`farStop`**, a shaky browser check: red once on 2026-12-31, green since; none of 120 moments looked at would fail. Read SEEN if it comes back.
+- **A game that went back to an older build** while its slot is whole: the timed copies push out a newer one within two hours.
+- **Planted faults** in the rest of `js/app.js`: 2,044 places, about 36 s each. A first look at 11 in the way ahead: its own group of checks let 9 pass; other groups were not asked. 40 spread over the file: about 25 minutes.
 
 ### 10. Phone and sound
 Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:

@@ -1,6 +1,10 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0, 0.109.0, 0.110.0 and after 0.108.0: what older builds up to 0.65.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0, 0.109.0, 0.110.0, 0.111.0 and after 0.108.0: what older builds up to 0.65.0 do with a newer save.
+
+**Going back past 0.90.0:** nothing is lost. The save is the same; the listening roots bring only echoes again, and three third turnings hold only their own part back. In one of those still under way the second part may be filled again, but levels that 0.90.0 cut on loading stay gone.
+
+**Going back past 0.89.0:** nothing is lost. The save is the same.
 
 **Going back past 0.88.0:** nothing of the game is lost. The save has the same version; an older build shows the years in the Ship log as it did before and drops those kept, and they don't come back.
 

@@ -2,6 +2,17 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Small repairs (0.111.0, 2026-12-31)
+Pick "1. All real repairs" of https://claude.ai/artifact/Um7sp7dpTL76fxVK8jgGqp. What is left stands in the roadmap. As it stood there:
+
+- **The goal bar on Tessaly** (cold review of 0.109.0; so in year one before): while rows grow and nothing waits for a tap it reads "More than 6 hours away", without saying that the year needs a hand.
+- **Free speeds with automatic buying off:** the goal line and a question still speak of stored time; beginning a stray turning sets the speed to 1× without a word, as stored time does.
+- **The speeds over the count of rings at 900 px** (older than 0.104.0): on a window about that wide the unfolded speeds cover the end of "98 of 109 rings"; folded, as they are since 0.105.0, they don't. Moving them lower does not cure it.
+- **Time away takes 10 to 45% longer to work out** in late saves since 0.103.0 (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
+- **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
+- **Shaky browser checks, the cause:** `watching` (a husk is spent by itself), `farStop` and `pause` (once on 2026-12-31, her picture at 1,280 px). `autos` and `panels` should be cured with 2026-12-31. Since 2026-12-31 the line SEEN in GitHub's log says what the page showed; read those first. It can be the game. `pause` also: "her picture stands still at 390 m" (once in four full runs of 0.109.0, green alone).
+- **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: 2,044 places, about 36 s each. None tried yet.
+
 ## After the new automation (0.110.0, 2026-12-31)
 Pick "1. Everything runs on by itself" of https://claude.ai/artifact/KKXQytZPq8m212doBPzB9M. As it stood in the roadmap:
 

@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.110.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.111.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -1177,9 +1177,9 @@ function setOrder(S, n){ if (!EDDY_BY.includes(n) || !orderOpen(S)) return false
 function placeAll(S){ coreShare(S); if (S.land.pts > 0) groundShare(S); }   // the Eddy by itself: what it sets places itself, footholds too
 function turnNext(S, on){ S.autoNext = on; if (S.beside.length && turnWon(S)) S.beside[0].autoNext = on; }
 const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // the normal game, whichever of the two is open
-// g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
+// g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player. A free speed too, like Pause (0.111.0, owner's pick): it takes nothing from the store. A speed that does rests at 1×, and so does a free one where automatic buying is off, or nothing would buy there with nobody looking
 function takeUp(S, g, rest){
-  const o = {at:S.at, run:S.run + g.run, due:S.due + g.due, ...(!S.pace && {pace:0})}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
+  const o = {at:S.at, run:S.run + g.run, due:S.due + g.due, ...(!S.pace ? {pace:0} : PACE_FREE && g.buy && {pace:S.pace})}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
   Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was});
 }
 const roundOpen = (S, id) => TI[id].needs.every(k => S.tries[k] !== undefined);
@@ -1206,10 +1206,10 @@ function giveUp(S){
 }
 // Orbit: all core memories set in it, with those one more time through the Eddy would set, go to the normal game, as far as they are more than in the best try so far
 function trialDone(S){
-  const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters, buy = S.buy; goHome(S);
+  const id = S.trial, set = coreSum(S) + S.pts + winterGain(S), ms = S.ms, eddy = S.winters, buy = S.buy, pace = S.pace; goHome(S);
   const w = S.tries[id] || {n:0, set:0, ms:Infinity, eddy:0}, pay = Math.max(0, set - w.set);
   S.pts += pay; S.tries[id] = {n:w.n + 1, set:Math.max(w.set, set), ms:Math.min(w.ms, ms), eddy:w.eddy + eddy, pay, last:ms, news:true};
-  setFree(S); if (orderOn(S)) placeAll(S); const x = S.autoNext && nextTurn(S); if (x && beginTrial(S, x.id)) S.buy = buy;   // the switch for automatic buying holds on, because nobody may be there to set it. The win is told of from the normal game's list, also while the next one runs
+  setFree(S); if (orderOn(S)) placeAll(S); const x = S.autoNext && nextTurn(S); if (x && beginTrial(S, x.id)) { S.buy = buy; if (PACE_FREE && pace) S.pace = buy ? pace : 1; }   // a free speed goes by this switch too, whatever home's says. The switch for automatic buying holds on, because nobody may be there to set it. The win is told of from the normal game's list, also while the next one runs
 }
 // Stored time (owner's pick, 2026-12-23). What is put aside waits, up to BANK_MAX; returns what did not fit.
 function storeTime(S, ms){ const x = Math.min(Math.max(0, Math.round(ms)), Math.max(0, BANK_MAX - S.bank)); S.bank += x; return Math.max(0, Math.round(ms)) - x; }

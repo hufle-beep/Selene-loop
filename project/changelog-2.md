@@ -2,6 +2,26 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## Checks alone, still 0.104.0 (2026-12-30): a shorter wait
+Asked for: less waiting, and no error let through for it. Pick: "A: 1+2+3". The game is the same.
+- **Planted faults** (`tools/mutate.js`): 40 in 4 min 16 s, before 34 min 37 s. A fault meets the quickest test that reaches its place first and ends at the first failure. What gets past those meets every other test. The same verdict on the 40 of 0.103.0 as the old way.
+- **Quick tests** (`tools/side.js`): 77 to 83 s, before 137. Four processes, each taking the next test when it is free. The same tests, and one that can't be read, ends its process or goes missing is red.
+- **GitHub checks at the same time** as the full check here. `main` waits for both on the same commit (rule 4 in `CLAUDE.md`).
+- **Left as it is:** the browser half, 364 s with all four cores full.
+- **Found:** of all 154 places changed by 0.103.0 the rules and save tests let 23 pass; its sample held one of them. `roadmap.md`.
+- **Tests:** two new ones, for both tools on a small made-up project; each fails when a safeguard is taken out.
+
+## 0.104.0 (2026-12-30): Pause stands still
+Asked for: "the pause should actually pause, not switch to 1* speed, please." Pick: "Stands still, time is stored".
+- **Pause is a button of its own,** always over her picture, in the same corner with and without speeds, scrolled or not. Before, it set 1×, and with nothing stored there was none.
+- **Paused, nothing moves:** no pulse, no sap, and her picture and the glows stand as well. The time that passes goes into the store, up to 48 hours, also behind a pop-up and with the game closed, whatever is set for time away. What goes past that is lost. The line under the goal says so. Buying and placing by hand still work.
+- **The same button goes on at 1×,** a speed goes on at that speed.
+- **Pausing stored time or time away** keeps the rest, as before, and she stands still after it.
+- **Width:** seven buttons of 44 px at 390 and 360 px, 39 px each at 320, 38 on a phone on its side and on screens of 900 to 1,199 px. Where a device can't draw her picture, the button has a row of its own.
+- **Saves:** `pace` 0, the version stays. Older builds read it as 1×.
+- **Cold review:** one medium, five low, all repaired: a tap after a long standstill counted the time before it as the other state; the pause was lost when the page closed during a catch-up; two texts spoke against each other; help on turnings; Pause was missing or silent while time away with a full store is worked out; the help now says that using stored time at once ends the pause.
+- **Tests:** a new group `pause` on six screen sizes, two new rules tests. Planted faults: 10 of 10 caught. Full check: 514 quick checks and 4,353 browser checks in 72 groups, 696 s, all green. The run before it found the speeds too narrow on wide screens and older checks that counted help questions; both set right.
+
 ## 0.103.0 (2026-12-30): automations bought with sap
 Asked for like the automation in CIFI. Pick: "1. Early, echoes and returns first"; the page and the texts after a first look ("Yes, with Fable's versions").
 - **Nothing runs by itself before the first return.** Then Grafts gets a second page, Automation. Nine automations, each bought once with sap by a tap: growths 1e4, Roots 1e6, echoes 1e8, returns 1e10, deadwood 1e14, studies 1e29, K-7s 1e46, the Eddy 1e117, husks 1e161. They stay through returns and the Eddy, each with a switch.

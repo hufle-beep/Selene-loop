@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.110.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): options for small repairs. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.111.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -110,7 +110,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 `sound(k)`, `heed`: `measured.md`. Tests: `sounds`.
 
 ## The way ahead (0.69.0)
-- `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), and `short` when more than one thing can hold it up.
+- `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), `short` when more than one thing can hold it up, `hand` when it stands still without a tap (Tessaly, 0.111.0).
 - The time holds until a tap changes something: `changed`; taps that only look stand in `IDLE`. An error there takes the time alone (`way.off`).
 - `ready` (the dots), `waiting`, `switchesOff`: a new switch or a new thing to spend gets a line there. Tests: `ahead`.
 
@@ -126,8 +126,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 4. If `js/rules.js` changed: `node tools/mutate.js --changed <last push>`, about 5 minutes for 40. If rules, balance or saves changed: a cold review from `review-checklist.md`.
    **Ask the owner first whether old saves matter** (rule 4 in `CLAUDE.md`). On a yes: `node tools/oldsaves.js <last push>` lists the test saves that come out different; look at each BEHIND.
    **Before and after a balance change** (0.94.0): `node tools/balance.js`, about 3 minutes: all fights with all layouts, first times, sources of sap, everything left out in turn. A new factor in `sapMult` or `allV` gets a line in its `factors`. `node tools/price.js <section> <hours>` finds the price for an hour.
-   **On a yes, and if the save format changed** (0.91.0): `node tools/pastsaves.js <last push>` loads saves from every past build and lists what comes out different (needs the full history: `git fetch --unshallow`). If the part of `js/app.js` that keeps saves changed: `node tools/mutateapp.js`, half a minute for all of it.
-5. The branch and its pull request go up with step 2. Wait until `tests` is green there (`tests.yml`, 7 minutes: quick tests, the app's own, old saves unless skipped, browser checks on six machines), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
+   **Saves of the last ten builds** (owner, 2026-12-31): `tools/pastsaves.js`, in `check.sh` and on GitHub when the rules changed; needs `git fetch --unshallow`. If the part of `js/app.js` that keeps saves changed: `node tools/mutateapp.js`, half a minute for all of it.
+5. The branch and its pull request go up with step 2. Wait until `tests` is green there (`tests.yml`, 7 minutes: quick tests, the app's own, past saves unless skipped, browser checks on six machines), and merge it with a merge commit; Claude merges a picked push itself. GitHub then builds the app in a few minutes and moves the fixed download link to it.
 
 ## The app
 - Id `io.github.hufle.seleneloop`; neither the id nor the key may ever change.
@@ -155,7 +155,7 @@ Plumb root `below`, study `sum`: `measured.md`.
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
 - `pulse` counts `S.tp` up to `tendReq`, then one more K-7 lands in `S.free`. **They go like root points** (0.108.0, owner): `postK7`, `unpostK7`, `clearCrew`; `S.posted` is the order, a digit for each; `crewFlow` follows `S.postPlan` (`crewNext`; without one evenly, `CREW_LATE`), the order of the last time through (`postOrder`). Taking back must never pay: `S.back`, `S.out`, `S.late` (`station`). The sap lines, root beds, listening roots (`tends`) and Pod reserve make new K-7s grow faster (`tendHelp`). `S.crew`: how many work at each of `POSTS`; no return takes one away.
-- **Held down** (`HOLDS` in `app.js`): `gripStep` repeats Place and Take 1 back for both pages.
+- **Held down** (`HOLDS` in `app.js`): `gripStep` repeats Place and Take 1 back for both pages, and Make on the Bark (0.111.0).
 
 ## The kindling (0.22.0)
 Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.

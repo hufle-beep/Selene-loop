@@ -15,7 +15,7 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
-# Four jobs do the work side by side: the quick tests, the old saves in four parts (0.84.0), the app's own code (0.87.0) and the browser checks on six machines (0.100.0). "tests" comes last and is green only when every one of them is:
+# Four jobs do the work side by side: the quick tests, the saves of the last ten builds (2026-12-31), the app's own code (0.87.0) and the browser checks on six machines (0.100.0). "tests" comes last and is green only when every one of them is:
 # it runs always, because GitHub takes a required job that was skipped for a passed one.
 jobs:
   quick:
@@ -33,13 +33,9 @@ jobs:
         run: bash tools/check.sh quick
 
   saves:
-    name: Old saves, part ${{ matrix.part }} of 4
+    name: Saves of the last ten builds
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,17 +46,16 @@ jobs:
           node-version: '22'
 
       # Only when the rules changed. A difference is shown and stops nothing; a save that no longer loads does
-      - name: Old saves under the old and the new rules
+      - name: Do the saves of the last ten builds load, and what comes out different
         if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
-          PART: ${{ matrix.part }}
         run: |
           if git diff --quiet "$BASE" HEAD -- js/rules.js js/story.js; then echo "The rules did not change."; exit 0; fi
           # The owner is asked before each push whether old saves matter; on a no a commit message says so (2026-12-30)
           if git log "$BASE"..HEAD --format=%B | grep -qx "Old saves: skip"; then echo "Skipped, as the owner decided for this push."; exit 0; fi
           set -o pipefail
-          node tools/oldsaves.js "$BASE" 8 "$PART/4" | tee -a "$GITHUB_STEP_SUMMARY"
+          node tools/pastsaves.js "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
 
   app:
     name: The app's own code
