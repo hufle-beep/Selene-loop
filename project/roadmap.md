@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-31 (0.112.0, the landing pop-up). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-31 (0.113.0, the last push before the colonists). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -15,16 +15,17 @@ Last updated: 2026-12-31 (0.112.0, the landing pop-up). Finished steps: `roadmap
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
-### Left from the small repairs (0.111.0)
-- **`farStop`**, a shaky browser check: red once on 2026-12-31, green since; none of 120 moments looked at would fail. Read SEEN if it comes back.
-- **Husks to spend** are missing in the list of what waits while automatic buying is off and their switch is on; every other thing is named then (seen in 0.112.0, older).
-- **A game that went back to an older build** while its slot is whole: the timed copies push out a newer one within two hours.
-- **Planted faults** in the rest of `js/app.js`: 2,044 places, about 36 s each. In the way ahead 26 of 103 were tried (0.112.0; `landing-popup/wayfault.js`), 1 left, harmless. 40 spread over the file: about 25 minutes.
+### Next push: thinner, quicker tests
+Owner, 2026-12-31: "it's nonsense to wait two hours for a change that takes 5 minutes". Thin and revise the whole set of checks; options first. The music comes after it.
+
+### Left from 0.113.0
+- **Planted faults** in the rest of `js/app.js`: 2,186 places, about 2 minutes each. 40 spread over the file tried, 10 had slipped through and have a test now (`before-colonists-2/faults.js`) and 26 in the way ahead (0.112.0).
+- **`farStop`** is closed: nothing left to repair (changelog). Read SEEN if it comes back.
 
 ### 10. Phone and sound
 Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:
 - **Own refresh rate** (Q34): Smooth, Calm, Saving. Saving with a rest after 15 seconds: 2.4% of the processor in five untouched minutes, in place of 9.0; 155 px in Settings.
-- **A switch for each sound:** two, for feats and stories, cover 72% and add 116 px; all seven 406. **Music for each act:** 1.6 MB a track, made on the owner's computer. **Music that changes with the game:** muffled in the Eddy costs nothing measurable; needs the owner's ear.
+- **Sounds:** two switches, for feats and stories, are built (0.113.0); one for each of the seven would take 406 px. **Music for each act** (owner, 2026-12-31): six tracks for Acts II and III picked by ear, take 1 of each (`_s22`), https://claude.ai/artifact/EGQ9ZZtxHcMGMNuRiRVuxg; 1.6 MB a track, files and notes in `music-acts/`. How they play is open, options first; a push of its own. **Music that changes with the game:** muffled in the Eddy costs nothing measurable; needs the owner's ear.
 - **Android 16 and the back button:** `targetSdk` 34 can be installed up to Android 17 (24 is the least), so nothing presses. From 36 on Android stops asking at Back (`onBackPressed`) and forces the page under the status bar. A test holds the number until then.
 
 ### 11. The colonists wake, the last stretch of Act III
@@ -58,8 +59,7 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 - **The end of the story:** W9, W24, W25, W31, W32, meanwhile elsewhere (V6: year 120 alone is safe to tell), her own chronicle (V8: 17,400 characters more in the save), a line at a crossing (V7).
 
 ## Open since 0.110.0, options later
-- **The first life by hand:** moving points out of the Sapwood and Deep roots brings the Ember Crown at 2.28 h in place of 2.86, before any automation is for sale.
-- **Which place of the core is worth most in orbit:** after a day late saves with uneven places stood between 1e439.5 and 1e460.7.
+- **Which place of the core is worth most in orbit:** in trials with all memories laid anew, the Seedling Vaults, the Ember Crown and the place that strengthens everything. Kept 4 to 6 levels ahead they gave 4 to 12 powers of ten. Not picked for 0.113.0.
 
 ## Ideas without a step
 Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought little when measured, or need the owner's word.

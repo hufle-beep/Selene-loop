@@ -2,6 +2,29 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.106.0 (2026-12-30): every automation in one place, and the chart on Tessaly
+Asked for: automations that buy themselves after the first Eddy, the Eddy's points shared out the same way, all automations under one tab, the chart on Tessaly's page. Pick: "2. After the Eddy, weak held back" of https://claude.ai/artifact/NBBLGdQkFeDGuR9bpRSvJZ; texts by Fable and the pages, "Yes, as shown".
+- **Automations** (1e12 sap, once, after the first time through the Eddy): at every pulse one level of every other automation there is sap for, the dearest first. What it buys starts switched on, the Eddy's too; one switched off stays off.
+- **Core memories** (1e20 sap, once, the same moment): a round at every pulse, one level of each place, the dearest first. The Galleries, the Heartwood and Turnover stay 4 levels behind. The button on the Eddy's page places by the same order. Stray turnings keep the old one.
+- **One tab:** every switch stands under Grafts, Automation, in stray turnings too, with the Eddy by order, Tessaly's buildings and automatic buying. The pages they left have a button that leads there. A finished automation is a short row.
+- **The chart** opens Tessaly's page, from the edge of the system on. After the landing the site comes first and the chart is its second half.
+- **Measured:** orbit always open 6.28 h (6.16 before), by herself 5.62 (5.57), visits of 10 minutes 13.13 and of 3 minutes 25.12 as before. Always open she goes three times through the Eddy, before four; the pinned time changed with the pick.
+- **Old saves:** 45 of 49 play on as before for 8 hours. Four late ones differ, because points that come a few at a time now go to the dearest place: 1e448.9 to 1e457.0, 1e450.2 to 1e453.0, 1e448.1 to 1e451.0, and one behind, 1e448.7 to 1e437.8. Open in `roadmap.md`.
+- **Saves:** four new entries (`autoAll`, `autoCore`, `au.auto`, `au.core`), the version stays. Older games have neither automation yet.
+- **Cold review:** nothing lost or paid twice; four medium and seven low on the pages. Nine repaired, two follow from the pick. The browser checks found one more: a game from before 0.103.0 that has not returned yet could not reach its switches.
+- **Not checked:** saves played by every past build; the owner starts a new game and skipped it. From now on that is asked before each push (rule 4 in `CLAUDE.md`), and GitHub skips it too.
+- **Tests:** three new for rules and saves, a new test save (`v2-autobuy`), and most browser groups know the new places.
+
+## 0.105.0 (2026-12-30): studies like a library
+Asked for: before its automation research stops once a level is done, and the points wait; a page like CIFI's research, a library in our own look; speeds that unfold to the side. Pick: "1. The full library".
+- **Research stops after every level** in the normal game until the Studies automation is bought. With visits orbit stays at 13.13 h, always open 5.62 (before 5.63). The pinned bot times stay.
+- **Waiting points stay through a return**, everywhere. Before, a return with ten minutes every three hours threw away 417,000, about nine tenths of all until then. Eight stray turnings take exactly as long as before. The Eddy still takes them. While research is shut or left alone in a turning, points of several returns can gather and be spent at once afterwards.
+- **Study all that can be paid:** whole levels, the one that needs the least first; the cheapest study goes on with the rest. Not offered while Move on by itself is on.
+- **WARDEN's library:** a card for each open study with its next levels, price and Start or Stop; thin rows for finished ones. The two pictures with bowls are gone (58 KB less).
+- **The speeds** stand folded beside Pause at all times, and a tap unfolds them in the same line; Use stored steps aside meanwhile. Before, they took two lines on a phone.
+- **Cold review:** no fault in the rules, six on the page, all mended before the push (`review-checklist.md`).
+- **Tests:** three for the rules; the groups `studies`, `lens`, `stored` and others know the new page.
+
 ## Checks alone, still 0.104.0 (2026-12-30): a shorter wait
 Asked for: less waiting, and no error let through for it. Pick: "A: 1+2+3". The game is the same.
 - **Planted faults** (`tools/mutate.js`): 40 in 4 min 16 s, before 34 min 37 s. A fault meets the quickest test that reaches its place first and ends at the first failure. What gets past those meets every other test. The same verdict on the 40 of 0.103.0 as the old way.

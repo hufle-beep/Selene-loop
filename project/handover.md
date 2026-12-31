@@ -1,10 +1,10 @@
 # Handover
 
-**Now:** build 0.112.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.113.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
-**Standing rules for the design (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, so every step brings more than the last (1, 2, 3, 4, 5). Returns are the last part of Act I's core, after WARDEN and the crew.
+**Standing rules for the design (owner, 2026-12-22):** each new section adds one upgrade to every menu before it. Returns are the last part of Act I's core, after WARDEN and the crew.
 
 ## Where things are
 | Path | What |
@@ -32,7 +32,7 @@
 
 ## Saves that can't be lost (0.31.0)
 - Tests: `savecases.js`, in plain Node in under a second: **a change here gets its case there.** With real taps `safety` in `browser.js`; one group alone: `ONLY=safety node tests/browser.js`.
-- **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. Damaged ones: `damaged.N`, the one before it `damaged2.N`.
+- **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. The newest one a later version made keeps the last place (`keepCopy`, 0.113.0). Damaged ones: `damaged.N`, the one before it `damaged2.N`.
 - **`swap(text)` is the only way to put another game into a slot**; it keeps the old one first, or changes nothing. `save()` says whether the game is saved: ask it before leaving a slot.
 - **Broken numbers:** `holes` finds NaN and null. `save` never writes one: `stop` halts the game, and its time counts as time away once it goes on. A slot with one gives way to the newest good copy; without a copy it loads with 0 and says so. So a save must never hold null.
 - **Two tabs** (0.62.1): `hold` takes a lock on the slot; the rest, `sure`, `tapped`, `JUST`, in `measured.md`. Tests: `tabs`.
@@ -107,7 +107,7 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 `js/ship.js` draws her and the rooms, `shipState` reads her state from the game. A new CSS animation needs steps (battery); `inStep` moves them all in Selene's frames (0.101.0). All of it: `measured.md`.
 
 ## Sounds and music
-`sound(k)`, `heed`: `measured.md`. Tests: `sounds`.
+`sound(k)`, `heed`: `measured.md`. Switches `sstory`, `sfeat`. Tests: `sounds`.
 
 ## The way ahead (0.69.0)
 - `wayAhead` in `app.js` plays a copy of the game by the rules, hands off, until `goal().met`; at most `WAY_MAX` 6 h, in slices of `WAY_WORK` 12 ms. `way` holds what it found. **A new goal in `goal` needs `met`** (or `tap`), `short` when more than one thing can hold it up, `hand` when it stands still without a tap (Tessaly, 0.111.0).
@@ -148,7 +148,7 @@ Plumb root `below`, study `sum`: `measured.md`.
 
 ## Returns (the Grafts page)
 - `retOpen`: `RET_AT` = 10 tended K-7s. Only the Eddy closes it again. `needRings` is `needAt(S.rise)`: 60, then +1, +1, +2, +2, +3, +3 ... (0.26.0). `S.rise` counts returns since the Eddy last touched her. `echoGain` counts `ECHO_K7` (2) for each tended K-7, waiting ones included.
-- `added(S, x)` decides whether an upgrade is there: `sec` is the section that brings it, `ret:true` means returns do. Every list uses it. An upgrade a player of an older build already has keeps working while it is hidden; points and K-7s sent to a hidden one wait.
+- `added(S, x)` decides whether an upgrade is there: `sec` is the section that brings it, `ret:true` means returns do. Every list uses it. One an older game already has works on while hidden; points and K-7s sent to it wait.
 
 **The pulse:** `pulseMs`, never under `PULSE_MIN`, `milestones`: `measured.md`.
 
@@ -208,18 +208,17 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Owner's picks (2026-12-26): "One site, five years", "First two years, guard and learning", a hearth tree as the core, "Tally, landing first". Rules: "the ground" in `rules.js`; pages `vSite`, `vGuard`, `vFoot`; tests: `ground` in `browser.js`, the end of `rules.test.js` and `saves.test.js`.
 - `S.land` (`SHIELDED`): landings, place, how the Thorns stand, footholds, furthest step paid, attuned kinds. `S.site` (`CLEARED`): year, buildings, materials, fights, what the wildlife has learned. `siteRun` plays whole seconds of `S.ms`, as at the Watch, so time away gives the same; in a stray turning it rests.
 - `BUILDS`: the tree first (`buildOpen`), room for `ROOM` a kind and year, `ATTUNE` 5 attune a kind: one tap plants up to `ROW` 10 (`plantRow`, `rowOf`; the rest waits in `site.row`, in the save only while a row grows). A year ends when all is grown and `WILD` 12 fights are won.
-- **Footholds** (`GROUND`) are paid only for steps past `S.land.best`; numbers: `measured.md`.
+- **Footholds** (`GROUND`) are paid only for steps past `S.land.best`; numbers, and years three to five: `measured.md`.
 - **She never lands by herself** (0.112.0, owner: always ask): `askLand` once for each time through, `landNow`, `downOpen`. Until then nothing there runs. The question closes while time away is open (`awayOpen`). Tests: `ground`; in other groups it stays off (`landAsks`; `page` with `land:true`).
 - Tessaly is the tenth button of her bar (0.74.0). There the bar is its own (`onGround`, `aboard`). `seedsLeft`: the wait before. `TABS` in `browser.js` leaves both pages to the group `ground`.
 - **Save version 8** only once she has landed; version 9 only past the second year (`lateLand`); all other games are written as before.
-- **Years three to five** (0.62.0): `measured.md`.
 - **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookOf`).
 
 ## Automation (0.103.0, one tab since 0.106.0; owner: "like the one in CIFI")
-- **At home, bought with sap:** `AUTOS` in `rules.js` (price `at`, `max`, switch `sw`, `there`), levels in `S.au`, which returns and the Eddy keep (`au.off`: the switch of the growths). None is sold before the first return (`autosOpen`), but a game from before 0.103.0 can have some by then. `autoHas`, `autoOn`, `autoBuy`. **A new automation gets a line in `AUTOS`, `AUTO_SAY`, `AUTO_ACT` and `ids.txt`.**
+- **At home, bought with sap:** `AUTOS` in `rules.js` (price `at`, `max`, switch `sw`, `there`), levels in `S.au`, which returns and the Eddy keep (`au.off`: the switch of the growths). None is sold before the first return (`autosOpen`; until then `layFirst` lays the placed roots evenly when another opens, 0.113.0), but a game from before 0.103.0 can have some by then. `autoHas`, `autoOn`, `autoBuy`. **A new automation gets a line in `AUTOS`, `AUTO_SAY`, `AUTO_ACT` and `ids.txt`.**
 - **After the first Eddy** (0.106.0, owner's pick): `autoAll` buys one level of every other at each pulse, `coreShare` places core memories, `late` places `CORE_LATE` behind.
 - **Every switch stands on one page** (`vAutos`, Grafts, Automation; `autoPage`: is it there). **A new switch goes there**; its page gets `hop(id, on, name)`, and `toAuto` finds the row `au-<id>`. A last level makes a short row (`autoRow`). `autoKey`: what a row's words hang on.
 - **A pulse takes one of each for each level, the dearest first** (`rounds`): `autoGrow`, `autoSpend`, `studyFlow`, on Tessaly `siteRun` and `groundShare`; roots and K-7s one step of their order. A return buys nothing itself.
-- **The bot** (`tools/bot.js`): `nextRoot`, `nextPost` are its hands past the end of an order; `anew` lays the roots anew whenever one opens.
+- **The bot** (`tools/bot.js`): `nextRoot`, `nextPost` are its hands past the end of an order.
 - `autoFrom`: what an older game gets at the first level. Tests: `own`, `G`, `turn`, `old` in `rules.test.js`, `autoPage` and `toAutos` in `browser.js`; the bot buys them by itself (`noAuto`).
 - **Returns by themselves** (`S.autoRet`), **Spend echoes** (`spendEchoes`, by hand), **Finds of 0.106.0:** `measured.md`. **What opens or prices a memory anew must stand in `memAsk`,** or they are not asked.

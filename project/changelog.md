@@ -2,6 +2,20 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.113.0 (2026-12-31): the last push before the colonists
+Asked for: everything else that can be done before the colonists and Act IV. Pick: "A+B+D+E1+G".
+- **The first life:** when another root opens, the points placed so far are laid anew evenly by themselves, the Sapwood and Deep roots last. Only in the pulse in which it opens, so what is moved by hand after that stays, and the points not placed yet go on waiting. Once returns or the Eddy have come, the automation does it as before.
+- **Measured, always open:** the Heartwood 0.83 to 0.75 h, the gardens 1.87 to 1.48, returns 2.47 to 1.88, the Ember Crown 2.87 to 2.28, orbit 5.43 to 4.84. Laying them by hand at each opening is no quicker any more (2.31 h before). **Looks of 10 minutes:** the Crown 9.25 to 9.16 h, orbit as before, or 3 h sooner when they start at 22:00. **Looks of 3 minutes:** the Heartwood later, 4.93 to 5.47 h, the Crown 12.23 to 12.15. The pinned times moved with the pick.
+- **The safety copy of a newer game** stays when an older build plays on: the newest one goes to the last of the three timed places and is held there. Before, it was gone after 120 to 130 minutes. It works from this build on, so for going back to 0.113.0 or later.
+- **Waiting for a tap** names husks to spend while automatic buying is off and their switch is on.
+- **Two sound switches,** for story pop-ups and for feats, below the volume, there with the sounds on alone. The line about the sounds leaves out what is off.
+- **`farStop`:** no cause left to repair. 12 runs green, and none of 2,400 moments replayed would fail. Of its red runs on GitHub, those with a log are from the days 0.100.0 and 0.107.0 were being built.
+- **Planted faults:** rules 4 of 4 caught; the part that keeps saves 244 places, 233 noticed, 11 harmless.
+- **Planted faults on the screen:** 40 spread over the rest of `js/app.js`. 26 were caught, one more by a group left out of the search, three are harmless (`tests/README.md`), and ten slipped through and have a test each now: the report after time away, a stopped game, the levels of a study, the bars of the grounds, what the forest has learned, the way to land, the dot on Growths, the list of switches, the keys.
+- **Shaky check:** `ground` failed on a busy machine, where no time passes at first; it waits now.
+- **Cold review:** three medium findings and one low one, all about the first form of the safety copy: it moved among the replaced games and could fill their places, push one out or stop the timed copies. Built anew, simpler. Also repaired: a count at every pulse that only the first life needs, two old texts.
+- **Saves:** same version, no new entry.
+
 ## 0.112.0 (2026-12-31): Tessaly asks before she lands
 Asked for: Tessaly, the forest included, starts only once the landing is confirmed in a pop-up, and whatever fits beside it. Pick: "A+B+C+G: always ask".
 - **After the Eddy** a pop-up asks "Land on Tessaly?". Until then she landed by herself, 4 to 5 minutes after the trip: with the game closed for 12 hours, all 12 fights of the first year were over before anything was planted. Now nothing there runs until the landing is confirmed, also in time away and also once the site has been whole.
@@ -13,6 +27,7 @@ Asked for: Tessaly, the forest included, starts only once the landing is confirm
 - **Saves:** same version, no new entry. 502 saves of the last ten builds load, and none plays on differently in an hour.
 - **Cold review:** two medium findings, repaired: after a return the pop-up came again and the way down closed for seconds; a night with the question open would have been played on the new site once she landed. Four low ones, repaired: Land from the chart left the chart open, the places stood below the screen, texts that promise the site before she has landed, a dead line.
 - **Planted faults:** rules 6 of 6 places, 5 caught, 1 with a new test.
+- **Full check:** 532 quick tests and 4,523 browser checks in 73 of 73 groups, 815 s, 0 failed.
 
 ## 0.111.0 (2026-12-31): small repairs, and Make held down on the Bark
 Asked for: options for the small repairs. Pick: "1. All real repairs" of https://claude.ai/artifact/Um7sp7dpTL76fxVK8jgGqp. Added by the owner the same day: past saves from the last ten builds alone, and buying many at once on the Bark, held down or with a Max ("either is fine"): held down.
@@ -83,26 +98,3 @@ Asked for: the Eddy's lasting unlocks in the order the pages first open, in the 
 - **Stories:** one for each page kept, four of them new. "The same pod" and "Turned at the edge" tell of K-7s that are gone and are now rare. "Dated ahead" comes with the first Whorl that grows.
 - **Cold review:** no loss and no dead end; twelve findings, ten repaired (help texts that told the old rule, a year named too late, stories in turnings), two put to the owner.
 - **Saves:** same version, nothing new in them. Old builds were not checked (owner).
-
-## 0.106.0 (2026-12-30): every automation in one place, and the chart on Tessaly
-Asked for: automations that buy themselves after the first Eddy, the Eddy's points shared out the same way, all automations under one tab, the chart on Tessaly's page. Pick: "2. After the Eddy, weak held back" of https://claude.ai/artifact/NBBLGdQkFeDGuR9bpRSvJZ; texts by Fable and the pages, "Yes, as shown".
-- **Automations** (1e12 sap, once, after the first time through the Eddy): at every pulse one level of every other automation there is sap for, the dearest first. What it buys starts switched on, the Eddy's too; one switched off stays off.
-- **Core memories** (1e20 sap, once, the same moment): a round at every pulse, one level of each place, the dearest first. The Galleries, the Heartwood and Turnover stay 4 levels behind. The button on the Eddy's page places by the same order. Stray turnings keep the old one.
-- **One tab:** every switch stands under Grafts, Automation, in stray turnings too, with the Eddy by order, Tessaly's buildings and automatic buying. The pages they left have a button that leads there. A finished automation is a short row.
-- **The chart** opens Tessaly's page, from the edge of the system on. After the landing the site comes first and the chart is its second half.
-- **Measured:** orbit always open 6.28 h (6.16 before), by herself 5.62 (5.57), visits of 10 minutes 13.13 and of 3 minutes 25.12 as before. Always open she goes three times through the Eddy, before four; the pinned time changed with the pick.
-- **Old saves:** 45 of 49 play on as before for 8 hours. Four late ones differ, because points that come a few at a time now go to the dearest place: 1e448.9 to 1e457.0, 1e450.2 to 1e453.0, 1e448.1 to 1e451.0, and one behind, 1e448.7 to 1e437.8. Open in `roadmap.md`.
-- **Saves:** four new entries (`autoAll`, `autoCore`, `au.auto`, `au.core`), the version stays. Older games have neither automation yet.
-- **Cold review:** nothing lost or paid twice; four medium and seven low on the pages. Nine repaired, two follow from the pick. The browser checks found one more: a game from before 0.103.0 that has not returned yet could not reach its switches.
-- **Not checked:** saves played by every past build; the owner starts a new game and skipped it. From now on that is asked before each push (rule 4 in `CLAUDE.md`), and GitHub skips it too.
-- **Tests:** three new for rules and saves, a new test save (`v2-autobuy`), and most browser groups know the new places.
-
-## 0.105.0 (2026-12-30): studies like a library
-Asked for: before its automation research stops once a level is done, and the points wait; a page like CIFI's research, a library in our own look; speeds that unfold to the side. Pick: "1. The full library".
-- **Research stops after every level** in the normal game until the Studies automation is bought. With visits orbit stays at 13.13 h, always open 5.62 (before 5.63). The pinned bot times stay.
-- **Waiting points stay through a return**, everywhere. Before, a return with ten minutes every three hours threw away 417,000, about nine tenths of all until then. Eight stray turnings take exactly as long as before. The Eddy still takes them. While research is shut or left alone in a turning, points of several returns can gather and be spent at once afterwards.
-- **Study all that can be paid:** whole levels, the one that needs the least first; the cheapest study goes on with the rest. Not offered while Move on by itself is on.
-- **WARDEN's library:** a card for each open study with its next levels, price and Start or Stop; thin rows for finished ones. The two pictures with bowls are gone (58 KB less).
-- **The speeds** stand folded beside Pause at all times, and a tap unfolds them in the same line; Use stored steps aside meanwhile. Before, they took two lines on a phone.
-- **Cold review:** no fault in the rules, six on the page, all mended before the push (`review-checklist.md`).
-- **Tests:** three for the rules; the groups `studies`, `lens`, `stored` and others know the new page.

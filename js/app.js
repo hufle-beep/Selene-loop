@@ -16,8 +16,8 @@ const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
 
 /* ----- settings (this device, all slots) ----- */
 const VOLS = Array.from({length:10}, (_, i) => String(i * 10 + 10));   // how loud, in percent: svol for the sounds, mvol for the music. Off is the switch
-const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], view:['100', '90', '80', '70', '60'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], sound:['on', 'off'], music:['on', 'off'], svol:VOLS, mvol:VOLS, hid:['on', 'off'], fast:['on', 'off']};   // hid: the hidden switch shows, fast: it is on (0.102.0)
-const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', view:'100', motion:'on', gone:'ask', ask:'on', upd:'on', sound:'off', music:'off', svol:'100', mvol:'50', hid:'off', fast:'off'};
+const OPT = {num:['names', 'sci'], amt:['1', '10', 'max'], story:['pop', 'log'], away:['no', 'five', 'all'], size:['s', 'm', 'l'], view:['100', '90', '80', '70', '60'], motion:['on', 'off'], gone:['ask', 'keep', 'now'], ask:['on', 'off'], upd:['on', 'off'], sound:['on', 'off'], sstory:['on', 'off'], sfeat:['on', 'off'], music:['on', 'off'], svol:VOLS, mvol:VOLS, hid:['on', 'off'], fast:['on', 'off']};   // hid: the hidden switch shows, fast: it is on (0.102.0)
+const SET = {num:'names', amt:'1', story:'pop', away:'five', size:'m', view:'100', motion:'on', gone:'ask', ask:'on', upd:'on', sound:'off', sstory:'on', sfeat:'on', music:'off', svol:'100', mvol:'50', hid:'off', fast:'off'};
 { const o = parse(get(K.set)) || {}; for (const k in OPT) if (OPT[k].includes(o[k])) SET[k] = o[k]; if (/^\d+(\.\d+){1,2}$/.test(o.news)) SET.news = o.news; }   // news: the build whose news this device has seen (0.66.0)
 // How large everything shows, pictures too (0.80.0). --z is for the few lengths in the style sheets that go by the window, which zoom would shrink a second time
 const ZOOMS = CSS.supports('zoom', '0.6'), scale = () => ZOOMS ? SET.view / 100 : 1, scrolledBy = () => scrollY / scale();   // an old browser that can't gets no choice. scrolledBy: in the lengths of the page, like its styles
@@ -29,11 +29,11 @@ function applySet(){ NOTATION = SET.num; freePace(SET.hid === 'on' && SET.fast =
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const OPEN = (...ids) => m => ids.every(id => roundOpen({tries:m.tries || {}}, id)), TOLD = id => m => m.log.includes(id);   // what a line waits for beyond its section: all these turnings open, or a story told
 const NEWS = [
+  {v:'0.113.0', x:[['In the first life, when another root opens, the points placed so far are laid anew evenly.', 1], ['With sounds on, those for story pop-ups and for feats have a switch each.']]},
   {v:'0.112.0', x:[['Selene lands on Tessaly only once that is confirmed, also after the Eddy.', 10], ['Until then nothing down there runs: no gathering and no forest, also in time away.', 10], ['The bar at the top says when a landing waits.', 10]]},
   {v:'0.111.0', x:[['On Tessaly the bar at the top says when the next hand is needed.', 10], ['Held down, Make goes on by itself on the Bark.', 2], ['A safety copy made by a newer version is known by its age.', 1]]},
   {v:'0.110.0', x:[['Where the order of the last life ends, roots go on evenly by themselves.', 1], ['A root that opens for the first time has all of them laid anew, if they place themselves.', 1], ['Without an order yet, the K-7 automation shares K-7s out evenly.', 4]]},
-  {v:'0.109.0', x:[['On Tessaly nothing plants itself until the site has been whole once, all five years.', 10], ['A kind that is attuned is planted in rows: up to ten seeds at one tap.', 10], ['Once the site has been whole, every kind plants itself.', 10]]},
-  {v:'0.108.0', x:[['Roots go down in the order of the last life. Held down, Place goes on by itself.', 1], ['K-7s are placed like root points, and their order is remembered too.', 4], ['Every stray turning earns its automations anew. The rewards stay.', 11]]}
+  {v:'0.109.0', x:[['On Tessaly nothing plants itself until the site has been whole once, all five years.', 10], ['A kind that is attuned is planted in rows: up to ten seeds at one tap.', 10], ['Once the site has been whole, every kind plants itself.', 10]]}
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open
@@ -65,7 +65,7 @@ const LOUD_STEP = 2.4, steps = n => Math.pow(10, n / 10 * LOUD_STEP / 20), sound
 const sounding = () => performance.now() < till, hush = () => { if (!sounding() && !wish) AC.suspend().catch(() => {}); };
 // Never two at once: of those asked for together the highest in RANK is heard, and one asked for while another sounds is left out
 function sound(k){
-  if (SET.sound !== 'on' || document.hidden || !AC || sounding()) return;
+  if (SET.sound !== 'on' || k === 'feat' && SET.sfeat === 'off' || k === 'story' && SET.sstory === 'off' || document.hidden || !AC || sounding()) return;
   const first = !wish, t = performance.now(); if (RANK.indexOf(k) > RANK.indexOf(wish)) wish = k;
   if (first) Promise.all([loading, AC.resume()]).then(() => {
     const b = heard[wish]; wish = ''; if (!b || SET.sound !== 'on' || document.hidden || performance.now() - t > SOUND_LATE) return hush();   // the browser has waited for a tap: too late for this one
@@ -99,8 +99,8 @@ function setVol(k, v){   // while the slider is drawn: the page stays as it is, 
 }
 // The line under the switch: what is still closed stays unnamed
 function soundText(){
-  const far = coreSeen(mainOf(S)), l = ['a story pop-up', 'a feat', ...(retOpen(S) || S.returns ? ['a return made by hand'] : []), ...(far >= 5 ? ['every tenth step of the fire'] : []), ...(far >= WINTER ? ['a time through the Eddy'] : []), ...(far >= WATCH ? ['a ground won on the Watch'] : [])];
-  return `Soft sounds for ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}. After ten quiet minutes also for a ring that closes.${autoRetOpen(S) ? ' Returns she makes by herself stay silent.' : ''}`;
+  const far = coreSeen(mainOf(S)), l = [...(SET.sstory === 'on' ? ['a story pop-up'] : []), ...(SET.sfeat === 'on' ? ['a feat'] : []), ...(retOpen(S) || S.returns ? ['a return made by hand'] : []), ...(far >= 5 ? ['every tenth step of the fire'] : []), ...(far >= WINTER ? ['a time through the Eddy'] : []), ...(far >= WATCH ? ['a ground won on the Watch'] : [])];
+  return `${l.length ? `Soft sounds for ${l.join(', ').replace(/, ([^,]*)$/, ' and $1')}. After ten quiet minutes also for a ring that closes.` : 'A soft sound for a ring that closes, after ten quiet minutes.'}${autoRetOpen(S) ? ' Returns she makes by herself stay silent.' : ''}`;
 }
 // What has happened since the last look and has a sound of its own (0.67.0). After time away, or with another game open, it only takes note: the report tells of that time
 let heard0 = null;
@@ -146,9 +146,14 @@ function save(){
 function asStored(){ const r = S.run, b = S.bank; S.bank += r; S.run = 0; try { return signed(S); } finally { S.run = r; S.bank = b; } }
 function noRoom(){ FAULT.show('store', 'The game can\u2019t save on this device right now. Copy the save and keep the text before closing the game.', [['Copy the save', () => signed(S)]]); }
 // The safety copies, one after the other from the oldest, so that a write that fails loses nothing.
+// A copy written by a later version of the game can't be judged here, and going back to an older build pushed it out within about two hours. So the newest such copy goes to the last place and stays there, and the timed copies go on in the others (0.113.0).
+// Once that version is back it is a copy like any other again. The games replaced by hand are never touched for it
 function keepCopy(t){
-  const n = copyShift(S.at, kept); if (n) copyOk = true;
-  unread = false; for (let j = n - 1; j >= 0; j--) { const x = j ? get(K.copy(slot, j - 1)) : t; if (unread) { copyOk = false; return; } if (!x) continue; if (!write(K.copy(slot, j), x)) { copyOk = false; return; } kept[j] = j ? kept[j - 1] : S.at; }
+  const end = COPY_AGE.length - 1; let n = copyShift(S.at, kept), far = -1; if (!n) return; copyOk = true; unread = false;
+  const list = COPY_AGE.map((x, j) => get(K.copy(slot, j))), at = list.map(x => { const o = parse(x); return newerSave(o) ? +o.at || 0 : -1; }); if (unread) { copyOk = false; return; }
+  at.forEach((x, j) => { if (x >= 0 && (far < 0 || x >= at[far])) far = j; });
+  if (far >= 0) { if (far < end) { if (!write(K.copy(slot, end), list[far])) { copyOk = false; return; } kept[end] = at[far]; } n = Math.min(n, end); }
+  for (let j = n - 1; j >= 0; j--) { const x = j ? list[j - 1] : t; if (!x) continue; if (!write(K.copy(slot, j), x)) { copyOk = false; return; } kept[j] = j ? kept[j - 1] : S.at; }
 }
 // Two states of one game share a return they both remember
 const sameGame = (x, y) => { const a = mainOf(x), b = mainOf(y); return a.hist.some(x => b.hist.some(y => x.ms === y.ms && x.sap * (sapU(a) / SAP_BIG) === y.sap * (sapU(b) / SAP_BIG) && x.n === y.n)); };
@@ -592,10 +597,11 @@ const panel = (act, id, h, txt, btn, more = '') => `<div class="pick" id="${act}
 const SHARES = {4:'a quarter', 6:'a sixth', 10:'a tenth', 20:'a twentieth'}, shareSay = n => SHARES[1 / n] || `${Math.round(n * 100)}%`;
 const ringsGive = () => ({.75:'Every four rings give three points to place', .45:'Every twenty rings give nine points to place', .43:'Every hundred rings give 43 points to place', .4:'Every five rings give two points to place', .1:'Every tenth ring gives one point to place', .05:'Every twentieth ring gives one point to place', 0:'No ring gives a point here', .25:'Every fourth ring gives one point to place', .5:'Every second ring gives one point to place', 1:'Each ring gives one point to place'})[shareOf(S, 'roots')];
 const coreRoots = (a, b = '') => !S.core.root || shareOf(S, 'roots') === 0 ? '' : shareOf(S, 'roots') < 1 ? `, and the ${coreV(S, 'root')} points of Turnover in the memory core count like rings` : `, and Turnover in the memory core${a}${coreV(S, 'root')}${b} in every life`;
+const LAID_SAY = 'When another root opens, the points placed so far are laid anew evenly, the Sapwood and Deep roots last. Moved by hand after that, they stay.';   // before the first return (0.113.0)
 const HOLD_SAY = 'Held down, Place and Take 1 back go on by themselves, faster after a moment.', HELD = ' ' + HOLD_SAY;
 function vRoots(){
   const L = S.life, page = farOpen(S) ? 'taproot' : 'roots';
-  build('v-roots', [page, loneKey('roots'), dug(S), GRAFTS.map(x => +graftOpen(S, x.id)).join(''), selG, autoGraftOpen(S), S.autoGraft, L.order.length > 0].join('|'), () => {
+  build('v-roots', [page, loneKey('roots'), dug(S), GRAFTS.map(x => +graftOpen(S, x.id)).join(''), selG, autoGraftOpen(S), S.autoGraft, L.order.length > 0, firstLife(S)].join('|'), () => {
     if (!graftOpen(S, selG)) selG = 'sapwood';
     const x = GB[selG];
     return `${loneNote('roots')}${spots(page, 'comb', GRAFTS.filter(g => graftOpen(S, g.id)), selG, '<canvas id="trunk" role="img" aria-label="Cross-section of the living wood, one line for each ring closed this life"></canvas><p class="hub"><b id="gp"></b><small>to place</small></p>')}${BREAK}
@@ -604,7 +610,7 @@ function vRoots(){
     <div class="con"><div><b id="rf"></b><small>rings this life</small></div><div class="cr"><b id="lt"></b><small>time this life</small></div>
       <div class="prog"><p><span id="ks"></span><span class="num" id="rs"></span></p><div class="bar"><i id="rsf"></i></div><p><span id="kp"></span><span class="num" id="rp"></span></p><div class="bar c"><i id="rpf"></i></div></div>
       <small id="gnx"></small></div>
-    <small>${ringsGive()}${coreRoots(' ')}.${retOpen(S) && rootMay(S) ? ' A return clears them.' : ''}${HELD}</small>
+    <small>${ringsGive()}${coreRoots(' ')}.${retOpen(S) && rootMay(S) ? ' A return clears them.' : ''}${firstLife(S) ? ' ' + LAID_SAY : ''}${HELD}</small>
     <div class="tr"><button class="btn" data-act="clear" style="white-space:nowrap" ${L.order.length && S.lock !== 'roots' ? '' : 'disabled'}>Take all back</button></div>
     ${autoGraftOpen(S) ? hop('roots', S.autoGraft, 'Roots place themselves') : ''}`; });
 
@@ -1101,7 +1107,7 @@ const FAQ = [
   ['What are rings?', 'The progress through one life. Sap rings close as this seedling makes sap, pulse rings as it lives through pulses. Each pulse ring fills from 0. Each ring asks for more than the last, and makes every growth ' + Math.round(RING_GROW * 100 - 100) + '% stronger for this life.'],
   ['What do the lights mean?', () => `The blue-green glow shows how far something has come: dark at the start, brightest when it is full. What has no last level shines fully at ${GLOW_GROW} growths of a kind bought in this life${S.sec >= 4 ? `, ${GLOW_POST} K-7s at one post` : ''}${farOpen(S) && tabOpen.roots() ? `, ${GLOW_ROOT} points in the Plumb root` : ''}${glowLast().length ? ` or ${GLOW_LAST} levels of ${glowLast().join(', ').replace(/, (?=[^,]*$)/, ' and ')}` : ''}${tabOpen.eddy() ? `, and the places in the memory core at ${GLOW_CORE}` : ''}${watchOpen(S) ? `. What husks make for the Thorns does at ${GLOW_THORN} levels` : ''}.${S.sec >= 1 ? ' A yellow outline marks what can be had now' + (studyOpen(S) ? ', and under WARDEN the chosen study' : '') + '.' : ''} A ring at a page\u2019s name in the menu says that something new is there, and the page marks it as new.`],
   ['What are feats?', () => `Goals that are met once, such as growing a certain number of Rootlets or closing a certain number of rings. Each makes all sap \u00d7${fx(FEAT_V[1])} for good. ${retOpen(S) || S.returns ? 'No return' + (tabOpen.eddy() ? ' takes one back, and neither does the Eddy' : ' takes one back') + '. ' : ''}They are under Growths, and new ones show up as more of Selene opens.`],
-  ['How do Roots work?', () => `${ringsGive()}${coreRoots(' gives ', ' more')}.${shareOf(S, 'roots') < 1 ? ' New growths open by the rings themselves, the core\u2019s points counted in.' : ''} ${S.sec >= 2 ? 'Most levels multiply' : 'Levels of sap and growths multiply'} what came before; the Heartbeat root${retOpen(S) ? ' and the Echo root add' : ' adds'} the same amount each time.${shareOf(S, 'roots') < 1 ? '' : ' Placing enough points opens new growths, also for later lives.'}${shareOf(S, 'roots') === 0 ? '' : ` The points can be taken back at any time, one by one or all at once, and placed again${autoGraftOpen(S) ? '; if they were placing themselves, that stops until it is switched on again' : ''}.`}${S.big ? ' After Selene reaches orbit, the Plumb root grows in every life at home from its first ring, and in no stray turning. Every point in it makes everything 1% stronger (up to 1.2% with stray turnings of Roots won), with no last level, and like the others it empties with each return.' : ''}`, () => S.sec >= 1],
+  ['How do Roots work?', () => `${ringsGive()}${coreRoots(' gives ', ' more')}.${shareOf(S, 'roots') < 1 ? ' New growths open by the rings themselves, the core\u2019s points counted in.' : ''} ${S.sec >= 2 ? 'Most levels multiply' : 'Levels of sap and growths multiply'} what came before; the Heartbeat root${retOpen(S) ? ' and the Echo root add' : ' adds'} the same amount each time.${shareOf(S, 'roots') < 1 ? '' : ' Placing enough points opens new growths, also for later lives.'}${shareOf(S, 'roots') === 0 ? '' : ` The points can be taken back at any time, one by one or all at once, and placed again${autoGraftOpen(S) ? '; if they were placing themselves, that stops until it is switched on again' : ''}.`}${firstLife(S) ? ' ' + LAID_SAY : ''}${S.big ? ' After Selene reaches orbit, the Plumb root grows in every life at home from its first ring, and in no stray turning. Every point in it makes everything 1% stronger (up to 1.2% with stray turnings of Roots won), with no last level, and like the others it empties with each return.' : ''}`, () => S.sec >= 1],
   ['What does the Shattered Bark do?', `One wound is mended every ${WOUND_P} pulses at first, and each gives deadwood. More rings mean more deadwood. Eighty wounds close the hull. After that the old bark is pruned at the same pace, and every cut gives deadwood as before. Held down, Make goes on by itself, faster after a moment.`, () => S.sec >= 2],
   ['What is deadwood for once the Bark is full?', () => `New bark and Nurse logs. They show up on the trunk when everything else there is done${added(S, BB.ash) ? ', and they don\u2019t wait for Ash glaze' : ''}. ${endless(BB.newbark) ? 'They have no last level:' : `In this turning they stop at level ${topLv(S, BB.newbark)}: up to there`} each one costs two and a half times the one before. Nurse logs stop when the last K-7 is up.`, () => S.sec >= 5 && shareOf(S, 'bark') > 0 && (barkFull(S) || S.bark.newbark + S.bark.log > 0)],
   ['How do WARDEN\u2019s studies work?', () => `Every ${STUDY_P} pulses WARDEN gathers points, more with more rings. Under WARDEN, Start sends the points to a study${!S.au.mind ? '. It stops after every level, and the points wait until the next Start' : ' until it is finished, Stop is pressed or another is started'}. ${S.move ? '' : 'Study all that can be paid finishes every level there are points for, then goes on with the cheapest study. '} Finished studies stand in thin rows below the others. ${!autoMindOpen(S) ? '' : 'Their automation pays for levels at every pulse, the dearest first, and with it the way to orbit is many hours shorter. '}Points wait while nothing is studied, also through a return${S.sec >= 5 ? ', except for those that go to the kindling codes once no study can take any more' : ''}. Levels stay through every return${winterOpen(S) && S.winters + 1 < KEEP_MIND ? '; the Eddy starts them over' : ''}.${S.big ? ' Once Selene has reached orbit, WARDEN keeps a ninth study at home, The remainder. Each level makes everything 10% stronger and there is always a next one; no stray turning has it.' : ''}`, () => studyOpen(S)],
@@ -1215,7 +1221,7 @@ function vMore(){
       ${fld('size', 'Text size', 'Changes everything on this device.', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])}
       ${ZOOMS ? fld('view', 'Display size', 'Everything smaller, pictures and buttons too, so that more fits. On this device.', OPT.view.map(v => [v, v + '%'])) : ''}
       ${row('motion', 'Moving trunk', 'The light in the rings, the flames, the turning ship and the drift through the pictures. After a minute without a touch they rest. Off saves more battery.')}
-      ${row('sound', 'Sounds', soundText())}${loud('svol', 'sound', 'Volume of sounds')}
+      ${row('sound', 'Sounds', soundText())}${loud('svol', 'sound', 'Volume of sounds')}${SET.sound === 'on' ? row('sstory', 'Sound for story pop-ups', '') + row('sfeat', 'Sound for feats', '') : ''}
       ${row('music', 'Music', 'Calm and quiet, with leaves and drops. It plays for four and a half minutes, then rests for five. It stops while the game is out of sight.')}${loud('mvol', 'music', 'Volume of music')}</div>`,
     news: newsHtml,
     app: () => `<div class="panel"><small id="updtxt" role="status">${esc(updTxt || have())}</small>${row('upd', 'Look for updates at start', 'Asks GitHub once each time the app opens. Nothing installs without a yes.')}
@@ -1268,7 +1274,7 @@ const placesSelf = () => S.autoEddy && eddySelf(S) || orderOn(S);   // what the 
 const autoReady = () => autosOpen(S) && AUTOS.some(x => autoCan(S, x.id));
 const canPlant = S => landed(S) && !plantsSelf(S) && BUILDS.some((x, i) => buildOpen(S, i) && !S.site.left[x.id] && S.site.lv[x.id] < buildMax(S) && buildCost(S, i).every((c, k) => S.site[MAT[k]] >= c));   // a tap would plant something on Tessaly now
 const ready = () => ({roots:graftPts(S) > 0 && GRAFTS.some(x => graftAuto(S, x.id) && S.life.graft[x.id] < x.max), eddy:winterDue(S) && !(orderOn(S) && !resting(S)) || !!coreNext(S) || (footTab() && footNext()), site:groundOpen(S) && (landed(S) ? canPlant(S) : canLand(S)), grafts:canReturn(S) || (S.returns > 0 && !!memNext(S)) || autoReady(),
-    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && !(S.autoHusk && autoHuskOpen(S)) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id))});
+    bark:S.sec >= 2 && S.lock !== 'bark' && BARK.some(x => barkOpen(S, x.id) && !barkDone(S, x.id) && S.dead >= barkCost(S, x.id)), mind:studyOpen(S) && S.lock !== 'mind' && S.life.pts > 0 && !studyTakes(S, S.desk) && studySort(S).length > 0, gardens:S.free > 0 && !postsFull(S) && S.lock !== 'gardens' && !(loneOn(S, 'gardens') && whole(S, 'gardens')), watch:watchOpen(S) && !(S.autoHusk && autoHuskOpen(S) && !resting(S)) && HUSKS.some(x => huskOpen(S, x.id) && S.fight.up[x.id] < x.max && S.fight.husk >= huskCost(S, x.id))});
 /* ----- the way ahead: when the next goal comes, what holds it up, and what waits for a tap (0.69.0) -----
    A copy of the game is played ahead by the rules themselves, hands off, until the goal is met. Nothing in the rules is left to chance, so what it finds holds until the player changes something, and the time only has to be counted down.
    It works in short slices, never while the page is hidden, and an error in it takes the time away and nothing else. */
