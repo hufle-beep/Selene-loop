@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.114.0 (2026-12-31): a tune for each part of the way
+Asked for: music for each act; six tunes picked by ear, take 1 of each. Pick: "1. Place first, then in turn" of https://claude.ai/artifact/F61qf2nLyUnPHvibEyLSo3.
+- **Seven tunes:** Act I keeps its own. The Long Current, the Long Dark (also Turnover) and the Watch in Act II, First morning, Building the hive and Wild ground on Tessaly by year. In orbit before the landing the Long Current, on a whole site First morning.
+- **A new place begins with its own tune,** after one minute there: the old one fades out over 4 seconds. After that the tunes of the act take turns. Two rounds, then five quiet minutes, as before.
+- **The device remembers whose turn it is,** beside the settings and outside the saves (`seleneloop.tune`).
+- **Worked out along a bot's game** (always open, 26 h): a new place is heard after 1 to 2 min; the three tunes of Act III have 198, 202 and 203 min; six tunes cut short. Always the tune of the place would play First morning 72 times in a row.
+- **Size:** six files, 9.7 MB, so the app grows from 5.2 to about 15 MB. In the browser a tune is fetched when its turn comes. One tune at a time is held, 47 MB as before. All within 1 dB of the old one.
+- **Not heard yet:** the change from one tune to the next, on a phone.
+- **Tests:** in `music`, each place with its tune, the soft change, places passed quickly, the turns, the memory of the device. In `js/rules.js` only the build number changed: no planted faults, no cold review. **Saves:** no change; the last ten builds are checked on GitHub (owner: yes).
+
 ## Doubles out of the tests, still 0.113.0 (2026-12-31)
 Asked for: "thin and revise the testing suite", then "Find a balance, please. I do not want mistakes to slip in, just a reasonable amount of tests. The ones what will still run should stay thorough. Just eliminate redundancy." The game is the same.
 - **The full check runs once for each push, on GitHub** (owner's pick "Once, on GitHub"). Here only the quick tests and the browser groups a change touches; until now all of it ran in both places, over 10 minutes here. GitHub tries a failed group a second time, so read every `AGAIN`.
@@ -84,15 +94,3 @@ Asked for: a place for every loose item, the old branches deleted, GitHub's buil
 - **Shaky checks:** in 10 of the last 12 full runs on GitHub a group needed its second try: `autos` 7 times, `panels` and `tabs` 3, `safety` 2, `watching` 1. The first two could not be brought about here, not with a browser slowed 12 times nor with late pictures, so a failed check now prints SEEN: what every open page showed. The first run on GitHub with it told the cause of `panels`: the panel stood in view, and the check had not looked, because it only looked when the page drew. Now it looks every 20 ms; `autos` has the same check. The game is not at fault. In `foretold` (red once here, 4 of 18 times with ten at once) the check itself set levels no game has, a pulse in between broke the numbers, and the game rightly stopped; time stands still there now. `watching` and `farStop` stay open. `tabs` and `safety` waited too short for a busy machine; repaired.
 - **The 23 missed faults of 0.103.0:** 6 are gone with the lines they were in, 3 are caught by now, 4 got a new test (the switch for echoes; what is paid into a study already; exactly the price of a study; returns by themselves in an older game), 10 are harmless (`tests/README.md`).
 - **The roadmap:** every loose item stands at a step.
-
-## 0.108.0 (2026-12-30): everything by order
-Asked for: roots and K-7s placed in the order of last time, one a pulse, up to five; the button held down; husks and Tessaly from the dearest down; in stray turnings every automation earned anew. Pick: "1. Everything, as you wrote it" of https://claude.ai/artifact/Xd5SbpELbqWnzcqQphK22c; the two stories by Fable, "Version A of both"; the other lines: https://claude.ai/artifact/Mw3oifw8MV2yUu4oN54eGG.
-- **Roots** follow the order of the last life alone, one point a pulse for each level. Where it ends the points wait for a hand. Sharing evenly is gone.
-- **K-7s** go like root points: Place, Take 1 back, Take all back. Their automation follows the order of the last time through the Eddy. "Send here", "Move all" and sharing out are gone.
-- **Held down,** Place and Take 1 back go on: from 0.4 s on 10 a second, 30 after 1.6 s more.
-- **Tessaly** plants the dearest kind first, and footholds go the same way. Husks did already.
-- **Stray turnings** begin without any automation, and each is bought in there with sap. Rewards stay, and those at home are untouched. One that leaves nothing of a page sells no automation for it. The time a turning takes is no longer told beforehand.
-- **Measured, before and now:** Ember Crown always open 3.04 and 2.92 h; orbit by hand 6.99 and 6.68, returns by themselves 5.63 and 6.15; visits of 10 minutes at all hours 13.1 and 15.5, by day only 19.7 and 24.05 (averages of five starts), because she goes through the Eddy four times in place of three. Laying the roots anew by hand whenever one opens: Ember Crown at 2.3 h. Turnings take as long as before that way, up to 1.8 times as long without. The pinned times changed with the pick.
-- **Cold review:** eleven findings, all repaired: K-7s taken back just before a return hurried the next one; some that had worked elsewhere counted at the listening roots; an empty sap number on the page Automation in turnings; the advice for a first return in No memory; texts and leftovers.
-- **Planted faults:** 30 in the changed lines, 27 caught, three harmless (`tests/README.md`).
-- **Saves:** same version, four new entries (`posted`, `postPlan`, `back`, `out`), 58 to 246 bytes more. An older save's shares become an order. Old builds were not checked (owner).

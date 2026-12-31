@@ -5,7 +5,7 @@ const walk = d => fs.readdirSync(path.join(root, d), {withFileTypes:true}).flatM
 const build = read('js/rules.js').match(/BUILD = '([^']+)'/)[1];
 test('the offline list names every shipped file, and nothing else', () => {
   const list = [...read('sw.js').matchAll(/^  '.*$/gm)].flatMap(m => [...m[0].matchAll(/'([^']+)'/g)].map(x => x[1])).sort();
-  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons', 'sounds'].flatMap(walk).filter(f => !/OFL|leaves\.mp3/.test(f))].sort());
+  assert.deepEqual(list, ['index.html', 'manifest.webmanifest', ...['css', 'js', 'icons', 'sounds'].flatMap(walk).filter(f => !/OFL|sounds\/(leaves|current|dark|watch|morning|build|wild)\.mp3/.test(f))].sort());
   for (const [, f] of read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(list.includes(f), f);
 });
 test('the version is the same everywhere', () => {
@@ -14,7 +14,7 @@ test('the version is the same everywhere', () => {
 });
 test('ids and storage keys never change: new ones may be added, none may go', () => {
   for (const l of read('tests/fixtures/ids.txt').trim().split('\n')) { const [k, ...ids] = l.split(' '), now = R[k].concat(k === 'HUSKS' ? R.OLD_HUSKS : []).map(x => x.id); for (const i of ids) assert.ok(now.includes(i), k + ' ' + i); }
-  const app = read('js/app.js'); for (const k of ['seleneloop.slot.', 'seleneloop.bak.', 'seleneloop.damaged.', 'seleneloop.cur', 'seleneloop.set', 'seleneloop.copy.', 'seleneloop.before.', 'seleneloop.damaged2.', 'seleneloop.tales.', 'seleneloop.seen.', 'seleneloop.faq']) assert.ok(app.includes(`'${k}'`), k);
+  const app = read('js/app.js'); for (const k of ['seleneloop.slot.', 'seleneloop.bak.', 'seleneloop.damaged.', 'seleneloop.cur', 'seleneloop.set', 'seleneloop.copy.', 'seleneloop.before.', 'seleneloop.damaged2.', 'seleneloop.tales.', 'seleneloop.seen.', 'seleneloop.faq', 'seleneloop.tune']) assert.ok(app.includes(`'${k}'`), k);
 });
 test('the app keeps its id and its key, or installed copies could never update', () => {
   assert.match(read('android/app/build.gradle'), /applicationId 'io\.github\.hufle\.seleneloop'/);
@@ -101,7 +101,7 @@ test('the app gets every folder the offline list names, or it would miss files',
   const y = read('.github/workflows/android.yml'), dirs = [...new Set([...read('sw.js').matchAll(/'(\w+)\/[^']+'/g)].map(m => m[1]))].sort(); assert.ok(dirs.includes('sounds'));
   assert.deepEqual(/cp -r ([\w ]+) "\$A\/"/.exec(y)[1].split(' ').sort(), dirs); assert.deepEqual(/\(\?:([\w|]+)\)/.exec(y)[1].split('|').sort(), dirs); for (const d of dirs) assert.ok(y.includes(`- '${d}/**'`), d);
 });
-test('the seven sounds and the music are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(); assert.deepEqual(f, walk('sounds').sort()); const m = f.splice(f.indexOf('sounds/leaves.mp3'), 1); assert.ok(m[0] === 'sounds/leaves.mp3' && fs.statSync(path.join(root, m[0])).size < 1700000 && !read('sw.js').includes(`'${m[0]}'`), 'the music is there, and not in the offline list'); assert.ok(f.length === 7 && f.reduce((a, x) => a + fs.statSync(path.join(root, x)).size, 0) < 110000); });
+test('the seven sounds and the seven tunes are the ones the game names, and small', () => { const f = [...read('js/app.js').matchAll(/'(sounds\/[^']+)'/g)].map(m => m[1]).sort(), size = x => fs.statSync(path.join(root, x)).size; assert.deepEqual(f, walk('sounds').sort()); const m = f.filter(x => size(x) > 1e6), s = f.filter(x => !m.includes(x)); assert.deepEqual(m, ['build', 'current', 'dark', 'leaves', 'morning', 'watch', 'wild'].map(x => `sounds/${x}.mp3`)); assert.ok(m.every(x => size(x) < 1700000 && !read('sw.js').includes(`'${x}'`)), 'the music is there, and not in the offline list'); assert.ok(m.every(x => !/ID3|ComfyUI|prompt/.test(fs.readFileSync(path.join(root, x)).subarray(0, 4000).toString('latin1').slice(3))), 'and says nothing of how it was made'); assert.ok(s.length === 7 && s.reduce((a, x) => a + size(x), 0) < 110000); });
 
 // 0.80.0
 test('an uploaded save can be read again, and no job on GitHub runs for the branch it goes to', () => {

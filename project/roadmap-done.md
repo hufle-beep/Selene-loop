@@ -2,6 +2,11 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Music for each act (0.114.0, 2026-12-31)
+Pick "1. Place first, then in turn" of https://claude.ai/artifact/F61qf2nLyUnPHvibEyLSo3; not picked: changing only in the pauses, always the tune of the place, simply in turn. As it stood in the roadmap:
+
+- **Music for each act** (owner, 2026-12-31): six tracks for Acts II and III picked by ear, take 1 of each (`_s22`), https://claude.ai/artifact/EGQ9ZZtxHcMGMNuRiRVuxg; 1.6 MB a track, files and notes in `music-acts/`. How they play is open, options first; a push of its own.
+
 ## Doubles out of the tests (still 0.113.0, 2026-12-31)
 Owner: "it's nonsense to wait two hours for a change that takes 5 minutes", then "Just eliminate redundancy". What went and what covers it: `changelog.md`.
 

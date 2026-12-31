@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-31 (0.113.0, the last push before the colonists). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-31 (0.114.0, the music). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -23,7 +23,7 @@ Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are do
 ### 10. Phone and sound
 Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:
 - **Own refresh rate** (Q34): Smooth, Calm, Saving. Saving with a rest after 15 seconds: 2.4% of the processor in five untouched minutes, in place of 9.0; 155 px in Settings.
-- **Sounds:** two switches, for feats and stories, are built (0.113.0); one for each of the seven would take 406 px. **Music for each act** (owner, 2026-12-31): six tracks for Acts II and III picked by ear, take 1 of each (`_s22`), https://claude.ai/artifact/EGQ9ZZtxHcMGMNuRiRVuxg; 1.6 MB a track, files and notes in `music-acts/`. How they play is open, options first; a push of its own. **Music that changes with the game:** muffled in the Eddy costs nothing measurable; needs the owner's ear.
+- **Sounds:** two switches, for feats and stories, are built (0.113.0); one for each of the seven would take 406 px. **Music for each act** is built (0.114.0); left: how the changes sound on a phone, smaller files (64k, 6.5 in place of 9.7 MB; needs the ear), a choice of tune in Settings, a second tune for Act I. **Music that changes with the game:** muffled in the Eddy costs nothing measurable; needs the owner's ear.
 - **Android 16 and the back button:** `targetSdk` 34 can be installed up to Android 17 (24 is the least), so nothing presses. From 36 on Android stops asking at Back (`onBackPressed`) and forces the page under the status bar. A test holds the number until then.
 
 ### 11. The colonists wake, the last stretch of Act III

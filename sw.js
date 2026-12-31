@@ -1,7 +1,7 @@
 // Offline play for the web version. The Android app carries the files itself and runs no service worker.
 // VERSION goes up with every push that changes the game, together with BUILD in js/rules.js (tests/project.test.js checks both).
-const VERSION = 'selene-loop-0.113.0';
-// sounds/leaves.mp3, the music, is left out for its size: it is fetched once it is switched on, and kept from then on
+const VERSION = 'selene-loop-0.114.0';
+// The music, seven tunes, is left out for its size: a tune is fetched when its turn comes, and kept from then on
 const FILES = [
   'index.html', 'manifest.webmanifest',
   'css/style.css', 'css/art.css',
