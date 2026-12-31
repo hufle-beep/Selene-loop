@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.113.0:** nothing is lost. The save is the same; in an older build the roots of a first life wait for a hand again, and the timed copies push out one made by a later version within about two hours.
+
 **Going back past 0.112.0:** nothing is lost. The save is the same; in an older build she lands by herself again after the Eddy.
 
 **Going back past 0.111.0:** nothing is lost. The save is the same.
@@ -41,12 +43,6 @@ Nothing is ever deleted from the git history, so every past version can be broug
 **Going back past 0.97.0:** nothing of the game is lost. The save has the same version; an older build drops the looks met and the moment the site was whole. The new stories stay in the save and are not shown there. Back in 0.97.0 the first look and the one of the day are there again, and the hour until the forest comes begins anew if it had not come yet.
 
 **Going back past 0.96.0:** nothing of the game is lost. The save has the same version; an older build drops what WARDEN leans on, so a turning under way goes on without its strength, and the page keeps its brown.
-
-**Going back past 0.95.0:** nothing of the game is lost. The save has the same version; an older build drops the Eddy’s order and the switch for planting, so the Eddy waits for its button and only attuned kinds plant themselves.
-
-**Going back past 0.94.0 or 0.93.0:** nothing is lost. The save is the same.
-
-**Going back past 0.92.0:** nothing is lost. The save is the same; the log stands in full again, and an older build leaves out the waking “Turned at the edge”.
 
 **Anything older, or 0.83.0 to 0.77.0:** `restore-points-2.md`.
 
@@ -129,6 +125,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.112.0 (`07e4ebb`) | Tessaly asks before she lands |
 | 0.111.0 (`d29b0aa`) | small repairs, Make held down |
 | 0.110.0 (`be7f62e`) | K-7s, roots and core memories run on by themselves |
 | 0.109.0 (`40af80a`) | Tessaly by hand first |

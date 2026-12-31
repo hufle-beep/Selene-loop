@@ -1885,3 +1885,14 @@ test('the looks of the wildlife are kept as they are met, and stay when the Eddy
   const S = ashore(S => { S.site.lv.tree = 1; }); S.ms += 1000; R.siteRun(S, true); assert.deepEqual([S.site.wild, S.land.looks], [0, 0], 'nothing met yet'); const fight = () => { S.site.hit = 1e15; S.ms += 1000; R.siteRun(S, true); }; fight(); assert.deepEqual([S.site.wild, S.land.looks], [1, 1]);
   S.site.met = [0, .9, 0]; fight(); assert.equal(S.land.looks, 5); S.site.met = [0, 0, .9]; fight(); assert.equal(S.land.looks, 13); S.winters = 9; S.blaze = 12; assert.ok(R.doWinter(S) !== false); assert.deepEqual([S.site.y, S.land.looks], [0, 13]);
 });
+// 0.113.0, owner's pick E1: before the first return nothing for sale lays roots, so the pulse in which another opens lays the placed points anew evenly, the two late ones last
+test('first life: another root opens, and the points placed so far are laid anew evenly, once', () => {
+  const HEART = R.SECTIONS[3], bark = (f = () => {}) => { const S = R.newGame(0); S.sec = S.coreSec = 1; S.life.sr = 12; S.life.pr = 0; f(S); return S; }, open = S => { S.life.made = R.SECTIONS[2].at; }, order = S => S.life.order.join(' ');
+  { const S = bark(); for (let i = 0; i < 5; i++) assert.ok(R.graft(S, 'sapwood')); assert.ok(R.graft(S, 'deep')); R.pulse(S); assert.equal(order(S), Array(5).fill('sapwood').concat('deep').join(' '), 'nothing opened, nothing moves');
+    open(S); R.pulse(S); assert.equal(S.sec, 2); assert.equal(order(S), 'beat mend beat mend beat mend', 'as many as were placed'); assert.equal(R.graftAll ? R.graftAll(S) : S.life.order.length, 6); assert.ok(R.graftPts(S) > 0, 'the others wait for a hand'); assert.equal(S.plan.length, 0);
+    assert.ok(R.ungraft(S, 'mend') && R.graft(S, 'sapwood')); const was = order(S); for (let i = 0; i < 20; i++) R.pulse(S); assert.equal(order(S), was, 'moved by hand after that, they stay'); }
+  { const S = bark(); open(S); R.pulse(S); assert.equal(order(S), '', 'with nothing placed nothing is'); }
+  for (const [what, f] of [['a return', S => { S.returns = 1; }], ['the Eddy', S => { S.winters = 1; }]]) { const S = bark(f); R.graft(S, 'sapwood'); open(S); R.pulse(S); assert.equal(S.sec, 2); assert.equal(order(S), 'sapwood', 'left to the automation after ' + what); }
+  { const S = bark(S => { S.sec = S.coreSec = 4; S.life.sr = 12; S.crew.beds = 8; S.free = 1; S.tp = 1e9; }); for (let i = 0; i < 4; i++) R.graft(S, 'deep'); assert.ok(!R.graftOpen(S, 'echo')); R.pulse(S); assert.ok(R.graftOpen(S, 'echo')); assert.ok(order(S).split(' ').includes('echo') && !order(S).includes('deep'), 'the Echo root, with the tenth K-7: ' + order(S)); }
+  { const S = begun('bark1'); S.returns = S.winters = 0; S.sec = 1; S.life.sr = 12; S.life.graft = Object.fromEntries(R.GRAFTS.map(x => [x.id, 0])); S.life.order = []; R.graft(S, 'sapwood'); S.life.made = R.SECTIONS[2].at; S.life.pulses = 0; const n = order(S); R.pulse(S); assert.equal(order(S), n, 'nor in a stray turning'); }
+});

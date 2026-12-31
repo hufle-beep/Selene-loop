@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.112.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.113.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -446,7 +446,7 @@ function meetFeats(S){
 }
 
 /* ----- automations bought with sap ----- */
-// Owner's words and pick, 2026-12-30 ("like the automation for CIFI", "Early, echoes and returns first"): before the first return everything is done by hand. Then each automation is bought once with sap, and it stays through returns and the Eddy.
+// Owner's words and pick, 2026-12-30 ("like the automation for CIFI", "Early, echoes and returns first"): before the first return everything is done by hand, but for the roots laid anew when another opens (layFirst, 0.113.0). Then each automation is bought once with sap, and it stays through returns and the Eddy.
 // At every pulse it buys one of each thing there is enough for, from the dearest to the cheapest, and each further level one more of each. at: the power of ten of the first level's price; every level after it costs AUTO_STEP powers of ten more.
 // sw: the switch in the save that turns it off (the growths' own is S.au.off). A stray turning begins with none and earns them again in the same way, every time (0.108.0, owner). Until then its sections and the turnings won brought switches along
 const AUTO_STEP = 25;
@@ -959,6 +959,10 @@ function layRoots(S){
   if (!S.autoGraft || S.lock === 'roots' || resting(S)) return; const n = graftAll(S);   // only the points already placed move, the others come with the pulses. The pulse after a rest lays what the order still lacks
   freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n, true); was.forEach(id => { if (++seen[id] > S.life.graft[id]) graft(S, id); });
 }
+// Before the first return and the first Eddy nothing is for sale that would lay roots by itself. So the moment another root opens there, the points already placed are laid anew evenly, the Sapwood and Deep roots last, as the automation does later on
+// (0.113.0, owner's pick E1). Only in the pulse in which it opens: moved by hand after that, they stay. Points not placed yet go on waiting for a hand
+const firstLife = S => S.trial === '' && !autosOpen(S), rootKinds = S => GRAFTS.reduce((a, x) => a + graftOpen(S, x.id), 0);
+function layFirst(S){ let n = S.life.order.length; if (!clearGrafts(S)) return; S.plan = []; for (let x; n > 0 && (x = planNext(S)); n--) graft(S, x.id); }
 const planDone = {order:null, n:0, plan:null, open:0};   // the plan had nothing more to give for this state: points can wait for hours, and asking at every pulse made a week away take twice as long
 // The tree was lit in this life: the Ember root's points are free again, all others stay, and the plan keeps its places for the kindling
 function freeCoal(S){
@@ -1101,7 +1105,7 @@ function markTrip(S){
 // A pulse counts K times, worked out in one step: what it makes is what there was at its start, times K.
 // hold: nothing buys itself on this pulse; what is there waits for the next one that may
 function pulse(S, hold){
-  const L = S.life, K = pulseN(S);
+  const L = S.life, K = pulseN(S), kinds = firstLife(S) ? rootKinds(S) : 99;
   watch(S); siteRun(S, hold);
   if (!hold) autoGrow(S);
   meetFeats(S);   // after the growths that buy themselves, so buying by hand meets none sooner
@@ -1123,6 +1127,7 @@ function pulse(S, hold){
   if (studyOpen(S)) { S.sp += K; if (S.sp >= STUDY_P) { const q = Math.min(Math.floor(S.sp / STUDY_P), Math.ceil(K / STUDY_P)); S.sp = over(S.sp, q * STUDY_P, K); L.pts += q * studyGain(S); } studyFlow(S, S.au.mind); }   // with many levels of the core, or groups finished, one pulse can fill it more than once, as at the Bark
   const was = S.sec;
   while (S.sec < SECTIONS.length - 1) { const n = SECTIONS[S.sec + 1]; if ((L.made < n.at / sapU(S) && !(L.pulses >= n.pulses) && !(n.id === 'tessaly' && S.held)) || (n.hull && !hullOk(S)) || (n.act && !S.kindled) || (n.id === 'tessaly' && (!hiveLoose(S) || (S.winters < TIMES && !hasCrossed(S))))) break; S.sec++; }
+  if (kinds < 99 && rootKinds(S) > kinds) layFirst(S);
   if (scanning(S)) S.scan = Math.min(SCAN_ALL, S.scan + pulseMs(S));
   if (S.sec > was && was < WATCH) hiveGone(S);
   if (burning(S)) {

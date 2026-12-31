@@ -1,6 +1,12 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0, 0.109.0, 0.110.0, 0.111.0, 0.112.0 and after 0.108.0: what older builds up to 0.65.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0, 0.109.0, 0.110.0, 0.111.0, 0.112.0, 0.113.0 and after 0.108.0: what older builds up to 0.65.0 do with a newer save.
+
+**Going back past 0.95.0:** nothing of the game is lost. The save has the same version; an older build drops the Eddy’s order and the switch for planting, so the Eddy waits for its button and only attuned kinds plant themselves.
+
+**Going back past 0.94.0 or 0.93.0:** nothing is lost. The save is the same.
+
+**Going back past 0.92.0:** nothing is lost. The save is the same; the log stands in full again, and an older build leaves out the waking “Turned at the edge”.
 
 **Going back past 0.91.0:** nothing is lost. The save is the same; a story left unread in a turning that ended is offered at home once more.
 

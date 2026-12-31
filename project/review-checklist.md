@@ -10,7 +10,8 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
-- 0.112.0 (cold review): a condition that had to hold for one pulse alone, now waited on by a hand while a return takes it away; a question left open while time away is added behind it, which its answer then moves to the wrong place.
+- 0.113.0 (cold review): something kept by itself that takes the places of what a player kept by hand; a failed read taken for nothing there.
+- 0.112.0 (cold review): a condition that had to hold for one pulse alone, now waited on by a hand while a return takes it away; a question left open while time away is added behind it.
 - 0.109.0 (cold review): a count of steps taken for the whole, which leaves out what it does not count; a light for a switch whose row comes later.
 - 0.108.0 (cold review): something taken back and placed again around a return, which pays once a counter starts over there; a counter for slips put right that also forgives work done elsewhere; a page that is new in a place, with a number only the old place filled; a rule that names its reason and leaves out a second case with the same one.
 - 0.106.0 (cold review): a mark or a link that reaches the wrong half of a page once a second page gets halves; a button named after one switch that lands on its neighbour; two sentences in one row, true apart and false together. Found by the browser checks: a page tied to a first step that older saves have skipped.

@@ -72,10 +72,17 @@ On GitHub `.github/workflows/tests.yml` runs all of it for every pull request (0
 
 `node tools/pastsaves.js <commit> [minutes]`, whenever the rules changed (part of `check.sh` and of GitHub's checks, 1 min 20 s): each of the last ten builds plays its own test saves on by its own rules, and today's rules load what it wrote; what does not load, breaks or comes out different from `<commit>` is listed. Needs the full history (`git fetch --unshallow`).
 
-`node tools/mutateapp.js [count]` or `--changed <commit>` plants faults in the part of `js/app.js` that keeps saves and runs `savecases.js` on each: all 227 places in under half a minute, 220 noticed (0.100.0; before, only the browser groups, 2.3 hours). `--browser` sends what they let pass through the browser groups about saves too. Known harmless ones, all seven:
+`node tools/mutateapp.js [count]` or `--changed <commit>` plants faults in the part of `js/app.js` that keeps saves and runs `savecases.js` on each: all 244 places in about a minute, 233 noticed (0.113.0; before, only the browser groups, 2.3 hours). `--browser` sends what they let pass through the browser groups about saves too. Known harmless ones, all eleven:
+- in `read`, `at > 0` against `>=`: a time of 0 gives 0 either way (0.113.0);
+- in `keepCopy`, `x >= 0` against `>` (every save has a time later than 0), `x >= at[far]` against `>` (of two later ones from the same moment either may stay), and `far < end` against `<=` (the last place is written with what it holds) (0.113.0);
 - in `open`, `&&` against `||` and `===` against `!==` where `known` takes the text the slot was read from: otherwise it reads the slot again a moment later, and the text is the same (0.92.0);
 - in `keepBefore`, `age(s) < age(o.s)` against `<=`: of two states of one game that have grown equally long both may then go in place of the later one, and the first place is taken either way; and `j < i` against `<=`: a game is never compared with itself;
 - in `ask`, `||` against `&&` between `!LOCKS` and `!c`: without locks there is no claim, and with them there is one, but in the app, which never asks;
 - in `written`, `||` against `&&` around `APP` and `!LOCKS`: without locks and in the app there is no claim, so `!c` says the same (0.94.0).
+
+**The rest of `js/app.js`** (0.113.0): 2,186 places, 40 spread over the file tried on 65 browser groups (without `safety`, `turning`, `twice`, `tabs`, `sizes`); script and log: `before-colonists-2/faults.js` in the shared folder. 26 were caught, 1 more by `turning`, 10 have a new test. A fault counts as caught only when its group fails twice. Harmless, three:
+- in `vGrafts`, `autoRetOpen(S) && on` against `||` in what the page hangs on: that automation is bought on the other half of the page, which builds it anew;
+- in `trunk`, `w > 150` against `>=`: a picture of exactly 150 pixels;
+- in `shipState`, `S.wounds < HULL && S.sec >= 2` against `||`: the number is capped at `HULL`, and before the Bark nothing mends.
 
 The app's own code has its tests in `android/app/src/test/` (0.87.0): 21, on a simulated Android, run by GitHub for every pull request (job `app`). Not covered: a real phone, and how a file app hands a save over.
