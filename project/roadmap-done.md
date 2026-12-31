@@ -2,6 +2,14 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Checks and upkeep (still 0.108.0, 2026-12-31)
+Asked for: "Assign and consolidate the dangling items. Delete the old branches and update the GitHub building tools as the next step, along with the checks and upkeep steps, since they will speed up the further progress of the project." Pick: "1. All six parts". The list of every open and loose item was shown before it, as asked on 2026-12-30. As it stood in the roadmap:
+
+- **Faults no test notices:** 23 of the 154 places 0.103.0 changed in the rules, by the rules and save tests, and none of them by the 19 shorter bot runs (2026-12-30). One of them, in line 795 of 0.103.0, got past every test: whether a study that is partly paid counts as affordable. Not looked at yet: which are harmless and which need a test. The list: `test-suite/r154.txt` in the shared folder.
+- **GitHub's longest machine** takes 371 s, 234 of them for the group `turning`; split, it would end sooner.
+- **Browser checks that fail now and then on GitHub's slower machines** (2026-12-30): seen once each in the last runs: `panels` (320 px, the panel of the pulse), `survive` (a deleted save is written again), `farStop` (automatic buying off, the Eddy waits). All pass here. The second try covers them; the causes in the checks are not looked for yet.
+- **The finished branches** `claude/project-thread-*` on GitHub, 101 on 2026-12-29, all contained in `main`: deleting them needs the owner's word, at any time; `main` and the fallback branches stay.
+
 ## Everything by order (0.108.0, 2026-12-30)
 Pick "1. Everything, as you wrote it" of https://claude.ai/artifact/Xd5SbpELbqWnzcqQphK22c, "Version A of both" for the stories. As it stood in the roadmap:
 

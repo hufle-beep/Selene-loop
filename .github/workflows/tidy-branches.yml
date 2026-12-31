@@ -1,0 +1,25 @@
+name: Delete finished branches
+
+# Runs only when somebody presses "Run workflow" on GitHub's page Actions (owner's pick, 2026-12-31). It deletes the work branches (claude/...) that hold nothing main does not have.
+# main, saves and every fallback/ branch are never looked at. A branch with an open pull request, or with a commit that is not in main, stays.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Delete the work branches that are all in main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/tidy-branches.sh
