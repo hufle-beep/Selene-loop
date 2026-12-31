@@ -5,10 +5,11 @@ Newest first. Past 20,000 bytes the oldest entries move word for word to `change
 ## 0.112.0 (2026-12-31): Tessaly asks before she lands
 Asked for: Tessaly, the forest included, starts only once the landing is confirmed in a pop-up, and whatever fits beside it. Pick: "A+B+C+G: always ask".
 - **After the Eddy** a pop-up asks "Land on Tessaly?". Until then she landed by herself, 4 to 5 minutes after the trip: with the game closed for 12 hours, all 12 fights of the first year were over before anything was planted. Now nothing there runs until the landing is confirmed, also in time away and also once the site has been whole.
-- **What it costs** (one run each, looks of 10 minutes every 3 hours): in the game when the pop-up comes, nothing. Closed right after the Eddy, the site is whole at 34.7 h in place of 29.4 (back after 3 h), 41.5 in place of 38.5 (after a night). With the Eddy on order and nobody there the ground stays empty.
+- **What it costs** (one run each, looks of 10 minutes every 3 hours): in the game when the pop-up comes, nothing. Closed right after the Eddy, the site is whole at 34.7 h in place of 29.4 (back after 3 h), 41.5 in place of 38.5 (after a night).
 - **The first landing** has a pop-up too, which leads to the three places.
 - **A landing that waits** stands in the bar at the top, in the list of what waits for a tap and as a dot, and Tessaly's page has a Land button. After the Eddy none of them said so.
 - **The way ahead** has new checks for when it looks again and for what its lists name. 19 of 26 planted faults (of 103 places there) were noticed at first, 25 with the new checks, 1 is harmless; before, 2 of 11.
+- **Shaky check:** `act2` was red on GitHub: a story told right after the tap on Newest stood below it. Time rests there now.
 - **Saves:** same version, no new entry. 502 saves of the last ten builds load, and none plays on differently in an hour.
 - **Cold review:** two medium findings, repaired: after a return the pop-up came again and the way down closed for seconds; a night with the question open would have been played on the new site once she landed. Four low ones, repaired: Land from the chart left the chart open, the places stood below the screen, texts that promise the site before she has landed, a dead line.
 - **Planted faults:** rules 6 of 6 places, 5 caught, 1 with a new test.
