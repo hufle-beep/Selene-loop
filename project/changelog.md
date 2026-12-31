@@ -2,6 +2,16 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.110.0 (2026-12-31): everything runs on by itself
+Asked for: the four loose ends of the new automation. Pick: "1. Everything runs on by itself" of https://claude.ai/artifact/KKXQytZPq8m212doBPzB9M; old saves are checked (owner).
+- **K-7s** without an order share themselves out: the emptiest post, sap lines and root beds four behind. Once there is an order they follow it, and past its end they wait for a hand as before. Waiting before the first Eddy was nearly all of what visits by day had lost.
+- **Roots** are laid anew evenly when one opens that has never been open and has no place in the order; the order begins again from there. Past the end of the order points go on evenly, Sapwood and Deep last, and into the Plumb root once the others are full.
+- **Core memories** go to the lowest place first everywhere, the late places four behind.
+- **Measured, before and now:** visits of 10 minutes by day 22.4 and 18.4 h (24 starts), at all hours 16.1 and 13.2; of 3 minutes from 8:00 28.1 and 25.1. Always open by herself 6.12 and 5.43, by hand 6.68 and 6.87 (three times through in place of four; 6.06 and 5.41 for a hand that returns when advised). Six turnings without a hand 6.78 and 5.59 on average. All five parts at 40% with the roots laid by hand 9.02 and 9.6. Late saves after 24 h: 1e453.0 and 1e452.6 on average, the worst 1e439.5 and 1e449.8, the best 1e460.7 and 1e455.6.
+- **Left:** before the first return moving points by hand still brings the Ember Crown at 2.28 h in place of 2.86.
+- **Saves:** same version, no new entry.
+REVIEW
+
 ## 0.109.0 (2026-12-31): Tessaly by hand first
 Asked for: "no automation until The site has been built fully once, the full 5 years cycle". Pick: "A. By hand, in rows of up to 10" of https://claude.ai/artifact/FfQTSbWYXMUi4q2rdPnNps; six stories by Fable, "The suggested mix" (`tessaly-by-hand/first-look.md` in the shared folder).
 - **Nothing plants itself** on Tessaly, attuned or not, until the site was whole once: all five years, every place grown, every fight won. Then every kind does whenever it is built anew, the dearest first. The switch comes with it and now holds attuned kinds too: with all of them attuned it would have changed nothing.
@@ -87,23 +97,3 @@ Asked for: "the pause should actually pause, not switch to 1* speed, please." Pi
 - **Saves:** `pace` 0, the version stays. Older builds read it as 1×.
 - **Cold review:** one medium, five low, all repaired: a tap after a long standstill counted the time before it as the other state; the pause was lost when the page closed during a catch-up; two texts spoke against each other; help on turnings; Pause was missing or silent while time away with a full store is worked out; the help now says that using stored time at once ends the pause.
 - **Tests:** a new group `pause` on six screen sizes, two new rules tests. Planted faults: 10 of 10 caught. Full check: 514 quick checks and 4,353 browser checks in 72 groups, 696 s, all green. The run before it found the speeds too narrow on wide screens and older checks that counted help questions; both set right.
-
-## 0.103.0 (2026-12-30): automations bought with sap
-Asked for like the automation in CIFI. Pick: "1. Early, echoes and returns first"; the page and the texts after a first look ("Yes, with Fable's versions").
-- **Nothing runs by itself before the first return.** Then Grafts gets a second page, Automation. Nine automations, each bought once with sap by a tap: growths 1e4, Roots 1e6, echoes 1e8, returns 1e10, deadwood 1e14, studies 1e29, K-7s 1e46, the Eddy 1e117, husks 1e161. They stay through returns and the Eddy, each with a switch.
-- **At every pulse one of each thing, the dearest first.** Four more levels, each 1e25 times dearer, make that up to five. Returns, K-7s and the Eddy have one level (K-7s after the cold review, owner's pick "Yes, one level": at most one new K-7 grows a pulse, so more changed nothing).
-- **Stray turnings are as they were,** switches and times.
-- **Measured,** orbit: always open 5.63 h (4.76 before), by hand 6.69 (5.48), visits of 10 minutes 13.13 (5.45), of 3 minutes 25.12 (5.45). Before the first return up to 2.96 h pass with nothing new for visits every 3 h, and 11.4 over the first night from 22:00: owner's pick "Allow them in the first life" (2026-12-30). After it the limit stays 2.1 h.
-- **Saves:** one new entry, `au`; the version stays. An older game has at the first level what ran by itself in it. Older saves still load; the checks that compare them build by build were left out on the owner's word, for this update alone ("It's a base redesign", 2026-12-30).
-- **Cold review:** no high fault. Repaired: the switch for K-7s did nothing while the Gardens are closed after the Eddy; the mark New went out on the wrong half of Grafts, and the way ahead led there; husks were still sold once the hive is loose; help on studies, the Eddy and pauses. Left open: `roadmap.md`.
-- **Tests:** a new group `autoPage` on three screen sizes, thirteen new rules tests, two for saves. Planted faults: 40 of 154 tried, 35 caught, the other five by a new test; 35 minutes. Full check: 512 quick checks and 4,295 browser checks in 71 groups, 598 s; one failed, in `autos`, where a pulse came between two steps of the check. It sets its numbers anew now, and that group is green three times in a row.
-
-## 0.102.0 (2026-12-30): free speeds behind a hidden switch
-Pick: "2. Free speeds up to 50×", asked for so that a playthrough from the beginning goes faster, like the test speeds in Bone and Ash. The words after a first look.
-- **Five quick taps on the heading of More, Time** show "Free speeds"; five more hide it and turn it off. It belongs to the device (`hid`, `fast` in `seleneloop.set`) and is in no save.
-- **On:** all six speeds from the start, and none takes from the stored time. Pop-ups and new sections stop it as they stop stored time: with automatic buying off, a new section does not.
-- **Off:** the speed goes back to 1×. A free speed is saved as 1×, so it never goes on from the store unasked, in another slot either. After closing the game the speed is chosen anew.
-- **Measured** on 0.101.0, always open: 20× opens after 2.27 h, 50× after 3.06 h, orbit comes after 4.76 h of play. That takes 18 minutes with the speeds as they open for everyone and 5.7 at 50× from the start.
-- **Cold review:** one fault, repaired before the push: switched off with time stored, a free speed went on and used it up. Its smaller findings are in `roadmap.md`.
-- **Tests:** a new group `secret` on two screen sizes, one new rules test. Planted faults: 15 of 15 caught. Saves: no change.
-- **Full check:** 503 quick checks and 4,224 browser checks in 70 groups, 552 s. Three failed, all in `tabs` (two browser tabs on one save). Alone, `tabs` gave three results in three runs: green, one other check red, and broken off. The cause was not looked for: the owner chose to push without it (2026-12-30), and it stands at the end of `roadmap.md`. On GitHub the first run of `secret` was red: the five taps came slower than the game counts them, and a section opened too late for the check. Both are steady now; the game is the same.

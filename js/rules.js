@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.109.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.110.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -105,10 +105,10 @@ const MB = {}; MEMORY.forEach(m => MB[m.id] = m);
 const LATE_MEM = MEMORY.filter(m => m.sec > 5 || m.orbit).map(m => m.id);   // came after 0.49.0: they are in a save only from their first level on, so a game without them is written as before
 
 // Roots (the ids and names in the code still say graft): one point for each ring this life; a return clears them.
-// Most levels multiply; with add, each adds the same amount; with esc, each adds more than the last. 
+// Most levels multiply; with add, each adds the same amount; with esc, each adds more than the last. late: comes after all others where points are shared out evenly
 const GRAFTS = [
-  {id:'sapwood', name:'Sapwood root',   max:50, end:120, what:'All sap',            txt:'Opens the old channels wider.'},
-  {id:'deep',    name:'Deep root',      max:50, end:5, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
+  {id:'sapwood', name:'Sapwood root',   max:50, late:true, end:120, what:'All sap',            txt:'Opens the old channels wider.'},
+  {id:'deep',    name:'Deep root',      max:50, late:true, end:5, what:'Growths made by growths', txt:'Every growth puts out more of the one before it.'},
   {id:'beat',    name:'Heartbeat root', max:10, end:2, add:true, what:'Pulse speed',        txt:'Ties the galleries to the Heartwood\u2019s beat.'},
   {id:'echo',    name:'Echo root',      max:10, end:2, add:true, what:'Echoes on return',   txt:'The wood listens harder.', ret:true},
   {id:'mend',    name:'Mender\u2019s root', max:20, end:7, what:'Deadwood', txt:'Loosens more dead wood at every cut.', sec:2},
@@ -232,8 +232,8 @@ const TEND_BY = [0, 2, 4, TEND_MORE, 9, 12];   // by gift
 const crewMax = S => S.lone.length === 0 && S.tries.gardens1 === undefined ? TEND_MAX : TEND_MAX + TEND_BY[gift(S, 'gardens')];
 const crewWork = S => S.trial === '' ? crewMax(S) : partOf(crewMax(S), shareOf(S, 'gardens'));   // so many may stand at posts
 const POSTS = [
-  {id:'sapline', name:'The sap lines',    per:2.5, tends:true,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear. Clear channels carry more to the garden beds, and the next K-7 grows sooner.'},
-  {id:'beds',    name:'The root beds',    per:1.15, tends:true, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck. The trained roots reach the garden beds too, and the next K-7 grows sooner.'},
+  {id:'sapline', name:'The sap lines',    per:2.5, tends:true, late:true,  what:'All sap',                 txt:'They keep the channels of the Seedling Vaults clear. Clear channels carry more to the garden beds, and the next K-7 grows sooner.'},
+  {id:'beds',    name:'The root beds',    per:1.15, tends:true, late:true, what:'Growths made by growths', txt:'They train every growth in the Taproot Galleries along the deck. The trained roots reach the garden beds too, and the next K-7 grows sooner.'},
   {id:'hush',    name:'The listening roots', per:1.3, tends:true, what:'Echoes',                txt:'They sit still and help the wood remember. It remembers how a seedling grows as well, and the next K-7 grows sooner.', ret:true},
   {id:'breach',  name:'The breaches',     per:2.2,  what:'Deadwood',                txt:'They work the Shattered Bark with hook and resin.'},
   {id:'desk',    name:'WARDEN\u2019s desk', per:1.3, what:'Study points',           txt:'They carry WARDEN what it asks for, and a few things it didn\u2019t.'},
@@ -474,7 +474,7 @@ const autoOn = (S, id) => autoHas(S, id) && (AU[id].sw ? S[AU[id].sw] : !S.au.of
 function autoBuy(S, id){   // the first level turns its switch on
   if (!Object.hasOwn(AU, id) || !autoCan(S, id)) return false;
   S.life.sap -= autoCost(S, id); if (++S.au[id] > 1) return true;
-  if (id === 'grow') S.au.off = false; else S[AU[id].sw] = true;
+  if (id === 'grow') S.au.off = false; else S[AU[id].sw] = true; if (id === 'roots') rootsSeen.set(S, 0);   // a root that opened before the automation was there counts as new to it
   return true;
 }
 // The automation of the automations: at every pulse one level of each there is sap for, from the dearest to the cheapest. What it buys starts switched on, as by hand; one switched off stays off
@@ -735,16 +735,9 @@ function corePlace(S, id){
   if (!Object.hasOwn(CB, id) || !coreOpen(S, id) || S.core[id] >= CORE_MAX || S.pts < coreCost(S, id)) return false;
   S.pts -= coreCost(S, id); S.core[id]++; return true;
 }
-// Core memories go like echoes (owner's pick, 2026-12-30): one level of each place, from the dearest to the cheapest, by the prices at the start of the round. At the same price the later place comes first.
-// The places marked late join a round only as long as they stay CORE_LATE behind the highest of the others, or once nothing else can be paid for. Without that orbit took 6.76 h in place of 6.28 (always open). Returns how many were placed
-function coreRound(S){
-  if (!coreNext(S)) return 0; let n = 0;
-  const open = CORE.filter(x => coreOpen(S, x.id) && S.core[x.id] < CORE_MAX), top = Math.max(...CORE.filter(x => !x.late).map(x => S.core[x.id])), pays = open.some(x => !x.late && coreCost(S, x.id) <= S.pts);
-  rounds(1, () => open.filter(x => !x.late || !pays || S.core[x.id] + 1 + CORE_LATE <= top).reverse(), x => coreCost(S, x.id), x => { const ok = corePlace(S, x.id); if (ok) n++; return ok; });
-  return n;
-}
-// Until nothing more can be placed
-function coreShare(S){ let n = 0; for (let k; (k = coreRound(S));) n += k; return n; }
+// Core memories one level at a time, the lowest place first, by hand and by itself alike, until nothing more can be placed (owner's pick, 2026-12-31). From 0.106.0 to 0.109.0 the dearest place came first:
+// a few at a time they all went to one place, and after a day in orbit late saves stood 21 powers of ten apart in place of 6, with the same average. Returns how many were placed
+function coreShare(S){ let n = 0; for (let x; (x = coreNext(S)) && corePlace(S, x.id);) n++; return n; }
 function remember(S, id){
   if (!MB[id] || !memOpen(S, id) || S.lock === 'grafts' || S.mem[id] >= topLv(S, MB[id]) || S.echoes < memCost(S, id)) return false;
   S.echoes -= memCost(S, id); S.mem[id]++; return true;
@@ -792,7 +785,7 @@ function memAsk(S){
 }
 // What is switched on: one of each at every pulse, as often as the level says
 function autoSpend(S){
-  autoAll(S); if (S.pts > 0 && autoOn(S, 'core')) coreRound(S);
+  autoAll(S); if (S.pts > 0 && autoOn(S, 'core')) coreShare(S);
   if (autoOn(S, 'mem') && memAsk(S)) { rounds(S.au.mem, () => MEMORY.filter(m => memOpen(S, m.id) && S.mem[m.id] < topLv(S, m)), m => memCost(S, m.id), m => remember(S, m.id)); memWas.echoes = memNext(S) ? -1 : S.echoes; }   // -1: something is left for the next pulse
   if (autoOn(S, 'bark') && barkNext(S)) rounds(S.au.bark, () => BARK.filter(x => barkOpen(S, x.id) && !barkDone(S, x.id)), x => barkCost(S, x.id), x => mendBuy(S, x.id));
   if (autoOn(S, 'husk') && huskOpen(S)) rounds(S.au.husk, () => HUSKS, x => huskCost(S, x.id), x => huskBuy(S, x.id));
@@ -827,9 +820,11 @@ function studyAll(S, look){
 }
 const postOpen = (S, id) => S.sec >= 4 && added(S, PB[id]);      // the listening roots come with returns
 // K-7s go like root points (0.108.0, owner): a hand places each at a post and takes it back, S.posted keeps the order, and the automation lays down the order of the last time through the Eddy (S.postPlan),
-// one at a pulse for each of its levels. Where that order ends the others wait, and none is lost. Both orders are a digit for each K-7, its place in POSTS: a new post goes at the end of that list.
+// one at a pulse for each of its levels. Where that order ends the others wait, and none is lost. As long as there is no order at all, before the first time through, each goes to the emptiest post, those marked late CREW_LATE behind (owner's pick, 2026-12-31): waiting for a hand cost visits by day 3.6 of 22.4 h to orbit. Both orders are a digit for each K-7, its place in POSTS: a new post goes at the end of that list.
 // The first one of the order that has nobody yet; a post that is not open is passed over and keeps its places
+const CREW_LATE = 4, crewKey = (S, x) => S.crew[x.id] + (x.late ? CREW_LATE : 0);
 function crewNext(S){
+  if (!S.postPlan) { const x = POSTS.reduce((a, x) => postOpen(S, x.id) && (!a || crewKey(S, x) < crewKey(S, a)) ? x : a, null); return x ? x.id : ''; }
   const left = POSTS.map(x => S.crew[x.id]); for (const d of S.postPlan) if (left[d] > 0) left[d]--; else if (postOpen(S, POSTS[d].id)) return POSTS[d].id; return '';
 }
 const crewRoom = S => S.free > 0 && S.sec >= 4 && S.lock !== 'gardens' && crewAll(S) - S.free < crewWork(S);
@@ -925,7 +920,8 @@ function autoGrow(S){
     if (!any) return;
   }
 }
-// Roots place themselves by the order of the last life alone (0.108.0, owner; sharing evenly went with it). Where it ends the points wait for a hand.
+// Roots place themselves by the order of the last life (0.108.0, owner). Where it ends, or where there is none, the points go on evenly: the lowest root first, those marked late after all others (owner's pick, 2026-12-31).
+// And when a root opens for the first time, all of them are laid anew in that way, and the order begins again from there. Without that a new root stood at the end of the order, and laying them anew by hand was quicker.
 const graftAuto = (S, id) => graftOpen(S, id) && !(id === 'coal' && fireRests(S));   // the Ember root does nothing on the lit tree until it is kindled
 // Its points go down in the same order, each one that this life does not have yet, and what a hand places is part of what the next life follows (owner, 2026-12-23 and 2026-12-24).
 // While the lit tree waits for the codes the switch leaves the Ember root out. Its places in the plan stay, so that it finds them again after the kindling (cold review of 0.22.0).
@@ -941,18 +937,28 @@ function keepPlan(S, order){
   return o.slice(0, ORDER_MAX);
 }
 // The root without a last level comes after every other place of the order, or points taken back from the others, or meant for a root still shut, would go into it for good (cold review of 0.51.0)
-function planNext(S){
+function planNext(S, alone){   // alone: only what the order says
   const left = Object.assign({}, S.life.graft); let end = null, shut = false;
   for (const id of S.plan) {
     if (left[id] > 0) { left[id]--; continue; } if (S.life.graft[id] >= GB[id].max) continue;
     if (!graftAuto(S, id)) shut = shut || !GB[id].last; else if (GB[id].last) end = GB[id]; else return GB[id];
   }
-  return shut ? null : end;
+  if (alone) return shut ? null : end;
+  const key = x => S.life.graft[x.id] + (x.late ? ORDER_MAX : 0);
+  return GRAFTS.reduce((a, x) => !x.last && graftAuto(S, x.id) && S.life.graft[x.id] < x.max && (!a || key(x) < key(a)) ? x : a, null) || (GRAFTS.every(x => x.last || S.life.graft[x.id] >= x.max) && GRAFTS.find(x => x.last && graftAuto(S, x.id) && S.life.graft[x.id] < x.max)) || null;   // the root without a last level once every other is full
+}
+// Has a root opened that has never been open before, and that neither the order nor this life has a place for? Asked at every pulse the automation works. Which were open the last time is not in the save: it is only a moment, and
+// a root left out on purpose stays out. A game just loaded takes those open now as known. While there are fewer points than roots it waits, or the new one could go without
+const rootsSeen = new WeakMap(), firstOpen = (S, x) => x.ret ? !S.winters : (x.sec || 0) > S.coreSec;
+function rootNew(S, open){
+  const was = rootsSeen.get(S); if (was === open) return false; if (was === undefined) { rootsSeen.set(S, open); return false; }
+  const has = id => S.plan.includes(id) || S.life.order.includes(id), l = GRAFTS.filter((x, i) => !x.last && !x.late && open >> i & 1), fresh = (S.plan.length || S.life.order.length) && l.some(x => !(was >> GRAFTS.indexOf(x) & 1) && firstOpen(S, x) && !has(x.id));
+  if (fresh && rootMay(S) < l.length) return false; rootsSeen.set(S, open); return !!fresh;
 }
 // The switch turned on: what was placed past the order of the last life stays as far as there are points
 function layRoots(S){
   if (!S.autoGraft || S.lock === 'roots' || resting(S)) return; const n = graftAll(S);   // only the points already placed move, the others come with the pulses. The pulse after a rest lays what the order still lacks
-  freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n); was.forEach(id => { if (++seen[id] > S.life.graft[id]) graft(S, id); });
+  freeCoal(S); const was = S.life.order, seen = zero(GRAFTS); clearGrafts(S); followPlan(S, n, true); was.forEach(id => { if (++seen[id] > S.life.graft[id]) graft(S, id); });
 }
 const planDone = {order:null, n:0, plan:null, open:0};   // the plan had nothing more to give for this state: points can wait for hours, and asking at every pulse made a week away take twice as long
 // The tree was lit in this life: the Ember root's points are free again, all others stay, and the plan keeps its places for the kindling
@@ -962,11 +968,12 @@ function freeCoal(S){
   if (more > 0) S.plan = S.plan.concat(Array(more).fill('coal')).slice(0, ORDER_MAX);
   clearGrafts(S); was.forEach(id => graftAuto(S, id) && graft(S, id));
 }
-function followPlan(S, n){
+function followPlan(S, n, alone){
   const L = S.life; let open = 0; for (let i = 0; i < GRAFTS.length; i++) if (graftAuto(S, GRAFTS[i].id)) open += 1 << i;
-  if (planDone.order === L.order && planDone.n === L.order.length && planDone.plan === S.plan && planDone.open === open) return;
+  if (!alone && rootNew(S, open)) { n = L.order.length + S.au.roots; S.plan = []; clearGrafts(S); }
+  if (!alone && planDone.order === L.order && planDone.n === L.order.length && planDone.plan === S.plan && planDone.open === open) return;
   freeCoal(S);
-  for (; n > 0 && graftPts(S) >= 1; n--) { const x = planNext(S); if (!x) { Object.assign(planDone, {order:L.order, n:L.order.length, plan:S.plan, open}); return; } graft(S, x.id); }
+  for (; n > 0 && graftPts(S) >= 1; n--) { const x = planNext(S, alone); if (!x) { if (!alone) Object.assign(planDone, {order:L.order, n:L.order.length, plan:S.plan, open}); return; } graft(S, x.id); }
 }
 function shareRoots(S){   // one point at a pulse for each level of the automation
   if (S.lock === 'roots' || graftPts(S) < 1 && !GRAFTS.some(x => S.life.graft[x.id] && !graftAuto(S, x.id))) return; followPlan(S, S.au.roots);
@@ -1175,7 +1182,7 @@ const mainOf = S => S.trial !== '' && S.beside.length ? S.beside[0] : S;   // th
 // g takes the place of the game in S, which stays the same object. Time away that is not used up yet goes along with the player
 function takeUp(S, g, rest){
   const o = {at:S.at, run:S.run + g.run, due:S.due + g.due, ...(!S.pace && {pace:0})}, was = rest ? [plain(Object.assign({}, S, {run:0, due:0, pace:1, beside:[]}))] : [];
-  Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was});
+  Object.keys(S).forEach(k => delete S[k]); Object.assign(S, g, o, {beside:was}); rootsSeen.delete(S);
 }
 const roundOpen = (S, id) => TI[id].needs.every(k => S.tries[k] !== undefined);
 const counts = (id, k) => id !== k && !(TI[id].page && TI[k].page === TI[id].page);   // does k, once won, count inside the challenge id?
