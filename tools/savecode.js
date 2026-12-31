@@ -14,13 +14,13 @@ function code(src){
   const s = new vm.Script(`{ ${src.slice(a, b)}\n${REST}\n${one(src, 'const hrs =')}\n${src.slice(from, to)}\n;OUT.game = {${GIVE}, get S(){ return S; }, set S(x){ S = x; }, get slot(){ return slot; }, get halted(){ return halted; }, get late(){ return late; }, get asking(){ return !!asking; }, get waits(){ return !!tapped; }, get known(){ return known; }, get feats(){ return {n:featSeen.n, home:featSeen.home}; }, set tapped(f){ tapped = f; }, set spending(x){ spending = x; }, set last(x){ last = x; }, dlg:dlgEl}; }`, {filename:'saves'});
   if (made.size > 1) made.clear(); made.set(src, s); return s;
 }
-// o: {app: inside the app, locks: false for an older browser, updTxt, store: {key: text}, noRead, noWrite: patterns of keys that fail}
+// o: {app: inside the app, locks: false for an older browser, 'refused' for one that gives none, updTxt, store: {key: text}, noRead, noWrite: patterns of keys that fail}
 function world(src = APP, o = {}){
   let now = T0; const timers = [], w = {store:new Map(Object.entries(o.store || {})), said:[], did:[], bars:[], reports:[], texts:[], noRead:o.noRead || null, noWrite:o.noWrite || null, updTxt:o.updTxt || '', app:!!o.app, locks:null, refuse:false};
   class Clock extends Date { constructor(...a){ super(...(a.length ? a : [now])); } static now(){ return now; } }
   let id = 0; const math = Object.create(Math); for (const k of Object.getOwnPropertyNames(Math)) math[k] = Math[k]; math.random = () => (++id) / 1000;   // the names of the locks
   // me: this page, as the browser names it. rob: another page takes a lock, and this one hears of it, or not yet
-  const held = [], L = w.locks = {held, wait:null, fail:false, request(name, opt, f){ if (typeof opt === 'function') f = opt; else for (let i = held.length; i--;) if (held[i].name === name) held.splice(i, 1); let no; const p = new Promise((a, b) => { no = b; }); held.push({name, clientId:'me', no}); f(); return p; },
+  const held = [], L = w.locks = {held, wait:null, fail:o.locks === 'refused', request(name, opt, f){ if (L.fail) return Promise.reject(Object.assign(Error('refused'), {name:'SecurityError'})); if (typeof opt === 'function') f = opt; else for (let i = held.length; i--;) if (held[i].name === name) held.splice(i, 1); let no; const p = new Promise((a, b) => { no = b; }); held.push({name, clientId:'me', no}); f(); return p; },
     query(){ if (L.fail) return Promise.reject(Error('no answer')); const say = () => ({held:held.slice()}); return L.wait ? new Promise(r => L.wait.push(() => r(say()))) : Promise.resolve(say()); },
     rob(key, hears, why = 'AbortError'){ const i = held.findIndex(x => x.name === key), was = held.splice(i, 1)[0]; held.push({name:key, clientId:'other'}); if (hears) was.no(Object.assign(Error('stolen'), {name:why})); return was; }};
   const c = w.c = vm.createContext({OUT:w, Date:Clock, Math:math, performance:{now:() => now - T0}, navigator:o.locks === false ? {} : {locks:L}, location:{reload(){ w.did.push('reload'); }}, console:{log(){}, error(){}}, setTimeout(f, ms){ timers.push([now + ms, f]); },

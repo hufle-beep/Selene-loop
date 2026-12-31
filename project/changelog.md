@@ -2,6 +2,15 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## Doubles out of the tests, still 0.113.0 (2026-12-31)
+Asked for: "thin and revise the testing suite", then "Find a balance, please. I do not want mistakes to slip in, just a reasonable amount of tests. The ones what will still run should stay thorough. Just eliminate redundancy." The game is the same.
+- **The full check runs once for each push, on GitHub** (owner's pick "Once, on GitHub"). Here only the quick tests and the browser groups a change touches; until now all of it ran in both places, over 10 minutes here. GitHub tries a failed group a second time, so read every `AGAIN`.
+- **How it was found:** faults planted on purpose; a test goes only when another one shows the same.
+- **The page tour at 390 px** went. 370 faults in the look, 21 noticed, none at 390 alone; 360 px with large letters and the wide screen stay (about 79 s of work).
+- **Two bot runs** went, returns by themselves with looks of 10 and 3 minutes: they ended in the very same game as those with the Eddy by itself, to the last digit (about 16 s).
+- **`tabs`** keeps what needs two real tabs, 47 checks of 70. The rest, with made-up answers of the browser, is in the quick save cases. Two faults only `tabs` would have noticed (a browser that refuses locks; an error while another tab's save is taken over) got a quick case first. Its shaky check is repaired: a story could open just before a tap and swallow it.
+- **Stay:** `twice` noticed one of five faults in the code for time away that seven related groups let pass. Of 40 changed numbers in the rules the rules and save tests noticed 35, and no bot run any of the other five; the bot runs show what a change does to the tempo.
+
 ## 0.113.0 (2026-12-31): the last push before the colonists
 Asked for: everything else that can be done before the colonists and Act IV. Pick: "A+B+D+E1+G".
 - **The first life:** when another root opens, the points placed so far are laid anew evenly by themselves, the Sapwood and Deep roots last. Only in the pulse in which it opens, so what is moved by hand after that stays, and the points not placed yet go on waiting. Once returns or the Eddy have come, the automation does it as before.
@@ -87,14 +96,3 @@ Asked for: roots and K-7s placed in the order of last time, one a pulse, up to f
 - **Cold review:** eleven findings, all repaired: K-7s taken back just before a return hurried the next one; some that had worked elsewhere counted at the listening roots; an empty sap number on the page Automation in turnings; the advice for a first return in No memory; texts and leftovers.
 - **Planted faults:** 30 in the changed lines, 27 caught, three harmless (`tests/README.md`).
 - **Saves:** same version, four new entries (`posted`, `postPlan`, `back`, `out`), 58 to 246 bytes more. An older save's shares become an order. Old builds were not checked (owner).
-
-## 0.107.0 (2026-12-30): one page each time, and new credits
-Asked for: the Eddy's lasting unlocks in the order the pages first open, in the end all of them; credits without the owner's other projects. Pick: "1. One page each time" of https://claude.ai/artifact/XbW28YKB7akZq5JnNuCpdB; the stories by Fable, "Yes, as shown"; credits "A, one paragraph".
-- **The order:** 1 all growths with Whorls, 2 Roots, 3 the Bark with its closed hull, 4 WARDEN with its studies, in every game. Then, at home once the hive is loose, by the times that count: 5 K-7s, 6 Grafts, 7 the Ember Crown, 8 the Watch, 9 the site on Tessaly, 60 the Eddy itself (before: 8, 14, 20, 28, 36, 45, 60).
-- **She wakes later each time:** year 240, 245, 255, 260, 270, 270, 420, 480, 480. The page, the help and the question name the year.
-- **The kindling codes** stay from the first time on as before (owner's second pick). From the fourth on, as first built, some turnings took up to 2.1 h longer.
-- **Measured:** orbit played by hand 7.07 h (6.73 before), by herself 5.57 (5.62), visits of 10 minutes 13.12 (13.13); all 23 turnings 136.3 h (137.9). A site that is kept is whole after 4.45 h in place of 6.87. The pinned time of the bot changed with the pick.
-- **A turning won** can bring several pages at once, because the times inside it count as before (up to six a try).
-- **Stories:** one for each page kept, four of them new. "The same pod" and "Turned at the edge" tell of K-7s that are gone and are now rare. "Dated ahead" comes with the first Whorl that grows.
-- **Cold review:** no loss and no dead end; twelve findings, ten repaired (help texts that told the old rule, a year named too late, stories in turnings), two put to the owner.
-- **Saves:** same version, nothing new in them. Old builds were not checked (owner).

@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.107.0 (2026-12-30): one page each time, and new credits
+Asked for: the Eddy's lasting unlocks in the order the pages first open, in the end all of them; credits without the owner's other projects. Pick: "1. One page each time" of https://claude.ai/artifact/XbW28YKB7akZq5JnNuCpdB; the stories by Fable, "Yes, as shown"; credits "A, one paragraph".
+- **The order:** 1 all growths with Whorls, 2 Roots, 3 the Bark with its closed hull, 4 WARDEN with its studies, in every game. Then, at home once the hive is loose, by the times that count: 5 K-7s, 6 Grafts, 7 the Ember Crown, 8 the Watch, 9 the site on Tessaly, 60 the Eddy itself (before: 8, 14, 20, 28, 36, 45, 60).
+- **She wakes later each time:** year 240, 245, 255, 260, 270, 270, 420, 480, 480. The page, the help and the question name the year.
+- **The kindling codes** stay from the first time on as before (owner's second pick). From the fourth on, as first built, some turnings took up to 2.1 h longer.
+- **Measured:** orbit played by hand 7.07 h (6.73 before), by herself 5.57 (5.62), visits of 10 minutes 13.12 (13.13); all 23 turnings 136.3 h (137.9). A site that is kept is whole after 4.45 h in place of 6.87. The pinned time of the bot changed with the pick.
+- **A turning won** can bring several pages at once, because the times inside it count as before (up to six a try).
+- **Stories:** one for each page kept, four of them new. "The same pod" and "Turned at the edge" tell of K-7s that are gone and are now rare. "Dated ahead" comes with the first Whorl that grows.
+- **Cold review:** no loss and no dead end; twelve findings, ten repaired (help texts that told the old rule, a year named too late, stories in turnings), two put to the owner.
+- **Saves:** same version, nothing new in them. Old builds were not checked (owner).
+
 ## 0.106.0 (2026-12-30): every automation in one place, and the chart on Tessaly
 Asked for: automations that buy themselves after the first Eddy, the Eddy's points shared out the same way, all automations under one tab, the chart on Tessaly's page. Pick: "2. After the Eddy, weak held back" of https://claude.ai/artifact/NBBLGdQkFeDGuR9bpRSvJZ; texts by Fable and the pages, "Yes, as shown".
 - **Automations** (1e12 sap, once, after the first time through the Eddy): at every pulse one level of every other automation there is sap for, the dearest first. What it buys starts switched on, the Eddy's too; one switched off stays off.

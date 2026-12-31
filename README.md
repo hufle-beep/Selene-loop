@@ -37,4 +37,4 @@ Each part gets its own page once it opens; the bar at the top shows what comes n
 
 ## Working on it
 
-`CLAUDE.md` holds the rules, `project/handover.md` how it is built and where it stands, `project/roadmap.md` what comes next. `bash tools/check.sh` runs every check.
+`CLAUDE.md` holds the rules, `project/handover.md` how it is built and where it stands, `project/roadmap.md` what comes next. `bash tools/check.sh` runs every check; GitHub does so for each push.

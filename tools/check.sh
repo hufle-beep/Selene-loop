@@ -1,8 +1,8 @@
 #!/bin/bash
-# The full check for every push that changes the game: syntax first, then rules, saves, pacing and project files, then the browser.
+# The full check: syntax first, then rules, saves, pacing and project files, then the browser.
 # The quick tests run on four processes, each taking the next test when it is free (tools/side.js, 2026-12-30), and after them the browser groups, four at once (0.84.0). Both halves at the same time would slow each other past their time limits.
 # Between them, when the rules changed since main: do the saves of the last ten builds load (tools/pastsaves.js; owner, 2026-12-31)? A line "Old saves: skip" in a commit message leaves that out. It needs the whole history (git fetch --unshallow).
-# Usage: bash tools/check.sh [quick]   quick leaves out the browser; only the full check counts before a merge into main.
+# Usage: bash tools/check.sh [quick]   quick leaves out the browser. Before a push quick and the browser groups the change touches; all of it runs on GitHub, and that counts before a merge into main (owner's pick, 2026-12-31).
 # Needs Node 22, Playwright and Chrome or Chromium.
 cd "$(dirname "$0")/.." || exit 1
 for f in js/*.js sw.js tools/*.js tests/*.js; do node --check "$f" || { echo "SYNTAX ERROR: $f"; exit 1; }; done

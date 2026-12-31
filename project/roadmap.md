@@ -15,10 +15,8 @@ Last updated: 2026-12-31 (0.113.0, the last push before the colonists). Finished
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
-### Next push: thinner, quicker tests
-Owner, 2026-12-31: "it's nonsense to wait two hours for a change that takes 5 minutes". Thin and revise the whole set of checks; options first. The music comes after it.
-
 ### Left from 0.113.0
+- **Doubles in the tests** (2026-12-31, changelog): three found and taken out. Not measured: the 33 loops over screen sizes inside other browser groups.
 - **Planted faults** in the rest of `js/app.js`: 2,186 places, about 2 minutes each. 40 spread over the file tried, 10 had slipped through and have a test now (`before-colonists-2/faults.js`) and 26 in the way ahead (0.112.0).
 - **`farStop`** is closed: nothing left to repair (changelog). Read SEEN if it comes back.
 

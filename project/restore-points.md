@@ -6,7 +6,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
-**The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
+**The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0; doubles out of the tests, still 0.113.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
 **Going back past 0.113.0:** nothing is lost. The save is the same; in an older build the roots of a first life wait for a hand again, and the timed copies push out one made by a later version within about two hours.
 

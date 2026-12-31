@@ -2,6 +2,9 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Doubles out of the tests (still 0.113.0, 2026-12-31)
+Owner: "it's nonsense to wait two hours for a change that takes 5 minutes", then "Just eliminate redundancy". What went and what covers it: `changelog.md`.
+
 ## The landing pop-up (0.112.0, 2026-12-31)
 The owner: "for the next push, Tessaly has to be started manually, as I click on the first building to be placed. It waits until then. The forest doesn't start either. Or you could make a popup, asking about Landing, and if the landing is confirmed, then the game part starts. yes, do it the second way. Also check what you can combine/push together with it." Pick: "A+B+C+G: always ask", also once the site has been whole. Not picked: landing by herself from then on (with the Eddy on order and nobody there 99% of 24 h on the ground, now 0%), a switch of its own for it, the forest waiting for the hearth tree too.
 
