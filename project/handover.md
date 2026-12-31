@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.111.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.112.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -205,11 +205,12 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - Grounds, husks, the switch, a throwback: `measured.md`, "The Watch, details".
 
 ## The ground (0.60.0)
-- Owner's picks (2026-12-26): "One site, five years", "First two years, guard and learning", a hearth tree as the core, "Tally, landing first". Rules: "the ground" in `rules.js`; pages `vSite`, `vGuard`, `vFoot`; tests: `ground` in `browser.js`, the end of `rules.test.js` and `saves.test.js`. Design: `act3-landing/`, `act3-plan/`.
+- Owner's picks (2026-12-26): "One site, five years", "First two years, guard and learning", a hearth tree as the core, "Tally, landing first". Rules: "the ground" in `rules.js`; pages `vSite`, `vGuard`, `vFoot`; tests: `ground` in `browser.js`, the end of `rules.test.js` and `saves.test.js`.
 - `S.land` (`SHIELDED`): landings, place, how the Thorns stand, footholds, furthest step paid, attuned kinds. `S.site` (`CLEARED`): year, buildings, materials, fights, what the wildlife has learned. `siteRun` plays whole seconds of `S.ms`, as at the Watch, so time away gives the same; in a stray turning it rests.
-- `BUILDS`: the tree first (`buildOpen`), room for `ROOM` a kind and year, `ATTUNE` 5 attune a kind: one tap plants up to `ROW` 10 (`plantRow`, `rowOf`; the rest waits in `site.row`, in the save only while a row grows). A year ends when all is grown and `WILD` 12 fights are won. A finished site goes on where it stands when `GROUND_YEARS` rises.
+- `BUILDS`: the tree first (`buildOpen`), room for `ROOM` a kind and year, `ATTUNE` 5 attune a kind: one tap plants up to `ROW` 10 (`plantRow`, `rowOf`; the rest waits in `site.row`, in the save only while a row grows). A year ends when all is grown and `WILD` 12 fights are won.
 - **Footholds** (`GROUND`) are paid only for steps past `S.land.best`; numbers: `measured.md`.
-- Tessaly is the tenth button of her bar (0.74.0). On the ground the bar is its own (`onGround`), `aboard` leads back. `seedsLeft`: the wait before. `TABS` in `browser.js` leaves both pages to the group `ground`.
+- **She never lands by herself** (0.112.0, owner: always ask): `askLand` once for each time through, `landNow`, `downOpen`. Until then nothing there runs. The question closes while time away is open (`awayOpen`). Tests: `ground`; in other groups it stays off (`landAsks`; `page` with `land:true`).
+- Tessaly is the tenth button of her bar (0.74.0). There the bar is its own (`onGround`, `aboard`). `seedsLeft`: the wait before. `TABS` in `browser.js` leaves both pages to the group `ground`.
 - **Save version 8** only once she has landed; version 9 only past the second year (`lateLand`); all other games are written as before.
 - **Years three to five** (0.62.0): `measured.md`.
 - **The likeness** (`alike1` to `alike3`, by fights won) is an open question. No text answers it, and the 3,112 sleep on after `whole`. From year three on a wildlife that knows all ways alike looks like `wild-all.webp` (`lookOf`).
