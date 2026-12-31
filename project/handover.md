@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.115.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.116.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -22,16 +22,15 @@
 | `android/` | the app: a WebView around the same files; its tests |
 | `.github/workflows/` | tests, builds the app, tags restore points, a button for finished branches |
 | `tools/`, `tests/` | bots, the full check, the single-file copy, `unpack.js` for uploaded saves, `balance.js` and `price.js` for the balance; every test (`tests/README.md`) |
-| `project/` | this file, roadmap (open; `roadmap-done.md`: finished), changelog, restore points, options; `measured.md`: why, with numbers |
+| `project/` | this file, roadmap (open; `roadmap-done.md`: finished), changelog, restore points, options; `measured.md`: why |
 
 ## How it works
-- `S.early` and `scroll-padding-top`: `measured.md`.
 - Everything happens on a pulse, in whole milliseconds, so time away gives exactly what time played gives. `S.at` is the moment played up to.
 - Saves: `seleneloop.slot.1` to `.3`; the rest under "Saves that can't be lost". Options: `seleneloop.set`. `fromSave` cleans everything it reads.
 - The web address shares its origin with the owner's other games on hufle-beep.github.io, so every key and cache name starts with `seleneloop` or `selene-loop`.
 
 ## Saves that can't be lost (0.31.0)
-- Tests: `savecases.js`, in plain Node in under a second: **a change here gets its case there.** With real taps `safety` in `browser.js`; one group alone: `ONLY=safety node tests/browser.js`.
+- Tests: `savecases.js`, in plain Node in under a second: **a change here gets its case there.** With real taps `safety` in `browser.js` (`ONLY=safety`).
 - **Copies of slot N:** `copy.N.0` to `.2` (each key starts with `seleneloop.`), `before.N.0` to `.2` (games that were replaced; `keepBefore` gives up an earlier state of a kept game, or the least grown), `bak.N` (the last opening). `copyShift` moves the timed ones at 5 min, 30 min and 2 h, and each hands on what it held, so they never all hold the same moment. The newest one a later version made keeps the last place (`keepCopy`, 0.113.0). Damaged ones: `damaged.N`, the one before it `damaged2.N`.
 - **`swap(text)` is the only way to put another game into a slot**; it keeps the old one first, or changes nothing. `save()` says whether the game is saved: ask it before leaving a slot.
 - **Broken numbers:** `holes` finds NaN and null. `save` never writes one: `stop` halts the game, and its time counts as time away once it goes on. A slot with one gives way to the newest good copy; without a copy it loads with 0 and says so. So a save must never hold null.
@@ -69,13 +68,14 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **What is new** (0.66.0): `NEWS`, `newsStart`, `SET.news` (the build this device has seen); a line numbered 11 waits for orbit; its third entry, `OPEN(turnings)` or `TOLD(story)`, for what it names (0.99.0). Tests: `whatsNew`.
 - **More** (0.85.0) is a menu of tiles; `sub` is the page that shows, `go('more', 'saves')` opens one, `PAGES` lists them. A new option goes on one of them. **FAQ:** `faqs`, kept in `seleneloop.faq` on the device: `known` and `fresh` (New until opened), by the words of the question, so a reworded one is new again. A new page gets its question in `FAQ_TAB`. Tests: `pages`.
 - **Advice** (0.65.0): `goodReturn`, as soon as it can on the way to orbit, slow rings only in orbit. None where echoes rest (`echoRest`).
+- **Copy reminder** (0.116.0): `off`, `offDays`; every way out calls `copiedOff`. **Pinned feat:** `pin`, `pinned`. Both beside the save. Tests: `copied`, `pin`.
 - **Pictures in stories and in the Log** (0.64.0): `ROOM_OF`, `SEC_ROOM`; 31 of 94 pop-ups have one. How `roomIn` lays flames and new wood on them: `measured.md`.
 - **Known, Met, a story in each turning** (0.97.0): `measured.md`. **A new story that opens or answers a question gets its place in `KNOWN`.** Tests: `knownMet`.
 - WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
 - **How Act II ends** (0.55.0, owner): `homes`, in orbit. **The sleepers sleep until everything stands**, so no text may have them waking. More: `measured.md`.
 
 ## Clean final numbers (0.17.0)
-- **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end` and a line in `ENDS` (`rules.test.js`). How `lvl`, `end`, `per` and `fx` work: `measured.md`. Folders such as `clean-numbers/` are in the shared folder.
+- **Standing rule (owner, 2026-12-23):** a full upgrade gives a clean number, at least before later sections add to it. A new upgrade with a last level gets an `end` and a line in `ENDS` (`rules.test.js`). How `lvl`, `end`, `per` and `fx` work: `measured.md`.
 
 ## The pages
 - Bottom bar: Growths, Roots, Bark, WARDEN, Gardens, Grafts, Ember, Watch (`nav.many` from eight tabs on: 49 px each at 390, 45 at 360). Log and More are icons at the top. The code names are `grow`, `roots`, `bark`, `mind`, `gardens`, `grafts`, `ember`, `log`, `more`; each has a `v...` function and a `v-...` section.

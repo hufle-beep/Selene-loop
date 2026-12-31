@@ -2,6 +2,9 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Copy reminder and pinned feat (0.116.0, 2026-12-31)
+Pick "A. Copy reminder and pinned feat" of the new ideas X1 to X4 (parts X1a, X1b, X2a). Not picked: pinning an upgrade (the automations buy most of them), the time beside the pin (3 to 5 s of computing at each look ahead); texts for the turnings and homes in rows stay in the roadmap.
+
 ## Automations earned once in the stray turnings (0.115.0, 2026-12-31)
 Pick "A. Earn them once" of https://claude.ai/artifact/KrMtDE6ctqQPuVk76gdRE2 (part T5). Not picked: always there (134 h for all 23 turnings), they buy themselves (239 h), as it was (277 h), Tessaly's rows that pay as they go, and the ideas X1 to X14 there.
 

@@ -1,7 +1,7 @@
 // What is right in the part of js/app.js that keeps saves, case by case. tests/savecode.test.js runs them on the game, tools/mutateapp.js on copies with a planted fault. Each case gets make(options), a new world of tools/savecode.js.
 const assert = require('node:assert'), {game, T0} = require('../tools/savecode.js');
 const eq = assert.deepEqual, ok = assert.ok, is = assert.equal, plain = x => JSON.parse(JSON.stringify(x));
-const N = 'seleneloop.', SLOT = N + 'slot.1', COPY = n => `${N}copy.1.${n}`, BEFORE = n => `${N}before.1.${n}`, BAK = N + 'bak.1', BAD = N + 'damaged.1', BAD2 = N + 'damaged2.1', TALES = N + 'tales.1', SEEN = N + 'seen.1', CUR = N + 'cur';
+const N = 'seleneloop.', SLOT = N + 'slot.1', COPY = n => `${N}copy.1.${n}`, BEFORE = n => `${N}before.1.${n}`, BAK = N + 'bak.1', BAD = N + 'damaged.1', BAD2 = N + 'damaged2.1', TALES = N + 'tales.1', SEEN = N + 'seen.1', OFF = N + 'off.1', PIN = N + 'pin.1', CUR = N + 'cur';
 const MIN = 60000, H = 60 * MIN, HOME = 'v2-tessaly', home = f => game(HOME, f), young = f => game('v2-roots', f), ret = f => game('v2-returns', f), turn = f => game('v4-turning', f), later = t => { const d = JSON.parse(t); d.v = 99; return JSON.stringify(d); };
 const back = (ms, name = HOME) => game(name, d => { d.at -= ms; d.ms -= ms; }), hole = (...k) => d => { for (const x of k) d[x] = null; };   // an earlier state of the same game; broken numbers
 const started = (make, o) => { const w = make({store:{[SLOT]:home()}, ...o}); is(w.game.open(1), true); return w; }, ms = t => t && JSON.parse(t).ms, kept = w => [0, 1, 2].map(n => w.store.get(BEFORE(n)));
@@ -145,7 +145,7 @@ add('a slot written over halfway, or empty, is told apart', make => {
   const x = started(make), save = x.run('localStorage'), set = save.setItem; save.setItem = (k, v) => { if (k === N + 'cur') x.store.delete(SLOT); set(k, v); }; is(x.game.swap(ret()), false, 'the slot is empty though the game was just saved');
 });
 add('the marks of a slot stay for a state of the same game, and go with any other', make => {
-  for (const [t, stay] of [[back(H), true], [ret(), false], [null, false]]) { const w = started(make); w.store.set(TALES, '{}'); w.store.set(SEEN, '{}'); is(w.game.swap(t), true); eq([w.store.has(TALES), w.store.has(SEEN)], [stay, stay]); }
+  for (const [t, stay] of [[back(H), true], [ret(), false], [null, false]]) { const w = started(make); w.store.set(TALES, '{}'); for (const k of [SEEN, OFF, PIN]) w.store.set(k, '{}'); is(w.game.swap(t), true); eq([TALES, SEEN, OFF, PIN].map(k => w.store.has(k)), [stay, stay, stay, stay]); }
   const w = started(make); w.store.set(TALES, '{}'); w.game.swap('{torn'); ok(!w.store.has(TALES)); const v = make({store:{[SLOT]:later(home())}}); v.game.open(1); v.store.set(TALES, '{}'); v.game.S = null; is(v.game.swap(ret()), true); ok(!v.store.has(TALES), 'nor with none open');
 });
 add('a loaded copy keeps its own time, so what lies between counts as time away', make => { const w = started(make); w.did.length = 0; w.game.load(w.game.read(ret(d => { d.at = T0 - H; }))); eq(w.did, ['away ' + H, 'go grow', 'toast Save loaded']); w.did.length = 0; w.game.load(w.game.read(young(d => { d.at = 0; }))); eq(w.did, ['go grow', 'toast Save loaded']); w.noWrite = /before/; w.did.length = 0; w.game.load(w.game.read(ret())); eq(w.did, []); });

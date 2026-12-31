@@ -2,6 +2,15 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## Checks and upkeep, still 0.108.0 (2026-12-31)
+Asked for: a place for every loose item, the old branches deleted, GitHub's building tools renewed, and the open checks. Pick: "1. All six parts". The game is the same.
+- **Old branches:** 111 finished work branches, all in `main`. GitHub refuses deletions from Claude's machine, so there is a button: Actions, "Delete finished branches" (`tidy-branches.yml`, `tools/tidy-branches.sh`). It takes `claude/...` alone, and only what is all in `main` and has no open pull request.
+- **GitHub's building tools:** checkout 4 to 7, setup-node 4 to 7, setup-java 4 to 6, setup-gradle 4 to 6 with its open store (`cache-provider: basic`; the one it takes by itself is closed source). The old ones ran on a version of Node that GitHub has retired.
+- **The longest group in two halves:** `turning(1)` and `turning(2)`, the same 361 checks. All groups are sorted by the time they take on GitHub. Its slowest machine took 412 s before and 293 s in the first run after.
+- **Shaky checks:** in 10 of the last 12 full runs on GitHub a group needed its second try: `autos` 7 times, `panels` and `tabs` 3, `safety` 2, `watching` 1. The first two could not be brought about here, not with a browser slowed 12 times nor with late pictures, so a failed check now prints SEEN: what every open page showed. The first run on GitHub with it told the cause of `panels`: the panel stood in view, and the check had not looked, because it only looked when the page drew. Now it looks every 20 ms; `autos` has the same check. The game is not at fault. In `foretold` (red once here, 4 of 18 times with ten at once) the check itself set levels no game has, a pulse in between broke the numbers, and the game rightly stopped; time stands still there now. `watching` and `farStop` stay open. `tabs` and `safety` waited too short for a busy machine; repaired.
+- **The 23 missed faults of 0.103.0:** 6 are gone with the lines they were in, 3 are caught by now, 4 got a new test (the switch for echoes; what is paid into a study already; exactly the price of a study; returns by themselves in an older game), 10 are harmless (`tests/README.md`).
+- **The roadmap:** every loose item stands at a step.
+
 ## 0.108.0 (2026-12-30): everything by order
 Asked for: roots and K-7s placed in the order of last time, one a pulse, up to five; the button held down; husks and Tessaly from the dearest down; in stray turnings every automation earned anew. Pick: "1. Everything, as you wrote it" of https://claude.ai/artifact/Xd5SbpELbqWnzcqQphK22c; the two stories by Fable, "Version A of both"; the other lines: https://claude.ai/artifact/Mw3oifw8MV2yUu4oN54eGG.
 - **Roots** follow the order of the last life alone, one point a pulse for each level. Where it ends the points wait for a hand. Sharing evenly is gone.

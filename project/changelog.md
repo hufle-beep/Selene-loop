@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.116.0 (2026-12-31): a reminder to copy the save, and a pinned feat
+Asked for: "x1-4 please", of the new ideas. Pick: "A. Copy reminder and pinned feat".
+- **After seven days without a copy** More has a dot, its tile Saves says "Not copied for 7 days", and the Saves page says it too. Once that page has been seen the dot rests for seven days; the words stay until there is a copy. Copied as text, shared or saved as a file, and opened on GitHub all count; whether a file really left the device the game can't know. A device that knows of no copy counts from this update on.
+- **Pinned feat:** every feat to come has the button Pin under Growths, also those past the next three, in the new list "More feats to come". The pinned one stands below the bar at the top with its progress, one line (25 px at 390 px), and in the pop-up The way ahead with Unpin. A feat that is met lets go. In a stray turning the line counts for that turning, and rests where the feat can't be met there.
+- **Beside the save:** `seleneloop.off.N` and `seleneloop.pin.N` on the device. A new or another game in the slot begins without them. **Saves:** no change; 515 saves of the last ten builds (owner: yes): all load, none comes out different.
+- **Tests:** the groups `pin` and `copied`. In `js/rules.js` only the build number changed: no planted faults there, no cold review.
+
 ## 0.115.0 (2026-12-31): automations earned once in the stray turnings
 Asked for: what is left to improve. Pick: "A. Earn them once" of https://claude.ai/artifact/KrMtDE6ctqQPuVk76gdRE2.
 - **The first five turnings** (half of a part left) begin without automations, as since 0.108.0. Once all five are won, each of the other 18 begins with every automation that has work there, at its first level and switched on. Further levels are bought inside, by hand or by the automation of the automations. One of the five taken again begins without.
@@ -97,11 +104,3 @@ Asked for: "no automation until The site has been built fully once, the full 5 y
 - **Cold review:** two medium findings, repaired: the automation opened when the Eddy took a site with every building but not every fight; a "new" light for the switch while its row was not there. Of the low ones README and notes are put right; the goal bar's forecast stands in the roadmap.
 - **Full check:** the first run had 527 quick checks green and 2 of 73 browser groups red: `ground`, where a new check asked for something the page does not hand out, and `pause`, shaky since 2026-12-31 (her picture; green alone). After the repair the whole check ran again.
 
-## Checks and upkeep, still 0.108.0 (2026-12-31)
-Asked for: a place for every loose item, the old branches deleted, GitHub's building tools renewed, and the open checks. Pick: "1. All six parts". The game is the same.
-- **Old branches:** 111 finished work branches, all in `main`. GitHub refuses deletions from Claude's machine, so there is a button: Actions, "Delete finished branches" (`tidy-branches.yml`, `tools/tidy-branches.sh`). It takes `claude/...` alone, and only what is all in `main` and has no open pull request.
-- **GitHub's building tools:** checkout 4 to 7, setup-node 4 to 7, setup-java 4 to 6, setup-gradle 4 to 6 with its open store (`cache-provider: basic`; the one it takes by itself is closed source). The old ones ran on a version of Node that GitHub has retired.
-- **The longest group in two halves:** `turning(1)` and `turning(2)`, the same 361 checks. All groups are sorted by the time they take on GitHub. Its slowest machine took 412 s before and 293 s in the first run after.
-- **Shaky checks:** in 10 of the last 12 full runs on GitHub a group needed its second try: `autos` 7 times, `panels` and `tabs` 3, `safety` 2, `watching` 1. The first two could not be brought about here, not with a browser slowed 12 times nor with late pictures, so a failed check now prints SEEN: what every open page showed. The first run on GitHub with it told the cause of `panels`: the panel stood in view, and the check had not looked, because it only looked when the page drew. Now it looks every 20 ms; `autos` has the same check. The game is not at fault. In `foretold` (red once here, 4 of 18 times with ten at once) the check itself set levels no game has, a pulse in between broke the numbers, and the game rightly stopped; time stands still there now. `watching` and `farStop` stay open. `tabs` and `safety` waited too short for a busy machine; repaired.
-- **The 23 missed faults of 0.103.0:** 6 are gone with the lines they were in, 3 are caught by now, 4 got a new test (the switch for echoes; what is paid into a study already; exactly the price of a study; returns by themselves in an older game), 10 are harmless (`tests/README.md`).
-- **The roadmap:** every loose item stands at a step.

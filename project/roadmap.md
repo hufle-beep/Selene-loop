@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-31 (0.115.0, automations earned once). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-31 (0.116.0, copy reminder and pinned feat). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -58,6 +58,13 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 
 ## Open since 0.110.0, options later
 - **Which place of the core is worth most in orbit:** in trials with all memories laid anew, the Seedling Vaults, the Ember Crown and the place that strengthens everything. Kept 4 to 6 levels ahead they gave 4 to 12 powers of ten. Not picked for 0.113.0.
+
+## New ideas X1 to X14, options later
+From https://claude.ai/artifact/KrMtDE6ctqQPuVk76gdRE2. X1 and X2 are built (0.116.0). Measured on 0.115.0, scripts in `new-ideas/0.115.0/x1-x4/`, not picked yet:
+- **X3, texts of their own for the turnings:** two more in each of the first five (10 texts): the longest stretch without one falls from 10.1 to 5.9 h. In all 23 (46 texts): 5.5 to 4.1 h on average.
+- **X4, homes in five rows,** each with a name and a line; with 2% a home on one thing Tessaly is whole after 38.1 h with visits in place of 38.5, always open 8.6 in place of 9.8; with 5% 34.6 and 7.6.
+- **Rows that pay as they go:** 32.5 h with visits in place of 38.5; changes the save.
+- **X5 to X14:** not measured.
 
 ## Ideas without a step
 Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought little when measured, or need the owner's word.

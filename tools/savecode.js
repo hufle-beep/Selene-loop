@@ -4,9 +4,9 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), APP = read('js/app.js'), FROM = '/* ----- saves ----- */', TO = '/* ----- pop-ups ----- */';
 const RULES = new vm.Script(read('js/rules.js') + '\n' + read('js/story.js'), {filename:'rules'}), T0 = 1.8e12;   // T0: the moment every world begins
 // What the rest of the screen does for this part, as little of it as it asks for. gone: time away is taken as played at once, and saved
-const REST = `const dlgEl = {open:false, close(){ this.open = false; }}, $ = () => dlgEl, dlgQ = []; let dlgAct = null, spending = false, key = {}, useNext = 0, trialWas = '', chap = '', logPage = '', updTxt = OUT.updTxt; const APP = OUT.app;
+const REST = `const dlgEl = {open:false, close(){ this.open = false; }}, $ = () => dlgEl, dlgQ = []; let dlgAct = null, spending = false, key = {}, useNext = 0, trialWas = '', chap = '', logPage = '', pin = '', updTxt = OUT.updTxt; const APP = OUT.app;
   const say = d => { dlgEl.open = true; OUT.said.push(d); }, go = (...a) => OUT.did.push('go ' + a.join(' ')), toast = t => OUT.did.push('toast ' + t), draw = () => {}, gone = ms => { OUT.did.push('away ' + ms); S.at = Date.now(); save(); };
-  const told0 = new Set(), featSeen = {}, usedUp = () => {}, readTales = () => {}, faqLook = () => {}, readSeen = fresh => { if (fresh) OUT.did.push('new game'); }, ACT = {updget(){ OUT.did.push('update'); }};`;
+  const told0 = new Set(), featSeen = {}, usedUp = () => {}, readTales = () => {}, readOff = () => {}, faqLook = () => {}, readSeen = fresh => { if (fresh) OUT.did.push('new game'); }, ACT = {updget(){ OUT.did.push('update'); }};`;
 const GIVE = ['read', 'copies', 'readSlot', 'save', 'sameGame', 'played', 'keepBefore', 'swap', 'open', 'ago', 'names', 'stop', 'guard', 'part', 'listCopies', 'lookAt', 'load', 'sure', 'answered', 'written', 'elsewhere', 'signed'];
 const one = (src, start) => { const l = src.split('\n').find(l => l.startsWith(start)); if (!l) throw Error('js/app.js has lost the line ' + start); return l; }, made = new Map();
 function code(src){
