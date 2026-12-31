@@ -1659,7 +1659,7 @@ const ground = f => orbiter(S => { S.big = true; S.best = 1; S.scan = R.SCAN_ALL
 const ashore = f => ground(S => { assert.ok(R.land(S, 'river')); f && f(S); });
 const rich = S => Object.assign(S.site, {forage:1e9, crystal:1e9, wood:1e9});
 const secs = (S, n) => { for (let i = 0; i < n; i++) R.siteTick(S, true); };
-const settle = S => { S.land.att = R.BUILDS.map(() => true); for (let i = 0; i < 2e5 && !R.siteDone(S); i++) { rich(S); S.site.hit = 1e15; R.siteTick(S, true); } };
+const settle = S => { S.land.att = R.BUILDS.map(() => true); for (let i = 0; i < 2e5 && !R.siteDone(S); i++) { rich(S); S.site.hit = 1e15; R.BUILDS.forEach((x, k) => R.plantRow(S, k)); R.siteTick(S, true); } };
 test('the way to the ground opens at home in orbit, she lands once and where the player says, and nowhere else', () => {
   assert.ok(!R.groundOpen(R.newGame(0)) && !R.canLand(R.newGame(0))); const S = ground(); assert.ok(R.groundOpen(S) && R.canLand(S) && !R.landed(S)); assert.ok(!R.groundOpen(ground(S => { delete S.told.seeds; })), 'not before the houses are seeds'); assert.ok(!R.groundOpen(ground(S => { S.trial = 'roots1'; })), 'not in a turning');
   for (const x of ['', 'moon', undefined, 'constructor']) assert.ok(!R.land(S, x)); assert.equal(S.land.n, 0); R.advance(S, 6e4); assert.ok(!R.landed(S), 'never by herself the first time');
@@ -1680,23 +1680,32 @@ test('stores, wells and hedges strengthen what they say, homes nothing', () => {
   const r = f => { const S = ashore(S => { S.site.y = 2; f && f(S.site.lv); }); return [...R.siteRates(S), R.guardPow(S)]; }, z = r(), up = f => r(f).map((x, i) => +(x / z[i]).toFixed(6)), h = +Math.sqrt(1.13).toFixed(6);
   assert.deepEqual(up(l => { l.home = 5; }), [1, 1, 1, 1]); assert.deepEqual(up(l => { l.store = 1; }), [1.13, 1, h, 1]); assert.deepEqual(up(l => { l.well = 1; }), [1, 1.13, h, 1]); assert.deepEqual(up(l => { l.hedge = 1; }), [1, 1, 1, 1.13]);
 });
-test('five of a kind attune it, for good, and it plants itself; the others wait for a hand', () => {
-  const S = ashore(S => { S.site.lv.tree = 1; S.site.lv.store = 3; }), i = 2; for (let k = 0; k < 2; k++) { rich(S); assert.ok(!R.attuned(S, i) && R.plantSite(S, i)); secs(S, S.site.left.store); } assert.ok(R.attuned(S, i)); assert.ok(S.site.left.store > 0, 'the sixth is under way already');
-  const n = R.buildSecs(S, i); rich(S); secs(S, n + 1); assert.equal(S.site.lv.store, 6); assert.deepEqual([S.site.lv.home, S.site.left.home, S.site.lv.hedge], [0, 0, 0]);
-  const H = ashore(S => { S.site.lv.tree = 6; S.land.att[0] = true; rich(S); }); R.siteTick(H, false); assert.equal(H.site.left.tree, 0, 'with automatic buying off it waits'); R.siteTick(H, true); assert.ok(H.site.left.tree > 0);
-});
-test('from the second year on every kind plants itself, with a switch that is on; the first year needs a hand, and once open it stays through the Eddy', () => {
-  const at = f => { const S = ashore(S => { S.site.y = 2; S.site.lv = {tree:10, home:10, store:10, hedge:10, well:0, nursery:0, hall:0}; S.land.att = [true, true, true, true, false, false, false]; f && f(S); }); rich(S); return S; }, well = S => { secs(S, 1); return S.site.left.well > 0; };
-  assert.deepEqual([at(), at(S => { S.autoSite = false; }), at(S => { S.site.y = 1; })].map(well), [true, false, false], 'on, off, the first year');
-  {   // the dearest first (0.108.0, owner): with material for one alone it goes to the dearest kind, though five cheaper ones could have been had
-    const S = at(S => { S.site.lv.well = 3; S.land.att[4] = true; }), sum = i => R.buildCost(S, i).reduce((a, x) => a + x, 0), can = R.BUILDS.map((x, i) => i).filter(i => R.buildOpen(S, i) && S.site.lv[R.BUILDS[i].id] < R.buildMax(S)), top = can.reduce((a, i) => sum(i) > sum(a) ? i : a); assert.ok(can.length >= 4);
+test('nothing plants itself until the site has been whole once, attuned or not, in any year; then every kind does, the dearest first, with a switch that is on', () => {
+  const at = (y, f) => { const S = ashore(S => { S.site.y = y; for (const x of R.BUILDS) if (x.from <= y) S.site.lv[x.id] = 10 * (y - 1) || 6; S.land.att = R.BUILDS.map(() => true); f && f(S); }); rich(S); return S; }, busy = S => { secs(S, 1); return R.BUILDS.filter(x => S.site.left[x.id] > 0).length; };
+  assert.deepEqual([1, 2, 3, 4, 5].map(y => busy(at(y))), [0, 0, 0, 0, 0], 'by hand alone, in every year'); assert.equal(busy(at(1, S => { S.land.best = R.STEPS * R.GROUND_YEARS - 1; })), 0, 'one step short of the whole');
+  for (const [w, f] of [['the Ship log knows it', S => { S.told.whole = 1; }], ['the Eddy has paid for all of it', S => { S.land.best = R.STEPS * R.GROUND_YEARS; }]]) { assert.deepEqual([1, 2, 3, 4, 5].map(y => busy(at(y, f))), [4, 5, 6, 7, 7], w); assert.equal(busy(at(3, S => { f(S); S.autoSite = false; })), 0, 'the switch holds attuned kinds too'); }
+  const once = S => { S.told.whole = 1; S.land.att = S.land.att.map(() => false); };
+  {   // the dearest first (0.108.0, owner): with material for one alone it goes to the dearest kind, though cheaper ones could have been had
+    const S = at(2, once), sum = i => R.buildCost(S, i).reduce((a, x) => a + x, 0), can = R.BUILDS.map((x, i) => i).filter(i => R.buildOpen(S, i) && S.site.lv[R.BUILDS[i].id] < R.buildMax(S)), top = can.reduce((a, i) => sum(i) > sum(a) ? i : a); assert.ok(can.length >= 4);
     const [f, c, w] = R.buildCost(S, top); Object.assign(S.site, {forage:f, crystal:c, wood:w}); R.siteTick(S, true); assert.deepEqual(can.filter(i => S.site.left[R.BUILDS[i].id] > 0), [top]);
   }
-  { const S = ashore(); rich(S); secs(S, 5); assert.ok(!R.siteAutoOpen(S) && S.site.left.tree === 0, 'nothing in the first year, the tree neither'); }
-  { const S = at(); R.siteTick(S, false); assert.equal(S.site.left.well, 0, 'with automatic buying off it waits'); }
-  { const S = at(S => { S.site.lv.tree = 0; S.site.left.tree = 0; S.land.att = S.land.att.map(() => false); }); secs(S, 1); assert.ok(S.site.left.tree > 0 && S.site.left.home === 0, 'the tree first'); }
-  const S = at(); S.winters = 9; S.blaze = 12; R.doWinter(S); assert.ok(S.land.best >= R.STEPS && R.siteAutoOpen(S)); const N = ashore(S => { S.land.best = R.STEPS; }); rich(N); secs(N, 1); assert.ok(N.site.left.tree > 0, 'back in the first year it plants itself');
-  assert.ok(!R.siteAutoOpen(ashore(S => { S.land.best = R.STEPS - 1; }))); assert.ok(!R.siteAutoOpen(R.newGame(0)));
+  { const S = at(2, once); R.siteTick(S, false); assert.ok(R.BUILDS.every(x => S.site.left[x.id] === 0), 'with automatic buying off it waits'); }
+  { const S = at(2, S => { once(S); S.site.lv.tree = 0; }); secs(S, 1); assert.ok(S.site.left.tree > 0 && S.site.left.home === 0, 'the tree first'); }
+  // built whole, and taken by the Eddy
+  const W = ashore(S => { S.site.y = 5; for (const x of R.BUILDS) S.site.lv[x.id] = 50; S.site.wild = 60; S.land.att = R.BUILDS.map(() => true); }); assert.ok(R.siteDone(W) && R.siteAutoOpen(W) && !W.told.whole, 'the moment it is whole'); W.site.wild = 59; assert.ok(!R.siteAutoOpen(W), 'one fight is missing'); W.site.wild = 60;
+  W.winters = 9; W.blaze = 12; R.doWinter(W); assert.equal(W.land.best, 20); assert.ok(R.siteAutoOpen(W) && !R.landed(W)); assert.ok(!R.siteAutoOpen(R.newGame(0))); { const N = R.newGame(0); N.told.whole = 1; assert.ok(!R.siteAutoOpen(N), 'never without a landing'); }
+});
+test('five of a kind attune it, for good, and one tap plants up to ten of it, paid at once, that grow one after another', () => {
+  const S = ashore(S => { S.site.lv.tree = 1; S.site.lv.store = 3; S.site.y = 2; }), i = 2; for (let k = 0; k < 2; k++) { rich(S); assert.ok(!R.attuned(S, i)); assert.equal(R.plantRow(S, i), 1, 'one at a time before'); assert.equal(R.plantRow(S, i), 0); secs(S, S.site.left.store); } assert.ok(R.attuned(S, i)); assert.equal(S.site.left.store, 0, 'and then it waits for a hand');
+  rich(S); let c = [0, 0, 0]; for (let l = 5; l < 15; l++) c = c.map((x, k) => x + R.buildCost(S, i, l)[k]); assert.deepEqual(R.rowOf(S, i), {n:R.ROW, c}); assert.equal(R.plantRow(S, i), 10); ['forage', 'crystal', 'wood'].forEach((k, n) => assert.ok(Math.abs(1e9 - S.site[k] - c[n]) < 1e-3, k)); assert.deepEqual([S.site.lv.store, S.site.row.store, S.site.left.store], [5, 9, R.buildSecs(S, i)]); assert.ok(!R.plantRow(S, i) && !R.plantSite(S, i), 'nothing more while it grows');
+  Object.assign(S.site, {forage:0, crystal:0, wood:0}); for (let l = 5; l < 15; l++) { assert.deepEqual([S.site.lv.store, S.site.row.store, S.site.left.store], [l, 14 - l, R.buildSecs(S, i)]); for (let n = S.site.left.store; n > 0; n--) R.siteTick(S, false); } assert.deepEqual([S.site.lv.store, S.site.row.store, S.site.left.store], [15, 0, 0], 'all ten, also with automatic buying off'); assert.deepEqual([S.site.lv.home, S.site.lv.hedge], [0, 0]);
+  rich(S); assert.equal(R.plantRow(S, i), 5, 'no more than there is room for'); secs(S, 1e4); assert.equal(S.site.lv.store, 20); assert.deepEqual([R.rowOf(S, i).n, R.plantRow(S, i)], [0, 0]);
+  const T = ashore(S => { S.site.lv.tree = 6; S.land.att[0] = true; }), two = R.buildCost(T, 0, 6).map((x, k) => x + R.buildCost(T, 0, 7)[k]); Object.assign(T.site, {forage:two[0], crystal:two[1], wood:two[2]}); assert.equal(R.plantRow(T, 0), 2, 'exactly what can be paid for'); assert.deepEqual([T.site.forage, T.site.wood], [0, 0]); T.site.left.tree = 0; T.site.row.tree = 0; Object.assign(T.site, {forage:two[0], wood:two[2] - 1e-6}); assert.equal(R.rowOf(T, 0).n, 1); T.site.wood = 0; assert.equal(R.plantRow(T, 0), 0);
+  for (const x of [-1, 7, 'x', undefined]) assert.equal(R.plantRow(S, x), 0); const E = ashore(S => { rich(S); S.land.att = R.BUILDS.map(() => true); }); assert.equal(R.plantRow(E, 1), 0, 'the hearth tree first'); assert.equal(R.plantRow(E, 0), 10);
+});
+test('a row grows in time away as in time played, ends with the Eddy, and stays where the core keeps the site', () => {
+  const start = () => ashore(S => { S.site.y = 2; S.site.lv = {tree:10, home:10, store:10, hedge:10, well:5, nursery:0, hall:0}; S.land.att = [true, true, true, true, true, false, false]; rich(S); for (let i = 0; i < 5; i++) assert.ok(R.plantRow(S, i) > 9); }), a = start(), b = start(); R.advance(a, 18e5); for (let t = 0; t < 18e5;) { const d = Math.min(18e5 - t, 700 + t % 9973); R.advance(b, d); t += d; } assert.deepEqual(a.site, b.site); assert.ok(a.site.lv.well > 10);
+  const S = start(); S.winters = 9; S.blaze = 12; R.doWinter(S); assert.ok(Object.values(S.site.row).every(x => x === 0));
 });
 test('in orbit the Eddy goes by an order alone, as many steps past the furthest paid as it says, and sets everything in its place', () => {
   const at = (by, blaze, f) => orbiter(S => { S.told.orbit = 1; S.buds = 18; S.winters = 3; Object.assign(S, {blaze, eddyBy:by}); f && f(S); }), one = S => { const n = S.winters; R.advance(S, R.pulseMs(S)); return S.winters - n; };
@@ -1720,7 +1729,7 @@ test('a year ends once everything stands and every fight is won; after the fifth
   settle(S); assert.ok(R.siteDone(S)); assert.deepEqual([S.site.y, ...Object.values(S.site.lv)], [5, 50, 50, 50, 50, 50, 50, 50]); assert.equal(S.site.wild, 60); const still = () => JSON.stringify({...S.site, s:0, q:0}), was = still(); R.advance(S, 36e5); assert.equal(still(), was); const q = S.site.q; assert.ok(q > 0 && q <= S.ms - 36e5 + 5000, 'the moment it was whole is kept'); R.advance(S, 36e5); assert.equal(S.site.q, q, 'and stays');
 });
 test('time away gives the site exactly what time played gives, in pieces of any size, and none in a turning', () => {
-  const start = () => ashore(S => { S.land.att = R.BUILDS.map(() => true); }), a = start(), b = start(); R.advance(a, 72e5); for (let t = 0; t < 72e5;) { const d = Math.min(72e5 - t, 700 + t % 9973); R.advance(b, d); t += d; } assert.deepEqual(a.site, b.site); assert.deepEqual(a.land, b.land); assert.ok(a.land.looks > 1); assert.ok(a.site.lv.home > 5 && a.site.wild > 5);
+  const start = () => ashore(S => { S.land.att = R.BUILDS.map(() => true); S.told.whole = 1; }), a = start(), b = start(); R.advance(a, 72e5); for (let t = 0; t < 72e5;) { const d = Math.min(72e5 - t, 700 + t % 9973); R.advance(b, d); t += d; } assert.deepEqual(a.site, b.site); assert.deepEqual(a.land, b.land); assert.ok(a.land.looks > 1); assert.ok(a.site.lv.home > 5 && a.site.wild > 5);
   const c = start(); R.advance(c, 72e5, true); assert.equal(c.site.lv.tree, 0, 'nothing plants itself while automatic buying is off'); assert.ok(c.site.forage > 100);
 });
 test('the Eddy takes the site and pays only for steps past her furthest; attuned kinds and what was placed stay', () => {
@@ -1730,7 +1739,7 @@ test('the Eddy takes the site and pays only for steps past her furthest; attuned
   const T = ashore(S => { S.site.y = 2; for (const k in S.site.lv) S.site.lv[k] = 20; S.land.best = 2; }); assert.equal(R.groundGain(T), 36 - 3); T.land.best = 8; assert.equal(R.groundGain(T), 0);
 });
 test('after the Eddy she lands by herself at the same place, once she could reach orbit again, and never by herself before the first time', () => {
-  const S = ground(S => { S.land = {...R.newLand(), n:1, place:'coast', att:[true, false, false, false, false]}; S.life.made = 0; }); R.advance(S, 2e4); assert.ok(!R.landed(S)); S.life.made = 1; R.advance(S, 2e4); assert.ok(R.landed(S)); assert.deepEqual([S.land.n, S.land.place, S.site.y], [2, 'coast', 1]); assert.ok(S.site.left.tree > 0 || S.site.lv.tree > 0, 'an attuned tree plants itself');
+  const S = ground(S => { S.land = {...R.newLand(), n:1, place:'coast', att:[true, false, false, false, false]}; S.told.whole = 1; S.life.made = 0; }); R.advance(S, 2e4); assert.ok(!R.landed(S)); S.life.made = 1; R.advance(S, 2e4); assert.ok(R.landed(S)); assert.deepEqual([S.land.n, S.land.place, S.site.y], [2, 'coast', 1]); assert.ok(S.site.left.tree > 0 || S.site.lv.tree > 0, 'once the site was whole the tree plants itself');
 });
 test('the points go into five places, each level 30% stronger and one point dearer, and share themselves out evenly', () => {
   const S = ashore(S => { S.land.pts = 3; }), v = () => [...R.siteRates(S), R.guardPow(S), R.buildSecs(S, 0)]; S.site.y = 2; const z = v(); assert.ok(!R.groundPlace(S, 'x')); assert.ok(R.groundPlace(S, 'forage')); assert.deepEqual([S.land.pts, R.groundCost(S, 'forage')], [2, 2]); assert.ok(R.groundPlace(S, 'forage')); assert.ok(!R.groundPlace(S, 'forage') && !R.groundPlace(S, 'wood')); assert.ok(Math.abs(v()[0] / z[0] - 1.69) < 1e-9);
