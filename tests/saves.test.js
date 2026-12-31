@@ -25,7 +25,8 @@ test('both orders and the automations earned in a stray turning go through a sav
   const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v9-orders.json'), 'utf8')), S = R.fromSave(o), H = S.beside[0]; assert.equal(S.trial, 'gardens1');
   assert.deepEqual([S.posted, S.postPlan, S.plan, S.life.order], [o.posted, '4412', ['sapwood', 'beat', 'deep', 'deep', 'echo', 'mend'], o.life.order]); assert.deepEqual([S.au.roots, S.au.crew, S.au.grow, S.au.mem], [2, 1, 0, 0]);
   assert.deepEqual([H.postPlan, H.plan], ['0123401234', ['deep', 'sapwood', 'beat', 'deep', 'echo', 'sapwood']]); assert.ok(H.au.grow > 0, 'those at home stay'); assert.deepEqual(rt(S), S);
-  assert.deepEqual(S.life.order, S.plan.slice(0, 4)); R.pulse(S); assert.deepEqual(S.life.order, S.plan, 'and the order goes on where it was, two at a pulse');
+  assert.deepEqual(S.life.order, S.plan.slice(0, 4)); const T = rt(S); S.coreSec = 10; R.pulse(S); assert.deepEqual(S.life.order, S.plan, 'and the order goes on where it was, two at a pulse');
+  const all = T.life.order.length + 2; R.pulse(T); assert.deepEqual([T.plan, T.life.order.length], [[], all], 'since 0.110.0 a root open for the first time in this turning and without a place has all laid anew, and no point is lost');
 });
 test('more than a thousand Rootlets, as on the way to orbit, stay bought', () => { const S = R.newGame(0); S.life.b[0] = 1465; assert.equal(rt(S).life.b[0], 1465); });
 test('things that are not saves are refused', () => { for (const x of [null, 1, 'x', [], {}, {v:1}, {v:99, life:{}, mem:{}}, {v:0, life:{}, mem:{}}]) assert.equal(R.fromSave(x), null); });

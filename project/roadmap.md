@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-31 (0.109.0, Tessaly by hand first). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2026-12-31 (0.110.0, everything runs on by itself). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -15,20 +15,13 @@ Last updated: 2026-12-31 (0.109.0, Tessaly by hand first). Finished steps: `road
 ## The steps, in order
 Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
-### Next push: after the new automation, options first
-Together in one push (owner, 2026-12-31), before what the playthrough brings:
-- **Visits by day only take longer to orbit** since 0.108.0: 24.05 h on average in place of 19.7, four times through the Eddy in place of three. An order ends where the last life ended, and what lies past it waits for the next visit.
-- **A new root goes to the end of the order.** Laying all roots anew by hand whenever one opens is quicker (Ember Crown 2.3 h in place of 2.9; turnings up to 1.8 times as quick), which pays for hand play.
-- **The K-7 automation before the first Eddy** has no order to follow and does nothing; it is sold there all the same, and says so.
-- **Core memories that come a few at a time** (in orbit, late saves) always go to the dearest place that can be paid, because every pulse begins a new round: after an hour one save stood at 47 in the Contested Boughs and 38 in most others. In 8 hours three late saves got 3 to 8 powers of ten further than before and one fell 11 behind. A round that goes on where it stopped would keep them even.
-
-### Then: small repairs, options first, before the colonists
+### Next push: small repairs, options first, before the colonists
 - **The goal bar on Tessaly** (cold review of 0.109.0; so in year one before): while rows grow and nothing waits for a tap it reads "More than 6 hours away", without saying that the year needs a hand.
 - **Free speeds with automatic buying off:** the goal line and a question still speak of stored time; beginning a stray turning sets the speed to 1× without a word, as stored time does.
 - **The speeds over the count of rings at 900 px** (older than 0.104.0): on a window about that wide the unfolded speeds cover the end of "98 of 109 rings"; folded, as they are since 0.105.0, they don't. Moving them lower does not cure it.
 - **Time away takes 10 to 45% longer to work out** in late saves since 0.103.0 (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
 - **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
-- **Shaky browser checks, the cause:** `watching` (a husk is spent by itself), `farStop` and `pause` (once on 2026-12-31, her picture at 1,280 px). `autos` and `panels` should be cured with 2026-12-31. Since 2026-12-31 the line SEEN in GitHub's log says what the page showed; read those first. It can be the game.
+- **Shaky browser checks, the cause:** `watching` (a husk is spent by itself), `farStop` and `pause` (once on 2026-12-31, her picture at 1,280 px). `autos` and `panels` should be cured with 2026-12-31. Since 2026-12-31 the line SEEN in GitHub's log says what the page showed; read those first. It can be the game. `pause` also: "her picture stands still at 390 m" (once in four full runs of 0.109.0, green alone).
 - **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: 2,044 places, about 36 s each. None tried yet.
 
 ### 10. Phone and sound
@@ -67,6 +60,10 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 ### 16. The end, and finishing
 - **The end of the story:** W9, W24, W25, W31, W32, meanwhile elsewhere (V6: year 120 alone is safe to tell), her own chronicle (V8: 17,400 characters more in the save), a line at a crossing (V7).
 
+## Open since 0.110.0, options later
+- **The first life by hand:** moving points out of the Sapwood and Deep roots brings the Ember Crown at 2.28 h in place of 2.86, before any automation is for sale.
+- **Which place of the core is worth most in orbit:** after a day late saves with uneven places stood between 1e439.5 and 1e460.7.
+
 ## Ideas without a step
 Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought little when measured, or need the owner's word.
 - **A form without hand play:** N33 and N34 if WARDEN tends them, N46 if it spares time away, unspent points (N52), rare finds in a fixed order (N55), side games (N57), one of five events (N60). **More kinds of lasting points:** N31.
@@ -100,7 +97,7 @@ Closed on 2026-12-27 (owner), numbers from 0.63.0, https://claude.ai/artifact/5G
 - **Pictures for the 15 single turnings:** five pictures would come three times each.
 - **Painted heartwood, a larger memory tree, the Roots page:** done. Every page and button is painted, there are 14 memories (0.63.0), and the Plumb root takes spare points (0.51.0).
 
-Closed on 2026-12-26 (owner): wildlife that learns up to 90%, and a newly opened root going to its old place at once; numbers: `changelog.md`, 0.62.1.
+Closed on 2026-12-26 (owner): wildlife that learns up to 90%, and a newly opened root going to its old place at once; numbers: `changelog-2.md`, 0.62.1.
 
 Dropped on 2026-12-24:
 - **Named root setups:** none of four beat sharing evenly. Always open, orbit came 0.9 to 10 h later; with visits the best only came out even.
@@ -110,4 +107,4 @@ Dropped on 2026-12-24:
 - **Older story moments after the Eddy:** each is told once, and in five test games no moment of Act I came after the first time through. Scripts for both: the shared folder, `open-items/`.
 
 ## Known issue, left for the end (owner, 2026-12-30)
-- **Two browser tabs on one save:** the checks in `tabs` fail now and then, another one each time. In the full check of 0.102.0 three did: "the first tab stops", "right after it took the slot, a tab takes over what the other one saved last", "and it is taken over as well". In that of 0.104.0 one in `saves`: "a second tab stops the first" (then green 12 times out of 12). Whether the game or only the check is at fault is not known. The owner's word: ignore it. The app has no tabs.
+- **Two browser tabs on one save:** the checks in `tabs` fail now and then, another one each time. In the full check of 0.102.0 three did: "the first tab stops", "right after it took the slot, a tab takes over what the other one saved last", "and it is taken over as well". In that of 0.104.0 one in `saves`: "a second tab stops the first" (then green 12 times out of 12). Whether the game or only the check is at fault is not known. The owner's word: ignore it. In 0.109.0 `tabs` was red in 2 of 4 full runs here and green on GitHub: that check has 5 seconds (`JUST`) for word from the other tab, the likely cause; not proven. The app has no tabs.

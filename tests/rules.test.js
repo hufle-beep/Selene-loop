@@ -64,8 +64,8 @@ test('0.45.1: one root point taken back at a time, the last placed in that root'
   for (const n of [2, 1, 0]) { assert.ok(R.ungraft(S, 'sapwood')); assert.equal(S.life.graft.sapwood, n); } assert.ok(!R.ungraft(S, 'sapwood')); assert.equal(S.life.graft.sapwood, 0);
   S.lock = 'roots'; assert.ok(!R.ungraft(S, 'deep'), 'not under ward-lock'); assert.equal(S.life.graft.deep, 7);
   // a plan with nothing more to give is remembered by the list and its length: a point moved from one root to another keeps the length
-  const P = G(S => { S.sec = 2; S.life.sr = 3; S.follow = true; S.autoGraft = true; S.plan = ['deep', 'sapwood']; }); R.shareRoots(P); assert.deepEqual(P.life.order, ['deep', 'sapwood']); R.shareRoots(P); assert.equal(R.graftPts(P), 1);
-  assert.ok(R.ungraft(P, 'deep') && R.graft(P, 'beat')); R.shareRoots(P); assert.deepEqual(P.life.order, ['sapwood', 'beat', 'deep']);
+  const P = G(S => { S.coreSec = 9; S.sec = 2; S.life.sr = 2; S.autoGraft = true; S.plan = ['deep', 'sapwood']; }); R.shareRoots(P); assert.deepEqual(P.life.order, ['deep', 'sapwood']); R.shareRoots(P); assert.equal(R.graftPts(P), 0);
+  assert.ok(R.ungraft(P, 'deep') && R.graft(P, 'beat')); P.life.sr = 3; R.shareRoots(P); assert.deepEqual(P.life.order, ['sapwood', 'beat', 'deep']);
 });
 test('Roots open Boughs, Burls and Crowns at 11, 21 and 40 points placed in one life, for good', () => {
   const S = G(S => { S.sec = 1; S.life.sr = 60; }), open = () => [3, 4, 5].map(i => { S.life.sap = 1e30; return +(R.growPlan(S, i, 1).k > 0); }).join(''), got = [];
@@ -153,7 +153,7 @@ test('a pulse buys one of each for each level, the dearest first, while there is
     { const S = home(S => { S.sec = 2; S.au.bark = l; S.autoBark = true; S.dead = 1e12; }); R.pulse(S); assert.deepEqual([S.bark.resin, S.bark.knife], [l, l], 'deadwood'); }
     { const S = home(S => { ten(S); S.au.mem = l; S.autoMem = true; S.echoes = 1e30; }); R.pulse(S); assert.equal(S.mem.sap, l, 'echoes'); R.pulse(S); assert.equal(S.mem.sap, 2 * l, 'and on at the next pulse with as many echoes as there are left'); }
     { const S = home(S => { S.sec = 3; S.au.mind = l; S.move = true; S.life.pts = 1e30; }); R.pulse(S); assert.deepEqual([S.study.flow, S.study.grain], [l, l], 'studies'); assert.ok(S.life.pts > 0); }
-    { const S = home(S => { S.sec = 1; S.au.roots = l; S.autoGraft = true; S.plan = Array.from({length:30}, (_, i) => i % 2 ? 'deep' : 'sapwood'); S.life.sr = 60; }); R.pulse(S); assert.deepEqual(S.life.order, S.plan.slice(0, l), 'roots: one point for each level, by the order'); R.pulse(S); assert.deepEqual(S.life.order, S.plan.slice(0, 2 * l)); for (let i = 0; i < 30; i++) R.pulse(S); assert.deepEqual([S.life.order, R.graftPts(S)], [S.plan, R.rings(S) - 30], 'and where it ends the points wait'); }
+    { const S = home(S => { S.sec = 1; S.au.roots = l; S.autoGraft = true; S.plan = Array.from({length:30}, (_, i) => i % 2 ? 'deep' : 'sapwood'); S.life.sr = 60; }); R.pulse(S); assert.deepEqual(S.life.order, S.plan.slice(0, l), 'roots: one point for each level, by the order'); R.pulse(S); assert.deepEqual(S.life.order, S.plan.slice(0, 2 * l)); for (let i = 0; i < 90; i++) R.pulse(S); assert.deepEqual([S.life.order.slice(0, 30), S.life.order.slice(30, 40), R.graftPts(S)], [S.plan, Array(10).fill('beat'), 0], 'and where it ends they go on, the late ones last'); }
     { const S = home(S => { S.sec = 4; S.au.crew = l; S.share = true; S.free = 19; S.crew.beds = 1; S.posted = '1'; S.postPlan = '1140031'; }); R.pulse(S); assert.equal(S.posted, '1' + '140031'.slice(0, l), 'K-7s: one for each level, by the order'); for (let i = 0; i < 30; i++) R.pulse(S); assert.deepEqual([S.posted, S.free], ['1140031', 13], 'and where it ends they wait'); }
     { const S = home(S => { S.sec = 9; S.au.husk = l; S.autoHusk = true; S.fight.husk = 1e6; }); R.pulse(S); assert.deepEqual(['hook', 'plate', 'salve'].map(k => S.fight.up[k]), [l, l, l], 'husks'); }
   }
@@ -176,14 +176,14 @@ test('the automation of the automations buys one level of each at every pulse, t
   { const T = turn('gardens1', S => { S.autoAll = true; S.au.auto = 1; }); sapped(T, 1e20); const was = lv(T); R.pulse(T); assert.equal(lv(T), was, 'nothing in a turning'); }
   { const S = R.newGame(0); Object.assign(S, {sec:9, returns:9}); assert.ok(!R.autoBuy(sapped(S), 'auto') && !R.autoBuy(sapped(S), 'core'), 'neither is sold before the Eddy'); }
 });
-test('core memories at home go in rounds, the dearest first, one of each place; the late places stay four levels behind; the automation places a round at every pulse', () => {
+test('core memories go to the lowest place first, at home as in a turning; the late places stay four levels behind; the automation places all there is, and a few at a time stay even', () => {
   const home = f => { const S = R.newGame(0); Object.assign(S, {winters:1, coreSec:9}); f && f(S); return S; }, row = S => R.CORE.map(x => S.core[x.id]).join(' ');
-  for (const [pts, is, left] of [[5, '0 0 0 0 0 1 1 1 0 1 1', 0], [40, '2 0 2 0 2 3 3 3 1 3 3', 0], [66, '3 0 3 1 3 3 4 4 1 4 4', 0], [300, '8 2 8 2 8 8 8 8 3 8 8', 0]]) { const S = home(S => { S.pts = pts; }); R.coreShare(S); assert.equal(row(S), is, pts); assert.equal(S.pts, left); assert.equal(R.coreSum(S) + S.pts, pts, 'nothing is lost'); }
-  { const S = home(S => { S.pts = 12; S.core.fire = 5; S.core.sap = 3; }); assert.ok(R.coreShare(S) > 0); assert.deepEqual([S.core.fire, S.core.sap], [6, 4], 'six for the dearest, then four'); }
+  for (const pts of [5, 40, 66, 300]) { const S = home(S => { S.pts = pts; }), T = begun('gardens1'); Object.assign(T, {coreSec:9, pts}); for (const k in T.core) T.core[k] = 0; R.coreShare(S); R.coreShare(T); assert.equal(row(S), row(T), 'the same in a turning, ' + pts); assert.equal(R.coreSum(S) + S.pts, pts, 'nothing is lost'); assert.ok(!R.coreNext(S)); }
+  { const S = home(S => { S.pts = 12; S.core.fire = 5; S.core.sap = 3; }); assert.ok(R.coreShare(S) > 0); assert.deepEqual([S.core.fire, S.core.sap], [5, 3], 'the lowest first'); }
   { const S = home(S => { S.pts = 1e6; for (const x of R.CORE) S.core[x.id] = x.late ? R.CORE_MAX - 2 : R.CORE_MAX; }); assert.equal(R.coreShare(S), 6); assert.equal(R.coreNext(S), null, 'full places are passed over'); }
   const on = f => home(S => { S.au.core = 1; S.autoCore = true; S.pts = 300; f && f(S); });
-  { const S = on(); R.pulse(S); assert.equal(row(S), '1 0 1 0 1 1 1 1 0 1 1', 'one round a pulse'); R.pulse(S); assert.equal(row(S), '2 0 2 0 2 2 2 2 0 2 2'); for (let i = 0; i < 30; i++) R.pulse(S); assert.ok(!R.coreNext(S)); }
-  for (const [n, l] of [[4, 0], [5, 1]]) { const S = on(S => { for (const x of R.CORE) S.core[x.id] = x.late ? 0 : n; }); R.pulse(S); assert.deepEqual(['grow', 'study', 'root'].map(k => S.core[k]), [l, l, l], `a late place joins once the others stand ${R.CORE_LATE + 1} above it: ${n}`); }
+  { const S = on(), T = home(S => { S.pts = 300; }); R.pulse(S); R.coreShare(T); assert.equal(row(S), row(T), 'as much as the button'); }
+  { const S = on(S => { S.pts = 0; for (const x of R.CORE) S.core[x.id] = x.late ? 34 : 38; }), a = R.CORE.filter(x => !x.late).map(x => x.id); for (let i = 0; i < 24; i++) { S.pts += 41; R.pulse(S); } const l = a.map(k => S.core[k]); assert.ok(Math.max(...l) - Math.min(...l) <= 1 && Math.min(...l) > 38, 'a few at a time stay even: ' + row(S)); }
   for (const f of [S => { S.autoCore = false; }, S => { S.au.core = 0; }]) { const S = on(f); R.pulse(S); assert.equal(R.coreSum(S), 0); }
   { const S = on(); R.pulse(S, true); assert.equal(R.coreSum(S), 0, 'not while automatic buying rests'); }
 });
@@ -301,11 +301,10 @@ test('buying gives no bonus, by hand or by itself; each ring makes every growth 
   for (let k = 0; k < 1800; k++) { for (;;) { const c = [0, 1, 2, 3, 4, 5].filter(i => R.growPlan(h, i, 1).k).sort((a, b) => R.growCost(h, b) - R.growCost(h, a)); if (!c.length) break; R.grow(h, c[0]); } R.pulse(h); R.pulse(s); }   // by hand first, so nothing is left for it to buy by itself
   assert.ok(s.life.made > 1e4); assert.deepEqual([h.life.made, h.life.n], [s.life.made, s.life.n]);
 });
-test('Roots that place themselves follow the order alone: a full or a hidden root is passed by, and where the order ends the points wait for a hand', () => {
-  const S = G(S => { S.sec = 1; S.life.sap = 0; S.life.sr = 5; S.autoGraft = true; }); R.pulse(S); assert.deepEqual([S.life.order, R.graftPts(S)], [[], 5], 'without an order nothing is placed');
-  S.plan = ['deep', 'echo', ...Array(12).fill('beat'), 'sapwood']; S.life.sr = 60; R.pulse(S); assert.deepEqual([S.life.graft.sapwood, S.life.graft.deep, S.life.graft.beat, S.life.graft.echo, R.graftPts(S)], [1, 1, 10, 0, 48], 'the hidden one waits, the full one takes no more');
-  assert.deepEqual(S.life.order, ['deep', ...Array(10).fill('beat'), 'sapwood']); { const o = S.life.order; R.pulse(S); assert.equal(S.life.order, o, 'and then nothing moves'); }
-  assert.ok(R.graft(S, 'deep')); R.pulse(S); assert.equal(S.life.graft.deep, 2, 'what a hand adds stays');
+test('Roots that place themselves follow the order: a full or a hidden root is passed by, and without an order or past its end the points go on evenly, Sapwood and Deep last', () => {
+  const S = G(S => { S.coreSec = 9; S.sec = 2; S.life.sap = 0; S.life.sr = 5; S.autoGraft = true; }); for (let i = 0; i < 5; i++) R.pulse(S); assert.deepEqual([S.life.order.slice(0, 5), R.graftPts(S)], [['beat', 'mend', 'beat', 'mend', 'beat'], 0], 'without an order evenly');
+  R.clearGrafts(S); S.plan = ['deep', 'echo', ...Array(12).fill('beat'), 'sapwood']; S.life.sr = 12; S.life.pr = 0; for (let i = 0; i < 12; i++) R.shareRoots(S); assert.deepEqual(S.life.order, ['deep', ...Array(10).fill('beat'), 'sapwood'], 'the hidden one is passed by, the full one takes no more');
+  S.life.sr = 33; for (let i = 0; i < 40; i++) R.shareRoots(S); assert.deepEqual(S.life.order.slice(12), [...Array(20).fill('mend'), 'sapwood'], 'then the lowest, and the late ones after all others'); { const o = S.life.order; R.shareRoots(S); assert.equal(S.life.order, o, 'and then nothing moves'); }
   const m = G(S => { S.sec = 1; S.life.sr = 30; S.plan = Array(5).fill('deep'); }); R.pulse(m); assert.equal(m.life.order.length, 0, 'switched off, nothing is placed');
 });
 test('each pulse ring fills from 0 and needs its whole amount: 10, 13, 16, 20', () => {
@@ -622,11 +621,11 @@ test('core memories are placed one place for each section she has reached; the n
   assert.deepEqual(R.CORE.map(x => x.sec), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]); const S = G(S => { S.pts = 9; }), open = S => R.CORE.filter(x => R.coreOpen(S, x.id)).map(x => x.id).join(' '); assert.equal(open(S), 'sap all'); assert.ok(!R.corePlace(S, 'grow') && !R.corePlace(S, 'constructor') && !R.corePlace(S, 'nothing')); assert.equal(S.pts, 9);
   assert.deepEqual([R.corePlace(S, 'sap'), S.pts, R.corePlace(S, 'sap'), S.pts, R.corePlace(S, 'sap'), S.pts, R.coreCost(S, 'sap'), R.corePlace(S, 'sap'), S.pts, S.core.sap], [true, 8, true, 6, true, 3, 4, false, 3, 3]);
   const D = G(S => { S.coreSec = 7; }); assert.equal(open(D), 'sap grow dead study tend fire pulse echo all', 'what she reached before the Eddy stays open'); D.sec = 9; assert.equal(open(D), R.CORE.map(x => x.id).join(' '));
-  const T = turn('gardens1', S => { S.coreSec = 9; S.pts = 40; S.core.sap = 2; }); assert.equal(R.coreShare(T), 20); assert.deepEqual([T.pts, R.CORE.map(x => T.core[x.id]).join(' ')], [0, '5 0 2 0 2 2 2 2 1 3 3'], 'in rounds from the dearest place to the cheapest, as at home, the late places behind'); assert.equal(R.coreShare(T), 0); assert.equal(R.coreNext(T), null);
+  const T = turn('gardens1', S => { S.coreSec = 9; S.pts = 40; S.core.sap = 2; }); assert.equal(R.coreShare(T), 21); assert.deepEqual([T.pts, R.CORE.map(x => T.core[x.id]).join(' ')], [0, '3 1 3 0 3 3 3 3 0 2 2'], 'the lowest first, the late places behind'); assert.equal(R.coreShare(T), 0); assert.equal(R.coreNext(T), null);
   const M = G(S => { S.pts = 1e6; S.core.sap = R.CORE_MAX; }); assert.ok(!R.corePlace(M, 'sap')); assert.equal(R.coreNext(M).id, 'all');
   // 0.81.0: the Galleries, the Heartwood and Turnover stay CORE_LATE levels behind the others
   assert.deepEqual(R.CORE.filter(x => x.late).map(x => x.id), ['grow', 'study', 'root']); const at = pts => { const L = turn('gardens1', S => { S.coreSec = 9; S.pts = pts; }); R.coreShare(L); assert.equal(R.coreSum(L) + L.pts, pts, 'nothing is lost'); return R.CORE.map(x => L.core[x.id]).join(' '); };
-  assert.equal(at(8 * 10), '4 0 4 0 4 4 4 4 0 4 4'); assert.equal(at(8 * 10 + 8 * 5 + 3), '5 1 5 1 5 5 5 5 1 5 5'); assert.equal(at(8 * 55 + 3 * 21), '10 5 10 5 10 10 10 10 6 10 11');
+  assert.equal(at(8 * 10), '4 0 4 0 4 4 4 4 0 4 4'); assert.equal(at(8 * 10 + 8 * 5 + 3), '5 1 5 1 5 5 5 5 1 5 5'); assert.equal(at(8 * 55 + 3 * 21), '10 6 10 6 10 10 10 10 6 10 10');
   const O = turn('gardens1', S => { S.coreSec = 9; S.pts = 60; for (const x of R.CORE) S.core[x.id] = 5; }); R.coreShare(O); assert.deepEqual(['grow', 'study', 'root'].map(k => O.core[k]), [5, 5, 5], 'an older core with all places level fills the others first'); const H = G(S => { S.coreSec = 9; S.pts = 1; }); assert.ok(R.corePlace(H, 'root'), 'by hand any place, at any time');
   const F = G(S => { S.coreSec = 9; S.pts = 1e6; for (const x of R.CORE) S.core[x.id] = x.late ? R.CORE_MAX - 2 : R.CORE_MAX; }); assert.equal(R.coreShare(F), 6, 'full places are passed over while late ones still have room'); assert.equal(R.coreNext(F), null);
 });
@@ -703,7 +702,7 @@ test('110 pulses in one life open the Galleries too, so whoever plants one Rootl
 });
 test('once the tree is lit, Roots that place themselves leave the Ember root out and take its points back; by hand it still takes them', () => {
   const S = C(S => { S.life.sr = 5; S.life.pr = 35; S.life.pulses = R.PULSE_SUM[35]; S.autoGraft = true; S.fire = 9; S.plan = Array.from({length:60}, (_, i) => i % 2 ? 'deep' : 'coal'); }); R.pulse(S); assert.ok(S.life.graft.coal >= 5); const n = S.life.order.length;
-  S.fire = 10; S.life.sap = 0; R.pulse(S); assert.equal(S.life.graft.coal, 0); assert.ok(S.life.order.length < n + 9 && S.life.order.every(x => x === 'deep')); const o = S.life.order; R.pulse(S); assert.equal(S.life.order, o);
+  S.fire = 10; S.life.sap = 0; R.pulse(S); assert.equal(S.life.graft.coal, 0); assert.ok(S.life.order.length < n + 9 && !S.life.order.includes('coal')); for (let i = 0; i < 99; i++) R.pulse(S); assert.ok(R.graftPts(S) === 0 && !S.life.graft.coal, 'the freed points go to the others');
   S.autoGraft = false; S.life.sr = 60; assert.ok(R.graft(S, 'coal')); assert.equal(S.life.graft.coal, 1);
 });
 test('the voyage\u2019s year: 240 at the start, 5 more for each step forward, 325 on the lit tree, never past 480, and no entry in the save', () => {
@@ -908,51 +907,73 @@ test('after a return the next pulse buys, and nothing by itself while stored tim
   assert.deepEqual([buys(5, false), buys(5, true), buys(1, false)], [false, true, true]);
 });
 // Roots that follow the last life, 0.21.0
-const lived = (o = {}) => { const S = own(play('open', {goal:5}).state); S.autoGraft = false; R.clearGrafts(S); S.rise = 0; S.life.sr = 60; S.life.pr = 5; for (const id of ['deep', 'deep', 'coal', 'beat', 'deep', 'tend', 'sapwood']) assert.ok(R.graft(S, id)); assert.ok(R.doReturn(S)); S.autoGraft = true; return Object.assign(S, o); };
+const lived = (o = {}) => { const S = own(play('open', {goal:5}).state); S.coreSec = 10; S.autoGraft = false; R.clearGrafts(S); S.rise = 0; S.life.sr = 60; S.life.pr = 5; for (const id of ['deep', 'deep', 'coal', 'beat', 'deep', 'tend', 'sapwood']) assert.ok(R.graft(S, id)); assert.ok(R.doReturn(S)); S.autoGraft = true; return Object.assign(S, o); };
 const place = (S, n) => { S.life.sr = n; S.life.pr = 0; R.shareRoots(S); return S.life.order.join(' '); }, FIRST = 'deep deep coal beat deep tend sapwood';
 test('following: the points go down one by one in the order of the last life', () => {
   const S = lived({}); assert.deepEqual(S.plan.join(' '), FIRST); assert.equal(R.graftAll(S), 0); for (let n = 1; n <= 7; n++) assert.equal(place(S, n), FIRST.split(' ').slice(0, n).join(' '));
-  assert.equal(place(S, 9), FIRST);   // past its end the points wait
-  S.life.pr = 5; S.life.sr = 60; R.shareRoots(S); const all = S.life.order.slice(); assert.ok(R.doReturn(S)); assert.deepEqual(S.plan, all); assert.equal(place(S, 9), FIRST);   // the next life goes on from there
+  assert.equal(place(S, 9), FIRST + ' echo mend');   // past its end they go on evenly
+  S.life.pr = 5; S.life.sr = 60; R.shareRoots(S); const all = S.life.order.slice(); assert.ok(R.doReturn(S)); assert.deepEqual(S.plan, all); assert.equal(place(S, 9), all.slice(0, 9).join(' '));   // the next life goes on from there
+});
+test('a root that opens for the first time has all of them laid anew evenly; one that was open before, or one left out by hand, does not', () => {
+  const base = (f = () => {}) => { const S = R.newGame(0); Object.assign(S, {sec:4, returns:3, autoGraft:true, plan:[...Array(6).fill('sapwood'), 'beat', 'mend', 'listen', 'tend']}); S.crew.beds = 10; S.plan.push('echo'); own(S, 1); S.life.sr = 20; S.life.pr = 0; f(S); return S; }, laid = S => S.life.order.join(' '), go = (S, n = 40) => { for (let i = 0; i < n; i++) R.shareRoots(S); };
+  { const S = base(); go(S); const was = laid(S); assert.ok(was.startsWith('sapwood sapwood sapwood')); S.sec = 5; go(S, 1); assert.equal(laid(S), was, 'not without a point to place'); S.life.sr = 21; go(S, 1); assert.equal(laid(S), 'beat echo mend listen tend coal beat echo mend listen tend coal beat echo mend listen tend coal beat echo mend', 'the Ember root opens'); assert.deepEqual(S.plan, []);
+    S.life.sr = 90; assert.ok(R.doReturn(S)); assert.ok(S.plan.join(' ').startsWith('beat echo mend listen tend coal beat'), 'and the order begins again from there'); }
+  { const S = base(S => { S.coreSec = 9; }); go(S); S.sec = 5; S.life.sr = 21; const was = laid(S); go(S); assert.ok(laid(S).startsWith(was) && S.plan.length, 'open before, in an earlier time through'); }
+  { const S = base(S => { S.plan.push('coal'); }); go(S); S.sec = 5; S.life.sr = 21; const n = S.plan.length; go(S); assert.equal(S.plan.length, n, 'it has a place already'); }
+  { const S = base(S => { S.plan = S.plan.filter(x => x !== 'tend'); S.coreSec = 4; }); go(S); S.life.sr = 30; go(S); assert.ok(laid(S).startsWith('sapwood sapwood') && S.plan.length === 10, 'one of an earlier time that the hand left out stays out'); }
+  { const S = base(S => { S.plan = S.plan.filter(x => x !== 'echo'); S.coreSec = 3; }); go(S); assert.ok(laid(S).startsWith('beat echo mend'), 'the Echo root is new until the Gardens have been left once'); }
+  { const S = base(); go(S); S.sec = 5; const T = twin(S); for (const x of [S, T]) { x.life.sr = 21; go(x); } assert.ok(S.plan.length === 0); assert.deepEqual([T.life.order, T.plan], [S.life.order, S.plan], 'loaded in between it is the same'); }
+  { const S = base(); S.sec = 5; go(S); assert.ok(laid(S).startsWith('beat echo mend listen tend coal beat'), 'also when it opened just before a return'); }
+  { const S = base(S => { S.life.sr = 4; }); go(S); S.sec = 5; S.life.sr = 5; go(S, 1); assert.ok(S.plan.length, 'fewer points than roots: it waits'); S.life.sr = 6; go(S, 1); assert.deepEqual(S.plan, [], 'until each can have one'); }
+  { const S = base(S => { S.au.roots = 0; S.autoGraft = false; S.plan = S.plan.filter(x => x !== 'echo'); }); S.life.sap = 1e300; assert.ok(R.autoBuy(S, 'roots')); go(S); assert.ok(laid(S).startsWith('beat echo mend listen tend beat'), 'the Echo root opened before the automation was bought'); }
+  { const S = base(S => { S.plan = []; S.autoGraft = false; for (let i = 0; i < 12; i++) R.graft(S, 'sapwood'); S.autoGraft = true; }); S.life.sr = 13; go(S, 1); assert.ok(!laid(S).includes('sapwood'), 'also placed by hand, with no last life to follow: ' + laid(S)); }
+  { const S = base(S => { S.life.order = []; S.sec = 5; }); go(S, 1); assert.ok(!laid(S).includes('sapwood'), 'and at the first pulse of a life'); }
+  { const S = base(S => { S.au.roots = 0; S.autoGraft = false; }); S.life.sap = 1e300; R.autoBuy(S, 'roots'); go(S); assert.ok(laid(S).startsWith('sapwood sapwood'), 'with a place for each the order of the hand stays'); }
+});
+test('K-7s without an order share themselves out: the emptiest post, sap lines and root beds four behind; with an order they follow it and wait past its end', () => {
+  const S = R.newGame(0); Object.assign(S, {sec:4, returns:1, share:true, free:23}); S.crew.beds = 10; S.posted = '1'.repeat(10); S.au.crew = 5; for (let i = 0; i < 9; i++) R.pulse(S); assert.equal(S.free, 0); const c = R.POSTS.filter(x => R.postOpen(S, x.id)).map(x => [x.id, S.crew[x.id]]), n = Object.fromEntries(c);
+  assert.equal(n.beds, 10); const rest = c.filter(x => x[0] !== 'beds' && x[0] !== 'sapline').map(x => x[1]); assert.ok(Math.max(...rest) - Math.min(...rest) <= 1, JSON.stringify(n)); assert.ok(Math.min(...rest) - n.sapline >= 3, JSON.stringify(n)); assert.equal(S.posted.length, 33, 'and all of it is the next order');
+  const T = R.fromSave(JSON.parse(R.toSave(S))); T.postPlan = T.posted; T.free = 2; R.pulse(T); assert.equal(T.free, 2, 'past the end of an order they wait');
+  const U = R.fromSave(JSON.parse(R.toSave(S))); U.share = false; U.free = 2; R.pulse(U); assert.equal(U.free, 2, 'switched off nothing moves');
 });
 test('following skips what is full, what does nothing any more and what this life already has', () => {
   const S = lived({}); S.fire = 10; assert.equal(place(S, 6), 'deep deep beat deep tend sapwood'); assert.ok(!place(S, 40).includes('coal'));
-  const T = lived({}); T.plan = Array(12).fill('beat').concat('deep'); assert.equal(place(T, 11), Array(10).fill('beat').join(' ') + ' deep');
+  const T = twin(lived({})); T.plan = Array(12).fill('beat').concat('deep'); place(T, 11); place(T, 11); assert.equal(place(T, 11), Array(10).fill('beat').join(' ') + ' deep');
   const U = lived({autoGraft:false}); U.life.sr = 2; R.graft(U, 'tend'); R.graft(U, 'listen'); U.autoGraft = true; assert.equal(place(U, 4), 'tend listen deep deep'); assert.equal(place(U, 8), 'tend listen deep deep coal beat deep sapwood');
 });
-test('following with returns by themselves: the order never shrinks, extra points still wait, and a root not open yet keeps its places', () => {
-  const S = play('open', {goal:6, button:true, maxH:20}).state; Object.assign(S, {autoRet:true, share:true, autoMem:true}); const n = l => l.reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {});
+test('following with returns by themselves: the order never shrinks, and a root not open yet keeps its places', () => {
+  const S = twin(play('open', {goal:6, button:true, maxH:20}).state); Object.assign(S, {coreSec:10, autoRet:true, share:true, autoMem:true}); const n = l => l.reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {});
   S.plan = Array(20).fill('deep').concat(Array(20).fill('sapwood'), Array(15).fill('mend'), Array(19).fill('tend'), Array(10).fill('echo')); const was = S.plan.join(), back = S.returns; R.clearGrafts(S);
-  for (let t = 0; t < 5 * HOUR; t += 1000) R.advance(S, 1000); assert.ok(S.returns >= back + 3); assert.equal(S.plan.join(), was, 'the same order after short lives'); assert.ok(R.graftPts(S) > 0); assert.equal(S.life.order.join(), S.plan.slice(0, S.life.order.length).join());
-  const mk = (o = {}) => { const L = lived({autoRet:true}); L.sec = 6; L.mem.tier4 = 0; Object.assign(L, o); return L; }, end = L => { L.life.sr = 300; L.life.pr = 0; assert.ok(R.doReturn(L)); return L.plan.join(' '); };
+  for (let t = 0; t < 5 * HOUR; t += 1000) R.advance(S, 1000); assert.ok(S.returns >= back + 3); assert.equal(S.plan.join().slice(0, was.length), was, 'the same order after short lives, with what came past its end behind it'); assert.equal(S.life.order.slice(0, 84).join(), S.plan.slice(0, Math.min(84, S.life.order.length)).join());
+  const mk = (o = {}) => { const L = lived({autoRet:true}); L.sec = 6; L.mem.tier4 = 0; Object.assign(L, o); return twin(L); }, end = L => { L.life.sr = 300; L.life.pr = 0; assert.ok(R.doReturn(L)); return L.plan.join(' '); };
   { const L = mk(); place(L, 3); assert.equal(end(L), FIRST, 'a short life'); } { const L = mk({autoRet:false}); place(L, 3); assert.equal(end(L), 'deep deep coal', 'with the switch off as before'); }
-  { const L = mk(); place(L, 12); R.graft(L, 'mend'); assert.equal(end(L), FIRST + ' mend', 'what the player adds counts'); } { const L = mk(); L.life.sr = 1; L.life.pr = 0; R.graft(L, 'echo'); assert.equal(end(L), 'echo ' + FIRST, 'and what the player puts first comes first'); }
+  { const L = mk(); place(L, 7); place(L, 7); L.life.sr = 8; R.graft(L, 'mend'); assert.equal(end(L), FIRST + ' mend', 'what the player adds counts'); } { const L = mk(); L.life.sr = 1; L.life.pr = 0; R.graft(L, 'echo'); assert.equal(end(L), 'echo ' + FIRST, 'and what the player puts first comes first'); }
   { const L = mk({winters:1, sec:4}); L.life.sr = 4; L.life.pr = 0; R.shareRoots(L); assert.ok(!L.life.order.includes('coal')); assert.equal(end(L), FIRST, 'the Ember root is not open yet'); }
 });
-test('following past the last life: extra points wait for the player, and the next life follows what the player placed', () => {
-  const S = lived({}); assert.equal(place(S, 30), FIRST); assert.equal(R.graftPts(S), 23); R.pulse(S); assert.equal(S.life.order.join(' '), FIRST); S.life.pr = 0;
-  for (const id of ['mend', 'echo']) assert.ok(R.graft(S, id)); assert.equal(place(S, 40), FIRST + ' mend echo'); S.life.sr = 90; assert.ok(R.doReturn(S)); assert.equal(place(S, 40), FIRST + ' mend echo');
-  assert.equal(place(S, 3), FIRST + ' mend echo'); R.clearGrafts(S); place(S, 3); S.life.sr = 90; S.life.order = S.life.order.slice(0, 3); assert.ok(R.doReturn(S)); assert.equal(place(S, 40), 'deep deep coal');   // a shorter life is all there is to follow
-  const L = lived({}); L.fire = 0; place(L, 12); assert.ok(R.graft(L, 'mend') && R.graft(L, 'echo')); L.fire = 10; R.shareRoots(L); assert.equal(L.life.order.join(' '), 'deep deep beat deep tend sapwood mend echo'); assert.equal(R.graftPts(L), 4);   // lit in mid-life: only the Ember root's point is free again
-  const T = R.fromSave(JSON.parse(R.toSave(L))); assert.equal(place(T, 50), 'deep deep beat deep tend sapwood mend echo');
+test('following past the last life: extra points go on evenly, and the next life follows them and what the player placed', () => {
+  const S = lived({}); assert.equal(place(S, 30), FIRST + ' echo mend listen beat' + ' echo mend listen tend coal beat'.repeat(9).slice(0, ' echo mend listen tend coal beat'.length * 3) + ' echo'); assert.equal(R.graftPts(S), 0);
+  R.clearGrafts(S); place(S, 7); S.life.sr = 9; for (const id of ['mend', 'mend']) assert.ok(R.graft(S, id)); S.life.sr = 90; assert.ok(R.doReturn(S)); assert.equal(place(S, 9), FIRST + ' mend mend'); assert.equal(place(S, 10), FIRST + ' mend mend echo');
+  R.clearGrafts(S); place(S, 3); S.life.sr = 90; assert.ok(R.doReturn(S)); assert.equal(S.plan.join(' '), 'deep deep coal');   // a shorter life is all there is to follow
+  const L = lived({}); L.fire = 0; place(L, 7); L.life.sr = 9; assert.ok(R.graft(L, 'mend') && R.graft(L, 'echo')); L.fire = 10; L.life.sr = 8; R.shareRoots(L); assert.equal(L.life.order.join(' '), 'deep deep beat deep tend sapwood mend echo'); assert.equal(R.graftPts(L), 0);   // lit in mid-life: only the Ember root's point is free again
+  const T = R.fromSave(JSON.parse(R.toSave(L))); assert.ok(place(T, 50).startsWith('deep deep beat deep tend sapwood mend echo '));
 });
 test('following: no tap takes back what the player placed past the last life, unless its order needs the points', () => {
-  const mk = () => { const S = lived(); place(S, 12); for (let i = 0; i < 4; i++) assert.ok(R.graft(S, 'mend')); return S; }, all = FIRST + ' mend mend mend mend';
+  const mk = () => { const S = lived(); place(S, 7); S.life.sr = 12; for (let i = 0; i < 4; i++) assert.ok(R.graft(S, 'mend')); return S; }, all = FIRST + ' mend mend mend mend';
   const S = mk(); R.layRoots(S); assert.equal(S.life.order.join(' '), all); assert.equal(R.graftPts(S), 1);
   const T = mk(); T.life.sr = 9; T.life.pr = 0; R.clearGrafts(T); for (let i = 0; i < 9; i++) assert.ok(R.graft(T, 'mend')); R.layRoots(T); assert.equal(T.life.order.join(' '), FIRST + ' mend mend');
   const Q = mk(); Q.bank = HOUR; Q.pace = 5; Q.buy = false; R.layRoots(Q); assert.equal(Q.life.order.join(' '), all); R.clearGrafts(Q); for (const id of ['deep', 'mend', 'mend']) R.graft(Q, id); R.layRoots(Q); assert.equal(Q.life.order.join(' '), 'deep mend mend');   // while buying rests nothing moves
 });
 test('following: Ember root points placed by hand in the life that lights the tree are remembered for the kindling', () => {
-  const S = lived({}); place(S, 12); for (let i = 0; i < 3; i++) assert.ok(R.graft(S, 'coal')); S.fire = 10; R.shareRoots(S); assert.equal(S.life.graft.coal, 0); assert.equal(S.plan.filter(x => x === 'coal').length, 4); S.life.sr = 90; assert.ok(R.doReturn(S)); place(S, 40); assert.equal(S.life.graft.coal, 0);
-  S.kindled = true; R.shareRoots(S); assert.equal(S.life.graft.coal, 4);
-  const T = lived({}); place(T, 12); for (let i = 0; i < 3; i++) R.graft(T, 'coal'); T.autoGraft = false; T.fire = 10; T.autoGraft = true; R.layRoots(T, true); assert.equal(T.plan.filter(x => x === 'coal').length, 4); assert.equal(T.life.graft.coal, 0);   // lit while the switch was off
+  const S = lived({}); place(S, 7); S.life.sr = 12; for (let i = 0; i < 3; i++) assert.ok(R.graft(S, 'coal')); S.fire = 10; R.shareRoots(S); assert.equal(S.life.graft.coal, 0); assert.equal(S.plan.filter(x => x === 'coal').length, 4); S.life.sr = 90; assert.ok(R.doReturn(S)); place(S, 40); assert.equal(S.life.graft.coal, 0);
+  S.kindled = true; S.life.sr += 4; R.shareRoots(S); assert.equal(S.life.graft.coal, 4, 'the next points go there');
+  const T = lived({}); place(T, 7); T.life.sr = 12; for (let i = 0; i < 3; i++) R.graft(T, 'coal'); T.autoGraft = false; T.fire = 10; T.autoGraft = true; R.layRoots(T, true); assert.equal(T.plan.filter(x => x === 'coal').length, 4); assert.equal(T.life.graft.coal, 0);   // lit while the switch was off
 });
-test('following: points that wait find their place once a closed root opens or the plan changes, and a week of waiting stays quick', () => {
-  const S = lived({}); S.plan = ['deep', 'coal', 'echo']; S.fire = 10; assert.equal(place(S, 9), 'deep echo'); R.shareRoots(S); S.fire = 9; R.shareRoots(S); assert.equal(S.life.order.join(' '), 'deep echo coal'); S.plan = ['deep', 'mend']; R.shareRoots(S); assert.equal(S.life.order.join(' '), 'deep echo coal mend'); R.clearGrafts(S); R.shareRoots(S); assert.equal(S.life.order.join(' '), 'deep mend');
-  const W = twin(S); let asked = 0; W.plan = new Proxy(W.plan, {get:(t, k) => { if (k === Symbol.iterator) asked++; return t[k]; }}); R.shareRoots(W); const n = asked; for (let i = 0; i < 50; i++) R.shareRoots(W); assert.ok(n > 0); assert.equal(asked, n);
+test('following: a closed root gets its places once it opens, a changed plan is followed, and a week with nothing left to place stays quick', () => {
+  const S = lived({}); S.plan = ['deep', 'coal', 'echo']; S.fire = 10; assert.equal(place(S, 2), 'deep echo'); S.fire = 9; assert.equal(place(S, 3), 'deep echo coal'); S.plan = ['deep', 'mend']; assert.equal(place(S, 4), 'deep echo coal mend'); R.clearGrafts(S); assert.equal(place(S, 2), 'deep mend');
+  const W = twin(S); W.life.sr = 480; for (const x of R.GRAFTS) if (!x.last && R.graftOpen(W, x.id)) while (R.graft(W, x.id)); assert.ok(R.graftPts(W) > 0); let asked = 0; W.plan = new Proxy(W.plan, {get:(t, k) => { if (k === Symbol.iterator) asked++; return t[k]; }}); R.shareRoots(W); const n = asked; for (let i = 0; i < 50; i++) R.shareRoots(W); assert.ok(n > 0); assert.equal(asked, n);
 });
-test('without an order nothing is placed, and with the switch off nothing moves', () => {
-  const S = lived({plan:[]}); assert.equal(place(S, 30), ''); for (const id of ['mend', 'deep']) assert.ok(R.graft(S, id)); R.layRoots(S); assert.equal(S.life.order.join(' '), 'mend deep'); S.life.sr = 90; assert.ok(R.doReturn(S)); assert.equal(place(S, 30), 'mend deep', 'the first order is the one placed by hand');
+test('without an order the points go down evenly, and with the switch off nothing moves', () => {
+  const S = lived({plan:[]}); assert.equal(place(S, 7), 'beat echo mend listen tend coal beat'); R.clearGrafts(S); for (const id of ['mend', 'deep']) assert.ok(R.graft(S, id)); R.layRoots(S); assert.equal(S.life.order.join(' '), 'mend deep'); S.life.sr = 90; assert.ok(R.doReturn(S)); assert.equal(place(S, 2), 'mend deep', 'the first order is the one placed by hand');
   const T = lived({autoGraft:false}); T.life.sr = 7; T.life.pr = 0; R.pulse(T); assert.equal(T.life.order.length, 0); for (let i = 0; i < 4; i++) assert.ok(R.graft(T, 'mend')); R.layRoots(T); assert.equal(T.life.order.join(' '), 'mend mend mend mend'); T.autoGraft = true; T.life.sr = 9; R.layRoots(T); assert.equal(T.life.order.join(' '), 'deep deep coal beat mend mend mend mend', 'four were placed, so four go by the order, and those of the hand stay as far as there are points');
 });
 test('on every pulse the switch follows too, and growths still open from the points placed', () => { const S = lived({}); S.mem.tier1 = 0; S.life.sr = 20; S.plan = S.plan.concat(Array(20).fill('sapwood')); R.pulse(S); assert.equal(S.life.order.slice(0, 7).join(' '), FIRST); assert.ok(R.graftAll(S) >= 20 && S.mem.tier1 === 1); });
@@ -1584,16 +1605,19 @@ test('the root after orbit goes by the order too, but behind every other place o
   const plan = ['below', 'below', ...EACH, ...Array(200).fill('below')]; for (const n of [50, 150, FULL]) { const S = rooted(n, S => { S.plan = plan; }); R.shareRoots(S); assert.deepEqual([S.life.order, S.life.graft.below], [EACH.slice(0, n), 0], 'the nine first: ' + n); }
   const S = rooted(FULL + 137, S => { S.autoGraft = true; S.plan = plan; }); R.shareRoots(S); assert.deepEqual([S.life.graft.below, R.graftPts(S), NINE.every(x => S.life.graft[x.id] === x.max)], [137, 0, true]); const order = S.life.order; R.shareRoots(S); assert.equal(S.life.order, order, 'nothing is laid out anew once it stands');
   assert.ok(R.ungraft(S, 'below') && S.life.graft.below === 136 && R.graftPts(S) === 1); assert.ok(R.graft(S, 'below'));
-  const was = S.life.order.slice(); S.autoRet = false; assert.ok(R.doReturn(S)); assert.equal(S.life.graft.below, 0); assert.deepEqual(S.plan, was); S.life.sr = FULL + 200; S.life.pr = 0; R.shareRoots(S); assert.deepEqual([S.life.order, R.graftPts(S)], [was, 63], 'where the last life stopped the points wait');
+  const was = S.life.order.slice(); S.autoRet = false; assert.ok(R.doReturn(S)); assert.equal(S.life.graft.below, 0); assert.deepEqual(S.plan, was); S.life.sr = FULL + 200; S.life.pr = 0; R.shareRoots(S); assert.deepEqual([S.life.order, R.graftPts(S)], [was.concat(Array(63).fill('below')), 0], 'past the last life they go on there');
 });
-test('following the last life: extra points wait for a hand, also with the nine full, and the root after orbit comes behind every other place', () => {
+test('following the last life: once the nine are full what is left goes into the root after orbit, which comes behind every other place', () => {
   const nine = NINE.flatMap(x => Array(x.max).fill(x.id)), mk = (n, plan, f) => rooted(n, S => { S.autoGraft = true; S.plan = plan; f && f(S); R.shareRoots(S); }), got = S => [S.life.graft.below, R.graftPts(S)];
-  assert.deepEqual(got(mk(FULL + 41, nine)), [0, 41], 'the order has none'); assert.deepEqual(got(mk(FULL + 41, nine.slice(1).concat(['below']))), [1, 41]); assert.deepEqual(got(mk(FULL + 41, nine.concat(['below']), S => { S.big = false; })), [0, 41]);
+  assert.deepEqual(got(mk(FULL + 41, nine)), [41, 0], 'also without a place in the order'); assert.deepEqual(got(mk(FULL + 41, nine.slice(1).concat(['below']))), [41, 0]); assert.deepEqual(got(mk(FULL + 41, nine.concat(['below']), S => { S.big = false; })), [0, 41]);
   const H = mk(FULL + 41, nine, S => { S.lock = 'roots'; }); assert.equal(H.life.graft.below, 0);
   // the second look at 0.51.0: the root after orbit comes behind every other place of the order, and waits for those of a root still shut
   const beat = nine.filter(x => x !== 'beat').concat(Array(20).fill('below'), Array(10).fill('beat')), B = mk(FULL + 4, beat); assert.deepEqual([B.life.graft.beat, ...got(B)], [10, 4, 0]);
   const D = mk(FULL + 4, nine.concat(Array(9).fill('below')), S => { S.sec = 5; }); assert.ok(!R.graftOpen(D, 'draught')); assert.deepEqual(got(D), [0, 24], 'the Draught root is shut: its points wait'); D.sec = 10; R.shareRoots(D); assert.deepEqual([D.life.graft.draught, ...got(D)], [20, 4, 0]);
-  const E = mk(100, ['below', 'below', 'deep']); assert.deepEqual([E.life.graft.deep, ...got(E)], [1, 2, 97], 'the order is over: the rest waits');
+  const below = R.GRAFTS.find(x => x.id === 'below'), draught = R.GRAFTS.find(x => x.id === 'draught');
+  { const M = mk(FULL + 900, nine); R.shareRoots(M); assert.deepEqual(got(M), [below.max, 900 - below.max], 'full at its own end'); assert.equal(R.planNext(M), null); M.life.graft.below--; assert.equal(R.planNext(M).id, 'below'); M.big = false; assert.equal(R.planNext(M), null, 'and only from orbit on'); }
+  { const W = mk(FULL + 4, ['below'].concat(nine), S => { S.sec = 5; }); assert.equal(R.planNext(W, true), null, 'the order alone waits for a root still shut, too'); W.sec = 10; W.life.graft.draught = draught.max; assert.equal(R.planNext(W, true).id, 'below'); }
+  const E = mk(100, ['below', 'below', 'deep']); assert.deepEqual([E.life.graft.deep, ...got(E)], [1, 0, 0], 'the order is over: the others are filled first');
 });
 test('the plumb root is told of once the nine are full and a point is left over, or has gone into it', () => {
   const says = (n, f) => R.tell(rooted(n, S => { for (const x of NINE) for (let i = 0; i < x.max; i++) R.graft(S, x.id); f && f(S); })).some(b => b.id === 'plumb');

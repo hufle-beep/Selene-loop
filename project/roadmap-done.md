@@ -2,6 +2,15 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## After the new automation (0.110.0, 2026-12-31)
+Pick "1. Everything runs on by itself" of https://claude.ai/artifact/KKXQytZPq8m212doBPzB9M. As it stood in the roadmap:
+
+Together in one push (owner, 2026-12-31), before what the playthrough brings:
+- **Visits by day only take longer to orbit** since 0.108.0: 24.05 h on average in place of 19.7, four times through the Eddy in place of three. An order ends where the last life ended, and what lies past it waits for the next visit.
+- **A new root goes to the end of the order.** Laying all roots anew by hand whenever one opens is quicker (Ember Crown 2.3 h in place of 2.9; turnings up to 1.8 times as quick), which pays for hand play.
+- **The K-7 automation before the first Eddy** has no order to follow and does nothing; it is sold there all the same, and says so.
+- **Core memories that come a few at a time** (in orbit, late saves) always go to the dearest place that can be paid, because every pulse begins a new round: after an hour one save stood at 47 in the Contested Boughs and 38 in most others. In 8 hours three late saves got 3 to 8 powers of ten further than before and one fell 11 behind. A round that goes on where it stopped would keep them even.
+
 ## Tessaly by hand first (0.109.0, 2026-12-31)
 Pick "A. By hand, in rows of up to 10" of https://claude.ai/artifact/FfQTSbWYXMUi4q2rdPnNps. As it stood in the roadmap:
 

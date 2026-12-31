@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.109.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): options for the new automation's loose ends, then small repairs. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.110.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): options for small repairs. After them the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -141,7 +141,7 @@ How it works: `measured.md`. Every bowl of its picture is taken.
 ## Roots
 - One point for each ring this life (`graftPts`). Most levels multiply, those with `add` (Heartbeat, Echo) add. A return clears them.
 - `graftAuto` is what the switch may place: every open root, without the Ember root while the lit tree waits for the codes (`fireRests`).
-- **By order alone** (0.108.0, owner): `S.life.order`, kept as `S.plan` when a life ends (`endLife`; while returns come by themselves it only grows, `keepPlan`). `shareRoots` lays `S.au.roots` points a pulse by it (`followPlan`, `planNext`); past its end points wait for a hand. `planDone` remembers that nothing is left to lay.
+- **By order** (0.108.0): `S.life.order`, kept as `S.plan` (`endLife`; with returns by themselves it only grows, `keepPlan`). `shareRoots` lays `S.au.roots` points a pulse (`followPlan`, `planNext`; `planDone`: nothing left to lay). **Past its end evenly, `late` ones last; a root open for the first time lays all anew** (0.110.0, owner): `rootNew`, from the save alone.
 
 ## Without a last level, after orbit (0.51.0, 0.52.0)
 Plumb root `below`, study `sum`: `measured.md`.
@@ -154,7 +154,7 @@ Plumb root `below`, study `sum`: `measured.md`.
 
 ## The Canopy Gardens
 - The tended seedlings are called K-7s on the pages. `S.sec` 4 opens them, 5 the Ember Crown.
-- `pulse` counts `S.tp` up to `tendReq`, then one more K-7 lands in `S.free`. **They go like root points** (0.108.0, owner): `postK7`, `unpostK7`, `clearCrew`; `S.posted` is the order, a digit for each; `crewFlow` follows `S.postPlan` (`crewNext`), the order of the last time through the Eddy (`postOrder` in `doWinter`). Taking back must never pay: `S.back`, `S.out`, `S.late` (`station`). The sap lines, root beds, listening roots (`tends`) and Pod reserve make new K-7s grow faster (`tendHelp`). `S.crew`: how many work at each of `POSTS`; no return takes one away.
+- `pulse` counts `S.tp` up to `tendReq`, then one more K-7 lands in `S.free`. **They go like root points** (0.108.0, owner): `postK7`, `unpostK7`, `clearCrew`; `S.posted` is the order, a digit for each; `crewFlow` follows `S.postPlan` (`crewNext`; without one evenly, `CREW_LATE`), the order of the last time through (`postOrder`). Taking back must never pay: `S.back`, `S.out`, `S.late` (`station`). The sap lines, root beds, listening roots (`tends`) and Pod reserve make new K-7s grow faster (`tendHelp`). `S.crew`: how many work at each of `POSTS`; no return takes one away.
 - **Held down** (`HOLDS` in `app.js`): `gripStep` repeats Place and Take 1 back for both pages.
 
 ## The kindling (0.22.0)
@@ -167,7 +167,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 - A return with points of its own. **Every word a player sees says Eddy and core memories; the code and the save keep `winter` and `buds`.** Its page is open from the Long Dark (`WINTER` 7) and once she has been thrown back; `winterOpen` is from the Long Dark on, `crossed` is being at Tessaly (`TESSALY` 10) now, `hasCrossed` having reached it once (`coreSec` keeps that).
 - **Paid at a good time alone** (0.59.0, owner's pick): `winterPays`, `winterDue`; `winterGain` can be 0. More: `measured.md`.
 - `doWinter` makes a new game and puts back only `SHIELDED`: the log, the counts, stored time, the switches and choices, the core. Everything else starts over. The desk is cleared when its study is hours away.
-- **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level; `coreShare` spreads them: at home by `coreRound`, in a turning by `coreKey`. A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds`: the highest step that set some.
+- **Points:** `winterGain` is b(b+1)/2 for b kindled steps (`S.blaze`), into `S.pts`. `CORE` has eleven places in `S.core`: one for each section up to the Contested Boughs, one for everything. `corePlace` costs one more each level; `coreShare` spreads them, the lowest first (`coreKey`). A place opens with its section (`S.coreSec`, the furthest ever) and stays. They can be placed at any time, never taken back. `S.buds`: the highest step that set some.
 - **Open after Tessaly** (0.34.0): once `hasCrossed`, only steps past `S.buds` pay, so `winterGain` can be 0; ask `winterCan` for the way. More: `measured.md`, "The Eddy, details".
 - **One page each time** (0.107.0, owner's pick), in the order they first open. By `S.winters`, in turnings too: `KEEP_GROWTHS` 1, `KEEP_ROOTS` 2, `KEEP_BARK` 3, `KEEP_MIND` 4; the codes from 1 on (`codesKept`). By `keeps(S, n)`: `KEEP_CREW` 5, `KEEP_MEM` 6, `KEEP_FIRE` 7, `KEEP_HIVE` 8, `KEEP_SITE` 9, `FREE` 60. `keptSec` is the furthest page kept, `wakeNext` the year she wakes in next. On screen: `KEPT`, `GIFTS`, `PASS_SAY`, `keepsNext`.
 - **Outgrown** (0.42.0): `keeps` asks `passes(S)`; nothing of it is in the save. A new thing the Eddy takes: say in `doWinter` which page keeps it. Turnings won count as before (owner). More: `measured.md`.
@@ -216,7 +216,7 @@ Ends Act I; how WARDEN's codes and the steps after them work: `measured.md`.
 
 ## Automation (0.103.0, one tab since 0.106.0; owner: "like the one in CIFI")
 - **At home, bought with sap:** `AUTOS` in `rules.js` (price `at`, `max`, switch `sw`, `there`), levels in `S.au`, which returns and the Eddy keep (`au.off`: the switch of the growths). None is sold before the first return (`autosOpen`), but a game from before 0.103.0 can have some by then. `autoHas`, `autoOn`, `autoBuy`. **A new automation gets a line in `AUTOS`, `AUTO_SAY`, `AUTO_ACT` and `ids.txt`.**
-- **After the first Eddy** (0.106.0, owner's pick): `autoAll` buys one level of every other at each pulse, `coreRound` places core memories, one of each place, the dearest first, `late` places `CORE_LATE` behind.
+- **After the first Eddy** (0.106.0, owner's pick): `autoAll` buys one level of every other at each pulse, `coreShare` places core memories, `late` places `CORE_LATE` behind.
 - **Every switch stands on one page** (`vAutos`, Grafts, Automation; `autoPage`: is it there). **A new switch goes there**; its page gets `hop(id, on, name)`, and `toAuto` finds the row `au-<id>`. A last level makes a short row (`autoRow`). `autoKey`: what a row's words hang on.
 - **A pulse takes one of each for each level, the dearest first** (`rounds`): `autoGrow`, `autoSpend`, `studyFlow`, on Tessaly `siteRun` and `groundShare`; roots and K-7s one step of their order. A return buys nothing itself.
 - **The bot** (`tools/bot.js`): `nextRoot`, `nextPost` are its hands past the end of an order; `anew` lays the roots anew whenever one opens.

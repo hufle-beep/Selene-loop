@@ -544,6 +544,15 @@ Hours before / now. Scripts and notes: `by-order/` in the shared folder.
 - No turning ends by itself in 48 h without hands (7 did before): its automations have to be bought first.
 - The save grows by 58 to 246 bytes.
 
+## Everything runs on by itself (0.110.0)
+Hours before / now; scripts and notes: `order-balance/` in the shared folder; options with every part: https://claude.ai/artifact/KKXQytZPq8m212doBPzB9M.
+- Visits by day, 24 starts: 22.41 / 18.40, 1,256 / 1,092 taps; five starts 24.05 / 19.75. K-7s alone 18.8, roots alone 22.15 at best. Selling the K-7 automation after the first Eddy: 22.49.
+- Always open: Ember Crown 2.90 / 2.86, orbit 6.12 / 5.43. Laid anew by hand each time a root opens 4.72 / 4.68: 0.72 h of that lies before the first return, where no automation is for sale.
+- New roots woven into the order in place of laying all anew: orbit 5.87, six turnings 6.16.
+- Turnings without a hand: `gardens1` 5.13 / 4.00, `gardens2` 6.45 / 4.35, `grafts1` 5.72 / 4.78, `roots1` 6.78 / 6.37, `all1` 6.15 / 4.95, `mind3` 10.44 / 9.09, `all2` 8.58 / 7.25, `all3` 9.79 / 9.49, `bark3` 10.60 / 7.84, `barkmind` 7.85 / 6.01.
+- Core memories after 24 h in four late saves (`v6-ninth`, `v6-outgrown`, `v6-plumb`, `v7-sum`): 454.1, 439.5, 460.7, 457.5 / 449.8, 449.8, 455.6, 455.0 powers of ten.
+- Why `rootNew` asks for the first time a root is open: a root left out by hand would otherwise set off a new order at every pulse. So it goes by `S.coreSec` alone, the furthest section of earlier times through. Kept from the save alone: a note held only in memory was lost on loading, and the game played on differently (cold review).
+
 ## Tessaly by hand (0.109.0)
 Hours until the site is whole and plantings by hand, from the first landing, one run each; visits from 8:00 to 23:00. Scripts: `tessaly-by-hand/` in the shared folder.
 | | Always open | 10 min every 3 h | 3 min every 3 h | 2 min every hour |
