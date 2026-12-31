@@ -4,6 +4,7 @@ Newest first. Past 20,000 bytes the oldest entries move word for word to `change
 
 ## Doubles out of the tests, still 0.113.0 (2026-12-31)
 Asked for: "thin and revise the testing suite", then "Find a balance, please. I do not want mistakes to slip in, just a reasonable amount of tests. The ones what will still run should stay thorough. Just eliminate redundancy." The game is the same.
+- **The full check runs once for each push, on GitHub** (owner's pick "Once, on GitHub"). Here only the quick tests and the browser groups a change touches; until now all of it ran in both places, over 10 minutes here. GitHub tries a failed group a second time, so read every `AGAIN`.
 - **How it was found:** faults planted on purpose; a test goes only when another one shows the same.
 - **The page tour at 390 px** went. 370 faults in the look, 21 noticed, none at 390 alone; 360 px with large letters and the wide screen stay (about 79 s of work).
 - **Two bot runs** went, returns by themselves with looks of 10 and 3 minutes: they ended in the very same game as those with the Eddy by itself, to the last digit (about 16 s).
