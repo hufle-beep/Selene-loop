@@ -30,7 +30,7 @@ Together in one push (owner, 2026-12-31), before what the playthrough brings:
 - **The speeds over the count of rings at 900 px** (older than 0.104.0): on a window about that wide the unfolded speeds cover the end of "98 of 109 rings"; folded, as they are since 0.105.0, they don't. Moving them lower does not cure it.
 - **Time away takes 10 to 45% longer to work out** in late saves since 0.103.0 (6 h: 2.6 to 3.7 s at most, one run each on a busy machine).
 - **A safety copy of a later version** counts as made at an unknown time (`read`), so with a damaged slot an older good copy goes before it, and the timed copies push it out in the hours after. It takes a game that went back to an older build and a damaged save at once.
-- **Shaky browser checks, the cause:** `watching` (a husk is spent by itself) and `farStop`. `autos` and `panels` should be cured with 2026-12-31. Since 2026-12-31 the line SEEN in GitHub's log says what the page showed; read those first. It can be the game.
+- **Shaky browser checks, the cause:** `watching` (a husk is spent by itself), `farStop` and `pause` (once on 2026-12-31, her picture at 1,280 px). `autos` and `panels` should be cured with 2026-12-31. Since 2026-12-31 the line SEEN in GitHub's log says what the page showed; read those first. It can be the game.
 - **Planted faults** in the rest of `js/app.js`, outside the part that keeps saves: 2,044 places, about 36 s each. None tried yet.
 
 ### 10. Phone and sound
