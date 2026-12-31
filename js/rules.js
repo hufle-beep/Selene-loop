@@ -1008,9 +1008,9 @@ const buildMax = S => ROOM * S.site.y;                                          
 const buildCost = (S, i, l = S.site.lv[BUILDS[i].id]) => { const {a, p} = BUILDS[i], c = SITE_P * (p ? p * siteG2(l) : siteG(Math.min(l, SITE_OLD)) * siteG2(Math.max(0, l - SITE_OLD))); return [a[0] * c, S.site.y < 2 ? 0 : a[1] * c, a[2] * c]; };   // crystals are found from the second year on
 const buildSecs = (S, i, v = gV(S, 'grow') * moreV(S.site.lv.nursery)) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
 const attuned = (S, i) => S.land.att[i];
-// Nothing plants itself until the site has been whole once, all five years of it (0.109.0, owner's pick; from the second year on until then). The Ship log knows it for good, and so does what the Eddy has paid for.
+// Nothing plants itself until the site has been whole once, all five years of it (0.109.0, owner's pick; from the second year on until then). The Ship log knows it for good. S.land.best does not: its steps count buildings alone, no fights.
 // From then on every kind is attuned, so S.autoSite is the switch for all of them; it is on from the start and stands in the save only when it is off
-const wholeOnce = S => !!S.told.whole || S.land.best >= STEPS * GROUND_YEARS || siteDone(S);
+const wholeOnce = S => !!S.told.whole || siteDone(S);
 const siteAutoOpen = S => S.land.n > 0 && wholeOnce(S);
 const plantsSelf = S => S.autoSite && siteAutoOpen(S);
 const siteWork = S => 8 + 4 * S.site.y;                                            // K-7s who gather
@@ -1075,7 +1075,7 @@ function siteSteps(S){
   return STEPS * (W.y - 1) + Math.floor(STEPS * have / all);
 }
 const groundGain = S => Math.max(0, stepSum(siteSteps(S)) - stepSum(S.land.best));    // ground memories the Eddy would set now
-function leaveSite(S){ S.land.pts += groundGain(S); S.land.best = Math.max(S.land.best, siteSteps(S)); }   // the site itself goes with everything the Eddy clears, until KEEP_SITE
+function leaveSite(S){ if (siteDone(S) && !S.told.whole) { S.told.whole = 1; S.log.push('whole'); } S.land.pts += groundGain(S); S.land.best = Math.max(S.land.best, siteSteps(S)); }   // the site itself goes with everything the Eddy clears, until KEEP_SITE. One made whole a moment ago in time away is in the log before it goes
 const groundCost = (S, id) => S.land.core[id] + 1;
 function groundPlace(S, id){ if (!GROUND.some(x => x.id === id) || S.land.pts < groundCost(S, id) || S.land.core[id] >= CORE_MAX) return false; S.land.pts -= groundCost(S, id); S.land.core[id]++; return true; }
 // One of each, from the dearest to the cheapest, and again until nothing can be paid for (0.108.0, owner). At the same price the earlier one comes first

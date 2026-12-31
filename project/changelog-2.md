@@ -2,6 +2,15 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.101.0 (2026-12-30): the rest that rests, one beat, even volume steps
+Pick: "2. Rest and one beat" of https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt.
+- **After a minute without a touch** the bars, some glows and full knots went on moving: `:is()` in a style sheet can't hold `::before` and `::after`, so the line that stops them did not reach them. Now nothing moves. Pictures a second that reach the screen at rest: Roots 12 to 1, Ember 17 to 1. Processor use at rest: 4.2 to 1.4% and 6.4 to 1.5%.
+- **Everything moves in the frames Selene is drawn in** (`inStep`). Awake: Growths 21 to 14 pictures a second, Roots 24 to 15, Ember 60 to 15. The processor works about as much as before here; what the phone's screen and graphics chip save is not measured.
+- **With "Moving trunk" off** the small trunk is drawn 4 times a second in place of 15 (page 10.5 to 5.0% of the processor).
+- **Volume:** 2.4 dB for each step of both sliders. 100% and 50% are as loud as before, 10% is 22 dB under full in place of 40. Nobody has listened on a phone.
+- **Tests:** in `moving`, seven pages of a late save on one beat and at rest, and how often the small trunk is drawn; in `sounds` and `music`, the steps. With either repair undone the new checks fail. In `js/rules.js` only the build number changed: no planted faults, no cold review. Saves: no change.
+- **Full check:** 502 quick checks and 4,191 browser checks in 69 groups, 569 s. Five failed, all in `whatsNew`: they looked for a line of 0.96.0, which has left the list. They look for one of 0.100.0 now, and that group is green. 48 hours away took 29 s.
+
 ## Checks alone, still 0.100.0 (2026-12-30): the save code, and the browser on GitHub
 Pick: "1. Quick test and browser on GitHub" of https://claude.ai/artifact/6NcF7zyA6odjThDYk3TEH1. The game is the same.
 - **Before:** 159 of 227 places in the part of `js/app.js` that keeps saves got a planted fault, 147 s each: 104 caught by a check, 16 only because it broke off, 39 missed. Numbers and scripts: `checks-saves/` in the shared folder.

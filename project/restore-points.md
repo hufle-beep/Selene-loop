@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.109.0:** the save has the same version. An older build drops the rest of a row that is growing, up to nine seeds of a kind that were paid for; all that stands stays. Its buildings plant themselves from the second year on again. Before going back, let the rows end.
+
 **Going back past 0.108.0:** nothing of the game is lost. The save has the same version; an older build forgets the order of the K-7s, shares them and the roots out by its own switches again, and in a stray turning opens automations with the sections.
 
 **Going back past 0.107.0:** nothing is lost. The save is the same; at the next Eddy an older build keeps what its own order says, and years reached stay in the Ship log.
@@ -48,19 +50,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.88.0:** nothing of the game is lost. The save has the same version; an older build shows the years in the Ship log as it did before and drops those kept, and they don't come back.
 
-**Going back past 0.87.0:** nothing is lost. The save is the same; a wide screen has two columns again, Back leaves from everywhere, and the app is no longer offered for save files.
-
-**Going back past 0.86.0:** nothing is lost. The save is the same; the list of what has been seen stays on the device unused.
-
-**Going back past 0.85.0:** nothing is lost. The save is the same; the list of questions already read stays on the device unused.
-
-**Going back past 0.84.0, 0.76.0, 0.67.0, 0.66.0 or 0.64.0:** nothing is lost. The save is the same.
-
 **Anything older, or 0.83.0 to 0.77.0:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2026-12-31-before-tessaly-rows` | 0.108.0 (`596a396`), before Tessaly by hand, its rows and their entry in the save |
 | `fallback/2026-12-30-before-orders` | 0.107.0 (`0491b83`), before roots and K-7s by order and four new entries in the save |
 | `fallback/2026-12-30-before-library` | 0.104.0 (`8fb8ee0`), before studies like a library |
 | `fallback/2026-12-30-before-automations-later` | 0.102.0 (`31c31d2`), before the automations bought with sap in the save |
@@ -136,6 +131,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.108.0 (`596a396`) | everything by order |
 | 0.107.0 (`0491b83`) | one page each time, new credits |
 | 0.105.0 (`20f08de`) | studies like a library |
 | 0.103.0 (`4855e64`) | automations bought with sap |

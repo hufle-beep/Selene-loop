@@ -63,7 +63,7 @@ On GitHub `.github/workflows/tests.yml` runs all of it for every pull request (0
 - in `studyFlow`, `>` against `>=` at 0 levels or 0 points, and `&&` against `||` in the question whether any study can be paid: the round then finds nothing it can pay for, the question only saves time;
 - in `autoGrow`, a loop that starts two steps too high: nothing stands there, and no comparison with nothing is true; and `<` against `<=` at the first growth, the last one asked: nothing comes after it;
 - in `shareRoots`, `&&` against `||` in the question for a root that has to give its points up: `followPlan` asks the same again, the question only saves time (0.108.0);
-- in `siteRun`, `<` against `<=` at the last level of a building: `plantSite` refuses a full one (0.108.0);
+- in `siteTick`, among the kinds that plant themselves, `<` against `<=` at the last level and `||` in place of either `&&`: `plantSite` asks all of it again (0.108.0, 0.109.0);
 - in `huskBest`, `<` against `<=` for a full upgrade: it can't be bought, so it is passed over all the same, and the 300 states tried name the same one; `n < TRY_MAX` or one second more; `+ 1` against `+ 2`: all three count one more alike; `>` against `>=`: which of two that carry equally far is named.
 - in `freeCoal`, `more > 0` against `>= 0`: with 0 the plan is copied and nothing added;
 

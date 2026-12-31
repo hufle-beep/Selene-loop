@@ -1,6 +1,14 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0 and after it: what older builds up to 0.65.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0, 0.109.0 and after 0.108.0: what older builds up to 0.65.0 do with a newer save.
+
+**Going back past 0.87.0:** nothing is lost. The save is the same; a wide screen has two columns again, Back leaves from everywhere, and the app is no longer offered for save files.
+
+**Going back past 0.86.0:** nothing is lost. The save is the same; the list of what has been seen stays on the device unused.
+
+**Going back past 0.85.0:** nothing is lost. The save is the same; the list of questions already read stays on the device unused.
+
+**Going back past 0.84.0, 0.76.0, 0.67.0, 0.66.0 or 0.64.0:** nothing is lost. The save is the same.
 
 **Going back past 0.79.0, 0.78.0, 0.77.0, 0.75.0, 0.74.0, 0.65.0, 0.63.0 or anything older:** `restore-points-2.md`.
 

@@ -1402,7 +1402,7 @@ function things(){
   grown().forEach(i => a.push([`grow-${i}`, 'grow', `grow-${i}`]));
   if (S.sec >= 1) add('roots', 'comb', GRAFTS.filter(x => graftOpen(S, x.id))); if (S.sec >= 2) add('bark', 'knot', BARK.filter(x => barkOpen(S, x.id))); if (studyOpen(S)) add('mind', 'lens', studyList()); add('gardens', 'pod', POSTS.filter(x => postOpen(S, x.id)));
   if (S.returns > 0) add('grafts', 'node', MEMORY.filter(x => memOpen(S, x.id))); if (tabOpen.eddy()) add('eddy', 'core8', CORE.filter(x => coreOpen(S, x.id))); add('watch', 'hk', huskList()); if (groundOpen(S) && landed(S)) add('site', 'gb', kindsNow().map(i => BUILDS[i]));
-  add('grafts', 'au', autoList()); if (siteAutoOpen(S) && landed(S)) a.push(['autosite', 'grafts', 'au-site']); sw('grafts', 'order', orderOpen(S));   // a switch is new with its row; those that came before 0.106.0 are known by their own names
+  add('grafts', 'au', autoList()); if (siteAutoOpen(S) && landed(S) && !siteDone(S)) a.push(['autosite', 'grafts', 'au-site']); sw('grafts', 'order', orderOpen(S));   // a switch is new with its row; those that came before 0.106.0 are known by their own names
   ['ember', 'watch', 'site', 'guard'].forEach(k => { if (tabOpen[k]()) a.push(['page-' + k, k, '']); });
   return a;
 }
