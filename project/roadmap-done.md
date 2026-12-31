@@ -2,6 +2,11 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Tessaly by hand first (0.109.0, 2026-12-31)
+Pick "A. By hand, in rows of up to 10" of https://claude.ai/artifact/FfQTSbWYXMUi4q2rdPnNps. As it stood in the roadmap:
+
+- **Tessaly by hand first:** "I'm considering changes to Tessaly. I think no automation until The site has been built fully once, the full 5 years cycle. put that in the next push." Nothing is analysed yet. Today: a kind plants itself once five of it stand (`ATTUNE`), every kind from the second year on (`S.autoSite`), the guard fights by itself, and from 0.108.0 on the dearest goes first. To settle: what counts as automation there, and what a site under way or a finished one from before keeps.
+
 ## Checks and upkeep (still 0.108.0, 2026-12-31)
 Asked for: "Assign and consolidate the dangling items. Delete the old branches and update the GitHub building tools as the next step, along with the checks and upkeep steps, since they will speed up the further progress of the project." Pick: "1. All six parts". The list of every open and loose item was shown before it, as asked on 2026-12-30. As it stood in the roadmap:
 

@@ -533,7 +533,7 @@ Scripts and notes: `automations-later/` and `automation-sap/` in the shared fold
 - **The Thorns never lose and nothing built is lost.** Sharing them out evenly is never beaten by any changing by hand (measured).
 
 ## The Eddy by order (moved from the handover, 0.107.0)
-- **By order in orbit** (0.95.0, owner's pick): `S.eddyBy` (0 Never, 3, 6, 10 steps past `S.buds`), `orderOpen`, `orderOn`; `placeAll` then places core memories and footholds. It starts at Never and is home's alone: ask `mainOf` in a turning. **Tessaly's buildings plant themselves** from the second year on: `siteAutoOpen`, `S.autoSite` (on), `plantsSelf`. Tests: `orders`; numbers: `measured.md`.
+- **By order in orbit** (0.95.0, owner's pick): `S.eddyBy` (0 Never, 3, 6, 10 steps past `S.buds`), `orderOpen`, `orderOn`; `placeAll` then places core memories and footholds. It starts at Never and is home's alone: ask `mainOf` in a turning. **Tessaly's buildings plant themselves** from the second year on (since 0.109.0 once the site was whole): `siteAutoOpen`, `S.autoSite` (on), `plantsSelf`. Tests: `orders`; numbers: `measured.md`.
 
 ## Everything by order (0.108.0)
 Hours before / now. Scripts and notes: `by-order/` in the shared folder.
@@ -543,3 +543,16 @@ Hours before / now. Scripts and notes: `by-order/` in the shared folder.
 - The site on Tessaly whole after 7.05 h before, 7.07 with the dearest building first, 7.53 with the dearest foothold first too.
 - No turning ends by itself in 48 h without hands (7 did before): its automations have to be bought first.
 - The save grows by 58 to 246 bytes.
+
+## Tessaly by hand (0.109.0)
+Hours until the site is whole and plantings by hand, from the first landing, one run each; visits from 8:00 to 23:00. Scripts: `tessaly-by-hand/` in the shared folder.
+| | Always open | 10 min every 3 h | 3 min every 3 h | 2 min every hour |
+|---|---|---|---|---|
+| 0.108.0 | 9.9 h, 20 | 11.9 h, 20 | 14.9 h, 20 | |
+| attuned kinds still by themselves | 9.9 h, 35 | 12.9 h, 35 | | 11.7 h, 35 |
+| one seed at a time | 9.8 h, 350 | 60.3 h, 350 | 180.2 h, 350 | 76.2 h, 350 |
+| rows of 5 | 9.9 h, 326 | 36.9 h, 102 | 78.9 h, 98 | 32.3 h, 100 |
+| **rows of 10** | 9.8 h, 326 | 38.5 h, 84 | 59.5 h, 72 | 29.0 h, 87 |
+
+Of each kind one grows at a time, so without rows a closed game grows at most one of each. Once whole, the automation builds the site anew in 1.1 to 1.2 h, until the core keeps it.
+`wholeOnce` asks the Ship log: `S.land.best` counts buildings alone, so 20 of 20 can stand with fights left. `leaveSite` writes `whole` into the log when a site finished in time away goes before the story was told.
