@@ -211,11 +211,28 @@ test('what was bought comes through a save, returns and the Eddy; damaged entrie
   for (const x of [null, 5, [], 'a']) { o.au = x; assert.equal(R.fromSave(o).au.grow, 1); }
   { const S = begun('gardens1'); own(S, 2, ['grow', 'mem']); assert.ok('au' in all(S).beside[0]); assert.deepEqual([R.fromSave(all(S)).au.grow, R.fromSave(all(S)).au.mem, R.fromSave(all(S)).au.roots], [2, 2, 0], 'in a turning too'); assert.deepEqual(R.fromSave(all(S)), R.fromSave(all(R.fromSave(all(S))))); }
 });
-test('every turning begins without automations and sells them anew; what home has bought stays there, and a win brings none along', () => {
+test('every turning begins without automations and sells them anew; what home has bought stays there, and a win brings none along until the first five are won', () => {
   const S = orbiter(S => { S.told.orbit = 1; for (const p of ['roots1', 'bark1', 'mind1', 'grafts1']) S.tries[p] = won(); before(S, 'gardens1'); }); own(S, 3); const was = {...S.au}; S.autoNext = false; assert.ok(R.beginTrial(S, 'gardens1'));
   assert.ok(IDS.every(k => !S.au[k]) && !R.autosOpen(S), 'none of its own, whatever has been won'); S.sec = 4; S.life.sap = 1e300; assert.ok(!R.autoBuy(S, 'grow'), 'none is sold before the first return there'); S.returns = 1;
   assert.ok(R.autoBuy(S, 'grow') && R.autoBuy(S, 'crew')); assert.deepEqual([S.au.grow, S.au.crew, S.share, S.beside[0].au], [1, 1, true, was]); { const T = R.fromSave(all(S)); assert.deepEqual([T.au, T.beside[0].au], [S.au, was]); }
-  finish(S); assert.deepEqual([S.trial, S.au], ['', was]); S.autoNext = false; assert.ok(R.beginTrial(S, R.nextTurn(S).id)); assert.ok(IDS.every(k => !S.au[k]), 'and the next one begins without them again');
+  finish(S); assert.deepEqual([S.trial, S.au], ['', was]); S.autoNext = false; delete S.tries.mind1; assert.ok(R.beginTrial(S, R.nextTurn(S).id)); assert.deepEqual([S.trial, IDS.every(k => !S.au[k])], ['mind1', true], 'and the next one begins without them again');
+});
+// Owner's pick "A. Earn them once" (0.115.0): the five turnings of the first round are where they are earned by hand
+const HAND5 = ['gardens1', 'roots1', 'bark1', 'grafts1', 'mind1'], afterOf = l => { const S = orbiter(S => { S.told.orbit = 1; for (const x of l) S.tries[x] = won(); }); S.autoNext = false; return S; };
+test('with the first five won, each of the other 18 turnings begins with every automation that has work there, at its first level and on', () => {
+  const LEFT = {roots3:['roots'], bark3:['bark'], mind3:['mind'], grafts3:['mem', 'ret'], gardens3:['crew']}, ids = R.TRIALS.map(x => x.id); let n = 0;
+  for (const id of ids) { const S = afterOf(ids.filter(x => x !== id)); own(S, 3); S.autoMem = S.autoEddy = false; const was = {...S.au}; assert.ok(R.beginTrial(S, id), id); const has = IDS.filter(k => S.au[k]), want = HAND5.includes(id) ? [] : IDS.filter(k => !(LEFT[id] || []).includes(k));
+    assert.deepEqual([has, IDS.filter(k => S.au[k] > 1), IDS.filter(k => k !== 'grow' && S[FLAG[k]]), S.au.off], [want, [], want.filter(k => k !== 'grow'), false], id); assert.ok(!R.autosOpen(S) && S.life.sap === R.newGame(0).life.sap); n += want.length > 0;
+    assert.deepEqual(R.fromSave(all(S)).au, S.au, id + ': through a save'); assert.ok(R.giveUp(S)); assert.deepEqual([S.au, S.autoMem, S.autoEddy], [was, false, false], id + ': home stays as it was'); }
+  assert.equal(n, 18);
+});
+test('until all five are won every turning begins without any, whichever is missing; the fifth won counts at once for the one that begins by itself', () => {
+  for (const x of HAND5) { const S = afterOf(HAND5.filter(y => y !== x)), id = HAND5.find(y => y !== x).replace('1', '2'); assert.ok(R.beginTrial(S, id)); assert.ok(IDS.every(k => !S.au[k]), id + ' without ' + x); assert.ok(R.giveUp(S)); }
+  const S = afterOf(HAND5.slice(0, 4)); S.autoNext = true; assert.ok(R.beginTrial(S, 'mind1')); assert.ok(IDS.every(k => !S.au[k])); finish(S); assert.deepEqual([S.trial, IDS.every(k => S.au[k] === 1)], ['gardens2', true]);
+});
+test('what a turning begins with works before the first return, and further levels are for sale after it', () => {
+  const S = afterOf(HAND5); assert.ok(R.beginTrial(S, 'gardens2')); S.life.sap = 5000; R.pulse(S); assert.deepEqual(S.life.b.slice(0, 3), [1, 1, 1]); S.life.sap = 1e40; assert.ok(!R.autoBuy(S, 'grow')); S.returns = 1; S.autoAll = false; assert.ok(R.autoBuy(S, 'grow')); assert.equal(S.au.grow, 2);
+  S.autoMem = false; const T = R.fromSave(all(S)); assert.deepEqual([T.au.grow, T.autoMem, T.autoRet, T.autoAll], [2, false, true, false], 'the switches come through a save as they stand');
 });
 test('the first prices: Rootlets 10, Runners 100, Taproots 500', () => assert.deepEqual([0, 1, 2].map(i => R.growCost(G(), i)), [10, 100, 500]));
 test('5,000 sap open the Taproot Galleries, 1e13 the Bark', () => {
@@ -1259,7 +1276,7 @@ test('what a won turning pays places itself at home under an order, and waits fo
 test('a challenge is a new game to the last field, and the normal game rests beside it whole', () => {
   for (const x of R.TRIALS) {
     const N = orbiter(S => { S.told.orbit = 1; S.core.sap = 9; S.bank = 5000; S.at = 77; before(S, x.id); }), was = {...all(R.fromSave(all(N))), bank:0}, same = N; assert.ok(R.beginTrial(N, x.id)); assert.equal(N, same);
-    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.page ? x.round > 1 ? 5 : 4 : 6]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; assert.equal(now.lean, 'tend', 'the last answer, K-7s at first'); delete now.lean; fresh.bank = 5000; assert.deepEqual(now, fresh, x.id);   // nothing comes along but the store of time, which is one for both
+    const fresh = all(R.newGame(77)), now = all(N); assert.deepEqual([now.trial, now.beside.length, now.v], [x.id, 1, x.page ? x.round > 1 ? 5 : 4 : 6]); for (const k of ['trial', 'beside', 'tries', 'v']) delete now[k]; delete fresh.v; assert.equal(now.lean, 'tend', 'the last answer, K-7s at first'); delete now.lean; fresh.bank = 5000; if (x.id.startsWith('all')) { for (const k of IDS) { fresh.au[k] = 1; if (FLAG[k]) fresh[FLAG[k]] = true; } } assert.deepEqual(now, fresh, x.id);   // nothing comes along but the store of time, which is one for both, and with the first five won the automations
     { const rest = JSON.stringify(N.beside[0]); assert.deepEqual(R.fromSave(N.beside[0], true), R.fromSave(was)); R.advance(N, 3600e3); assert.equal(JSON.stringify(N.beside[0]), rest, 'nothing moves on in it'); }
     assert.equal(R.mainOf(N), N.beside[0]); assert.ok(R.changeGame(N)); assert.equal(N.trial, ''); assert.equal(R.mainOf(N), N, 'the normal game, also with a challenge beside it'); const back = all(N), c = back.beside[0]; delete back.beside; if (!x.needs.length) delete back.tries; assert.deepEqual({...back, v:was.v}, was, 'and it goes on as it was'); assert.deepEqual([c.trial, c.ms], [x.id, 3600e3]);
     assert.ok(R.changeGame(N)); assert.deepEqual([N.trial, N.ms, N.beside.length], [x.id, 3600e3, 1]);
