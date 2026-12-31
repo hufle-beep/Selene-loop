@@ -65,7 +65,7 @@ test('the comparison of old saves names the memories bought differently, and non
 test('the full check runs every group of browser checks', () => {   // 0.84.0: each runs by its name in GROUPS, so one that is missing there would never run
   const s = read('tests/browser.js'), list = new Function(/const GROUPS = \[[\s\S]*?\];/.exec(s)[0] + 'return GROUPS')(), tools = ['page', 'beat', 'clear', 'shot', 'layout', 'BOWLS', 'flawed', 'cardOf', 'go', 'speed'];   // tools: what the groups share, no group itself
   const made = [...s.matchAll(/^  (?:const|let) (\w+) = async\b|^  (?:async )?function (\w+)/gm)].map(m => m[1] || m[2]).filter(x => !tools.includes(x)); assert.ok(made.length > 50, made.length);
-  assert.deepEqual([...new Set(list.map(g => g.split('(')[0]))].sort(), made.sort()); assert.equal(new Set(list).size, list.length); assert.equal(list.filter(g => g.startsWith('sizes(')).length, 3); assert.deepEqual(list.filter(g => g.startsWith('turning')).sort(), ['turning(1)', 'turning(2)'], 'both halves');
+  assert.deepEqual([...new Set(list.map(g => g.split('(')[0]))].sort(), made.sort()); assert.equal(new Set(list).size, list.length); assert.equal(list.filter(g => g.startsWith('sizes(')).length, 2, 'the narrow phone and the wide screen'); assert.deepEqual(list.filter(g => g.startsWith('turning')).sort(), ['turning(1)', 'turning(2)'], 'both halves');
 });
 
 test('GitHub runs every group of browser checks, each on one of its machines', () => {   // 0.100.0
