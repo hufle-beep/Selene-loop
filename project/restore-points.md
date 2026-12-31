@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0; doubles out of the tests, still 0.113.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.115.0:** nothing is lost. The save is the same; a turning under way keeps its automations, and the next one begins without any again.
+
 **Going back past 0.114.0:** nothing is lost. The save is the same; an older build plays the one tune of Act I everywhere.
 
 **Going back past 0.113.0:** nothing is lost. The save is the same; in an older build the roots of a first life wait for a hand again, and the timed copies push out one made by a later version within about two hours.
@@ -126,6 +128,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.114.0 (`ae04bde`) | a tune for each part of the way |
+| 0.113.0 (`e036217`) | the last push before the colonists |
 | 0.112.0 (`07e4ebb`) | Tessaly asks before she lands |
 | 0.111.0 (`d29b0aa`) | small repairs, Make held down |
 | 0.110.0 (`be7f62e`) | K-7s, roots and core memories run on by themselves |

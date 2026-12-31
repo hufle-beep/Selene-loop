@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.114.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.115.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -448,7 +448,7 @@ function meetFeats(S){
 /* ----- automations bought with sap ----- */
 // Owner's words and pick, 2026-12-30 ("like the automation for CIFI", "Early, echoes and returns first"): before the first return everything is done by hand, but for the roots laid anew when another opens (layFirst, 0.113.0). Then each automation is bought once with sap, and it stays through returns and the Eddy.
 // At every pulse it buys one of each thing there is enough for, from the dearest to the cheapest, and each further level one more of each. at: the power of ten of the first level's price; every level after it costs AUTO_STEP powers of ten more.
-// sw: the switch in the save that turns it off (the growths' own is S.au.off). A stray turning begins with none and earns them again in the same way, every time (0.108.0, owner). Until then its sections and the turnings won brought switches along
+// sw: the switch in the save that turns it off (the growths' own is S.au.off). A stray turning begins with none and earns them in the same way (0.108.0, owner), until the first round is won: from then on every later one begins with the first level of each (autosKept, 0.115.0)
 const AUTO_STEP = 25;
 const AUTOS = [
   {id:'grow', name:'Growths', at:4, max:5, sw:'', there:() => true},
@@ -477,6 +477,11 @@ function autoBuy(S, id){   // the first level turns its switch on
   if (id === 'grow') S.au.off = false; else S[AU[id].sw] = true;
   return true;
 }
+// Owner's pick "A. Earn them once", 2026-12-31: the five turnings of the first round are where a hand earns the automations. Once all five are won, each of the other 18 begins with every one that has work there, at its first level and switched on;
+// higher levels are bought inside. They work before the first return too. One of the five taken again begins without, as ever. Asked once, as a turning begins (beginTrial), so nothing of it is in the save but the levels themselves
+const ROUND_1 = TRIALS.filter(x => x.page && x.round === 1).map(x => x.id), roundOne = S => { const t = mainOf(S).tries || {}; return ROUND_1.every(id => t[id] !== undefined); };
+const autosKept = (S, id) => roundOne(S) && !ROUND_1.includes(id);
+function giveAutos(S){ AUTOS.forEach(x => { if (!autoUse(S, x.id)) return; S.au[x.id] = 1; if (x.sw) S[x.sw] = true; }); }   // in a new game, where the growths' own switch is on
 // The automation of the automations: at every pulse one level of each there is sap for, from the dearest to the cheapest. What it buys starts switched on, as by hand; one switched off stays off
 function autoAll(S){
   if (!autoOn(S, 'auto')) return; const l = AUTOS.filter(x => autoCan(S, x.id)); if (!l.length) return;
@@ -665,7 +670,7 @@ const barkCost = (S, id) => BB[id].cost[S.bark[id]];
 const barkDone = (S, id) => S.bark[id] >= topLv(S, BB[id]) || (id === 'kiln' && fireRests(S)) || (id === 'log' && crewAll(S) >= crewMax(S));
 const barkFull = S => BARK.every(x => x.last || x.sec > ACT1 || barkDone(S, x.id));   // what Act I brings; Ash glaze holds New bark and Nurse logs up no more, or more sap could slow her by opening the Long Dark sooner (owner's pick, 0.45.0)
 const barkOpen = (S, id) => S.sec >= 2 && added(S, BB[id]) && (!BB[id].last || S.bark[id] > 0 || (barkFull(S) && !barkDone(S, id)));
-// What runs by itself is bought with sap, at home and in every stray turning alike (AUTOS, 0.103.0 and 0.108.0)
+// What runs by itself is bought with sap, at home and in the stray turnings (AUTOS, 0.103.0 and 0.108.0), or there from the start (giveAutos)
 const growsSelf = (S, i) => isOpen(S, i) && autoOn(S, 'grow');
 const autoOpen = S => S.au.grow > 0, autoGraftOpen = S => S.au.roots > 0, autoMemOpen = S => S.au.mem > 0, autoRetOpen = S => S.au.ret > 0, autoBarkOpen = S => S.au.bark > 0, autoMindOpen = S => S.au.mind > 0, autoCrewOpen = S => S.au.crew > 0, autoHuskOpen = S => S.au.husk > 0;
 const studyOpen = S => S.sec >= 3;                        // WARDEN comes with the Heartwood
@@ -1152,7 +1157,7 @@ function advance(S, ms, hold, see){
     const p = pulseMs(S), want = Math.max(0, p - S.acc);
     if (left < want) { S.acc += left; S.ms += left; S.life.ms += left; break; }
     left -= want; S.ms += want; S.life.ms += want; S.acc = 0; const was = see && S.trial === '' ? firsts(S) : Infinity;   // a turning won brings the normal game back, and nothing in it is new
-    const ret = S.autoRet, by = S.autoEddy; pulse(S, hold); n++;   // ret, by: a switch that turned itself on in this pulse waits for the next, so the Echo root, new with it, gets its points before the first return, and the Long Dark has been there before the Eddy comes
+    const ret = S.autoRet, by = S.autoEddy; pulse(S, hold); n++;   // ret, by: a switch that turned itself on in this pulse waits for the next, so the Echo root, new with it, gets its points before the first return (a turning that begins with its automations returns at once, worth 0.06 h at most), and the Long Dark has been there before the Eddy comes
     if (S.trial !== '' && arrived(S)) trialDone(S);   // what is left of the time goes to the normal game, or to the next turning
     else if (!hold && by === S.autoEddy && eddyGoes(S)) { doWinter(S); placeAll(S); }   // before a return: the life ends either way, and the Eddy takes the echoes too
     else if (ret && S.autoRet && !hold && S.lock !== 'grafts' && !echoRest(S) && autoRetOpen(S)) doReturn(S);   // returns by themselves, as soon as they can (owner's pick, 2026-12-24). Under ward-lock echoes can't be spent, so a return would only throw a life away
@@ -1162,7 +1167,7 @@ function advance(S, ms, hold, see){
 }
 // The challenges. Both games are in one save, and only the open one runs; time passing is the open one's. Changing between them is as if one were saved and the other loaded.
 const trialOpen = S => S.trial === '' && (arrived(S) || S.lone.length > 0 || Object.keys(S.tries).length > 0);
-// The first turning won brings one switch, S.autoNext: the core goes on into the next by itself (0.47.0). It buys nothing, so it stays. All that does is earned in each turning anew (0.108.0)
+// The first turning won brings one switch, S.autoNext: the core goes on into the next by itself (0.47.0). It buys nothing, so it stays
 // The normal game is asked, because a round doesn't count the others of its own part (counts). The switch is one choice for both games, so whoever is laid away gets it too
 const turnWon = S => Object.keys(mainOf(S).tries || {}).length > 0;
 // In the normal game the same switch works from the Long Dark until she has reached Tessaly once (owner's pick, 2026-12-26). From then on going back is the player's choice alone. In a turning it works to the end.
@@ -1194,7 +1199,7 @@ function beginTrial(S, id, lean = S.lean){
   const g = newGame(S.at), page = TI[id].page; g.trial = id; g.lean = lean;   // of all that has been won, the rewards of the other pages count in it, and nothing else. With several parts struck all of it does, but for what this very challenge brought
   g.bank = S.bank; S.bank = 0;   // there is one store of stored time, and it is always with the open game (owner's pick, 2026-12-27)
   g.lone = S.lone.filter(x => x !== page); for (const k in S.tries) if (counts(id, k)) g.tries[k] = Object.assign({}, S.tries[k], {news:false});
-  g.autoNext = S.autoNext;
+  g.autoNext = S.autoNext; if (autosKept(S, id)) giveAutos(g);
   takeUp(S, g, true); return true;
 }
 // Until 0.73.0 a turning could be put on hold, with the normal game open and a store of time in each. Such a save opens inside the turning, and joinStores makes one store of the two (owner's pick, 2026-12-27)

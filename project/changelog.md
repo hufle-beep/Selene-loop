@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.115.0 (2026-12-31): automations earned once in the stray turnings
+Asked for: what is left to improve. Pick: "A. Earn them once" of https://claude.ai/artifact/KrMtDE6ctqQPuVk76gdRE2.
+- **The first five turnings** (half of a part left) begin without automations, as since 0.108.0. Once all five are won, each of the other 18 begins with every automation that has work there, at its first level and switched on. Further levels are bought inside, by hand or by the automation of the automations. One of the five taken again begins without.
+- **All 23, visits of 10 minutes every 3 h by day:** 277 to 173 h from 8:00, 436 to 218 h from 14:00. Always open 140 to 137 h. The longest left are the first five: 12.5 to 12.9 h each from 8:00, 21.4 to 21.9 from 14:00.
+- **Why it helps:** a turning without automations stood still until the next visit. `roots2` from 8:00: 24.4 to 7.1 h.
+- **They work before the first return,** so the Automation page shows all of them there from the start.
+- **Pinned times:** WARDEN and the Bark without the roots laid anew 6.01 to 5.69 h; the other late turnings moved by 0.12 h at most. Nothing outside the turnings moved.
+- **Cold review:** no fault in rules or saves. Repaired: the page's line for a turning begun in 0.114.0, a help answer on the automation of the automations, one missing before the first return, the README. Known: returns by themselves come one pulse before the Echo root has points, at most 0.06 h.
+- **Planted faults:** 2 of 2 caught.
+- **Saves:** same version, no new entry. 512 saves of the last ten builds (owner: yes): all load, none comes out different.
+
 ## 0.114.0 (2026-12-31): a tune for each part of the way
 Asked for: music for each act; six tunes picked by ear, take 1 of each. Pick: "1. Place first, then in turn" of https://claude.ai/artifact/F61qf2nLyUnPHvibEyLSo3.
 - **Seven tunes:** Act I keeps its own. The Long Current, the Long Dark (also Turnover) and the Watch in Act II, First morning, Building the hive and Wild ground on Tessaly by year. In orbit before the landing the Long Current, on a whole site First morning.
