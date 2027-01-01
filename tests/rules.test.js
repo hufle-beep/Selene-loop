@@ -1883,14 +1883,28 @@ test('the answer holds for the whole turning, is remembered at home, and goes al
 });
 // 0.97.0: a story in every stray turning, the forest again, and the looks of the wildlife that were met
 test('every stray turning tells one story at its kindling, once: the normal game keeps it, given up or won', () => {
-  for (const x of R.TRIALS) { const b = R.STORY.find(b => b.id === 'in_' + x.id); assert.ok(b && b.in === x.id && b.pop, x.id); } assert.equal(R.STORY.filter(b => b.in).length, 23);
-  const says = S => R.tell(S).map(b => b.id).filter(i => /^in_/.test(i)), has = (S, i) => S.log.filter(x => x === i).length;
+  for (const x of R.TRIALS) { const b = R.STORY.find(b => b.id === 'in_' + x.id); assert.ok(b && b.in === x.id && b.pop, x.id); } assert.equal(R.STORY.filter(b => b.in).length, 33);
+  const says = S => R.tell(S).map(b => b.id).filter(i => /^in_[a-z]+\d?$/.test(i)), has = (S, i) => S.log.filter(x => x === i).length;
   const S = begun('bark1'), home = S.beside[0].log.slice(); assert.deepEqual(says(S), [], 'before the kindling nothing'); assert.ok(S.log.includes('wake')); assert.deepEqual(S.beside[0].log, home, 'what else is told in there stays in there'); S.kindled = true; assert.deepEqual(says(S), ['in_bark1']); assert.deepEqual([has(S, 'in_bark1'), has(S.beside[0], 'in_bark1')], [1, 1]); assert.deepEqual(says(S), []);
   const L = R.fromSave(all(S)); assert.deepEqual([has(L, 'in_bark1'), has(L.beside[0], 'in_bark1')], [1, 1]); L.kindled = true; assert.deepEqual(says(L), [], 'also after loading');
   assert.ok(R.giveUp(S)); assert.deepEqual(says(S), []); assert.equal(has(S, 'in_bark1'), 1, 'given up, it stays at home'); assert.ok(R.beginTrial(S, 'bark1')); S.kindled = true; assert.deepEqual(says(S), [], 'the second try tells nothing twice');
   finish(S); assert.equal(S.trial, ''); assert.deepEqual(says(S), []); assert.equal(has(S, 'in_bark1'), 1, 'won, it stays too');
   const W = orbiter(S => { S.told.orbit = 1; S.tries.mind1 = won(); }); assert.deepEqual(says(W), ['in_mind1'], 'won before it had one: told at home'); assert.deepEqual(says(W), []); assert.ok(R.beginTrial(W, 'mind1')); W.kindled = true; assert.deepEqual(says(W), []);
   const O = begun('roots1'); O.kindled = true; O.tries.gardens1 = won(); assert.deepEqual(says(O), ['in_roots1'], 'inside, no other turning speaks');
+});
+test('the first five turnings tell two more stories on the way, each at its moment and once (0.117.0, owner)', () => {
+  const first = R.TRIALS.filter(x => x.page && x.round === 1).map(x => x.id), ids = R.STORY.filter(b => /_(mind|ret)$/.test(b.id)).map(b => b.id), says = S => R.tell(S).map(b => b.id).filter(i => /^in_/.test(i)); assert.deepEqual(ids, first.flatMap(i => ['in_' + i + '_mind', 'in_' + i + '_ret']));
+  for (const i of first) {
+    const S = begun(i), home = S.beside[0]; S.sec = 2; assert.deepEqual(says(S), []); S.sec = 3; assert.deepEqual(says(S), ['in_' + i + '_mind']); assert.deepEqual(says(S), []);
+    S.sec = 4; assert.deepEqual(says(S), []); S.returns = 1; assert.deepEqual(says(S), ['in_' + i + '_ret']); S.returns = 2; S.kindled = true; assert.deepEqual(says(S), ['in_' + i]);
+    const l = S.log.filter(x => /^in_/.test(x)); assert.deepEqual(l, ['in_' + i + '_mind', 'in_' + i + '_ret', 'in_' + i]); assert.deepEqual(home.log.filter(x => /^in_/.test(x)), l, 'the normal game keeps them');
+    const L = R.fromSave(all(S)); assert.deepEqual(L.beside[0].log.filter(x => /^in_/.test(x)), l, 'also in the save'); assert.deepEqual(says(L), []);
+    assert.ok(R.giveUp(S)); assert.ok(R.beginTrial(S, i)); S.sec = 3; S.returns = 1; assert.deepEqual(says(S), [], 'the second try tells nothing twice');
+  }
+  // a turning under way when they came: what is no longer true in there waits for the win, and comes at home
+  const S = begun('roots1'); S.sec = 4; S.returns = 1; S.kindled = true; assert.deepEqual(says(S), ['in_roots1']); finish(S); assert.equal(S.trial, ''); assert.deepEqual(says(S), ['in_roots1_mind', 'in_roots1_ret']);
+  const W = orbiter(S => { S.told.orbit = 1; S.tries.bark1 = won(); S.sec = 3; S.returns = 1; }); assert.deepEqual(says(W), ['in_bark1_mind', 'in_bark1_ret', 'in_bark1'], 'won before: at home, in order, and for no other turning');
+  for (const b of R.STORY.filter(b => b.in)) assert.ok(!/\b(you|your|Tally)\b|\u2014/i.test(b.x), b.id);
 });
 test('the forest comes again once the site has been whole for two hours at normal speed, at home alone', () => {
   assert.equal(R.DUSK_MS, 36e5); const whole = f => ashore(S => { settle(S); S.ms = 9e6; S.site.q = 9e6 - R.DUSK_MS; S.told.whole = 1; f && f(S); }), hears = f => R.tell(whole(f)).some(b => b.id === 'dusk');

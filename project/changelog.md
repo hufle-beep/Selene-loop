@@ -2,6 +2,13 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.117.0 (2027-01-01): two more stories in each of the first five stray turnings
+Asked for: the rest of the new ideas. Pick: "B go" (part X3a). Texts by Fable, two versions each; the owner saw them first: "Yes, these ten".
+- **When WARDEN's page opens** and **at the first return**, in Half the roots, the bark, each study, each memory and the hands: a pop-up, kept in the Ship log of the normal game too, so each is told once. One bot run each, visits of 10 minutes every 3 h: at 3.1 h and 9 h, the kindling at 9.7 to 10.3 h as before.
+- **Only while it is true in there:** the first while the Gardens are still shut, the second before the fire. In a turning under way that is past it, and for turnings already won, they come unread into the Log at home, without a pop-up.
+- **Saves:** no change of the format; the log holds ten more names (owner: old saves are checked).
+- **Tests:** a new one for the moments, the order and the second try; `knownMet` for the pop-ups. In `js/rules.js` only the build number changed: no planted faults there, no cold review.
+
 ## 0.116.0 (2026-12-31): a reminder to copy the save, and a pinned feat
 Asked for: "x1-4 please", of the new ideas. Pick: "A. Copy reminder and pinned feat".
 - **After seven days without a copy** More has a dot, its tile Saves says "Not copied for 7 days", and the Saves page says it too. Once that page has been seen the dot rests for seven days; the words stay until there is a copy. Copied as text, shared or saved as a file, and opened on GitHub all count; whether a file really left the device the game can't know. A device that knows of no copy counts from this update on.
@@ -92,15 +99,3 @@ Asked for: the four loose ends of the new automation. Pick: "1. Everything runs 
 - **Cold review:** one high finding, repaired: which roots had opened was noted in memory alone, so a loaded game played on differently from an open one; now it is worked out from the save. Medium: the help said an order by hand always stays. It is told as it is: an order without a place for a new root is laid anew, also when the last life ended before it came to that root. A second look at the repair found the first gone.
 - **Planted faults:** 32 of 35 places, 30 caught, 1 harmless (`tests/README.md`), 1 with a new test.
 - **Full check:** the first run had 530 quick checks green and 2 of 73 browser groups red, `eddy` and `follow`: both still expected the old rules (core memories the dearest first; a hand-made order in a first time through). After their repair the whole check ran again.
-
-## 0.109.0 (2026-12-31): Tessaly by hand first
-Asked for: "no automation until The site has been built fully once, the full 5 years cycle". Pick: "A. By hand, in rows of up to 10" of https://claude.ai/artifact/FfQTSbWYXMUi4q2rdPnNps; six stories by Fable, "The suggested mix" (`tessaly-by-hand/first-look.md` in the shared folder).
-- **Nothing plants itself** on Tessaly, attuned or not, until the site was whole once: all five years, every place grown, every fight won. Then every kind does whenever it is built anew, the dearest first. The switch comes with it and now holds attuned kinds too: with all of them attuned it would have changed nothing.
-- **Rows:** one tap on an attuned kind plants up to ten, as many as there is room and material for, paid at once. They grow one after another, also in time away.
-- **Older games:** a finished site keeps its automation, one under way goes on by hand.
-- **Measured** (until whole, taps): always open 9.8 h, 326; visits of 10 minutes every 3 hours 38.5 h, 84 (11.9 h, 20 before); of 3 minutes 59.5 h, 72 (14.9 h, 20). One seed at a time would take 60 to 180 h and 350 taps.
-- **Save:** one new entry, `site.row`, written only while a row grows: 9,771 bytes without, 9,848 with two rows in the same late save. Same version, a new test save (`v9-rows`).
-- **Planted faults:** 32 of 37 places, 29 caught, 3 harmless (`tests/README.md`).
-- **Cold review:** two medium findings, repaired: the automation opened when the Eddy took a site with every building but not every fight; a "new" light for the switch while its row was not there. Of the low ones README and notes are put right; the goal bar's forecast stands in the roadmap.
-- **Full check:** the first run had 527 quick checks green and 2 of 73 browser groups red: `ground`, where a new check asked for something the page does not hand out, and `pause`, shaky since 2026-12-31 (her picture; green alone). After the repair the whole check ran again.
-

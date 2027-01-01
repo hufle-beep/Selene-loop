@@ -2,6 +2,17 @@
 
 Moved word for word from `changelog.md`. Newest first. The oldest are in `changelog-3.md`.
 
+## 0.109.0 (2026-12-31): Tessaly by hand first
+Asked for: "no automation until The site has been built fully once, the full 5 years cycle". Pick: "A. By hand, in rows of up to 10" of https://claude.ai/artifact/FfQTSbWYXMUi4q2rdPnNps; six stories by Fable, "The suggested mix" (`tessaly-by-hand/first-look.md` in the shared folder).
+- **Nothing plants itself** on Tessaly, attuned or not, until the site was whole once: all five years, every place grown, every fight won. Then every kind does whenever it is built anew, the dearest first. The switch comes with it and now holds attuned kinds too: with all of them attuned it would have changed nothing.
+- **Rows:** one tap on an attuned kind plants up to ten, as many as there is room and material for, paid at once. They grow one after another, also in time away.
+- **Older games:** a finished site keeps its automation, one under way goes on by hand.
+- **Measured** (until whole, taps): always open 9.8 h, 326; visits of 10 minutes every 3 hours 38.5 h, 84 (11.9 h, 20 before); of 3 minutes 59.5 h, 72 (14.9 h, 20). One seed at a time would take 60 to 180 h and 350 taps.
+- **Save:** one new entry, `site.row`, written only while a row grows: 9,771 bytes without, 9,848 with two rows in the same late save. Same version, a new test save (`v9-rows`).
+- **Planted faults:** 32 of 37 places, 29 caught, 3 harmless (`tests/README.md`).
+- **Cold review:** two medium findings, repaired: the automation opened when the Eddy took a site with every building but not every fight; a "new" light for the switch while its row was not there. Of the low ones README and notes are put right; the goal bar's forecast stands in the roadmap.
+- **Full check:** the first run had 527 quick checks green and 2 of 73 browser groups red: `ground`, where a new check asked for something the page does not hand out, and `pause`, shaky since 2026-12-31 (her picture; green alone). After the repair the whole check ran again.
+
 ## Checks and upkeep, still 0.108.0 (2026-12-31)
 Asked for: a place for every loose item, the old branches deleted, GitHub's building tools renewed, and the open checks. Pick: "1. All six parts". The game is the same.
 - **Old branches:** 111 finished work branches, all in `main`. GitHub refuses deletions from Claude's machine, so there is a button: Actions, "Delete finished branches" (`tidy-branches.yml`, `tools/tidy-branches.sh`). It takes `claude/...` alone, and only what is all in `main` and has no open pull request.

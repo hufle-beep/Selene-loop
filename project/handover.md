@@ -1,6 +1,6 @@
 # Handover
 
-**Now:** build 0.116.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
+**Now:** build 0.117.0. **The tempo is final** (owner, 2026-12-29): `PULSE_MS`, `PULSE_MIN`, one step a second on Tessaly. Acts I and II are complete; Act III has begun: the landing on Tessaly and all five years at the site, the likeness of the wildlife to the boarders as an open question, and Tally. 72 feats. **Next** (`roadmap.md`): the owner's phone test, then the colonists as the last stretch of Act III before Act IV (owner). The Watch stops once the hive is loose, and Selene stops growing until Act IV (owner). **Texts and art go to the owner for a first look before they go in** (`CLAUDE.md`). GitHub Pages is on (https://hufle-beep.github.io/Selene-loop/).
 
 **Direction (owner, 2026-12-22):** the game unfolds towards full automation, as in CIFI. Nothing should reward playing by hand; the Eddy, and choosing what to study and where seedlings work, still need it.
 
@@ -69,8 +69,8 @@ How both work: `measured.md`. **A new section must add its steps to the year** (
 - **More** (0.85.0) is a menu of tiles; `sub` is the page that shows, `go('more', 'saves')` opens one, `PAGES` lists them. A new option goes on one of them. **FAQ:** `faqs`, kept in `seleneloop.faq` on the device: `known` and `fresh` (New until opened), by the words of the question, so a reworded one is new again. A new page gets its question in `FAQ_TAB`. Tests: `pages`.
 - **Advice** (0.65.0): `goodReturn`, as soon as it can on the way to orbit, slow rings only in orbit. None where echoes rest (`echoRest`).
 - **Copy reminder** (0.116.0): `off`, `offDays`; every way out calls `copiedOff`. **Pinned feat:** `pin`, `pinned`. Both beside the save. Tests: `copied`, `pin`.
-- **Pictures in stories and in the Log** (0.64.0): `ROOM_OF`, `SEC_ROOM`; 31 of 94 pop-ups have one. How `roomIn` lays flames and new wood on them: `measured.md`.
-- **Known, Met, a story in each turning** (0.97.0): `measured.md`. **A new story that opens or answers a question gets its place in `KNOWN`.** Tests: `knownMet`.
+- **Pictures in stories and in the Log** (0.64.0): `ROOM_OF`, `SEC_ROOM`; 31 have one. How `roomIn` lays flames and new wood on them: `measured.md`.
+- **Known, Met, stories in the turnings** (0.97.0, 0.117.0): `measured.md`. **A new story that opens or answers a question gets its place in `KNOWN`.** Tests: `knownMet`.
 - WARDEN's log is an entry of year 120, the shower. The present year: `measured.md`.
 - **How Act II ends** (0.55.0, owner): `homes`, in orbit. **The sleepers sleep until everything stands**, so no text may have them waking. More: `measured.md`.
 
