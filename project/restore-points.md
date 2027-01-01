@@ -128,7 +128,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
-| 0.118.0 (`HASH`) | rows that pay as they go, homes in five rows |
+| 0.118.0 (`f0a660e`) | rows that pay as they go, homes in five rows |
 | 0.117.0 (`1bb6ad4`) | more stories in the first five stray turnings |
 | 0.116.0 (`54bf666`) | copy reminder, pinned feat |
 | 0.115.0 (`ee7988d`) | automations earned once in the stray turnings |
