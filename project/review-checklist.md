@@ -10,18 +10,20 @@ For a reviewer who has not seen the build. Read the diff, this list and `handove
 - **Outside world:** any new address, permission or data that leaves the device?
 
 ## Found so far
-- 0.113.0 (cold review): something kept by itself that takes the places of what a player kept by hand; a failed read taken for nothing there.
-- 0.112.0 (cold review): a condition that had to hold for one pulse alone, now waited on by a hand while a return takes it away; a question left open while time away is added behind it.
-- 0.109.0 (cold review): a count of steps taken for the whole, which leaves out what it does not count; a light for a switch whose row comes later.
-- 0.108.0 (cold review): something taken back and placed again around a return, which pays once a counter starts over there; a counter for slips put right that also forgives work done elsewhere; a page that is new in a place, with a number only the old place filled; a rule that names its reason and leaves out a second case with the same one.
-- 0.106.0 (cold review): a mark or a link that reaches the wrong half of a page once a second page gets halves; a button named after one switch that lands on its neighbour; two sentences in one row, true apart and false together. Found by the browser checks: a page tied to a first step that older saves have skipped.
-- 0.105.0 (cold review): a new class name that an older page already uses (it would have broken the volume sliders); a card a link leads to that ends up behind the bottom bar; a note the old page gave and the new one forgot; focus lost when the button pressed goes away.
-- 0.104.0 (cold review): a tap that changes the state before the time until then has been counted; a choice kept on the screen alone while time away is worked out.
-- 0.103.0 (cold review): a level for sale that can change nothing; a page in two halves, where a mark or a link reaches the wrong one; help on a switch that is not there yet.
-- 0.102.0 (cold review): a free mode switched off that goes on at a cost.
-- 0.100.0 (cold review): a list of what makes something ask again, with a test that changes one entry each time and so hides the others.
+By cold reviews, unless it says otherwise.
+- 0.118.0: a button free of its price that stays lit where the work does itself.
+- 0.113.0: something kept by itself that takes the places of what a player kept by hand; a failed read taken for nothing there.
+- 0.112.0: a condition that had to hold for one pulse alone, now waited on by a hand while a return takes it away; a question left open while time away is added behind it.
+- 0.109.0: a count of steps taken for the whole, which leaves out what it does not count; a light for a switch whose row comes later.
+- 0.108.0: something taken back and placed again around a return, which pays once a counter starts over there; a counter for slips put right that also forgives work done elsewhere; a page that is new in a place, with a number only the old place filled; a rule that names its reason and leaves out a second case with the same one.
+- 0.106.0: a mark or a link that reaches the wrong half of a page once a second page gets halves; a button named after one switch that lands on its neighbour; two sentences in one row, true apart and false together. Found by the browser checks: a page tied to a first step that older saves have skipped.
+- 0.105.0: a new class name that an older page already uses (it would have broken the volume sliders); a card a link leads to that ends up behind the bottom bar; a note the old page gave and the new one forgot; focus lost when the button pressed goes away.
+- 0.104.0: a tap that changes the state before the time until then has been counted; a choice kept on the screen alone while time away is worked out.
+- 0.103.0: a level for sale that can change nothing; a page in two halves, where a mark or a link reaches the wrong one; help on a switch that is not there yet.
+- 0.102.0: a free mode switched off that goes on at a cost.
+- 0.100.0: a list of what makes something ask again, with a test that changes one entry each time and so hides the others.
 - 0.99.0: a repair for the one case reported, while its neighbours keep the fault; a check of the way that skips the result.
-- 0.98.0 (cold review): a share so small that upgrades “without a last level” reach one; notes that claim a gain for all where only a part has it.
+- 0.98.0: a share so small that upgrades “without a last level” reach one; notes that claim a gain for all where only a part has it.
 - 0.97.0 (cold review): a mark for what is new, cleared by a page that never showed it; an answer given for good though a reset makes it untrue; gates tested only with a save past all of them.
 - 0.96.0: a question that gets buttons in its text takes the focus from its answer, so Enter changes the choice.
 - 0.95.0: an order that names its gains and hides what it takes; later story telling the old rule.

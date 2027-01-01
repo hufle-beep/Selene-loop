@@ -1,6 +1,10 @@
 # Going back to old builds
 
-Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0, 0.109.0, 0.110.0, 0.111.0, 0.112.0, 0.113.0, 0.114.0, 0.117.0 and after 0.108.0: what older builds up to 0.65.0 do with a newer save.
+Moved word for word from `restore-points.md` with 0.60.0, 0.73.0, 0.75.0, 0.79.0, 0.80.0, 0.81.0, 0.90.0, 0.91.0, 0.93.0, 0.97.0, 0.98.0, 0.102.0, 0.106.0, 0.108.0, 0.109.0, 0.110.0, 0.111.0, 0.112.0, 0.113.0, 0.114.0, 0.117.0, 0.118.0 and after 0.108.0: what older builds up to 0.65.0 do with a newer save.
+
+**Going back past 0.99.0:** nothing is lost. The save is the same.
+
+**Going back past 0.98.0:** nothing of the game is lost. The save is the same; the root beds hurry the next K-7 by 4% again, and six late turnings leave as much as before. In one of those still under way levels can be bought again, but those 0.98.0 cut on loading stay gone.
 
 **Going back past 0.97.0:** nothing of the game is lost. The save has the same version; an older build drops the looks met and the moment the site was whole. The new stories stay in the save and are not shown there. Back in 0.97.0 the first look and the one of the day are there again, and the hour until the forest comes begins anew if it had not come yet.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2027-01-01 (0.117.0; every open and loose item put in a suggested order, asked for by the owner). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2027-01-01 (0.118.0, Tessaly with fewer waits; the order of step 10 approved by the owner). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
@@ -13,15 +13,12 @@ Last updated: 2027-01-01 (0.117.0; every open and loose item put in a suggested 
 - **A playthrough from the beginning** (owner, 2026-12-30), with free speeds (0.102.0). What feels slow, dull or unclear becomes options.
 
 ## The steps, in order
-Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** Its order is Claude's suggestion (2027-01-01), and each part waits for a pick. The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
+Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The owner approved its order (2027-01-01: "go with your order"), and each part waits for a pick. The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
 ### 10. Everything left before the colonists
 **10a. The owner's phone test** (above), at any time; nothing else waits for it but 10d.
 
-**10b. Tessaly, built with fewer waits.** First, because it is the largest gain measured and the colonists move into these homes. Hours until the site is whole: always open / visits of 10 minutes from 8:00 / from 17:00, one run each on 0.117.0, `roadmap-2027-01-01/`:
-- Today 9.8 / 38.5 / 44.5. **Rows that pay as they go** (a started row takes its seeds as material comes in; needs a new entry in the save) 9.8 / 32.5 / 40.0.
-- **X4, homes in five rows,** each with a name, a line and one thing it helps: 2% a home 8.6 / 38.0 / 44.1, 5% 7.6 / 34.4 / 43.6. Both together: 8.5 / 32.0 / 39.9 at 2%, 7.2 / 31.4 / 39.8 at 5%.
-- To look at beside it, not measured: **X8** K-7s at work and finished homes seen in the picture, **X7** one slow tree that gives nothing.
+**10b. Tessaly, built with fewer waits:** done (0.118.0). Left beside it, not measured: **X8** K-7s at work and finished homes seen in the picture, **X7** one slow tree that gives nothing.
 
 **10c. X3, two more texts in each of the other 18 turnings** (36 by Fable, each read by the owner). The first five have theirs (0.117.0). With all 23 the longest stretch without a text of its own falls from 5.5 to 4.1 h on average. Can go in three parts: rounds two and three, pairs, all five struck.
 
