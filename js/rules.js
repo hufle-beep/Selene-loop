@@ -1,7 +1,7 @@
 /* Rules of the game. No screen access and no randomness, so tests and bots can run them as they are.
    Time is whole milliseconds and everything happens on a pulse, so time away gives exactly what time played gives. */
 'use strict';
-const VERSION = 9, BUILD = '0.117.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
+const VERSION = 9, BUILD = '0.118.0';     // 3: a save whose sap is counted in the larger unit (S.big). 4: one that knows challenges (S.trial, S.beside, S.tries). 5: one that knows their later rounds. 6: one that knows those with several parts struck. 7: one with the larger unit as it is since 0.52.0, in either of its games; 3 to 6 held BIG_WAS. 8: one that has landed on Tessaly (S.land, S.site), in either of its games. 9: one whose site is past its second year, or whose footholds or attuned kinds are. All others are still written as 2, so that older builds read them
 // The tempo (owner, 2026-12-29: today's is the one the game keeps): the first pulse, and the shortest
 const PULSE_MS = 2500, PULSE_MIN = 50;
 const AWAY_MAX = 48 * 3600000;          // time away counts for up to 48 hours when it is used at once (owner, 2026-12-24; seven days until 0.39.0)
@@ -516,7 +516,7 @@ const startSap = l => lvl('store', l);
 const newTrip = (from, n, open = false, rooted = false) => ({from, n, open, rooted, sap:false, t:Array(MARKS).fill(0), best:0});
 function newLife(S){ return {sap:startSap(S.mem.store) / sapU(S), made:0, n:GROWTHS.map(() => 0), b:GROWTHS.map(() => 0), pulses:0, sr:0, pr:0, graft:zero(GRAFTS), order:[], ms:0, pts:0}; }
 // The ground (owner's picks "One site, five years" and "First two years, guard and learning", 2026-12-26). K-7s plant the seeds of buildings at one site on Tessaly, the Thorns guard it, and once every second it grows.
-// Forage, crystals and Selene's own wood pay for it (a: of each); on is what a building strengthens, from the year on which its kind comes. A kind of which ATTUNE stand is attuned, for good: one tap plants up to ROW of it, paid at once, and they grow one after another (0.109.0, owner).
+// Forage, crystals and Selene's own wood pay for it (a: of each); on is what a building strengthens, from the year on which its kind comes. A kind of which ATTUNE stand is attuned, for good: one tap begins a row of up to ROW of it, and they grow one after another (0.109.0, owner). Each seed is paid for when its turn comes, as the material comes in (0.118.0, owner).
 // A year ends once all it has room for stands and its fights are won. There are GROUND_YEARS of them (the later three: owner's pick "The whole site, with the likeness", 2026-12-26), and a site finished in 0.61.0 goes on where it stands.
 const GROUND_YEARS = 5, ROOM = 10, ATTUNE = 5, ROW = 10, SITE_G = 1.28, SITE_P = 10, SITE_UP = 1.13, SITE_S = 30, SITE_SG = 1.1;
 // Past the second year prices rise more slowly (SITE_G2 from level SITE_OLD on, and all along for the kinds that come later, which start p times as dear), or five years would take 190 hours in place of 20 (measured).
@@ -532,6 +532,14 @@ const BUILDS = [
   {id:'nursery', name:'Nurseries', txt:'Warm beds where seeds wake first. Every building grows a little faster.', a:[2, 1, 1], from:3, on:'speed', p:20},
   {id:'hall', name:'Halls', txt:'One long room where the work comes together. More forage, crystals and wood.', a:[2, 3, 3], from:4, on:'more', p:40},
 ];
+// The homes stand in rows of ROOM, one for each year, and every home that stands helps the one thing its row is for (0.118.0, owner): on is forage, crystal, wood, guard or grow
+const HOME_ROWS = [
+  {on:'forage', name:'Landing Row', txt:'The first doors, set by hand. The forest paths start here, and loads come in fuller.'},
+  {on:'crystal', name:'Rain Row', txt:'Set where rain bared the first crystal. Each footing reaches down to a seam.'},
+  {on:'wood', name:'Bundle Row', txt:'Her bundles come down beside these roofs. Less of her wood is lost on the way.'},
+  {on:'guard', name:'Mist Row', txt:'Planted in mist, nearest the line. The Thorns stand with a wall at their backs.'},
+  {on:'grow', name:'Quiet Row', txt:'The ground knows this shape best. Warmth gathers under it, and seeds wake sooner.'},
+];
 const BI = {}; BUILDS.forEach((x, i) => { BI[x.id] = i; });
 const PLACES = [{id:'coast', name:'The coast', txt:'A shelf above the tide. Salt in the wind, and the sea never still.'}, {id:'river', name:'The river', txt:'A broad bend of slow brown water, with the forest down to the bank.'}, {id:'height', name:'The high ground', txt:'A bare shoulder above the forest. Long views and a great deal of sky.'}];   // where she lands: another picture and other words, none of them stronger
 // The guard. What lives on Tessaly comes in WILD fights a year, each harder than the last. It learns: of three ways to stand guard it resists the more, up to LEARN, the more it meets them, over LEARN_S seconds, and forgets what it no longer meets.
@@ -540,7 +548,7 @@ const STANDS = [{id:'reach', name:'Long reach', txt:'The Thorns strike first, fr
 // Ground memories (owner, 2026-12-26: "The site doesn't stay, since time resets, though Selene learns"). The Eddy takes the site and pays for its steps, STEPS a year: 1 for the first, 2 for the second and so on, only for steps past her furthest.
 // They are placed like core memories, the next level one dearer than the last. Paid in full each time, eight quick trips halved the way to the fifth year (measured).
 const GROUND = [{id:'grow', name:'Quick grain', txt:'Her seeds have grown here before. Every building grows faster.'}, {id:'forage', name:'Forest paths', txt:'The K-7s know where the forest keeps things. More forage.'}, {id:'crystal', name:'Crystal sense', txt:'They know which roots the crystals grow under. More crystals.'}, {id:'wood', name:'Ready billets', txt:'The wood is cut before it is asked for. More wood.'}, {id:'guard', name:'Old watch', txt:'The Thorns have stood on this ground before. A stronger guard.'}], GROUND_V = 1.3, STEPS = 4;
-const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), row:zero(BUILDS), forage:y ? 60 : 0, crystal:0, wood:y ? 40 : 0, wild:0, hit:0, xp:0, met:STANDS.map(() => 0), s});   // y: the year, 0 without a site. left: seconds until the one under way stands. row: seeds of the same tap that come after it, paid for already. met: how far each way to stand guard is known to the wild
+const newSite = (y = 0, s = 0) => ({y, lv:zero(BUILDS), left:zero(BUILDS), row:zero(BUILDS), want:zero(BUILDS), forage:y ? 60 : 0, crystal:0, wood:y ? 40 : 0, wild:0, hit:0, xp:0, met:STANDS.map(() => 0), s});   // y: the year, 0 without a site. left: seconds until the one under way stands. want: seeds of a row that still have to be planted and paid for. row: the same in a row from before 0.118.0, paid for already. met: how far each way to stand guard is known to the wild
 const newLand = () => ({n:0, place:'', stand:'', pts:0, best:0, core:zero(GROUND), att:BUILDS.map(() => false), looks:0});   // n: landings. best: the furthest step the Eddy has paid for. stand: '' shares the Thorns out
 const LEANS = [{id:'study', v:2}, {id:'tend', v:1.5}, {id:'fire', v:1.5}], LB = {}, LEAN_1 = 'tend'; LEANS.forEach(x => LB[x.id] = x);
 // The automations (owner's pick, 2026-12-30): levels bought with sap (AUTOS), and off for the switch of the growths, the one that had none before
@@ -1016,11 +1024,12 @@ function land(S, place){
   S.land.place = place; S.land.n++; S.site = newSite(1, Math.floor(S.ms / 1000)); return true;
 }
 const groundV = powers(GROUND_V), gV = (S, id) => groundV(S.land.core[id]), upV = powers(SITE_UP), upHalf = powers(Math.sqrt(SITE_UP)), siteG = powers(SITE_G), siteSG = powers(SITE_SG), wildG = powers(WILD_G), siteG2 = powers(SITE_G2), wildG2 = powers(WILD_G2), moreV = powers(SITE_MORE);
+const homesIn = (S, k) => Math.max(0, Math.min(ROOM, S.site.lv.home - ROOM * k)), homeV = (S, on) => moreV(homesIn(S, HOME_ROWS.findIndex(x => x.on === on)));   // homes that stand in row k, and what they make of their one thing
 const treeV = powers(SITE_TREE);
 const buildOpen = (S, i) => landed(S) && BUILDS[i].from <= S.site.y && (i === 0 || S.site.lv.tree > 0);
 const buildMax = S => ROOM * S.site.y;                                             // so many of each kind have room this year
 const buildCost = (S, i, l = S.site.lv[BUILDS[i].id]) => { const {a, p} = BUILDS[i], c = SITE_P * (p ? p * siteG2(l) : siteG(Math.min(l, SITE_OLD)) * siteG2(Math.max(0, l - SITE_OLD))); return [a[0] * c, S.site.y < 2 ? 0 : a[1] * c, a[2] * c]; };   // crystals are found from the second year on
-const buildSecs = (S, i, v = gV(S, 'grow') * moreV(S.site.lv.nursery)) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
+const buildSecs = (S, i, v = gV(S, 'grow') * moreV(S.site.lv.nursery) * homeV(S, 'grow')) => Math.max(1, Math.ceil(SITE_S / v * siteSG(S.site.lv[BUILDS[i].id]) / Math.sqrt(1 + S.site.y)));
 const attuned = (S, i) => S.land.att[i];
 // Nothing plants itself until the site has been whole once, all five years of it (0.109.0, owner's pick; from the second year on until then). The Ship log knows it for good. S.land.best does not: its steps count buildings alone, no fights.
 // From then on every kind is attuned, so S.autoSite is the switch for all of them; it is on from the start and stands in the save only when it is off
@@ -1031,23 +1040,25 @@ const siteWork = S => 8 + 4 * S.site.y;                                         
 // Forage, crystals and wood a second. Her wood hangs on the length of her best sap alone, so a player far ahead can't skip the ground
 function siteRates(S){
   const W = S.site, h = siteWork(S), two = W.y > 1, all = treeV(W.lv.tree) * moreV(W.lv.hall);
-  return [all * gV(S, 'forage') * h / (two ? 3 : 2) * .24 * upV(W.lv.store), two ? all * gV(S, 'crystal') * h / 3 * .1 * upV(W.lv.well) : 0, all * gV(S, 'wood') * .7 * logSap(S, S.best) / 234 * upHalf(W.lv.store + W.lv.well)];
+  return [all * gV(S, 'forage') * h / (two ? 3 : 2) * .24 * upV(W.lv.store) * homeV(S, 'forage'), two ? all * gV(S, 'crystal') * h / 3 * .1 * upV(W.lv.well) * homeV(S, 'crystal') : 0, all * gV(S, 'wood') * .7 * logSap(S, S.best) / 234 * upHalf(W.lv.store + W.lv.well) * homeV(S, 'wood')];
 }
 function plantSite(S, i){
   if (!BUILDS[i] || !buildOpen(S, i)) return false;
   const W = S.site, id = BUILDS[i].id, c = buildCost(S, i); if (W.left[id] > 0 || W.lv[id] >= buildMax(S) || W.forage < c[0] || W.crystal < c[1] || W.wood < c[2]) return false;
   W.forage -= c[0]; W.crystal -= c[1]; W.wood -= c[2]; W.left[id] = buildSecs(S, i); return true;
 }
-// What one tap plants: n seeds and what they cost together. One of a kind that is not attuned yet, up to ROW of one that is, as many as can be paid for. n is 0 while one is under way, without room or without the material for one
+// What one tap plants. One of a kind that is not attuned yet, if it can be paid for; of one that is, a row of up to ROW, whatever there is to pay with (where the kinds plant themselves only with enough for the first, or every button would ask for a tap nobody needs). n is 0 without room and while a row still has seeds to plant. The last one of a row may still grow when the next row is begun
 function rowOf(S, i){
-  const W = S.site, id = BUILDS[i].id, c = [0, 0, 0]; let n = 0; if (!buildOpen(S, i) || W.left[id] > 0) return {n, c};
-  for (const l = W.lv[id], most = Math.min(attuned(S, i) ? ROW : 1, buildMax(S) - l); n < most; n++) { const x = buildCost(S, i, l + n).map((v, k) => v + c[k]); if (W.forage < x[0] || W.crystal < x[1] || W.wood < x[2]) break; x.forEach((v, k) => { c[k] = v; }); }
-  return {n, c};
+  const W = S.site, id = BUILDS[i].id, l = W.lv[id]; if (!buildOpen(S, i) || W.want[id] > 0) return 0;
+  if (attuned(S, i) && !plantsSelf(S)) return Math.min(ROW, buildMax(S) - l - (W.left[id] > 0 ? 1 + W.row[id] : 0));
+  const c = buildCost(S, i); return W.left[id] > 0 || W.forage < c[0] || W.crystal < c[1] || W.wood < c[2] ? 0 : Math.min(attuned(S, i) ? ROW : 1, buildMax(S) - l);
 }
 function plantRow(S, i){
-  if (!BUILDS[i]) return 0; const {n, c} = rowOf(S, i), W = S.site, id = BUILDS[i].id; if (!n) return 0;
-  W.forage -= c[0]; W.crystal -= c[1]; W.wood -= c[2]; W.left[id] = buildSecs(S, i); W.row[id] = n - 1; return n;
+  if (!BUILDS[i]) return 0; const n = rowOf(S, i), W = S.site, id = BUILDS[i].id; if (!n) return 0;
+  W.want[id] = n; plantWant(S, i); return n;
 }
+// The next seed of a row goes in as soon as the one before it stands and it can be paid for
+function plantWant(S, i){ const W = S.site, id = BUILDS[i].id; if (W.want[id] > 0 && plantSite(S, i)) W.want[id]--; }
 const siteFull = S => BUILDS.every((x, i) => x.from > S.site.y || S.site.lv[x.id] >= buildMax(S));
 const wildLeft = S => WILD * S.site.y - S.site.wild;                               // fights still to come this year
 // How the wildlife looks by what it knows of the guard, and the looks that have been met (S.land.looks, a bit for each; owner's pick, 2026-12-29). all: from the third year on, once it knows every way alike
@@ -1059,7 +1070,7 @@ const DUSK_MS = 3600000;   // so long after the site is whole the forest comes a
 const siteDone = S => S.site.y >= GROUND_YEARS && siteFull(S) && wildLeft(S) <= 0;
 const wildHp = S => WILD_HP * wildG(Math.min(S.site.wild, WILD_OLD)) * wildG2(Math.max(0, S.site.wild - WILD_OLD));
 const guardV = S => { const m = S.site.met, i = STANDS.findIndex(x => x.id === S.land.stand); return 1 - LEARN * (i < 0 ? (m[0] + m[1] + m[2]) / 3 : m[i]); };   // what the wild has left of the Thorns' strength
-const guardPow = S => gV(S, 'guard') * treeV(S.site.lv.tree) * upV(S.site.lv.hedge) * Math.pow(1 + S.site.xp, THORN_XP) * guardV(S);
+const guardPow = S => gV(S, 'guard') * treeV(S.site.lv.tree) * upV(S.site.lv.hedge) * homeV(S, 'guard') * Math.pow(1 + S.site.xp, THORN_XP) * guardV(S);
 function setStand(S, id){ if (id && !STANDS.some(x => x.id === id)) return false; S.land.stand = id; return true; }
 // One second on the ground is one step (owner, 2026-12-29: half the steps needed, in place of two at once)
 function siteTick(S, auto){
@@ -1067,6 +1078,7 @@ function siteTick(S, auto){
   for (let i = 0; i < BUILDS.length; i++) {
     const id = BUILDS[i].id; if (W.left[id] > 0 && --W.left[id] === 0) { if (++W.lv[id] >= ATTUNE) S.land.att[i] = true; if (W.row[id] > 0) { W.row[id]--; W.left[id] = buildSecs(S, i); } }
   }
+  for (let i = 0; i < BUILDS.length; i++) plantWant(S, i);   // rows begun by hand, also with automatic buying off
   if (auto && plantsSelf(S)) rounds(1, () => BUILDS.map((x, i) => i).filter(i => W.left[BUILDS[i].id] === 0 && buildOpen(S, i) && W.lv[BUILDS[i].id] < buildMax(S)), i => buildCost(S, i).reduce((a, x) => a + x, 0), i => plantSite(S, i));   // the dearest first (0.108.0, owner), by all it takes together
   if (wildLeft(S) > 0) {
     W.hit += guardPow(S); const n = STANDS.findIndex(x => x.id === S.land.stand);
@@ -1372,7 +1384,7 @@ function groundFrom(S, o, by){
   L.pts = int(l.pts); L.best = int(l.best, 0, STEPS * GROUND_YEARS); GROUND.forEach(x => { L.core[x.id] = int((l.core || {})[x.id], 0, CORE_MAX); }); if (Array.isArray(l.att)) L.att = BUILDS.map((x, i) => l.att[i] === true);
   L.looks = L.n ? int(l.looks, 0, (1 << LOOK_IDS.length) - 1) : 0;
   if (!L.n || !crossed(S) || !w || typeof w !== 'object' || !int(w.y)) return;
-  W.y = int(w.y, 0, GROUND_YEARS); BUILDS.forEach((x, i) => { if (!buildOpen(S, i)) return; W.lv[x.id] = int((w.lv || {})[x.id], 0, buildMax(S)); if (W.lv[x.id] >= ATTUNE) L.att[i] = true; W.left[x.id] = W.lv[x.id] < buildMax(S) ? int(Math.ceil(num((w.left || {})[x.id]) / was), 0, buildSecs(S, i, 1)) : 0; W.row[x.id] = L.att[i] && W.left[x.id] > 0 ? int((w.row || {})[x.id], 0, Math.min(ROW, buildMax(S) - W.lv[x.id]) - 1) : 0; });   // one under way keeps the time it was planted with, also when Quick grain has been placed since
+  W.y = int(w.y, 0, GROUND_YEARS); BUILDS.forEach((x, i) => { if (!buildOpen(S, i)) return; W.lv[x.id] = int((w.lv || {})[x.id], 0, buildMax(S)); if (W.lv[x.id] >= ATTUNE) L.att[i] = true; W.left[x.id] = W.lv[x.id] < buildMax(S) ? int(Math.ceil(num((w.left || {})[x.id]) / was), 0, buildSecs(S, i, 1)) : 0; W.row[x.id] = L.att[i] && W.left[x.id] > 0 ? int((w.row || {})[x.id], 0, Math.min(ROW, buildMax(S) - W.lv[x.id]) - 1) : 0; W.want[x.id] = L.att[i] ? int((w.want || {})[x.id], 0, Math.min(ROW, buildMax(S) - W.lv[x.id] - (W.left[x.id] > 0 ? 1 + W.row[x.id] : 0))) : 0; });   // one under way keeps the time it was planted with, also when Quick grain has been placed since
   ['forage', 'crystal', 'wood', 'xp', 'hit'].forEach(k => { W[k] = num(w[k]); }); W.hit /= was; W.wild = int(w.wild, 0, WILD * W.y); if (Array.isArray(w.met)) W.met = STANDS.map((x, i) => num(w.met[i], 0, 1)); if (siteDone(S) && int(w.q)) W.q = int(w.q, 1, Math.max(1, S.ms)); if (!L.looks && W.wild > 0) { L.looks = 1; seeLook(S); }   // before 0.97.0 no look was kept: the first one, and today's
   const now = Math.floor(S.ms / 1000); W.s = Math.max(now - 10, int(w.s, 0, now));   // never more than the seconds of one pulse
 }
@@ -1392,7 +1404,7 @@ const hasLand = S => !!S.land && S.land.n > 0;
 const lateLand = S => hasLand(S) && (S.site.y > 2 || S.land.best > 2 * STEPS || BUILDS.some((x, i) => x.from > 2 && S.land.att[i]));   // past the second year: 0.61.0 would cut such a site back to its second year without a word, so it must see a later version
 function plain(S){
   const wide = S.big || S.beside.some(b => b.big), known = S.trial !== '' || S.beside.length > 0 || Object.keys(S.tries).length > 0, o = Object.assign({}, S, {v:lateLand(S) || S.beside.some(lateLand) ? 9 : hasLand(S) || S.beside.some(hasLand) ? 8 : wide ? 7 : known ? Math.max(trialV(S), ...S.beside.map(trialV)) : 2}); delete o.told; if (!S.big) delete o.big; if (!S.scan || S.big || S.log.includes('orbit')) delete o.scan; if (!hasLand(S)) { delete o.land; delete o.site; }
-  if (o.site && BUILDS.every(x => !S.site.row[x.id])) { o.site = {...S.site}; delete o.site.row; }
+  if (o.site) { o.site = {...S.site}; for (const k of ['row', 'want']) if (BUILDS.every(x => !S.site[k][x.id])) delete o.site[k]; }
   if (o.land && !S.land.looks) { o.land = {...S.land}; delete o.land.looks; }
   if (!Object.keys(S.years).length) delete o.years; if (S.trial === '') delete o.trial; if (!S.beside.length) delete o.beside; if (!known) delete o.tries; if (!S.autoEddy) delete o.autoEddy; if (!S.autoNext) delete o.autoNext; if (!S.autoAll) delete o.autoAll; if (!S.autoCore) delete o.autoCore; if (!S.eddyBy) delete o.eddyBy; if (S.autoSite) delete o.autoSite; if (!S.back) delete o.back; if (!S.out) delete o.out; if (S.lean === (S.trial === '' ? LEAN_1 : '')) delete o.lean; o.mem = {...S.mem}; for (const k of LATE_MEM) if (!o.mem[k]) delete o.mem[k]; if (!S.life.graft.below) { o.life = {...S.life, graft:{...S.life.graft}}; delete o.life.graft.below; } for (const k of ['study', 'put']) if (!S[k].sum) { o[k] = {...S[k]}; delete o[k].sum; } return JSON.parse(JSON.stringify(o));
 }

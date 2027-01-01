@@ -8,6 +8,8 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0; doubles out of the tests, still 0.113.0; the roadmap in order, still 0.117.0, 2027-01-01) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
+**Going back past 0.118.0:** nothing that was paid for is lost. The save has the same version; an older build drops the seeds of a row that were still to be planted, none of them paid for, and the homes help nothing again.
+
 **Going back past 0.117.0:** nothing is lost. The save is the same; the ten new stories stay in it and are not shown in an older build.
 
 **Going back past 0.116.0:** nothing is lost. The save is the same; the pin and the day of the last copy stay on the device and wait.
@@ -44,15 +46,12 @@ Nothing is ever deleted from the git history, so every past version can be broug
 
 **Going back past 0.100.0:** nothing is lost. The save is the same; on Tessaly what is under way takes half as long there, once. The Eddy's switch stays as it stands, and in a new game it starts off again.
 
-**Going back past 0.99.0:** nothing is lost. The save is the same.
-
-**Going back past 0.98.0:** nothing of the game is lost. The save is the same; the root beds hurry the next K-7 by 4% again, and six late turnings leave as much as before. In one of those still under way levels can be bought again, but those 0.98.0 cut on loading stay gone.
-
 **Anything older, or 0.83.0 to 0.77.0:** `restore-points-2.md`.
 
 ## Fallback branches
 | Branch | What it holds |
 |---|---|
+| `fallback/2027-01-01-before-rows-that-pay` | 0.117.0 (`1c41b60`), before rows that pay as they go, their entry in the save, and homes in five rows |
 | `fallback/2026-12-31-before-tessaly-rows` | 0.108.0 (`596a396`), before Tessaly by hand, its rows and their entry in the save |
 | `fallback/2026-12-30-before-orders` | 0.107.0 (`0491b83`), before roots and K-7s by order and four new entries in the save |
 | `fallback/2026-12-30-before-library` | 0.104.0 (`8fb8ee0`), before studies like a library |
@@ -129,6 +128,7 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.118.0 (`f0a660e`) | rows that pay as they go, homes in five rows |
 | 0.117.0 (`1bb6ad4`) | more stories in the first five stray turnings |
 | 0.116.0 (`54bf666`) | copy reminder, pinned feat |
 | 0.115.0 (`ee7988d`) | automations earned once in the stray turnings |

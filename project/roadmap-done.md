@@ -2,6 +2,14 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## Tessaly, built with fewer waits (0.118.0, 2027-01-01)
+Pick "A. Tessaly, both parts (P1 + P2)". Not picked: 5% a home, rows alone, texts for the other 18 turnings, straight to the colonists. As it stood in the roadmap:
+
+**10b. Tessaly, built with fewer waits.** First, because it is the largest gain measured and the colonists move into these homes. Hours until the site is whole: always open / visits of 10 minutes from 8:00 / from 17:00, one run each on 0.117.0, `roadmap-2027-01-01/`:
+- Today 9.8 / 38.5 / 44.5. **Rows that pay as they go** (a started row takes its seeds as material comes in; needs a new entry in the save) 9.8 / 32.5 / 40.0.
+- **X4, homes in five rows,** each with a name, a line and one thing it helps: 2% a home 8.6 / 38.0 / 44.1, 5% 7.6 / 34.4 / 43.6. Both together: 8.5 / 32.0 / 39.9 at 2%, 7.2 / 31.4 / 39.8 at 5%.
+- To look at beside it, not measured: **X8** K-7s at work and finished homes seen in the picture, **X7** one slow tree that gives nothing.
+
 ## More stories in the first five stray turnings (0.117.0, 2027-01-01)
 Pick "B" (part X3a). As it stood in the roadmap: "**X3, texts of their own for the turnings:** two more in each of the first five (10 texts): the longest stretch without one falls from 10.1 to 5.9 h. In all 23 (46 texts): 5.5 to 4.1 h on average." Not picked: texts for all 23, homes in rows.
 

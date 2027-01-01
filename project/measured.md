@@ -553,6 +553,16 @@ Hours before / now; scripts and notes: `order-balance/` in the shared folder; op
 - Core memories after 24 h in four late saves (`v6-ninth`, `v6-outgrown`, `v6-plumb`, `v7-sum`): 454.1, 439.5, 460.7, 457.5 / 449.8, 449.8, 455.6, 455.0 powers of ten.
 - Why `rootNew` asks for the first time a root is open: a root left out by hand would otherwise set off a new order at every pulse. So it goes by `S.coreSec` alone, the furthest section of earlier times through. Kept from the save alone: a note held only in memory was lost on loading, and the game played on differently (cold review).
 
+## Rows that pay as they go, homes in five rows (0.118.0)
+Hours until the site is whole, one run each from orbit; scripts: `tessaly-rows/`, `roadmap-2027-01-01/` in the shared folder.
+| | Always open | 10 min every 3 h from 8:00 | from 17:00 |
+|---|---|---|---|
+| 0.117.0 | 9.8 | 38.5 | 44.5 |
+| rows that pay as they go | 9.7 | 32.5 | 40.0 |
+| and homes at 2% (built) | 8.5 | 32.0 | 39.9 |
+| and homes at 5% | 7.2 | 31.4 | 39.8 |
+- `plantWant` runs each second before what plants itself, also with automatic buying off. Where the kinds plant themselves (`plantsSelf`) `rowOf` asks for material for the first, or every button would stay lit.
+
 ## Tessaly by hand (0.109.0)
 Hours until the site is whole and plantings by hand, from the first landing, one run each; visits from 8:00 to 23:00. Scripts: `tessaly-by-hand/` in the shared folder.
 | | Always open | 10 min every 3 h | 3 min every 3 h | 2 min every hour |

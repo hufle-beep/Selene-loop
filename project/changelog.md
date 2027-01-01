@@ -2,6 +2,17 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## 0.118.0 (2027-01-01): rows that pay as they go, homes in five rows
+Asked for: the open items in order. Picks: "go with your order", "A. Tessaly, both parts (P1 + P2)", set A of the names (Fable, two sets), the new ending of a story, the fix below; old saves are checked (owner).
+- **Rows:** one tap on an attuned kind begins a row of up to ten, whatever there is to pay with. Each seed is paid for when its turn comes; a row without material waits and goes on by itself. The next row can be begun while the last seed of one still grows.
+- **Homes in five rows,** one a year: Landing Row (forage), Rain Row (crystals), Bundle Row (wood), Mist Row (the guard), Quiet Row (every building grows faster). Each home makes its one thing 2% stronger.
+- **Measured,** hours until whole, before and now: always open 9.8 and 8.5; visits of 10 minutes every 3 h from 8:00 38.5 and 32.0, from 17:00 44.5 and 39.9. Taps 326 and 71 always open. Rows alone: 9.7, 32.5, 40.0.
+- **Save:** one new entry, `site.want`, written only while a row has seeds to plant: 9,771 bytes before and now without, 9,808 with three rows. Same version, a new test save (`v9-wants`). A row paid for in an older build (`site.row`) is finished first.
+- **Old saves:** all 519 of the last ten builds load, none comes out different. The 52 test saves played on for 8 hours by both builds come to the same sap.
+- **A false message, repaired:** "Something in the game went wrong" came on Tessaly's page when something was new there while a pop-up was open (`here` in `light`, since 0.106.0).
+- **Cold review:** one medium finding, repaired: where the kinds plant themselves every button asked for a tap. Four low ones, repaired: three lines of text, one missing test.
+- **Planted faults:** 32 of 48 places, 31 caught, 1 with a new test.
+
 ## The roadmap in order, still 0.117.0 (2027-01-01)
 Asked for: "present open roadmap items and dangling item, them place them on the roadmap according to your suggested order and present me the options". Notes alone; the game is the same.
 - **Step 10 is now everything left before the colonists,** 10a to 10e. The ideas X3 to X14 and the loose lists have a place each, and say what they are.
@@ -92,16 +103,3 @@ Asked for: options for the small repairs. Pick: "1. All real repairs" of https:/
 - **Cold review:** one medium finding, repaired: a free speed came home to a game with automatic buying off, so nothing was bought there. Four low ones, repaired: the pop-up spoke of a wait while something could be planted, the newer copy could be lost by choosing the older, two notes, one text. A second look found that opening the list of copies could push out a kept game, and that the way from one turning into the next went by the wrong switch: both repaired.
 - **Planted faults:** rules 6 of 6 places, 5 caught, 1 with a new test; the part that keeps saves 13 of 13, 12 caught, 1 harmless (`tests/README.md`).
 - **Full check:** 532 quick tests and 4,475 browser checks in 73 of 73 groups, 0 failed.
-
-## 0.110.0 (2026-12-31): everything runs on by itself
-Asked for: the four loose ends of the new automation. Pick: "1. Everything runs on by itself" of https://claude.ai/artifact/KKXQytZPq8m212doBPzB9M; old saves are checked (owner).
-- **K-7s** without an order share themselves out: the emptiest post, sap lines and root beds four behind. Once there is an order they follow it, and past its end they wait for a hand as before. Waiting before the first Eddy was nearly all of what visits by day had lost.
-- **Roots** are laid anew evenly when one opens that has never been open and has no place in the order; the order begins again from there. Past the end of the order points go on evenly, Sapwood and Deep last, and into the Plumb root once the others are full.
-- **Core memories** go to the lowest place first everywhere, the late places four behind.
-- **Measured, before and now:** visits of 10 minutes by day 22.4 and 18.4 h (24 starts), at all hours 16.1 and 13.2; of 3 minutes from 8:00 28.1 and 25.1. Always open by herself 6.12 and 5.43, by hand 6.68 and 6.87 (three times through in place of four; 6.06 and 5.41 for a hand that returns when advised). Six turnings without a hand 6.78 and 5.59 on average. All five parts at 40% with the roots laid by hand 9.02 and 9.6. Late saves after 24 h: 1e453.0 and 1e452.6 on average, the worst 1e439.5 and 1e449.8, the best 1e460.7 and 1e455.6.
-- **Left:** before the first return moving points by hand still brings the Ember Crown at 2.28 h in place of 2.86.
-- **Saves:** same version, no new entry.
-- **Old saves:** all 51 test saves load. Played on for 8 hours by both builds 5 come out the same, 43 further along, 3 slightly behind: `v1-door` 1e54.3 to 1e54.2, `v6-plumb` 1e451.6 to 1e450.2 and `v7-sum` 1e450.5 to 1e448.1, the late ones because the dearest place no longer gets every core memory. A running game in which an open root has no place in the order has its roots laid anew at the first pulses.
-- **Cold review:** one high finding, repaired: which roots had opened was noted in memory alone, so a loaded game played on differently from an open one; now it is worked out from the save. Medium: the help said an order by hand always stays. It is told as it is: an order without a place for a new root is laid anew, also when the last life ended before it came to that root. A second look at the repair found the first gone.
-- **Planted faults:** 32 of 35 places, 30 caught, 1 harmless (`tests/README.md`), 1 with a new test.
-- **Full check:** the first run had 530 quick checks green and 2 of 73 browser groups red, `eddy` and `follow`: both still expected the old rules (core memories the dearest first; a hand-made order in a first time through). After their repair the whole check ran again.
