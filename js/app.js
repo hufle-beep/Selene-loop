@@ -32,11 +32,11 @@ function applySet(){ NOTATION = SET.num; freePace(SET.hid === 'on' && SET.fast =
 // Newest first, one to three short lines each, for whoever plays. A line about something that may still be closed names the section it comes with, and is shown only once that has been reached. A build with no line to show is left out; and the dot comes only with a line to show
 const OPEN = (...ids) => m => ids.every(id => roundOpen({tries:m.tries || {}}, id)), TOLD = id => m => m.log.includes(id);   // what a line waits for beyond its section: all these turnings open, or a story told
 const NEWS = [
+  {v:'0.117.0', x:[['Each of the first five stray turnings tells two more stories on the way.', 11], ['When WARDEN\u2019s page opens and at the first return.', 11], ['Those already won have theirs in the Log.', 11]]},
   {v:'0.116.0', x:[['A feat can be pinned under Growths. It then stands at the top with its progress.'], ['After 7 days without a copy of the save, More has a dot and the Saves page says so.']]},
   {v:'0.115.0', x:[['Automations are earned by hand in the five stray turnings with half of a part left.', 11], ['Once all five are won, each later turning begins with them at their first level.', 11], ['Further levels are still bought in there with sap, from the first return on.', 11]]},
   {v:'0.114.0', x:[['The music has a tune for each part of the way, and they take turns.']]},
-  {v:'0.113.0', x:[['In the first life, when another root opens, the points placed so far are laid anew evenly.', 1], ['With sounds on, those for story pop-ups and for feats have a switch each.']]},
-  {v:'0.112.0', x:[['Selene lands on Tessaly only once that is confirmed, also after the Eddy.', 10], ['Until then nothing down there runs: no gathering and no forest, also in time away.', 10], ['The bar at the top says when a landing waits.', 10]]}
+  {v:'0.113.0', x:[['In the first life, when another root opens, the points placed so far are laid anew evenly.', 1], ['With sounds on, those for story pop-ups and for feats have a switch each.']]}
 ];
 const laterThan = (a, b) => { const x = a.split('.'), y = b.split('.'); for (let i = 0; i < 3; i++) if ((+x[i] || 0) !== (+y[i] || 0)) return (+x[i] || 0) > (+y[i] || 0); return false; };
 let newsFrom = BUILD;   // what is later than this is marked New for as long as the page stays open

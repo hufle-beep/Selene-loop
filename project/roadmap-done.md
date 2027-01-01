@@ -2,6 +2,9 @@
 
 The roadmap as it stood at 0.64.0, moved on 2026-12-27 when every open item got a new place (owner's pick). What is open stands in `roadmap.md` alone: a line here that calls something open is history. New versions are added at the top of the list under "Done since".
 
+## More stories in the first five stray turnings (0.117.0, 2027-01-01)
+Pick "B" (part X3a). As it stood in the roadmap: "**X3, texts of their own for the turnings:** two more in each of the first five (10 texts): the longest stretch without one falls from 10.1 to 5.9 h. In all 23 (46 texts): 5.5 to 4.1 h on average." Not picked: texts for all 23, homes in rows.
+
 ## Copy reminder and pinned feat (0.116.0, 2026-12-31)
 Pick "A. Copy reminder and pinned feat" of the new ideas X1 to X4 (parts X1a, X1b, X2a). Not picked: pinning an upgrade (the automations buy most of them), the time beside the pin (3 to 5 s of computing at each look ahead); texts for the turnings and homes in rows stay in the roadmap.
 
