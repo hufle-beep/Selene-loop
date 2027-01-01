@@ -1,34 +1,45 @@
 # Roadmap
 
-Last updated: 2027-01-01 (0.117.0, more stories in the stray turnings). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
+Last updated: 2027-01-01 (0.117.0; every open and loose item put in a suggested order, asked for by the owner). Finished steps: `roadmap-done.md`. **Order (owner, 2026-12-29):** "The colonists waking come as the last stretch of act III before act IV. everything else should be done before that. And the return to previous speed should be erased. The current tempo should stay the default." Parts and options: https://claude.ai/artifact/XHt4CseNd7J1T8VQMC1y91. **Nothing is closed for lack of a gain today;** one not picked at its step goes to the ideas. Every step starts with its own options and is built only after a pick. Numbers older than the build of the day are measured again first.
 
 **Direction (owner, 2026-12-22):** unfold towards full automation, as in CIFI, and never reward playing by hand.
 
 **Standing rule (owner, 2026-12-22):** each new section adds one upgrade to every menu before it, more with every step. **It meets a newer one (owner, 2026-12-29):** Selene stops growing until Act IV. To settle with the owner at steps 11 and 12.
 
 ## For the owner, at any time
-- **The finished work branches** were deleted on 2026-12-31 (112, GitHub run 52874671557). Branches made since then need another press of "Delete finished branches" on GitHub's page Actions; Claude's own machine may not delete branches there. `main`, `saves` and the fallback branches stay.
+- **The finished work branches:** 112 were deleted on 2026-12-31. Ten have come since, all in `main`, and need another press of "Delete finished branches" on GitHub's page Actions; Claude's own machine may not delete branches there. `main`, `saves` and the fallback branches stay.
 - **Registering the app with Google.** From January 2027 Google checks worldwide who made an app, first with seven app stores, then over several months for every source. No date is known for apps downloaded directly, as ours is. An unregistered app can then be installed and updated only through the phone's "advanced flow" (a restart and one day of waiting, once) or from a computer. Google's free hobby account takes only app names never seen on Android before, so ours can't use it; the full one costs 25 dollars and an identity check. **Picked (owner, 2026-12-27):** allow the app on the owner's phone through the advanced flow, only once an update is refused. No code change. Sources: https://developer.android.com/developer-verification/guides/faq and https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/
-- **The test on a real phone:** battery and heat after 0.101.0, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0). Updating the app works (owner, 2026-12-27). Holding the button for roots and K-7s works (owner, 2026-12-31). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
+- **The test on a real phone:** battery and heat after 0.101.0, one try of Back and of opening a save from the phone's files (0.87.0), how loud the sounds and the music are, also at both ends of the volume sliders (0.72.0), how one tune changes to the next (0.114.0). Updating the app works (owner, 2026-12-27). Holding the button for roots and K-7s works (owner, 2026-12-31). The look ahead of 0.69.0 needs the battery part most. Until 0.29.4 everything was visible and nothing stuttered.
 - **A playthrough from the beginning** (owner, 2026-12-30), with free speeds (0.102.0). What feels slow, dull or unclear becomes options.
 
 ## The steps, in order
-Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
+Steps 1 to 9, the loose ends B2 to B6, the tempo (0.100.0) and the checks are done or closed. **Before the colonists: step 10.** Its order is Claude's suggestion (2027-01-01), and each part waits for a pick. The places in steps 12 to 16 are agreed; how each part of Act IV works is the owner's to decide.
 
-### Left from 0.113.0
-- **Doubles in the tests** (2026-12-31, changelog): three found and taken out. Not measured: the 33 loops over screen sizes inside other browser groups.
-- **Planted faults** in the rest of `js/app.js`: 2,186 places, about 2 minutes each. 40 spread over the file tried, 10 had slipped through and have a test now (`before-colonists-2/faults.js`) and 26 in the way ahead (0.112.0).
-- **`farStop`** is closed: nothing left to repair (changelog). Read SEEN if it comes back.
+### 10. Everything left before the colonists
+**10a. The owner's phone test** (above), at any time; nothing else waits for it but 10d.
 
-### 10. Phone and sound
-Built with 0.101.0: the rest, one beat, even volume steps. Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`. **Waits for the owner's phone test** (above); what is left is picked after it:
+**10b. Tessaly, built with fewer waits.** First, because it is the largest gain measured and the colonists move into these homes. Hours until the site is whole: always open / visits of 10 minutes from 8:00 / from 17:00, one run each on 0.117.0, `roadmap-2027-01-01/`:
+- Today 9.8 / 38.5 / 44.5. **Rows that pay as they go** (a started row takes its seeds as material comes in; needs a new entry in the save) 9.8 / 32.5 / 40.0.
+- **X4, homes in five rows,** each with a name, a line and one thing it helps: 2% a home 8.6 / 38.0 / 44.1, 5% 7.6 / 34.4 / 43.6. Both together: 8.5 / 32.0 / 39.9 at 2%, 7.2 / 31.4 / 39.8 at 5%.
+- To look at beside it, not measured: **X8** K-7s at work and finished homes seen in the picture, **X7** one slow tree that gives nothing.
+
+**10c. X3, two more texts in each of the other 18 turnings** (36 by Fable, each read by the owner). The first five have theirs (0.117.0). With all 23 the longest stretch without a text of its own falls from 5.5 to 4.1 h on average. Can go in three parts: rounds two and three, pairs, all five struck.
+
+**10d. Phone and sound, after the phone test.** Parts and numbers: https://claude.ai/artifact/LbezVKvFR8yKQXWZuFuNtt; scripts: `phone-sound/`.
 - **Own refresh rate** (Q34): Smooth, Calm, Saving. Saving with a rest after 15 seconds: 2.4% of the processor in five untouched minutes, in place of 9.0; 155 px in Settings.
-- **Sounds:** two switches, for feats and stories, are built (0.113.0); one for each of the seven would take 406 px. **Music for each act** is built (0.114.0); left: how the changes sound on a phone, smaller files (64k, 6.5 in place of 9.7 MB; needs the ear), a choice of tune in Settings, a second tune for Act I. **Music that changes with the game:** muffled in the Eddy costs nothing measurable; needs the owner's ear.
-- **Android 16 and the back button:** `targetSdk` 34 can be installed up to Android 17 (24 is the least), so nothing presses. From 36 on Android stops asking at Back (`onBackPressed`) and forces the page under the status bar. A test holds the number until then.
+- **Music:** smaller files (64k, 6.5 in place of 9.7 MB; needs the ear), a choice of tune in Settings, a second tune for Act I, muffled in the Eddy (costs nothing measurable; needs the ear). One switch for each of the seven sounds would take 406 px.
+- **Outside the game,** not measured: **X5** a widget, **X6** a notification when a hand is needed (a new permission from Android 13 on, so the owner's pick), **X9** a picture of Selene to save.
+- **Android 16 and the back button:** nothing presses while `targetSdk` is 34, which can be installed up to Android 17. From 36 on Android stops asking at Back (`onBackPressed`) and forces the page under the status bar. A test holds the number until then.
+
+**10e. Which place of the core is worth most in orbit.** With all memories laid anew: the Seedling Vaults, the Ember Crown and the one that strengthens everything; kept 4 to 6 levels ahead they gave 4 to 12 powers of ten. Last, because Selene stops growing until Act IV.
+
+**Beside any push, the tests:**
+- `ahead`, "with the same time" (once on GitHub, 0.115.0): it reads the time in the bar and in the pop-up one after the other; a minute turning between them is the likely cause, not proven.
+- Planted faults in the rest of `js/app.js`: 2,186 places, about 2 minutes each, 66 tried. The 33 loops over screen sizes inside other browser groups, not measured for doubles.
 
 ### 11. The colonists wake, the last stretch of Act III
 Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/artifact/3fkZ3uUeXBjrXBD762PfMj; the owner's words: `act3-plan/owner-ideas.md` in the shared folder. The voyage's 480 years are used up at Tessaly, and all 3,112 sleep until everything stands (owner, 2026-12-26).
-- **Four options, measured on 0.98.0 and not picked yet:** https://claude.ai/artifact/8Bos1CPprQLwwFZJcvFAFK; scripts: `colonists-wake/0.98.0/`. The waking takes 6.8 to 29.6 h by length; trades to choose from and a market (N64) bring nearly nothing.
+- **Four options, measured on 0.98.0 and not picked yet:** https://claude.ai/artifact/8Bos1CPprQLwwFZJcvFAFK; scripts: `colonists-wake/0.98.0/`. The waking takes 6.8 to 29.6 h by length. **To measure again first:** the ground took two steps a second then (one since 0.100.0), and Tessaly is built by hand since 0.109.0. Recommended there: they wake home by home and live there, 8 story texts; five colonists with talks of their own (15 texts) can follow. After the site only 4 new things came in 96 h (0.114.0), the thinnest stretch of the game. Trades to choose from and a market (N64) bring nearly nothing.
 - **Life in the colony, after the waking:** rules of the house (N41; on 0.91.0 one rule was always right), mood of the crew (N62), a plan for the day (Q39), a choice that asks nothing (V12), hands for WARDEN (N24; one hand, orbit 4.37 to 4.82 h), names that change with mastery (V9; 39 names, up to 93 places in other texts). Stories while she waits in orbit with every turning won.
 
 ### 12. Selene grows again (Act IV)
@@ -55,16 +66,7 @@ Act III so far: owner's pick "One site, five years"; plan: https://claude.ai/art
 
 ### 16. The end, and finishing
 - **The end of the story:** W9, W24, W25, W31, W32, meanwhile elsewhere (V6: year 120 alone is safe to tell), her own chronicle (V8: 17,400 characters more in the save), a line at a crossing (V7).
-
-## Open since 0.110.0, options later
-- **Which place of the core is worth most in orbit:** in trials with all memories laid anew, the Seedling Vaults, the Ember Crown and the place that strengthens everything. Kept 4 to 6 levels ahead they gave 4 to 12 powers of ten. Not picked for 0.113.0.
-
-## New ideas X1 to X14, options later
-From https://claude.ai/artifact/KrMtDE6ctqQPuVk76gdRE2. X1 and X2 are built (0.116.0). Measured on 0.115.0, scripts in `new-ideas/0.115.0/x1-x4/`, not picked yet:
-- **X3, texts of their own for the turnings:** the first five have two more each (0.117.0). Left: the same in the other 18 (36 texts); with all 46 the longest stretch without one falls from 5.5 to 4.1 h on average.
-- **X4, homes in five rows,** each with a name and a line; with 2% a home on one thing Tessaly is whole after 38.1 h with visits in place of 38.5, always open 8.6 in place of 9.8; with 5% 34.6 and 7.6.
-- **Rows that pay as they go:** 32.5 h with visits in place of 38.5; changes the save.
-- **X5 to X14:** not measured.
+- **X14, publishing it for other players:** real feedback, and a step into the outside world that needs the owner's pick.
 
 ## Ideas without a step
 Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought little when measured, or need the owner's word.
@@ -72,6 +74,7 @@ Kept, tied to no act (owner, 2026-12-29). They reward playing by hand, brought l
 - **The owner's word:** what closed things ask for (Q22). **Other players in a browser:** keyboard shortcuts (Q36). **Many layouts:** own notes (Q38). **A choice that can block a goal:** a warning before it (Q27).
 - **Measured on 0.94.0:** something to save for (Q16; none of 26 upgrades held first helps), take back the last choice (Q23), a trial copy (Q24; 12 h ahead take 6.4 s). The Eddy’s order given ahead: orbit with visits 5.57 h in place of 6.87 or 12.85, but the game would name the Eddy early.
 - **The same page before every reset** (Q5): one form for the three questions. **Old moments told again** (V1): 1,238 entries in the turnings are word for word those from home.
+- **From the ideas X1 to X14** (https://claude.ai/artifact/KrMtDE6ctqQPuVk76gdRE2; X1 and X2 are built, the others stand at steps 10 and 16), not measured: a feat with a deadline shown from the start (X10), a K-7 that retires and leaves a lasting gift (X11), slots side by side (X12), colour and contrast settings (X13; all texts pass already).
 - **Small ones:** headings inside the FAQ (35 of 39 questions move down), more stops in time away (nine gain 0.16 h), all lists on one page (1,803 to 2,029 px), a list for the fire or for husks, advice to return at once in orbit, one line for all stray turnings in the log (1,062 px once all are won).
 
 ## The 169 finds from other games

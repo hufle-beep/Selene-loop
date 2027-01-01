@@ -2,6 +2,12 @@
 
 Newest first. Past 20,000 bytes the oldest entries move word for word to `changelog-2.md`.
 
+## The roadmap in order, still 0.117.0 (2027-01-01)
+Asked for: "present open roadmap items and dangling item, them place them on the roadmap according to your suggested order and present me the options". Notes alone; the game is the same.
+- **Step 10 is now everything left before the colonists,** 10a to 10e. The ideas X3 to X14 and the loose lists have a place each, and say what they are.
+- **Found loose:** the rows of 0.116.0 and 0.117.0 in the table of known-good versions (added), a shaky check in `ahead`, ten finished branches, and hours of the colonists that are older than today's tempo.
+- **Measured:** Tessaly's rows that pay as they go together with homes in five rows.
+
 ## 0.117.0 (2027-01-01): two more stories in each of the first five stray turnings
 Asked for: the rest of the new ideas. Pick: "B go" (part X3a). Texts by Fable, two versions each; the owner saw them first: "Yes, these ten".
 - **When WARDEN's page opens** and **at the first return**, in Half the roots, the bark, each study, each memory and the hands: a pop-up, kept in the Ship log of the normal game too, so each is told once. One bot run each, visits of 10 minutes every 3 h: at 3.1 h and 9 h, the kindling at 9.7 to 10.3 h as before.

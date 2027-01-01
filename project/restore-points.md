@@ -6,7 +6,7 @@ Nothing is ever deleted from the git history, so every past version can be broug
 2. **The code:** every push puts a tag `restore/<date>-<commit>` on each of the newest five commits (`.github/workflows/restore-points.yml`).
 3. **Fallback branches**, made before a big change and never deleted without the owner's word.
 
-**The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0; doubles out of the tests, still 0.113.0) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
+**The notes and checks of 2026-12-27 to 2026-12-31** (new roadmaps, still 0.64.0, 0.85.0, 0.91.0, 0.95.0 with steps 5 and 6 closed, and 0.98.0; the slower old saves, still 0.90.0; the checks for saves, still 0.100.0; the shorter wait for checks, still 0.104.0; checks and upkeep, still 0.108.0; doubles out of the tests, still 0.113.0; the roadmap in order, still 0.117.0, 2027-01-01) changed nothing in the game. What stood there before is word for word in `roadmap-done.md`.
 
 **Going back past 0.117.0:** nothing is lost. The save is the same; the ten new stories stay in it and are not shown in an older build.
 
@@ -129,6 +129,8 @@ All with the full check, unless it says otherwise.
 
 | Version | What it is |
 |---|---|
+| 0.117.0 (`1bb6ad4`) | more stories in the first five stray turnings |
+| 0.116.0 (`54bf666`) | copy reminder, pinned feat |
 | 0.115.0 (`ee7988d`) | automations earned once in the stray turnings |
 | 0.114.0 (`ae04bde`) | a tune for each part of the way |
 | 0.113.0 (`e036217`) | the last push before the colonists |
